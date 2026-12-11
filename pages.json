@@ -38,6 +38,13 @@
       }
     },
     {
+      "path": "pages/seeAvatar/index",
+      "style": {
+        "navigationBarTitleText": "Avatar 头像",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeColor/index",
       "style": {
         "navigationBarTitleText": "Color 色彩",

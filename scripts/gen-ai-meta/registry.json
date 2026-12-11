@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T17:49:18.655Z",
-  "total": 111,
-  "withMeta": 111,
+  "generatedAt": "2026-12-11T18:15:13.017Z",
+  "total": 112,
+  "withMeta": 112,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -557,6 +557,110 @@
         {
           "title": "Vant areaList",
           "code": "<see-area v-model:show=\"show\" :area-list=\"areaList\" :columns-num=\"3\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeAvatar",
+      "tag": "see-avatar",
+      "title": "头像",
+      "titleEn": "Avatar",
+      "category": "基础组件",
+      "description": "用户头像：支持图片、文字首字母与图标占位，可配置尺寸与圆形/方形形状，适合列表与个人中心。",
+      "docUrl": "/components/avatar/",
+      "props": [
+        {
+          "name": "src",
+          "required": false,
+          "type": "string",
+          "description": "图片地址",
+          "default": "''"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "'large' | 'normal' | 'small' | 'mini' | string | number",
+          "description": "尺寸：预设 large/normal/small/mini，或数字(rpx)/CSS 长度",
+          "default": "'normal'"
+        },
+        {
+          "name": "shape",
+          "required": false,
+          "type": "'circle' | 'square' | 'round'",
+          "description": "形状",
+          "default": "'circle'"
+        },
+        {
+          "name": "fit",
+          "required": false,
+          "type": "'aspectFill' | 'aspectFit' | 'widthFix' | 'heightFix' | 'scaleToFill'",
+          "description": "图片裁剪模式",
+          "default": "'aspectFill'"
+        },
+        {
+          "name": "text",
+          "required": false,
+          "type": "string",
+          "description": "无图片时的文字（如姓名首字母）",
+          "default": "''"
+        },
+        {
+          "name": "icon",
+          "required": false,
+          "type": "string",
+          "description": "无图片时的图标（Unicode / 图片路径，走 see-icon）",
+          "default": "'👤'"
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": "string",
+          "description": "文字/图标颜色",
+          "default": "'#fff'"
+        },
+        {
+          "name": "bgColor",
+          "required": false,
+          "type": "string",
+          "description": "背景色",
+          "default": "'var(--see-primary, #2979ff)'"
+        },
+        {
+          "name": "isLazyLoad",
+          "required": false,
+          "type": "boolean",
+          "description": "图片是否懒加载",
+          "default": "true"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        },
+        {
+          "name": "customClass",
+          "required": false,
+          "type": "string",
+          "description": "自定义根节点 class"
+        }
+      ],
+      "emits": [],
+      "slots": ["default"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-avatar src=\"https://www.seeuui.cn/logo.png\" />"
+        },
+        {
+          "title": "文字头像",
+          "code": "<see-avatar text=\"See\" size=\"large\" />"
+        },
+        {
+          "title": "方形",
+          "code": "<see-avatar src=\"https://www.seeuui.cn/logo.png\" shape=\"square\" />"
         }
       ],
       "related": []

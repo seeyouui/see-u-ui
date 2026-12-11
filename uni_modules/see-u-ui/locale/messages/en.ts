@@ -71,6 +71,7 @@ import waterfall from './waterfall'
 import box from './box'
 import space from './space'
 import textEllipsis from './textEllipsis'
+import avatar from './avatar'
 import lineProgress from './lineProgress'
 import circleProgress from './circleProgress'
 import fab from './fab'
@@ -183,6 +184,7 @@ const en = {
   ...box.en,
   ...space.en,
   ...textEllipsis.en,
+  ...avatar.en,
   ...lineProgress.en,
   ...circleProgress.en,
   ...fab.en,

@@ -652,6 +652,117 @@
           "slots": []
         },
         {
+          "name": "see-avatar",
+          "description": "用户头像：支持图片、文字首字母与图标占位，可配置尺寸与圆形/方形形状，适合列表与个人中心。",
+          "doc-url": "https://www.seeuui.cn/components/avatar/",
+          "attributes": [
+            {
+              "name": "src",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "图片地址",
+              "default": "''"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "'large' | 'normal' | 'small' | 'mini' | string | number"
+              },
+              "description": "尺寸：预设 large/normal/small/mini，或数字(rpx)/CSS 长度",
+              "default": "'normal'"
+            },
+            {
+              "name": "shape",
+              "value": {
+                "kind": "expression",
+                "type": "'circle' | 'square' | 'round'"
+              },
+              "description": "形状",
+              "default": "'circle'"
+            },
+            {
+              "name": "fit",
+              "value": {
+                "kind": "expression",
+                "type": "'aspectFill' | 'aspectFit' | 'widthFix' | 'heightFix' | 'scaleToFill'"
+              },
+              "description": "图片裁剪模式",
+              "default": "'aspectFill'"
+            },
+            {
+              "name": "text",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无图片时的文字（如姓名首字母）",
+              "default": "''"
+            },
+            {
+              "name": "icon",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无图片时的图标（Unicode / 图片路径，走 see-icon）",
+              "default": "'👤'"
+            },
+            {
+              "name": "color",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "文字/图标颜色",
+              "default": "'#fff'"
+            },
+            {
+              "name": "bgColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "背景色",
+              "default": "'var(--see-primary, #2979ff)'"
+            },
+            {
+              "name": "isLazyLoad",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "图片是否懒加载",
+              "default": "true"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            },
+            {
+              "name": "customClass",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义根节点 class"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-backtop",
           "description": "返回顶部按钮，页面滚动超过阈值时浮现，点击平滑滚动回顶部，支持自定义位置、层级与图标插槽",
           "doc-url": "https://www.seeuui.cn/components/backtop/",
