@@ -1,37 +1,68 @@
 <template>
-  <view class="see-index-list" :style="listStyle">
+  <view class="see-index-list" role="region" :aria-label="ariaLabel || '索引列表'" :style="listStyle">
     <!-- 搜索框 -->
     <view v-if="isShowSearch" class="see-index-list__search">
-      <input class="see-index-list__search-input" type="text" :placeholder="t('search')" :value="searchQuery" @input="handleSearch" />
+      <input
+        class="see-index-list__search-input"
+        type="text"
+        :placeholder="t('search')"
+        :aria-label="t('search')"
+        :value="searchQuery"
+        @input="handleSearch"
+      />
     </view>
 
     <!-- 列表内容 -->
     <scroll-view class="see-index-list__scroll" scroll-y :scroll-into-view="scrollIntoView" scroll-with-animation>
-      <view v-for="group in filteredGroups" :id="'group-' + group[0]" :key="group[0]" class="see-index-list__group">
+      <view
+        v-for="group in filteredGroups"
+        :id="'group-' + group[0]"
+        :key="group[0]"
+        class="see-index-list__group"
+        role="group"
+        :aria-label="String(group[0])"
+      >
         <!-- 分组标题 -->
-        <view class="see-index-list__header" :class="{ 'see-index-list__header--sticky': isStickyHeader }">
+        <view class="see-index-list__header" :class="{ 'see-index-list__header--sticky': isStickyHeader }" :style="stickyHeaderStyle">
           <text class="see-index-list__header-text">{{ group[0] }}</text>
         </view>
 
         <!-- 分组项 -->
-        <view v-for="(item, itemIdx) in group[1]" :key="item.name + itemIdx" class="see-index-list__item" @tap="handleSelect(item)">
+        <view
+          v-for="(item, itemIdx) in group[1]"
+          :key="item.name + itemIdx"
+          class="see-index-list__item"
+          role="button"
+          :aria-label="item.name"
+          @tap="handleSelect(item)"
+        >
           <text class="see-index-list__item-name">{{ item.name }}</text>
         </view>
       </view>
 
       <!-- 空数据 -->
-      <view v-if="filteredGroups.length === 0" class="see-index-list__empty">
+      <view v-if="filteredGroups.length === 0" class="see-index-list__empty" role="status" aria-live="polite">
         <text class="see-index-list__empty-text">{{ t('noData') }}</text>
       </view>
     </scroll-view>
 
-    <!-- 右侧索引导航条 -->
-    <view class="see-index-list__nav" @touchstart="handleNavTouchStart" @touchmove.stop.prevent="handleNavTouchMove" @touchend="handleNavTouchEnd">
+    <!-- 右侧索引导航条（相对组件定位，避免多实例/内嵌时 fixed 错位） -->
+    <view
+      class="see-index-list__nav"
+      role="navigation"
+      :aria-label="ariaNavLabel || '索引导航'"
+      @touchstart="handleNavTouchStart"
+      @touchmove.stop.prevent="handleNavTouchMove"
+      @touchend="handleNavTouchEnd"
+    >
       <view
         v-for="index in navIndexList"
         :key="index"
         class="see-index-list__nav-item"
         :class="{ 'see-index-list__nav-item--active': currentIndex === index }"
+        role="button"
+        :aria-label="String(index)"
+        :aria-current="currentIndex === index ? 'true' : undefined"
         :data-index="index"
       >
         <text class="see-index-list__nav-text">{{ index }}</text>
@@ -39,7 +70,7 @@
     </view>
 
     <!-- 索引气泡 -->
-    <view v-if="showBubble" class="see-index-list__bubble">
+    <view v-if="showBubble" class="see-index-list__bubble" aria-live="assertive" aria-atomic="true">
       <text class="see-index-list__bubble-text">{{ currentIndex }}</text>
     </view>
   </view>
@@ -63,8 +94,11 @@ const props = withDefaults(defineProps<SeeIndexListProps>(), {
   isPinyin: false,
   isShowSearch: false,
   isStickyHeader: true,
+  stickyOffsetTop: 0,
   height: '100%',
-  isVirtual: false
+  isVirtual: false,
+  ariaLabel: '',
+  ariaNavLabel: ''
 })
 
 /** ---------- emits ---------- */
@@ -90,6 +124,12 @@ let pendingClientY = 0
 const listStyle = computed(() => {
   const height = typeof props.height === 'number' ? `${props.height}px` : props.height
   return { height }
+})
+
+const stickyHeaderStyle = computed(() => {
+  if (!props.isStickyHeader) return undefined
+  const top = Number(props.stickyOffsetTop) || 0
+  return { top: `${top}px` }
 })
 
 // 数据分组
@@ -228,10 +268,13 @@ onMounted(() => {
 <style lang="scss" scoped>
 .see-index-list {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   overflow: hidden;
 
   &__search {
+    flex-shrink: 0;
     padding: 16rpx 24rpx;
     background: var(--see-bg-color);
   }
@@ -246,7 +289,9 @@ onMounted(() => {
   }
 
   &__scroll {
-    height: 100%;
+    flex: 1;
+    height: 0;
+    min-height: 0;
   }
 
   &__group {
@@ -263,9 +308,12 @@ onMounted(() => {
     background: var(--see-index-list-header-bg, var(--see-border-four-color));
 
     &--sticky {
+      position: -webkit-sticky;
       position: sticky;
       top: 0;
-      z-index: 1;
+      z-index: 2;
+      /* 避免列表内容透过吸顶标题 */
+      background: var(--see-index-list-header-bg, var(--see-border-four-color));
     }
   }
 
@@ -302,7 +350,7 @@ onMounted(() => {
   }
 
   &__nav {
-    position: fixed;
+    position: absolute;
     right: 0;
     top: 50%;
     transform: translateY(-50%);
@@ -334,7 +382,7 @@ onMounted(() => {
   }
 
   &__bubble {
-    position: fixed;
+    position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -346,6 +394,7 @@ onMounted(() => {
     align-items: center;
     justify-content: center;
     z-index: 100;
+    pointer-events: none;
   }
 
   &__bubble-text {

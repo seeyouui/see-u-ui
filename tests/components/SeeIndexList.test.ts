@@ -154,4 +154,79 @@ describe('SeeIndexList', () => {
     })
     expect(wrapper.findAll('.see-index-list__item').length).toBe(100)
   })
+
+  it('根节点 region a11y', () => {
+    const wrapper = mount(SeeIndexList, {
+      props: { data: mockData, ariaLabel: '城市索引' }
+    })
+    const root = wrapper.find('.see-index-list')
+    expect(root.attributes('role')).toBe('region')
+    expect(root.attributes('aria-label')).toBe('城市索引')
+  })
+
+  it('索引导航 navigation a11y', () => {
+    const wrapper = mount(SeeIndexList, {
+      props: { data: mockData, ariaNavLabel: '字母导航' }
+    })
+    const nav = wrapper.find('.see-index-list__nav')
+    expect(nav.attributes('role')).toBe('navigation')
+    expect(nav.attributes('aria-label')).toBe('字母导航')
+  })
+
+  it('导航项 aria-current 随当前索引', async () => {
+    const wrapper = mount(SeeIndexList, {
+      props: { data: mockData }
+    })
+    // 初始 currentIndex 为第一组 A
+    await wrapper.vm.$nextTick()
+    const items = wrapper.findAll('.see-index-list__nav-item')
+    const active = items.find((n) => n.classes().includes('see-index-list__nav-item--active'))
+    expect(active).toBeTruthy()
+    expect(active!.attributes('aria-current')).toBe('true')
+    expect(active!.attributes('role')).toBe('button')
+  })
+
+  it('列表项 button a11y', () => {
+    const wrapper = mount(SeeIndexList, {
+      props: { data: mockData }
+    })
+    const item = wrapper.find('.see-index-list__item')
+    expect(item.attributes('role')).toBe('button')
+    expect(item.attributes('aria-label')).toBe('Alice')
+  })
+
+  it('分组 role=group', () => {
+    const wrapper = mount(SeeIndexList, {
+      props: { data: mockData }
+    })
+    const group = wrapper.find('.see-index-list__group')
+    expect(group.attributes('role')).toBe('group')
+    expect(group.attributes('aria-label')).toBe('A')
+  })
+
+  it('stickyOffsetTop 写入吸顶 top', () => {
+    const wrapper = mount(SeeIndexList, {
+      props: { data: mockData, isStickyHeader: true, stickyOffsetTop: 44 }
+    })
+    const header = wrapper.find('.see-index-list__header--sticky')
+    const style = header.attributes('style') || ''
+    expect(style).toContain('44px')
+  })
+
+  it('搜索框 aria-label', () => {
+    const wrapper = mount(SeeIndexList, {
+      props: { data: mockData, isShowSearch: true }
+    })
+    const input = wrapper.find('.see-index-list__search-input')
+    expect(input.attributes('aria-label')).toBeTruthy()
+  })
+
+  it('空状态 status live', () => {
+    const wrapper = mount(SeeIndexList, {
+      props: { data: [] }
+    })
+    const empty = wrapper.find('.see-index-list__empty')
+    expect(empty.attributes('role')).toBe('status')
+    expect(empty.attributes('aria-live')).toBe('polite')
+  })
 })

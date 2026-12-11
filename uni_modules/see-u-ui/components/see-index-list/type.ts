@@ -29,10 +29,19 @@ export interface SeeIndexListProps {
   isShowSearch?: boolean
   /** 分组标题是否吸顶 */
   isStickyHeader?: boolean
+  /**
+   * 吸顶偏移（px），用于避开自定义导航栏等
+   * @default 0
+   */
+  stickyOffsetTop?: number
   /** 列表高度 */
   height?: string | number
   /** 是否启用虚拟滚动 */
   isVirtual?: boolean
+  /** 根区域无障碍标签 */
+  ariaLabel?: string
+  /** 右侧索引导航无障碍标签 */
+  ariaNavLabel?: string
 }
 
 /**
