@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 PullRefresh 下拉刷新：自定义文案/插槽、阻尼与触发距离、成功态，支持 v-model:refreshing / finish()
+
 > > - <Badge type="tip" text="新增" /> 新增 Signature 签名板：笔触颜色/宽度、清空与导出
 
 > > - <Badge type="tip" text="新增" /> 新增 ShareSheet 分享面板：宫格渠道、一维/多行选项、取消按钮（基于 Popup）

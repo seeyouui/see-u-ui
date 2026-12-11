@@ -349,6 +349,12 @@
       }
     },
     {
+      "path": "pages/seePullRefresh/index",
+      "style": {
+        "navigationBarTitleText": "PullRefresh 下拉刷新"
+      }
+    },
+    {
       "path": "pages/seeCountDown/index",
       "style": {
         "navigationBarTitleText": "CountDown 倒计时"
