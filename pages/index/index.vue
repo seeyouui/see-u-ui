@@ -48,6 +48,7 @@ const list = [
       { en: 'Text', zh: '文本', url: '/pages/seeText/index' },
       { en: 'TextEllipsis', zh: '文本省略', url: '/pages/seeTextEllipsis/index' },
       { en: 'Avatar', zh: '头像', url: '/pages/seeAvatar/index' },
+      { en: 'AvatarGroup', zh: '头像组', url: '/pages/seeAvatarGroup/index' },
       { en: 'Link', zh: '链接', url: '/pages/seeLink/index' },
       { en: 'Icon', zh: '图标', url: '/pages/seeIcon/index' },
       { en: 'Image', zh: '图片', url: '/pages/seeImage/index' },

@@ -763,6 +763,99 @@
           ]
         },
         {
+          "name": "see-avatar-group",
+          "description": "叠放展示多个头像，超出 max 显示 +N 溢出徽标，适合协作成员与评论列表。",
+          "doc-url": "https://www.seeuui.cn/components/avatar-group/",
+          "attributes": [
+            {
+              "name": "avatars",
+              "value": {
+                "kind": "expression",
+                "type": "AvatarGroupItem[]"
+              },
+              "description": "头像数据（也可用默认插槽自定义）",
+              "default": "[]"
+            },
+            {
+              "name": "max",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "最多展示个数（含溢出徽标），超出显示 +N",
+              "default": "5"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "AvatarSize"
+              },
+              "description": "头像尺寸（透传 SeeAvatar）",
+              "default": "'normal'"
+            },
+            {
+              "name": "shape",
+              "value": {
+                "kind": "expression",
+                "type": "AvatarShape"
+              },
+              "description": "形状",
+              "default": "'circle'"
+            },
+            {
+              "name": "spacing",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "重叠间距（负值更重叠），单位 rpx；数字按 rpx",
+              "default": "-16"
+            },
+            {
+              "name": "borderColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "头像描边颜色（叠放分隔）",
+              "default": "'var(--see-bg-color, #fff)'"
+            },
+            {
+              "name": "borderWidth",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "描边宽度",
+              "default": "'4rpx'"
+            },
+            {
+              "name": "overflowBgColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "溢出徽标背景",
+              "default": "'var(--see-tips-color, #969799)'"
+            },
+            {
+              "name": "customClass",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义根节点 class"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-backtop",
           "description": "返回顶部按钮，页面滚动超过阈值时浮现，点击平滑滚动回顶部，支持自定义位置、层级与图标插槽",
           "doc-url": "https://www.seeuui.cn/components/backtop/",

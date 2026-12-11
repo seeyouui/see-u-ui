@@ -45,6 +45,13 @@
       }
     },
     {
+      "path": "pages/seeAvatarGroup/index",
+      "style": {
+        "navigationBarTitleText": "AvatarGroup 头像组",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeColor/index",
       "style": {
         "navigationBarTitleText": "Color 色彩",
