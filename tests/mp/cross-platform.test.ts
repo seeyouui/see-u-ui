@@ -25,6 +25,8 @@ import SeeLazyload from '../../uni_modules/see-u-ui/components/see-lazyload/see-
 import SeeFilter from '../../uni_modules/see-u-ui/components/see-filter/see-filter.vue'
 import SeeDrag from '../../uni_modules/see-u-ui/components/see-drag/see-drag.vue'
 import SeeFixedNav from '../../uni_modules/see-u-ui/components/see-fixed-nav/see-fixed-nav.vue'
+import SeeStatistic from '../../uni_modules/see-u-ui/components/see-statistic/see-statistic.vue'
+import SeeBreadcrumb from '../../uni_modules/see-u-ui/components/see-breadcrumb/see-breadcrumb.vue'
 import type { SeeTourExpose } from '../../uni_modules/see-u-ui/components/see-tour/type'
 import type { SeeSignatureExpose } from '../../uni_modules/see-u-ui/components/see-signature/type'
 import { useScrollSpy, type UseScrollSpyReturn } from '../../uni_modules/see-u-ui/utils/hooks/useScrollSpy'
@@ -542,6 +544,71 @@ describe('MP-WEIXIN 跨端分支', () => {
       })
       await nextTick()
       expect(wrapper.find('.see-fixed-nav').exists()).toBe(true)
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeeStatistic', () => {
+    it('MP：可挂载标题与千分位数值', async () => {
+      const wrapper = mount(SeeStatistic, {
+        props: { title: '活跃用户', value: 112893, precision: 0 }
+      })
+      await nextTick()
+      expect(wrapper.find('.see-statistic').exists()).toBe(true)
+      expect(wrapper.text()).toContain('活跃用户')
+      expect(wrapper.text()).toContain('112,893')
+      expect(wrapper.attributes('role')).toBe('group')
+      wrapper.unmount()
+    })
+
+    it('MP：趋势与点击事件可用', async () => {
+      const wrapper = mount(SeeStatistic, {
+        props: { title: '访客', value: 100, trend: 'up', trendText: '12%' }
+      })
+      await nextTick()
+      expect(wrapper.find('.see-statistic__trend--up').exists()).toBe(true)
+      await wrapper.trigger('tap')
+      expect(wrapper.emitted('onClick')?.[0]?.[0]).toEqual({ value: 100 })
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeeBreadcrumb', () => {
+    it('MP：可挂载并点击 to 触发 uni.navigateTo', async () => {
+      const uniApi = (globalThis as any).uni
+      const navigateTo = vi.fn(({ fail }: any) => fail && fail({}))
+      ;(globalThis as any).uni = {
+        ...uniApi,
+        navigateTo,
+        redirectTo: vi.fn(),
+        switchTab: vi.fn()
+      }
+      const wrapper = mount(SeeBreadcrumb, {
+        props: {
+          items: [{ text: '首页', to: '/pages/index/index' }, { text: '详情' }]
+        }
+      })
+      await nextTick()
+      expect(wrapper.find('.see-breadcrumb').exists()).toBe(true)
+      expect(wrapper.attributes('role')).toBe('navigation')
+      await wrapper.find('.see-breadcrumb__item--link').trigger('tap')
+      expect(wrapper.emitted('onClick')?.[0]?.[0]).toMatchObject({ index: 0 })
+      expect(navigateTo).toHaveBeenCalled()
+      wrapper.unmount()
+      ;(globalThis as any).uni = uniApi
+    })
+
+    it('MP：maxCount 折叠中间项', async () => {
+      const wrapper = mount(SeeBreadcrumb, {
+        props: {
+          maxCount: 4,
+          items: [{ text: '首页' }, { text: '1' }, { text: '2' }, { text: '3' }, { text: '4' }, { text: '当前' }]
+        }
+      })
+      await nextTick()
+      expect(wrapper.text()).toContain('…')
+      expect(wrapper.text()).toContain('首页')
+      expect(wrapper.text()).toContain('当前')
       wrapper.unmount()
     })
   })

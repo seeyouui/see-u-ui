@@ -1,5 +1,7 @@
 ## 未发布
 
+- test(mp): 增加 Statistic / Breadcrumb MP 套件 round 107
+
 - feat(breadcrumb): 新增 SeeBreadcrumb 面包屑（to/href/分隔符/折叠） round 106
 
 - feat(statistic): 新增 SeeStatistic 统计数值（标题/前缀后缀/精度/动画/趋势） round 105
