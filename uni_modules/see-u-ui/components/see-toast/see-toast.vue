@@ -300,12 +300,12 @@ defineExpose({
 
   &__icon-text {
     font-size: 48rpx;
-    color: #ffffff;
+    color: var(--see-dark-text, #ffffff);
   }
 
   &__text {
     font-size: 28rpx;
-    color: #ffffff;
+    color: var(--see-dark-text, #ffffff);
     text-align: center;
     line-height: 1.4;
     word-break: break-all;
@@ -323,7 +323,7 @@ defineExpose({
     width: 40rpx;
     height: 40rpx;
     border: 4rpx solid rgba(255, 255, 255, 0.3);
-    border-top-color: #ffffff;
+    border-top-color: var(--see-dark-text, #ffffff);
     border-radius: 50%;
     animation: see-toast-spin 0.8s linear infinite;
   }

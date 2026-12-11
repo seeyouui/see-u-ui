@@ -153,7 +153,7 @@ watch(
     position: absolute;
     top: 50%;
     right: 12rpx;
-    color: #fff;
+    color: var(--see-dark-text, #fff);
     transform: translateY(-50%);
     font-size: 20rpx;
   }

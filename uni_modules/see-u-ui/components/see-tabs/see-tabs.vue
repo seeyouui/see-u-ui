@@ -371,7 +371,7 @@ defineExpose<SeeTabsExpose>({
 
   &__badge-text {
     font-size: 16rpx;
-    color: #ffffff;
+    color: var(--see-dark-text, #ffffff);
     line-height: 1;
   }
 

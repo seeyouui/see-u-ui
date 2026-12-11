@@ -123,7 +123,7 @@ const tagStyle = computed(() => {
     style.color = props.textColor
   } else if (props.color) {
     if (props.effect === 'dark') {
-      style.color = '#ffffff'
+      style.color = 'var(--see-dark-text, #ffffff)'
     } else if (props.effect === 'light' || props.effect === 'plain') {
       style.color = props.color
     }

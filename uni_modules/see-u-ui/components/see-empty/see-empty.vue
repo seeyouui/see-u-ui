@@ -150,7 +150,7 @@ const handleAction = () => {
 
   &__action-text {
     font-size: 28rpx;
-    color: var(--see-empty-action-color, #ffffff);
+    color: var(--see-empty-action-color, var(--see-dark-text, #ffffff));
   }
 }
 </style>

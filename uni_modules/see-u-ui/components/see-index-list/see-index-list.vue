@@ -350,7 +350,7 @@ onMounted(() => {
 
   &__bubble-text {
     font-size: 48rpx;
-    color: #ffffff;
+    color: var(--see-dark-text, #ffffff);
     font-weight: bold;
   }
 }

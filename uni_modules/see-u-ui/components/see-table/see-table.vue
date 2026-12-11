@@ -1148,13 +1148,13 @@ const pageNumbers = computed(() => {
 
   &__checkbox-check {
     font-size: 22rpx;
-    color: #fff;
+    color: var(--see-dark-text, #fff);
     font-weight: 700;
   }
 
   &__checkbox-minus {
     font-size: 24rpx;
-    color: #fff;
+    color: var(--see-dark-text, #fff);
     font-weight: 700;
     line-height: 1;
   }
@@ -1455,7 +1455,7 @@ const pageNumbers = computed(() => {
       border-color: var(--see-primary);
 
       .see-table__pagination-page-text {
-        color: #fff;
+        color: var(--see-dark-text, #fff);
       }
     }
 

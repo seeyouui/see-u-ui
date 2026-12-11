@@ -245,7 +245,7 @@ const goToPage = (page: number) => {
       background: var(--see-pagination-active-bg, var(--see-primary));
 
       .see-pagination__page-text {
-        color: var(--see-pagination-active-color, #ffffff);
+        color: var(--see-pagination-active-color, var(--see-dark-text, #ffffff));
       }
     }
 
