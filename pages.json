@@ -387,6 +387,13 @@
       }
     },
     {
+      "path": "pages/seeTour/index",
+      "style": {
+        "navigationBarTitleText": "Tour 漫游式引导",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeFloatingPanel/index",
       "style": {
         "navigationBarTitleText": "FloatingPanel 浮动面板",

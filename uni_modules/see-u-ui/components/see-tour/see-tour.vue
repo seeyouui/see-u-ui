@@ -1,0 +1,370 @@
+<template>
+  <view v-if="modelValue" class="see-tour" :class="customClass" :style="{ zIndex: String(zIndex) }">
+    <!-- 全屏透明点击层：可选点击下一步 -->
+    <view v-if="isMask" class="see-tour__mask-tap" :style="{ zIndex: String(zIndex) }" @tap="onMaskTap" />
+    <!-- 高亮镂空 -->
+    <view v-if="targetRect" class="see-tour__highlight" :style="highlightStyle" @tap.stop />
+    <!-- 说明面板 -->
+    <view v-if="activeStep" class="see-tour__panel" :style="panelStyle" @tap.stop>
+      <slot name="content">
+        <text class="see-tour__content">{{ activeStep.content || '' }}</text>
+      </slot>
+      <view v-if="isShowButtons" class="see-tour__actions">
+        <text class="see-tour__btn see-tour__btn--ghost" @tap="skip">{{ skipText }}</text>
+        <view class="see-tour__actions-right">
+          <text v-if="innerCurrent > 0" class="see-tour__btn see-tour__btn--ghost" @tap="prev">{{ prevText }}</text>
+          <text v-if="innerCurrent < steps.length - 1" class="see-tour__btn see-tour__btn--primary" @tap="next">{{ nextText }}</text>
+          <text v-else class="see-tour__btn see-tour__btn--primary" @tap="finish">{{ finishText }}</text>
+        </view>
+      </view>
+      <text class="see-tour__indicator">{{ innerCurrent + 1 }} / {{ steps.length }}</text>
+    </view>
+  </view>
+</template>
+
+<script lang="ts" setup>
+/**
+ * SeeTour 漫游式引导
+ * @description 分步高亮引导，遮罩镂空 + 提示面板
+ * @tutorial https://www.seeuui.cn/components/tour/
+ * @property {Boolean} modelValue 是否显示
+ * @property {Array} steps 步骤列表
+ * @property {Number} current 当前步骤
+ * @property {Boolean} isMask 是否遮罩
+ * @property {String} maskColor 遮罩色
+ * @property {Number} offset 面板间距
+ * @property {Number} padding 高亮内边距
+ * @property {Number} borderRadius 高亮圆角
+ * @property {String} prevText 上一步
+ * @property {String} nextText 下一步
+ * @property {String} skipText 跳过
+ * @property {String} finishText 完成
+ * @property {Boolean} isClickMaskNext 点遮罩下一步
+ * @property {Boolean} isShowButtons 显示按钮
+ * @property {Number} zIndex 层级
+ * @event {Function} onChange 步骤变化
+ * @event {Function} onFinish 完成
+ * @event {Function} onSkip 跳过
+ */
+import { computed, getCurrentInstance, nextTick, ref, watch } from 'vue'
+import type { SeeTourEmits, SeeTourProps, TourPlacement, TourStep } from './type'
+
+defineOptions({ name: 'SeeTour' })
+
+const props = withDefaults(defineProps<SeeTourProps>(), {
+  modelValue: false,
+  steps: () => [],
+  current: 0,
+  isMask: true,
+  maskColor: 'rgba(0, 0, 0, 0.55)',
+  offset: 12,
+  padding: 8,
+  borderRadius: 8,
+  prevText: '上一步',
+  nextText: '下一步',
+  skipText: '跳过',
+  finishText: '完成',
+  isClickMaskNext: false,
+  isShowButtons: true,
+  zIndex: 1100,
+  customClass: ''
+})
+
+const emit = defineEmits<SeeTourEmits>()
+const instance = getCurrentInstance()
+
+const innerCurrent = ref(0)
+const targetRect = ref<{ left: number; top: number; width: number; height: number } | null>(null)
+const winSize = ref({ width: 375, height: 667 })
+
+const steps = computed(() => props.steps || [])
+const activeStep = computed<TourStep | null>(() => steps.value[innerCurrent.value] || null)
+
+const measureWindow = () => {
+  try {
+    const info = uni.getSystemInfoSync()
+    winSize.value = {
+      width: Number(info.windowWidth) || 375,
+      height: Number(info.windowHeight) || 667
+    }
+  } catch {
+    // #ifdef H5
+    if (typeof window !== 'undefined') {
+      winSize.value = { width: window.innerWidth, height: window.innerHeight }
+    }
+    // #endif
+  }
+}
+
+const queryTarget = (selector: string) =>
+  new Promise<{ left: number; top: number; width: number; height: number } | null>((resolve) => {
+    try {
+      const q = uni.createSelectorQuery().in(instance?.proxy || instance)
+      q.select(selector)
+        .boundingClientRect()
+        .exec((res: Array<{ left?: number; top?: number; width?: number; height?: number } | null> | null) => {
+          const r = res?.[0]
+          if (!r || r.width == null) {
+            resolve(null)
+            return
+          }
+          resolve({
+            left: r.left || 0,
+            top: r.top || 0,
+            width: r.width || 0,
+            height: r.height || 0
+          })
+        })
+    } catch {
+      // #ifdef H5
+      try {
+        if (typeof document !== 'undefined') {
+          const el = document.querySelector(selector) as HTMLElement | null
+          if (el) {
+            const r = el.getBoundingClientRect()
+            resolve({ left: r.left, top: r.top, width: r.width, height: r.height })
+            return
+          }
+        }
+      } catch {
+        /* noop */
+      }
+      // #endif
+      resolve(null)
+    }
+  })
+
+const refreshTarget = async () => {
+  measureWindow()
+  const step = activeStep.value
+  if (!step?.element) {
+    targetRect.value = null
+    return
+  }
+  await nextTick()
+  const rect = await queryTarget(step.element)
+  targetRect.value = rect
+}
+
+const pad = computed(() => activeStep.value?.padding ?? props.padding)
+const gap = computed(() => activeStep.value?.offset ?? props.offset)
+
+const highlightStyle = computed(() => {
+  if (!targetRect.value) return {}
+  const p = pad.value
+  const left = Math.max(0, targetRect.value.left - p)
+  const top = Math.max(0, targetRect.value.top - p)
+  const width = targetRect.value.width + p * 2
+  const height = targetRect.value.height + p * 2
+  return {
+    left: left + 'px',
+    top: top + 'px',
+    width: width + 'px',
+    height: height + 'px',
+    borderRadius: props.borderRadius + 'px',
+    boxShadow: props.isMask ? '0 0 0 9999px ' + props.maskColor : 'none',
+    zIndex: String(props.zIndex + 1)
+  }
+})
+
+const resolvePlacement = (): Exclude<TourPlacement, 'auto'> => {
+  const pref = activeStep.value?.placement || 'auto'
+  if (pref !== 'auto') return pref
+  if (!targetRect.value) return 'bottom'
+  const spaceBelow = winSize.value.height - (targetRect.value.top + targetRect.value.height)
+  return spaceBelow > 160 ? 'bottom' : 'top'
+}
+
+const panelStyle = computed(() => {
+  const place = resolvePlacement()
+  const style: Record<string, string> = {
+    zIndex: String(props.zIndex + 2),
+    maxWidth: Math.min(320, winSize.value.width - 32) + 'px'
+  }
+  if (!targetRect.value) {
+    style.left = '50%'
+    style.top = '40%'
+    style.transform = 'translate(-50%, -50%)'
+    return style
+  }
+  const p = pad.value
+  const g = gap.value
+  const left = targetRect.value.left - p
+  const top = targetRect.value.top - p
+  const width = targetRect.value.width + p * 2
+  const height = targetRect.value.height + p * 2
+  const centerX = left + width / 2
+
+  if (place === 'bottom') {
+    style.left = Math.min(winSize.value.width - 24, Math.max(16, centerX)) + 'px'
+    style.top = top + height + g + 'px'
+    style.transform = 'translateX(-50%)'
+  } else if (place === 'top') {
+    style.left = Math.min(winSize.value.width - 24, Math.max(16, centerX)) + 'px'
+    style.top = top - g + 'px'
+    style.transform = 'translate(-50%, -100%)'
+  } else if (place === 'left') {
+    style.left = left - g + 'px'
+    style.top = top + height / 2 + 'px'
+    style.transform = 'translate(-100%, -50%)'
+  } else {
+    style.left = left + width + g + 'px'
+    style.top = top + height / 2 + 'px'
+    style.transform = 'translateY(-50%)'
+  }
+  return style
+})
+
+const setCurrent = (idx: number, emitChange = true) => {
+  const total = steps.value.length
+  const next = Math.max(0, Math.min(total - 1, idx))
+  innerCurrent.value = next
+  emit('update:current', next)
+  if (emitChange) emit('onChange', { current: next })
+  refreshTarget()
+}
+
+const close = () => {
+  emit('update:modelValue', false)
+}
+
+const next = () => {
+  const total = steps.value.length
+  if (innerCurrent.value >= total - 1) {
+    finish()
+    return
+  }
+  const prev = innerCurrent.value
+  setCurrent(prev + 1)
+  emit('onNext', { current: prev + 1, total })
+}
+
+const prev = () => {
+  if (innerCurrent.value <= 0) return
+  const cur = innerCurrent.value
+  setCurrent(cur - 1)
+  emit('onPrev', { current: cur - 1, total: steps.value.length })
+}
+
+const finish = () => {
+  emit('onFinish', { current: innerCurrent.value, total: steps.value.length })
+  close()
+}
+
+const skip = () => {
+  emit('onSkip', { current: innerCurrent.value, total: steps.value.length })
+  close()
+}
+
+const onMaskTap = () => {
+  if (props.isClickMaskNext) next()
+}
+
+watch(
+  () => props.modelValue,
+  (show) => {
+    if (show) {
+      innerCurrent.value = props.current || 0
+      emit('update:current', innerCurrent.value)
+      nextTick(() => refreshTarget())
+    } else {
+      targetRect.value = null
+    }
+  },
+  { immediate: true }
+)
+
+watch(
+  () => props.current,
+  (c) => {
+    if (typeof c === 'number' && c !== innerCurrent.value) {
+      setCurrent(c, false)
+    }
+  }
+)
+
+watch(
+  () => props.steps,
+  () => {
+    if (props.modelValue) refreshTarget()
+  },
+  { deep: true }
+)
+
+defineExpose({ next, prev, finish, skip })
+</script>
+
+<style lang="scss" scoped>
+.see-tour {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.see-tour__mask-tap {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+  background: transparent;
+}
+
+.see-tour__highlight {
+  position: fixed;
+  pointer-events: none;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.see-tour__panel {
+  position: fixed;
+  pointer-events: auto;
+  padding: 24rpx;
+  background: var(--see-bg-color-secondary, #fff);
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.18);
+  color: var(--see-text-color, #323233);
+}
+
+.see-tour__content {
+  display: block;
+  font-size: 28rpx;
+  line-height: 1.5;
+  margin-bottom: 20rpx;
+}
+
+.see-tour__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.see-tour__actions-right {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.see-tour__btn {
+  font-size: 26rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+}
+
+.see-tour__btn--ghost {
+  color: var(--see-tips-color, #969799);
+}
+
+.see-tour__btn--primary {
+  color: #fff;
+  background: var(--see-primary, #3c9cff);
+}
+
+.see-tour__indicator {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: var(--see-tips-color, #969799);
+  text-align: right;
+}
+</style>

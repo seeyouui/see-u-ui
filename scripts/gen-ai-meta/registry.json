@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T16:54:25.013Z",
-  "total": 110,
-  "withMeta": 110,
+  "generatedAt": "2026-12-11T17:01:04.180Z",
+  "total": 111,
+  "withMeta": 111,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -10700,6 +10700,126 @@
         {
           "title": "悬停 + 浅色效果",
           "code": "<see-tooltip content=\"帮助说明\" trigger=\"hover\" effect=\"light\" position=\"right\">\n  <text>?</text>\n</see-tooltip>"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeTour",
+      "tag": "see-tour",
+      "title": "漫游式引导",
+      "titleEn": "Tour",
+      "category": "导航组件",
+      "description": "分步高亮引导，帮助用户了解页面功能。支持步骤列表、遮罩镂空、提示面板与上一步/下一步/跳过/完成。",
+      "docUrl": "/components/tour/",
+      "props": [
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示，支持 v-model"
+        },
+        {
+          "name": "steps",
+          "required": false,
+          "type": "TourStep[]",
+          "description": "步骤列表"
+        },
+        {
+          "name": "current",
+          "required": false,
+          "type": "number",
+          "description": "当前步骤索引，支持 v-model:current"
+        },
+        {
+          "name": "isMask",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示遮罩"
+        },
+        {
+          "name": "maskColor",
+          "required": false,
+          "type": "string",
+          "description": "遮罩颜色（用于高亮镂空阴影）"
+        },
+        {
+          "name": "offset",
+          "required": false,
+          "type": "number",
+          "description": "面板与高亮间距"
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "number",
+          "description": "高亮区内边距"
+        },
+        {
+          "name": "borderRadius",
+          "required": false,
+          "type": "number",
+          "description": "高亮圆角"
+        },
+        {
+          "name": "prevText",
+          "required": false,
+          "type": "string",
+          "description": "上一步文案"
+        },
+        {
+          "name": "nextText",
+          "required": false,
+          "type": "string",
+          "description": "下一步文案"
+        },
+        {
+          "name": "skipText",
+          "required": false,
+          "type": "string",
+          "description": "跳过文案"
+        },
+        {
+          "name": "finishText",
+          "required": false,
+          "type": "string",
+          "description": "完成文案"
+        },
+        {
+          "name": "isClickMaskNext",
+          "required": false,
+          "type": "boolean",
+          "description": "点击遮罩是否进入下一步"
+        },
+        {
+          "name": "isShowButtons",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示操作按钮"
+        },
+        {
+          "name": "zIndex",
+          "required": false,
+          "type": "number",
+          "description": "层级"
+        },
+        {
+          "name": "customClass",
+          "required": false,
+          "type": "string",
+          "description": "自定义 class"
+        }
+      ],
+      "emits": [],
+      "slots": ["content"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-tour v-model=\"show\" :steps=\"[{ element: '#step1', content: '第一步说明' }]\" />"
+        },
+        {
+          "title": "点击遮罩下一步",
+          "code": "<see-tour v-model=\"show\" :steps=\"steps\" :is-click-mask-next=\"true\" />"
         }
       ],
       "related": []

@@ -142,6 +142,7 @@ const list = [
       { en: 'BackTop', zh: '返回顶部', url: '/pages/seeBackTop/index' },
       { en: 'Fab', zh: '悬浮按钮', url: '/pages/seeFab/index' },
       { en: 'Sidebar', zh: '侧边导航', url: '/pages/seeSidebar/index' },
+      { en: 'Tour', zh: '漫游式引导', url: '/pages/seeTour/index' },
       { en: 'TreeSelect', zh: '分类选择', url: '/pages/seeTreeSelect/index' },
       { en: 'ShareSheet', zh: '分享面板', url: '/pages/seeShareSheet/index' },
       { en: 'Signature', zh: '签名板', url: '/pages/seeSignature/index' },

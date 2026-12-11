@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（110 个）
+## 组件清单（111 个）
 
 ### 基础组件
 
@@ -133,6 +133,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-tab-pane>` — 标签页面板,作为 see-tabs 的子组件,通过 name 关联标签,支持标题、图标、徽标、红点、禁用与可关闭 例：`<template>`
 - `<see-tabbar>` — 底部导航栏,通过 tabs 数组配置标签,支持徽标/红点、中央凸起按钮、毛玻璃、路由模式与底部安全区适配 例：`<template>`
 - `<see-tabs>` — 标签页容器,内嵌 see-tab-pane 子组件,支持 line/card/button 样式、滑动切换、吸顶、滚动标签栏、懒加载与徽标 例：`<template>`
+- `<see-tour>` — 分步高亮引导，帮助用户了解页面功能。支持步骤列表、遮罩镂空、提示面板与上一步/下一步/跳过/完成。 例：`<see-tour v-model="show" :steps="[{ element: '#step1', content: '第一步说明' }]" />`
 - `<see-tree>` — 树形控件,展示层级数据,支持单选/多选/级联勾选、手风琴、连接线、搜索过滤、懒加载与虚拟滚动 例：`<template>`
 - `<see-tree-select>` — 左侧导航 + 右侧选项的分类选择器，支持单选/多选、徽标与禁用，适合电商类目筛选。 例：`<see-tree-select v-model="activeId" v-model:main-active-index="mainIndex" :items="items" />`
 
