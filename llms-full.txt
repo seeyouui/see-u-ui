@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 95 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 96 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -2082,6 +2082,35 @@ show()
     <view style="padding: 20rpx;">{{ index }} - {{ item.title }}</view>
   </template>
 </see-list>
+```
+
+### RollingText 翻滚文本 `<see-rolling-text>`
+
+数字/字符翻滚动画组件，适合金额跳动、统计展示与抽奖结果等场景，支持方向、停止顺序与手动 start()。
+文档: https://www.seeuui.cn/components/rolling-text/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| text | `string \| number` | 否 | '' | 目标文案（数字或字符串，按字符翻滚） |
+| startText | `string \| number` | 否 | '' | 起始文案（长度不足时左侧补齐） |
+| duration | `number` | 否 | 1000 | 翻滚总时长（毫秒） |
+| direction | `'up' \| 'down'` | 否 | 'up' | 翻滚方向 |
+| stopOrder | `'ltr' \| 'rtl'` | 否 | 'ltr' | 各列停止顺序 |
+| height | `number` | 否 | 40 | 单列高度（rpx） |
+| autoStart | `boolean` | 否 | true | 自动开始 |
+| color | `string` | 否 | '' | 文字颜色 |
+| fontSize | `number` | 否 | 40 | 字号（rpx） |
+| fontWeight | `number \| string` | 否 | 600 | 字重 |
+
+**示例**
+
+```html
+<see-rolling-text :text="1234" :start-text="0" />
+```
+```html
+<see-rolling-text text="8888" start-text="0000" direction="down" stop-order="rtl" />
 ```
 
 ### Table 表格 `<see-table>`

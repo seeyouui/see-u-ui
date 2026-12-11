@@ -379,6 +379,12 @@
       }
     },
     {
+      "path": "pages/seeRollingText/index",
+      "style": {
+        "navigationBarTitleText": "RollingText 翻滚文本"
+      }
+    },
+    {
       "path": "pages/seeCountDown/index",
       "style": {
         "navigationBarTitleText": "CountDown 倒计时"
