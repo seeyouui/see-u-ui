@@ -1,5 +1,7 @@
 ## 未发布
 
+- test(mp): Anchor / Empty MP suites (round 111)
+
 - fix(empty): render image prop; wire 15 entry-missing components into install/index (round 110)
 - docs(demo): enrich Empty / Link / Box demos (round 110)
 
