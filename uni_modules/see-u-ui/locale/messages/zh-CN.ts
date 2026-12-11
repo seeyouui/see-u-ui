@@ -100,6 +100,7 @@ import rollingText from './rollingText'
 import barrage from './barrage'
 import countTo from './countTo'
 import list from './list'
+import loadMore from './loadMore'
 import virtualList from './virtualList'
 import popup from './popup'
 import toast from './toast'
@@ -216,6 +217,7 @@ const zhCN = {
   ...barrage['zh-CN'],
   ...countTo['zh-CN'],
   ...list['zh-CN'],
+  ...loadMore['zh-CN'],
   ...virtualList['zh-CN'],
   ...popup['zh-CN'],
   ...toast['zh-CN'],

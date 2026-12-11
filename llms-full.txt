@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 115 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 116 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -2275,6 +2275,47 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
     <view style="padding: 20rpx;">{{ index }} - {{ item.title }}</view>
   </template>
 </see-list>
+```
+
+### LoadMore 加载更多 `<see-load-more>`
+
+列表底部加载状态条，支持 more / loading / finished / error 四态、自定义文案与分割线，适合搭配自定义滚动列表使用。
+文档: https://www.seeuui.cn/components/load-more/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| status | `'more' \| 'loading' \| 'finished' \| 'error'` | 否 | 'more' | 当前状态：more 点击加载 / loading 加载中 / finished 没有更多 / error 失败可重试 |
+| moreText | `string` | 否 | '' | 「加载更多」文案（空则走 i18n） |
+| loadingText | `string` | 否 | '' | 「加载中」文案（空则走 i18n） |
+| finishedText | `string` | 否 | '' | 「没有更多」文案（空则走 i18n） |
+| errorText | `string` | 否 | '' | 「加载失败」文案（空则走 i18n） |
+| color | `string` | 否 | 'var(--see-tips-color, #909399)' | 文字颜色 |
+| fontSize | `string` | 否 | '24rpx' | 字号 |
+| iconSize | `string` | 否 | '32rpx' | 加载图标尺寸 |
+| loadingIconType | `LoadingIconType` | 否 | 'spinner' | 加载图标类型 |
+| isShowIcon | `boolean` | 否 | true | 加载中是否显示图标 |
+| isDot | `boolean` | 否 | false | 完成态是否显示点状装饰 |
+| isLine | `boolean` | 否 | false | 是否显示左右分割线 |
+| height | `string` | 否 | '80rpx' | 内容区高度 |
+| marginTop | `string` | 否 | '0' | 上边距 |
+| marginBottom | `string` | 否 | '0' | 下边距 |
+| isClickable | `boolean` | 否 | true | more / error 态是否可点击触发加载 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（空则按状态自动生成） |
+
+**Slots**: `icon`, `default`
+
+**示例**
+
+```html
+<see-load-more :status="status" @on-load="onLoad" />
+```
+```html
+<see-load-more status="finished" is-line />
+```
+```html
+<see-load-more status="error" @on-load="onRetry" />
 ```
 
 ### RollingText 翻滚文本 `<see-rolling-text>`

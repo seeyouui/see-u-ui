@@ -106,6 +106,7 @@ const list = [
     titleKey: 'home.section.data',
     componentsList: [
       { en: 'List', zh: '列表', url: '/pages/seeList/index' },
+      { en: 'LoadMore', zh: '加载更多', url: '/pages/seeLoadMore/index' },
       { en: 'VirtualList', zh: '虚拟列表', url: '/pages/seeVirtualList/index' },
       { en: 'LineProgress', zh: '线形进度条', url: '/pages/seeLineProgress/index' },
       { en: 'CircleProgress', zh: '环形进度条', url: '/pages/seeCircleProgress/index' },

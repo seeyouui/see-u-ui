@@ -526,6 +526,13 @@
       }
     },
     {
+      "path": "pages/seeLoadMore/index",
+      "style": {
+        "navigationBarTitleText": "LoadMore 加载更多",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeVirtualList/index",
       "style": {
         "navigationBarTitleText": "VirtualList 虚拟列表"

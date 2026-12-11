@@ -6103,6 +6103,175 @@
           ]
         },
         {
+          "name": "see-load-more",
+          "description": "列表底部加载状态条，支持 more / loading / finished / error 四态、自定义文案与分割线，适合搭配自定义滚动列表使用。",
+          "doc-url": "https://www.seeuui.cn/components/load-more/",
+          "attributes": [
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'more' | 'loading' | 'finished' | 'error'"
+              },
+              "description": "当前状态：more 点击加载 / loading 加载中 / finished 没有更多 / error 失败可重试",
+              "default": "'more'"
+            },
+            {
+              "name": "moreText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "「加载更多」文案（空则走 i18n）",
+              "default": "''"
+            },
+            {
+              "name": "loadingText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "「加载中」文案（空则走 i18n）",
+              "default": "''"
+            },
+            {
+              "name": "finishedText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "「没有更多」文案（空则走 i18n）",
+              "default": "''"
+            },
+            {
+              "name": "errorText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "「加载失败」文案（空则走 i18n）",
+              "default": "''"
+            },
+            {
+              "name": "color",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "文字颜色",
+              "default": "'var(--see-tips-color, #909399)'"
+            },
+            {
+              "name": "fontSize",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "字号",
+              "default": "'24rpx'"
+            },
+            {
+              "name": "iconSize",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "加载图标尺寸",
+              "default": "'32rpx'"
+            },
+            {
+              "name": "loadingIconType",
+              "value": {
+                "kind": "expression",
+                "type": "LoadingIconType"
+              },
+              "description": "加载图标类型",
+              "default": "'spinner'"
+            },
+            {
+              "name": "isShowIcon",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "加载中是否显示图标",
+              "default": "true"
+            },
+            {
+              "name": "isDot",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "完成态是否显示点状装饰",
+              "default": "false"
+            },
+            {
+              "name": "isLine",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示左右分割线",
+              "default": "false"
+            },
+            {
+              "name": "height",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "内容区高度",
+              "default": "'80rpx'"
+            },
+            {
+              "name": "marginTop",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "上边距",
+              "default": "'0'"
+            },
+            {
+              "name": "marginBottom",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "下边距",
+              "default": "'0'"
+            },
+            {
+              "name": "isClickable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "more / error 态是否可点击触发加载",
+              "default": "true"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（空则按状态自动生成）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "icon"
+            },
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-loading-icon",
           "description": "加载动画图标，支持 spinner / circular / dots / pulse 四种类型，可自定义尺寸、颜色和动画速度。",
           "doc-url": "https://www.seeuui.cn/components/loading-icon/",
