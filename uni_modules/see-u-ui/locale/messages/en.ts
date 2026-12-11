@@ -9,6 +9,7 @@ import calendar from './calendar'
 import picker from './picker'
 import upload from './upload'
 import imgCropper from './imgCropper'
+import result from './result'
 import pagination from './pagination'
 import table from './table'
 import empty from './empty'
@@ -200,6 +201,7 @@ const en = {
   ...sortButton.en,
   ...curtain.en,
   ...imgCropper.en,
+  ...result.en,
   ...avatarGroup.en,
   ...lineProgress.en,
   ...circleProgress.en,
