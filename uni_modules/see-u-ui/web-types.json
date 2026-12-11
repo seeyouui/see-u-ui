@@ -2785,6 +2785,87 @@
           ]
         },
         {
+          "name": "see-color-picker",
+          "description": "HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设色板，输出 hex，适合主题色、标注色与设计工具场景。",
+          "doc-url": "https://www.seeuui.cn/components/color-picker/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "当前颜色（hex，如 #3c9cff 或 #3c9cffaa）",
+              "default": "'#3c9cff'"
+            },
+            {
+              "name": "isShowHue",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示色相条",
+              "default": "true"
+            },
+            {
+              "name": "isShowAlpha",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示 Alpha",
+              "default": "false"
+            },
+            {
+              "name": "swatches",
+              "value": {
+                "kind": "expression",
+                "type": "string[]"
+              },
+              "description": "预设色板",
+              "default": "[]"
+            },
+            {
+              "name": "width",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "面板宽度",
+              "default": "'100%'"
+            },
+            {
+              "name": "panelHeight",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "饱和度/明度面板高度",
+              "default": "160"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "'颜色选择器'"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-config",
           "description": "全局配置注入组件，作为应用根容器提供主题（明暗）、主题色 CSS 变量与全局骨架屏能力，内容通过默认插槽渲染",
           "doc-url": "https://www.seeuui.cn/components/config/",

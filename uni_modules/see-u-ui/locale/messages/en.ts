@@ -13,6 +13,7 @@ import result from './result'
 import timeline from './timeline'
 import qrcode from './qrcode'
 import safeArea from './safeArea'
+import colorPicker from './colorPicker'
 import pagination from './pagination'
 import table from './table'
 import empty from './empty'
@@ -208,6 +209,7 @@ const en = {
   ...timeline.en,
   ...qrcode.en,
   ...safeArea.en,
+  ...colorPicker.en,
   ...avatarGroup.en,
   ...lineProgress.en,
   ...circleProgress.en,

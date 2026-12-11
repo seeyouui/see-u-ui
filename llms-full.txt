@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 126 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 127 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -781,6 +781,33 @@
 ```
 ```html
 <see-code v-model="code" :length="6" is-mask type="line" />
+```
+
+### ColorPicker 颜色选择器 `<see-color-picker>`
+
+HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设色板，输出 hex，适合主题色、标注色与设计工具场景。
+文档: https://www.seeuui.cn/components/color-picker/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string` | 否 | '#3c9cff' | 当前颜色（hex，如 #3c9cff 或 #3c9cffaa） |
+| isShowHue | `boolean` | 否 | true | 是否显示色相条 |
+| isShowAlpha | `boolean` | 否 | false | 是否显示 Alpha |
+| swatches | `string[]` | 否 | [] | 预设色板 |
+| width | `string \| number` | 否 | '100%' | 面板宽度 |
+| panelHeight | `number \| string` | 否 | 160 | 饱和度/明度面板高度 |
+| isDisabled | `boolean` | 否 | false | 是否禁用 |
+| ariaLabel | `string` | 否 | '颜色选择器' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-color-picker v-model="color" />
+```
+```html
+<see-color-picker v-model="color" :swatches="['#ee0a24', '#07c160', '#3c9cff']" />
 ```
 
 ### DatetimePicker 日期选择器 `<see-datetime-picker>`

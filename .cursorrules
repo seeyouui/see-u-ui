@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（126 个）
+## 组件清单（127 个）
 
 ### 基础组件
 - `<see-album>` — 图片宫格相册，支持单图/多图布局、最大展示数与 +N 角标，点击可联动 ImagePreview 全屏预览。  例：`<see-album :urls="urls" />`
@@ -48,6 +48,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-checkbox>` — 复选框,可单独使用绑定布尔值,也可置于 see-checkbox-group 内多选,支持半选、边框、选中色与尺寸  例：`<see-checkbox v-model="checked">同意协议</see-checkbox>`
 - `<see-checkbox-group>` — 复选框组容器,统一管理内部 see-checkbox 的多选状态,v-model 绑定数组,支持最多/最少可选数量、整组禁用与行内排列  例：`<see-checkbox-group v-model="list" @on-change="handleChange">`
 - `<see-code>` — 验证码/短密码输入框,固定格数分格显示,支持 box/line/bottom 样式、遮罩圆点、数字或文本键盘及输入完成回调  例：`<see-code v-model="code" :length="4" @on-complete="handleComplete" />`
+- `<see-color-picker>` — HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设色板，输出 hex，适合主题色、标注色与设计工具场景。  例：`<see-color-picker v-model="color" />`
 - `<see-datetime-picker>` — 日期时间选择器,滚轮选择,支持 date/time/datetime/year-month/month-day 类型,可限定最小最大日期时间与秒显示  例：`<see-datetime-picker v-model="value" type="date" @on-confirm="handleConfirm" />`
 - `<see-form>` — 表单容器,通过 model 绑定数据、rules 定义校验规则,统一管理内部 see-form-item 的标签位置、尺寸、禁用与整体校验/重置  例：`<see-form :model="formData" :rules="rules" ref="formRef">`
 - `<see-form-item>` — 表单项,配合 see-form 使用,通过 field 关联字段,提供标签、必填星号、校验错误提示,支持覆盖标签宽度/位置与自定义规则  例：`<see-form-item label="用户名" field="username">`
