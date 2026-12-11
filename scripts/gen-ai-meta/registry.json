@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T12:20:01.918Z",
-  "total": 89,
-  "withMeta": 89,
+  "generatedAt": "2026-12-11T12:27:19.310Z",
+  "total": 90,
+  "withMeta": 90,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -6458,6 +6458,74 @@
         {
           "title": "徽标与禁用",
           "code": "<see-sidebar v-model=\"active\" :items=\"[\n  { title: '热门', badge: 5 },\n  { title: '新品', dot: true },\n  { title: '下架', isDisabled: true }\n]\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeSignature",
+      "tag": "see-signature",
+      "title": "签名板",
+      "titleEn": "Signature",
+      "category": "表单组件",
+      "description": "手写签名板。支持笔触颜色/宽度、清空与导出图片，适用于合同签署、确认回执等场景。",
+      "docUrl": "/components/signature/",
+      "props": [
+        {
+          "name": "width",
+          "required": false,
+          "type": "string",
+          "description": "画布宽度（CSS 长度） @default '100%'"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "string",
+          "description": "画布高度（CSS 长度） @default '400rpx'"
+        },
+        {
+          "name": "penColor",
+          "required": false,
+          "type": "string",
+          "description": "笔触颜色 @default 'var(--see-text-color, #323233)'"
+        },
+        {
+          "name": "penWidth",
+          "required": false,
+          "type": "number",
+          "description": "笔触宽度（px） @default 3"
+        },
+        {
+          "name": "backgroundColor",
+          "required": false,
+          "type": "string",
+          "description": "背景色 @default '#ffffff'"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用 @default false"
+        },
+        {
+          "name": "exportType",
+          "required": false,
+          "type": "'png' | 'jpg'",
+          "description": "导出图片类型 @default 'png'"
+        },
+        {
+          "name": "placeholder",
+          "required": false,
+          "type": "string",
+          "description": "提示文案（空板时） @default ''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-signature ref=\"signRef\" placeholder=\"请在此签名\" @on-change=\"onChange\" />\n<see-button title=\"清空\" @click=\"signRef?.clear()\" />"
         }
       ],
       "related": []

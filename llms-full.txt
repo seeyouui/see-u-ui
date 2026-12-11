@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 89 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 90 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -1066,6 +1066,31 @@
 ```
 ```html
 <see-select v-model="list" :options="options" is-multiple is-filterable is-clearable />
+```
+
+### Signature 签名板 `<see-signature>`
+
+手写签名板。支持笔触颜色/宽度、清空与导出图片，适用于合同签署、确认回执等场景。
+文档: https://www.seeuui.cn/components/signature/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| width | `string` | 否 | 画布宽度（CSS 长度） @default '100%' |
+| height | `string` | 否 | 画布高度（CSS 长度） @default '400rpx' |
+| penColor | `string` | 否 | 笔触颜色 @default 'var(--see-text-color, #323233)' |
+| penWidth | `number` | 否 | 笔触宽度（px） @default 3 |
+| backgroundColor | `string` | 否 | 背景色 @default '#ffffff' |
+| isDisabled | `boolean` | 否 | 是否禁用 @default false |
+| exportType | `'png' \| 'jpg'` | 否 | 导出图片类型 @default 'png' |
+| placeholder | `string` | 否 | 提示文案（空板时） @default '' |
+
+**示例**
+
+```html
+<see-signature ref="signRef" placeholder="请在此签名" @on-change="onChange" />
+<see-button title="清空" @click="signRef?.clear()" />
 ```
 
 ### Slider 滑动选择器 `<see-slider>`

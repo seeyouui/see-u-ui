@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Signature 签名板：笔触颜色/宽度、清空与导出
+
 > > - <Badge type="tip" text="新增" /> 新增 ShareSheet 分享面板：宫格渠道、一维/多行选项、取消按钮（基于 Popup）
 
 > > - <Badge type="tip" text="新增" /> 新增 Sidebar 侧边导航：徽标/红点、禁用项、选中指示条与自定义宽度/颜色
