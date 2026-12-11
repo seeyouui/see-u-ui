@@ -2836,6 +2836,103 @@
           ]
         },
         {
+          "name": "see-coupon-list",
+          "description": "优惠券列表。可用/不可用分组切换、选中、空状态，内嵌 SeeCoupon 卡片，适用于结算页选券。",
+          "doc-url": "https://www.seeuui.cn/components/coupon-list/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "当前选中优惠券 id（v-model）",
+              "default": "''"
+            },
+            {
+              "name": "coupons",
+              "value": {
+                "kind": "expression",
+                "type": "CouponListItem[]"
+              },
+              "description": "可用优惠券列表",
+              "default": "[]"
+            },
+            {
+              "name": "disabledCoupons",
+              "value": {
+                "kind": "expression",
+                "type": "CouponListItem[]"
+              },
+              "description": "不可用优惠券列表",
+              "default": "[]"
+            },
+            {
+              "name": "enabledTitle",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "可用 tab 文案",
+              "default": "'可使用'"
+            },
+            {
+              "name": "disabledTitle",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "不可用 tab 文案",
+              "default": "'不可用'"
+            },
+            {
+              "name": "isShowCount",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示数量角标",
+              "default": "true"
+            },
+            {
+              "name": "isSwitchable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否可切换选中（点击可用券）",
+              "default": "true"
+            },
+            {
+              "name": "emptyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "空状态文案",
+              "default": "'暂无优惠券'"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "empty"
+            },
+            {
+              "name": "disabled-empty"
+            }
+          ]
+        },
+        {
           "name": "see-datetime-picker",
           "description": "日期时间选择器,滚轮选择,支持 date/time/datetime/year-month/month-day 类型,可限定最小最大日期时间与秒显示",
           "doc-url": "https://www.seeuui.cn/components/datetime-picker/",

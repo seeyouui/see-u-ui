@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T13:37:41.151Z",
-  "total": 99,
-  "withMeta": 99,
+  "generatedAt": "2026-12-11T13:42:27.754Z",
+  "total": 100,
+  "withMeta": 100,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -2613,6 +2613,89 @@
         {
           "title": "折扣券与状态",
           "code": "<see-coupon discountText=\"8.5折\" title=\"会员折扣券\" type=\"warning\" status=\"received\" tag=\"限量\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeCouponList",
+      "tag": "see-coupon-list",
+      "title": "优惠券列表",
+      "titleEn": "CouponList",
+      "category": "业务组件",
+      "description": "优惠券列表。可用/不可用分组切换、选中、空状态，内嵌 SeeCoupon 卡片，适用于结算页选券。",
+      "docUrl": "/components/coupon-list/",
+      "props": [
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "string | number",
+          "description": "当前选中优惠券 id（v-model）",
+          "default": "''"
+        },
+        {
+          "name": "coupons",
+          "required": false,
+          "type": "CouponListItem[]",
+          "description": "可用优惠券列表",
+          "default": "[]"
+        },
+        {
+          "name": "disabledCoupons",
+          "required": false,
+          "type": "CouponListItem[]",
+          "description": "不可用优惠券列表",
+          "default": "[]"
+        },
+        {
+          "name": "enabledTitle",
+          "required": false,
+          "type": "string",
+          "description": "可用 tab 文案",
+          "default": "'可使用'"
+        },
+        {
+          "name": "disabledTitle",
+          "required": false,
+          "type": "string",
+          "description": "不可用 tab 文案",
+          "default": "'不可用'"
+        },
+        {
+          "name": "isShowCount",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示数量角标",
+          "default": "true"
+        },
+        {
+          "name": "isSwitchable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否可切换选中（点击可用券）",
+          "default": "true"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string",
+          "description": "空状态文案",
+          "default": "'暂无优惠券'"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": ["empty", "disabled-empty"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-coupon-list v-model=\"chosenId\" :coupons=\"coupons\" :disabled-coupons=\"disabledCoupons\" @on-change=\"onChange\" />"
         }
       ],
       "related": []

@@ -163,6 +163,7 @@ const list = [
     componentsList: [
       { en: 'Watermark', zh: '水印', url: '/pages/seeWatermark/index' },
       { en: 'Coupon', zh: '优惠券', url: '/pages/seeCoupon/index' },
+      { en: 'CouponList', zh: '优惠券列表', url: '/pages/seeCouponList/index' },
       { en: 'ScratchCard', zh: '刮刮卡', url: '/pages/seeScratchCard/index' },
       { en: 'SubmitBar', zh: '提交订单栏', url: '/pages/seeSubmitBar/index' },
       { en: 'GoodsAction', zh: '商品导航', url: '/pages/seeGoodsAction/index' },

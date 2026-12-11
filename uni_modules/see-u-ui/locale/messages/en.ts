@@ -79,6 +79,7 @@ import goodsAction from './goodsAction'
 import addressList from './addressList'
 import contactCard from './contactCard'
 import contactList from './contactList'
+import couponList from './couponList'
 import area from './area'
 import rollingText from './rollingText'
 import barrage from './barrage'
@@ -179,6 +180,7 @@ const en = {
   ...addressList.en,
   ...contactCard.en,
   ...contactList.en,
+  ...couponList.en,
   ...area.en,
   ...rollingText.en,
   ...barrage.en,
