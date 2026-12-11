@@ -19,7 +19,11 @@ const zhCN = {
   'link.demo.poemLine3': '举头望明月，',
   'link.demo.poemLine4': '低头思故乡。',
   'link.demo.starRequest': '来都来了, 给我点个Star吗？',
-  'link.demo.customLineColor': '自定义下划线颜色'
+  'link.demo.customLineColor': '自定义下划线颜色',
+  'link.demo.protocols': '协议跳转',
+  'link.demo.size': '字号',
+  'link.demo.tel': '拨打电话',
+  'link.demo.mail': '发送邮件'
 }
 
 const en = {
@@ -40,7 +44,11 @@ const en = {
   'link.demo.poemLine3': 'Looking up, I find the moon bright;',
   'link.demo.poemLine4': "Bowing, in homesickness I'm drowned.",
   'link.demo.starRequest': "While you're here, how about a Star?",
-  'link.demo.customLineColor': 'Custom Underline Color'
+  'link.demo.customLineColor': 'Custom Underline Color',
+  'link.demo.protocols': 'Protocol Links',
+  'link.demo.size': 'Font Size',
+  'link.demo.tel': 'Call Phone',
+  'link.demo.mail': 'Send Email'
 }
 
 export default { 'zh-CN': zhCN, en }

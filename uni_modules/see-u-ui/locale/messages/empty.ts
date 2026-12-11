@@ -26,7 +26,10 @@ export default {
     'empty.demo.goingHome': '返回首页',
     'empty.demo.customTitle': '购物车是空的',
     'empty.demo.customDesc': '快去挑选心仪的商品吧',
-    'empty.demo.shop': '去逛逛'
+    'empty.demo.shop': '去逛逛',
+    'empty.demo.image': '7. 自定义图片',
+    'empty.demo.imageSize': '8. 图片尺寸',
+    'empty.demo.slot': '9. 自定义插槽'
   },
   en: {
     'empty.default': 'No Data',
@@ -52,6 +55,9 @@ export default {
     'empty.demo.goingHome': 'Going Home',
     'empty.demo.customTitle': 'Your cart is empty',
     'empty.demo.customDesc': 'Go find something you love',
-    'empty.demo.shop': 'Shop Now'
+    'empty.demo.shop': 'Shop Now',
+    'empty.demo.image': '7. Custom Image',
+    'empty.demo.imageSize': '8. Image Size',
+    'empty.demo.slot': '9. Custom Slots'
   }
 }

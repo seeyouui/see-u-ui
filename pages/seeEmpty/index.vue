@@ -1,49 +1,81 @@
 <template>
-  <view class="demo-empty">
-    <!-- 1. 默认类型 -->
-    <view class="demo-section">
-      <text class="demo-section__title">{{ t('empty.demo.default') }}</text>
-      <see-empty type="default" />
-    </view>
+  <see-config>
+    <view class="demo-empty">
+      <!-- 1. 默认类型 -->
+      <view class="demo-section">
+        <text class="demo-section__title">{{ t('empty.demo.default') }}</text>
+        <see-empty type="default" />
+      </view>
 
-    <!-- 2. 搜索无结果 -->
-    <view class="demo-section">
-      <text class="demo-section__title">{{ t('empty.demo.search') }}</text>
-      <see-empty type="search" />
-    </view>
+      <!-- 2. 搜索无结果 -->
+      <view class="demo-section">
+        <text class="demo-section__title">{{ t('empty.demo.search') }}</text>
+        <see-empty type="search" />
+      </view>
 
-    <!-- 3. 网络异常 -->
-    <view class="demo-section">
-      <text class="demo-section__title">{{ t('empty.demo.network') }}</text>
-      <see-empty type="network" :is-show-action="true" :action-text="t('empty.demo.retry')" @on-action="onRetry" />
-    </view>
+      <!-- 3. 网络异常 -->
+      <view class="demo-section">
+        <text class="demo-section__title">{{ t('empty.demo.network') }}</text>
+        <see-empty type="network" :is-show-action="true" :action-text="t('empty.demo.retry')" @on-action="onRetry" />
+      </view>
 
-    <!-- 4. 页面出错 -->
-    <view class="demo-section">
-      <text class="demo-section__title">{{ t('empty.demo.error') }}</text>
-      <see-empty type="error" :is-show-action="true" :action-text="t('empty.demo.refresh')" @on-action="onRefresh" />
-    </view>
+      <!-- 4. 页面出错 -->
+      <view class="demo-section">
+        <text class="demo-section__title">{{ t('empty.demo.error') }}</text>
+        <see-empty type="error" :is-show-action="true" :action-text="t('empty.demo.refresh')" @on-action="onRefresh" />
+      </view>
 
-    <!-- 5. 404 -->
-    <view class="demo-section">
-      <text class="demo-section__title">{{ t('empty.demo.notFound') }}</text>
-      <see-empty type="404" :is-show-action="true" :action-text="t('empty.demo.goHome')" @on-action="onGoHome" />
-    </view>
+      <!-- 5. 404 -->
+      <view class="demo-section">
+        <text class="demo-section__title">{{ t('empty.demo.notFound') }}</text>
+        <see-empty type="404" :is-show-action="true" :action-text="t('empty.demo.goHome')" @on-action="onGoHome" />
+      </view>
 
-    <!-- 6. 自定义标题和描述 -->
-    <view class="demo-section">
-      <text class="demo-section__title">{{ t('empty.demo.custom') }}</text>
-      <see-empty
-        :title="t('empty.demo.customTitle')"
-        :description="t('empty.demo.customDesc')"
-        :is-show-action="true"
-        :action-text="t('empty.demo.shop')"
-      />
-    </view>
+      <!-- 6. 自定义标题和描述 -->
+      <view class="demo-section">
+        <text class="demo-section__title">{{ t('empty.demo.custom') }}</text>
+        <see-empty
+          :title="t('empty.demo.customTitle')"
+          :description="t('empty.demo.customDesc')"
+          :is-show-action="true"
+          :action-text="t('empty.demo.shop')"
+        />
+      </view>
 
-    <!-- 底部占位 -->
-    <view style="height: 100rpx" />
-  </view>
+      <!-- 7. 自定义图片 -->
+      <view class="demo-section">
+        <text class="demo-section__title">{{ t('empty.demo.image') }}</text>
+        <see-empty
+          type="custom"
+          image="https://www.seeuui.cn/logo.png"
+          :title="t('empty.demo.customTitle')"
+          :description="t('empty.demo.customDesc')"
+        />
+      </view>
+
+      <!-- 8. 图片尺寸 -->
+      <view class="demo-section">
+        <text class="demo-section__title">{{ t('empty.demo.imageSize') }}</text>
+        <see-empty type="search" image-size="160rpx" />
+      </view>
+
+      <!-- 9. 插槽 -->
+      <view class="demo-section">
+        <text class="demo-section__title">{{ t('empty.demo.slot') }}</text>
+        <see-empty type="custom" :title="t('empty.demo.customTitle')" :is-show-action="true" action-text="OK">
+          <template #image>
+            <text style="font-size: 80rpx">🛒</text>
+          </template>
+          <template #action>
+            <text class="see-empty__action-text">{{ t('empty.demo.shop') }}</text>
+          </template>
+        </see-empty>
+      </view>
+
+      <!-- 底部占位 -->
+      <view style="height: 100rpx" />
+    </view>
+  </see-config>
 </template>
 
 <script lang="ts" setup>

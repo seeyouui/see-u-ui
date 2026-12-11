@@ -39,6 +39,13 @@
         <text>{{ t('box.demo.row3') }}</text>
       </see-box>
     </view>
+
+    <text class="title">{{ t('box.demo.border') }}</text>
+    <view class="demo-content">
+      <see-box padding="24rpx" radius="12rpx" border="2rpx solid" border-color="var(--see-primary)" bg-color="var(--see-bg-color-secondary, #fff)">
+        <text>{{ t('box.demo.borderBox') }}</text>
+      </see-box>
+    </view>
   </see-config>
 </template>
 
@@ -54,6 +61,11 @@ useNavbarI18n('navbar.seeBox')
   padding: 20rpx 30rpx;
   font-size: 28rpx;
   color: var(--see-tips-color);
+}
+see-config {
+  display: block;
+  min-height: 100vh;
+  background: var(--see-bg-color);
 }
 .demo-content {
   padding: 0 30rpx 30rpx;

@@ -78,7 +78,10 @@ describe('SeeEmpty', () => {
     const wrapper = mount(SeeEmpty, {
       props: { image: 'https://example.com/empty.png' }
     })
-    expect(wrapper.find('.see-empty__image').exists()).toBe(true)
+    const img = wrapper.find('.see-empty__img')
+    expect(img.exists()).toBe(true)
+    expect(img.attributes('src')).toBe('https://example.com/empty.png')
+    expect(wrapper.find('.see-empty__icon').exists()).toBe(false)
   })
 
   it('自定义图片尺寸', () => {
