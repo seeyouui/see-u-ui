@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T12:27:19.310Z",
-  "total": 90,
-  "withMeta": 90,
+  "generatedAt": "2026-12-11T12:33:46.201Z",
+  "total": 91,
+  "withMeta": 91,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -5556,6 +5556,96 @@
         {
           "title": "居中带关闭按钮",
           "code": "<see-popup v-model:show=\"show\" position=\"center\" :is-show-close-btn=\"true\" @on-close=\"onClose\">\n  <view style=\"padding: 40rpx;\">居中内容</view>\n</see-popup>"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeePullRefresh",
+      "tag": "see-pull-refresh",
+      "title": "下拉刷新",
+      "titleEn": "PullRefresh",
+      "category": "反馈组件",
+      "description": "下拉刷新容器。支持自定义文案/插槽、阻尼与触发距离、成功态提示，以及 v-model:refreshing / finish() 控制刷新结束。跨端触摸实现，可配合 scrollTop 在 scroll-view 内使用。",
+      "docUrl": "/components/pull-refresh/",
+      "props": [
+        {
+          "name": "refreshing",
+          "required": false,
+          "type": "boolean",
+          "description": "是否处于刷新中（支持 v-model:refreshing） @default false"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用下拉刷新 @default false"
+        },
+        {
+          "name": "pullingText",
+          "required": false,
+          "type": "string",
+          "description": "下拉过程提示文案 @default '下拉即可刷新'"
+        },
+        {
+          "name": "loosingText",
+          "required": false,
+          "type": "string",
+          "description": "释放即可刷新文案 @default '释放即可刷新'"
+        },
+        {
+          "name": "loadingText",
+          "required": false,
+          "type": "string",
+          "description": "加载中文案 @default '加载中...'"
+        },
+        {
+          "name": "successText",
+          "required": false,
+          "type": "string",
+          "description": "刷新成功文案（空则跳过成功态） @default ''"
+        },
+        {
+          "name": "successDuration",
+          "required": false,
+          "type": "number",
+          "description": "成功提示展示时长（ms） @default 500"
+        },
+        {
+          "name": "pullDistance",
+          "required": false,
+          "type": "number",
+          "description": "触发刷新的下拉距离（px） @default 50"
+        },
+        {
+          "name": "headHeight",
+          "required": false,
+          "type": "number",
+          "description": "头部内容区高度（px） @default 50"
+        },
+        {
+          "name": "damping",
+          "required": false,
+          "type": "number",
+          "description": "下拉阻尼系数（0-1，越小越难拉） @default 0.5"
+        },
+        {
+          "name": "scrollTop",
+          "required": false,
+          "type": "number",
+          "description": "外部滚动位置（px）。大于 0 时禁止下拉；不传则 H5 读窗口滚动，小程序默认视为顶部"
+        }
+      ],
+      "emits": [],
+      "slots": ["pulling", "loosing", "loading", "success", "default"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-pull-refresh v-model:refreshing=\"refreshing\" @on-refresh=\"onRefresh\">\n  <view v-for=\"item in list\" :key=\"item\">{{ item }}</view>\n</see-pull-refresh>"
+        },
+        {
+          "title": "自定义文案",
+          "code": "<see-pull-refresh\n  v-model:refreshing=\"refreshing\"\n  pulling-text=\"用力拉\"\n  loosing-text=\"松手刷新\"\n  loading-text=\"刷新中\"\n  success-text=\"刷新成功\"\n  @on-refresh=\"onRefresh\"\n/>"
         }
       ],
       "related": []

@@ -6203,6 +6203,129 @@
           ]
         },
         {
+          "name": "see-pull-refresh",
+          "description": "下拉刷新容器。支持自定义文案/插槽、阻尼与触发距离、成功态提示，以及 v-model:refreshing / finish() 控制刷新结束。跨端触摸实现，可配合 scrollTop 在 scroll-view 内使用。",
+          "doc-url": "https://www.seeuui.cn/components/pull-refresh/",
+          "attributes": [
+            {
+              "name": "refreshing",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否处于刷新中（支持 v-model:refreshing）",
+              "default": "false"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用下拉刷新",
+              "default": "false"
+            },
+            {
+              "name": "pullingText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "下拉过程提示文案",
+              "default": "'下拉即可刷新'"
+            },
+            {
+              "name": "loosingText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "释放即可刷新文案",
+              "default": "'释放即可刷新'"
+            },
+            {
+              "name": "loadingText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "加载中文案",
+              "default": "'加载中...'"
+            },
+            {
+              "name": "successText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "刷新成功文案（空则跳过成功态）",
+              "default": "''"
+            },
+            {
+              "name": "successDuration",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "成功提示展示时长（ms）",
+              "default": "500"
+            },
+            {
+              "name": "pullDistance",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "触发刷新的下拉距离（px）",
+              "default": "50"
+            },
+            {
+              "name": "headHeight",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "头部内容区高度（px）",
+              "default": "50"
+            },
+            {
+              "name": "damping",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "下拉阻尼系数（0-1，越小越难拉）",
+              "default": "0.5"
+            },
+            {
+              "name": "scrollTop",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "外部滚动位置（px）。大于 0 时禁止下拉；不传则 H5 读窗口滚动，小程序默认视为顶部"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "pulling"
+            },
+            {
+              "name": "loosing"
+            },
+            {
+              "name": "loading"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-radio",
           "description": "单选框,通过 label 指定选项值,通常置于 see-radio-group 内实现单选,支持边框、选中色与尺寸",
           "doc-url": "https://www.seeuui.cn/components/radio/",

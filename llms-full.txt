@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 90 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 91 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -2540,6 +2540,47 @@ notify.show({ message: '自定义通知', type: 'warning', isClosable: true })
 <see-popup v-model:show="show" position="center" :is-show-close-btn="true" @on-close="onClose">
   <view style="padding: 40rpx;">居中内容</view>
 </see-popup>
+```
+
+### PullRefresh 下拉刷新 `<see-pull-refresh>`
+
+下拉刷新容器。支持自定义文案/插槽、阻尼与触发距离、成功态提示，以及 v-model:refreshing / finish() 控制刷新结束。跨端触摸实现，可配合 scrollTop 在 scroll-view 内使用。
+文档: https://www.seeuui.cn/components/pull-refresh/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| refreshing | `boolean` | 否 | 是否处于刷新中（支持 v-model:refreshing） @default false |
+| isDisabled | `boolean` | 否 | 是否禁用下拉刷新 @default false |
+| pullingText | `string` | 否 | 下拉过程提示文案 @default '下拉即可刷新' |
+| loosingText | `string` | 否 | 释放即可刷新文案 @default '释放即可刷新' |
+| loadingText | `string` | 否 | 加载中文案 @default '加载中...' |
+| successText | `string` | 否 | 刷新成功文案（空则跳过成功态） @default '' |
+| successDuration | `number` | 否 | 成功提示展示时长（ms） @default 500 |
+| pullDistance | `number` | 否 | 触发刷新的下拉距离（px） @default 50 |
+| headHeight | `number` | 否 | 头部内容区高度（px） @default 50 |
+| damping | `number` | 否 | 下拉阻尼系数（0-1，越小越难拉） @default 0.5 |
+| scrollTop | `number` | 否 | 外部滚动位置（px）。大于 0 时禁止下拉；不传则 H5 读窗口滚动，小程序默认视为顶部 |
+
+**Slots**: `pulling`, `loosing`, `loading`, `success`, `default`
+
+**示例**
+
+```html
+<see-pull-refresh v-model:refreshing="refreshing" @on-refresh="onRefresh">
+  <view v-for="item in list" :key="item">{{ item }}</view>
+</see-pull-refresh>
+```
+```html
+<see-pull-refresh
+  v-model:refreshing="refreshing"
+  pulling-text="用力拉"
+  loosing-text="松手刷新"
+  loading-text="刷新中"
+  success-text="刷新成功"
+  @on-refresh="onRefresh"
+/>
 ```
 
 ### ShareSheet 分享面板 `<see-share-sheet>`

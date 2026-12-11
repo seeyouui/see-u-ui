@@ -73,6 +73,7 @@ import fab from './fab'
 import sidebar from './sidebar'
 import shareSheet from './shareSheet'
 import signature from './signature'
+import pullRefresh from './pullRefresh'
 import countTo from './countTo'
 import list from './list'
 import virtualList from './virtualList'
@@ -164,6 +165,7 @@ const zhCN = {
   ...sidebar['zh-CN'],
   ...shareSheet['zh-CN'],
   ...signature['zh-CN'],
+  ...pullRefresh['zh-CN'],
   ...countTo['zh-CN'],
   ...list['zh-CN'],
   ...virtualList['zh-CN'],
