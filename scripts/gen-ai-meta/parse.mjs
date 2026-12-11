@@ -54,9 +54,7 @@ function parsePropEntries(body) {
 /** 顺着 import type { Iface } from '../xxx/type' 读兄弟组件 type.ts */
 function resolveImportedIface(vueSrc, ifaceName, dir) {
   if (!dir) return []
-  const impRe = new RegExp(
-    'import\\s+type\\s*\\{[^}]*\\b' + ifaceName + '\\b[^}]*\\}\\s*from\\s*[\'"]([^\'"]+)[\'"]'
-  )
+  const impRe = new RegExp('import\\s+type\\s*\\{[^}]*\\b' + ifaceName + '\\b[^}]*\\}\\s*from\\s*[\'"]([^\'"]+)[\'"]')
   const m = vueSrc.match(impRe)
   if (!m) return []
   let rel = m[1]
@@ -127,7 +125,10 @@ export function parseEmits(vueSrc) {
     const line = raw.trim()
     if (!line) continue
     const inline = line.match(/^\/\*\*\s*(.*?)\s*\*\/$/)
-    if (inline) { pendingDesc = inline[1]; continue }
+    if (inline) {
+      pendingDesc = inline[1]
+      continue
+    }
     if (line.startsWith('/**') || line.startsWith('*')) {
       const mm = line.replace(/^\/\*\*|^\*\/?|\*\/$/g, '').trim()
       if (mm) pendingDesc = mm
@@ -156,7 +157,11 @@ export function parseSlots(vueSrc) {
 }
 
 export function readIfExists(p) {
-  try { return fs.readFileSync(p, 'utf8') } catch { return '' }
+  try {
+    return fs.readFileSync(p, 'utf8')
+  } catch {
+    return ''
+  }
 }
 
 /** 收集 type.ts 里的联合字面量别名：`export type Name = 'a' | 'b'` → { Name: "'a' | 'b'" } */

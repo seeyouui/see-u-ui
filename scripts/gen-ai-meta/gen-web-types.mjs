@@ -87,6 +87,7 @@ if (fs.existsSync(NPM_SRC)) {
   fs.writeFileSync(npmOut, json)
   written.push(npmOut)
 }
+console.log('[gen-web-types] 写入：' + written.join(', '))
 
 // 单值指标取证
 const tags = webTypes.contributions.html.tags
@@ -95,16 +96,5 @@ const evTotal = tags.reduce((n, t) => n + t.events.length, 0)
 const slotTotal = tags.reduce((n, t) => n + t.slots.length, 0)
 fs.writeFileSync(
   path.join(__dirname, '_web-types.txt'),
-  'tags=' +
-    tags.length +
-    ' attrs=' +
-    attrTotal +
-    ' events=' +
-    evTotal +
-    ' slots=' +
-    slotTotal +
-    ' bytes=' +
-    fs.statSync(out).size +
-    ' targets=' +
-    written.length
+  'tags=' + tags.length + ' attrs=' + attrTotal + ' events=' + evTotal + ' slots=' + slotTotal + ' bytes=' + fs.statSync(out).size
 )

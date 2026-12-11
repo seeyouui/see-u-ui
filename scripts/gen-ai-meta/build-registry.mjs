@@ -13,7 +13,10 @@ const OUT_DIR = __dirname
 const pkg = JSON.parse(readIfExists(path.join(ROOT, 'uni_modules/see-u-ui/package.json')) || '{}')
 
 function toPascal(slug) {
-  return slug.split('-').map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join('')
+  return slug
+    .split('-')
+    .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
+    .join('')
 }
 
 async function loadMeta(dir) {
@@ -81,7 +84,17 @@ async function main() {
     components
   }
 
-  fs.writeFileSync(path.join(OUT_DIR, 'registry.json'), JSON.stringify(registry, null, 2))
+  // 确定性输出：内容未变化时沿用旧的 generatedAt，避免每次生成都产生无意义 diff
+  const registryPath = path.join(OUT_DIR, 'registry.json')
+  try {
+    const prev = JSON.parse(fs.readFileSync(registryPath, 'utf8'))
+    const strip = (r) => JSON.stringify({ ...r, generatedAt: undefined })
+    if (strip(prev) === strip(registry)) registry.generatedAt = prev.generatedAt
+  } catch {
+    // 首次生成或旧文件损坏：使用当前时间
+  }
+
+  fs.writeFileSync(registryPath, JSON.stringify(registry, null, 2))
   fs.writeFileSync(path.join(OUT_DIR, 'report.json'), JSON.stringify(report, null, 2))
 
   // 单值指标（绕开显示层，便于校验）
