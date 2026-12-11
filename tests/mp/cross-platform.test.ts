@@ -29,6 +29,11 @@ import SeeStatistic from '../../uni_modules/see-u-ui/components/see-statistic/se
 import SeeBreadcrumb from '../../uni_modules/see-u-ui/components/see-breadcrumb/see-breadcrumb.vue'
 import SeeAnchor from '../../uni_modules/see-u-ui/components/see-anchor/see-anchor.vue'
 import SeeEmpty from '../../uni_modules/see-u-ui/components/see-empty/see-empty.vue'
+import SeeTabs from '../../uni_modules/see-u-ui/components/see-tabs/see-tabs.vue'
+import SeeTabPane from '../../uni_modules/see-u-ui/components/see-tab-pane/see-tab-pane.vue'
+import SeeNavbar from '../../uni_modules/see-u-ui/components/see-navbar/see-navbar.vue'
+import SeeCellGroup from '../../uni_modules/see-u-ui/components/see-cell-group/see-cell-group.vue'
+import SeeCell from '../../uni_modules/see-u-ui/components/see-cell/see-cell.vue'
 import type { SeeTourExpose } from '../../uni_modules/see-u-ui/components/see-tour/type'
 import type { SeeSignatureExpose } from '../../uni_modules/see-u-ui/components/see-signature/type'
 import { useScrollSpy, type UseScrollSpyReturn } from '../../uni_modules/see-u-ui/utils/hooks/useScrollSpy'
@@ -687,6 +692,138 @@ describe('MP-WEIXIN 跨端分支', () => {
       expect(img.exists()).toBe(true)
       expect(img.attributes('src')).toBe('https://www.seeuui.cn/logo.png')
       expect(wrapper.find('.see-empty__icon').exists()).toBe(false)
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeeTabs', () => {
+    const TabsHarness = defineComponent({
+      props: {
+        modelValue: { type: [String, Number], default: 'a' },
+        type: { type: String, default: 'line' }
+      },
+      setup(props) {
+        return () =>
+          h(
+            SeeTabs,
+            {
+              modelValue: props.modelValue,
+              type: props.type as any,
+              'onUpdate:modelValue': () => {}
+            },
+            {
+              default: () => [
+                h(SeeTabPane, { name: 'a', title: '标签一' }, { default: () => '内容A' }),
+                h(SeeTabPane, { name: 'b', title: '标签二' }, { default: () => '内容B' })
+              ]
+            }
+          )
+      }
+    })
+
+    it('MP：可挂载 tablist 与 panes', async () => {
+      const wrapper = mount(TabsHarness)
+      await nextTick()
+      await nextTick()
+      expect(wrapper.find('.see-tabs').exists()).toBe(true)
+      expect(wrapper.find('[role="tablist"]').exists()).toBe(true)
+      expect(wrapper.text()).toContain('标签一')
+      expect(wrapper.text()).toContain('标签二')
+      expect(wrapper.findAll('[role="tab"]').length).toBe(2)
+      wrapper.unmount()
+    })
+
+    it('MP：点击切换触发 onChange / update:modelValue', async () => {
+      const wrapper = mount(SeeTabs, {
+        props: { modelValue: 'a' },
+        slots: {
+          default: () => [
+            h(SeeTabPane, { name: 'a', title: 'A' }, { default: () => 'ca' }),
+            h(SeeTabPane, { name: 'b', title: 'B' }, { default: () => 'cb' })
+          ]
+        }
+      })
+      await nextTick()
+      await nextTick()
+      const tabs = wrapper.findAll('.see-tabs__tab')
+      expect(tabs.length).toBeGreaterThanOrEqual(2)
+      await tabs[1].trigger('tap')
+      expect(wrapper.emitted('onClick')?.[0]).toEqual(['b', 'B'])
+      expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['b'])
+      expect(wrapper.emitted('onChange')?.[0]).toEqual(['b', 'B'])
+      wrapper.unmount()
+    })
+
+    it('MP：card 类型可挂载', async () => {
+      const wrapper = mount(TabsHarness, { props: { type: 'card', modelValue: 'a' } })
+      await nextTick()
+      expect(wrapper.find('.see-tabs').exists()).toBe(true)
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeeNavbar', () => {
+    it('MP：可挂载标题与左侧返回', async () => {
+      const wrapper = mount(SeeNavbar, { props: { title: '详情', isFixed: false } })
+      await nextTick()
+      expect(wrapper.find('.see-navbar').exists()).toBe(true)
+      expect(wrapper.text()).toContain('详情')
+      expect(wrapper.find('.see-navbar__arrow').exists()).toBe(true)
+      wrapper.unmount()
+    })
+
+    it('MP：状态栏高度优先 uni.getSystemInfoSync.statusBarHeight', async () => {
+      const uniApi = (globalThis as any).uni
+      const getSystemInfoSync = vi.fn(() => ({
+        statusBarHeight: 44,
+        windowWidth: 375,
+        windowHeight: 667
+      }))
+      ;(globalThis as any).uni = { ...uniApi, getSystemInfoSync }
+      const wrapper = mount(SeeNavbar, {
+        props: { title: '安全区', isFixed: true, safeAreaInsetTop: true, placeholder: true }
+      })
+      await nextTick()
+      expect(getSystemInfoSync).toHaveBeenCalled()
+      const ph = wrapper.find('.see-navbar__placeholder')
+      const bar = wrapper.find('.see-navbar__statusbar')
+      const styleBlob = [ph.exists() ? ph.attributes('style') : '', bar.exists() ? bar.attributes('style') : ''].filter(Boolean).join('|')
+      expect(styleBlob).toContain('44px')
+      wrapper.unmount()
+      ;(globalThis as any).uni = uniApi
+    })
+
+    it('MP：点击左侧触发 onBack（非 history.back）', async () => {
+      const wrapper = mount(SeeNavbar, { props: { title: '页' } })
+      await nextTick()
+      await wrapper.find('.see-navbar__left').trigger('tap')
+      expect(wrapper.emitted('onLeftClick')).toBeTruthy()
+      expect(wrapper.emitted('onBack')).toBeTruthy()
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeeCellGroup', () => {
+    it('MP：可挂载标题与 Cell 插槽', async () => {
+      const wrapper = mount(SeeCellGroup, {
+        props: { title: '设置' },
+        slots: {
+          default: () => [h(SeeCell, { title: '昵称', value: 'Mike' }), h(SeeCell, { title: '手机号' })]
+        }
+      })
+      await nextTick()
+      expect(wrapper.find('.see-cell-group').exists()).toBe(true)
+      expect(wrapper.attributes('role')).toBe('group')
+      expect(wrapper.text()).toContain('设置')
+      expect(wrapper.text()).toContain('昵称')
+      expect(wrapper.text()).toContain('Mike')
+      wrapper.unmount()
+    })
+
+    it('MP：inset 圆角卡片 class', async () => {
+      const wrapper = mount(SeeCellGroup, { props: { title: '账号', isInset: true } })
+      await nextTick()
+      expect(wrapper.classes()).toContain('see-cell-group--inset')
       wrapper.unmount()
     })
   })
