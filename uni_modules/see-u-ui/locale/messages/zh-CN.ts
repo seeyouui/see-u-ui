@@ -82,6 +82,7 @@ import productCard from './productCard'
 import sku from './sku'
 import signature from './signature'
 import pullRefresh from './pullRefresh'
+import floatingPanel from './floatingPanel'
 import submitBar from './submitBar'
 import goodsAction from './goodsAction'
 import addressList from './addressList'
@@ -192,6 +193,7 @@ const zhCN = {
   ...sku['zh-CN'],
   ...signature['zh-CN'],
   ...pullRefresh['zh-CN'],
+  ...floatingPanel['zh-CN'],
   ...submitBar['zh-CN'],
   ...goodsAction['zh-CN'],
   ...addressList['zh-CN'],

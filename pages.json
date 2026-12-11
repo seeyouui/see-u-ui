@@ -387,6 +387,13 @@
       }
     },
     {
+      "path": "pages/seeFloatingPanel/index",
+      "style": {
+        "navigationBarTitleText": "FloatingPanel 浮动面板",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seePullRefresh/index",
       "style": {
         "navigationBarTitleText": "PullRefresh 下拉刷新"

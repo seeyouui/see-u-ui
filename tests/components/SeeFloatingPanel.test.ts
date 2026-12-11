@@ -1,0 +1,88 @@
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
+import SeeFloatingPanel from '../../uni_modules/see-u-ui/components/see-floating-panel/see-floating-panel.vue'
+import type { SeeFloatingPanelExpose } from '../../uni_modules/see-u-ui/components/see-floating-panel/type'
+
+describe('SeeFloatingPanel', () => {
+  beforeEach(() => {
+    vi.stubGlobal('uni', {
+      getSystemInfoSync: () => ({ windowHeight: 800, screenHeight: 800 })
+    })
+  })
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('renders header bar and slot content', () => {
+    const wrapper = mount(SeeFloatingPanel, {
+      slots: { default: '<div class="slot-x">hello</div>' }
+    })
+    expect(wrapper.find('.see-floating-panel').exists()).toBe(true)
+    expect(wrapper.find('.see-floating-panel__bar').exists()).toBe(true)
+    expect(wrapper.text()).toContain('hello')
+  })
+
+  it('uses default anchors and initial height', async () => {
+    const wrapper = mount(SeeFloatingPanel)
+    await nextTick()
+    const style = wrapper.find('.see-floating-panel').attributes('style') || ''
+    // default first anchor 100
+    expect(style).toContain('height: 100px')
+  })
+
+  it('respects custom anchors and v-model height', async () => {
+    const wrapper = mount(SeeFloatingPanel, {
+      props: { anchors: [80, 200, 400], height: 200 }
+    })
+    await nextTick()
+    const style = wrapper.find('.see-floating-panel').attributes('style') || ''
+    expect(style).toContain('height: 200px')
+  })
+
+  it('snapTo by index and emits height change', async () => {
+    const wrapper = mount(SeeFloatingPanel, {
+      props: { anchors: [80, 200, 400], height: 80 }
+    })
+    await nextTick()
+    const exposed = wrapper.vm as unknown as SeeFloatingPanelExpose
+    exposed.snapTo(2)
+    await nextTick()
+    expect(wrapper.emitted('update:height')?.at(-1)).toEqual([400])
+    expect(wrapper.emitted('onHeightChange')?.at(-1)).toEqual([{ height: 400 }])
+  })
+
+  it('snapTo by height value', async () => {
+    const wrapper = mount(SeeFloatingPanel, {
+      props: { anchors: [80, 200, 400], height: 80 }
+    })
+    await nextTick()
+    const exposed = wrapper.vm as unknown as SeeFloatingPanelExpose
+    exposed.snapTo(200)
+    await nextTick()
+    expect(wrapper.emitted('update:height')?.at(-1)).toEqual([200])
+  })
+
+  it('applies customClass and safe area class', () => {
+    const wrapper = mount(SeeFloatingPanel, {
+      props: { customClass: 'my-fp', isSafeArea: true }
+    })
+    const cls = wrapper.find('.see-floating-panel').classes()
+    expect(cls).toContain('my-fp')
+    expect(cls).toContain('see-floating-panel--safe')
+  })
+
+  it('drags via header touch and snaps', async () => {
+    const wrapper = mount(SeeFloatingPanel, {
+      props: { anchors: [100, 300], height: 100 }
+    })
+    await nextTick()
+    const header = wrapper.find('.see-floating-panel__header')
+    await header.trigger('touchstart', { touches: [{ clientY: 500 }] })
+    await header.trigger('touchmove', { touches: [{ clientY: 300 }] })
+    await header.trigger('touchend', { changedTouches: [{ clientY: 300 }] })
+    await nextTick()
+    // delta +200 → 300, snaps to 300
+    expect(wrapper.emitted('onHeightChange')?.at(-1)).toEqual([{ height: 300 }])
+  })
+})

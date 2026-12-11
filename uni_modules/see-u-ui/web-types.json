@@ -3969,6 +3969,93 @@
           ]
         },
         {
+          "name": "see-floating-panel",
+          "description": "固定在页面底部的可拖拽浮动面板，支持多锚点吸附、内容区拖拽开关与安全区，适合地图详情、商品导购等附加信息场景。",
+          "doc-url": "https://www.seeuui.cn/components/floating-panel/",
+          "attributes": [
+            {
+              "name": "height",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "当前面板高度（px），支持 v-model:height",
+              "default": "0（挂载后落到首个锚点）"
+            },
+            {
+              "name": "anchors",
+              "value": {
+                "kind": "expression",
+                "type": "number[]"
+              },
+              "description": "锚点高度列表（px），从小到大 windowHeight * 0.6]",
+              "default": "[100,"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "过渡时长（秒）",
+              "default": "0.3"
+            },
+            {
+              "name": "isContentDraggable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "内容区是否可拖拽",
+              "default": "true"
+            },
+            {
+              "name": "isLockScroll",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "非拖拽时是否锁定背景滚动",
+              "default": "false"
+            },
+            {
+              "name": "isSafeArea",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否开启底部安全区",
+              "default": "true"
+            },
+            {
+              "name": "zIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "层级",
+              "default": "999"
+            },
+            {
+              "name": "customClass",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义根节点 class"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "header"
+            },
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-form",
           "description": "表单容器,通过 model 绑定数据、rules 定义校验规则,统一管理内部 see-form-item 的标签位置、尺寸、禁用与整体校验/重置",
           "doc-url": "https://www.seeuui.cn/components/form/",

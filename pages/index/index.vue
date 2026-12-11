@@ -128,6 +128,7 @@ const list = [
       { en: 'Collapse', zh: '折叠面板', url: '/pages/seeCollapse/index' },
       { en: 'SwipeAction', zh: '滑动单元格', url: '/pages/seeSwipeAction/index' },
       { en: 'PullRefresh', zh: '下拉刷新', url: '/pages/seePullRefresh/index' },
+      { en: 'FloatingPanel', zh: '浮动面板', url: '/pages/seeFloatingPanel/index' },
       { en: 'ImagePreview', zh: '图片预览', url: '/pages/seeImagePreview/index' },
       { en: 'Copy', zh: '复制功能', url: '/pages/seeCopy/index' }
     ]
