@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T13:15:52.597Z",
-  "total": 96,
-  "withMeta": 96,
+  "generatedAt": "2026-12-11T13:20:54.814Z",
+  "total": 97,
+  "withMeta": 97,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -611,6 +611,93 @@
         {
           "title": "圆点与绝对定位",
           "code": "<view style=\"position: relative;\">\n  <see-icon />\n  <see-badge :isDot=\"true\" type=\"success\" :absolute=\"true\" :offset=\"[0, 0]\"></see-badge>\n</view>"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeBarrage",
+      "tag": "see-barrage",
+      "title": "弹幕",
+      "titleEn": "Barrage",
+      "category": "数据组件",
+      "description": "轻量弹幕组件，支持多通道、自定义颜色/速度，可通过 list 或 add() 动态投放。",
+      "docUrl": "/components/barrage/",
+      "props": [
+        {
+          "name": "list",
+          "required": false,
+          "type": "BarrageItem[]",
+          "description": "弹幕列表（也可通过 add 方法动态添加）",
+          "default": "[]"
+        },
+        {
+          "name": "rows",
+          "required": false,
+          "type": "number",
+          "description": "弹幕通道数（行数）",
+          "default": "4"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number",
+          "description": "容器高度（rpx）",
+          "default": "240"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "type": "number",
+          "description": "基础时长（毫秒，实际时长会除以 speed）",
+          "default": "8000"
+        },
+        {
+          "name": "autoPlay",
+          "required": false,
+          "type": "boolean",
+          "description": "是否自动播放 list",
+          "default": "true"
+        },
+        {
+          "name": "isPaused",
+          "required": false,
+          "type": "boolean",
+          "description": "是否暂停",
+          "default": "false"
+        },
+        {
+          "name": "fontSize",
+          "required": false,
+          "type": "number",
+          "description": "字号（rpx）",
+          "default": "28"
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": "string",
+          "description": "默认颜色",
+          "default": "''"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-barrage :list=\"[{ text: '你好 SeeYouUI' }, { text: '弹幕来了', color: '#3c9cff' }]\" />"
+        },
+        {
+          "title": "动态添加",
+          "code": "barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })"
         }
       ],
       "related": []

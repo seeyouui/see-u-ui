@@ -79,6 +79,7 @@ import goodsAction from './goodsAction'
 import addressList from './addressList'
 import area from './area'
 import rollingText from './rollingText'
+import barrage from './barrage'
 import countTo from './countTo'
 import list from './list'
 import virtualList from './virtualList'
@@ -176,6 +177,7 @@ const zhCN = {
   ...addressList['zh-CN'],
   ...area['zh-CN'],
   ...rollingText['zh-CN'],
+  ...barrage['zh-CN'],
   ...countTo['zh-CN'],
   ...list['zh-CN'],
   ...virtualList['zh-CN'],

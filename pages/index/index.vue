@@ -107,7 +107,8 @@ const list = [
       { en: 'Table', zh: '表格', url: '/pages/seeTable/index' },
       { en: 'CountDown', zh: '倒计时', url: '/pages/seeCountDown/index' },
       { en: 'CountTo', zh: '数字滚动', url: '/pages/seeCountTo/index' },
-      { en: 'RollingText', zh: '翻滚文本', url: '/pages/seeRollingText/index' }
+      { en: 'RollingText', zh: '翻滚文本', url: '/pages/seeRollingText/index' },
+      { en: 'Barrage', zh: '弹幕', url: '/pages/seeBarrage/index' }
     ]
   },
   {

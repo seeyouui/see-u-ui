@@ -67,6 +67,7 @@ import { SeeGoodsAction, SeeGoodsActionIcon, SeeGoodsActionButton } from './comp
 import { SeeAddressList } from './components/see-address-list/index'
 import { SeeArea } from './components/see-area/index'
 import { SeeRollingText } from './components/see-rolling-text/index'
+import { SeeBarrage } from './components/see-barrage/index'
 import { SeeCountDown } from './components/see-count-down/index'
 import { SeeCountTo } from './components/see-count-to/index'
 import { SeeList } from './components/see-list/index'
@@ -213,7 +214,8 @@ const components: Component[] = [
   SeeGoodsActionButton,
   SeeAddressList,
   SeeArea,
-  SeeRollingText
+  SeeRollingText,
+  SeeBarrage
 ]
 
 export interface SeeYouUIOptions {
@@ -371,7 +373,8 @@ export {
   SeeGoodsActionButton,
   SeeAddressList,
   SeeArea,
-  SeeRollingText
+  SeeRollingText,
+  SeeBarrage
 }
 
 export default {
@@ -405,6 +408,7 @@ export type { SeeAddressListProps, AddressListItem } from './components/see-addr
 export type { SeeAreaProps, AreaList, AreaOption, AreaResult } from './components/see-area/type'
 export { areaListToOptions } from './components/see-area/area-utils'
 export type { SeeRollingTextProps, RollingTextDirection, RollingTextStopOrder } from './components/see-rolling-text/type'
+export type { SeeBarrageProps, BarrageItem } from './components/see-barrage/type'
 export type { SeeCountDownProps, SeeCountDownTimeData } from './components/see-count-down/type'
 export type { SeeCountToProps } from './components/see-count-to/type'
 export type { SeeListProps, SeeListItemScope, SeeListGroupScope } from './components/see-list/type'

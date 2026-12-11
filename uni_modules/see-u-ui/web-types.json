@@ -690,6 +690,96 @@
           ]
         },
         {
+          "name": "see-barrage",
+          "description": "轻量弹幕组件，支持多通道、自定义颜色/速度，可通过 list 或 add() 动态投放。",
+          "doc-url": "https://www.seeuui.cn/components/barrage/",
+          "attributes": [
+            {
+              "name": "list",
+              "value": {
+                "kind": "expression",
+                "type": "BarrageItem[]"
+              },
+              "description": "弹幕列表（也可通过 add 方法动态添加）",
+              "default": "[]"
+            },
+            {
+              "name": "rows",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "弹幕通道数（行数）",
+              "default": "4"
+            },
+            {
+              "name": "height",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "容器高度（rpx）",
+              "default": "240"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "基础时长（毫秒，实际时长会除以 speed）",
+              "default": "8000"
+            },
+            {
+              "name": "autoPlay",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否自动播放 list",
+              "default": "true"
+            },
+            {
+              "name": "isPaused",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否暂停",
+              "default": "false"
+            },
+            {
+              "name": "fontSize",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "字号（rpx）",
+              "default": "28"
+            },
+            {
+              "name": "color",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "默认颜色",
+              "default": "''"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-box",
           "description": "基础布局容器，通过属性快捷配置内边距、外边距、背景色、圆角、阴影、边框，并内置 Flex 布局（方向/对齐/换行/间距）。",
           "doc-url": "https://www.seeuui.cn/components/box/",
