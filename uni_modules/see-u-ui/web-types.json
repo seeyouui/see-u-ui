@@ -9156,6 +9156,104 @@
           ]
         },
         {
+          "name": "see-qrcode",
+          "description": "依赖无关的二维码：字节模式 + L/M/Q/H 纠错，SVG 渲染跨端，支持尺寸/颜色/边距/中心图标，适合分享链接、付款码与邀请码。",
+          "doc-url": "https://www.seeuui.cn/components/qrcode/",
+          "attributes": [
+            {
+              "name": "value",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "二维码内容（文本 / URL 等）",
+              "default": "''"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "尺寸（px 数字或带单位字符串）",
+              "default": "160"
+            },
+            {
+              "name": "color",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "前景色（深色模块）",
+              "default": "'#000000'"
+            },
+            {
+              "name": "backgroundColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "背景色",
+              "default": "'#ffffff'"
+            },
+            {
+              "name": "errorLevel",
+              "value": {
+                "kind": "expression",
+                "type": "'L' | 'M' | 'Q' | 'H'"
+              },
+              "description": "纠错级别 L/M/Q/H",
+              "default": "'M'"
+            },
+            {
+              "name": "margin",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "静区（模块边距）",
+              "default": "2"
+            },
+            {
+              "name": "isBordered",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示边框",
+              "default": "false"
+            },
+            {
+              "name": "icon",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "中心图标地址（可选）"
+            },
+            {
+              "name": "iconSize",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "中心图标尺寸",
+              "default": "40"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "'二维码'"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-radio",
           "description": "单选框,通过 label 指定选项值,通常置于 see-radio-group 内实现单选,支持边框、选中色与尺寸",
           "doc-url": "https://www.seeuui.cn/components/radio/",

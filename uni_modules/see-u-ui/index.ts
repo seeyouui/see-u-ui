@@ -16,6 +16,7 @@ import { SeeTag } from './components/see-tag/index'
 import { SeeBadge } from './components/see-badge/index'
 import { SeeIcon } from './components/see-icon/index'
 import { SeeImage } from './components/see-image/index'
+import { SeeQrcode } from './components/see-qrcode/index'
 import { SeeConfig } from './components/see-config/index'
 
 // 表单体系组件
@@ -161,6 +162,7 @@ const components: Component[] = [
   SeeBadge,
   SeeIcon,
   SeeImage,
+  SeeQrcode,
   SeeConfig,
   // 表单体系
   SeeForm,
@@ -344,6 +346,7 @@ export {
   SeeBadge,
   SeeIcon,
   SeeImage,
+  SeeQrcode,
   SeeConfig,
   // 表单体系
   SeeForm,
@@ -498,6 +501,7 @@ export type {
   FloatingBubbleGap
 } from './components/see-floating-bubble/type'
 export type { SeeHighlightProps, SeeHighlightEmits, HighlightSegment } from './components/see-highlight/type'
+export type { SeeQrcodeProps, SeeQrcodeEmits, QrcodeErrorLevel } from './components/see-qrcode/type'
 export type { SeeTransitionProps, SeeTransitionEmits, SeeTransitionExpose, TransitionName } from './components/see-transition/type'
 export type { SeeLoadMoreProps, SeeLoadMoreEmits, LoadMoreStatus } from './components/see-load-more/type'
 export type { SeeTourProps, SeeTourEmits, SeeTourExpose, TourStep, TourPlacement } from './components/see-tour/type'

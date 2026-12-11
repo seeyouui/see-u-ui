@@ -11,6 +11,7 @@ import upload from './upload'
 import imgCropper from './imgCropper'
 import result from './result'
 import timeline from './timeline'
+import qrcode from './qrcode'
 import pagination from './pagination'
 import table from './table'
 import empty from './empty'
@@ -204,6 +205,7 @@ const en = {
   ...imgCropper.en,
   ...result.en,
   ...timeline.en,
+  ...qrcode.en,
   ...avatarGroup.en,
   ...lineProgress.en,
   ...circleProgress.en,
