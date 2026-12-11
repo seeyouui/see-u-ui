@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T21:50:31.730Z",
+  "generatedAt": "2026-12-11T22:09:55.858Z",
   "total": 131,
   "withMeta": 131,
   "components": [
@@ -6297,7 +6297,7 @@
         },
         {
           "name": "size",
-          "required": true,
+          "required": false,
           "type": "string | number",
           "description": ""
         }
