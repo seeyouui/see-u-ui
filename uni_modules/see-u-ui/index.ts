@@ -109,6 +109,7 @@ import { SeeNoticeBar } from './components/see-notice-bar/index'
 import { SeeCollapse, SeeCollapseItem } from './components/see-collapse/index'
 import { SeeSwipeAction } from './components/see-swipe-action/index'
 import { SeeCopy, copy as seeCopy } from './components/see-copy/index'
+import { SeeCurtain } from './components/see-curtain/index'
 import { SeeParse } from './components/see-parse/index'
 import { SeeMarkdown } from './components/see-markdown/index'
 
@@ -224,6 +225,7 @@ const components: Component[] = [
   SeeCollapseItem,
   SeeSwipeAction,
   SeeCopy,
+  SeeCurtain,
   // 内容解析
   SeeParse,
   SeeMarkdown,
@@ -405,6 +407,7 @@ export {
   SeeCollapseItem,
   SeeSwipeAction,
   SeeCopy,
+  SeeCurtain,
   seeCopy,
   // 内容解析
   SeeParse,
@@ -546,6 +549,7 @@ export type { SeeNoticeBarProps, SeeNoticeBarEmits, NoticeBarType } from './comp
 export type { SeeCollapseProps, SeeCollapseEmits, SeeCollapseItemProps, SeeCollapseItemEmits } from './components/see-collapse/type'
 export type { SeeSwipeActionProps, SeeSwipeActionEmits, SwipeActionItem, SwipeActionStyle } from './components/see-swipe-action/type'
 export type { SeeCopyProps, SeeCopyEmits, CopyOptions } from './components/see-copy/type'
+export type { SeeCurtainProps, SeeCurtainEmits, CurtainClosePosition } from './components/see-curtain/type'
 export type {
   SeeParseProps,
   SeeParseEmits,

@@ -657,6 +657,13 @@
       }
     },
     {
+      "path": "pages/seeCurtain/index",
+      "style": {
+        "navigationBarTitleText": "Curtain 幕帘",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeParse/index",
       "style": {
         "navigationBarTitleText": "Parse 富文本解析器",
