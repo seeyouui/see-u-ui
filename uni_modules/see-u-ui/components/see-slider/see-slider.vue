@@ -92,6 +92,7 @@
 import { computed, getCurrentInstance, inject, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { formKey } from '../../utils/shared/form-keys'
 import type { FormContext, SliderSize, TrackRect } from './type'
+import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
 
 defineOptions({ name: 'SeeSlider' })
 
@@ -340,10 +341,7 @@ function percentToValue(percent: number): number {
 /** 获取轨道元素位置信息（跨平台） */
 function getTrackRect(): Promise<TrackRect> {
   return new Promise((resolve) => {
-    let query = uni.createSelectorQuery()
-    // #ifdef MP-WEIXIN || MP-ALIPAY || MP-BAIDU || MP-TOUTIAO || MP-QQ || MP-KUAISHOU || MP-JD || MP-360 || MP-LARK
-    query = uni.createSelectorQuery().in(instance?.proxy)
-    // #endif
+    const query = createScopedSelectorQuery(instance)
     query
       .select('.see-slider__track')
       .boundingClientRect((rect: { left?: number; top?: number; width?: number; height?: number } | null) => {

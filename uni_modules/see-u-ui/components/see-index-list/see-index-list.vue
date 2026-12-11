@@ -49,6 +49,7 @@
 import { ref, computed, watch, getCurrentInstance, onMounted, nextTick } from 'vue'
 import { useI18n } from '../../locale'
 import type { IndexListItem, SeeIndexListProps, SeeIndexListEmits } from './type'
+import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
 
 defineOptions({ name: 'SeeIndexList' })
 
@@ -137,7 +138,7 @@ const handleSelect = (item: IndexListItem) => {
 const measureNav = () => {
   if (!instance) return
   nextTick(() => {
-    const query = uni.createSelectorQuery().in(instance)
+    const query = createScopedSelectorQuery(instance)
     query.select('.see-index-list__nav').boundingClientRect()
     query.selectAll('.see-index-list__nav-item').boundingClientRect()
     query.exec((res) => {

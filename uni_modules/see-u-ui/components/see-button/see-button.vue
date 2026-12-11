@@ -91,6 +91,7 @@
 import { ref, computed, nextTick, getCurrentInstance } from 'vue'
 import { useI18n } from '../../locale'
 import type { TouchEvent, ClientRectData, SeeButtonProps } from './type'
+import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
 
 defineOptions({
   name: 'SeeButton'
@@ -257,7 +258,7 @@ const activeWaves = (e: TouchEvent | PointerEvent | MouseEvent | Event) => {
  */
 const getClientRect = () => {
   return new Promise((resolve) => {
-    const query = uni.createSelectorQuery().in(instance)
+    const query = createScopedSelectorQuery(instance)
     const id = '#' + seeButtonId
 
     query

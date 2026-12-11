@@ -23,6 +23,7 @@ import { ref, computed, onMounted, onUnmounted, getCurrentInstance } from 'vue'
 import { onPageScroll } from '@dcloudio/uni-app'
 // #endif
 import { raf } from '../../utils/shared/raf'
+import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
 import type { SeeStickyProps, SeeStickyEmits } from './type'
 
 defineOptions({ name: 'SeeSticky' })
@@ -71,8 +72,7 @@ const handleScroll = (scrollPos?: number) => {
   if (!props.isEnabled || ticking) return
   ticking = true
   raf(() => {
-    const query = uni.createSelectorQuery()
-    if (instance?.proxy) query.in(instance.proxy as any)
+    const query = createScopedSelectorQuery(instance)
     query.select('.see-sticky__placeholder').boundingClientRect()
     query.select('.see-sticky').boundingClientRect()
     query.exec((res) => {

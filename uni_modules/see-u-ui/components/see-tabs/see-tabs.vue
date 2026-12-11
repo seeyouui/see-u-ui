@@ -72,6 +72,7 @@
 <script lang="ts" setup>
 import { ref, computed, provide, watch, onMounted, nextTick, getCurrentInstance } from 'vue'
 import type { SeeTabsProps, SeeTabsEmits, SeeTabsExpose, SeeTabPaneProps, TabsContext } from './type'
+import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
 
 defineOptions({ name: 'SeeTabs' })
 
@@ -110,7 +111,7 @@ const instance = getCurrentInstance()
 const measureTabs = () => {
   if (!instance) return
   nextTick(() => {
-    const query = uni.createSelectorQuery().in(instance)
+    const query = createScopedSelectorQuery(instance)
     query.selectAll('.see-tabs__tab').boundingClientRect()
     query.select('.see-tabs__nav-inner').boundingClientRect()
     query.exec((res) => {
