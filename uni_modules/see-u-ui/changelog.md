@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> CircleProgress：新增 fillColor / textColor / textSize / startPosition（top|right|bottom|left），演示页补齐起始方位、填充与逆时针
+
 > > - <Badge type="tip" text="新增" /> 新增 PasswordInput 密码输入框：基于 SeeCode 薄封装，默认遮罩与数字键盘
 
 > > - <Badge type="tip" text="新增" /> 新增 CouponList 优惠券列表：可用/不可用 Tab、选中、空状态，内嵌 SeeCoupon

@@ -31,9 +31,7 @@ describe('SeeCircleProgress', () => {
     const wrapper = mount(SeeCircleProgress, {
       props: { percentage: 90, onOnComplete: onComplete }
     })
-    // vue emit listener
     await wrapper.setProps({ percentage: 100 })
-    // vitest mount listens via onXxx for emit 'onComplete'? use emitted()
     expect(wrapper.emitted('onComplete')?.length || 0).toBeGreaterThanOrEqual(1)
   })
 
@@ -45,5 +43,48 @@ describe('SeeCircleProgress', () => {
       }
     })
     expect(wrapper.find('.slot-text').exists()).toBe(true)
+  })
+
+  it('applies fillColor / textColor / textSize', () => {
+    const wrapper = mount(SeeCircleProgress, {
+      props: {
+        percentage: 50,
+        fillColor: '#fff7e6',
+        textColor: '#e6a23c',
+        textSize: '32rpx'
+      }
+    })
+    const inner = wrapper.find('.see-circle-progress__inner')
+    const innerStyle = inner.attributes('style') || ''
+    // jsdom may normalize hex to rgb()
+    expect(innerStyle.includes('#fff7e6') || innerStyle.includes('rgb(255, 247, 230)')).toBe(true)
+    const text = wrapper.find('.see-circle-progress__text')
+    const textStyle = text.attributes('style') || ''
+    expect(textStyle.includes('#e6a23c') || textStyle.includes('rgb(230, 162, 60)')).toBe(true)
+    expect(textStyle).toContain('32rpx')
+  })
+
+  it('rotates for startPosition and mirrors when counterclockwise', () => {
+    const wrapper = mount(SeeCircleProgress, {
+      props: { percentage: 40, startPosition: 'right' }
+    })
+    const outer = wrapper.find('.see-circle-progress__outer')
+    expect(outer.attributes('style') || '').toContain('rotate(90deg)')
+
+    const reverse = mount(SeeCircleProgress, {
+      props: { percentage: 40, clockwise: false, startPosition: 'bottom' }
+    })
+    const revOuter = reverse.find('.see-circle-progress__outer')
+    const style = revOuter.attributes('style') || ''
+    expect(style).toContain('scaleX(-1)')
+    expect(style).toContain('rotate(180deg)')
+    expect(reverse.find('.see-circle-progress').classes()).toContain('is-reverse')
+  })
+
+  it('uses inactive color class', () => {
+    const wrapper = mount(SeeCircleProgress, {
+      props: { percentage: 60, inactive: true }
+    })
+    expect(wrapper.find('.see-circle-progress').classes()).toContain('is-inactive')
   })
 })

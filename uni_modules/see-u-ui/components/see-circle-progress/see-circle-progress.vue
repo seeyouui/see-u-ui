@@ -18,7 +18,7 @@
       </view>
       <view class="see-circle-progress__inner" :style="innerStyle">
         <slot name="text" :percentage="safePercentage">
-          <text v-if="showText" class="see-circle-progress__text">{{ displayText }}</text>
+          <text v-if="showText" class="see-circle-progress__text" :style="textStyle">{{ displayText }}</text>
         </slot>
       </view>
     </view>
@@ -29,7 +29,7 @@
 <script lang="ts" setup>
 /**
  * SeeCircleProgress 环形进度条
- * @description 环形进度展示，支持状态色、自定义尺寸/线宽、中心文案插槽，H5 / 小程序 / App 通用（CSS 半环实现）
+ * @description 环形进度展示，支持状态色、自定义尺寸/线宽、起始方位、填充色、中心文案插槽，H5 / 小程序 / App 通用（CSS 半环实现）
  * @tutorial https://www.seeuui.cn/components/circle-progress/
  * @property {Number} percentage 当前进度（相对 max）
  * @property {Number} max 最大值
@@ -37,6 +37,10 @@
  * @property {String} strokeWidth 环宽
  * @property {String} trackColor 轨道颜色
  * @property {String} activeColor 进度颜色（覆盖 status）
+ * @property {String} fillColor 圆环内部填充色
+ * @property {String} textColor 中心文字颜色
+ * @property {String} textSize 中心文字字号
+ * @property {'top'|'right'|'bottom'|'left'} startPosition 进度起始位置
  * @property {'normal'|'success'|'warning'|'error'} status 状态
  * @property {Boolean} showText 是否显示中心文字
  * @property {Function} format 文案格式化
@@ -56,6 +60,10 @@ const props = withDefaults(defineProps<SeeCircleProgressProps>(), {
   strokeWidth: '12rpx',
   trackColor: 'var(--see-fill-color-light, #f2f3f5)',
   activeColor: '',
+  fillColor: 'var(--see-bg-color, #ffffff)',
+  textColor: 'var(--see-text-color, #303133)',
+  textSize: '28rpx',
+  startPosition: 'top',
   status: 'normal',
   showText: true,
   clockwise: true,
@@ -92,6 +100,11 @@ const displayText = computed(() => {
   return safePercentage.value + '%'
 })
 
+const startRotate = computed(() => {
+  const map = { top: 0, right: 90, bottom: 180, left: 270 }
+  return map[props.startPosition] ?? 0
+})
+
 const rootClasses = computed(() => [
   'see-circle-progress--' + props.status,
   {
@@ -105,13 +118,28 @@ const rootStyle = computed(() => ({
   height: props.size
 }))
 
-const outerStyle = computed(() => ({
-  backgroundColor: props.trackColor
-}))
+/** compose startPosition rotate with optional scaleX(-1) for counterclockwise */
+const outerStyle = computed(() => {
+  const rotate = 'rotate(' + startRotate.value + 'deg)'
+  return {
+    backgroundColor: props.trackColor,
+    transform: props.clockwise ? rotate : 'scaleX(-1) ' + rotate
+  }
+})
 
-const innerStyle = computed(() => ({
-  inset: props.strokeWidth,
-  backgroundColor: 'var(--see-bg-color, #ffffff)'
+const innerStyle = computed(() => {
+  const counter = 'rotate(' + -startRotate.value + 'deg)'
+  return {
+    inset: props.strokeWidth,
+    backgroundColor: props.fillColor,
+    // keep center content upright (and un-mirrored when reversed)
+    transform: props.clockwise ? counter : 'scaleX(-1) ' + counter
+  }
+})
+
+const textStyle = computed(() => ({
+  color: props.textColor,
+  fontSize: props.textSize
 }))
 
 /** 右半环：0–50% 从 -135deg 转到 45deg；>50% 固定 45deg */
@@ -202,7 +230,6 @@ watch(
   right: 0;
   border-top-color: currentColor;
   border-right-color: currentColor;
-  /* color driven via borderColor inline; keep currentColor fallback */
 }
 
 .see-circle-progress__bar--left {
@@ -214,6 +241,7 @@ watch(
 .see-circle-progress__inner {
   position: absolute;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
@@ -225,13 +253,5 @@ watch(
   color: var(--see-text-color, #303133);
   font-size: 28rpx;
   line-height: 1;
-}
-
-.see-circle-progress.is-reverse .see-circle-progress__outer {
-  transform: scaleX(-1);
-}
-
-.see-circle-progress.is-reverse .see-circle-progress__inner {
-  transform: scaleX(-1);
 }
 </style>

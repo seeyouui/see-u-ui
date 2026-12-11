@@ -1,5 +1,7 @@
 export type SeeCircleProgressStatus = 'normal' | 'success' | 'warning' | 'error'
 
+export type SeeCircleProgressStartPosition = 'top' | 'right' | 'bottom' | 'left'
+
 export interface SeeCircleProgressProps {
   /**
    * 当前进度值（相对 max）
@@ -30,6 +32,26 @@ export interface SeeCircleProgressProps {
    * 进度颜色（覆盖 status）
    */
   activeColor?: string
+  /**
+   * 圆环内部填充色
+   * @default 'var(--see-bg-color, #ffffff)'
+   */
+  fillColor?: string
+  /**
+   * 中心文字颜色
+   * @default 'var(--see-text-color, #303133)'
+   */
+  textColor?: string
+  /**
+   * 中心文字字号
+   * @default '28rpx'
+   */
+  textSize?: string
+  /**
+   * 进度起始位置
+   * @default 'top'
+   */
+  startPosition?: SeeCircleProgressStartPosition
   /**
    * 状态色
    * @default 'normal'
