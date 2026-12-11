@@ -53,6 +53,7 @@ import slider from './slider'
 import numberBox from './numberBox'
 import select from './select'
 import code from './code'
+import passwordInput from './passwordInput'
 import layout from './layout'
 import cell from './cell'
 import loadingIcon from './loadingIcon'
@@ -154,6 +155,7 @@ const zhCN = {
   ...numberBox['zh-CN'],
   ...select['zh-CN'],
   ...code['zh-CN'],
+  ...passwordInput['zh-CN'],
   ...layout['zh-CN'],
   ...cell['zh-CN'],
   ...loadingIcon['zh-CN'],

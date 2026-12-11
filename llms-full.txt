@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 100 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 101 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -819,6 +819,36 @@
 ```
 ```html
 <see-number-box v-model="value" :min="1" :max="10" :step="2" @on-change="handleChange" />
+```
+
+### PasswordInput 密码输入框 `<see-password-input>`
+
+密码输入框。基于 SeeCode 的薄封装，默认遮罩与数字键盘，适用于支付密码与验证码场景。
+文档: https://www.seeuui.cn/components/password-input/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string` | 否 | '' | 绑定值（v-model） |
+| length | `number` | 否 | 6 | 密码长度 |
+| isFocus | `boolean` | 否 | false | 是否自动聚焦 |
+| isDisabled | `boolean` | 否 | false | 是否禁用 |
+| isReadonly | `boolean` | 否 | false | 是否只读 |
+| size | `CodeSize` | 否 | 'default' | 尺寸 |
+| type | `CodeType` | 否 | 'box' | 显示类型 |
+| isMask | `boolean` | 否 | true | 是否遮罩（圆点） |
+| gap | `number` | 否 | 16 | 格子间距，单位 rpx |
+| isCursor | `boolean` | 否 | true | 是否显示光标 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-password-input v-model="value" @on-complete="onComplete" />
+```
+```html
+<see-password-input v-model="value" :is-mask="false" />
 ```
 
 ### Picker 选择器 `<see-picker>`

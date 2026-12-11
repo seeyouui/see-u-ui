@@ -182,6 +182,12 @@
       }
     },
     {
+      "path": "pages/seePasswordInput/index",
+      "style": {
+        "navigationBarTitleText": "PasswordInput 密码输入框"
+      }
+    },
+    {
       "path": "pages/seeCode/index",
       "style": {
         "navigationBarTitleText": "Code 验证码",

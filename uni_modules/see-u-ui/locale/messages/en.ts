@@ -53,6 +53,7 @@ import slider from './slider'
 import numberBox from './numberBox'
 import select from './select'
 import code from './code'
+import passwordInput from './passwordInput'
 import layout from './layout'
 import cell from './cell'
 import loadingIcon from './loadingIcon'
@@ -154,6 +155,7 @@ const en = {
   ...numberBox.en,
   ...select.en,
   ...code.en,
+  ...passwordInput.en,
   ...layout.en,
   ...cell.en,
   ...loadingIcon.en,
