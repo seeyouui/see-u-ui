@@ -1,25 +1,37 @@
 <template>
-  <view v-if="modelValue" class="see-tour" :class="customClass" :style="{ zIndex: String(zIndex) }">
+  <view
+    v-if="modelValue"
+    class="see-tour"
+    :class="customClass"
+    role="dialog"
+    aria-modal="true"
+    :aria-label="ariaLabel || '引导'"
+    :style="{ zIndex: String(zIndex) }"
+  >
     <!-- 全屏透明点击层：可选点击下一步 -->
-    <view v-if="isMask" class="see-tour__mask-tap" :style="{ zIndex: String(zIndex) }" @tap="onMaskTap" />
+    <view v-if="isMask" class="see-tour__mask-tap" :style="{ zIndex: String(zIndex) }" aria-hidden="true" @tap="onMaskTap" />
     <!-- 高亮镂空（可自定义） -->
     <slot name="highlight" :rect="targetRect" :step="activeStep" :padding="pad">
-      <view v-if="targetRect" class="see-tour__highlight" :style="highlightStyle" @tap.stop />
+      <view v-if="targetRect" class="see-tour__highlight" :style="highlightStyle" aria-hidden="true" @tap.stop />
     </slot>
     <!-- 说明面板 -->
     <view v-if="activeStep" class="see-tour__panel" :style="panelStyle" @tap.stop>
       <slot name="content" :step="activeStep" :current="innerCurrent" :total="steps.length">
-        <text class="see-tour__content">{{ activeStep.content || '' }}</text>
+        <text class="see-tour__content" aria-live="polite">{{ activeStep.content || '' }}</text>
       </slot>
-      <view v-if="isShowButtons" class="see-tour__actions">
-        <text class="see-tour__btn see-tour__btn--ghost" @tap="skip">{{ skipText }}</text>
+      <view v-if="isShowButtons" class="see-tour__actions" role="group" :aria-label="ariaActionsLabel || '引导操作'">
+        <text class="see-tour__btn see-tour__btn--ghost" role="button" :aria-label="skipText" @tap="skip">{{ skipText }}</text>
         <view class="see-tour__actions-right">
-          <text v-if="innerCurrent > 0" class="see-tour__btn see-tour__btn--ghost" @tap="prev">{{ prevText }}</text>
-          <text v-if="innerCurrent < steps.length - 1" class="see-tour__btn see-tour__btn--primary" @tap="next">{{ nextText }}</text>
-          <text v-else class="see-tour__btn see-tour__btn--primary" @tap="finish">{{ finishText }}</text>
+          <text v-if="innerCurrent > 0" class="see-tour__btn see-tour__btn--ghost" role="button" :aria-label="prevText" @tap="prev">
+            {{ prevText }}
+          </text>
+          <text v-if="innerCurrent < steps.length - 1" class="see-tour__btn see-tour__btn--primary" role="button" :aria-label="nextText" @tap="next">
+            {{ nextText }}
+          </text>
+          <text v-else class="see-tour__btn see-tour__btn--primary" role="button" :aria-label="finishText" @tap="finish">{{ finishText }}</text>
         </view>
       </view>
-      <text class="see-tour__indicator">{{ innerCurrent + 1 }} / {{ steps.length }}</text>
+      <text class="see-tour__indicator" aria-live="polite">{{ innerCurrent + 1 }} / {{ steps.length }}</text>
     </view>
   </view>
 </template>
@@ -78,7 +90,9 @@ const props = withDefaults(defineProps<SeeTourProps>(), {
   customClass: '',
   isScrollIntoView: true,
   scrollDuration: 280,
-  missingStrategy: 'center'
+  missingStrategy: 'center',
+  ariaLabel: '',
+  ariaActionsLabel: ''
 })
 
 const emit = defineEmits<SeeTourEmits>()

@@ -2489,6 +2489,8 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 | isSafeArea | `boolean` | 否 | true | 是否开启底部安全区 |
 | zIndex | `number` | 否 | 999 | 层级 |
 | customClass | `string` | 否 | - | 自定义根节点 class |
+| ariaLabel | `string` | 否 | - | 根节点无障碍标签 |
+| ariaHeaderLabel | `string` | 否 | - | 拖动手柄无障碍标签 |
 
 **Slots**: `header`, `default`
 
@@ -3563,6 +3565,8 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 | isScrollIntoView | `boolean` | 否 | true | 目标不在视口内时是否自动滚动到可见区域 |
 | scrollDuration | `number` | 否 | 280 | 滚动动画时长（ms），传给 uni.pageScrollTo |
 | missingStrategy | `'center' \| 'skip' \| 'finish' \| 'wait'` | 否 | 'center' | 找不到目标元素时的策略： - center：面板居中，无高亮（默认） - skip：自动跳到下一步 - finish：结束引导 - wait：停留当前步，仅展示文案、无高亮 |
+| ariaLabel | `string` | 否 | - | 根节点无障碍标签 |
+| ariaActionsLabel | `string` | 否 | - | 操作按钮组无障碍标签 |
 
 **Slots**: `highlight`, `content`
 

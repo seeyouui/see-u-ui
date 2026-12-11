@@ -4043,6 +4043,22 @@
                 "type": "string"
               },
               "description": "自定义根节点 class"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "根节点无障碍标签"
+            },
+            {
+              "name": "ariaHeaderLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "拖动手柄无障碍标签"
             }
           ],
           "events": [],
@@ -11839,6 +11855,22 @@
               },
               "description": "找不到目标元素时的策略： - center：面板居中，无高亮（默认） - skip：自动跳到下一步 - finish：结束引导 - wait：停留当前步，仅展示文案、无高亮",
               "default": "'center'"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "根节点无障碍标签"
+            },
+            {
+              "name": "ariaActionsLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "操作按钮组无障碍标签"
             }
           ],
           "events": [],

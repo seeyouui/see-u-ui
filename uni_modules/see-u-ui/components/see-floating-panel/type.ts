@@ -41,6 +41,10 @@ export interface SeeFloatingPanelProps {
    * 自定义根节点 class
    */
   customClass?: string
+  /** 根节点无障碍标签 */
+  ariaLabel?: string
+  /** 拖动手柄无障碍标签 */
+  ariaHeaderLabel?: string
 }
 
 export type SeeFloatingPanelEmits = {

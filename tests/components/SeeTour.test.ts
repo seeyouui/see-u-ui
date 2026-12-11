@@ -208,4 +208,18 @@ describe('SeeTour', () => {
     await flush()
     expect(wrapper.find('.see-tour__highlight').exists()).toBe(true)
   })
+
+  it('exposes dialog a11y attributes', async () => {
+    const wrapper = mount(SeeTour, {
+      props: { modelValue: true, steps, ariaLabel: '页面引导', ariaActionsLabel: '步骤操作' }
+    })
+    await flush()
+    const root = wrapper.find('.see-tour')
+    expect(root.attributes('role')).toBe('dialog')
+    expect(root.attributes('aria-modal')).toBe('true')
+    expect(root.attributes('aria-label')).toBe('页面引导')
+    expect(wrapper.find('.see-tour__actions').attributes('role')).toBe('group')
+    expect(wrapper.find('.see-tour__actions').attributes('aria-label')).toBe('步骤操作')
+    expect(wrapper.find('.see-tour__btn--ghost').attributes('role')).toBe('button')
+  })
 })
