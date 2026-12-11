@@ -3867,10 +3867,10 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 | --- | --- | --- | --- | --- |
 | width | `number \| string` | 否 | - | 宽度（数值默认 rpx） |
 | height | `number \| string` | 否 | - | 高度（数值默认 rpx） |
-| coverColor | `string` | 否 | - | 覆盖层纯色 |
+| coverColor | `string` | 否 | - | 覆盖层纯色（H5 支持 CSS 变量，绘制时解析） |
 | coverImage | `string` | 否 | - | 覆盖图片地址（优先于 coverColor） |
 | coverText | `string` | 否 | - | 覆盖层文字 |
-| coverTextColor | `string` | 否 | - | 覆盖层文字颜色 |
+| coverTextColor | `string` | 否 | - | 覆盖层文字颜色（H5 支持 CSS 变量，绘制时解析；小程序请传 hex/rgb） |
 | coverTextSize | `number` | 否 | - | 覆盖层文字字号（rpx） |
 | brushSize | `number` | 否 | - | 笔刷半径（rpx） |
 | threshold | `number` | 否 | - | 揭晓阈值（百分比，0-100） |

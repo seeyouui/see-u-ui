@@ -7716,7 +7716,7 @@
                 "kind": "expression",
                 "type": "string"
               },
-              "description": "覆盖层纯色"
+              "description": "覆盖层纯色（H5 支持 CSS 变量，绘制时解析）"
             },
             {
               "name": "coverImage",
@@ -7740,7 +7740,7 @@
                 "kind": "expression",
                 "type": "string"
               },
-              "description": "覆盖层文字颜色"
+              "description": "覆盖层文字颜色（H5 支持 CSS 变量，绘制时解析；小程序请传 hex/rgb）"
             },
             {
               "name": "coverTextSize",
