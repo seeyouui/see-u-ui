@@ -61,12 +61,12 @@ describe('SeeButton 组件测试', () => {
   })
 
   describe('Size 属性', () => {
-    it('应该应用 normal size 类', () => {
+    it('应该应用 default size 类', () => {
       const wrapper = mount(SeeButton, {
-        props: { size: 'normal' }
+        props: { size: 'default' }
       })
       const view = wrapper.find('.see-button')
-      expect(view.classes()).toContain('normal')
+      expect(view.classes()).toContain('default')
     })
 
     it('应该应用 large size 类', () => {

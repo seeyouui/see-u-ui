@@ -165,7 +165,7 @@ const currentColorHex = computed(() => {
 // ==================== H5 原生取色器 ====================
 // #ifdef H5
 let nativePickerInput: HTMLInputElement | null = null
-const nativePickerHost = ref<HTMLElement | null>(null)
+const nativePickerHost = ref<(HTMLElement & { $el?: HTMLElement }) | HTMLElement | null>(null)
 
 onMounted(() => {
   // 创建原生 input[type=color] 并直接嵌入页面 DOM（绕过 uni-app 组件包装）
@@ -186,8 +186,9 @@ onMounted(() => {
     if (color) setColor(currentToken.value, color)
   }
   // 获取实际的 DOM 元素（uni-app 中 ref 返回的是组件实例，需要通过 $el 获取 DOM）
-  const hostEl = nativePickerHost.value?.$el || nativePickerHost.value
-  if (hostEl && hostEl.appendChild) {
+  const host = nativePickerHost.value
+  const hostEl = (host && '$el' in host && host.$el ? host.$el : host) as HTMLElement | null
+  if (hostEl && typeof hostEl.appendChild === 'function') {
     hostEl.appendChild(nativePickerInput)
   }
 })

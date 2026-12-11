@@ -100,11 +100,11 @@ const handleRangeChange = (range: { start: number; end: number; visibleStart: nu
         <view class="action-row">
           <text class="action-label">{{ t('virtualList.demo.jumpLabel') }}</text>
           <input v-model="targetIndex" class="action-input" type="number" :placeholder="t('virtualList.demo.placeholder')" />
-          <button size="mini" type="primary" @tap="handleScrollToIndex">{{ t('virtualList.demo.goto') }}</button>
+          <see-button size="mini" type="primary" :title="t('virtualList.demo.goto')" @tap="handleScrollToIndex" />
         </view>
         <view class="action-row">
-          <button size="mini" @tap="handleScrollToTop">{{ t('virtualList.demo.toTop') }}</button>
-          <button size="mini" @tap="handleReset">{{ t('virtualList.demo.reset') }}</button>
+          <see-button size="mini" :title="t('virtualList.demo.toTop')" @tap="handleScrollToTop" />
+          <see-button size="mini" :title="t('virtualList.demo.reset')" @tap="handleReset" />
         </view>
       </view>
 

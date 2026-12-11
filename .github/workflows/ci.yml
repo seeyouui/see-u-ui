@@ -40,6 +40,9 @@ jobs:
       - name: Typecheck (library)
         run: pnpm typecheck
 
+      - name: Typecheck (pages + tests)
+        run: pnpm typecheck:all
+
       - name: Unit tests (H5)
         run: pnpm test:run
 

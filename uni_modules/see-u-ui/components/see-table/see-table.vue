@@ -46,7 +46,6 @@ const props = withDefaults(defineProps<SeeTableProps>(), {
   childrenField: 'children',
   indent: 24,
   defaultExpandAll: false,
-  pagination: false,
   virtual: false,
   virtualX: false,
   rowHeight: 0,

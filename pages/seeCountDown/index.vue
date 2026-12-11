@@ -47,9 +47,9 @@ const reset = () => countDownRef.value?.reset(60 * 1000)
       <view class="demo-card">
         <see-count-down ref="countDownRef" :time="60 * 1000" :auto-start="false" />
         <view class="actions">
-          <button size="mini" type="primary" @tap="start">{{ t('countdown.demo.start') }}</button>
-          <button size="mini" @tap="pause">{{ t('countdown.demo.pause') }}</button>
-          <button size="mini" @tap="reset">{{ t('countdown.demo.reset') }}</button>
+          <see-button size="mini" type="primary" :title="t('countdown.demo.start')" @tap="start" />
+          <see-button size="mini" :title="t('countdown.demo.pause')" @tap="pause" />
+          <see-button size="mini" :title="t('countdown.demo.reset')" @tap="reset" />
         </view>
       </view>
     </view>

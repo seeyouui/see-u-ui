@@ -57,8 +57,8 @@ const resetValue = () => {
         <text class="label">{{ t('countTo.demo.income') }}</text>
         <see-count-to ref="countToRef" :start-val="26880" :end-val="target" prefix="¥" :autoplay="false" />
         <view class="actions">
-          <button size="mini" type="primary" @tap="updateValue">{{ t('countTo.demo.update') }}</button>
-          <button size="mini" @tap="resetValue">{{ t('countTo.demo.reset') }}</button>
+          <see-button size="mini" type="primary" :title="t('countTo.demo.update')" @tap="updateValue" />
+          <see-button size="mini" :title="t('countTo.demo.reset')" @tap="resetValue" />
         </view>
       </view>
     </view>
