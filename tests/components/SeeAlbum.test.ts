@@ -1,6 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
 import SeeAlbum from '../../uni_modules/see-u-ui/components/see-album/see-album.vue'
 
 vi.mock('../../uni_modules/see-u-ui/components/see-image-preview/see-image-preview.vue', () => ({

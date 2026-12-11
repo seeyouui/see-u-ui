@@ -350,7 +350,7 @@
 | href | `string` | 否 | - |  |
 | isLine | `boolean` | 否 | - |  |
 | lineColor | `string` | 否 | - |  |
-| size | `string \| number` | 是 | - |  |
+| size | `string \| number` | 否 | - |  |
 
 **示例**
 

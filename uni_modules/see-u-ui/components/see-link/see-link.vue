@@ -33,7 +33,7 @@ const props = withDefaults(
     href?: string
     isLine?: boolean
     lineColor?: string
-    size: string | number
+    size?: string | number
   }>(),
   {
     text: '',

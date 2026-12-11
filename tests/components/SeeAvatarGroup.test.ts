@@ -6,14 +6,14 @@ import SeeAvatarGroup from '../../uni_modules/see-u-ui/components/see-avatar-gro
 const SeeAvatarStub = defineComponent({
   name: 'SeeAvatar',
   props: {
-    src: String,
-    text: String,
-    icon: String,
-    size: [String, Number],
-    shape: String,
-    bgColor: String,
-    color: String,
-    ariaLabel: String
+    src: { type: String, default: '' },
+    text: { type: String, default: '' },
+    icon: { type: String, default: '' },
+    size: { type: [String, Number], default: 'normal' },
+    shape: { type: String, default: 'circle' },
+    bgColor: { type: String, default: '' },
+    color: { type: String, default: '' },
+    ariaLabel: { type: String, default: '' }
   },
   setup: (props) => () => h('view', { class: 'see-avatar-stub' }, props.text || props.src || 'icon')
 })

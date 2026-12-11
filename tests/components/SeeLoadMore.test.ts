@@ -1,6 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
 import SeeLoadMore from '../../uni_modules/see-u-ui/components/see-load-more/see-load-more.vue'
 
 vi.mock('../../uni_modules/see-u-ui/locale', () => ({
