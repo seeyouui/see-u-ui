@@ -1,5 +1,6 @@
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> 单元测试：Input / Tag / Badge 套件（round 100）
 > > - <Badge type="tip" text="新增" /> 新增 Drag 拖拽容器：轴向限制、边界与松手吸边（round 99）
 > > - <Badge type="tip" text="新增" /> 新增 FixedNav 悬浮导航：贴边展开收起、遮罩与插槽（round 98）
 > > - <Badge type="tip" text="新增" /> 新增 Album 相册：宫格布局、+N 角标、联动 ImagePreview（round 74）
