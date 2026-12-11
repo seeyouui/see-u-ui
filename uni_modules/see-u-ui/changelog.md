@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 SubmitBar 提交订单栏：合计金额、提示文案、提交按钮、安全区与固定底部
+
 > > - <Badge type="tip" text="优化" /> AI registry / web-types：props 独立 `default` 字段；`@default` 支持引号内空格（如 CSS var()）
 
 > > - <Badge type="tip" text="优化" /> 主题语义别名补齐（text-color / fill-color / skeleton 等），暗色模式可随 CSS 变量切换；Image/Badge/Fab/Sidebar/Signature/Coupon 硬编码色改为主题 token

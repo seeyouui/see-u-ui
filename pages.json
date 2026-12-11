@@ -355,6 +355,12 @@
       }
     },
     {
+      "path": "pages/seeSubmitBar/index",
+      "style": {
+        "navigationBarTitleText": "SubmitBar 提交订单栏"
+      }
+    },
+    {
       "path": "pages/seeCountDown/index",
       "style": {
         "navigationBarTitleText": "CountDown 倒计时"

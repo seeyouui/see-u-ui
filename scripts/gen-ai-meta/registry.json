@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T12:48:10.437Z",
-  "total": 91,
-  "withMeta": 91,
+  "generatedAt": "2026-12-11T12:52:40.192Z",
+  "total": 92,
+  "withMeta": 92,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -7330,6 +7330,128 @@
         {
           "title": "自定义偏移与滚动监听",
           "code": "<see-sticky :offset-top=\"44\" :z-index=\"100\" @on-scroll=\"handleScroll\">\n  <view>标题栏</view>\n</see-sticky>"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeSubmitBar",
+      "tag": "see-submit-bar",
+      "title": "提交订单栏",
+      "titleEn": "SubmitBar",
+      "category": "业务组件",
+      "description": "用于订单结算页底部的提交栏。展示合计金额、提示文案与提交按钮，支持禁用/加载、安全区与固定底部，可插槽扩展左侧内容。",
+      "docUrl": "/components/submit-bar/",
+      "props": [
+        {
+          "name": "price",
+          "required": false,
+          "type": "number",
+          "description": "金额（分或元，取决于 decimalLength；默认按元）",
+          "default": "0"
+        },
+        {
+          "name": "decimalLength",
+          "required": false,
+          "type": "number",
+          "description": "金额小数位数",
+          "default": "2"
+        },
+        {
+          "name": "currency",
+          "required": false,
+          "type": "string",
+          "description": "货币符号",
+          "default": "'¥'"
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string",
+          "description": "价格左侧文案",
+          "default": "'合计：'"
+        },
+        {
+          "name": "suffixLabel",
+          "required": false,
+          "type": "string",
+          "description": "价格右侧文案",
+          "default": "''"
+        },
+        {
+          "name": "buttonText",
+          "required": false,
+          "type": "string",
+          "description": "按钮文字",
+          "default": "'提交订单'"
+        },
+        {
+          "name": "buttonType",
+          "required": false,
+          "type": "'primary' | 'success' | 'warning' | 'error' | 'info'",
+          "description": "按钮类型",
+          "default": "'primary'"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "按钮是否禁用",
+          "default": "false"
+        },
+        {
+          "name": "isLoading",
+          "required": false,
+          "type": "boolean",
+          "description": "按钮是否加载中",
+          "default": "false"
+        },
+        {
+          "name": "tip",
+          "required": false,
+          "type": "string",
+          "description": "顶部提示文案",
+          "default": "''"
+        },
+        {
+          "name": "isSafeArea",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示顶部安全区占位（固定底部时）",
+          "default": "true"
+        },
+        {
+          "name": "isFixed",
+          "required": false,
+          "type": "boolean",
+          "description": "是否固定在底部",
+          "default": "true"
+        },
+        {
+          "name": "zIndex",
+          "required": false,
+          "type": "number",
+          "description": "层级",
+          "default": "100"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": ["tip", "default", "button"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-submit-bar :price=\"30.5\" button-text=\"提交订单\" @on-submit=\"onSubmit\" />"
+        },
+        {
+          "title": "带提示",
+          "code": "<see-submit-bar :price=\"128\" tip=\"你的收货地址不在配送范围内\" button-text=\"结算\" />"
         }
       ],
       "related": []

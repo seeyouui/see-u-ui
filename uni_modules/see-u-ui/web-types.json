@@ -7920,6 +7920,151 @@
           ]
         },
         {
+          "name": "see-submit-bar",
+          "description": "用于订单结算页底部的提交栏。展示合计金额、提示文案与提交按钮，支持禁用/加载、安全区与固定底部，可插槽扩展左侧内容。",
+          "doc-url": "https://www.seeuui.cn/components/submit-bar/",
+          "attributes": [
+            {
+              "name": "price",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "金额（分或元，取决于 decimalLength；默认按元）",
+              "default": "0"
+            },
+            {
+              "name": "decimalLength",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "金额小数位数",
+              "default": "2"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "label",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "价格左侧文案",
+              "default": "'合计：'"
+            },
+            {
+              "name": "suffixLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "价格右侧文案",
+              "default": "''"
+            },
+            {
+              "name": "buttonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "按钮文字",
+              "default": "'提交订单'"
+            },
+            {
+              "name": "buttonType",
+              "value": {
+                "kind": "expression",
+                "type": "'primary' | 'success' | 'warning' | 'error' | 'info'"
+              },
+              "description": "按钮类型",
+              "default": "'primary'"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "按钮是否禁用",
+              "default": "false"
+            },
+            {
+              "name": "isLoading",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "按钮是否加载中",
+              "default": "false"
+            },
+            {
+              "name": "tip",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "顶部提示文案",
+              "default": "''"
+            },
+            {
+              "name": "isSafeArea",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示顶部安全区占位（固定底部时）",
+              "default": "true"
+            },
+            {
+              "name": "isFixed",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否固定在底部",
+              "default": "true"
+            },
+            {
+              "name": "zIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "层级",
+              "default": "100"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "tip"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "button"
+            }
+          ]
+        },
+        {
           "name": "see-subsection",
           "description": "分段选择器,在若干互斥选项间单选切换,支持 default/button/pill 三种样式、多种尺寸与自定义选中色",
           "doc-url": "https://www.seeuui.cn/components/subsection/",

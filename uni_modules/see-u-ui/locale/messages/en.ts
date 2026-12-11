@@ -74,6 +74,7 @@ import sidebar from './sidebar'
 import shareSheet from './shareSheet'
 import signature from './signature'
 import pullRefresh from './pullRefresh'
+import submitBar from './submitBar'
 import countTo from './countTo'
 import list from './list'
 import virtualList from './virtualList'
@@ -166,6 +167,7 @@ const en = {
   ...shareSheet.en,
   ...signature.en,
   ...pullRefresh.en,
+  ...submitBar.en,
   ...countTo.en,
   ...list.en,
   ...virtualList.en,
