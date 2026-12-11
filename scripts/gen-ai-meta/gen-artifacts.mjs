@@ -3,11 +3,11 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import url from 'node:url'
+import { ROOT, resolveDocRoot } from './resolve-roots.mjs'
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
-const ROOT = path.resolve(__dirname, '../..')
-// 文档仓库根目录可通过环境变量 SEE_UI_DOC_ROOT 覆盖（默认值为维护者本地路径）
-const DOC_PUBLIC = path.join(process.env.SEE_UI_DOC_ROOT || 'E:/000seeuui/see-u-ui-doc', 'docs/public')
+// DOC: SEE_UI_DOC_ROOT → sibling ../see-u-ui-doc → legacy Windows path
+const DOC_PUBLIC = path.join(resolveDocRoot(), 'docs/public')
 const SITE = 'https://www.seeuui.cn'
 
 const reg = JSON.parse(fs.readFileSync(path.join(__dirname, 'registry.json'), 'utf8'))

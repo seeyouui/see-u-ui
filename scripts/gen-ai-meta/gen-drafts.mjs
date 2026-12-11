@@ -4,11 +4,12 @@ import path from 'node:path'
 import url from 'node:url'
 import { extractSidebarMap } from './extract-sidebar.mjs'
 
+import { ROOT, resolveDocRoot } from './resolve-roots.mjs'
+
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
-const ROOT = path.resolve(__dirname, '../..')
 const COMP_DIR = path.join(ROOT, 'uni_modules/see-u-ui/components')
-// 文档仓库根目录可通过环境变量 SEE_UI_DOC_ROOT 覆盖（默认值为维护者本地路径）
-const DOC_DIR = path.join(process.env.SEE_UI_DOC_ROOT || 'E:/000seeuui/see-u-ui-doc', 'docs/components')
+// DOC: SEE_UI_DOC_ROOT → sibling ../see-u-ui-doc → legacy Windows path
+const DOC_DIR = path.join(resolveDocRoot(), 'docs/components')
 
 // 子组件 -> 父组件（继承分组与文档）
 const PARENT = {
