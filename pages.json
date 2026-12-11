@@ -210,6 +210,13 @@
       }
     },
     {
+      "path": "pages/seeImgCropper/index",
+      "style": {
+        "navigationBarTitleText": "ImgCropper 图片裁剪",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seePasswordInput/index",
       "style": {
         "navigationBarTitleText": "PasswordInput 密码输入框"

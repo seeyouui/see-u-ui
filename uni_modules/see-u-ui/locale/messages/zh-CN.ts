@@ -8,6 +8,7 @@ import text from './text'
 import calendar from './calendar'
 import picker from './picker'
 import upload from './upload'
+import imgCropper from './imgCropper'
 import pagination from './pagination'
 import table from './table'
 import empty from './empty'
@@ -198,6 +199,7 @@ const zhCN = {
   ...divider['zh-CN'],
   ...sortButton['zh-CN'],
   ...curtain['zh-CN'],
+  ...imgCropper['zh-CN'],
   ...avatarGroup['zh-CN'],
   ...lineProgress['zh-CN'],
   ...circleProgress['zh-CN'],

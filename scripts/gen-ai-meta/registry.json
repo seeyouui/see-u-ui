@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T20:05:49.959Z",
-  "total": 121,
-  "withMeta": 121,
+  "generatedAt": "2026-12-11T20:18:20.080Z",
+  "total": 122,
+  "withMeta": 122,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -5144,6 +5144,153 @@
         {
           "title": "禁用缩放",
           "code": "<see-image-preview v-model:show=\"show\" :images=\"images\" :is-zoomable=\"false\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeImgCropper",
+      "tag": "see-img-cropper",
+      "title": "图片裁剪",
+      "titleEn": "ImgCropper",
+      "category": "表单组件",
+      "description": "图片裁剪弹层：固定裁剪框内拖动/捏合缩放图片，支持旋转与导出，适合头像、封面等上传前二次裁切场景。",
+      "docUrl": "/components/img-cropper/",
+      "props": [
+        {
+          "name": "show",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示（v-model:show）",
+          "default": "false"
+        },
+        {
+          "name": "src",
+          "required": false,
+          "type": "string",
+          "description": "待裁剪图片地址（本地临时路径或网络 URL）",
+          "default": "''"
+        },
+        {
+          "name": "aspectRatio",
+          "required": false,
+          "type": "number",
+          "description": "裁剪框宽高比（宽/高），例如 1 为正方形、16/9 为宽屏",
+          "default": "1"
+        },
+        {
+          "name": "cropWidth",
+          "required": false,
+          "type": "string",
+          "description": "裁剪框宽度（CSS 长度，高度由 aspectRatio 推导）",
+          "default": "'560rpx'"
+        },
+        {
+          "name": "maxZoom",
+          "required": false,
+          "type": "number",
+          "description": "最大缩放倍数（相对铺满裁剪框的基准）",
+          "default": "3"
+        },
+        {
+          "name": "isShowRotate",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示旋转按钮",
+          "default": "true"
+        },
+        {
+          "name": "exportType",
+          "required": false,
+          "type": "'png' | 'jpg'",
+          "description": "导出图片类型",
+          "default": "'png'"
+        },
+        {
+          "name": "quality",
+          "required": false,
+          "type": "number",
+          "description": "JPG 质量 0-1",
+          "default": "0.92"
+        },
+        {
+          "name": "outputWidth",
+          "required": false,
+          "type": "number",
+          "description": "导出宽度（px）；不传则按原图像素裁剪尺寸",
+          "default": "0"
+        },
+        {
+          "name": "cancelText",
+          "required": false,
+          "type": "string",
+          "description": "取消按钮文案",
+          "default": "'取消'"
+        },
+        {
+          "name": "confirmText",
+          "required": false,
+          "type": "string",
+          "description": "确认按钮文案",
+          "default": "'完成'"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "顶部标题",
+          "default": "'裁剪'"
+        },
+        {
+          "name": "overlayBackground",
+          "required": false,
+          "type": "string",
+          "description": "遮罩背景",
+          "default": "'rgba(0, 0, 0, 0.9)'"
+        },
+        {
+          "name": "zIndex",
+          "required": false,
+          "type": "number",
+          "description": "z-index",
+          "default": "2100"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "type": "number",
+          "description": "动画时长 ms",
+          "default": "280"
+        },
+        {
+          "name": "isLockScroll",
+          "required": false,
+          "type": "boolean",
+          "description": "是否锁定背景滚动",
+          "default": "true"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "'图片裁剪'"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-img-cropper v-model:show=\"show\" :src=\"src\" @on-confirm=\"onConfirm\" />"
+        },
+        {
+          "title": "宽高比 16:9",
+          "code": "<see-img-cropper v-model:show=\"show\" :src=\"src\" :aspect-ratio=\"16/9\" />"
+        },
+        {
+          "title": "导出 JPG",
+          "code": "<see-img-cropper v-model:show=\"show\" :src=\"src\" export-type=\"jpg\" :quality=\"0.9\" :output-width=\"720\" />"
         }
       ],
       "related": []
