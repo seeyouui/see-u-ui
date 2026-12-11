@@ -1,7 +1,9 @@
 // 从文档 sidebar.ts 抽取 slug -> {category, en, zh}
 import fs from 'node:fs'
+import path from 'node:path'
 
-const SIDEBAR = 'E:/000seeuui/see-u-ui-doc/docs/.vitepress/sidebar.ts'
+// 文档仓库根目录可通过环境变量 SEE_UI_DOC_ROOT 覆盖（默认值为维护者本地路径）
+const SIDEBAR = path.join(process.env.SEE_UI_DOC_ROOT || 'E:/000seeuui/see-u-ui-doc', 'docs/.vitepress/sidebar.ts')
 
 export function extractSidebarMap() {
   const src = fs.readFileSync(SIDEBAR, 'utf8')

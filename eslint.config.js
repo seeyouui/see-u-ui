@@ -13,7 +13,7 @@ export default [
   },
   ...vue.configs['flat/recommended'],
   {
-    files: ['**/*.vue', '**/*.js', '**/*.ts'],
+    files: ['**/*.vue', '**/*.js', '**/*.mjs', '**/*.cjs', '**/*.ts'],
     languageOptions: {
       parser: vueParser,
       parserOptions: {

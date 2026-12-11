@@ -22,7 +22,7 @@ importers:
         specifier: '*'
         version: 3.4.28
       '@dcloudio/uni-app':
-        specifier: '*'
+        specifier: 2.0.2-5000720260410001
         version: 2.0.2-5000720260410001(@dcloudio/types@3.4.28)(@vue/composition-api@1.7.2(vue@3.5.26(typescript@5.9.3)))
       '@eslint/js':
         specifier: ^9.39.2

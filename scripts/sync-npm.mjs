@@ -1,4 +1,3 @@
-/* global console, process */
 // 把 uni_modules/see-u-ui/ 同步到 npm 发布根 see-u-ui-npm/src/
 // 等价于 CI 中 rsync -av --delete 的生命周期内操作
 // 运行：node scripts/sync-npm.mjs
@@ -10,7 +9,8 @@ import url from 'node:url'
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 const SRC = path.join(ROOT, 'uni_modules/see-u-ui')
-const NPM_ROOT = 'E:/000seeuui/see-u-ui-npm'
+// 可通过环境变量 SEE_UI_NPM_ROOT 覆盖（默认值为维护者本地路径）
+const NPM_ROOT = process.env.SEE_UI_NPM_ROOT || 'E:/000seeuui/see-u-ui-npm'
 const DEST = path.join(NPM_ROOT, 'src')
 const EXCLUDE = new Set(['.git', 'node_modules', '.DS_Store'])
 
