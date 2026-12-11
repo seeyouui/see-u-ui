@@ -2239,6 +2239,79 @@
           ]
         },
         {
+          "name": "see-contact-card",
+          "description": "订单页联系人卡片。支持添加态与编辑态，展示姓名与电话，适用于确认订单与收货人信息入口。",
+          "doc-url": "https://www.seeuui.cn/components/contact-card/",
+          "attributes": [
+            {
+              "name": "type",
+              "value": {
+                "kind": "expression",
+                "type": "'add' | 'edit'"
+              },
+              "description": "卡片类型：add 添加态 / edit 展示已选联系人",
+              "default": "'add'"
+            },
+            {
+              "name": "name",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "联系人姓名（type=edit）",
+              "default": "''"
+            },
+            {
+              "name": "tel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "联系人电话（type=edit）",
+              "default": "''"
+            },
+            {
+              "name": "addText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "添加态文案",
+              "default": "'添加联系人'"
+            },
+            {
+              "name": "editable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否可点击（显示右侧箭头）",
+              "default": "true"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "icon"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "extra"
+            }
+          ]
+        },
+        {
           "name": "see-copy",
           "description": "点击即复制文本到剪贴板的包裹容器，通过 text 指定内容，复制成功可自动弹 Toast 提示，支持成功/失败事件回调",
           "doc-url": "https://www.seeuui.cn/components/copy/",

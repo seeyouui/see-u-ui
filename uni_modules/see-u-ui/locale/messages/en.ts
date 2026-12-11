@@ -77,6 +77,7 @@ import pullRefresh from './pullRefresh'
 import submitBar from './submitBar'
 import goodsAction from './goodsAction'
 import addressList from './addressList'
+import contactCard from './contactCard'
 import area from './area'
 import rollingText from './rollingText'
 import barrage from './barrage'
@@ -175,6 +176,7 @@ const en = {
   ...submitBar.en,
   ...goodsAction.en,
   ...addressList.en,
+  ...contactCard.en,
   ...area.en,
   ...rollingText.en,
   ...barrage.en,
