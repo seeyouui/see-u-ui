@@ -1,5 +1,8 @@
 ## 未发布
 
+- fix(empty): render image prop; wire 15 entry-missing components into install/index (round 110)
+- docs(demo): enrich Empty / Link / Box demos (round 110)
+
 - perf(bundle): tree-shaking DX — split install entry, SeeYouUIResolver, sideEffects (round 109)
 
 - feat(anchor): 新增 SeeAnchor 锚点导航（点击定位/滚动高亮） round 108

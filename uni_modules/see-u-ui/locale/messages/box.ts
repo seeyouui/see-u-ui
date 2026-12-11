@@ -15,7 +15,9 @@ const zhCN = {
   'box.demo.largeShadow': '大阴影',
   'box.demo.row1': '第一行',
   'box.demo.row2': '第二行',
-  'box.demo.row3': '第三行'
+  'box.demo.row3': '第三行',
+  'box.demo.border': '边框',
+  'box.demo.borderBox': '带边框的盒子'
 }
 
 const en = {
@@ -32,7 +34,9 @@ const en = {
   'box.demo.largeShadow': 'Large Shadow',
   'box.demo.row1': 'Row 1',
   'box.demo.row2': 'Row 2',
-  'box.demo.row3': 'Row 3'
+  'box.demo.row3': 'Row 3',
+  'box.demo.border': 'Border',
+  'box.demo.borderBox': 'Box with border'
 }
 
 export default { 'zh-CN': zhCN, en }

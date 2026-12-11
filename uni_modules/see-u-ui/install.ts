@@ -121,6 +121,22 @@ import { SeeWatermark } from './components/see-watermark/index'
 import { SeeCoupon } from './components/see-coupon/index'
 import { SeeScratchCard } from './components/see-scratch-card/index'
 
+import { SeeBackTop } from './components/see-backtop/index'
+import { SeeCityLocate } from './components/see-city-locate/index'
+import { SeeDropdown } from './components/see-dropdown/index'
+import { SeeDropdownItem } from './components/see-dropdown-item/index'
+import { SeeEmpty } from './components/see-empty/index'
+import { SeeIndexList } from './components/see-index-list/index'
+import { SeeNavbar } from './components/see-navbar/index'
+import { SeeNavbarMini } from './components/see-navbar-mini/index'
+import { SeePagination } from './components/see-pagination/index'
+import { SeeSteps } from './components/see-steps/index'
+import { SeeSubsection } from './components/see-subsection/index'
+import { SeeTabs } from './components/see-tabs/index'
+import { SeeTabPane } from './components/see-tab-pane/index'
+import { SeeTabbar } from './components/see-tabbar/index'
+import { SeeTree } from './components/see-tree/index'
+
 const components: Component[] = [
   // 原有组件
   SeeButton,
@@ -254,7 +270,23 @@ const components: Component[] = [
   SeeBarrage,
   SeeMarquee,
   SeePrice,
-  SeeFilter
+  SeeFilter,
+  // 入口补全（此前仅 easycom 可用）
+  SeeBackTop,
+  SeeCityLocate,
+  SeeDropdown,
+  SeeDropdownItem,
+  SeeEmpty,
+  SeeIndexList,
+  SeeNavbar,
+  SeeNavbarMini,
+  SeePagination,
+  SeeSteps,
+  SeeSubsection,
+  SeeTabs,
+  SeeTabPane,
+  SeeTabbar,
+  SeeTree
 ]
 
 export interface SeeYouUIOptions {

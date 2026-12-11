@@ -25,6 +25,21 @@
         <view class="gap-12"></view>
         <see-link :text="t('link.demo.customLineColor')" is-line line-color="#52f7bd" type="primary" href="https://www.baidu.com" />
       </view>
+
+      <text class="title">{{ t('link.demo.protocols') }}</text>
+      <view class="content">
+        <see-link :text="t('link.demo.tel')" type="success" href="tel:10086" />
+        <view class="gap-12"></view>
+        <see-link :text="t('link.demo.mail')" type="warning" href="mailto:hi@seeuui.cn" />
+      </view>
+      <text class="title">{{ t('link.demo.size') }}</text>
+      <view class="content">
+        <see-link text="14px" type="primary" :size="14" href="https://www.seeuui.cn" />
+        <view class="gap-12"></view>
+        <see-link text="18px" type="primary" :size="18" href="https://www.seeuui.cn" />
+        <view class="gap-12"></view>
+        <see-link text="22px" type="primary" :size="22" href="https://www.seeuui.cn" />
+      </view>
     </view>
   </see-config>
 </template>

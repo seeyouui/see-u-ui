@@ -3,7 +3,8 @@
     <!-- 图片区域 -->
     <view class="see-empty__image" :style="imageStyle">
       <slot name="image">
-        <text class="see-empty__icon">{{ iconEmoji }}</text>
+        <image v-if="image" class="see-empty__img" :src="image" mode="aspectFit" />
+        <text v-else-if="iconEmoji" class="see-empty__icon">{{ iconEmoji }}</text>
       </slot>
     </view>
 
@@ -120,6 +121,11 @@ const handleAction = () => {
     width: var(--see-empty-image-size, 320rpx);
     height: var(--see-empty-image-size, 320rpx);
     margin-bottom: 32rpx;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
   }
 
   &__icon {
