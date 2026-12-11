@@ -189,6 +189,7 @@ const list = [
       { en: 'CouponList', zh: '优惠券列表', url: '/pages/seeCouponList/index' },
       { en: 'CouponCell', zh: '优惠券单元格', url: '/pages/seeCouponCell/index' },
       { en: 'ProductCard', zh: '商品卡片', url: '/pages/seeProductCard/index' },
+      { en: 'Price', zh: '价格', url: '/pages/seePrice/index' },
       { en: 'Sku', zh: '商品规格', url: '/pages/seeSku/index' },
       { en: 'ScratchCard', zh: '刮刮卡', url: '/pages/seeScratchCard/index' },
       { en: 'SubmitBar', zh: '提交订单栏', url: '/pages/seeSubmitBar/index' },
