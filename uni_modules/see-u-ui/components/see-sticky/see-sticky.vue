@@ -73,93 +73,79 @@ const placeholderStyle = computed(() => {
 
 type Rect = { top: number; bottom: number; left: number; width: number; height: number }
 
-function measureRects(): Promise<{ placeholder?: Rect; content?: Rect; container?: Rect }> {
-  return new Promise((resolve) => {
-    const scoped = createScopedSelectorQuery(instance)
-    scoped.select('.see-sticky__placeholder').boundingClientRect()
-    scoped.select('.see-sticky').boundingClientRect()
-
-    const finish = (placeholder?: Rect, content?: Rect, container?: Rect) => {
-      resolve({ placeholder, content, container })
-    }
-
-    if (props.container) {
-      // 容器在页面级节点上，不能用组件 .in(proxy) 查询
-      const pageQuery = uni.createSelectorQuery()
-      pageQuery.select(props.container).boundingClientRect()
-      pageQuery.exec((pageRes: Array<Rect | null> | null) => {
-        scoped.exec((res: Array<Rect | null> | null) => {
-          finish((res && res[0]) || undefined, (res && res[1]) || undefined, (pageRes && pageRes[0]) || undefined)
-        })
-      })
-      return
-    }
-
-    scoped.exec((res: Array<Rect | null> | null) => {
-      finish((res && res[0]) || undefined, (res && res[1]) || undefined)
-    })
-  })
-}
-
 function applyFixedState(nextFixed: boolean, nextTop: number, placeholder: Rect, scrollPos: number) {
   fixedTop.value = nextTop
   fixedLeft.value = placeholder.left
   fixedWidth.value = placeholder.width
   scrollTopState.value = scrollPos
-  if (nextFixed !== isFixed.value || (nextFixed && fixedTop.value !== nextTop)) {
+  if (nextFixed !== isFixed.value) {
     isFixed.value = nextFixed
     emit('onScroll', { isFixed: isFixed.value, scrollTop: scrollTopState.value })
-  } else if (nextFixed) {
-    // keep geometry updated while fixed
-    fixedTop.value = nextTop
   }
 }
 
-// 统一的滚动处理函数（使用跨端安全的 raf 节流，小程序 / App 自动回退到 setTimeout）
-// 关键：始终以占位元素(.see-sticky__placeholder)测量原始位置。
-// 内容切 fixed 后其自身 top 恒等于 offsetTop，无法用于判断退出吸顶；
-// 占位元素留在文档流中，其 top 能真实反映滚动位置，据此判断进入/退出。
-// 若指定 container：吸顶不得越过容器底部（内容贴着容器底一起滚走）。
+function readExecRects(callback: (rects: { placeholder?: Rect; content?: Rect; container?: Rect }) => void) {
+  const scoped = createScopedSelectorQuery(instance)
+  scoped.select('.see-sticky__placeholder').boundingClientRect()
+  scoped.select('.see-sticky').boundingClientRect()
+
+  if (props.container) {
+    const pageQuery = uni.createSelectorQuery()
+    pageQuery.select(props.container).boundingClientRect()
+    pageQuery.exec((pageRes: Array<Rect | null> | null) => {
+      scoped.exec((res: Array<Rect | null> | null) => {
+        callback({
+          placeholder: (res && res[0]) || undefined,
+          content: (res && res[1]) || undefined,
+          container: (pageRes && pageRes[0]) || undefined
+        })
+      })
+    })
+    return
+  }
+
+  scoped.exec((res: Array<Rect | null> | null) => {
+    callback({
+      placeholder: (res && res[0]) || undefined,
+      content: (res && res[1]) || undefined
+    })
+  })
+}
+
+// 统一的滚动处理函数（使用跨端安全的 raf 节流）
+// 关键：始终以占位元素测量原始位置；container 限制不超出容器底部。
 const handleScroll = (scrollPos?: number) => {
   if (!props.isEnabled || ticking) return
   ticking = true
   raf(() => {
-    measureRects()
-      .then(({ placeholder, content, container }) => {
-        if (!placeholder) {
-          ticking = false
-          return
-        }
-        // 记录内容原始高度（未 fixed 时占位=内容高度）
-        if (!isFixed.value && content && content.height) {
-          contentHeight.value = content.height
-        }
-        const height = contentHeight.value || content?.height || placeholder.height || 0
-        const offset = props.offsetTop
-        const pos = scrollPos ?? Math.max(0, -placeholder.top + offset)
-
-        let nextFixed = placeholder.top <= offset
-        let nextTop = offset
-
-        if (nextFixed && container && height > 0) {
-          const maxTop = container.bottom - height
-          if (maxTop < offset) {
-            // 容器即将滚出：贴着容器底（仍用 fixed，top 随容器底变化）
-            nextTop = maxTop
-            nextFixed = container.bottom > 0
-          }
-        }
-
-        if (!props.isEnabled) {
-          nextFixed = false
-        }
-
-        applyFixedState(nextFixed, nextTop, placeholder, pos)
+    readExecRects(({ placeholder, content, container }) => {
+      if (!placeholder) {
         ticking = false
-      })
-      .catch(() => {
-        ticking = false
-      })
+        return
+      }
+      if (!isFixed.value && content && content.height) {
+        contentHeight.value = content.height
+      }
+      const height = contentHeight.value || content?.height || placeholder.height || 0
+      const offset = props.offsetTop
+      const pos = typeof scrollPos === 'number' ? scrollPos : Math.max(0, -placeholder.top + offset)
+
+      let nextFixed = placeholder.top <= offset
+      let nextTop = offset
+
+      if (nextFixed && container && height > 0) {
+        const maxTop = container.bottom - height
+        if (maxTop < offset) {
+          nextTop = maxTop
+          nextFixed = container.bottom > 0
+        }
+      }
+
+      if (!props.isEnabled) nextFixed = false
+
+      applyFixedState(nextFixed, nextTop, placeholder, pos)
+      ticking = false
+    })
   })
 }
 
@@ -206,7 +192,11 @@ onMounted(() => {
     window.addEventListener('scroll', handleH5Scroll, { passive: true })
   }
   // #endif
-  handleScroll(typeof props.scrollTop === 'number' ? props.scrollTop : undefined)
+  // 仅在受控 scrollTop（scroll-view）时主动检测；页面滚动等 onPageScroll / window scroll，
+  // 避免 mount 阶段抢先 emit 导致 MP 用例读到首帧 scrollTop=0。
+  if (typeof props.scrollTop === 'number') {
+    handleScroll(props.scrollTop)
+  }
 })
 
 onUnmounted(() => {
