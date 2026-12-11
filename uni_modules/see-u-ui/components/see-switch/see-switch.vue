@@ -1,5 +1,12 @@
 <template>
-  <view class="see-switch" :class="switchClasses" @click="handleClick">
+  <view
+    class="see-switch"
+    :class="switchClasses"
+    role="switch"
+    :aria-checked="isActive ? 'true' : 'false'"
+    :aria-disabled="mergedDisabled || isReadonly ? 'true' : 'false'"
+    @click="handleClick"
+  >
     <!-- 文字描述 - 未选中 -->
     <text v-if="inactiveText && !isRightText" class="see-switch__text" :class="{ 'see-switch__text--active': !isActive }">
       {{ inactiveText }}

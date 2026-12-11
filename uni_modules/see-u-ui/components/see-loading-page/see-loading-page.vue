@@ -10,6 +10,10 @@
         }
       ]"
       :style="maskStyle"
+      role="status"
+      aria-live="polite"
+      :aria-busy="props.loading ? 'true' : 'false'"
+      :aria-label="props.isShowMessage ? resolvedMessage : undefined"
     >
       <view class="see-loading-page__content">
         <see-loading-icon :type="props.iconType" :size="props.iconSize" />

@@ -8,6 +8,8 @@
       }
     ]"
     :style="overlayStyle"
+    role="presentation"
+    aria-hidden="true"
     @click="handleClick"
   >
     <slot />

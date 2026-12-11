@@ -32,6 +32,9 @@
         ]"
         :hover-class="getHoverClass"
         :disabled="props.isDisabled || props.loading"
+        :aria-busy="props.loading ? 'true' : 'false'"
+        :aria-disabled="props.isDisabled || props.loading ? 'true' : 'false'"
+        :aria-label="displayText || undefined"
         @click="onClick($event)"
       >
         <text :style="{ color: props.textColor }" class="title">{{ displayText }}</text>
