@@ -1,7 +1,7 @@
 <template>
   <view>
     <!-- Tabbar 主体 -->
-    <view class="see-tabbar" :class="tabbarClass" :style="tabbarStyle">
+    <view class="see-tabbar" :class="tabbarClass" :style="tabbarStyle" role="navigation">
       <!-- 安全区底部 -->
       <!-- #ifdef H5 -->
       <view v-if="safeAreaInsetBottom" class="see-tabbar__safe-area" style="padding-bottom: env(safe-area-inset-bottom)" />
@@ -11,7 +11,7 @@
       <!-- #endif -->
 
       <!-- Tab 列表 -->
-      <view class="see-tabbar__content">
+      <view class="see-tabbar__content" role="tablist">
         <view
           v-for="(tab, index) in internalTabs"
           :key="tab.name"
@@ -21,6 +21,10 @@
             'see-tabbar__item--disabled': tab.isDisabled,
             'see-tabbar__item--center': tab.isCenter
           }"
+          role="tab"
+          :aria-selected="modelValue === tab.name ? 'true' : 'false'"
+          :aria-disabled="tab.isDisabled ? 'true' : 'false'"
+          :aria-label="tab.text || String(tab.name)"
           @tap="handleTabClick(tab, index)"
         >
           <!-- 中央凸起按钮 -->
