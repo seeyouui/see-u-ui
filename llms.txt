@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 114
+版本: 1.3.3 | 组件数: 115
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -15,6 +15,7 @@
 - `<see-badge>` Badge badge：徽标数组件，用于显示未读消息数量、状态提示等，支持圆点/数字两种形式、主题色、最大值溢出、绝对定位与显隐动画 [文档](https://www.seeuui.cn/components/badge/)
 - `<see-button>` Button 按钮：基于 uni-app button 二次封装，支持 5 种预置类型、4 种尺寸、镂空、水波纹与自定义颜色。 [文档](https://www.seeuui.cn/components/button/)
 - `<see-config>` Config config：全局配置注入组件，作为应用根容器提供主题（明暗）、主题色 CSS 变量与全局骨架屏能力，内容通过默认插槽渲染 [文档](https://www.seeuui.cn/components/config/)
+- `<see-highlight>` Highlight 文本高亮：按关键词高亮文本片段，支持多关键词、大小写、自动转义与自定义高亮样式，适合搜索结果与关键词标注。 [文档](https://www.seeuui.cn/components/highlight/)
 - `<see-icon>` Icon 图标：图标组件，支持 Unicode 字符、图片路径、自定义图标字体等 [文档](https://www.seeuui.cn/components/icon/)
 - `<see-image>` Image 图片：基于 uni-app image 二次封装的图片组件，集成加载动画、错误占位、点击预览、遮罩层与淡入效果 [文档](https://www.seeuui.cn/components/image/)
 - `<see-link>` Link 链接：超链接文本组件，支持预置主题色、自定义颜色与下划线，点击可跳转 http/tel/mailto（小程序端复制链接到剪贴板） [文档](https://www.seeuui.cn/components/link/)

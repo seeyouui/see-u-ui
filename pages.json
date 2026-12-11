@@ -422,6 +422,13 @@
       }
     },
     {
+      "path": "pages/seeHighlight/index",
+      "style": {
+        "navigationBarTitleText": "Highlight 文本高亮",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seePullRefresh/index",
       "style": {
         "navigationBarTitleText": "PullRefresh 下拉刷新"
