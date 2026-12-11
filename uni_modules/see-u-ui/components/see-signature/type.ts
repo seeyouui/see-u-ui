@@ -54,6 +54,12 @@ export type SeeSignatureEmits = {
 export type SeeSignatureExpose = {
   clear: () => void
   isEmpty: () => boolean
-  /** 导出 dataURL；小程序端可能返回临时路径或空串 */
+  /**
+   * 导出图片：H5 返回 dataURL；小程序/App 走 canvasToTempFilePath，返回临时路径（失败为空串）
+   */
   toDataURL: () => Promise<string>
+  /**
+   * 仅小程序/App：uni.canvasToTempFilePath 临时路径；H5 返回空串
+   */
+  toTempFilePath: () => Promise<string>
 }
