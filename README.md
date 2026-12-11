@@ -1,15 +1,17 @@
 <p align="center">
   <a href="https://seeuui.cn/" target="_blank" rel="noopener noreferrer">
-    <img width="180" src="https://raw.githubusercontent.com/GmhLovEDM/bolgImage/main/seeui.png" alt="Vite logo">
+    <img width="180" src="https://raw.githubusercontent.com/GmhLovEDM/bolgImage/main/seeui.png" alt="SeeYouUI logo">
   </a>
 </p>
 <br/>
 <p align="center">
-  <a href="https://www.npmjs.com/package/see-u-ui"><img src="https://img.shields.io/npm/v/vite.svg" alt="npm package"></a>
+  <a href="https://www.npmjs.com/package/see-u-ui"><img src="https://img.shields.io/npm/v/see-u-ui.svg" alt="npm package"></a>
+  <a href="https://github.com/seeyouui/see-u-ui/actions/workflows/ci.yml"><img src="https://github.com/seeyouui/see-u-ui/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/seeyouui/see-u-ui/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="license"></a>
   <!-- <a href="https://nodejs.org/en/about/previous-releases"><img src="https://img.shields.io/node/v/vite.svg" alt="node compatibility"></a> -->
-  <a href="https://github.com/GmhLovEDM/see-u-ui"><img src="https://img.shields.io/badge/github-seeui-s" alt="build status"></a>
+  <a href="https://github.com/seeyouui/see-u-ui"><img src="https://img.shields.io/badge/github-seeyouui%2Fsee--u--ui-black" alt="GitHub"></a>
     <br />
-  <a href="https://twitter.com/GmhLovEDM"><img src="https://img.shields.io/badge/Twitter-GmhLovEDM-blue" alt="discord chat"></a>
+  <a href="https://twitter.com/GmhLovEDM"><img src="https://img.shields.io/badge/Twitter-GmhLovEDM-blue" alt="Twitter"></a>
 </p>
 
 # SeeYouUI
@@ -23,6 +25,17 @@
 - 🔧 全链路开发和设计工具体系。
 - 🔨 深入每个细节的主题定制能力。
 - 🔑 完善的文档和示例，帮助您快速上手。
+
+## 本地开发
+
+```bash
+pnpm install          # 安装依赖（CI 使用 --frozen-lockfile）
+pnpm test:run         # 运行单元测试（默认模拟 H5，可用 UNI_PLATFORM=MP-WEIXIN 切换条件编译平台）
+pnpm lint:check       # ESLint 检查
+pnpm format:check     # Prettier 格式检查
+```
+
+组件源码位于 `uni_modules/see-u-ui`，演示页面位于 `pages/`，可直接用 HBuilderX 运行到 H5 / 小程序 / App。每个 PR 都会由 GitHub Actions 自动执行上述检查。
 
 ## 关于 PR
 
