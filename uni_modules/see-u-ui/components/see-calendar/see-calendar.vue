@@ -6,7 +6,7 @@
         <view class="see-calendar__title">{{ resolvedTitle }}</view>
       </slot>
       <slot name="subtitle">
-        <view v-if="subtitle" class="see-calendar__subtitle">{{ subtitle }}</view>
+        <view v-if="resolvedSubtitle" class="see-calendar__subtitle">{{ resolvedSubtitle }}</view>
       </slot>
     </view>
 
@@ -77,7 +77,7 @@
  * @property {Boolean}                         isReadonly        是否只读
  * @property {String}                          name              表单字段名
  * @property {String}                          title             顶部主标题
- * @property {String}                          subtitle          顶部副标题
+ * @property {String}                          subtitle          顶部副标题（空时范围模式选完起点后自动提示「请选择结束日期」）
  * @property {String}                          confirmText       确认按钮文字
  * @property {String}                          confirmDisabledText 范围未选完时按钮文字
  * @property {Boolean}                         isShowConfirm     是否显示确认按钮（默认 true）
@@ -512,6 +512,14 @@ function handleRangeSelect(date: Date) {
 
 /** ---------- 确认按钮 ---------- */
 const resolvedTitle = computed(() => props.title || t('calendar.title'))
+/** 副标题：显式 subtitle 优先；范围模式仅选中起点时自动提示选结束日期 */
+const resolvedSubtitle = computed(() => {
+  if (props.subtitle) return props.subtitle
+  if (props.mode === 'range' && innerValue.value.length === 1) {
+    return t('calendar.selectEndDate')
+  }
+  return ''
+})
 const resolvedConfirmText = computed(() => props.confirmText || t('calendar.confirm'))
 const resolvedConfirmDisabledText = computed(() => props.confirmDisabledText || t('calendar.confirmDisabled'))
 
