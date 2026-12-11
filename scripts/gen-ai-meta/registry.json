@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T18:39:40.124Z",
+  "generatedAt": "2026-12-11T18:43:41.450Z",
   "total": 115,
   "withMeta": 115,
   "components": [
@@ -617,14 +617,14 @@
           "required": false,
           "type": "string",
           "description": "文字/图标颜色",
-          "default": "'#fff'"
+          "default": "'var(--see-dark-text, #fff)'"
         },
         {
           "name": "bgColor",
           "required": false,
           "type": "string",
           "description": "背景色",
-          "default": "'var(--see-primary, #2979ff)'"
+          "default": "'var(--see-primary, #3c9cff)'"
         },
         {
           "name": "isLazyLoad",
@@ -729,6 +729,13 @@
           "type": "string",
           "description": "溢出徽标背景",
           "default": "'var(--see-tips-color, #969799)'"
+        },
+        {
+          "name": "overflowTextColor",
+          "required": false,
+          "type": "string",
+          "description": "溢出徽标文字色",
+          "default": "'var(--see-dark-text, #fff)'"
         },
         {
           "name": "customClass",

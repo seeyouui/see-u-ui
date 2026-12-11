@@ -38,12 +38,12 @@ export interface SeeAvatarProps {
   icon?: string
   /**
    * 文字/图标颜色
-   * @default '#fff'
+   * @default 'var(--see-dark-text, #fff)'
    */
   color?: string
   /**
    * 背景色
-   * @default 'var(--see-primary, #2979ff)'
+   * @default 'var(--see-primary, #3c9cff)'
    */
   bgColor?: string
   /**

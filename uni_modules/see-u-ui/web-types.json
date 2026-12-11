@@ -717,7 +717,7 @@
                 "type": "string"
               },
               "description": "文字/图标颜色",
-              "default": "'#fff'"
+              "default": "'var(--see-dark-text, #fff)'"
             },
             {
               "name": "bgColor",
@@ -726,7 +726,7 @@
                 "type": "string"
               },
               "description": "背景色",
-              "default": "'var(--see-primary, #2979ff)'"
+              "default": "'var(--see-primary, #3c9cff)'"
             },
             {
               "name": "isLazyLoad",
@@ -838,6 +838,15 @@
               },
               "description": "溢出徽标背景",
               "default": "'var(--see-tips-color, #969799)'"
+            },
+            {
+              "name": "overflowTextColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "溢出徽标文字色",
+              "default": "'var(--see-dark-text, #fff)'"
             },
             {
               "name": "customClass",

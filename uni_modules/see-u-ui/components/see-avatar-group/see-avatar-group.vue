@@ -25,7 +25,14 @@
         :style="itemStyle(visibleAvatars.length)"
         @tap.stop="onItemClick(-1, null)"
       >
-        <see-avatar :text="'+' + overflowCount" :size="size" :shape="shape" :bg-color="overflowBgColor" color="#fff" aria-label="more avatars" />
+        <see-avatar
+          :text="'+' + overflowCount"
+          :size="size"
+          :shape="shape"
+          :bg-color="overflowBgColor"
+          :color="overflowTextColor"
+          aria-label="more avatars"
+        />
       </view>
     </slot>
   </view>
@@ -57,6 +64,7 @@ const props = withDefaults(defineProps<SeeAvatarGroupProps>(), {
   borderColor: 'var(--see-bg-color, #fff)',
   borderWidth: '4rpx',
   overflowBgColor: 'var(--see-tips-color, #969799)',
+  overflowTextColor: 'var(--see-dark-text, #fff)',
   customClass: ''
 })
 

@@ -19,8 +19,8 @@
 | fit | `'aspectFill' \| 'aspectFit' \| 'widthFix' \| 'heightFix' \| 'scaleToFill'` | 否 | 'aspectFill' | 图片裁剪模式 |
 | text | `string` | 否 | '' | 无图片时的文字（如姓名首字母） |
 | icon | `string` | 否 | '👤' | 无图片时的图标（Unicode / 图片路径，走 see-icon） |
-| color | `string` | 否 | '#fff' | 文字/图标颜色 |
-| bgColor | `string` | 否 | 'var(--see-primary, #2979ff)' | 背景色 |
+| color | `string` | 否 | 'var(--see-dark-text, #fff)' | 文字/图标颜色 |
+| bgColor | `string` | 否 | 'var(--see-primary, #3c9cff)' | 背景色 |
 | isLazyLoad | `boolean` | 否 | true | 图片是否懒加载 |
 | ariaLabel | `string` | 否 | '' | 无障碍标签 |
 | customClass | `string` | 否 | - | 自定义根节点 class |
@@ -56,6 +56,7 @@
 | borderColor | `string` | 否 | 'var(--see-bg-color, #fff)' | 头像描边颜色（叠放分隔） |
 | borderWidth | `string` | 否 | '4rpx' | 描边宽度 |
 | overflowBgColor | `string` | 否 | 'var(--see-tips-color, #969799)' | 溢出徽标背景 |
+| overflowTextColor | `string` | 否 | 'var(--see-dark-text, #fff)' | 溢出徽标文字色 |
 | customClass | `string` | 否 | - | 自定义根节点 class |
 
 **Slots**: `default`

@@ -53,6 +53,11 @@ export interface SeeAvatarGroupProps {
    */
   overflowBgColor?: string
   /**
+   * 溢出徽标文字色
+   * @default 'var(--see-dark-text, #fff)'
+   */
+  overflowTextColor?: string
+  /**
    * 自定义根节点 class
    */
   customClass?: string

@@ -38,8 +38,8 @@ const props = withDefaults(defineProps<SeeAvatarProps>(), {
   fit: 'aspectFill',
   text: '',
   icon: '👤',
-  color: '#fff',
-  bgColor: 'var(--see-primary, #2979ff)',
+  color: 'var(--see-dark-text, #fff)',
+  bgColor: 'var(--see-primary, #3c9cff)',
   isLazyLoad: true,
   ariaLabel: '',
   customClass: ''
