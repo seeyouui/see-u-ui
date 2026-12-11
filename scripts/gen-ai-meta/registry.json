@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T20:18:20.080Z",
-  "total": 122,
-  "withMeta": 122,
+  "generatedAt": "2026-12-11T20:23:04.169Z",
+  "total": 123,
+  "withMeta": 123,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -8602,6 +8602,93 @@
         {
           "title": "半星与自定义数量",
           "code": "<see-rate v-model=\"value\" :count=\"5\" allow-half @on-change=\"handleChange\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeResult",
+      "tag": "see-result",
+      "title": "结果页",
+      "titleEn": "Result",
+      "category": "反馈组件",
+      "description": "操作结果反馈页：success / error / info / warning / waiting 状态图标与文案，支持主/次操作按钮与自定义插槽，适合支付、提交、审核结果等场景。",
+      "docUrl": "/components/result/",
+      "props": [
+        {
+          "name": "status",
+          "required": false,
+          "type": "'success' | 'error' | 'info' | 'warning' | 'waiting'",
+          "description": "结果状态",
+          "default": "'info'"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "标题",
+          "default": "''"
+        },
+        {
+          "name": "description",
+          "required": false,
+          "type": "string",
+          "description": "描述",
+          "default": "''"
+        },
+        {
+          "name": "icon",
+          "required": false,
+          "type": "string",
+          "description": "自定义图标（emoji / 字符）；空则用状态预设",
+          "default": "''"
+        },
+        {
+          "name": "image",
+          "required": false,
+          "type": "string",
+          "description": "自定义图片 URL（优先于 icon）",
+          "default": "''"
+        },
+        {
+          "name": "iconSize",
+          "required": false,
+          "type": "string",
+          "description": "图标/图片区域尺寸",
+          "default": "'200rpx'"
+        },
+        {
+          "name": "primaryText",
+          "required": false,
+          "type": "string",
+          "description": "主按钮文案（空则不显示）",
+          "default": "''"
+        },
+        {
+          "name": "secondaryText",
+          "required": false,
+          "type": "string",
+          "description": "次按钮文案（空则不显示）",
+          "default": "''"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签（默认用 title）",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": ["icon", "default", "extra"],
+      "examples": [
+        {
+          "title": "成功",
+          "code": "<see-result status=\"success\" title=\"支付成功\" description=\"订单已提交\" primary-text=\"查看订单\" @on-primary=\"goOrder\" />"
+        },
+        {
+          "title": "失败",
+          "code": "<see-result status=\"error\" title=\"提交失败\" description=\"请稍后重试\" primary-text=\"重新提交\" secondary-text=\"返回\" />"
         }
       ],
       "related": []

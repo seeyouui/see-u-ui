@@ -9431,6 +9431,106 @@
           "slots": []
         },
         {
+          "name": "see-result",
+          "description": "操作结果反馈页：success / error / info / warning / waiting 状态图标与文案，支持主/次操作按钮与自定义插槽，适合支付、提交、审核结果等场景。",
+          "doc-url": "https://www.seeuui.cn/components/result/",
+          "attributes": [
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'success' | 'error' | 'info' | 'warning' | 'waiting'"
+              },
+              "description": "结果状态",
+              "default": "'info'"
+            },
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "标题",
+              "default": "''"
+            },
+            {
+              "name": "description",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "描述",
+              "default": "''"
+            },
+            {
+              "name": "icon",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义图标（emoji / 字符）；空则用状态预设",
+              "default": "''"
+            },
+            {
+              "name": "image",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义图片 URL（优先于 icon）",
+              "default": "''"
+            },
+            {
+              "name": "iconSize",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "图标/图片区域尺寸",
+              "default": "'200rpx'"
+            },
+            {
+              "name": "primaryText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "主按钮文案（空则不显示）",
+              "default": "''"
+            },
+            {
+              "name": "secondaryText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "次按钮文案（空则不显示）",
+              "default": "''"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（默认用 title）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "icon"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "extra"
+            }
+          ]
+        },
+        {
           "name": "see-rolling-text",
           "description": "数字/字符翻滚动画组件，适合金额跳动、统计展示与抽奖结果等场景，支持方向、停止顺序与手动 start()。",
           "doc-url": "https://www.seeuui.cn/components/rolling-text/",

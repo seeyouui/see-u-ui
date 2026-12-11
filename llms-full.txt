@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 122 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 123 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -3137,6 +3137,36 @@ notify.show({ message: '自定义通知', type: 'warning', isClosable: true })
   success-text="刷新成功"
   @on-refresh="onRefresh"
 />
+```
+
+### Result 结果页 `<see-result>`
+
+操作结果反馈页：success / error / info / warning / waiting 状态图标与文案，支持主/次操作按钮与自定义插槽，适合支付、提交、审核结果等场景。
+文档: https://www.seeuui.cn/components/result/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| status | `'success' \| 'error' \| 'info' \| 'warning' \| 'waiting'` | 否 | 'info' | 结果状态 |
+| title | `string` | 否 | '' | 标题 |
+| description | `string` | 否 | '' | 描述 |
+| icon | `string` | 否 | '' | 自定义图标（emoji / 字符）；空则用状态预设 |
+| image | `string` | 否 | '' | 自定义图片 URL（优先于 icon） |
+| iconSize | `string` | 否 | '200rpx' | 图标/图片区域尺寸 |
+| primaryText | `string` | 否 | '' | 主按钮文案（空则不显示） |
+| secondaryText | `string` | 否 | '' | 次按钮文案（空则不显示） |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（默认用 title） |
+
+**Slots**: `icon`, `default`, `extra`
+
+**示例**
+
+```html
+<see-result status="success" title="支付成功" description="订单已提交" primary-text="查看订单" @on-primary="goOrder" />
+```
+```html
+<see-result status="error" title="提交失败" description="请稍后重试" primary-text="重新提交" secondary-text="返回" />
 ```
 
 ### ShareSheet 分享面板 `<see-share-sheet>`

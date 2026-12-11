@@ -781,6 +781,13 @@
         "navigationBarTitleText": "Empty 空状态",
         "enablePullDownRefresh": false
       }
+    },
+    {
+      "path": "pages/seeResult/index",
+      "style": {
+        "navigationBarTitleText": "Result 结果页",
+        "enablePullDownRefresh": false
+      }
     }
   ],
   "globalStyle": {

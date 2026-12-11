@@ -107,6 +107,7 @@ import { SeeActionSheet } from './components/see-action-sheet/index'
 import { SeeTooltip } from './components/see-tooltip/index'
 import { SeePopover } from './components/see-popover/index'
 import { SeeAlert } from './components/see-alert/index'
+import { SeeResult } from './components/see-result/index'
 import { SeeNoticeBar } from './components/see-notice-bar/index'
 import { SeeCollapse, SeeCollapseItem } from './components/see-collapse/index'
 import { SeeSwipeAction } from './components/see-swipe-action/index'
@@ -217,6 +218,7 @@ const components: Component[] = [
   // 反馈组件
   SeePopup,
   SeeToast,
+  SeeResult,
   SeeNotify,
   SeeModal,
   SeeActionSheet,
@@ -398,6 +400,7 @@ export {
   // 反馈组件
   SeePopup,
   SeeToast,
+  SeeResult,
   toast,
   SeeNotify,
   notify,
@@ -547,6 +550,7 @@ export type { UseSkeletonGlobalReturn } from './utils/hooks/useSkeletonGlobal'
 export type { SeeSkeletonGlobalProps } from './components/see-skeleton-global/type'
 export type { SeePopupProps, SeePopupEmits, PopupPosition } from './components/see-popup/type'
 export type { SeeToastProps, SeeToastEmits, ToastOptions, ToastType, ToastPosition } from './components/see-toast/type'
+export type { SeeResultProps, SeeResultEmits, ResultStatus } from './components/see-result/type'
 export type { SeeNotifyProps, SeeNotifyEmits, NotifyOptions, NotifyType } from './components/see-notify/type'
 export type { SeeModalProps, SeeModalEmits, ModalOptions, ModalConfirmType } from './components/see-modal/type'
 export type { SeeActionSheetProps, SeeActionSheetEmits, ActionSheetAction } from './components/see-action-sheet/type'
