@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-07-18T02:45:05.466Z",
+  "generatedAt": "2026-12-11T10:42:44.309Z",
   "total": 84,
   "withMeta": 84,
   "components": [
@@ -3682,7 +3682,7 @@
           "name": "size",
           "required": false,
           "type": "string",
-          "description": "@default '60rpx'"
+          "description": "@default '100rpx'"
         },
         {
           "name": "color",
@@ -4645,7 +4645,7 @@
           "name": "background",
           "required": false,
           "type": "string",
-          "description": "@default 'rgba(0, 0, 0, 0.6)'"
+          "description": "@default 'var(--see-overlay-bg)'"
         },
         {
           "name": "opacity",
@@ -6184,13 +6184,13 @@
           "name": "bgColor",
           "required": false,
           "type": "string",
-          "description": "@default ''（未设置时使用主题变量 --see-info）"
+          "description": "@default ''"
         },
         {
           "name": "highlightColor",
           "required": false,
           "type": "string",
-          "description": "@default ''（未设置时使用主题变量 --see-bg-color）"
+          "description": "@default ''"
         }
       ],
       "emits": [],

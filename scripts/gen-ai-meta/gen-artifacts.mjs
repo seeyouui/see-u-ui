@@ -152,7 +152,11 @@ function genAgents() {
 
 function writeOut(file, content, dirs) {
   for (const d of dirs) {
-    if (!fs.existsSync(d)) fs.mkdirSync(d, { recursive: true })
+    // 文档仓库不存在（CI / 其他贡献者本地）时跳过，不再凭空创建 E:/ 之类的目录
+    if (!fs.existsSync(d)) {
+      console.warn('[gen-artifacts] 跳过不存在的目录：' + d)
+      continue
+    }
     fs.writeFileSync(path.join(d, file), content)
   }
 }

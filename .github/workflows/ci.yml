@@ -39,3 +39,9 @@ jobs:
 
       - name: Unit tests (H5)
         run: pnpm test:run
+
+      - name: AI artifacts up to date (registry / web-types / llms / AGENTS)
+        run: pnpm ai:check
+        env:
+          SEE_UI_DOC_ROOT: /tmp/no-doc-repo
+          SEE_UI_NPM_ROOT: /tmp/no-npm-repo

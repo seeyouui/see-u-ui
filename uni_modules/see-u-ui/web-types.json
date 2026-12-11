@@ -3954,7 +3954,7 @@
                 "kind": "expression",
                 "type": "string"
               },
-              "default": "'60rpx'"
+              "default": "'100rpx'"
             },
             {
               "name": "color",
@@ -5005,8 +5005,7 @@
                 "kind": "expression",
                 "type": "string"
               },
-              "description": "0, 0, 0.6)'",
-              "default": "'rgba(0,"
+              "default": "'var(--see-overlay-bg)'"
             },
             {
               "name": "opacity",
@@ -6703,8 +6702,7 @@
                 "kind": "expression",
                 "type": "string"
               },
-              "description": "#f0f0f0)'",
-              "default": "'var(--see-skeleton-bg,"
+              "default": "''"
             },
             {
               "name": "highlightColor",
@@ -6712,8 +6710,7 @@
                 "kind": "expression",
                 "type": "string"
               },
-              "description": "#e0e0e0)'",
-              "default": "'var(--see-skeleton-highlight,"
+              "default": "''"
             }
           ],
           "events": [],
