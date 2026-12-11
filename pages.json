@@ -337,6 +337,12 @@
       }
     },
     {
+      "path": "pages/seeShareSheet/index",
+      "style": {
+        "navigationBarTitleText": "ShareSheet 分享面板"
+      }
+    },
+    {
       "path": "pages/seeCountDown/index",
       "style": {
         "navigationBarTitleText": "CountDown 倒计时"

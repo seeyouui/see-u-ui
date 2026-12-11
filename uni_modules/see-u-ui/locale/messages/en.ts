@@ -71,6 +71,7 @@ import lineProgress from './lineProgress'
 import circleProgress from './circleProgress'
 import fab from './fab'
 import sidebar from './sidebar'
+import shareSheet from './shareSheet'
 import countTo from './countTo'
 import list from './list'
 import virtualList from './virtualList'
@@ -160,6 +161,7 @@ const en = {
   ...circleProgress.en,
   ...fab.en,
   ...sidebar.en,
+  ...shareSheet.en,
   ...countTo.en,
   ...list.en,
   ...virtualList.en,

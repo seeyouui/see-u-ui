@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T12:15:38.697Z",
-  "total": 88,
-  "withMeta": 88,
+  "generatedAt": "2026-12-11T12:20:01.918Z",
+  "total": 89,
+  "withMeta": 89,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -6300,6 +6300,98 @@
         {
           "title": "多选可搜索",
           "code": "<see-select v-model=\"list\" :options=\"options\" is-multiple is-filterable is-clearable />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeShareSheet",
+      "tag": "see-share-sheet",
+      "title": "分享面板",
+      "titleEn": "ShareSheet",
+      "category": "反馈组件",
+      "description": "底部弹出的分享面板，以宫格展示分享渠道。支持一维/多行选项、取消按钮，基于 see-popup。",
+      "docUrl": "/components/share-sheet/",
+      "props": [
+        {
+          "name": "show",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示（v-model:show） @default false"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "标题 @default ''"
+        },
+        {
+          "name": "description",
+          "required": false,
+          "type": "string",
+          "description": "描述 @default ''"
+        },
+        {
+          "name": "options",
+          "required": false,
+          "type": "ShareSheetOption[] | ShareSheetOption[][]",
+          "description": "选项；支持一维或二维（多行） @default []"
+        },
+        {
+          "name": "cancelText",
+          "required": false,
+          "type": "string",
+          "description": "取消按钮文字 @default '取消'"
+        },
+        {
+          "name": "isShowCancelBtn",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示取消按钮 @default true"
+        },
+        {
+          "name": "columnNum",
+          "required": false,
+          "type": "number",
+          "description": "每行显示个数（仅一维 options 时生效） @default 4"
+        },
+        {
+          "name": "zIndex",
+          "required": false,
+          "type": "number",
+          "description": "z-index @default 1001"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "type": "number",
+          "description": "动画时长 @default 300"
+        },
+        {
+          "name": "isCloseOnClickOverlay",
+          "required": false,
+          "type": "boolean",
+          "description": "点击遮罩是否关闭 @default true"
+        },
+        {
+          "name": "isRound",
+          "required": false,
+          "type": "boolean",
+          "description": "是否圆角 @default true"
+        },
+        {
+          "name": "isSafeArea",
+          "required": false,
+          "type": "boolean",
+          "description": "是否适配安全区 @default true"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-share-sheet v-model:show=\"show\" title=\"立即分享给好友\" :options=\"options\" @on-select=\"onSelect\" />"
         }
       ],
       "related": []

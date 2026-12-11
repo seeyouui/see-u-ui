@@ -1,1 +1,1 @@
-total=88 withMeta=88 missingMeta=0 metaError=0 noProps=1 noVue=0
+total=89 withMeta=89 missingMeta=0 metaError=0 noProps=1 noVue=0

@@ -7025,6 +7025,123 @@
           ]
         },
         {
+          "name": "see-share-sheet",
+          "description": "底部弹出的分享面板，以宫格展示分享渠道。支持一维/多行选项、取消按钮，基于 see-popup。",
+          "doc-url": "https://www.seeuui.cn/components/share-sheet/",
+          "attributes": [
+            {
+              "name": "show",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示（v-model:show）",
+              "default": "false"
+            },
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "标题",
+              "default": "''"
+            },
+            {
+              "name": "description",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "描述",
+              "default": "''"
+            },
+            {
+              "name": "options",
+              "value": {
+                "kind": "expression",
+                "type": "ShareSheetOption[] | ShareSheetOption[][]"
+              },
+              "description": "选项；支持一维或二维（多行）",
+              "default": "[]"
+            },
+            {
+              "name": "cancelText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "取消按钮文字",
+              "default": "'取消'"
+            },
+            {
+              "name": "isShowCancelBtn",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示取消按钮",
+              "default": "true"
+            },
+            {
+              "name": "columnNum",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "每行显示个数（仅一维 options 时生效）",
+              "default": "4"
+            },
+            {
+              "name": "zIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "z-index",
+              "default": "1001"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "动画时长",
+              "default": "300"
+            },
+            {
+              "name": "isCloseOnClickOverlay",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "点击遮罩是否关闭",
+              "default": "true"
+            },
+            {
+              "name": "isRound",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否圆角",
+              "default": "true"
+            },
+            {
+              "name": "isSafeArea",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否适配安全区",
+              "default": "true"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-sidebar",
           "description": "垂直侧边导航，用于分类切换。支持徽标/红点、禁用项、选中指示条与自定义宽度/颜色。",
           "doc-url": "https://www.seeuui.cn/components/sidebar/",

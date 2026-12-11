@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 ShareSheet 分享面板：宫格渠道、一维/多行选项、取消按钮（基于 Popup）
+
 > > - <Badge type="tip" text="新增" /> 新增 Sidebar 侧边导航：徽标/红点、禁用项、选中指示条与自定义宽度/颜色
 
 > > - <Badge type="tip" text="新增" /> 新增 Fab 悬浮按钮：贴边位置、主题色、尺寸/形状、图标文字与自定义插槽
