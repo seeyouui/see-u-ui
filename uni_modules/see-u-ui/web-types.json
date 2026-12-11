@@ -4173,6 +4173,151 @@
           ]
         },
         {
+          "name": "see-floating-bubble",
+          "description": "可拖拽浮动气泡：支持轴向限制、松手吸边、受控 offset，适合客服入口、活动入口等页面级悬浮交互。与 Fab 相比更偏自由拖拽与受控位置。",
+          "doc-url": "https://www.seeuui.cn/components/floating-bubble/",
+          "attributes": [
+            {
+              "name": "offset",
+              "value": {
+                "kind": "expression",
+                "type": "FloatingBubbleOffset"
+              },
+              "description": "气泡偏移（可用 v-model:offset 双向绑定）"
+            },
+            {
+              "name": "axis",
+              "value": {
+                "kind": "expression",
+                "type": "'both' | 'x' | 'y' | 'lock'"
+              },
+              "description": "拖拽轴向；lock 表示不可拖拽",
+              "default": "'both'"
+            },
+            {
+              "name": "magnetic",
+              "value": {
+                "kind": "expression",
+                "type": "FloatingBubbleMagnetic | boolean"
+              },
+              "description": "松手后吸边轴向；空字符串不吸边；true 等价于 'x'",
+              "default": "'x'"
+            },
+            {
+              "name": "gap",
+              "value": {
+                "kind": "expression",
+                "type": "number | FloatingBubbleGap"
+              },
+              "description": "与屏幕边缘的最小间距（px）；可分别设置 x/y",
+              "default": "24"
+            },
+            {
+              "name": "icon",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "图标（Unicode / emoji / 文字）；有默认插槽时可不传",
+              "default": "'💬'"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "气泡直径（rpx）",
+              "default": "96"
+            },
+            {
+              "name": "zIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "层级",
+              "default": "999"
+            },
+            {
+              "name": "bgColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "背景色",
+              "default": "'var(--see-primary, #3c9cff)'"
+            },
+            {
+              "name": "color",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "前景色（图标/文字）",
+              "default": "'var(--see-dark-text, #fff)'"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用（不可点击、不可拖拽）",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            },
+            {
+              "name": "right",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "初始距右（px）；未传 offset 时生效",
+              "default": "24"
+            },
+            {
+              "name": "bottom",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "初始距底（px）；未传 offset 时生效",
+              "default": "24"
+            },
+            {
+              "name": "left",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "初始距左（px）；与 right 互斥，优先 left"
+            },
+            {
+              "name": "top",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "初始距顶（px）；与 bottom 互斥，优先 top"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-floating-panel",
           "description": "固定在页面底部的可拖拽浮动面板，支持多锚点吸附、内容区拖拽开关与安全区，适合地图详情、商品导购等附加信息场景。",
           "doc-url": "https://www.seeuui.cn/components/floating-panel/",

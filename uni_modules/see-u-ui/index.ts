@@ -71,6 +71,7 @@ import { SeeSku } from './components/see-sku/index'
 import { SeeSignature } from './components/see-signature/index'
 import { SeePullRefresh } from './components/see-pull-refresh/index'
 import { SeeFloatingPanel } from './components/see-floating-panel/index'
+import { SeeFloatingBubble } from './components/see-floating-bubble/index'
 import { SeeTour } from './components/see-tour/index'
 import { SeeSubmitBar } from './components/see-submit-bar/index'
 import { SeeGoodsAction, SeeGoodsActionIcon, SeeGoodsActionButton } from './components/see-goods-action/index'
@@ -233,6 +234,7 @@ const components: Component[] = [
   SeeSignature,
   SeePullRefresh,
   SeeFloatingPanel,
+  SeeFloatingBubble,
   SeeTour,
   SeeSubmitBar,
   SeeGoodsAction,
@@ -408,6 +410,7 @@ export {
   SeeSignature,
   SeePullRefresh,
   SeeFloatingPanel,
+  SeeFloatingBubble,
   SeeTour,
   SeeSubmitBar,
   SeeGoodsAction,
@@ -453,6 +456,14 @@ export type { SeeSkuProps, SeeSkuGoods, SeeSkuTreeItem, SeeSkuTreeValue, SeeSkuL
 export type { SeeSignatureProps } from './components/see-signature/type'
 export type { SeePullRefreshProps, PullRefreshStatus } from './components/see-pull-refresh/type'
 export type { SeeFloatingPanelProps, SeeFloatingPanelEmits, SeeFloatingPanelExpose } from './components/see-floating-panel/type'
+export type {
+  SeeFloatingBubbleProps,
+  SeeFloatingBubbleEmits,
+  FloatingBubbleAxis,
+  FloatingBubbleMagnetic,
+  FloatingBubbleOffset,
+  FloatingBubbleGap
+} from './components/see-floating-bubble/type'
 export type { SeeTourProps, SeeTourEmits, SeeTourExpose, TourStep, TourPlacement } from './components/see-tour/type'
 export type { SeeSubmitBarProps, SubmitBarButtonType } from './components/see-submit-bar/type'
 export type {

@@ -415,6 +415,13 @@
       }
     },
     {
+      "path": "pages/seeFloatingBubble/index",
+      "style": {
+        "navigationBarTitleText": "FloatingBubble 浮动气泡",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seePullRefresh/index",
       "style": {
         "navigationBarTitleText": "PullRefresh 下拉刷新"

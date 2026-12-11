@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 FloatingBubble 浮动气泡：可拖拽、轴向限制、松手吸边、受控 offset
+
 > > - <Badge type="tip" text="新增" /> 新增 ContactEdit 联系人编辑：姓名/电话/默认联系人，保存与删除
 
 > > - <Badge type="tip" text="新增" /> 新增 AddressEdit 地址编辑：姓名/电话/地区/详细地址/邮编/默认地址，保存与删除
