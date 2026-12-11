@@ -103,6 +103,7 @@ const list = [
       { en: 'List', zh: '列表', url: '/pages/seeList/index' },
       { en: 'VirtualList', zh: '虚拟列表', url: '/pages/seeVirtualList/index' },
       { en: 'LineProgress', zh: '线形进度条', url: '/pages/seeLineProgress/index' },
+      { en: 'CircleProgress', zh: '环形进度条', url: '/pages/seeCircleProgress/index' },
       { en: 'Table', zh: '表格', url: '/pages/seeTable/index' },
       { en: 'CountDown', zh: '倒计时', url: '/pages/seeCountDown/index' },
       { en: 'CountTo', zh: '数字滚动', url: '/pages/seeCountTo/index' }

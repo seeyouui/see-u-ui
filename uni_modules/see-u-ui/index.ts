@@ -56,6 +56,7 @@ import { SeeWaterfall } from './components/see-waterfall/index'
 
 // 数据组件
 import { SeeLineProgress } from './components/see-line-progress/index'
+import { SeeCircleProgress } from './components/see-circle-progress/index'
 import { SeeCountDown } from './components/see-count-down/index'
 import { SeeCountTo } from './components/see-count-to/index'
 import { SeeList } from './components/see-list/index'
@@ -163,6 +164,7 @@ const components: Component[] = [
   SeeWaterfall,
   // 数据组件
   SeeLineProgress,
+  SeeCircleProgress,
   SeeCountDown,
   SeeCountTo,
   SeeList,
@@ -304,6 +306,7 @@ export {
   SeeWaterfall,
   // 数据组件
   SeeLineProgress,
+  SeeCircleProgress,
   SeeCountDown,
   SeeCountTo,
   SeeList,
@@ -349,6 +352,7 @@ export type { SelectOption } from './components/see-select/type'
 export type { PickerOption, PickerColumn } from './components/see-picker/type'
 export type { UploadFileItem } from './components/see-upload/type'
 export type { SeeLineProgressProps, SeeLineProgressStatus } from './components/see-line-progress/type'
+export type { SeeCircleProgressProps, SeeCircleProgressStatus } from './components/see-circle-progress/type'
 export type { SeeSpaceProps, SpaceSize, SpaceDirection, SpaceAlign } from './components/see-space/type'
 export type { SeeCountDownProps, SeeCountDownTimeData } from './components/see-count-down/type'
 export type { SeeCountToProps } from './components/see-count-to/type'

@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T11:59:09.278Z",
-  "total": 85,
-  "withMeta": 85,
+  "generatedAt": "2026-12-11T12:03:15.323Z",
+  "total": 86,
+  "withMeta": 86,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -1326,6 +1326,117 @@
         {
           "title": "限制最多可选",
           "code": "<see-checkbox-group v-model=\"list\" :max=\"2\">\n  <see-checkbox label=\"a\">A</see-checkbox>\n  <see-checkbox label=\"b\">B</see-checkbox>\n  <see-checkbox label=\"c\">C</see-checkbox>\n</see-checkbox-group>"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeCircleProgress",
+      "tag": "see-circle-progress",
+      "title": "环形进度条",
+      "titleEn": "CircleProgress",
+      "category": "数据组件",
+      "description": "环形进度条，用于任务完成度、仪表盘等场景。支持状态色、自定义直径/环宽、中心文案插槽，CSS 半环实现兼容 H5 / 小程序 / App。",
+      "docUrl": "/components/circle-progress/",
+      "props": [
+        {
+          "name": "percentage",
+          "required": false,
+          "type": "number",
+          "description": "当前进度值（相对 max） @default 0"
+        },
+        {
+          "name": "max",
+          "required": false,
+          "type": "number",
+          "description": "最大值 @default 100"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "string",
+          "description": "圆环直径 @default '160rpx'"
+        },
+        {
+          "name": "strokeWidth",
+          "required": false,
+          "type": "string",
+          "description": "环宽 @default '12rpx'"
+        },
+        {
+          "name": "trackColor",
+          "required": false,
+          "type": "string",
+          "description": "轨道颜色 @default 'var(--see-fill-color-light, #f2f3f5)'"
+        },
+        {
+          "name": "activeColor",
+          "required": false,
+          "type": "string",
+          "description": "进度颜色（覆盖 status）"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'normal' | 'success' | 'warning' | 'error'",
+          "description": "状态色 @default 'normal'"
+        },
+        {
+          "name": "showText",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示中心文字 @default true"
+        },
+        {
+          "name": "format",
+          "required": false,
+          "type": "(percentage: number) => string",
+          "description": "文案格式化"
+        },
+        {
+          "name": "clockwise",
+          "required": false,
+          "type": "boolean",
+          "description": "是否顺时针 @default true"
+        },
+        {
+          "name": "inactive",
+          "required": false,
+          "type": "boolean",
+          "description": "是否使用禁用色 @default false"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "type": "number",
+          "description": "动画时长（ms） @default 300"
+        }
+      ],
+      "emits": [
+        {
+          "name": "onChange",
+          "payload": "percentage: number",
+          "description": ""
+        },
+        {
+          "name": "onComplete",
+          "payload": "",
+          "description": ""
+        }
+      ],
+      "slots": ["text", "default"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-circle-progress :percentage=\"65\" />"
+        },
+        {
+          "title": "状态色",
+          "code": "<see-circle-progress :percentage=\"100\" status=\"success\" />\n<see-circle-progress :percentage=\"68\" status=\"warning\" />\n<see-circle-progress :percentage=\"42\" status=\"error\" />"
+        },
+        {
+          "title": "自定义尺寸与颜色",
+          "code": "<see-circle-progress :percentage=\"80\" size=\"200rpx\" stroke-width=\"16rpx\" active-color=\"#9c27b0\" />"
         }
       ],
       "related": []

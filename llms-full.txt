@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 85 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 86 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -1828,6 +1828,51 @@ show()
 ```
 
 ## 数据组件
+
+### CircleProgress 环形进度条 `<see-circle-progress>`
+
+环形进度条，用于任务完成度、仪表盘等场景。支持状态色、自定义直径/环宽、中心文案插槽，CSS 半环实现兼容 H5 / 小程序 / App。
+文档: https://www.seeuui.cn/components/circle-progress/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| percentage | `number` | 否 | 当前进度值（相对 max） @default 0 |
+| max | `number` | 否 | 最大值 @default 100 |
+| size | `string` | 否 | 圆环直径 @default '160rpx' |
+| strokeWidth | `string` | 否 | 环宽 @default '12rpx' |
+| trackColor | `string` | 否 | 轨道颜色 @default 'var(--see-fill-color-light, #f2f3f5)' |
+| activeColor | `string` | 否 | 进度颜色（覆盖 status） |
+| status | `'normal' \| 'success' \| 'warning' \| 'error'` | 否 | 状态色 @default 'normal' |
+| showText | `boolean` | 否 | 是否显示中心文字 @default true |
+| format | `(percentage: number) => string` | 否 | 文案格式化 |
+| clockwise | `boolean` | 否 | 是否顺时针 @default true |
+| inactive | `boolean` | 否 | 是否使用禁用色 @default false |
+| duration | `number` | 否 | 动画时长（ms） @default 300 |
+
+**Events**
+
+| 事件 | 参数 | 说明 |
+| --- | --- | --- |
+| onChange | `percentage: number` |  |
+| onComplete | `-` |  |
+
+**Slots**: `text`, `default`
+
+**示例**
+
+```html
+<see-circle-progress :percentage="65" />
+```
+```html
+<see-circle-progress :percentage="100" status="success" />
+<see-circle-progress :percentage="68" status="warning" />
+<see-circle-progress :percentage="42" status="error" />
+```
+```html
+<see-circle-progress :percentage="80" size="200rpx" stroke-width="16rpx" active-color="#9c27b0" />
+```
 
 ### CountDown 倒计时 `<see-count-down>`
 

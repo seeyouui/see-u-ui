@@ -68,6 +68,7 @@ import waterfall from './waterfall'
 import box from './box'
 import space from './space'
 import lineProgress from './lineProgress'
+import circleProgress from './circleProgress'
 import countTo from './countTo'
 import list from './list'
 import virtualList from './virtualList'
@@ -154,6 +155,7 @@ const en = {
   ...box.en,
   ...space.en,
   ...lineProgress.en,
+  ...circleProgress.en,
   ...countTo.en,
   ...list.en,
   ...virtualList.en,

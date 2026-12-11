@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 CircleProgress 环形进度条：状态色、自定义直径/环宽、中心文案插槽，CSS 半环跨端实现
+
 > > - <Badge type="tip" text="新增" /> 新增 Space 间距组件：水平/垂直方向、small/middle/large 与自定义尺寸、对齐、换行、子项拉伸
 
 > > - <Badge type="tip" text="新增" /> 无障碍增强：Tabs / TabPane / Modal 按钮 / Checkbox(Group) / Radio(Group) / Slider / Navbar / Form / FormItem 补齐 role 与常用 aria
