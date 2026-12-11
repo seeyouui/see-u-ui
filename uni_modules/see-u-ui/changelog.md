@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 AddressEdit 地址编辑：姓名/电话/地区/详细地址/邮编/默认地址，保存与删除
+
 > > - <Badge type="tip" text="优化" /> Cascader：isClearable 清除、separator 分隔符、isCloseOnSelectLeaf 叶子自动确认开关、onClear / clear()
 
 > > - <Badge type="tip" text="新增" /> Fab：可拖拽（isDraggable）、轴向限制、松手吸边（isMagnet）与 onDragEnd

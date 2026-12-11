@@ -141,6 +141,159 @@
           ]
         },
         {
+          "name": "see-address-edit",
+          "description": "地址编辑表单,编辑收货人/电话/地区/详细地址/邮编与默认地址,支持保存删除与地区行点击回调,对齐 AddressList 数据结构",
+          "doc-url": "https://www.seeuui.cn/components/address-edit/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "AddressEditInfo"
+              },
+              "description": "地址信息（v-model）",
+              "default": "{}"
+            },
+            {
+              "name": "isShowArea",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示地区选择行",
+              "default": "true"
+            },
+            {
+              "name": "isShowDetail",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示详细地址",
+              "default": "true"
+            },
+            {
+              "name": "isShowPostal",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示邮政编码",
+              "default": "false"
+            },
+            {
+              "name": "isShowSetDefault",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示设为默认",
+              "default": "true"
+            },
+            {
+              "name": "isShowDelete",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示删除按钮",
+              "default": "false"
+            },
+            {
+              "name": "saveButtonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "保存按钮文案",
+              "default": "'保存'"
+            },
+            {
+              "name": "deleteButtonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "删除按钮文案",
+              "default": "'删除'"
+            },
+            {
+              "name": "namePlaceholder",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "收货人占位",
+              "default": "'收货人姓名'"
+            },
+            {
+              "name": "telPlaceholder",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "手机号占位",
+              "default": "'收货人手机号'"
+            },
+            {
+              "name": "areaPlaceholder",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "地区占位",
+              "default": "'选择省 / 市 / 区'"
+            },
+            {
+              "name": "detailPlaceholder",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "详细地址占位",
+              "default": "'街道门牌、楼层房间号等信息'"
+            },
+            {
+              "name": "postalPlaceholder",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "邮编占位",
+              "default": "'邮政编码'"
+            },
+            {
+              "name": "defaultSwitchLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "默认地址开关文案",
+              "default": "'设为默认收货地址'"
+            },
+            {
+              "name": "isDisableSave",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用保存",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-address-list",
           "description": "收货地址列表。支持选中、默认标签、不可配送分组、编辑与底部新增按钮，适用于订单确认与地址管理页。",
           "doc-url": "https://www.seeuui.cn/components/address-list/",

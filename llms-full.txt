@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 105 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 106 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -3625,6 +3625,38 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 
 ## 业务组件
+
+### AddressEdit 地址编辑 `<see-address-edit>`
+
+地址编辑表单,编辑收货人/电话/地区/详细地址/邮编与默认地址,支持保存删除与地区行点击回调,对齐 AddressList 数据结构
+文档: https://www.seeuui.cn/components/address-edit/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `AddressEditInfo` | 否 | {} | 地址信息（v-model） |
+| isShowArea | `boolean` | 否 | true | 是否显示地区选择行 |
+| isShowDetail | `boolean` | 否 | true | 是否显示详细地址 |
+| isShowPostal | `boolean` | 否 | false | 是否显示邮政编码 |
+| isShowSetDefault | `boolean` | 否 | true | 是否显示设为默认 |
+| isShowDelete | `boolean` | 否 | false | 是否显示删除按钮 |
+| saveButtonText | `string` | 否 | '保存' | 保存按钮文案 |
+| deleteButtonText | `string` | 否 | '删除' | 删除按钮文案 |
+| namePlaceholder | `string` | 否 | '收货人姓名' | 收货人占位 |
+| telPlaceholder | `string` | 否 | '收货人手机号' | 手机号占位 |
+| areaPlaceholder | `string` | 否 | '选择省 / 市 / 区' | 地区占位 |
+| detailPlaceholder | `string` | 否 | '街道门牌、楼层房间号等信息' | 详细地址占位 |
+| postalPlaceholder | `string` | 否 | '邮政编码' | 邮编占位 |
+| defaultSwitchLabel | `string` | 否 | '设为默认收货地址' | 默认地址开关文案 |
+| isDisableSave | `boolean` | 否 | false | 是否禁用保存 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-address-edit v-model="address" is-show-delete @on-save="onSave" @on-delete="onDelete" @on-click-area="openArea" />
+```
 
 ### AddressList 地址列表 `<see-address-list>`
 

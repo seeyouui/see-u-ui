@@ -17,6 +17,7 @@ import search from './search'
 import countdown from './countdown'
 import keyboard from './keyboard'
 import cascader from './cascader'
+import addressEdit from './addressEdit'
 import noticeBar from './noticeBar'
 import swipeAction from './swipeAction'
 import noNetwork from './noNetwork'
@@ -123,6 +124,7 @@ const en = {
   ...countdown.en,
   ...keyboard.en,
   ...cascader.en,
+  ...addressEdit.en,
   ...noticeBar.en,
   ...swipeAction.en,
   ...noNetwork.en,
