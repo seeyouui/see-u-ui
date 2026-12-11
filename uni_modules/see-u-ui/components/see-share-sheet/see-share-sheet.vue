@@ -58,7 +58,10 @@
  * @property {String} cancelText 取消按钮文字
  * @property {Boolean} isShowCancelBtn 是否显示取消按钮
  * @property {Number} columnNum 每行个数
+ * @property {Object} share 默认原生分享内容
  * @event {Function} onSelect 选择选项
+ * @event {Function} onShareSuccess 原生分享成功
+ * @event {Function} onShareFail 原生分享失败
  * @event {Function} onCancel 取消
  */
 import { computed } from 'vue'
@@ -79,7 +82,8 @@ const props = withDefaults(defineProps<SeeShareSheetProps>(), {
   duration: 300,
   isCloseOnClickOverlay: true,
   isRound: true,
-  isSafeArea: true
+  isSafeArea: true,
+  share: undefined
 })
 
 const emit = defineEmits<SeeShareSheetEmits>()
@@ -109,8 +113,77 @@ const flatIndex = (rowIndex: number, index: number) => {
   return rowIndex * props.columnNum + index
 }
 
-const handleSelect = (option: ShareSheetOption, index: number) => {
+const resolveSharePayload = (option: ShareSheetOption) => {
+  const base = props.share || {}
+  const over = option.share || {}
+  return {
+    title: over.title || base.title || props.title || option.name,
+    url: over.url || base.url || '',
+    summary: over.summary || base.summary || props.description || '',
+    imageUrl: over.imageUrl || base.imageUrl || '',
+    provider: over.provider || base.provider || '',
+    type: over.type ?? base.type,
+    href: over.href || base.href || ''
+  }
+}
+
+const tryNativeShare = async (option: ShareSheetOption): Promise<boolean> => {
+  const payload = resolveSharePayload(option)
+  // H5 Web Share API
+  try {
+    const nav = typeof navigator !== 'undefined' ? navigator : null
+    if (
+      nav &&
+      typeof (nav as Navigator & { share?: (data: { title?: string; text?: string; url?: string }) => Promise<void> }).share === 'function'
+    ) {
+      await (nav as Navigator & { share: (d: { title?: string; text?: string; url?: string }) => Promise<void> }).share({
+        title: payload.title,
+        text: payload.summary,
+        url: payload.url || undefined
+      })
+      return true
+    }
+  } catch (err) {
+    // user cancel or unsupported — fall through
+    if (err && typeof err === 'object' && (err as { name?: string }).name === 'AbortError') {
+      return false
+    }
+  }
+  // App uni.share
+  try {
+    const uniApi = typeof uni !== 'undefined' ? uni : null
+    if (uniApi && typeof (uniApi as { share?: (opts: Record<string, unknown>) => void }).share === 'function' && payload.provider) {
+      await new Promise<void>((resolve, reject) => {
+        ;(uniApi as { share: (opts: Record<string, unknown>) => void }).share({
+          provider: payload.provider,
+          type: payload.type ?? 0,
+          title: payload.title,
+          summary: payload.summary,
+          href: payload.href || payload.url,
+          imageUrl: payload.imageUrl,
+          success: () => resolve(),
+          fail: (e: unknown) => reject(e)
+        })
+      })
+      return true
+    }
+  } catch {
+    return false
+  }
+  return false
+}
+
+const handleSelect = async (option: ShareSheetOption, index: number) => {
   if (option.isDisabled) return
+  if (option.isNativeShare) {
+    try {
+      const ok = await tryNativeShare(option)
+      if (ok) emit('onShareSuccess', option, index)
+      else emit('onShareFail', option, index)
+    } catch (error) {
+      emit('onShareFail', option, index, error)
+    }
+  }
   emit('onSelect', option, index)
   emit('update:show', false)
 }

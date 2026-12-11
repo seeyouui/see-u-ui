@@ -8749,7 +8749,7 @@
         },
         {
           "name": "see-share-sheet",
-          "description": "底部弹出的分享面板，以宫格展示分享渠道。支持一维/多行选项、取消按钮，基于 see-popup。",
+          "description": "底部弹出的分享面板，以宫格展示分享渠道。支持一维/多行选项、取消按钮；选项可开启 isNativeShare 走 H5 Web Share / App uni.share。",
           "doc-url": "https://www.seeuui.cn/components/share-sheet/",
           "attributes": [
             {
@@ -8859,6 +8859,14 @@
               },
               "description": "是否适配安全区",
               "default": "true"
+            },
+            {
+              "name": "share",
+              "value": {
+                "kind": "expression",
+                "type": "ShareSheetNativePayload"
+              },
+              "description": "默认原生分享内容（选项未单独指定 share 时使用）"
             }
           ],
           "events": [],

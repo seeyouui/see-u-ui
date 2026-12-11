@@ -1,6 +1,23 @@
 /**
  * SeeShareSheet 分享面板
  */
+export interface ShareSheetNativePayload {
+  /** 分享标题 */
+  title?: string
+  /** 分享链接（H5 / 部分渠道） */
+  url?: string
+  /** 分享摘要 */
+  summary?: string
+  /** 分享图片 */
+  imageUrl?: string
+  /** App uni.share 的 provider，如 weixin */
+  provider?: string
+  /** App uni.share 的场景 type */
+  type?: number
+  /** App 小程序路径等扩展字段 */
+  href?: string
+}
+
 export interface ShareSheetOption {
   /** 名称 */
   name: string
@@ -12,6 +29,13 @@ export interface ShareSheetOption {
   value?: string | number
   /** 是否禁用 */
   isDisabled?: boolean
+  /**
+   * 点击后尝试系统原生分享（H5 Web Share API / App uni.share）
+   * @default false
+   */
+  isNativeShare?: boolean
+  /** 覆盖组件级原生分享内容 */
+  share?: ShareSheetNativePayload
 }
 
 export interface SeeShareSheetProps {
@@ -75,10 +99,18 @@ export interface SeeShareSheetProps {
    * @default true
    */
   isSafeArea?: boolean
+  /**
+   * 默认原生分享内容（选项未单独指定 share 时使用）
+   */
+  share?: ShareSheetNativePayload
 }
 
 export type SeeShareSheetEmits = {
   onSelect: [option: ShareSheetOption, index: number]
+  /** 原生分享成功 */
+  onShareSuccess: [option: ShareSheetOption, index: number]
+  /** 原生分享失败或不可用（仍会触发 onSelect） */
+  onShareFail: [option: ShareSheetOption, index: number, error?: unknown]
   onCancel: []
   onOpen: []
   onClose: []

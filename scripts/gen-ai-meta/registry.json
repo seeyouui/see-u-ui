@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T15:12:52.332Z",
+  "generatedAt": "2026-12-11T15:17:53.629Z",
   "total": 108,
   "withMeta": 108,
   "components": [
@@ -8010,7 +8010,7 @@
       "title": "分享面板",
       "titleEn": "ShareSheet",
       "category": "反馈组件",
-      "description": "底部弹出的分享面板，以宫格展示分享渠道。支持一维/多行选项、取消按钮，基于 see-popup。",
+      "description": "底部弹出的分享面板，以宫格展示分享渠道。支持一维/多行选项、取消按钮；选项可开启 isNativeShare 走 H5 Web Share / App uni.share。",
       "docUrl": "/components/share-sheet/",
       "props": [
         {
@@ -8096,6 +8096,12 @@
           "type": "boolean",
           "description": "是否适配安全区",
           "default": "true"
+        },
+        {
+          "name": "share",
+          "required": false,
+          "type": "ShareSheetNativePayload",
+          "description": "默认原生分享内容（选项未单独指定 share 时使用）"
         }
       ],
       "emits": [],
@@ -8104,6 +8110,10 @@
         {
           "title": "基本使用",
           "code": "<see-share-sheet v-model:show=\"show\" title=\"立即分享给好友\" :options=\"options\" @on-select=\"onSelect\" />"
+        },
+        {
+          "title": "原生分享",
+          "code": "<see-share-sheet v-model:show=\"show\" :share=\"{ title: \"海报\", url }\" :options=\"[{ name: \"系统分享\", isNativeShare: true }]\" @on-share-success=\"onOk\" />"
         }
       ],
       "related": []
