@@ -466,6 +466,13 @@
       }
     },
     {
+      "path": "pages/seeFilter/index",
+      "style": {
+        "navigationBarTitleText": "Filter 筛选",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeSku/index",
       "style": {
         "navigationBarTitleText": "Sku 商品规格",

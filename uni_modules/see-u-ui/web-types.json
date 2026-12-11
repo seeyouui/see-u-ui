@@ -4785,6 +4785,126 @@
           ]
         },
         {
+          "name": "see-filter",
+          "description": "底部弹出的多分组筛选面板：支持单选/多选、重置与确认，受控 modelValue，适合商品列表与搜索结果过滤。",
+          "doc-url": "https://www.seeuui.cn/components/filter/",
+          "attributes": [
+            {
+              "name": "show",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示（v-model:show）",
+              "default": "false"
+            },
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "标题",
+              "default": "'筛选'"
+            },
+            {
+              "name": "groups",
+              "value": {
+                "kind": "expression",
+                "type": "FilterGroup[]"
+              },
+              "description": "筛选项分组",
+              "default": "[]"
+            },
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "FilterValues"
+              },
+              "description": "当前选中值（受控）；未传时组件内部维护草稿"
+            },
+            {
+              "name": "resetText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "重置按钮文案",
+              "default": "'重置'"
+            },
+            {
+              "name": "confirmText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "确认按钮文案",
+              "default": "'确认'"
+            },
+            {
+              "name": "zIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "z-index",
+              "default": "1001"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "动画时长",
+              "default": "300"
+            },
+            {
+              "name": "isCloseOnClickOverlay",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "点击遮罩是否关闭",
+              "default": "true"
+            },
+            {
+              "name": "isRound",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否圆角",
+              "default": "true"
+            },
+            {
+              "name": "isSafeArea",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否适配安全区",
+              "default": "true"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-fixed-nav",
           "description": "贴边悬浮导航：展开收起导航项列表，支持左右贴边、遮罩、自定义按钮/列表插槽，适合商品详情快捷入口与运营悬浮菜单。",
           "doc-url": "https://www.seeuui.cn/components/fixed-nav/",

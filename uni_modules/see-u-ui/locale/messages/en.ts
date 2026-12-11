@@ -114,6 +114,7 @@ import barrage from './barrage'
 import marquee from './marquee'
 import price from './price'
 import lazyload from './lazyload'
+import filter from './filter'
 import countTo from './countTo'
 import list from './list'
 import loadMore from './loadMore'
@@ -247,6 +248,7 @@ const en = {
   ...marquee.en,
   ...price.en,
   ...lazyload.en,
+  ...filter.en,
   ...countTo.en,
   ...list.en,
   ...loadMore.en,

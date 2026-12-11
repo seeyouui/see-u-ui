@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 132 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 133 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -4683,6 +4683,39 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 
 ```html
 <see-coupon-list v-model="chosenId" :coupons="coupons" :disabled-coupons="disabledCoupons" @on-change="onChange" />
+```
+
+### Filter 筛选 `<see-filter>`
+
+底部弹出的多分组筛选面板：支持单选/多选、重置与确认，受控 modelValue，适合商品列表与搜索结果过滤。
+文档: https://www.seeuui.cn/components/filter/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| show | `boolean` | 否 | false | 是否显示（v-model:show） |
+| title | `string` | 否 | '筛选' | 标题 |
+| groups | `FilterGroup[]` | 否 | [] | 筛选项分组 |
+| modelValue | `FilterValues` | 否 | - | 当前选中值（受控）；未传时组件内部维护草稿 |
+| resetText | `string` | 否 | '重置' | 重置按钮文案 |
+| confirmText | `string` | 否 | '确认' | 确认按钮文案 |
+| zIndex | `number` | 否 | 1001 | z-index |
+| duration | `number` | 否 | 300 | 动画时长 |
+| isCloseOnClickOverlay | `boolean` | 否 | true | 点击遮罩是否关闭 |
+| isRound | `boolean` | 否 | true | 是否圆角 |
+| isSafeArea | `boolean` | 否 | true | 是否适配安全区 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**Slots**: `default`
+
+**示例**
+
+```html
+<see-filter v-model:show="show" :groups="groups" v-model="values" @on-confirm="onConfirm" />
+```
+```html
+<see-filter :show="true" :groups="multiGroups" />
 ```
 
 ### GoodsAction 商品导航 `<see-goods-action>`
