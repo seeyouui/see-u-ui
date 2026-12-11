@@ -89,6 +89,7 @@ import { SeeBarrage } from './components/see-barrage/index'
 import { SeeCountDown } from './components/see-count-down/index'
 import { SeeCountTo } from './components/see-count-to/index'
 import { SeeList } from './components/see-list/index'
+import { SeeLoadMore } from './components/see-load-more/index'
 import { SeeVirtualList } from './components/see-virtual-list/index'
 import { SeeTable } from './components/see-table/index'
 
@@ -201,6 +202,7 @@ const components: Component[] = [
   SeeCountDown,
   SeeCountTo,
   SeeList,
+  SeeLoadMore,
   SeeVirtualList,
   SeeTable,
   // 反馈组件
@@ -375,6 +377,7 @@ export {
   SeeCountDown,
   SeeCountTo,
   SeeList,
+  SeeLoadMore,
   SeeVirtualList,
   SeeTable,
   // 反馈组件
@@ -468,6 +471,7 @@ export type {
   FloatingBubbleGap
 } from './components/see-floating-bubble/type'
 export type { SeeHighlightProps, SeeHighlightEmits, HighlightSegment } from './components/see-highlight/type'
+export type { SeeLoadMoreProps, SeeLoadMoreEmits, LoadMoreStatus } from './components/see-load-more/type'
 export type { SeeTourProps, SeeTourEmits, SeeTourExpose, TourStep, TourPlacement } from './components/see-tour/type'
 export type { SeeSubmitBarProps, SubmitBarButtonType } from './components/see-submit-bar/type'
 export type {

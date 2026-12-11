@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（115 个）
+## 组件清单（116 个）
 
 ### 基础组件
 - `<see-avatar>` — 用户头像：支持图片、文字首字母与图标占位，可配置尺寸与圆形/方形形状，适合列表与个人中心。  例：`<see-avatar src="https://www.seeuui.cn/logo.png" />`
@@ -90,6 +90,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-count-to>` — 数字滚动组件，用于统计卡片、金额变化与数据大屏，支持起止值、缓动动画、小数位、千分位分隔与前后缀  例：`<see-count-to :startVal="0" :endVal="2024" />`
 - `<see-line-progress>` — 线形进度条组件，用于任务/上传/步骤进度展示，支持 normal/success/warning/error 状态、条纹动画、内外文本与圆角  例：`<see-line-progress :percentage="50" />`
 - `<see-list>` — 基础数据列表容器，统一处理加载/空/错误/完成状态、上拉加载更多、分组与分割线，列表项通过 item 插槽渲染  例：`<see-list :list="['苹果', '香蕉', '橙子']">`
+- `<see-load-more>` — 列表底部加载状态条，支持 more / loading / finished / error 四态、自定义文案与分割线，适合搭配自定义滚动列表使用。  例：`<see-load-more :status="status" @on-load="onLoad" />`
 - `<see-rolling-text>` — 数字/字符翻滚动画组件，适合金额跳动、统计展示与抽奖结果等场景，支持方向、停止顺序与手动 start()。  例：`<see-rolling-text :text="1234" :start-text="0" />`
 - `<see-table>` — 功能完整的表格组件，支持列配置、边框斑马纹、固定表头/列、排序、多选、行展开、树形数据、分页与虚拟滚动  例：`<see-table :columns="columns" :data="data" rowKey="id" :border="true" :stripe="true" />`
 - `<see-virtual-list>` — 虚拟列表组件，仅渲染可视区域项以承载海量数据，支持固定/动态高度、横向滚动、缓冲区与触底加载  例：`<see-virtual-list :list="list" :itemHeight="50" height="400px">`
