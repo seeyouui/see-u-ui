@@ -388,7 +388,7 @@
 
 ### Cascader 级联选择器 `<see-cascader>`
 
-级联选择器,逐级选择有层级关系的选项,v-model 绑定值路径数组,支持懒加载、自定义键名、toolbar 与标签页切换
+级联选择器,逐级选择有层级关系的选项,v-model 绑定值路径数组,支持懒加载、可清空、自定义分隔符、叶子自动确认开关、自定义键名、toolbar 与标签页切换
 文档: https://www.seeuui.cn/components/cascader/
 
 **Props**
@@ -413,6 +413,9 @@
 | isBorder | `boolean` | 否 | - | 是否显示边框 |
 | name | `string` | 否 | - | 表单字段名 |
 | isShowTab | `boolean` | 否 | - | 是否显示标签页 |
+| isClearable | `boolean` | 否 | - | 是否显示清除按钮 |
+| separator | `string` | 否 | - | 触发区选中文本分隔符 |
+| isCloseOnSelectLeaf | `boolean` | 否 | - | 选中叶子节点后是否自动确认并关闭 |
 
 **Events**
 
@@ -421,6 +424,7 @@
 | onChange | `value: (string \| number)[]` | 值变化时触发 |
 | onConfirm | `value: (string \| number)[]` | 确认时触发 |
 | onCancel | `-` | 取消时触发 |
+| onClear | `-` | 清除时触发 |
 | onTabChange | `index: number` | 切换层级 tab 时触发 |
 | update:modelValue | `value: (string \| number)[]` | v-model 更新 |
 
@@ -428,6 +432,9 @@
 
 ```html
 <see-cascader v-model="value" :options="options" @on-confirm="handleConfirm" />
+```
+```html
+<see-cascader v-model="value" :options="options" is-clearable separator=" > " />
 ```
 ```html
 <see-cascader v-model="value" :options="options" is-lazy :lazy-load="loadChildren" />

@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> Cascader：isClearable 清除、separator 分隔符、isCloseOnSelectLeaf 叶子自动确认开关、onClear / clear()
+
 > > - <Badge type="tip" text="新增" /> Fab：可拖拽（isDraggable）、轴向限制、松手吸边（isMagnet）与 onDragEnd
 
 > > - <Badge type="tip" text="新增" /> 新增 Sku 商品规格：规格树库存联动、数量步进、加入购物车/立即购买弹层

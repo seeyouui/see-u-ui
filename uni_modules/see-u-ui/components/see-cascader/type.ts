@@ -107,6 +107,12 @@ export interface SeeCascaderProps {
   name?: string
   /** 是否显示标签页 */
   isShowTab?: boolean
+  /** 是否显示清除按钮 */
+  isClearable?: boolean
+  /** 触发区选中文本分隔符 */
+  separator?: string
+  /** 选中叶子节点后是否自动确认并关闭 */
+  isCloseOnSelectLeaf?: boolean
 }
 
 /** SeeCascader Events */
@@ -117,6 +123,8 @@ export type SeeCascaderEmits = {
   onConfirm: [value: (string | number)[]]
   /** 取消时触发 */
   onCancel: []
+  /** 清除时触发 */
+  onClear: []
   /** 切换层级 tab 时触发 */
   onTabChange: [index: number]
   /** v-model 更新 */

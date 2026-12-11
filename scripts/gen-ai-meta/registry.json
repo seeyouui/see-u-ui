@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T14:35:51.583Z",
+  "generatedAt": "2026-12-11T14:45:19.757Z",
   "total": 105,
   "withMeta": 105,
   "components": [
@@ -1222,7 +1222,7 @@
       "title": "级联选择器",
       "titleEn": "Cascader",
       "category": "表单组件",
-      "description": "级联选择器,逐级选择有层级关系的选项,v-model 绑定值路径数组,支持懒加载、自定义键名、toolbar 与标签页切换",
+      "description": "级联选择器,逐级选择有层级关系的选项,v-model 绑定值路径数组,支持懒加载、可清空、自定义分隔符、叶子自动确认开关、自定义键名、toolbar 与标签页切换",
       "docUrl": "/components/cascader/",
       "props": [
         {
@@ -1332,6 +1332,24 @@
           "required": false,
           "type": "boolean",
           "description": "是否显示标签页"
+        },
+        {
+          "name": "isClearable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示清除按钮"
+        },
+        {
+          "name": "separator",
+          "required": false,
+          "type": "string",
+          "description": "触发区选中文本分隔符"
+        },
+        {
+          "name": "isCloseOnSelectLeaf",
+          "required": false,
+          "type": "boolean",
+          "description": "选中叶子节点后是否自动确认并关闭"
         }
       ],
       "emits": [
@@ -1351,6 +1369,11 @@
           "description": "取消时触发"
         },
         {
+          "name": "onClear",
+          "payload": "",
+          "description": "清除时触发"
+        },
+        {
           "name": "onTabChange",
           "payload": "index: number",
           "description": "切换层级 tab 时触发"
@@ -1366,6 +1389,10 @@
         {
           "title": "基本使用",
           "code": "<see-cascader v-model=\"value\" :options=\"options\" @on-confirm=\"handleConfirm\" />"
+        },
+        {
+          "title": "可清空与自定义分隔符",
+          "code": "<see-cascader v-model=\"value\" :options=\"options\" is-clearable separator=\" > \" />"
         },
         {
           "title": "懒加载子选项",

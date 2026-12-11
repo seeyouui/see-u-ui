@@ -37,7 +37,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 
 ### 表单组件
 - `<see-calendar>` — 日历,支持单选/多选/范围三种选择模式,可设最小最大日期、自定义格子文案、月份水印及底部确认按钮  例：`<see-calendar v-model="date" mode="single" @on-confirm="handleConfirm" />`
-- `<see-cascader>` — 级联选择器,逐级选择有层级关系的选项,v-model 绑定值路径数组,支持懒加载、自定义键名、toolbar 与标签页切换  例：`<see-cascader v-model="value" :options="options" @on-confirm="handleConfirm" />`
+- `<see-cascader>` — 级联选择器,逐级选择有层级关系的选项,v-model 绑定值路径数组,支持懒加载、可清空、自定义分隔符、叶子自动确认开关、自定义键名、toolbar 与标签页切换  例：`<see-cascader v-model="value" :options="options" @on-confirm="handleConfirm" />`
 - `<see-checkbox>` — 复选框,可单独使用绑定布尔值,也可置于 see-checkbox-group 内多选,支持半选、边框、选中色与尺寸  例：`<see-checkbox v-model="checked">同意协议</see-checkbox>`
 - `<see-checkbox-group>` — 复选框组容器,统一管理内部 see-checkbox 的多选状态,v-model 绑定数组,支持最多/最少可选数量、整组禁用与行内排列  例：`<see-checkbox-group v-model="list" @on-change="handleChange">`
 - `<see-code>` — 验证码/短密码输入框,固定格数分格显示,支持 box/line/bottom 样式、遮罩圆点、数字或文本键盘及输入完成回调  例：`<see-code v-model="code" :length="4" @on-complete="handleComplete" />`
