@@ -287,6 +287,14 @@
       }
     },
     {
+      "path": "pages/seeDivider/index",
+      "style": {
+        "navigationBarTitleText": "Divider 分割线",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeCard/index",
       "style": {
         "navigationBarTitleText": "Card 卡片"

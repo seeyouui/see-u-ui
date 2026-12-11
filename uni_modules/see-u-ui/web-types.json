@@ -3887,6 +3887,118 @@
           "slots": []
         },
         {
+          "name": "see-divider",
+          "description": "水平/垂直分割线，支持虚线、hairline、中间文案与左右对齐；纯线条场景可继续使用 SeeLine",
+          "doc-url": "https://www.seeuui.cn/components/divider/",
+          "attributes": [
+            {
+              "name": "isDashed",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否虚线",
+              "default": "false"
+            },
+            {
+              "name": "isHairline",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否细线（0.5px hairline）",
+              "default": "true"
+            },
+            {
+              "name": "isVertical",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否垂直分割线（垂直时不渲染文案）",
+              "default": "false"
+            },
+            {
+              "name": "contentPosition",
+              "value": {
+                "kind": "expression",
+                "type": "'left' | 'center' | 'right'"
+              },
+              "description": "文案位置（仅水平且有默认插槽/content 时生效）",
+              "default": "'center'"
+            },
+            {
+              "name": "content",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "文案（也可用默认插槽）",
+              "default": "''"
+            },
+            {
+              "name": "lineColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "线条颜色",
+              "default": "'var(--see-border-four-color)'"
+            },
+            {
+              "name": "textColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "文案颜色",
+              "default": "'var(--see-tips-color)'"
+            },
+            {
+              "name": "fontSize",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "文案字号",
+              "default": "'26rpx'"
+            },
+            {
+              "name": "margin",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "左右边距（水平）",
+              "default": "'0'"
+            },
+            {
+              "name": "verticalHeight",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "垂直高度（仅 isVertical）",
+              "default": "'32rpx'"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-dropdown",
           "description": "下拉菜单容器，通过 #menu 插槽放置菜单项、#panels 插槽放置面板，管理面板展开/收起、遮罩与选项变更事件",
           "doc-url": "https://www.seeuui.cn/components/dropdown/",
