@@ -21,6 +21,10 @@ import SeeFab from '../../uni_modules/see-u-ui/components/see-fab/see-fab.vue'
 import SeeScratchCard from '../../uni_modules/see-u-ui/components/see-scratch-card/see-scratch-card.vue'
 import SeeFloatingPanel from '../../uni_modules/see-u-ui/components/see-floating-panel/see-floating-panel.vue'
 import SeeTour from '../../uni_modules/see-u-ui/components/see-tour/see-tour.vue'
+import SeeLazyload from '../../uni_modules/see-u-ui/components/see-lazyload/see-lazyload.vue'
+import SeeFilter from '../../uni_modules/see-u-ui/components/see-filter/see-filter.vue'
+import SeeDrag from '../../uni_modules/see-u-ui/components/see-drag/see-drag.vue'
+import SeeFixedNav from '../../uni_modules/see-u-ui/components/see-fixed-nav/see-fixed-nav.vue'
 import type { SeeTourExpose } from '../../uni_modules/see-u-ui/components/see-tour/type'
 import type { SeeSignatureExpose } from '../../uni_modules/see-u-ui/components/see-signature/type'
 import { useScrollSpy, type UseScrollSpyReturn } from '../../uni_modules/see-u-ui/utils/hooks/useScrollSpy'
@@ -439,6 +443,106 @@ describe('MP-WEIXIN 跨端分支', () => {
       expect(wrapper.emitted('onSkip')).toBeTruthy()
       wrapper.unmount()
       ;(globalThis as any).uni = uniApi
+    })
+  })
+
+  describe('SeeLazyload', () => {
+    it('MP：通过 uni.createIntersectionObserver 进入视口后渲染插槽', async () => {
+      const wrapper = mount(SeeLazyload, {
+        props: { height: 80 },
+        slots: { default: () => h('view', { class: 'lazy-body' }, 'lazy-ok'), placeholder: () => h('view', 'ph') },
+        attachTo: document.body
+      })
+      await nextTick()
+      await Promise.resolve()
+      await nextTick()
+      expect(uni.createIntersectionObserver).toHaveBeenCalled()
+      expect(wrapper.find('.lazy-body').exists() || Boolean(document.body.textContent?.includes('lazy-ok'))).toBe(true)
+      expect(wrapper.emitted('onLoad')?.length).toBe(1)
+      wrapper.unmount()
+    })
+
+    it('MP：disabled 时立即渲染且不建立 IntersectionObserver', async () => {
+      const create = uni.createIntersectionObserver as unknown as ReturnType<typeof vi.fn>
+      const before = create.mock.calls.length
+      const wrapper = mount(SeeLazyload, {
+        props: { disabled: true },
+        slots: { default: () => h('view', { class: 'lazy-now' }, 'now') }
+      })
+      await nextTick()
+      expect(wrapper.find('.lazy-now').exists()).toBe(true)
+      expect(wrapper.emitted('onLoad')?.length).toBe(1)
+      expect(create.mock.calls.length).toBe(before)
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeeFilter', () => {
+    const groups = [
+      {
+        name: 'brand',
+        title: 'Brand',
+        type: 'single' as const,
+        options: [
+          { label: 'A', value: 'a' },
+          { label: 'B', value: 'b' }
+        ]
+      }
+    ]
+
+    it('MP：弹出后可选中并确认', async () => {
+      document.body.innerHTML = ''
+      const wrapper = mount(SeeFilter, {
+        props: { show: true, groups, title: 'Filter' },
+        attachTo: document.body
+      })
+      await nextTick()
+      vi.advanceTimersByTime(50)
+      await nextTick()
+      const root = document.body.querySelector('.see-filter') as HTMLElement | null
+      expect(root).toBeTruthy()
+      const opt = document.body.querySelector('.see-filter__option') as HTMLElement
+      opt.dispatchEvent(new Event('tap', { bubbles: true }))
+      await nextTick()
+      ;(document.body.querySelector('.see-filter__btn--confirm') as HTMLElement).dispatchEvent(new Event('tap', { bubbles: true }))
+      await nextTick()
+      expect(wrapper.emitted('onConfirm')?.[0]?.[0]).toMatchObject({ brand: 'a' })
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeeDrag', () => {
+    it('MP：可挂载，窗口尺寸优先 uni.getSystemInfoSync', async () => {
+      const uniApi = (globalThis as any).uni
+      ;(globalThis as any).uni = {
+        ...uniApi,
+        getSystemInfoSync: () => ({ windowWidth: 375, windowHeight: 667 })
+      }
+      const wrapper = mount(SeeDrag, {
+        props: { direction: 'all', isAttract: false },
+        slots: { default: () => h('view', { class: 'drag-child' }, 'D') }
+      })
+      await nextTick()
+      expect(wrapper.find('.drag-child').exists()).toBe(true)
+      expect(wrapper.find('.see-drag').exists()).toBe(true)
+      wrapper.unmount()
+      ;(globalThis as any).uni = uniApi
+    })
+  })
+
+  describe('SeeFixedNav', () => {
+    it('MP：可挂载导航项列表', async () => {
+      const wrapper = mount(SeeFixedNav, {
+        props: {
+          list: [
+            { id: 'home', text: 'Home', icon: 'H' },
+            { id: 'cart', text: 'Cart', icon: 'C' }
+          ]
+        }
+      })
+      await nextTick()
+      expect(wrapper.find('.see-fixed-nav').exists()).toBe(true)
+      wrapper.unmount()
     })
   })
 })
