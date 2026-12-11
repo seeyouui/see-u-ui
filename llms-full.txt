@@ -2747,7 +2747,7 @@ notify.show({ message: '自定义通知', type: 'warning', isClosable: true })
 <see-share-sheet v-model:show="show" title="立即分享给好友" :options="options" @on-select="onSelect" />
 ```
 ```html
-<see-share-sheet v-model:show="show" :share="{ title: "海报", url }" :options="[{ name: "系统分享", isNativeShare: true }]" @on-share-success="onOk" />
+<see-share-sheet v-model:show="show" :share="sharePayload" :options="nativeOptions" @on-share-success="onOk" />
 ```
 
 ### SwipeAction 滑动单元格 `<see-swipe-action>`

@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T15:17:53.629Z",
+  "generatedAt": "2026-12-11T15:22:20.942Z",
   "total": 108,
   "withMeta": 108,
   "components": [
@@ -8113,7 +8113,7 @@
         },
         {
           "title": "原生分享",
-          "code": "<see-share-sheet v-model:show=\"show\" :share=\"{ title: \"海报\", url }\" :options=\"[{ name: \"系统分享\", isNativeShare: true }]\" @on-share-success=\"onOk\" />"
+          "code": "<see-share-sheet v-model:show=\"show\" :share=\"sharePayload\" :options=\"nativeOptions\" @on-share-success=\"onOk\" />"
         }
       ],
       "related": []
