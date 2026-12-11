@@ -109,6 +109,7 @@ import couponCell from './couponCell'
 import area from './area'
 import rollingText from './rollingText'
 import barrage from './barrage'
+import marquee from './marquee'
 import countTo from './countTo'
 import list from './list'
 import loadMore from './loadMore'
@@ -237,6 +238,7 @@ const zhCN = {
   ...area['zh-CN'],
   ...rollingText['zh-CN'],
   ...barrage['zh-CN'],
+  ...marquee['zh-CN'],
   ...countTo['zh-CN'],
   ...list['zh-CN'],
   ...loadMore['zh-CN'],

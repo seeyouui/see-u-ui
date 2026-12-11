@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 127 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 128 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -2534,6 +2534,41 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 ```
 ```html
 <see-load-more status="error" @on-load="onRetry" />
+```
+
+### Marquee 跑马灯 `<see-marquee>`
+
+通用无限跑马灯：支持左右/上下方向、速度/间距/延迟、触摸暂停与受控暂停，默认插槽可放文字、标签或图片，适合公告、品牌墙与活动条。
+文档: https://www.seeuui.cn/components/marquee/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| text | `string` | 否 | '' | 纯文本内容（也可用默认插槽自定义） |
+| direction | `'left' \| 'right' \| 'up' \| 'down'` | 否 | 'left' | 滚动方向 |
+| speed | `number` | 否 | 50 | 滚动速度（px/s） |
+| delay | `number` | 否 | 0 | 开始滚动前延迟（ms） |
+| gap | `number \| string` | 否 | 24 | 两段内容间距 |
+| height | `number \| string` | 否 | 40 | 垂直方向时的容器高度 |
+| isLoop | `boolean` | 否 | true | 是否循环滚动 |
+| isPaused | `boolean` | 否 | false | 受控暂停 |
+| isPauseOnTouch | `boolean` | 否 | true | 触摸时暂停 |
+| isForceScroll | `boolean` | 否 | false | 内容不足一屏时是否仍滚动 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**Slots**: `default`
+
+**示例**
+
+```html
+<see-marquee text="欢迎使用 SeeYouUI 组件库，跨端 · 主题化 · 开箱即用" />
+```
+```html
+<see-marquee text="向上滚动的跑马灯" direction="up" :height="40" />
+```
+```html
+<see-marquee :gap="32"><see-tag>新品</see-tag><text> SeeYouUI </text></see-marquee>
 ```
 
 ### RollingText 翻滚文本 `<see-rolling-text>`

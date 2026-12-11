@@ -7215,6 +7215,118 @@
           "slots": []
         },
         {
+          "name": "see-marquee",
+          "description": "通用无限跑马灯：支持左右/上下方向、速度/间距/延迟、触摸暂停与受控暂停，默认插槽可放文字、标签或图片，适合公告、品牌墙与活动条。",
+          "doc-url": "https://www.seeuui.cn/components/marquee/",
+          "attributes": [
+            {
+              "name": "text",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "纯文本内容（也可用默认插槽自定义）",
+              "default": "''"
+            },
+            {
+              "name": "direction",
+              "value": {
+                "kind": "expression",
+                "type": "'left' | 'right' | 'up' | 'down'"
+              },
+              "description": "滚动方向",
+              "default": "'left'"
+            },
+            {
+              "name": "speed",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "滚动速度（px/s）",
+              "default": "50"
+            },
+            {
+              "name": "delay",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "开始滚动前延迟（ms）",
+              "default": "0"
+            },
+            {
+              "name": "gap",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "两段内容间距",
+              "default": "24"
+            },
+            {
+              "name": "height",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "垂直方向时的容器高度",
+              "default": "40"
+            },
+            {
+              "name": "isLoop",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否循环滚动",
+              "default": "true"
+            },
+            {
+              "name": "isPaused",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "受控暂停",
+              "default": "false"
+            },
+            {
+              "name": "isPauseOnTouch",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "触摸时暂停",
+              "default": "true"
+            },
+            {
+              "name": "isForceScroll",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "内容不足一屏时是否仍滚动",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-modal",
           "description": "居中弹出的模态对话框，v-model:show 控制显隐，支持标题/内容/确认取消按钮、确认按钮类型与加载态、beforeClose 钩子；同时提供命令式 API modal.confirm() / modal.alert() 返回 Promise",
           "doc-url": "https://www.seeuui.cn/components/modal/",

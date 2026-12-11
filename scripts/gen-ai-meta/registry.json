@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T20:49:14.197Z",
-  "total": 127,
-  "withMeta": 127,
+  "generatedAt": "2026-12-11T20:55:52.544Z",
+  "total": 128,
+  "withMeta": 128,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -6647,6 +6647,111 @@
         {
           "title": "GFM 与图片预览",
           "code": "<see-markdown :content=\"md\" :gfm=\"true\" :breaks=\"true\" :previewImage=\"true\" @on-link-tap=\"onLinkTap\" @on-img-tap=\"onImgTap\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeMarquee",
+      "tag": "see-marquee",
+      "title": "跑马灯",
+      "titleEn": "Marquee",
+      "category": "数据组件",
+      "description": "通用无限跑马灯：支持左右/上下方向、速度/间距/延迟、触摸暂停与受控暂停，默认插槽可放文字、标签或图片，适合公告、品牌墙与活动条。",
+      "docUrl": "/components/marquee/",
+      "props": [
+        {
+          "name": "text",
+          "required": false,
+          "type": "string",
+          "description": "纯文本内容（也可用默认插槽自定义）",
+          "default": "''"
+        },
+        {
+          "name": "direction",
+          "required": false,
+          "type": "'left' | 'right' | 'up' | 'down'",
+          "description": "滚动方向",
+          "default": "'left'"
+        },
+        {
+          "name": "speed",
+          "required": false,
+          "type": "number",
+          "description": "滚动速度（px/s）",
+          "default": "50"
+        },
+        {
+          "name": "delay",
+          "required": false,
+          "type": "number",
+          "description": "开始滚动前延迟（ms）",
+          "default": "0"
+        },
+        {
+          "name": "gap",
+          "required": false,
+          "type": "number | string",
+          "description": "两段内容间距",
+          "default": "24"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | string",
+          "description": "垂直方向时的容器高度",
+          "default": "40"
+        },
+        {
+          "name": "isLoop",
+          "required": false,
+          "type": "boolean",
+          "description": "是否循环滚动",
+          "default": "true"
+        },
+        {
+          "name": "isPaused",
+          "required": false,
+          "type": "boolean",
+          "description": "受控暂停",
+          "default": "false"
+        },
+        {
+          "name": "isPauseOnTouch",
+          "required": false,
+          "type": "boolean",
+          "description": "触摸时暂停",
+          "default": "true"
+        },
+        {
+          "name": "isForceScroll",
+          "required": false,
+          "type": "boolean",
+          "description": "内容不足一屏时是否仍滚动",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": ["default"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-marquee text=\"欢迎使用 SeeYouUI 组件库，跨端 · 主题化 · 开箱即用\" />"
+        },
+        {
+          "title": "反向 / 垂直",
+          "code": "<see-marquee text=\"向上滚动的跑马灯\" direction=\"up\" :height=\"40\" />"
+        },
+        {
+          "title": "自定义内容",
+          "code": "<see-marquee :gap=\"32\"><see-tag>新品</see-tag><text> SeeYouUI </text></see-marquee>"
         }
       ],
       "related": []

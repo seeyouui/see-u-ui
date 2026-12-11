@@ -565,6 +565,13 @@
       }
     },
     {
+      "path": "pages/seeMarquee/index",
+      "style": {
+        "navigationBarTitleText": "Marquee 跑马灯",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeCountDown/index",
       "style": {
         "navigationBarTitleText": "CountDown 倒计时"
