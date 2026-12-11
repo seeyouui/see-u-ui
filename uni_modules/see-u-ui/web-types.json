@@ -2312,6 +2312,85 @@
           ]
         },
         {
+          "name": "see-contact-list",
+          "description": "联系人列表。支持选中、默认标签、编辑与底部新建，适用于订单联系人选择与通讯录管理。",
+          "doc-url": "https://www.seeuui.cn/components/contact-list/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "当前选中联系人 id（v-model）",
+              "default": "''"
+            },
+            {
+              "name": "list",
+              "value": {
+                "kind": "expression",
+                "type": "ContactListItem[]"
+              },
+              "description": "联系人列表",
+              "default": "[]"
+            },
+            {
+              "name": "defaultTagText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "默认标签文案",
+              "default": "'默认'"
+            },
+            {
+              "name": "addText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "底部新增按钮文案",
+              "default": "'新建联系人'"
+            },
+            {
+              "name": "isShowAddButton",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示底部新增按钮",
+              "default": "true"
+            },
+            {
+              "name": "checkedColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "选中色",
+              "default": "''"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "empty"
+            },
+            {
+              "name": "edit-icon"
+            }
+          ]
+        },
+        {
           "name": "see-copy",
           "description": "点击即复制文本到剪贴板的包裹容器，通过 text 指定内容，复制成功可自动弹 Toast 提示，支持成功/失败事件回调",
           "doc-url": "https://www.seeuui.cn/components/copy/",
