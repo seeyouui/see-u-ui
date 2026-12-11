@@ -89,6 +89,7 @@ import fab from './fab'
 import fixedNav from './fixedNav'
 import drag from './drag'
 import sidebar from './sidebar'
+import breadcrumb from './breadcrumb'
 import shareSheet from './shareSheet'
 import imagePreview from './imagePreview'
 import treeSelect from './treeSelect'
@@ -224,6 +225,7 @@ const en = {
   ...fixedNav.en,
   ...drag.en,
   ...sidebar.en,
+  ...breadcrumb.en,
   ...shareSheet.en,
   ...imagePreview.en,
   ...treeSelect.en,

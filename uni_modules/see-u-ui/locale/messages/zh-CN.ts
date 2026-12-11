@@ -89,6 +89,7 @@ import fab from './fab'
 import fixedNav from './fixedNav'
 import drag from './drag'
 import sidebar from './sidebar'
+import breadcrumb from './breadcrumb'
 import shareSheet from './shareSheet'
 import imagePreview from './imagePreview'
 import treeSelect from './treeSelect'
@@ -224,6 +225,7 @@ const zhCN = {
   ...fixedNav['zh-CN'],
   ...drag['zh-CN'],
   ...sidebar['zh-CN'],
+  ...breadcrumb['zh-CN'],
   ...shareSheet['zh-CN'],
   ...imagePreview['zh-CN'],
   ...treeSelect['zh-CN'],
