@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 110 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 111 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -3533,6 +3533,43 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
     <see-tab-pane name="b" title="关注" :badge="5">关注内容</see-tab-pane>
   </see-tabs>
 </template>
+```
+
+### Tour 漫游式引导 `<see-tour>`
+
+分步高亮引导，帮助用户了解页面功能。支持步骤列表、遮罩镂空、提示面板与上一步/下一步/跳过/完成。
+文档: https://www.seeuui.cn/components/tour/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `boolean` | 否 | - | 是否显示，支持 v-model |
+| steps | `TourStep[]` | 否 | - | 步骤列表 |
+| current | `number` | 否 | - | 当前步骤索引，支持 v-model:current |
+| isMask | `boolean` | 否 | - | 是否显示遮罩 |
+| maskColor | `string` | 否 | - | 遮罩颜色（用于高亮镂空阴影） |
+| offset | `number` | 否 | - | 面板与高亮间距 |
+| padding | `number` | 否 | - | 高亮区内边距 |
+| borderRadius | `number` | 否 | - | 高亮圆角 |
+| prevText | `string` | 否 | - | 上一步文案 |
+| nextText | `string` | 否 | - | 下一步文案 |
+| skipText | `string` | 否 | - | 跳过文案 |
+| finishText | `string` | 否 | - | 完成文案 |
+| isClickMaskNext | `boolean` | 否 | - | 点击遮罩是否进入下一步 |
+| isShowButtons | `boolean` | 否 | - | 是否显示操作按钮 |
+| zIndex | `number` | 否 | - | 层级 |
+| customClass | `string` | 否 | - | 自定义 class |
+
+**Slots**: `content`
+
+**示例**
+
+```html
+<see-tour v-model="show" :steps="[{ element: '#step1', content: '第一步说明' }]" />
+```
+```html
+<see-tour v-model="show" :steps="steps" :is-click-mask-next="true" />
 ```
 
 ### Tree 树形组件 `<see-tree>`

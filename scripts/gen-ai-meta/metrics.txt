@@ -1,1 +1,1 @@
-total=110 withMeta=110 missingMeta=0 metaError=0 noProps=1 noVue=0
+total=111 withMeta=111 missingMeta=0 metaError=0 noProps=1 noVue=0

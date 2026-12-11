@@ -83,6 +83,7 @@ import sku from './sku'
 import signature from './signature'
 import pullRefresh from './pullRefresh'
 import floatingPanel from './floatingPanel'
+import tour from './tour'
 import submitBar from './submitBar'
 import goodsAction from './goodsAction'
 import addressList from './addressList'
@@ -194,6 +195,7 @@ const en = {
   ...signature.en,
   ...pullRefresh.en,
   ...floatingPanel.en,
+  ...tour.en,
   ...submitBar.en,
   ...goodsAction.en,
   ...addressList.en,

@@ -11681,6 +11681,147 @@
           ]
         },
         {
+          "name": "see-tour",
+          "description": "分步高亮引导，帮助用户了解页面功能。支持步骤列表、遮罩镂空、提示面板与上一步/下一步/跳过/完成。",
+          "doc-url": "https://www.seeuui.cn/components/tour/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示，支持 v-model"
+            },
+            {
+              "name": "steps",
+              "value": {
+                "kind": "expression",
+                "type": "TourStep[]"
+              },
+              "description": "步骤列表"
+            },
+            {
+              "name": "current",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "当前步骤索引，支持 v-model:current"
+            },
+            {
+              "name": "isMask",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示遮罩"
+            },
+            {
+              "name": "maskColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "遮罩颜色（用于高亮镂空阴影）"
+            },
+            {
+              "name": "offset",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "面板与高亮间距"
+            },
+            {
+              "name": "padding",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "高亮区内边距"
+            },
+            {
+              "name": "borderRadius",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "高亮圆角"
+            },
+            {
+              "name": "prevText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "上一步文案"
+            },
+            {
+              "name": "nextText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "下一步文案"
+            },
+            {
+              "name": "skipText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "跳过文案"
+            },
+            {
+              "name": "finishText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "完成文案"
+            },
+            {
+              "name": "isClickMaskNext",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "点击遮罩是否进入下一步"
+            },
+            {
+              "name": "isShowButtons",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮"
+            },
+            {
+              "name": "zIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "层级"
+            },
+            {
+              "name": "customClass",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义 class"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "content"
+            }
+          ]
+        },
+        {
           "name": "see-tree",
           "description": "树形控件,展示层级数据,支持单选/多选/级联勾选、手风琴、连接线、搜索过滤、懒加载与虚拟滚动",
           "doc-url": "https://www.seeuui.cn/components/tree/",
