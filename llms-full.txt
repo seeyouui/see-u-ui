@@ -3047,7 +3047,7 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 ### Fab 悬浮按钮 `<see-fab>`
 
-页面级悬浮操作按钮（Floating Action Button）。支持贴边位置、主题色、尺寸/形状、图标与文字、自定义插槽，适合新建、反馈等快捷入口。
+页面级悬浮按钮：贴边位置、可拖拽吸边、主题色、尺寸/形状、图标文字与自定义插槽。
 文档: https://www.seeuui.cn/components/fab/
 
 **Props**
@@ -3066,6 +3066,10 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 | shape | `'circle' \| 'square'` | 否 | 'circle' | 形状 |
 | zIndex | `number` | 否 | 999 | 层级 |
 | isDisabled | `boolean` | 否 | false | 是否禁用 |
+| isDraggable | `boolean` | 否 | false | 是否可拖拽 |
+| dragAxis | `'x' \| 'y' \| 'both'` | 否 | 'both' | 拖拽轴向 |
+| isMagnet | `boolean` | 否 | true | 拖拽结束后是否吸边 |
+| magnetGap | `number` | 否 | 16 | 吸边时与屏幕边缘的间距（px） |
 | bgColor | `string` | 否 | - | 自定义背景色（覆盖 type） |
 | color | `string` | 否 | - | 自定义前景色 |
 | ariaLabel | `string` | 否 | - | 无障碍标签（默认取 text 或「悬浮按钮」） |

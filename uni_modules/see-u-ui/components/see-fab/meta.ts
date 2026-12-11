@@ -7,7 +7,7 @@ const meta: ComponentMeta = {
   title: '悬浮按钮',
   titleEn: 'Fab',
   category: '导航组件',
-  description: '页面级悬浮操作按钮（Floating Action Button）。支持贴边位置、主题色、尺寸/形状、图标与文字、自定义插槽，适合新建、反馈等快捷入口。',
+  description: '页面级悬浮按钮：贴边位置、可拖拽吸边、主题色、尺寸/形状、图标文字与自定义插槽。',
   docUrl: '/components/fab/',
   examples: [
     {

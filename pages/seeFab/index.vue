@@ -21,6 +21,12 @@
         <text class="hint">small / middle / large · circle / square</text>
       </view>
 
+      <text class="title">{{ t('fab.demo.drag') }}</text>
+      <view class="demo-card">
+        <text class="hint">{{ t('fab.demo.dragHint') }}</text>
+        <text v-if="dragInfo" class="hint">{{ dragInfo }}</text>
+      </view>
+
       <view class="spacer" />
     </view>
 
@@ -29,13 +35,22 @@
     <see-fab position="left-bottom" icon="✓" type="success" @on-click="onClick" />
     <see-fab position="left-top" icon="★" size="small" shape="square" type="warning" @on-click="onClick" />
     <see-fab position="right-top" icon="✕" type="error" :is-disabled="true" />
+    <see-fab icon="✥" type="info" :is-draggable="true" :bottom="240" :right="20" @on-drag-end="onDragEnd" @on-click="onClick" />
   </see-config>
 </template>
 
 <script lang="ts" setup>
+import { ref } from 'vue'
 import { useI18n, useNavbarI18n, toast } from '@/uni_modules/see-u-ui'
+
 const { t } = useI18n()
 useNavbarI18n('navbar.seeFab')
+
+const dragInfo = ref('')
+
+const onDragEnd = (offset: { left: number; top: number; right: number; bottom: number }) => {
+  dragInfo.value = 'L' + offset.left + ' T' + offset.top + ' R' + offset.right + ' B' + offset.bottom
+}
 
 const onClick = () => {
   toast.success(t('fab.demo.toast'))
@@ -60,10 +75,12 @@ const onClick = () => {
   border-radius: 16rpx;
 }
 .hint {
+  display: block;
   font-size: 26rpx;
   color: var(--see-text-color);
+  line-height: 1.5;
 }
 .spacer {
-  height: 60vh;
+  height: 320rpx;
 }
 </style>
