@@ -90,6 +90,7 @@ import fixedNav from './fixedNav'
 import drag from './drag'
 import sidebar from './sidebar'
 import breadcrumb from './breadcrumb'
+import anchor from './anchor'
 import shareSheet from './shareSheet'
 import imagePreview from './imagePreview'
 import treeSelect from './treeSelect'
@@ -226,6 +227,7 @@ const zhCN = {
   ...drag['zh-CN'],
   ...sidebar['zh-CN'],
   ...breadcrumb['zh-CN'],
+  ...anchor['zh-CN'],
   ...shareSheet['zh-CN'],
   ...imagePreview['zh-CN'],
   ...treeSelect['zh-CN'],

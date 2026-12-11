@@ -635,6 +635,78 @@
           ]
         },
         {
+          "name": "see-anchor",
+          "description": "页面章节锚点导航：点击滚动定位、滚动高亮当前节，支持垂直/水平布局与受控 modelValue / scrollTop，适合长文与文档页。",
+          "doc-url": "https://www.seeuui.cn/components/anchor/",
+          "attributes": [
+            {
+              "name": "items",
+              "value": {
+                "kind": "expression",
+                "type": "AnchorItem[]"
+              },
+              "description": "锚点列表",
+              "default": "[]"
+            },
+            {
+              "name": "offsetTop",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "滚动偏移（px），用于固定头",
+              "default": "0"
+            },
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "受控当前锚点 href（含或不含 #）",
+              "default": "''"
+            },
+            {
+              "name": "scrollTop",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "外部滚动位置（小程序 scroll-view / 页面透传）",
+              "default": "undefined"
+            },
+            {
+              "name": "direction",
+              "value": {
+                "kind": "expression",
+                "type": "'vertical' | 'horizontal'"
+              },
+              "description": "布局方向",
+              "default": "'vertical'"
+            },
+            {
+              "name": "isShowInk",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否展示左侧指示条",
+              "default": "true"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "'页面锚点导航'"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-area",
           "description": "底部弹出的省市区选择器。支持 Vant 风格 areaList 或树形 options，可选 2/3 列，确认后返回码路径与文案。",
           "doc-url": "https://www.seeuui.cn/components/area/",
