@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> ESLint 警告清零：Icon `size` 默认值、RadioGroup 无用类型导入；演示页与测试中的未使用变量一并清理
+
 > > - <Badge type="tip" text="优化" /> README 补充快速开始：安装、注册、主题、easycom（正确入口 `see-$1.vue`）与最小示例
 
 > > - <Badge type="warning" text="修复" /> SkeletonGlobal 的 `rows` 属性此前未生效；现在按 `rows` 生成默认卡片骨架（自定义默认插槽时不受影响）

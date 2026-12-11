@@ -25,7 +25,7 @@ describe('SeeIcon 组件测试', () => {
       const wrapper = mount(SeeIcon)
 
       expect(wrapper.props('name')).toBe('')
-      expect(wrapper.props('size')).toBeUndefined()
+      expect(wrapper.props('size')).toBe('')
       expect(wrapper.props('color')).toBe('')
       expect(wrapper.props('customPrefix')).toBe('')
       expect(wrapper.props('customFont')).toBe('')

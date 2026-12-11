@@ -135,9 +135,8 @@
 </template>
 
 <script lang="ts" setup>
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useNavbarI18n } from '@/uni_modules/see-u-ui'
 
-const { t } = useI18n()
 useNavbarI18n('navbar.icon')
 
 const handleIconClick = () => {
