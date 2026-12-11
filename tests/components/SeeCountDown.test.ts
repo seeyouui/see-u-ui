@@ -41,4 +41,19 @@ describe('SeeCountDown', () => {
     vi.advanceTimersByTime(1000)
     expect(wrapper.emitted('onFinish')).toBeTruthy()
   })
+
+  it('exposes timer a11y attributes', () => {
+    const wrapper = mount(SeeCountDown, {
+      props: { time: 61000, autoStart: false, ariaLabel: '支付剩余时间' }
+    })
+    expect(wrapper.attributes('role')).toBe('timer')
+    expect(wrapper.attributes('aria-label')).toBe('支付剩余时间')
+    expect(wrapper.attributes('aria-live')).toBe('off')
+    expect(wrapper.attributes('aria-atomic')).toBe('true')
+  })
+
+  it('falls back aria-label to formatted text', () => {
+    const wrapper = mount(SeeCountDown, { props: { time: 61000, autoStart: false } })
+    expect(wrapper.attributes('aria-label')).toContain('00:01:01')
+  })
 })

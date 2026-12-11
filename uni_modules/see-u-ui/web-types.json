@@ -3127,91 +3127,133 @@
               "value": {
                 "kind": "expression",
                 "type": "number"
-              }
+              },
+              "description": "倒计时时长（毫秒）",
+              "default": "0"
             },
             {
               "name": "format",
               "value": {
                 "kind": "expression",
                 "type": "string"
-              }
+              },
+              "description": "自定义格式（DD/HH/mm/ss/SSS）",
+              "default": "''"
             },
             {
               "name": "autoStart",
               "value": {
                 "kind": "expression",
                 "type": "boolean"
-              }
+              },
+              "description": "是否自动开始",
+              "default": "true"
             },
             {
               "name": "millisecond",
               "value": {
                 "kind": "expression",
                 "type": "boolean"
-              }
+              },
+              "description": "毫秒级精度",
+              "default": "false"
             },
             {
               "name": "interval",
               "value": {
                 "kind": "expression",
                 "type": "number"
-              }
+              },
+              "description": "刷新间隔（毫秒），0 表示按 millisecond 自动选择",
+              "default": "0"
             },
             {
               "name": "serverTime",
               "value": {
                 "kind": "expression",
                 "type": "number"
-              }
+              },
+              "description": "服务端当前时间戳"
             },
             {
               "name": "endTime",
               "value": {
                 "kind": "expression",
                 "type": "number"
-              }
+              },
+              "description": "结束时间戳（与 serverTime 配合）"
             },
             {
               "name": "separator",
               "value": {
                 "kind": "expression",
                 "type": "string"
-              }
+              },
+              "description": "分隔符（未设置 format 时）",
+              "default": "':'"
             },
             {
               "name": "showDays",
               "value": {
                 "kind": "expression",
                 "type": "boolean"
-              }
+              },
+              "description": "是否显示天数",
+              "default": "false"
             },
             {
               "name": "zeroPad",
               "value": {
                 "kind": "expression",
                 "type": "boolean"
-              }
+              },
+              "description": "是否补零",
+              "default": "true"
             },
             {
               "name": "textColor",
               "value": {
                 "kind": "expression",
                 "type": "string"
-              }
+              },
+              "description": "文字颜色",
+              "default": "'var(--see-text-color, #303133)'"
             },
             {
               "name": "fontSize",
               "value": {
                 "kind": "expression",
                 "type": "string"
-              }
+              },
+              "description": "字号",
+              "default": "'28rpx'"
             },
             {
               "name": "block",
               "value": {
                 "kind": "expression",
                 "type": "boolean"
-              }
+              },
+              "description": "块级显示",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（空则使用格式化后的倒计时文本）",
+              "default": "''"
+            },
+            {
+              "name": "ariaLive",
+              "value": {
+                "kind": "expression",
+                "type": "'off' | 'polite' | 'assertive'"
+              },
+              "description": "aria-live：倒计时过程建议 off，结束可读 polite",
+              "default": "'off'"
             }
           ],
           "events": [

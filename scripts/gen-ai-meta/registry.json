@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T19:40:11.410Z",
+  "generatedAt": "2026-12-11T19:48:42.085Z",
   "total": 119,
   "withMeta": 119,
   "components": [
@@ -2854,79 +2854,104 @@
           "name": "time",
           "required": false,
           "type": "number",
-          "description": ""
+          "description": "倒计时时长（毫秒）",
+          "default": "0"
         },
         {
           "name": "format",
           "required": false,
           "type": "string",
-          "description": ""
+          "description": "自定义格式（DD/HH/mm/ss/SSS）",
+          "default": "''"
         },
         {
           "name": "autoStart",
           "required": false,
           "type": "boolean",
-          "description": ""
+          "description": "是否自动开始",
+          "default": "true"
         },
         {
           "name": "millisecond",
           "required": false,
           "type": "boolean",
-          "description": ""
+          "description": "毫秒级精度",
+          "default": "false"
         },
         {
           "name": "interval",
           "required": false,
           "type": "number",
-          "description": ""
+          "description": "刷新间隔（毫秒），0 表示按 millisecond 自动选择",
+          "default": "0"
         },
         {
           "name": "serverTime",
           "required": false,
           "type": "number",
-          "description": ""
+          "description": "服务端当前时间戳"
         },
         {
           "name": "endTime",
           "required": false,
           "type": "number",
-          "description": ""
+          "description": "结束时间戳（与 serverTime 配合）"
         },
         {
           "name": "separator",
           "required": false,
           "type": "string",
-          "description": ""
+          "description": "分隔符（未设置 format 时）",
+          "default": "':'"
         },
         {
           "name": "showDays",
           "required": false,
           "type": "boolean",
-          "description": ""
+          "description": "是否显示天数",
+          "default": "false"
         },
         {
           "name": "zeroPad",
           "required": false,
           "type": "boolean",
-          "description": ""
+          "description": "是否补零",
+          "default": "true"
         },
         {
           "name": "textColor",
           "required": false,
           "type": "string",
-          "description": ""
+          "description": "文字颜色",
+          "default": "'var(--see-text-color, #303133)'"
         },
         {
           "name": "fontSize",
           "required": false,
           "type": "string",
-          "description": ""
+          "description": "字号",
+          "default": "'28rpx'"
         },
         {
           "name": "block",
           "required": false,
           "type": "boolean",
-          "description": ""
+          "description": "块级显示",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签（空则使用格式化后的倒计时文本）",
+          "default": "''"
+        },
+        {
+          "name": "ariaLive",
+          "required": false,
+          "type": "'off' | 'polite' | 'assertive'",
+          "description": "aria-live：倒计时过程建议 off，结束可读 polite",
+          "default": "'off'"
         }
       ],
       "emits": [
