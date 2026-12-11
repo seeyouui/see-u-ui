@@ -49,6 +49,7 @@
 import { ref, computed, onMounted, onBeforeUnmount, getCurrentInstance, nextTick } from 'vue'
 import { useI18n } from '../../locale'
 import type { SeeScratchCardProps } from './type'
+import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
 
 defineOptions({ name: 'SeeScratchCard' })
 
@@ -266,7 +267,7 @@ async function initCanvas() {
     drawCover()
 
     // 获取节点位置（用于触摸坐标换算）
-    const query = uni.createSelectorQuery().in(instance?.proxy as any)
+    const query = createScopedSelectorQuery(instance)
     query
       .select('.see-scratch-card__canvas')
       .boundingClientRect((res: any) => {

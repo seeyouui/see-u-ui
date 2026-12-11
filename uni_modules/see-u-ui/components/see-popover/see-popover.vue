@@ -70,6 +70,7 @@
  */
 import { ref, computed, watch, onMounted, onUnmounted, nextTick, getCurrentInstance, type CSSProperties } from 'vue'
 import type { SeePopoverProps, SeePopoverEmits, PopoverPosition } from './type'
+import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
 
 defineOptions({ name: 'SeePopover' })
 
@@ -219,7 +220,7 @@ const updatePosition = () => {
   // #ifndef H5
   // 小程序/App 使用 uni.createSelectorQuery 获取位置
   nextTick(() => {
-    const query = uni.createSelectorQuery().in(instance!.proxy)
+    const query = createScopedSelectorQuery(instance)
     query
       .select('.see-popover')
       .boundingClientRect()

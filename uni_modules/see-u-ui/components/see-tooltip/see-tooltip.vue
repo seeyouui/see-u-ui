@@ -50,6 +50,7 @@
  */
 import { ref, computed, watch, onUnmounted, nextTick, getCurrentInstance, type CSSProperties } from 'vue'
 import type { SeeTooltipProps, SeeTooltipEmits, TooltipPosition } from './type'
+import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
 
 defineOptions({ name: 'SeeTooltip' })
 
@@ -216,7 +217,7 @@ const updatePosition = () => {
   // #ifndef H5
   // 小程序/App 使用 uni.createSelectorQuery 获取位置
   nextTick(() => {
-    const query = uni.createSelectorQuery().in(instance!.proxy)
+    const query = createScopedSelectorQuery(instance)
     query
       .select('.see-tooltip')
       .boundingClientRect()
