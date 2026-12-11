@@ -33,7 +33,15 @@ function parsePropEntries(body) {
     }
     if (line.startsWith('/**') || line.startsWith('*') || line.startsWith('//') || line.startsWith('*/')) {
       const m = line.replace(/^\/\*\*|^\*\/?|\*\/$/g, '').trim()
-      if (m) pendingDesc = m
+      if (!m) continue
+      // @default 等标签不得覆盖已有说明；拼到描述末尾供 web-types / llms 拆分
+      if (m.startsWith('@default')) {
+        const def = m.replace(/^@default\s*/, '').trim()
+        pendingDesc = pendingDesc ? pendingDesc + ' @default ' + def : '@default ' + def
+        continue
+      }
+      if (m.startsWith('@')) continue
+      pendingDesc = pendingDesc ? pendingDesc + ' ' + m : m
       continue
     }
     // 属性: name?: type  (type 可能含 | 和 <>，取到行尾的分号/逗号/换行前)
@@ -131,7 +139,14 @@ export function parseEmits(vueSrc) {
     }
     if (line.startsWith('/**') || line.startsWith('*')) {
       const mm = line.replace(/^\/\*\*|^\*\/?|\*\/$/g, '').trim()
-      if (mm) pendingDesc = mm
+      if (!mm) continue
+      if (mm.startsWith('@default')) {
+        const def = mm.replace(/^@default\s*/, '').trim()
+        pendingDesc = pendingDesc ? pendingDesc + ' @default ' + def : '@default ' + def
+        continue
+      }
+      if (mm.startsWith('@')) continue
+      pendingDesc = pendingDesc ? pendingDesc + ' ' + mm : mm
       continue
     }
     const em = line.match(/\(\s*e\s*:\s*['"]([^'"]+)['"]\s*(?:,\s*(.+?))?\)\s*:/)

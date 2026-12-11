@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> AI registry 解析：多行 JSDoc 中 `@default` 不再覆盖属性说明，`llms-full` / web-types / MCP 可同时保留描述与默认值
+
 > > - <Badge type="tip" text="优化" /> ESLint 警告清零：Icon `size` 默认值、RadioGroup 无用类型导入；演示页与测试中的未使用变量一并清理
 
 > > - <Badge type="tip" text="优化" /> README 补充快速开始：安装、注册、主题、easycom（正确入口 `see-$1.vue`）与最小示例

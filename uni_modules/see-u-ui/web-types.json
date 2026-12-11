@@ -24,6 +24,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示（v-model）",
               "default": "false"
             },
             {
@@ -32,6 +33,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "标题",
               "default": "''"
             },
             {
@@ -40,6 +42,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "描述文字",
               "default": "''"
             },
             {
@@ -48,6 +51,7 @@
                 "kind": "expression",
                 "type": "ActionSheetAction[]"
               },
+              "description": "选项列表",
               "default": "[]"
             },
             {
@@ -56,6 +60,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "取消按钮文字",
               "default": "'取消'"
             },
             {
@@ -64,6 +69,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示取消按钮",
               "default": "true"
             },
             {
@@ -72,6 +78,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "z-index",
               "default": "1001"
             },
             {
@@ -80,6 +87,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "动画时长",
               "default": "300"
             },
             {
@@ -88,6 +96,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "点击遮罩是否关闭",
               "default": "true"
             },
             {
@@ -96,6 +105,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否圆角",
               "default": "true"
             },
             {
@@ -104,6 +114,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否适配安全区",
               "default": "true"
             },
             {
@@ -112,6 +123,7 @@
                 "kind": "expression",
                 "type": "(() => boolean | Promise<boolean>) | null"
               },
+              "description": "关闭前钩子",
               "default": "null"
             }
           ],
@@ -139,6 +151,7 @@
                 "kind": "expression",
                 "type": "'success' | 'error' | 'warning' | 'info'"
               },
+              "description": "提示类型",
               "default": "'info'"
             },
             {
@@ -147,6 +160,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "标题",
               "default": "''"
             },
             {
@@ -155,6 +169,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "内容文字",
               "default": "''"
             },
             {
@@ -163,6 +178,7 @@
                 "kind": "expression",
                 "type": "'light' | 'dark' | 'border'"
               },
+              "description": "显示效果",
               "default": "'light'"
             },
             {
@@ -171,6 +187,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否可关闭",
               "default": "false"
             },
             {
@@ -179,6 +196,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示图标",
               "default": "true"
             },
             {
@@ -187,6 +205,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "自定义图标（覆盖类型图标）",
               "default": "''"
             },
             {
@@ -195,6 +214,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否可折叠（长内容时）",
               "default": "false"
             },
             {
@@ -203,6 +223,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "默认是否折叠",
               "default": "false"
             },
             {
@@ -211,6 +232,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "操作文字",
               "default": "''"
             },
             {
@@ -219,6 +241,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "文字是否居中",
               "default": "false"
             },
             {
@@ -227,6 +250,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示（v-model）",
               "default": "true"
             },
             {
@@ -235,6 +259,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否启用动画",
               "default": "true"
             }
           ],
@@ -453,6 +478,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "内边距，支持 CSS padding 值",
               "default": "'0'"
             },
             {
@@ -461,6 +487,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "外边距，支持 CSS margin 值",
               "default": "'0'"
             },
             {
@@ -477,6 +504,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "宽度，支持 CSS 宽度值",
               "default": "'100%'"
             },
             {
@@ -493,6 +521,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "圆角大小",
               "default": "'0'"
             },
             {
@@ -509,6 +538,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "边框宽度",
               "default": "'0'"
             },
             {
@@ -940,6 +970,7 @@
                 "kind": "expression",
                 "type": "'never' | 'always' | 'hover'"
               },
+              "description": "阴影大小",
               "default": "'always'"
             },
             {
@@ -948,6 +979,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "卡片内边距",
               "default": "'30rpx'"
             },
             {
@@ -956,6 +988,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "圆角大小",
               "default": "'16rpx'"
             },
             {
@@ -964,6 +997,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "卡片外边距",
               "default": "'30rpx'"
             },
             {
@@ -972,6 +1006,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示边框",
               "default": "true"
             },
             {
@@ -980,6 +1015,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "卡片宽度",
               "default": "'100%'"
             }
           ],
@@ -1213,6 +1249,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "图标大小",
               "default": "'40rpx'"
             },
             {
@@ -1221,6 +1258,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示右侧箭头",
               "default": "false"
             },
             {
@@ -1237,6 +1275,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示表单必填星号",
               "default": "false"
             },
             {
@@ -1245,6 +1284,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示下边框",
               "default": "true"
             },
             {
@@ -1261,6 +1301,7 @@
                 "kind": "expression",
                 "type": "'background' | 'opacity' | 'none'"
               },
+              "description": "点击反馈效果",
               "default": "'background'"
             },
             {
@@ -1269,6 +1310,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "标题宽度",
               "default": "'auto'"
             },
             {
@@ -1277,6 +1319,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否居中",
               "default": "false"
             }
           ],
@@ -1710,6 +1753,7 @@
                 "kind": "expression",
                 "type": "(string | number)[]"
               },
+              "description": "当前展开项 name 数组（v-model）",
               "default": "[]"
             },
             {
@@ -1718,6 +1762,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否手风琴模式",
               "default": "false"
             },
             {
@@ -1726,6 +1771,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示边框",
               "default": "true"
             }
           ],
@@ -1762,6 +1808,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "要复制的文字",
               "default": "''"
             },
             {
@@ -1770,6 +1817,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "复制成功后是否显示 Toast",
               "default": "true"
             },
             {
@@ -1778,6 +1826,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "成功提示文字",
               "default": "'复制成功'"
             },
             {
@@ -1786,6 +1835,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "Toast 显示时长",
               "default": "1500"
             },
             {
@@ -1794,6 +1844,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否禁用复制",
               "default": "false"
             },
             {
@@ -1802,6 +1853,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "点击时是否高亮文字",
               "default": "false"
             }
           ],
@@ -2793,6 +2845,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "列数",
               "default": "4"
             },
             {
@@ -2801,6 +2854,7 @@
                 "kind": "expression",
                 "type": "number | string"
               },
+              "description": "间距",
               "default": "0"
             },
             {
@@ -2809,6 +2863,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示边框",
               "default": "false"
             },
             {
@@ -2817,6 +2872,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "边框颜色",
               "default": "'var(--see-border-color)'"
             },
             {
@@ -2825,6 +2881,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否正方形显示",
               "default": "false"
             },
             {
@@ -2833,6 +2890,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否开启点击反馈",
               "default": "false"
             }
           ],
@@ -3473,6 +3531,7 @@
                 "kind": "expression",
                 "type": "'row' | 'column'"
               },
+              "description": "Flex 方向",
               "default": "'row'"
             },
             {
@@ -3481,6 +3540,7 @@
                 "kind": "expression",
                 "type": "'nowrap' | 'wrap' | 'wrap-reverse'"
               },
+              "description": "Flex 换行",
               "default": "'wrap'"
             },
             {
@@ -3489,6 +3549,7 @@
                 "kind": "expression",
                 "type": "'flex-start' | 'flex-end' | 'center' | 'space-between' | 'space-around' | 'space-evenly'"
               },
+              "description": "主轴对齐",
               "default": "'flex-start'"
             },
             {
@@ -3497,6 +3558,7 @@
                 "kind": "expression",
                 "type": "'flex-start' | 'flex-end' | 'center' | 'stretch' | 'baseline'"
               },
+              "description": "交叉轴对齐",
               "default": "'flex-start'"
             },
             {
@@ -3505,6 +3567,7 @@
                 "kind": "expression",
                 "type": "number | string"
               },
+              "description": "栅格间距",
               "default": "0"
             }
           ],
@@ -3526,6 +3589,7 @@
                 "kind": "expression",
                 "type": "'horizontal' | 'vertical'"
               },
+              "description": "方向",
               "default": "'horizontal'"
             },
             {
@@ -3534,6 +3598,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "线条颜色",
               "default": "'var(--see-border-color)'"
             },
             {
@@ -3542,6 +3607,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "线条粗细（宽度）",
               "default": "'1px'"
             },
             {
@@ -3558,6 +3624,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否虚线",
               "default": "false"
             },
             {
@@ -3566,6 +3633,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "长度比例（水平方向时占父容器宽度的比例）",
               "default": "'100%'"
             }
           ],
@@ -3946,6 +4014,7 @@
                 "kind": "expression",
                 "type": "'spinner' | 'circular' | 'dots' | 'pulse'"
               },
+              "description": "动画类型",
               "default": "'spinner'"
             },
             {
@@ -3954,6 +4023,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "尺寸",
               "default": "'100rpx'"
             },
             {
@@ -3962,6 +4032,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "颜色",
               "default": "'var(--see-primary)'"
             },
             {
@@ -3970,6 +4041,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "动画速度（秒）",
               "default": "0.8"
             }
           ],
@@ -3987,6 +4059,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否正在加载",
               "default": "true"
             },
             {
@@ -3995,6 +4068,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "加载提示文字（为空时回退到 i18n；配合 isShowMessage 可完全隐藏）",
               "default": "'加载中...'"
             },
             {
@@ -4003,6 +4077,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示加载提示文字",
               "default": "true"
             },
             {
@@ -4011,6 +4086,7 @@
                 "kind": "expression",
                 "type": "LoadingIconType"
               },
+              "description": "加载图标类型",
               "default": "'spinner'"
             },
             {
@@ -4019,6 +4095,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "加载图标大小",
               "default": "'80rpx'"
             },
             {
@@ -4027,6 +4104,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否全屏显示",
               "default": "false"
             },
             {
@@ -4043,6 +4121,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "z-index",
               "default": "999"
             }
           ],
@@ -4197,6 +4276,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示（v-model）",
               "default": "false"
             },
             {
@@ -4205,6 +4285,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "标题",
               "default": "''"
             },
             {
@@ -4213,6 +4294,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "内容文字",
               "default": "''"
             },
             {
@@ -4221,6 +4303,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示标题栏",
               "default": "true"
             },
             {
@@ -4229,6 +4312,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示底部按钮区",
               "default": "true"
             },
             {
@@ -4237,6 +4321,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "确认按钮文字",
               "default": "'确认'"
             },
             {
@@ -4245,6 +4330,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "取消按钮文字",
               "default": "'取消'"
             },
             {
@@ -4253,6 +4339,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示取消按钮",
               "default": "true"
             },
             {
@@ -4261,6 +4348,7 @@
                 "kind": "expression",
                 "type": "'primary' | 'danger' | 'warning'"
               },
+              "description": "确认按钮类型",
               "default": "'primary'"
             },
             {
@@ -4269,6 +4357,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "确认按钮是否加载中",
               "default": "false"
             },
             {
@@ -4277,6 +4366,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "确认按钮是否禁用",
               "default": "false"
             },
             {
@@ -4285,6 +4375,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "模态框宽度",
               "default": "'600rpx'"
             },
             {
@@ -4293,6 +4384,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "z-index",
               "default": "1001"
             },
             {
@@ -4301,6 +4393,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "动画时长(ms)",
               "default": "300"
             },
             {
@@ -4309,6 +4402,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "点击遮罩是否关闭",
               "default": "false"
             },
             {
@@ -4317,6 +4411,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否锁定背景滚动",
               "default": "true"
             },
             {
@@ -4325,6 +4420,7 @@
                 "kind": "expression",
                 "type": "((action: 'confirm' | 'cancel') => boolean | Promise<boolean>) | null"
               },
+              "description": "关闭前钩子，接收触发来源 action 参数",
               "default": "null"
             }
           ],
@@ -4558,6 +4654,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示（v-model，如果提供则手动控制）",
               "default": "false"
             },
             {
@@ -4582,6 +4679,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否全屏显示",
               "default": "false"
             },
             {
@@ -4598,6 +4696,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否自动监听网络状态",
               "default": "true"
             },
             {
@@ -4606,6 +4705,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "重试间隔（毫秒），0 表示不自动重试",
               "default": "0"
             }
           ],
@@ -4623,6 +4723,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "通知文字",
               "default": "''"
             },
             {
@@ -4631,6 +4732,7 @@
                 "kind": "expression",
                 "type": "'info' | 'warning' | 'error'"
               },
+              "description": "通知类型",
               "default": "'info'"
             },
             {
@@ -4639,6 +4741,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "滚动速度(px/s)",
               "default": "50"
             },
             {
@@ -4647,6 +4750,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否可滚动（false 则文字不滚动）",
               "default": "true"
             },
             {
@@ -4655,6 +4759,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "滚动开始前停顿(ms)",
               "default": "1000"
             },
             {
@@ -4663,6 +4768,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否可关闭",
               "default": "false"
             },
             {
@@ -4671,6 +4777,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示左侧图标",
               "default": "true"
             },
             {
@@ -4679,6 +4786,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "自定义图标（留空时按 type 显示内置图标）",
               "default": "''"
             },
             {
@@ -4687,6 +4795,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "右侧图标",
               "default": "''"
             },
             {
@@ -4695,6 +4804,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示（v-model）",
               "default": "true"
             },
             {
@@ -4703,6 +4813,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "触摸时是否暂停滚动",
               "default": "true"
             },
             {
@@ -4711,6 +4822,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否垂直滚动（多条消息轮播）",
               "default": "false"
             },
             {
@@ -4719,6 +4831,7 @@
                 "kind": "expression",
                 "type": "string[]"
               },
+              "description": "多条消息（vertical=true 时）",
               "default": "[]"
             },
             {
@@ -4727,6 +4840,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "垂直轮播间隔(ms)",
               "default": "3000"
             }
           ],
@@ -4754,6 +4868,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示",
               "default": "false"
             },
             {
@@ -4762,6 +4877,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "通知文字",
               "default": "''"
             },
             {
@@ -4770,6 +4886,7 @@
                 "kind": "expression",
                 "type": "'success' | 'error' | 'warning' | 'info'"
               },
+              "description": "通知类型",
               "default": "'info'"
             },
             {
@@ -4778,6 +4895,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "显示时长(ms)",
               "default": "3000"
             },
             {
@@ -4786,6 +4904,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "自定义图标",
               "default": "''"
             },
             {
@@ -4794,6 +4913,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "自定义文字色",
               "default": "''"
             },
             {
@@ -4802,6 +4922,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "自定义背景色",
               "default": "''"
             },
             {
@@ -4810,6 +4931,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否可手动关闭",
               "default": "false"
             },
             {
@@ -4818,6 +4940,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "z-index",
               "default": "2000"
             },
             {
@@ -4826,6 +4949,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否适配安全区",
               "default": "true"
             }
           ],
@@ -4997,6 +5121,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示遮罩层（v-model）",
               "default": "false"
             },
             {
@@ -5005,6 +5130,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "z-index",
               "default": "1000"
             },
             {
@@ -5013,6 +5139,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "背景色 默认读取主题变量 --see-overlay-bg（rgba(0, 0, 0, 0.6)），可通过覆盖该 CSS 变量统一修改",
               "default": "'var(--see-overlay-bg)'"
             },
             {
@@ -5021,6 +5148,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "透明度",
               "default": "1"
             },
             {
@@ -5029,6 +5157,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否可点击关闭",
               "default": "true"
             },
             {
@@ -5037,6 +5166,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否启用动画",
               "default": "true"
             },
             {
@@ -5045,6 +5175,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "动画持续时间（毫秒）",
               "default": "300"
             }
           ],
@@ -5456,6 +5587,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示（v-model）",
               "default": "false"
             },
             {
@@ -5464,6 +5596,7 @@
                 "kind": "expression",
                 "type": "| 'top'"
               },
+              "description": "弹出位置",
               "default": "'bottom'"
             },
             {
@@ -5472,6 +5605,7 @@
                 "kind": "expression",
                 "type": "'click' | 'hover' | 'manual'"
               },
+              "description": "触发方式",
               "default": "'click'"
             },
             {
@@ -5480,6 +5614,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "标题",
               "default": "''"
             },
             {
@@ -5488,6 +5623,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "弹出宽度",
               "default": "'auto'"
             },
             {
@@ -5496,6 +5632,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "最大宽度",
               "default": "'500rpx'"
             },
             {
@@ -5504,6 +5641,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "偏移距离(rpx)",
               "default": "12"
             },
             {
@@ -5512,6 +5650,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "z-index",
               "default": "2000"
             },
             {
@@ -5520,6 +5659,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示箭头",
               "default": "true"
             },
             {
@@ -5528,6 +5668,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示关闭按钮",
               "default": "false"
             },
             {
@@ -5536,6 +5677,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "点击外部是否关闭",
               "default": "true"
             },
             {
@@ -5544,6 +5686,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "点击内容是否关闭",
               "default": "false"
             },
             {
@@ -5552,6 +5695,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否禁用",
               "default": "false"
             },
             {
@@ -5560,6 +5704,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否启用动画",
               "default": "true"
             },
             {
@@ -5568,6 +5713,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "动画时长(ms)",
               "default": "250"
             }
           ],
@@ -5598,6 +5744,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示弹出层（v-model）",
               "default": "false"
             },
             {
@@ -5606,6 +5753,7 @@
                 "kind": "expression",
                 "type": "'top' | 'bottom' | 'left' | 'right' | 'center'"
               },
+              "description": "弹出位置",
               "default": "'bottom'"
             },
             {
@@ -5614,6 +5762,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "z-index",
               "default": "1000"
             },
             {
@@ -5622,6 +5771,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "动画时长(ms)",
               "default": "300"
             },
             {
@@ -5630,6 +5780,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示遮罩",
               "default": "true"
             },
             {
@@ -5638,6 +5789,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "遮罩背景色",
               "default": "'var(--see-overlay-bg)'"
             },
             {
@@ -5646,6 +5798,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "遮罩透明度",
               "default": "1"
             },
             {
@@ -5654,6 +5807,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "点击遮罩是否关闭",
               "default": "true"
             },
             {
@@ -5662,6 +5816,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否锁定背景滚动",
               "default": "true"
             },
             {
@@ -5670,6 +5825,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示关闭按钮",
               "default": "false"
             },
             {
@@ -5678,6 +5834,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "关闭按钮位置",
               "default": "'top-right'"
             },
             {
@@ -5686,6 +5843,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否圆角（top/bottom 弹出时）",
               "default": "true"
             },
             {
@@ -5694,7 +5852,7 @@
                 "kind": "expression",
                 "type": "string"
               },
-              "description": "32rpx 0 0'",
+              "description": "自定义圆角值  32rpx 0 0'",
               "default": "'32rpx"
             },
             {
@@ -5703,6 +5861,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否适配安全区",
               "default": "true"
             },
             {
@@ -5711,6 +5870,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示标题栏",
               "default": "false"
             },
             {
@@ -5719,6 +5879,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "标题文字",
               "default": "''"
             },
             {
@@ -5727,6 +5888,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "过渡动画名称",
               "default": "'see-popup'"
             },
             {
@@ -5735,6 +5897,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否响应返回键（App/H5）",
               "default": "true"
             },
             {
@@ -5743,6 +5906,7 @@
                 "kind": "expression",
                 "type": "(() => boolean | Promise<boolean>) | null"
               },
+              "description": "关闭前钩子，返回 false 可阻止关闭",
               "default": "null"
             }
           ],
@@ -6172,6 +6336,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否允许横向滚动",
               "default": "true"
             },
             {
@@ -6180,6 +6345,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否允许纵向滚动",
               "default": "false"
             },
             {
@@ -6188,6 +6354,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示滚动条",
               "default": "false"
             },
             {
@@ -6196,6 +6363,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否启用滚动动画",
               "default": "true"
             },
             {
@@ -6204,6 +6372,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "左侧间距",
               "default": "'30rpx'"
             },
             {
@@ -6212,6 +6381,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "列表项间距",
               "default": "'20rpx'"
             },
             {
@@ -6220,6 +6390,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "触发加载更多的距离阈值（px）",
               "default": "50"
             }
           ],
@@ -6585,6 +6756,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示骨架屏（加载中）",
               "default": "true"
             },
             {
@@ -6593,6 +6765,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "骨架屏行数",
               "default": "3"
             },
             {
@@ -6609,6 +6782,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "行高",
               "default": "'32rpx'"
             },
             {
@@ -6617,6 +6791,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "行间距",
               "default": "'20rpx'"
             },
             {
@@ -6625,6 +6800,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示头像占位",
               "default": "false"
             },
             {
@@ -6633,6 +6809,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "头像大小",
               "default": "'80rpx'"
             },
             {
@@ -6641,6 +6818,7 @@
                 "kind": "expression",
                 "type": "'circle' | 'square'"
               },
+              "description": "头像形状",
               "default": "'circle'"
             },
             {
@@ -6649,6 +6827,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示标题占位",
               "default": "false"
             },
             {
@@ -6657,6 +6836,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否启用骨架动画",
               "default": "true"
             },
             {
@@ -6665,6 +6845,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "骨架背景色",
               "default": "'var(--see-info)'"
             },
             {
@@ -6673,6 +6854,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "动画高亮色",
               "default": "'var(--see-bg-color)'"
             }
           ],
@@ -6694,6 +6876,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "骨架屏行数",
               "default": "5"
             },
             {
@@ -6702,6 +6885,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否启用骨架动画",
               "default": "true"
             },
             {
@@ -6710,6 +6894,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "骨架背景色，未设置时使用主题变量 --see-info（自动适配暗色模式）",
               "default": "''"
             },
             {
@@ -6718,6 +6903,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "动画高亮色，未设置时使用主题变量 --see-bg-color（自动适配暗色模式）",
               "default": "''"
             }
           ],
@@ -6958,6 +7144,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "吸顶时距离顶部的距离（单位 px）",
               "default": "0"
             },
             {
@@ -6966,6 +7153,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "z-index",
               "default": "99"
             },
             {
@@ -6974,6 +7162,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否开启吸顶",
               "default": "true"
             },
             {
@@ -7068,6 +7257,7 @@
                 "kind": "expression",
                 "type": "SwipeActionItem[]"
               },
+              "description": "左侧操作按钮",
               "default": "[]"
             },
             {
@@ -7076,6 +7266,7 @@
                 "kind": "expression",
                 "type": "SwipeActionItem[]"
               },
+              "description": "右侧操作按钮",
               "default": "[]"
             },
             {
@@ -7084,6 +7275,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否禁用滑动",
               "default": "false"
             },
             {
@@ -7092,6 +7284,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "滑动阈值（占按钮宽度的比例）",
               "default": "0.3"
             },
             {
@@ -7100,6 +7293,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "滑动宽度（0=自动计算按钮总宽）",
               "default": "0"
             },
             {
@@ -7108,6 +7302,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "点击操作按钮后是否自动关闭",
               "default": "true"
             },
             {
@@ -7116,6 +7311,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "触摸其他区域是否关闭",
               "default": "true"
             },
             {
@@ -7124,6 +7320,7 @@
                 "kind": "expression",
                 "type": "string | number"
               },
+              "description": "标识符（用于 group 互斥）",
               "default": "''"
             },
             {
@@ -7132,6 +7329,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否启用回弹动画",
               "default": "true"
             }
           ],
@@ -7161,6 +7359,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "高度",
               "default": "'300rpx'"
             },
             {
@@ -7169,6 +7368,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否自动播放",
               "default": "true"
             },
             {
@@ -7177,6 +7377,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "自动播放间隔（毫秒）",
               "default": "3000"
             },
             {
@@ -7185,6 +7386,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "滑动动画时长（毫秒）",
               "default": "300"
             },
             {
@@ -7193,6 +7395,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否循环播放",
               "default": "true"
             },
             {
@@ -7201,6 +7404,7 @@
                 "kind": "expression",
                 "type": "'dots' | 'digital' | 'none'"
               },
+              "description": "指示器样式",
               "default": "'dots'"
             },
             {
@@ -7209,6 +7413,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "指示器激活颜色",
               "default": "'var(--see-primary)'"
             },
             {
@@ -7217,6 +7422,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "指示器默认颜色",
               "default": "'rgba(255,255,255,0.5)'"
             },
             {
@@ -7225,6 +7431,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "当前页码（v-model）",
               "default": "0"
             }
           ],
@@ -8404,6 +8611,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示（v-model）",
               "default": "false"
             },
             {
@@ -8412,6 +8620,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "提示文字",
               "default": "''"
             },
             {
@@ -8420,6 +8629,7 @@
                 "kind": "expression",
                 "type": "'success' | 'error' | 'warning' | 'info' | 'loading' | 'default'"
               },
+              "description": "提示类型",
               "default": "'default'"
             },
             {
@@ -8428,6 +8638,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "自定义图标名称",
               "default": "''"
             },
             {
@@ -8436,6 +8647,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "显示时长(ms)，0 表示不自动关闭",
               "default": "2000"
             },
             {
@@ -8444,6 +8656,7 @@
                 "kind": "expression",
                 "type": "'center' | 'top' | 'bottom'"
               },
+              "description": "显示位置",
               "default": "'center'"
             },
             {
@@ -8452,6 +8665,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示遮罩",
               "default": "false"
             },
             {
@@ -8460,6 +8674,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "z-index",
               "default": "2000"
             },
             {
@@ -8468,6 +8683,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "点击遮罩是否关闭",
               "default": "false"
             }
           ],
@@ -8492,6 +8708,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "提示文字",
               "default": "''"
             },
             {
@@ -8500,6 +8717,7 @@
                 "kind": "expression",
                 "type": "| 'top'"
               },
+              "description": "提示位置",
               "default": "'top'"
             },
             {
@@ -8508,6 +8726,7 @@
                 "kind": "expression",
                 "type": "'hover' | 'click' | 'longpress' | 'manual'"
               },
+              "description": "触发方式",
               "default": "'longpress'"
             },
             {
@@ -8516,6 +8735,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "手动控制显示（trigger='manual' 时）",
               "default": "false"
             },
             {
@@ -8524,6 +8744,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "延迟显示时间(ms)",
               "default": "200"
             },
             {
@@ -8532,6 +8753,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "延迟隐藏时间(ms)",
               "default": "200"
             },
             {
@@ -8540,6 +8762,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "最大宽度",
               "default": "'400rpx'"
             },
             {
@@ -8548,6 +8771,7 @@
                 "kind": "expression",
                 "type": "'dark' | 'light'"
               },
+              "description": "显示效果",
               "default": "'dark'"
             },
             {
@@ -8556,6 +8780,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "偏移距离(rpx)",
               "default": "8"
             },
             {
@@ -8564,6 +8789,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "z-index",
               "default": "2000"
             },
             {
@@ -8572,6 +8798,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否禁用",
               "default": "false"
             },
             {
@@ -8580,6 +8807,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示箭头",
               "default": "true"
             },
             {
@@ -8588,6 +8816,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否启用动画",
               "default": "true"
             },
             {
@@ -8596,6 +8825,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "动画时长(ms)",
               "default": "200"
             }
           ],
@@ -9164,6 +9394,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "列数",
               "default": "2"
             },
             {
@@ -9172,6 +9403,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "列间距",
               "default": "'16rpx'"
             },
             {
@@ -9180,6 +9412,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示加载更多",
               "default": "false"
             }
           ],
