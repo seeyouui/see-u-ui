@@ -152,12 +152,13 @@ const queryTarget = (selector: string) =>
 const queryScrollOffset = () =>
   new Promise<number>((resolve) => {
     try {
-      const q = uni.createSelectorQuery()
+      const q = uni.createSelectorQuery().in(instance?.proxy || instance)
       q.selectViewport()
-        .scrollOffset()
-        .exec((res: Array<{ scrollTop?: number } | null> | null) => {
-          resolve(Number(res?.[0]?.scrollTop) || 0)
+        .scrollOffset((result: { scrollTop?: number } | Array<{ scrollTop?: number }>) => {
+          const r = Array.isArray(result) ? result[0] : result
+          resolve(Number(r?.scrollTop) || 0)
         })
+        .exec()
     } catch {
       // #ifdef H5
       if (typeof window !== 'undefined') {
