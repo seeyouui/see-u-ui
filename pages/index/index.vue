@@ -175,6 +175,7 @@ const list = [
       { en: 'AddressList', zh: '地址列表', url: '/pages/seeAddressList/index' },
       { en: 'AddressEdit', zh: '地址编辑', url: '/pages/seeAddressEdit/index' },
       { en: 'ContactCard', zh: '联系人卡片', url: '/pages/seeContactCard/index' },
+      { en: 'ContactEdit', zh: '联系人编辑', url: '/pages/seeContactEdit/index' },
       { en: 'ContactList', zh: '联系人列表', url: '/pages/seeContactList/index' },
       { en: 'Area', zh: '省市区选择', url: '/pages/seeArea/index' }
     ]

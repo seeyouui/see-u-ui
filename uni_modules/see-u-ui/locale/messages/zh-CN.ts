@@ -18,6 +18,7 @@ import countdown from './countdown'
 import keyboard from './keyboard'
 import cascader from './cascader'
 import addressEdit from './addressEdit'
+import contactEdit from './contactEdit'
 import noticeBar from './noticeBar'
 import swipeAction from './swipeAction'
 import noNetwork from './noNetwork'
@@ -125,6 +126,7 @@ const zhCN = {
   ...keyboard['zh-CN'],
   ...cascader['zh-CN'],
   ...addressEdit['zh-CN'],
+  ...contactEdit['zh-CN'],
   ...noticeBar['zh-CN'],
   ...swipeAction['zh-CN'],
   ...noNetwork['zh-CN'],

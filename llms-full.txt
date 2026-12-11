@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 106 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 107 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -3745,6 +3745,32 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-contact-card type="edit" name="张三" tel="13000000000" @on-click="onEdit" />
+```
+
+### ContactEdit 联系人编辑 `<see-contact-edit>`
+
+联系人编辑表单,编辑姓名/电话与默认联系人,支持保存删除与校验,对齐 ContactList / ContactCard
+文档: https://www.seeuui.cn/components/contact-edit/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `ContactEditInfo` | 否 | {} | 联系人信息（v-model） |
+| isShowSetDefault | `boolean` | 否 | true | 是否显示设为默认 |
+| isShowDelete | `boolean` | 否 | false | 是否显示删除按钮 |
+| saveButtonText | `string` | 否 | '保存' | 保存按钮文案 |
+| deleteButtonText | `string` | 否 | '删除' | 删除按钮文案 |
+| namePlaceholder | `string` | 否 | '姓名' | 姓名占位 |
+| telPlaceholder | `string` | 否 | '电话' | 电话占位 |
+| defaultSwitchLabel | `string` | 否 | '设为默认联系人' | 默认开关文案 |
+| isDisableSave | `boolean` | 否 | false | 是否禁用保存 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-contact-edit v-model="contact" is-show-delete @on-save="onSave" @on-delete="onDelete" />
 ```
 
 ### ContactList 联系人列表 `<see-contact-list>`

@@ -2529,6 +2529,105 @@
           ]
         },
         {
+          "name": "see-contact-edit",
+          "description": "联系人编辑表单,编辑姓名/电话与默认联系人,支持保存删除与校验,对齐 ContactList / ContactCard",
+          "doc-url": "https://www.seeuui.cn/components/contact-edit/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "ContactEditInfo"
+              },
+              "description": "联系人信息（v-model）",
+              "default": "{}"
+            },
+            {
+              "name": "isShowSetDefault",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示设为默认",
+              "default": "true"
+            },
+            {
+              "name": "isShowDelete",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示删除按钮",
+              "default": "false"
+            },
+            {
+              "name": "saveButtonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "保存按钮文案",
+              "default": "'保存'"
+            },
+            {
+              "name": "deleteButtonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "删除按钮文案",
+              "default": "'删除'"
+            },
+            {
+              "name": "namePlaceholder",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "姓名占位",
+              "default": "'姓名'"
+            },
+            {
+              "name": "telPlaceholder",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "电话占位",
+              "default": "'电话'"
+            },
+            {
+              "name": "defaultSwitchLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "默认开关文案",
+              "default": "'设为默认联系人'"
+            },
+            {
+              "name": "isDisableSave",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用保存",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-contact-list",
           "description": "联系人列表。支持选中、默认标签、编辑与底部新建，适用于订单联系人选择与通讯录管理。",
           "doc-url": "https://www.seeuui.cn/components/contact-list/",
