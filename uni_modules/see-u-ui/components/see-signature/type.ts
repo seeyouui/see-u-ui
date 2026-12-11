@@ -24,7 +24,7 @@ export interface SeeSignatureProps {
   penWidth?: number
   /**
    * 背景色
-   * @default '#ffffff'
+   * @default 'var(--see-bg-color, #ffffff)'
    */
   backgroundColor?: string
   /**

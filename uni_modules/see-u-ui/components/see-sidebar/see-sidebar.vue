@@ -162,7 +162,7 @@ const handleClick = (item: SidebarItem, index: number) => {
 
 .see-sidebar__badge-text {
   font-size: 20rpx;
-  color: #fff;
+  color: var(--see-dark-text, #fff);
   line-height: 1;
 }
 </style>

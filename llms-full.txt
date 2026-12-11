@@ -11,23 +11,23 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| value | `string \| number` | 否 |  |
-| type | `'info' \| 'primary' \| 'error' \| 'warning' \| 'success'` | 否 |  |
-| color | `string` | 否 |  |
-| bgColor | `string` | 否 |  |
-| max | `string \| number` | 否 |  |
-| isDot | `boolean` | 否 |  |
-| show | `boolean` | 否 |  |
-| showZero | `boolean` | 否 |  |
-| shape | `'circle' \| 'horn'` | 否 |  |
-| numberType | `'overflow' \| 'ellipsis' \| 'limit'` | 否 |  |
-| offset | `[number, number]` | 否 |  |
-| absolute | `boolean` | 否 |  |
-| inverted | `boolean` | 否 |  |
-| size | `number` | 否 |  |
-| dotSize | `number` | 否 |  |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| value | `string \| number` | 否 | - |  |
+| type | `'info' \| 'primary' \| 'error' \| 'warning' \| 'success'` | 否 | - |  |
+| color | `string` | 否 | - |  |
+| bgColor | `string` | 否 | - |  |
+| max | `string \| number` | 否 | - |  |
+| isDot | `boolean` | 否 | - |  |
+| show | `boolean` | 否 | - |  |
+| showZero | `boolean` | 否 | - |  |
+| shape | `'circle' \| 'horn'` | 否 | - |  |
+| numberType | `'overflow' \| 'ellipsis' \| 'limit'` | 否 | - |  |
+| offset | `[number, number]` | 否 | - |  |
+| absolute | `boolean` | 否 | - |  |
+| inverted | `boolean` | 否 | - |  |
+| size | `number` | 否 | - |  |
+| dotSize | `number` | 否 | - |  |
 
 **Events**
 
@@ -56,26 +56,26 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| title | `string` | 否 | 按钮文本内容 |
-| loading | `boolean` | 否 | 是否加载中状态 |
-| loadingText | `string` | 否 | 加载中文案（默认跟随语言） |
-| size | `'default' \| 'large' \| 'small' \| 'mini'` | 否 | 按钮尺寸 |
-| type | `'info' \| 'primary' \| 'error' \| 'warning' \| 'success'` | 否 | 按钮预置样式类型 |
-| color | `string` | 否 | 自定义背景色（会覆盖 type 的默认颜色） |
-| textColor | `string` | 否 | 文本颜色 |
-| isRipple | `boolean` | 否 | 是否启用水波纹点击效果 |
-| rippleTime | `number` | 否 | 水波纹扩散动画时长（毫秒） |
-| maskTime | `number` | 否 | 水波纹淡出遮罩时长（毫秒，建议为 rippleTime 的 2 倍） |
-| isHollow | `boolean` | 否 | 是否为镂空按钮（反色按钮） |
-| rippleColor | `string` | 否 | 点击产生的涟漪颜色 |
-| rippleStyle | `CSSProperties \| null` | 否 | 涟漪的自定义 style |
-| customStyle | `CSSProperties \| null` | 否 | 自定义按钮 style |
-| hoverClass | `string \| null` | 否 | 点击时的 hover 样式 class（H5 & 小程序有效） |
-| border | `1 \| 0` | 否 | 边框开关（1 有边框，0 无边框） |
-| isDisabled | `boolean` | 否 | 是否禁用按钮 |
-| radius | `number` | 否 | 按钮圆角（px） |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | - | 按钮文本内容 |
+| loading | `boolean` | 否 | - | 是否加载中状态 |
+| loadingText | `string` | 否 | - | 加载中文案（默认跟随语言） |
+| size | `'default' \| 'large' \| 'small' \| 'mini'` | 否 | - | 按钮尺寸 |
+| type | `'info' \| 'primary' \| 'error' \| 'warning' \| 'success'` | 否 | - | 按钮预置样式类型 |
+| color | `string` | 否 | - | 自定义背景色（会覆盖 type 的默认颜色） |
+| textColor | `string` | 否 | - | 文本颜色 |
+| isRipple | `boolean` | 否 | - | 是否启用水波纹点击效果 |
+| rippleTime | `number` | 否 | - | 水波纹扩散动画时长（毫秒） |
+| maskTime | `number` | 否 | - | 水波纹淡出遮罩时长（毫秒，建议为 rippleTime 的 2 倍） |
+| isHollow | `boolean` | 否 | - | 是否为镂空按钮（反色按钮） |
+| rippleColor | `string` | 否 | - | 点击产生的涟漪颜色 |
+| rippleStyle | `CSSProperties \| null` | 否 | - | 涟漪的自定义 style |
+| customStyle | `CSSProperties \| null` | 否 | - | 自定义按钮 style |
+| hoverClass | `string \| null` | 否 | - | 点击时的 hover 样式 class（H5 & 小程序有效） |
+| border | `1 \| 0` | 否 | - | 边框开关（1 有边框，0 无边框） |
+| isDisabled | `boolean` | 否 | - | 是否禁用按钮 |
+| radius | `number` | 否 | - | 按钮圆角（px） |
 
 **Events**
 
@@ -121,14 +121,14 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| name | `string` | 否 | 图标名称或图片路径 |
-| size | `string \| number` | 否 | 图标大小 |
-| color | `string` | 否 | 图标颜色 |
-| customPrefix | `string` | 否 | 自定义图标类名前缀 |
-| customFont | `string` | 否 | 自定义图标字体名称 |
-| alt | `string` | 否 | 图片图标 alt 文本 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| name | `string` | 否 | - | 图标名称或图片路径 |
+| size | `string \| number` | 否 | - | 图标大小 |
+| color | `string` | 否 | - | 图标颜色 |
+| customPrefix | `string` | 否 | - | 自定义图标类名前缀 |
+| customFont | `string` | 否 | - | 自定义图标字体名称 |
+| alt | `string` | 否 | - | 图片图标 alt 文本 |
 
 **Events**
 
@@ -163,25 +163,25 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| src | `string` | 是 |  |
-| width | `string` | 否 |  |
-| height | `string` | 否 |  |
-| radius | `number` | 否 |  |
-| lazyLoad | `boolean` | 否 |  |
-| previewMode | `boolean` | 否 |  |
-| showMask | `boolean` | 否 |  |
-| maskColor | `string` | 否 |  |
-| maskOpacity | `number` | 否 |  |
-| fadeInDuration | `number` | 否 |  |
-| loadingText | `string` | 否 |  |
-| showErrorImage | `boolean` | 否 |  |
-| errorImage | `string` | 否 |  |
-| errorText | `string` | 否 |  |
-| showMenuByLongpress | `boolean` | 否 |  |
-| customStyle | `Record<string, any> \| null` | 否 |  |
-| previewTip | `string` | 否 |  |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| src | `string` | 是 | - |  |
+| width | `string` | 否 | - |  |
+| height | `string` | 否 | - |  |
+| radius | `number` | 否 | - |  |
+| lazyLoad | `boolean` | 否 | - |  |
+| previewMode | `boolean` | 否 | - |  |
+| showMask | `boolean` | 否 | - |  |
+| maskColor | `string` | 否 | - |  |
+| maskOpacity | `number` | 否 | - |  |
+| fadeInDuration | `number` | 否 | - |  |
+| loadingText | `string` | 否 | - |  |
+| showErrorImage | `boolean` | 否 | - |  |
+| errorImage | `string` | 否 | - |  |
+| errorText | `string` | 否 | - |  |
+| showMenuByLongpress | `boolean` | 否 | - |  |
+| customStyle | `Record<string, any> \| null` | 否 | - |  |
+| previewTip | `string` | 否 | - |  |
 
 **Events**
 
@@ -218,15 +218,15 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| text | `string \| number` | 否 |  |
-| type | `'info' \| 'primary' \| 'error' \| 'warning' \| 'success'` | 否 |  |
-| color | `string` | 否 |  |
-| href | `string` | 否 |  |
-| isLine | `boolean` | 否 |  |
-| lineColor | `string` | 否 |  |
-| size | `string \| number` | 是 |  |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| text | `string \| number` | 否 | - |  |
+| type | `'info' \| 'primary' \| 'error' \| 'warning' \| 'success'` | 否 | - |  |
+| color | `string` | 否 | - |  |
+| href | `string` | 否 | - |  |
+| isLine | `boolean` | 否 | - |  |
+| lineColor | `string` | 否 | - |  |
+| size | `string \| number` | 是 | - |  |
 
 **示例**
 
@@ -245,20 +245,20 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| type | `'default' \| 'primary' \| 'success' \| 'warning' \| 'danger' \| 'info'` | 否 |  |
-| size | `'small' \| 'default' \| 'large'` | 否 |  |
-| effect | `'dark' \| 'light' \| 'plain'` | 否 |  |
-| closable | `boolean` | 否 |  |
-| round | `boolean` | 否 |  |
-| color | `string` | 否 |  |
-| bgColor | `string` | 否 |  |
-| textColor | `string` | 否 |  |
-| borderColor | `string` | 否 |  |
-| isDisabled | `boolean` | 否 |  |
-| mark | `boolean` | 否 |  |
-| hit | `boolean` | 否 |  |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| type | `'default' \| 'primary' \| 'success' \| 'warning' \| 'danger' \| 'info'` | 否 | - |  |
+| size | `'small' \| 'default' \| 'large'` | 否 | - |  |
+| effect | `'dark' \| 'light' \| 'plain'` | 否 | - |  |
+| closable | `boolean` | 否 | - |  |
+| round | `boolean` | 否 | - |  |
+| color | `string` | 否 | - |  |
+| bgColor | `string` | 否 | - |  |
+| textColor | `string` | 否 | - |  |
+| borderColor | `string` | 否 | - |  |
+| isDisabled | `boolean` | 否 | - |  |
+| mark | `boolean` | 否 | - |  |
+| hit | `boolean` | 否 | - |  |
 
 **Events**
 
@@ -290,28 +290,28 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| text | `string \| number` | 否 |  |
-| type | `'info' \| 'primary' \| 'error' \| 'warning' \| 'success'` | 否 |  |
-| mode | `'text' \| 'link' \| 'phone' \| 'date' \| 'timeago' \| 'price'` | 否 |  |
-| color | `string` | 否 |  |
-| href | `string` | 否 |  |
-| phoneNumber | `string` | 否 |  |
-| date | `string \| number \| Date` | 否 |  |
-| dateFormat | `string` | 否 |  |
-| size | `string \| number` | 否 |  |
-| isCountUp | `boolean` | 否 |  |
-| countUp | `{` | 否 |  |
-| duration | `number` | 否 |  |
-| animateDuration | `number` | 否 |  |
-| decimals | `number` | 否 |  |
-| thousand | `boolean` | 否 |  |
-| isTextUp | `boolean` | 否 |  |
-| textUp | `{` | 否 |  |
-| speed | `number` | 否 |  |
-| showCursor | `boolean` | 否 |  |
-| autoStart | `boolean` | 否 |  |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| text | `string \| number` | 否 | - |  |
+| type | `'info' \| 'primary' \| 'error' \| 'warning' \| 'success'` | 否 | - |  |
+| mode | `'text' \| 'link' \| 'phone' \| 'date' \| 'timeago' \| 'price'` | 否 | - |  |
+| color | `string` | 否 | - |  |
+| href | `string` | 否 | - |  |
+| phoneNumber | `string` | 否 | - |  |
+| date | `string \| number \| Date` | 否 | - |  |
+| dateFormat | `string` | 否 | - |  |
+| size | `string \| number` | 否 | - |  |
+| isCountUp | `boolean` | 否 | - |  |
+| countUp | `{` | 否 | - |  |
+| duration | `number` | 否 | - |  |
+| animateDuration | `number` | 否 | - |  |
+| decimals | `number` | 否 | - |  |
+| thousand | `boolean` | 否 | - |  |
+| isTextUp | `boolean` | 否 | - |  |
+| textUp | `{` | 否 | - |  |
+| speed | `number` | 否 | - |  |
+| showCursor | `boolean` | 否 | - |  |
+| autoStart | `boolean` | 否 | - |  |
 
 **Events**
 
@@ -340,29 +340,29 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `Date \| string \| number \| Date[] \| string[] \| number[] \| null \| undefined \| ''` | 否 |  |
-| mode | `'single' \| 'multiple' \| 'range'` | 否 |  |
-| minDate | `Date \| string \| number` | 否 |  |
-| maxDate | `Date \| string \| number` | 否 |  |
-| defaultDate | `Date \| string \| number` | 否 |  |
-| firstDayOfWeek | `FirstDayOfWeek` | 否 |  |
-| formatter | `(day: CalendarDay) => CalendarDay` | 否 |  |
-| maxRange | `number` | 否 |  |
-| allowSameDay | `boolean` | 否 |  |
-| rowHeight | `number \| string` | 否 |  |
-| isShowMark | `boolean` | 否 |  |
-| isShowTitle | `boolean` | 否 |  |
-| isShowSubtitle | `boolean` | 否 |  |
-| isReadonly | `boolean` | 否 |  |
-| name | `string` | 否 |  |
-| title | `string` | 否 |  |
-| subtitle | `string` | 否 |  |
-| confirmText | `string` | 否 |  |
-| confirmDisabledText | `string` | 否 |  |
-| isShowConfirm | `boolean` | 否 |  |
-| monthsCount | `number` | 否 |  |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `Date \| string \| number \| Date[] \| string[] \| number[] \| null \| undefined \| ''` | 否 | - |  |
+| mode | `'single' \| 'multiple' \| 'range'` | 否 | - |  |
+| minDate | `Date \| string \| number` | 否 | - |  |
+| maxDate | `Date \| string \| number` | 否 | - |  |
+| defaultDate | `Date \| string \| number` | 否 | - |  |
+| firstDayOfWeek | `FirstDayOfWeek` | 否 | - |  |
+| formatter | `(day: CalendarDay) => CalendarDay` | 否 | - |  |
+| maxRange | `number` | 否 | - |  |
+| allowSameDay | `boolean` | 否 | - |  |
+| rowHeight | `number \| string` | 否 | - |  |
+| isShowMark | `boolean` | 否 | - |  |
+| isShowTitle | `boolean` | 否 | - |  |
+| isShowSubtitle | `boolean` | 否 | - |  |
+| isReadonly | `boolean` | 否 | - |  |
+| name | `string` | 否 | - |  |
+| title | `string` | 否 | - |  |
+| subtitle | `string` | 否 | - |  |
+| confirmText | `string` | 否 | - |  |
+| confirmDisabledText | `string` | 否 | - |  |
+| isShowConfirm | `boolean` | 否 | - |  |
+| monthsCount | `number` | 否 | - |  |
 
 **Events**
 
@@ -393,26 +393,26 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `(string \| number)[]` | 否 | 选中值路径数组（v-model） |
-| options | `CascaderOption[]` | 否 | 选项数据（树形结构） |
-| placeholder | `string` | 否 | 占位符 |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| isReadonly | `boolean` | 否 | 是否只读 |
-| isShowToolbar | `boolean` | 否 | 是否显示 toolbar |
-| toolbarTitle | `string` | 否 | toolbar 标题 |
-| confirmText | `string` | 否 | 确认按钮文字 |
-| cancelText | `string` | 否 | 取消按钮文字 |
-| valueKey | `string` | 否 | 值键名 |
-| labelKey | `string` | 否 | 标签键名 |
-| childrenKey | `string` | 否 | 子选项键名 |
-| isLazy | `boolean` | 否 | 是否懒加载子选项 |
-| lazyLoad | `(node: CascaderOption) => Promise<CascaderOption[]>` | 否 | 懒加载函数 |
-| size | `'small' \| 'default' \| 'large'` | 否 | 尺寸 |
-| isBorder | `boolean` | 否 | 是否显示边框 |
-| name | `string` | 否 | 表单字段名 |
-| isShowTab | `boolean` | 否 | 是否显示标签页 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `(string \| number)[]` | 否 | - | 选中值路径数组（v-model） |
+| options | `CascaderOption[]` | 否 | - | 选项数据（树形结构） |
+| placeholder | `string` | 否 | - | 占位符 |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| isReadonly | `boolean` | 否 | - | 是否只读 |
+| isShowToolbar | `boolean` | 否 | - | 是否显示 toolbar |
+| toolbarTitle | `string` | 否 | - | toolbar 标题 |
+| confirmText | `string` | 否 | - | 确认按钮文字 |
+| cancelText | `string` | 否 | - | 取消按钮文字 |
+| valueKey | `string` | 否 | - | 值键名 |
+| labelKey | `string` | 否 | - | 标签键名 |
+| childrenKey | `string` | 否 | - | 子选项键名 |
+| isLazy | `boolean` | 否 | - | 是否懒加载子选项 |
+| lazyLoad | `(node: CascaderOption) => Promise<CascaderOption[]>` | 否 | - | 懒加载函数 |
+| size | `'small' \| 'default' \| 'large'` | 否 | - | 尺寸 |
+| isBorder | `boolean` | 否 | - | 是否显示边框 |
+| name | `string` | 否 | - | 表单字段名 |
+| isShowTab | `boolean` | 否 | - | 是否显示标签页 |
 
 **Events**
 
@@ -440,16 +440,16 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `boolean` | 否 | 绑定值（v-model） |
-| label | `string \| number \| boolean` | 否 | 选中状态的值（用于 CheckboxGroup） |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| isIndeterminate | `boolean` | 否 | 半选状态（全选场景） |
-| size | `'small' \| 'default' \| 'large'` | 否 | 尺寸 |
-| isBorder | `boolean` | 否 | 是否显示边框 |
-| checkedColor | `string` | 否 | 选中时颜色 |
-| name | `string` | 否 | 表单字段名 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `boolean` | 否 | - | 绑定值（v-model） |
+| label | `string \| number \| boolean` | 否 | - | 选中状态的值（用于 CheckboxGroup） |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| isIndeterminate | `boolean` | 否 | - | 半选状态（全选场景） |
+| size | `'small' \| 'default' \| 'large'` | 否 | - | 尺寸 |
+| isBorder | `boolean` | 否 | - | 是否显示边框 |
+| checkedColor | `string` | 否 | - | 选中时颜色 |
+| name | `string` | 否 | - | 表单字段名 |
 
 **Events**
 
@@ -479,18 +479,18 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `(string \| number \| boolean)[]` | 否 | 绑定值数组（v-model） |
-| isDisabled | `boolean` | 否 | 是否禁用整组 |
-| isReadonly | `boolean` | 否 | 是否只读整组 |
-| max | `number` | 否 | 最多可选数量 |
-| min | `number` | 否 | 最少可选数量 |
-| size | `CheckboxSize` | 否 | 尺寸 |
-| isBorder | `boolean` | 否 | 是否显示边框 |
-| isInline | `boolean` | 否 | 是否行内排列 |
-| checkedColor | `string` | 否 | 选中时颜色 |
-| name | `string` | 否 | 表单字段名 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `(string \| number \| boolean)[]` | 否 | - | 绑定值数组（v-model） |
+| isDisabled | `boolean` | 否 | - | 是否禁用整组 |
+| isReadonly | `boolean` | 否 | - | 是否只读整组 |
+| max | `number` | 否 | - | 最多可选数量 |
+| min | `number` | 否 | - | 最少可选数量 |
+| size | `CheckboxSize` | 否 | - | 尺寸 |
+| isBorder | `boolean` | 否 | - | 是否显示边框 |
+| isInline | `boolean` | 否 | - | 是否行内排列 |
+| checkedColor | `string` | 否 | - | 选中时颜色 |
+| name | `string` | 否 | - | 表单字段名 |
 
 **Events**
 
@@ -524,20 +524,20 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `string` | 否 | 绑定值（v-model） |
-| length | `number` | 否 | 验证码长度 |
-| isFocus | `boolean` | 否 | 是否自动聚焦 |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| isReadonly | `boolean` | 否 | 是否只读 |
-| size | `'small' \| 'default' \| 'large'` | 否 | 尺寸 |
-| type | `'box' \| 'line' \| 'bottom'` | 否 | 显示类型：方框/底线/下划线 |
-| isMask | `boolean` | 否 | 输入时是否遮罩（显示为圆点） |
-| gap | `number` | 否 | 格子间距，单位 rpx |
-| name | `string` | 否 | 表单字段名 |
-| keyboard | `'number' \| 'text'` | 否 | 键盘类型 |
-| isCursor | `boolean` | 否 | 是否显示光标闪烁动画 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string` | 否 | - | 绑定值（v-model） |
+| length | `number` | 否 | - | 验证码长度 |
+| isFocus | `boolean` | 否 | - | 是否自动聚焦 |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| isReadonly | `boolean` | 否 | - | 是否只读 |
+| size | `'small' \| 'default' \| 'large'` | 否 | - | 尺寸 |
+| type | `'box' \| 'line' \| 'bottom'` | 否 | - | 显示类型：方框/底线/下划线 |
+| isMask | `boolean` | 否 | - | 输入时是否遮罩（显示为圆点） |
+| gap | `number` | 否 | - | 格子间距，单位 rpx |
+| name | `string` | 否 | - | 表单字段名 |
+| keyboard | `'number' \| 'text'` | 否 | - | 键盘类型 |
+| isCursor | `boolean` | 否 | - | 是否显示光标闪烁动画 |
 
 **Events**
 
@@ -565,29 +565,29 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `Date \| string \| number` | 否 | 绑定值 |
-| type | `'date' \| 'time' \| 'datetime' \| 'year-month' \| 'month-day'` | 否 | 选择器类型 |
-| placeholder | `string` | 否 | 占位符 |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| isReadonly | `boolean` | 否 | 是否只读 |
-| isShowToolbar | `boolean` | 否 | 是否显示 toolbar |
-| toolbarTitle | `string` | 否 | toolbar 标题 |
-| confirmText | `string` | 否 | 确认按钮文字 |
-| cancelText | `string` | 否 | 取消按钮文字 |
-| minDate | `Date \| string \| number` | 否 | 最小日期 |
-| maxDate | `Date \| string \| number` | 否 | 最大日期 |
-| minHour | `number` | 否 | 最小小时 |
-| maxHour | `number` | 否 | 最大小时 |
-| minMinute | `number` | 否 | 最小分钟 |
-| maxMinute | `number` | 否 | 最大分钟 |
-| isShowSeconds | `boolean` | 否 | 是否显示秒 |
-| formatter | `(type: ColumnType, value: string) => string` | 否 | 自定义格式化函数 |
-| filter | `(type: ColumnType, values: string[]) => string[]` | 否 | 自定义过滤函数 |
-| size | `'small' \| 'default' \| 'large'` | 否 | 尺寸 |
-| isBorder | `boolean` | 否 | 是否显示边框 |
-| name | `string` | 否 | 表单字段名 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `Date \| string \| number` | 否 | - | 绑定值 |
+| type | `'date' \| 'time' \| 'datetime' \| 'year-month' \| 'month-day'` | 否 | - | 选择器类型 |
+| placeholder | `string` | 否 | - | 占位符 |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| isReadonly | `boolean` | 否 | - | 是否只读 |
+| isShowToolbar | `boolean` | 否 | - | 是否显示 toolbar |
+| toolbarTitle | `string` | 否 | - | toolbar 标题 |
+| confirmText | `string` | 否 | - | 确认按钮文字 |
+| cancelText | `string` | 否 | - | 取消按钮文字 |
+| minDate | `Date \| string \| number` | 否 | - | 最小日期 |
+| maxDate | `Date \| string \| number` | 否 | - | 最大日期 |
+| minHour | `number` | 否 | - | 最小小时 |
+| maxHour | `number` | 否 | - | 最大小时 |
+| minMinute | `number` | 否 | - | 最小分钟 |
+| maxMinute | `number` | 否 | - | 最大分钟 |
+| isShowSeconds | `boolean` | 否 | - | 是否显示秒 |
+| formatter | `(type: ColumnType, value: string) => string` | 否 | - | 自定义格式化函数 |
+| filter | `(type: ColumnType, values: string[]) => string[]` | 否 | - | 自定义过滤函数 |
+| size | `'small' \| 'default' \| 'large'` | 否 | - | 尺寸 |
+| isBorder | `boolean` | 否 | - | 是否显示边框 |
+| name | `string` | 否 | - | 表单字段名 |
 
 **Events**
 
@@ -614,18 +614,18 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| model | `Record<string, unknown>` | 是 | 表单数据对象（必填） |
-| rules | `Record<string, FormRule \| FormRule[]>` | 否 | 校验规则 |
-| labelPosition | `'left' \| 'right' \| 'top'` | 否 | 标签位置 |
-| labelWidth | `string \| number` | 否 | 标签宽度 |
-| isDisabled | `boolean` | 否 | 是否禁用整组 |
-| isReadonly | `boolean` | 否 | 是否只读整组 |
-| isRequiredAsterisk | `boolean` | 否 | 是否显示必填星号 |
-| isShowMessage | `boolean` | 否 | 是否显示校验错误信息 |
-| isInline | `boolean` | 否 | 是否行内模式 |
-| size | `'small' \| 'default' \| 'large'` | 否 | 尺寸 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| model | `Record<string, unknown>` | 是 | - | 表单数据对象（必填） |
+| rules | `Record<string, FormRule \| FormRule[]>` | 否 | - | 校验规则 |
+| labelPosition | `'left' \| 'right' \| 'top'` | 否 | - | 标签位置 |
+| labelWidth | `string \| number` | 否 | - | 标签宽度 |
+| isDisabled | `boolean` | 否 | - | 是否禁用整组 |
+| isReadonly | `boolean` | 否 | - | 是否只读整组 |
+| isRequiredAsterisk | `boolean` | 否 | - | 是否显示必填星号 |
+| isShowMessage | `boolean` | 否 | - | 是否显示校验错误信息 |
+| isInline | `boolean` | 否 | - | 是否行内模式 |
+| size | `'small' \| 'default' \| 'large'` | 否 | - | 尺寸 |
 
 **Events**
 
@@ -652,17 +652,17 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| label | `string` | 否 | 标签文本 |
-| field | `string` | 否 | 字段名（用于校验和重置） |
-| labelWidth | `string \| number` | 否 | 标签宽度（覆盖 Form 级别） |
-| labelPosition | `LabelPosition` | 否 | 标签位置（覆盖 Form 级别） |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| isReadonly | `boolean` | 否 | 是否只读 |
-| rules | `FormRule \| FormRule[]` | 否 | 该字段的校验规则（覆盖 Form 级别） |
-| isShowMessage | `boolean` | 否 | 是否显示错误信息 |
-| isRequired | `boolean` | 否 | 是否必填（覆盖自动检测） |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| label | `string` | 否 | - | 标签文本 |
+| field | `string` | 否 | - | 字段名（用于校验和重置） |
+| labelWidth | `string \| number` | 否 | - | 标签宽度（覆盖 Form 级别） |
+| labelPosition | `LabelPosition` | 否 | - | 标签位置（覆盖 Form 级别） |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| isReadonly | `boolean` | 否 | - | 是否只读 |
+| rules | `FormRule \| FormRule[]` | 否 | - | 该字段的校验规则（覆盖 Form 级别） |
+| isShowMessage | `boolean` | 否 | - | 是否显示错误信息 |
+| isRequired | `boolean` | 否 | - | 是否必填（覆盖自动检测） |
 
 **Slots**: `label`, `default`, `error`
 
@@ -686,27 +686,27 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `string \| number` | 否 | 绑定值 |
-| type | `'text' \| 'number' \| 'password' \| 'digit' \| 'tel' \| 'idcard'` | 否 | 输入类型 |
-| placeholder | `string` | 否 | 占位符 |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| isReadonly | `boolean` | 否 | 是否只读 |
-| isClearable | `boolean` | 否 | 是否显示清除按钮 |
-| maxlength | `number` | 否 | 最大输入长度 |
-| isShowWordLimit | `boolean` | 否 | 是否显示字数统计 |
-| prefixIcon | `string` | 否 | 前缀图标 |
-| suffixIcon | `string` | 否 | 后缀图标 |
-| size | `'small' \| 'default' \| 'large'` | 否 | 尺寸 |
-| isBorder | `boolean` | 否 | 是否显示边框 |
-| isFocus | `boolean` | 否 | 是否自动聚焦 |
-| inputStyle | `CSSProperties` | 否 | 自定义输入框样式 |
-| name | `string` | 否 | 表单字段名 |
-| formatter | `(value: string) => string` | 否 | 输入格式化函数 |
-| parser | `(value: string) => string` | 否 | 格式化内容解析函数 |
-| isShowPassword | `boolean` | 否 | 是否显示密码切换按钮 |
-| autocomplete | `string` | 否 | 自动完成（H5） |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string \| number` | 否 | - | 绑定值 |
+| type | `'text' \| 'number' \| 'password' \| 'digit' \| 'tel' \| 'idcard'` | 否 | - | 输入类型 |
+| placeholder | `string` | 否 | - | 占位符 |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| isReadonly | `boolean` | 否 | - | 是否只读 |
+| isClearable | `boolean` | 否 | - | 是否显示清除按钮 |
+| maxlength | `number` | 否 | - | 最大输入长度 |
+| isShowWordLimit | `boolean` | 否 | - | 是否显示字数统计 |
+| prefixIcon | `string` | 否 | - | 前缀图标 |
+| suffixIcon | `string` | 否 | - | 后缀图标 |
+| size | `'small' \| 'default' \| 'large'` | 否 | - | 尺寸 |
+| isBorder | `boolean` | 否 | - | 是否显示边框 |
+| isFocus | `boolean` | 否 | - | 是否自动聚焦 |
+| inputStyle | `CSSProperties` | 否 | - | 自定义输入框样式 |
+| name | `string` | 否 | - | 表单字段名 |
+| formatter | `(value: string) => string` | 否 | - | 输入格式化函数 |
+| parser | `(value: string) => string` | 否 | - | 格式化内容解析函数 |
+| isShowPassword | `boolean` | 否 | - | 是否显示密码切换按钮 |
+| autocomplete | `string` | 否 | - | 自动完成（H5） |
 
 **Events**
 
@@ -739,20 +739,20 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `boolean` | 否 | 是否显示键盘（v-model） |
-| type | `'number' \| 'card' \| 'idcard' \| 'text'` | 否 | 键盘类型 |
-| isShowToolbar | `boolean` | 否 | 是否显示顶部 toolbar |
-| confirmText | `string` | 否 | 确认按钮文字 |
-| isShowConfirm | `boolean` | 否 | 是否显示确认按钮 |
-| isShowDelete | `boolean` | 否 | 是否显示删除按钮 |
-| isRandom | `boolean` | 否 | 数字是否随机排列（安全键盘） |
-| isOverlay | `boolean` | 否 | 是否显示遮罩层 |
-| overlayStyle | `CSSProperties` | 否 | 遮罩层自定义样式 |
-| isCloseOnClickOverlay | `boolean` | 否 | 点击遮罩是否关闭 |
-| isSafeArea | `boolean` | 否 | 是否适配底部安全区域 |
-| title | `string` | 否 | toolbar 标题 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `boolean` | 否 | - | 是否显示键盘（v-model） |
+| type | `'number' \| 'card' \| 'idcard' \| 'text'` | 否 | - | 键盘类型 |
+| isShowToolbar | `boolean` | 否 | - | 是否显示顶部 toolbar |
+| confirmText | `string` | 否 | - | 确认按钮文字 |
+| isShowConfirm | `boolean` | 否 | - | 是否显示确认按钮 |
+| isShowDelete | `boolean` | 否 | - | 是否显示删除按钮 |
+| isRandom | `boolean` | 否 | - | 数字是否随机排列（安全键盘） |
+| isOverlay | `boolean` | 否 | - | 是否显示遮罩层 |
+| overlayStyle | `CSSProperties` | 否 | - | 遮罩层自定义样式 |
+| isCloseOnClickOverlay | `boolean` | 否 | - | 点击遮罩是否关闭 |
+| isSafeArea | `boolean` | 否 | - | 是否适配底部安全区域 |
+| title | `string` | 否 | - | toolbar 标题 |
 
 **Events**
 
@@ -783,22 +783,22 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `number` | 否 | 绑定值 |
-| min | `number` | 否 | 最小值 |
-| max | `number` | 否 | 最大值 |
-| step | `number` | 否 | 步长 |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| isReadonly | `boolean` | 否 | 是否只读 |
-| isDisabledInput | `boolean` | 否 | 是否禁用输入框（仅禁用输入，按钮可用） |
-| isDisabledPlus | `boolean` | 否 | 是否禁用增加按钮 |
-| isDisabledMinus | `boolean` | 否 | 是否禁用减少按钮 |
-| decimalLength | `number` | 否 | 保留小数位数 |
-| size | `'small' \| 'default' \| 'large'` | 否 | 尺寸 |
-| inputWidth | `number` | 否 | 输入框宽度，单位 rpx |
-| isAsync | `boolean` | 否 | 是否异步模式（外部控制值） |
-| name | `string` | 否 | 表单字段名 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `number` | 否 | - | 绑定值 |
+| min | `number` | 否 | - | 最小值 |
+| max | `number` | 否 | - | 最大值 |
+| step | `number` | 否 | - | 步长 |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| isReadonly | `boolean` | 否 | - | 是否只读 |
+| isDisabledInput | `boolean` | 否 | - | 是否禁用输入框（仅禁用输入，按钮可用） |
+| isDisabledPlus | `boolean` | 否 | - | 是否禁用增加按钮 |
+| isDisabledMinus | `boolean` | 否 | - | 是否禁用减少按钮 |
+| decimalLength | `number` | 否 | - | 保留小数位数 |
+| size | `'small' \| 'default' \| 'large'` | 否 | - | 尺寸 |
+| inputWidth | `number` | 否 | - | 输入框宽度，单位 rpx |
+| isAsync | `boolean` | 否 | - | 是否异步模式（外部控制值） |
+| name | `string` | 否 | - | 表单字段名 |
 
 **Events**
 
@@ -828,26 +828,26 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `string \| number \| (string \| number)[]` | 否 | 绑定值（v-model） |
-| columns | `PickerColumn[] \| PickerOption[]` | 否 | 选项数据（单列传 PickerOption[]，多列传 PickerOption[][]） |
-| placeholder | `string` | 否 | 占位符 |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| isReadonly | `boolean` | 否 | 是否只读 |
-| isShowToolbar | `boolean` | 否 | 是否显示顶部 toolbar |
-| toolbarTitle | `string` | 否 | toolbar 标题 |
-| confirmText | `string` | 否 | 确认按钮文字 |
-| cancelText | `string` | 否 | 取消按钮文字 |
-| isCascade | `boolean` | 否 | 是否联动模式 |
-| valueKey | `string` | 否 | 值键名 |
-| labelKey | `string` | 否 | 标签键名 |
-| childrenKey | `string` | 否 | 子选项键名 |
-| size | `'small' \| 'default' \| 'large'` | 否 | 尺寸 |
-| isBorder | `boolean` | 否 | 是否显示边框 |
-| name | `string` | 否 | 表单字段名 |
-| visibleItemCount | `number` | 否 | 可见选项数 |
-| isAsync | `boolean` | 否 | 是否异步加载 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string \| number \| (string \| number)[]` | 否 | - | 绑定值（v-model） |
+| columns | `PickerColumn[] \| PickerOption[]` | 否 | - | 选项数据（单列传 PickerOption[]，多列传 PickerOption[][]） |
+| placeholder | `string` | 否 | - | 占位符 |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| isReadonly | `boolean` | 否 | - | 是否只读 |
+| isShowToolbar | `boolean` | 否 | - | 是否显示顶部 toolbar |
+| toolbarTitle | `string` | 否 | - | toolbar 标题 |
+| confirmText | `string` | 否 | - | 确认按钮文字 |
+| cancelText | `string` | 否 | - | 取消按钮文字 |
+| isCascade | `boolean` | 否 | - | 是否联动模式 |
+| valueKey | `string` | 否 | - | 值键名 |
+| labelKey | `string` | 否 | - | 标签键名 |
+| childrenKey | `string` | 否 | - | 子选项键名 |
+| size | `'small' \| 'default' \| 'large'` | 否 | - | 尺寸 |
+| isBorder | `boolean` | 否 | - | 是否显示边框 |
+| name | `string` | 否 | - | 表单字段名 |
+| visibleItemCount | `number` | 否 | - | 可见选项数 |
+| isAsync | `boolean` | 否 | - | 是否异步加载 |
 
 **Events**
 
@@ -875,15 +875,15 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| label | `string \| number \| boolean` | 否 | 选项值 |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| size | `'small' \| 'default' \| 'large'` | 否 | 尺寸 |
-| isBorder | `boolean` | 否 | 是否显示边框 |
-| checkedColor | `string` | 否 | 选中时颜色 |
-| name | `string` | 否 | 表单字段名 |
-| modelValue | `string \| number \| boolean` | 否 | v-model 绑定值（独立使用时） |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| label | `string \| number \| boolean` | 否 | - | 选项值 |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| size | `'small' \| 'default' \| 'large'` | 否 | - | 尺寸 |
+| isBorder | `boolean` | 否 | - | 是否显示边框 |
+| checkedColor | `string` | 否 | - | 选中时颜色 |
+| name | `string` | 否 | - | 表单字段名 |
+| modelValue | `string \| number \| boolean` | 否 | - | v-model 绑定值（独立使用时） |
 
 **Slots**: `default`
 
@@ -903,16 +903,16 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `string \| number \| boolean` | 否 | 绑定值（v-model） |
-| isDisabled | `boolean` | 否 | 是否禁用整组 |
-| isReadonly | `boolean` | 否 | 是否只读整组 |
-| size | `'small' \| 'default' \| 'large'` | 否 | 尺寸 |
-| isBorder | `boolean` | 否 | 是否显示边框 |
-| isInline | `boolean` | 否 | 是否行内排列 |
-| checkedColor | `string` | 否 | 选中时颜色 |
-| name | `string` | 否 | 表单字段名 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string \| number \| boolean` | 否 | - | 绑定值（v-model） |
+| isDisabled | `boolean` | 否 | - | 是否禁用整组 |
+| isReadonly | `boolean` | 否 | - | 是否只读整组 |
+| size | `'small' \| 'default' \| 'large'` | 否 | - | 尺寸 |
+| isBorder | `boolean` | 否 | - | 是否显示边框 |
+| isInline | `boolean` | 否 | - | 是否行内排列 |
+| checkedColor | `string` | 否 | - | 选中时颜色 |
+| name | `string` | 否 | - | 表单字段名 |
 
 **Events**
 
@@ -939,21 +939,21 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `number` | 否 | 绑定值 |
-| count | `number` | 否 | 星星总数 |
-| size | `number` | 否 | 星星大小，单位 px |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| isReadonly | `boolean` | 否 | 是否只读 |
-| allowHalf | `boolean` | 否 | 是否允许半星 |
-| isClearable | `boolean` | 否 | 是否允许再次点击清除 |
-| color | `string` | 否 | 选中颜色 |
-| voidColor | `string` | 否 | 未选中颜色 |
-| icon | `string` | 否 | 选中图标 |
-| voidIcon | `string` | 否 | 未选中图标 |
-| gap | `number` | 否 | 星星间距，单位 px |
-| name | `string` | 否 | 表单字段名 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `number` | 否 | - | 绑定值 |
+| count | `number` | 否 | - | 星星总数 |
+| size | `number` | 否 | - | 星星大小，单位 px |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| isReadonly | `boolean` | 否 | - | 是否只读 |
+| allowHalf | `boolean` | 否 | - | 是否允许半星 |
+| isClearable | `boolean` | 否 | - | 是否允许再次点击清除 |
+| color | `string` | 否 | - | 选中颜色 |
+| voidColor | `string` | 否 | - | 未选中颜色 |
+| icon | `string` | 否 | - | 选中图标 |
+| voidIcon | `string` | 否 | - | 未选中图标 |
+| gap | `number` | 否 | - | 星星间距，单位 px |
+| name | `string` | 否 | - | 表单字段名 |
 
 **Events**
 
@@ -978,21 +978,21 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `string` | 否 | 绑定值 |
-| placeholder | `string` | 否 | 占位符 |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| isReadonly | `boolean` | 否 | 是否只读 |
-| isClearable | `boolean` | 否 | 是否显示清除按钮 |
-| isShowAction | `boolean` | 否 | 是否显示右侧操作按钮 |
-| actionText | `string` | 否 | 操作按钮文字 |
-| isFocus | `boolean` | 否 | 是否自动聚焦 |
-| shape | `'round' \| 'square'` | 否 | 搜索框形状 |
-| size | `'small' \| 'default' \| 'large'` | 否 | 尺寸 |
-| isBorder | `boolean` | 否 | 是否显示边框 |
-| bgColor | `string` | 否 | 搜索框背景色 |
-| name | `string` | 否 | 表单字段名 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string` | 否 | - | 绑定值 |
+| placeholder | `string` | 否 | - | 占位符 |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| isReadonly | `boolean` | 否 | - | 是否只读 |
+| isClearable | `boolean` | 否 | - | 是否显示清除按钮 |
+| isShowAction | `boolean` | 否 | - | 是否显示右侧操作按钮 |
+| actionText | `string` | 否 | - | 操作按钮文字 |
+| isFocus | `boolean` | 否 | - | 是否自动聚焦 |
+| shape | `'round' \| 'square'` | 否 | - | 搜索框形状 |
+| size | `'small' \| 'default' \| 'large'` | 否 | - | 尺寸 |
+| isBorder | `boolean` | 否 | - | 是否显示边框 |
+| bgColor | `string` | 否 | - | 搜索框背景色 |
+| name | `string` | 否 | - | 表单字段名 |
 
 **Events**
 
@@ -1025,26 +1025,26 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `string \| number \| (string \| number)[]` | 否 | 绑定值（v-model） |
-| options | `SelectOption[]` | 否 | 选项列表 |
-| placeholder | `string` | 否 | 占位符 |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| isReadonly | `boolean` | 否 | 是否只读 |
-| isClearable | `boolean` | 否 | 是否可清除 |
-| isMultiple | `boolean` | 否 | 是否多选 |
-| isFilterable | `boolean` | 否 | 是否可搜索 |
-| filterMethod | `(query: string, option: SelectOption) => boolean` | 否 | 自定义过滤方法 |
-| isRemote | `boolean` | 否 | 是否远程搜索 |
-| remoteMethod | `(query: string) => void` | 否 | 远程搜索方法 |
-| loading | `boolean` | 否 | 是否加载中 |
-| size | `'small' \| 'default' \| 'large'` | 否 | 尺寸 |
-| maxTagCount | `number` | 否 | 多选时最多显示标签数 |
-| isBorder | `boolean` | 否 | 是否显示边框 |
-| name | `string` | 否 | 表单字段名 |
-| valueKey | `string` | 否 | 选项值的键名 |
-| labelKey | `string` | 否 | 选项标签的键名 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string \| number \| (string \| number)[]` | 否 | - | 绑定值（v-model） |
+| options | `SelectOption[]` | 否 | - | 选项列表 |
+| placeholder | `string` | 否 | - | 占位符 |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| isReadonly | `boolean` | 否 | - | 是否只读 |
+| isClearable | `boolean` | 否 | - | 是否可清除 |
+| isMultiple | `boolean` | 否 | - | 是否多选 |
+| isFilterable | `boolean` | 否 | - | 是否可搜索 |
+| filterMethod | `(query: string, option: SelectOption) => boolean` | 否 | - | 自定义过滤方法 |
+| isRemote | `boolean` | 否 | - | 是否远程搜索 |
+| remoteMethod | `(query: string) => void` | 否 | - | 远程搜索方法 |
+| loading | `boolean` | 否 | - | 是否加载中 |
+| size | `'small' \| 'default' \| 'large'` | 否 | - | 尺寸 |
+| maxTagCount | `number` | 否 | - | 多选时最多显示标签数 |
+| isBorder | `boolean` | 否 | - | 是否显示边框 |
+| name | `string` | 否 | - | 表单字段名 |
+| valueKey | `string` | 否 | - | 选项值的键名 |
+| labelKey | `string` | 否 | - | 选项标签的键名 |
 
 **Events**
 
@@ -1075,16 +1075,16 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| width | `string` | 否 | 画布宽度（CSS 长度） @default '100%' |
-| height | `string` | 否 | 画布高度（CSS 长度） @default '400rpx' |
-| penColor | `string` | 否 | 笔触颜色 @default 'var(--see-text-color, #323233)' |
-| penWidth | `number` | 否 | 笔触宽度（px） @default 3 |
-| backgroundColor | `string` | 否 | 背景色 @default '#ffffff' |
-| isDisabled | `boolean` | 否 | 是否禁用 @default false |
-| exportType | `'png' \| 'jpg'` | 否 | 导出图片类型 @default 'png' |
-| placeholder | `string` | 否 | 提示文案（空板时） @default '' |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| width | `string` | 否 | '100%' | 画布宽度（CSS 长度） |
+| height | `string` | 否 | '400rpx' | 画布高度（CSS 长度） |
+| penColor | `string` | 否 | 'var(--see-text-color, #323233)' | 笔触颜色 |
+| penWidth | `number` | 否 | 3 | 笔触宽度（px） |
+| backgroundColor | `string` | 否 | 'var(--see-bg-color, #ffffff)' | 背景色 |
+| isDisabled | `boolean` | 否 | false | 是否禁用 |
+| exportType | `'png' \| 'jpg'` | 否 | 'png' | 导出图片类型 |
+| placeholder | `string` | 否 | '' | 提示文案（空板时） |
 
 **示例**
 
@@ -1100,23 +1100,23 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `number \| number[]` | 否 | 绑定值 |
-| min | `number` | 否 | 最小值 |
-| max | `number` | 否 | 最大值 |
-| step | `number` | 否 | 步长 |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| isReadonly | `boolean` | 否 | 是否只读 |
-| isRange | `boolean` | 否 | 是否范围选择 |
-| isVertical | `boolean` | 否 | 是否垂直模式 |
-| barHeight | `number` | 否 | 进度条高度，单位 px |
-| activeColor | `string` | 否 | 已选部分颜色 |
-| inactiveColor | `string` | 否 | 未选部分颜色 |
-| isShowValue | `boolean` | 否 | 是否显示当前值 |
-| isShowStep | `boolean` | 否 | 是否显示步长刻度 |
-| size | `'small' \| 'default' \| 'large'` | 否 | 尺寸 |
-| name | `string` | 否 | 表单字段名 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `number \| number[]` | 否 | - | 绑定值 |
+| min | `number` | 否 | - | 最小值 |
+| max | `number` | 否 | - | 最大值 |
+| step | `number` | 否 | - | 步长 |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| isReadonly | `boolean` | 否 | - | 是否只读 |
+| isRange | `boolean` | 否 | - | 是否范围选择 |
+| isVertical | `boolean` | 否 | - | 是否垂直模式 |
+| barHeight | `number` | 否 | - | 进度条高度，单位 px |
+| activeColor | `string` | 否 | - | 已选部分颜色 |
+| inactiveColor | `string` | 否 | - | 未选部分颜色 |
+| isShowValue | `boolean` | 否 | - | 是否显示当前值 |
+| isShowStep | `boolean` | 否 | - | 是否显示步长刻度 |
+| size | `'small' \| 'default' \| 'large'` | 否 | - | 尺寸 |
+| name | `string` | 否 | - | 表单字段名 |
 
 **Events**
 
@@ -1143,19 +1143,19 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `boolean \| string \| number` | 否 | 绑定值 |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| isReadonly | `boolean` | 否 | 是否只读 |
-| size | `'small' \| 'default' \| 'large'` | 否 | 尺寸 |
-| activeColor | `string` | 否 | 选中时背景色 |
-| inactiveColor | `string` | 否 | 未选中时背景色 |
-| activeValue | `boolean \| string \| number` | 否 | 选中时的值 |
-| inactiveValue | `boolean \| string \| number` | 否 | 未选中时的值 |
-| activeText | `string` | 否 | 选中时的文字描述 |
-| inactiveText | `string` | 否 | 未选中时的文字描述 |
-| name | `string` | 否 | 表单字段名 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `boolean \| string \| number` | 否 | - | 绑定值 |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| isReadonly | `boolean` | 否 | - | 是否只读 |
+| size | `'small' \| 'default' \| 'large'` | 否 | - | 尺寸 |
+| activeColor | `string` | 否 | - | 选中时背景色 |
+| inactiveColor | `string` | 否 | - | 未选中时背景色 |
+| activeValue | `boolean \| string \| number` | 否 | - | 选中时的值 |
+| inactiveValue | `boolean \| string \| number` | 否 | - | 未选中时的值 |
+| activeText | `string` | 否 | - | 选中时的文字描述 |
+| inactiveText | `string` | 否 | - | 未选中时的文字描述 |
+| name | `string` | 否 | - | 表单字段名 |
 
 **Events**
 
@@ -1183,23 +1183,23 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `string` | 否 | 绑定值（v-model） |
-| placeholder | `string` | 否 | 占位符 |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| isReadonly | `boolean` | 否 | 是否只读 |
-| maxlength | `number` | 否 | 最大输入长度（-1 表示不限制） |
-| isShowWordLimit | `boolean` | 否 | 是否显示字数统计 |
-| rows | `number` | 否 | 行数 |
-| isAutoHeight | `boolean` | 否 | 是否自动增高 |
-| isBorder | `boolean` | 否 | 是否显示边框 |
-| isFocus | `boolean` | 否 | 是否自动聚焦 |
-| isClearable | `boolean` | 否 | 是否显示清除按钮 |
-| size | `'small' \| 'default' \| 'large'` | 否 | 尺寸 |
-| name | `string` | 否 | 表单字段名 |
-| inputStyle | `CSSProperties` | 否 | 自定义输入框样式 |
-| confirmType | `'return' \| 'send' \| 'search' \| 'next' \| 'go'` | 否 | 键盘右下角按钮文字 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string` | 否 | - | 绑定值（v-model） |
+| placeholder | `string` | 否 | - | 占位符 |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| isReadonly | `boolean` | 否 | - | 是否只读 |
+| maxlength | `number` | 否 | - | 最大输入长度（-1 表示不限制） |
+| isShowWordLimit | `boolean` | 否 | - | 是否显示字数统计 |
+| rows | `number` | 否 | - | 行数 |
+| isAutoHeight | `boolean` | 否 | - | 是否自动增高 |
+| isBorder | `boolean` | 否 | - | 是否显示边框 |
+| isFocus | `boolean` | 否 | - | 是否自动聚焦 |
+| isClearable | `boolean` | 否 | - | 是否显示清除按钮 |
+| size | `'small' \| 'default' \| 'large'` | 否 | - | 尺寸 |
+| name | `string` | 否 | - | 表单字段名 |
+| inputStyle | `CSSProperties` | 否 | - | 自定义输入框样式 |
+| confirmType | `'return' \| 'send' \| 'search' \| 'next' \| 'go'` | 否 | - | 键盘右下角按钮文字 |
 
 **Events**
 
@@ -1231,31 +1231,31 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `UploadFileItem[]` | 否 | 文件列表（v-model） |
-| accept | `'image' \| 'video' \| 'file' \| 'media'` | 否 | 接受的文件类型 |
-| isMultiple | `boolean` | 否 | 是否支持多选 |
-| maxCount | `number` | 否 | 最大文件数量 |
-| maxSize | `number` | 否 | 单个文件大小限制，单位 MB |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| isReadonly | `boolean` | 否 | 是否只读 |
-| isDeletable | `boolean` | 否 | 是否显示删除按钮 |
-| isPreview | `boolean` | 否 | 是否支持预览 |
-| isCompress | `boolean` | 否 | 是否压缩图片 |
-| compressQuality | `number` | 否 | 压缩质量 0-100 |
-| isCapture | `boolean` | 否 | 是否直接调用摄像头 |
-| isCamera | `boolean` | 否 | 是否使用前置摄像头 |
-| sizeType | `ImageSizeType[]` | 否 | 图片压缩类型 |
-| sourceType | `ImageSourceType[]` | 否 | 图片来源 |
-| upload | `(file: UploadFileItem) => Promise<string>` | 否 | 自定义上传函数 |
-| beforeRead | `(file: UploadFileItem) => boolean \| Promise<boolean>` | 否 | 上传前校验 |
-| afterRead | `(file: UploadFileItem) => void` | 否 | 上传后回调 |
-| isPreviewImage | `boolean` | 否 | 是否支持图片预览 |
-| name | `string` | 否 | 表单字段名 |
-| size | `'small' \| 'default' \| 'large'` | 否 | 尺寸 |
-| uploadText | `string` | 否 | 上传按钮文字 |
-| uploadIcon | `string` | 否 | 上传图标 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `UploadFileItem[]` | 否 | - | 文件列表（v-model） |
+| accept | `'image' \| 'video' \| 'file' \| 'media'` | 否 | - | 接受的文件类型 |
+| isMultiple | `boolean` | 否 | - | 是否支持多选 |
+| maxCount | `number` | 否 | - | 最大文件数量 |
+| maxSize | `number` | 否 | - | 单个文件大小限制，单位 MB |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| isReadonly | `boolean` | 否 | - | 是否只读 |
+| isDeletable | `boolean` | 否 | - | 是否显示删除按钮 |
+| isPreview | `boolean` | 否 | - | 是否支持预览 |
+| isCompress | `boolean` | 否 | - | 是否压缩图片 |
+| compressQuality | `number` | 否 | - | 压缩质量 0-100 |
+| isCapture | `boolean` | 否 | - | 是否直接调用摄像头 |
+| isCamera | `boolean` | 否 | - | 是否使用前置摄像头 |
+| sizeType | `ImageSizeType[]` | 否 | - | 图片压缩类型 |
+| sourceType | `ImageSourceType[]` | 否 | - | 图片来源 |
+| upload | `(file: UploadFileItem) => Promise<string>` | 否 | - | 自定义上传函数 |
+| beforeRead | `(file: UploadFileItem) => boolean \| Promise<boolean>` | 否 | - | 上传前校验 |
+| afterRead | `(file: UploadFileItem) => void` | 否 | - | 上传后回调 |
+| isPreviewImage | `boolean` | 否 | - | 是否支持图片预览 |
+| name | `string` | 否 | - | 表单字段名 |
+| size | `'small' \| 'default' \| 'large'` | 否 | - | 尺寸 |
+| uploadText | `string` | 否 | - | 上传按钮文字 |
+| uploadIcon | `string` | 否 | - | 上传图标 |
 
 **Events**
 
@@ -1289,22 +1289,22 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| padding | `string` | 否 | 内边距，支持 CSS padding 值 @default '0' |
-| margin | `string` | 否 | 外边距，支持 CSS margin 值 @default '0' |
-| bgColor | `string` | 否 | 背景色，支持 CSS 颜色值 |
-| width | `string` | 否 | 宽度，支持 CSS 宽度值 @default '100%' |
-| height | `string` | 否 | 高度，支持 CSS 高度值 |
-| radius | `string` | 否 | 圆角大小 @default '0' |
-| shadow | `'small' \| 'medium' \| 'large'` | 否 | 阴影大小：small / medium / large |
-| border | `string` | 否 | 边框宽度 @default '0' |
-| borderColor | `string` | 否 | 边框颜色 |
-| direction | `'row' \| 'column'` | 否 | Flex 方向 |
-| wrap | `'nowrap' \| 'wrap' \| 'wrap-reverse'` | 否 | Flex 换行 |
-| justify | `'flex-start' \| 'flex-end' \| 'center' \| 'space-between' \| 'space-around' \| 'space-evenly'` | 否 | Flex justify-content |
-| align | `'flex-start' \| 'flex-end' \| 'center' \| 'stretch' \| 'baseline'` | 否 | Flex align-items |
-| gap | `string` | 否 | Flex 子项间距 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| padding | `string` | 否 | '0' | 内边距，支持 CSS padding 值 |
+| margin | `string` | 否 | '0' | 外边距，支持 CSS margin 值 |
+| bgColor | `string` | 否 | - | 背景色，支持 CSS 颜色值 |
+| width | `string` | 否 | '100%' | 宽度，支持 CSS 宽度值 |
+| height | `string` | 否 | - | 高度，支持 CSS 高度值 |
+| radius | `string` | 否 | '0' | 圆角大小 |
+| shadow | `'small' \| 'medium' \| 'large'` | 否 | - | 阴影大小：small / medium / large |
+| border | `string` | 否 | '0' | 边框宽度 |
+| borderColor | `string` | 否 | - | 边框颜色 |
+| direction | `'row' \| 'column'` | 否 | - | Flex 方向 |
+| wrap | `'nowrap' \| 'wrap' \| 'wrap-reverse'` | 否 | - | Flex 换行 |
+| justify | `'flex-start' \| 'flex-end' \| 'center' \| 'space-between' \| 'space-around' \| 'space-evenly'` | 否 | - | Flex justify-content |
+| align | `'flex-start' \| 'flex-end' \| 'center' \| 'stretch' \| 'baseline'` | 否 | - | Flex align-items |
+| gap | `string` | 否 | - | Flex 子项间距 |
 
 **Slots**: `default`
 
@@ -1329,16 +1329,16 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| title | `string` | 否 | 卡片标题 |
-| subTitle | `string` | 否 | 副标题 |
-| shadow | `'never' \| 'always' \| 'hover'` | 否 | 阴影大小 @default 'always' |
-| padding | `string` | 否 | 卡片内边距 @default '30rpx' |
-| radius | `string` | 否 | 圆角大小 @default '16rpx' |
-| margin | `string` | 否 | 卡片外边距 @default '30rpx' |
-| border | `boolean` | 否 | 是否显示边框 @default true |
-| width | `string` | 否 | 卡片宽度 @default '100%' |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | - | 卡片标题 |
+| subTitle | `string` | 否 | - | 副标题 |
+| shadow | `'never' \| 'always' \| 'hover'` | 否 | 'always' | 阴影大小 |
+| padding | `string` | 否 | '30rpx' | 卡片内边距 |
+| radius | `string` | 否 | '16rpx' | 圆角大小 |
+| margin | `string` | 否 | '30rpx' | 卡片外边距 |
+| border | `boolean` | 否 | true | 是否显示边框 |
+| width | `string` | 否 | '100%' | 卡片宽度 |
 
 **Slots**: `header`, `default`, `footer`
 
@@ -1365,21 +1365,21 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| title | `string` | 否 | 标题 |
-| value | `string` | 否 | 值/右侧文字 |
-| label | `string` | 否 | 描述/副标题 |
-| icon | `string` | 否 | 左侧图标名称 |
-| iconSize | `string` | 否 | 图标大小 @default '40rpx' |
-| isLink | `boolean` | 否 | 是否显示右侧箭头 @default false |
-| to | `string` | 否 | 跳转 URL（设置后点击自动跳转） |
-| isRequired | `boolean` | 否 | 是否显示表单必填星号 @default false |
-| border | `boolean` | 否 | 是否显示下边框 @default true |
-| height | `string` | 否 | 单元格高度 |
-| clickEffect | `'background' \| 'opacity' \| 'none'` | 否 | 点击反馈效果 @default 'background' |
-| titleWidth | `string` | 否 | 标题宽度 @default 'auto' |
-| isCenter | `boolean` | 否 | 是否居中 @default false |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | - | 标题 |
+| value | `string` | 否 | - | 值/右侧文字 |
+| label | `string` | 否 | - | 描述/副标题 |
+| icon | `string` | 否 | - | 左侧图标名称 |
+| iconSize | `string` | 否 | '40rpx' | 图标大小 |
+| isLink | `boolean` | 否 | false | 是否显示右侧箭头 |
+| to | `string` | 否 | - | 跳转 URL（设置后点击自动跳转） |
+| isRequired | `boolean` | 否 | false | 是否显示表单必填星号 |
+| border | `boolean` | 否 | true | 是否显示下边框 |
+| height | `string` | 否 | - | 单元格高度 |
+| clickEffect | `'background' \| 'opacity' \| 'none'` | 否 | 'background' | 点击反馈效果 |
+| titleWidth | `string` | 否 | 'auto' | 标题宽度 |
+| isCenter | `boolean` | 否 | false | 是否居中 |
 
 **Slots**: `icon`, `title`, `value`, `right`
 
@@ -1400,14 +1400,14 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| columns | `number` | 否 | 列数 @default 4 |
-| gap | `number \| string` | 否 | 间距 @default 0 |
-| border | `boolean` | 否 | 是否显示边框 @default false |
-| borderColor | `string` | 否 | 边框颜色 @default 'var(--see-border-color)' |
-| isSquare | `boolean` | 否 | 是否正方形显示 @default false |
-| isClickable | `boolean` | 否 | 是否开启点击反馈 @default false |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| columns | `number` | 否 | 4 | 列数 |
+| gap | `number \| string` | 否 | 0 | 间距 |
+| border | `boolean` | 否 | false | 是否显示边框 |
+| borderColor | `string` | 否 | 'var(--see-border-color)' | 边框颜色 |
+| isSquare | `boolean` | 否 | false | 是否正方形显示 |
+| isClickable | `boolean` | 否 | false | 是否开启点击反馈 |
 
 **Slots**: `default`
 
@@ -1434,13 +1434,13 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| direction | `'row' \| 'column'` | 否 | Flex 方向 @default 'row' |
-| wrap | `'nowrap' \| 'wrap' \| 'wrap-reverse'` | 否 | Flex 换行 @default 'wrap' |
-| justify | `'flex-start' \| 'flex-end' \| 'center' \| 'space-between' \| 'space-around' \| 'space-evenly'` | 否 | 主轴对齐 @default 'flex-start' |
-| align | `'flex-start' \| 'flex-end' \| 'center' \| 'stretch' \| 'baseline'` | 否 | 交叉轴对齐 @default 'flex-start' |
-| gap | `number \| string` | 否 | 栅格间距 @default 0 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| direction | `'row' \| 'column'` | 否 | 'row' | Flex 方向 |
+| wrap | `'nowrap' \| 'wrap' \| 'wrap-reverse'` | 否 | 'wrap' | Flex 换行 |
+| justify | `'flex-start' \| 'flex-end' \| 'center' \| 'space-between' \| 'space-around' \| 'space-evenly'` | 否 | 'flex-start' | 主轴对齐 |
+| align | `'flex-start' \| 'flex-end' \| 'center' \| 'stretch' \| 'baseline'` | 否 | 'flex-start' | 交叉轴对齐 |
+| gap | `number \| string` | 否 | 0 | 栅格间距 |
 
 **Slots**: `default`
 
@@ -1477,14 +1477,14 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| direction | `'horizontal' \| 'vertical'` | 否 | 方向 @default 'horizontal' |
-| color | `string` | 否 | 线条颜色 @default 'var(--see-border-color)' |
-| size | `string` | 否 | 线条粗细（宽度） @default '1px' |
-| margin | `string` | 否 | 外边距 |
-| isDashed | `boolean` | 否 | 是否虚线 @default false |
-| length | `string` | 否 | 长度比例（水平方向时占父容器宽度的比例） @default '100%' |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| direction | `'horizontal' \| 'vertical'` | 否 | 'horizontal' | 方向 |
+| color | `string` | 否 | 'var(--see-border-color)' | 线条颜色 |
+| size | `string` | 否 | '1px' | 线条粗细（宽度） |
+| margin | `string` | 否 | - | 外边距 |
+| isDashed | `boolean` | 否 | false | 是否虚线 |
+| length | `string` | 否 | '100%' | 长度比例（水平方向时占父容器宽度的比例） |
 
 **示例**
 
@@ -1503,12 +1503,12 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| type | `'spinner' \| 'circular' \| 'dots' \| 'pulse'` | 否 | 动画类型 @default 'spinner' |
-| size | `string` | 否 | 尺寸 @default '100rpx' |
-| color | `string` | 否 | 颜色 @default 'var(--see-primary)' |
-| speed | `number` | 否 | 动画速度（秒） @default 0.8 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| type | `'spinner' \| 'circular' \| 'dots' \| 'pulse'` | 否 | 'spinner' | 动画类型 |
+| size | `string` | 否 | '100rpx' | 尺寸 |
+| color | `string` | 否 | 'var(--see-primary)' | 颜色 |
+| speed | `number` | 否 | 0.8 | 动画速度（秒） |
 
 **示例**
 
@@ -1526,16 +1526,16 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| loading | `boolean` | 否 | 是否正在加载 @default true |
-| message | `string` | 否 | 加载提示文字（为空时回退到 i18n；配合 isShowMessage 可完全隐藏） @default '加载中...' |
-| isShowMessage | `boolean` | 否 | 是否显示加载提示文字 @default true |
-| iconType | `LoadingIconType` | 否 | 加载图标类型 @default 'spinner' |
-| iconSize | `string` | 否 | 加载图标大小 @default '80rpx' |
-| isFullscreen | `boolean` | 否 | 是否全屏显示 @default false |
-| background | `string` | 否 | 背景色 |
-| zIndex | `number` | 否 | z-index @default 999 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| loading | `boolean` | 否 | true | 是否正在加载 |
+| message | `string` | 否 | '加载中...' | 加载提示文字（为空时回退到 i18n；配合 isShowMessage 可完全隐藏） |
+| isShowMessage | `boolean` | 否 | true | 是否显示加载提示文字 |
+| iconType | `LoadingIconType` | 否 | 'spinner' | 加载图标类型 |
+| iconSize | `string` | 否 | '80rpx' | 加载图标大小 |
+| isFullscreen | `boolean` | 否 | false | 是否全屏显示 |
+| background | `string` | 否 | - | 背景色 |
+| zIndex | `number` | 否 | 999 | z-index |
 
 **Slots**: `default`
 
@@ -1557,15 +1557,15 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| show | `boolean` | 否 | 是否显示（v-model，如果提供则手动控制） @default false |
-| text | `string` | 否 | 提示文案（默认来自 i18n: noNetwork.title） |
-| retryText | `string` | 否 | 重试按钮文案（默认来自 i18n: noNetwork.retry） |
-| isFullscreen | `boolean` | 否 | 是否全屏显示 @default false |
-| icon | `string` | 否 | 图标名称 |
-| autoCheck | `boolean` | 否 | 是否自动监听网络状态 @default true |
-| retryInterval | `number` | 否 | 重试间隔（毫秒），0 表示不自动重试 @default 0 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| show | `boolean` | 否 | false | 是否显示（v-model，如果提供则手动控制） |
+| text | `string` | 否 | - | 提示文案（默认来自 i18n: noNetwork.title） |
+| retryText | `string` | 否 | - | 重试按钮文案（默认来自 i18n: noNetwork.retry） |
+| isFullscreen | `boolean` | 否 | false | 是否全屏显示 |
+| icon | `string` | 否 | - | 图标名称 |
+| autoCheck | `boolean` | 否 | true | 是否自动监听网络状态 |
+| retryInterval | `number` | 否 | 0 | 重试间隔（毫秒），0 表示不自动重试 |
 
 **示例**
 
@@ -1583,15 +1583,15 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| show | `boolean` | 否 | 是否显示遮罩层（v-model） @default false |
-| zIndex | `number` | 否 | z-index @default 1000 |
-| background | `string` | 否 | 背景色 默认读取主题变量 --see-overlay-bg（rgba(0, 0, 0, 0.6)），可通过覆盖该 CSS 变量统一修改 @default 'var(--see-overlay-bg)' |
-| opacity | `number` | 否 | 透明度 @default 1 |
-| clickable | `boolean` | 否 | 是否可点击关闭 @default true |
-| isAnimated | `boolean` | 否 | 是否启用动画 @default true |
-| duration | `number` | 否 | 动画持续时间（毫秒） @default 300 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| show | `boolean` | 否 | false | 是否显示遮罩层（v-model） |
+| zIndex | `number` | 否 | 1000 | z-index |
+| background | `string` | 否 | 'var(--see-overlay-bg)' | 背景色 默认读取主题变量 --see-overlay-bg（rgba(0, 0, 0, 0.6)），可通过覆盖该 CSS 变量统一修改 |
+| opacity | `number` | 否 | 1 | 透明度 |
+| clickable | `boolean` | 否 | true | 是否可点击关闭 |
+| isAnimated | `boolean` | 否 | true | 是否启用动画 |
+| duration | `number` | 否 | 300 | 动画持续时间（毫秒） |
 
 **Slots**: `default`
 
@@ -1613,16 +1613,16 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| list | `unknown[]` | 否 | 数据列表 |
-| scrollX | `boolean` | 否 | 是否允许横向滚动 @default true |
-| scrollY | `boolean` | 否 | 是否允许纵向滚动 @default false |
-| showScrollbar | `boolean` | 否 | 是否显示滚动条 @default false |
-| isAnimated | `boolean` | 否 | 是否启用滚动动画 @default true |
-| paddingLeft | `string` | 否 | 左侧间距 @default '30rpx' |
-| itemGap | `string` | 否 | 列表项间距 @default '20rpx' |
-| loadMoreThreshold | `number` | 否 | 触发加载更多的距离阈值（px） @default 50 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| list | `unknown[]` | 否 | - | 数据列表 |
+| scrollX | `boolean` | 否 | true | 是否允许横向滚动 |
+| scrollY | `boolean` | 否 | false | 是否允许纵向滚动 |
+| showScrollbar | `boolean` | 否 | false | 是否显示滚动条 |
+| isAnimated | `boolean` | 否 | true | 是否启用滚动动画 |
+| paddingLeft | `string` | 否 | '30rpx' | 左侧间距 |
+| itemGap | `string` | 否 | '20rpx' | 列表项间距 |
+| loadMoreThreshold | `number` | 否 | 50 | 触发加载更多的距离阈值（px） |
 
 **Slots**: `item`, `footer`
 
@@ -1650,20 +1650,20 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| loading | `boolean` | 否 | 是否显示骨架屏（加载中） @default true |
-| rows | `number` | 否 | 骨架屏行数 @default 3 |
-| rowWidth | `string \| string[]` | 否 | 每行的宽度（单行统一宽度，或数组每行不同宽度） |
-| rowHeight | `string` | 否 | 行高 @default '32rpx' |
-| rowGap | `string` | 否 | 行间距 @default '20rpx' |
-| avatar | `boolean` | 否 | 是否显示头像占位 @default false |
-| avatarSize | `string` | 否 | 头像大小 @default '80rpx' |
-| avatarShape | `'circle' \| 'square'` | 否 | 头像形状 @default 'circle' |
-| title | `boolean` | 否 | 是否显示标题占位 @default false |
-| isAnimate | `boolean` | 否 | 是否启用骨架动画 @default true |
-| skeletonBgColor | `string` | 否 | 骨架背景色 @default 'var(--see-info)' |
-| highlightColor | `string` | 否 | 动画高亮色 @default 'var(--see-bg-color)' |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| loading | `boolean` | 否 | true | 是否显示骨架屏（加载中） |
+| rows | `number` | 否 | 3 | 骨架屏行数 |
+| rowWidth | `string \| string[]` | 否 | - | 每行的宽度（单行统一宽度，或数组每行不同宽度） |
+| rowHeight | `string` | 否 | '32rpx' | 行高 |
+| rowGap | `string` | 否 | '20rpx' | 行间距 |
+| avatar | `boolean` | 否 | false | 是否显示头像占位 |
+| avatarSize | `string` | 否 | '80rpx' | 头像大小 |
+| avatarShape | `'circle' \| 'square'` | 否 | 'circle' | 头像形状 |
+| title | `boolean` | 否 | false | 是否显示标题占位 |
+| isAnimate | `boolean` | 否 | true | 是否启用骨架动画 |
+| skeletonBgColor | `string` | 否 | 'var(--see-info)' | 骨架背景色 |
+| highlightColor | `string` | 否 | 'var(--see-bg-color)' | 动画高亮色 |
 
 **Slots**: `default`
 
@@ -1687,12 +1687,12 @@
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| rows | `number` | 否 | 骨架屏行数 @default 5 |
-| animate | `boolean` | 否 | 是否启用骨架动画 @default true |
-| bgColor | `string` | 否 | 骨架背景色，未设置时使用主题变量 --see-info（自动适配暗色模式） @default '' |
-| highlightColor | `string` | 否 | 动画高亮色，未设置时使用主题变量 --see-bg-color（自动适配暗色模式） @default '' |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| rows | `number` | 否 | 5 | 骨架屏行数 |
+| animate | `boolean` | 否 | true | 是否启用骨架动画 |
+| bgColor | `string` | 否 | '' | 骨架背景色，未设置时使用主题变量 --see-info（自动适配暗色模式） |
+| highlightColor | `string` | 否 | '' | 动画高亮色，未设置时使用主题变量 --see-bg-color（自动适配暗色模式） |
 
 **Slots**: `default`
 
@@ -1724,14 +1724,14 @@ show()
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| direction | `'horizontal' \| 'vertical'` | 否 | 间距方向 @default 'horizontal' |
-| size | `'small' \| 'middle' \| 'large' \| string \| number` | 否 | 间距大小：预设 small / middle / large，或自定义 CSS 长度 / 数字（按 rpx） @default 'middle' |
-| align | `'start' \| 'end' \| 'center' \| 'baseline' \| 'stretch'` | 否 | 交叉轴对齐 @default 'center' |
-| wrap | `boolean` | 否 | 是否自动换行（仅 horizontal） @default false |
-| fill | `boolean` | 否 | 是否让子项在主轴上拉伸填满（设置 flex: 1） @default false |
-| customClass | `string` | 否 | 自定义根节点 class |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| direction | `'horizontal' \| 'vertical'` | 否 | 'horizontal' | 间距方向 |
+| size | `'small' \| 'middle' \| 'large' \| string \| number` | 否 | 'middle' | 间距大小：预设 small / middle / large，或自定义 CSS 长度 / 数字（按 rpx） |
+| align | `'start' \| 'end' \| 'center' \| 'baseline' \| 'stretch'` | 否 | 'center' | 交叉轴对齐 |
+| wrap | `boolean` | 否 | false | 是否自动换行（仅 horizontal） |
+| fill | `boolean` | 否 | false | 是否让子项在主轴上拉伸填满（设置 flex: 1） |
+| customClass | `string` | 否 | - | 自定义根节点 class |
 
 **Slots**: `default`
 
@@ -1765,12 +1765,12 @@ show()
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| offsetTop | `number` | 否 | 吸顶时距离顶部的距离（单位 px） @default 0 |
-| zIndex | `number` | 否 | z-index @default 99 |
-| isEnabled | `boolean` | 否 | 是否开启吸顶 @default true |
-| container | `string` | 否 | 容器选择器（指定容器边界） |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| offsetTop | `number` | 否 | 0 | 吸顶时距离顶部的距离（单位 px） |
+| zIndex | `number` | 否 | 99 | z-index |
+| isEnabled | `boolean` | 否 | true | 是否开启吸顶 |
+| container | `string` | 否 | - | 容器选择器（指定容器边界） |
 
 **Slots**: `default`
 
@@ -1794,18 +1794,18 @@ show()
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| list | `SwiperItemData[]` | 否 | 轮播数据 |
-| height | `string` | 否 | 高度 @default '300rpx' |
-| autoplay | `boolean` | 否 | 是否自动播放 @default true |
-| interval | `number` | 否 | 自动播放间隔（毫秒） @default 3000 |
-| duration | `number` | 否 | 滑动动画时长（毫秒） @default 300 |
-| loop | `boolean` | 否 | 是否循环播放 @default true |
-| indicatorType | `'dots' \| 'digital' \| 'none'` | 否 | 指示器样式 @default 'dots' |
-| activeColor | `string` | 否 | 指示器激活颜色 @default 'var(--see-primary)' |
-| inactiveColor | `string` | 否 | 指示器默认颜色 @default 'rgba(255,255,255,0.5)' |
-| current | `number` | 否 | 当前页码（v-model） @default 0 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| list | `SwiperItemData[]` | 否 | - | 轮播数据 |
+| height | `string` | 否 | '300rpx' | 高度 |
+| autoplay | `boolean` | 否 | true | 是否自动播放 |
+| interval | `number` | 否 | 3000 | 自动播放间隔（毫秒） |
+| duration | `number` | 否 | 300 | 滑动动画时长（毫秒） |
+| loop | `boolean` | 否 | true | 是否循环播放 |
+| indicatorType | `'dots' \| 'digital' \| 'none'` | 否 | 'dots' | 指示器样式 |
+| activeColor | `string` | 否 | 'var(--see-primary)' | 指示器激活颜色 |
+| inactiveColor | `string` | 否 | 'rgba(255,255,255,0.5)' | 指示器默认颜色 |
+| current | `number` | 否 | 0 | 当前页码（v-model） |
 
 **Slots**: `item`
 
@@ -1829,12 +1829,12 @@ show()
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| list | `WaterfallItem[]` | 否 | 瀑布流数据 |
-| columns | `number` | 否 | 列数 @default 2 |
-| gap | `string` | 否 | 列间距 @default '16rpx' |
-| hasMore | `boolean` | 否 | 是否显示加载更多 @default false |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| list | `WaterfallItem[]` | 否 | - | 瀑布流数据 |
+| columns | `number` | 否 | 2 | 列数 |
+| gap | `string` | 否 | '16rpx' | 列间距 |
+| hasMore | `boolean` | 否 | false | 是否显示加载更多 |
 
 **Slots**: `item`, `footer`
 
@@ -1861,20 +1861,20 @@ show()
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| percentage | `number` | 否 | 当前进度值（相对 max） @default 0 |
-| max | `number` | 否 | 最大值 @default 100 |
-| size | `string` | 否 | 圆环直径 @default '160rpx' |
-| strokeWidth | `string` | 否 | 环宽 @default '12rpx' |
-| trackColor | `string` | 否 | 轨道颜色 @default 'var(--see-fill-color-light, #f2f3f5)' |
-| activeColor | `string` | 否 | 进度颜色（覆盖 status） |
-| status | `'normal' \| 'success' \| 'warning' \| 'error'` | 否 | 状态色 @default 'normal' |
-| showText | `boolean` | 否 | 是否显示中心文字 @default true |
-| format | `(percentage: number) => string` | 否 | 文案格式化 |
-| clockwise | `boolean` | 否 | 是否顺时针 @default true |
-| inactive | `boolean` | 否 | 是否使用禁用色 @default false |
-| duration | `number` | 否 | 动画时长（ms） @default 300 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| percentage | `number` | 否 | 0 | 当前进度值（相对 max） |
+| max | `number` | 否 | 100 | 最大值 |
+| size | `string` | 否 | '160rpx' | 圆环直径 |
+| strokeWidth | `string` | 否 | '12rpx' | 环宽 |
+| trackColor | `string` | 否 | 'var(--see-fill-color-light, #f2f3f5)' | 轨道颜色 |
+| activeColor | `string` | 否 | - | 进度颜色（覆盖 status） |
+| status | `'normal' \| 'success' \| 'warning' \| 'error'` | 否 | 'normal' | 状态色 |
+| showText | `boolean` | 否 | true | 是否显示中心文字 |
+| format | `(percentage: number) => string` | 否 | - | 文案格式化 |
+| clockwise | `boolean` | 否 | true | 是否顺时针 |
+| inactive | `boolean` | 否 | false | 是否使用禁用色 |
+| duration | `number` | 否 | 300 | 动画时长（ms） |
 
 **Events**
 
@@ -1906,21 +1906,21 @@ show()
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| time | `number` | 否 |  |
-| format | `string` | 否 |  |
-| autoStart | `boolean` | 否 |  |
-| millisecond | `boolean` | 否 |  |
-| interval | `number` | 否 |  |
-| serverTime | `number` | 否 |  |
-| endTime | `number` | 否 |  |
-| separator | `string` | 否 |  |
-| showDays | `boolean` | 否 |  |
-| zeroPad | `boolean` | 否 |  |
-| textColor | `string` | 否 |  |
-| fontSize | `string` | 否 |  |
-| block | `boolean` | 否 |  |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| time | `number` | 否 | - |  |
+| format | `string` | 否 | - |  |
+| autoStart | `boolean` | 否 | - |  |
+| millisecond | `boolean` | 否 | - |  |
+| interval | `number` | 否 | - |  |
+| serverTime | `number` | 否 | - |  |
+| endTime | `number` | 否 | - |  |
+| separator | `string` | 否 | - |  |
+| showDays | `boolean` | 否 | - |  |
+| zeroPad | `boolean` | 否 | - |  |
+| textColor | `string` | 否 | - |  |
+| fontSize | `string` | 否 | - |  |
+| block | `boolean` | 否 | - |  |
 
 **Events**
 
@@ -1950,22 +1950,22 @@ show()
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| startVal | `number` | 否 |  |
-| endVal | `number` | 否 |  |
-| duration | `number` | 否 |  |
-| autoplay | `boolean` | 否 |  |
-| decimals | `number` | 否 |  |
-| decimal | `string` | 否 |  |
-| separator | `string` | 否 |  |
-| prefix | `string` | 否 |  |
-| suffix | `string` | 否 |  |
-| useEasing | `boolean` | 否 |  |
-| easingFn | `(t: number, b: number, c: number, d: number) => number` | 否 |  |
-| color | `string` | 否 |  |
-| fontSize | `string` | 否 |  |
-| fontWeight | `string \| number` | 否 |  |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| startVal | `number` | 否 | - |  |
+| endVal | `number` | 否 | - |  |
+| duration | `number` | 否 | - |  |
+| autoplay | `boolean` | 否 | - |  |
+| decimals | `number` | 否 | - |  |
+| decimal | `string` | 否 | - |  |
+| separator | `string` | 否 | - |  |
+| prefix | `string` | 否 | - |  |
+| suffix | `string` | 否 | - |  |
+| useEasing | `boolean` | 否 | - |  |
+| easingFn | `(t: number, b: number, c: number, d: number) => number` | 否 | - |  |
+| color | `string` | 否 | - |  |
+| fontSize | `string` | 否 | - |  |
+| fontWeight | `string \| number` | 否 | - |  |
 
 **Events**
 
@@ -1994,22 +1994,22 @@ show()
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| percentage | `number` | 否 |  |
-| max | `number` | 否 |  |
-| strokeWidth | `string` | 否 |  |
-| trackColor | `string` | 否 |  |
-| activeColor | `string \| string[]` | 否 |  |
-| status | `'normal' \| 'success' \| 'warning' \| 'error'` | 否 |  |
-| striped | `boolean` | 否 |  |
-| animated | `boolean` | 否 |  |
-| showText | `boolean` | 否 |  |
-| textInside | `boolean` | 否 |  |
-| format | `(percentage: number) => string` | 否 |  |
-| round | `boolean` | 否 |  |
-| inactive | `boolean` | 否 |  |
-| duration | `number` | 否 |  |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| percentage | `number` | 否 | - |  |
+| max | `number` | 否 | - |  |
+| strokeWidth | `string` | 否 | - |  |
+| trackColor | `string` | 否 | - |  |
+| activeColor | `string \| string[]` | 否 | - |  |
+| status | `'normal' \| 'success' \| 'warning' \| 'error'` | 否 | - |  |
+| striped | `boolean` | 否 | - |  |
+| animated | `boolean` | 否 | - |  |
+| showText | `boolean` | 否 | - |  |
+| textInside | `boolean` | 否 | - |  |
+| format | `(percentage: number) => string` | 否 | - |  |
+| round | `boolean` | 否 | - |  |
+| inactive | `boolean` | 否 | - |  |
+| duration | `number` | 否 | - |  |
 
 **Events**
 
@@ -2036,25 +2036,25 @@ show()
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| list | `T[]` | 否 | 数据列表 |
-| keyField | `string` | 否 | 唯一标识字段名 |
-| loading | `boolean` | 否 | 是否加载中 |
-| finished | `boolean` | 否 | 是否全部加载完成 |
-| error | `boolean` | 否 | 是否加载出错 |
-| emptyText | `string` | 否 | 空状态文字 |
-| errorText | `string` | 否 | 错误状态文字 |
-| loadingText | `string` | 否 | 加载中文字 |
-| finishedText | `string` | 否 | 加载完成文字 |
-| immediateCheck | `boolean` | 否 | 是否立即检查加载更多（当内容不足一屏时自动触发 loadMore） |
-| offset | `number` | 否 | 触发加载更多的距离阈值（px） |
-| direction | `'vertical' \| 'horizontal'` | 否 | 列表方向 |
-| border | `boolean` | 否 | 是否显示边框 |
-| divided | `boolean` | 否 | 是否显示分割线 |
-| itemGap | `string` | 否 | 列表项间距 |
-| padding | `string` | 否 | 内边距 |
-| groupBy | `string \| ((item: T, index: number) => string)` | 否 | 分组字段名或函数 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| list | `T[]` | 否 | - | 数据列表 |
+| keyField | `string` | 否 | - | 唯一标识字段名 |
+| loading | `boolean` | 否 | - | 是否加载中 |
+| finished | `boolean` | 否 | - | 是否全部加载完成 |
+| error | `boolean` | 否 | - | 是否加载出错 |
+| emptyText | `string` | 否 | - | 空状态文字 |
+| errorText | `string` | 否 | - | 错误状态文字 |
+| loadingText | `string` | 否 | - | 加载中文字 |
+| finishedText | `string` | 否 | - | 加载完成文字 |
+| immediateCheck | `boolean` | 否 | - | 是否立即检查加载更多（当内容不足一屏时自动触发 loadMore） |
+| offset | `number` | 否 | - | 触发加载更多的距离阈值（px） |
+| direction | `'vertical' \| 'horizontal'` | 否 | - | 列表方向 |
+| border | `boolean` | 否 | - | 是否显示边框 |
+| divided | `boolean` | 否 | - | 是否显示分割线 |
+| itemGap | `string` | 否 | - | 列表项间距 |
+| padding | `string` | 否 | - | 内边距 |
+| groupBy | `string \| ((item: T, index: number) => string)` | 否 | - | 分组字段名或函数 |
 
 **Events**
 
@@ -2091,39 +2091,39 @@ show()
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | `T[]` | 否 | 表格数据 |
-| columns | `SeeTableColumn<T>[]` | 否 | 列配置 |
-| rowKey | `string \| ((row: T, index: number) => string \| number)` | 否 | 行唯一标识字段名或函数 |
-| loading | `boolean` | 否 | 是否加载中 |
-| error | `boolean` | 否 | 是否加载出错 |
-| emptyText | `string` | 否 | 空状态文字 |
-| border | `boolean` | 否 | 是否显示边框 |
-| stripe | `boolean` | 否 | 是否显示斑马纹 |
-| size | `'small' \| 'medium' \| 'large'` | 否 | 表格尺寸 |
-| height | `string \| number` | 否 | 表格固定高度（启用纵向滚动） |
-| maxHeight | `string \| number` | 否 | 表格最大高度（启用纵向滚动） |
-| showHeader | `boolean` | 否 | 是否显示表头 |
-| stickyHeader | `boolean` | 否 | 吸顶表头（Phase 4） |
-| selectable | `boolean` | 否 | 是否可选择行（Phase 4） |
-| selectedKeys | `Array<string \| number>` | 否 | 选中行的 key 列表（Phase 4） |
-| defaultSelectedKeys | `Array<string \| number>` | 否 | 默认选中行的 key 列表（Phase 4） |
-| sortable | `boolean` | 否 | 是否可排序（Phase 4） |
-| sortKey | `string` | 否 | 排序字段（Phase 4） |
-| sortOrder | `'asc' \| 'desc' \| ''` | 否 | 排序方向（Phase 4） |
-| expandable | `boolean` | 否 | 是否可展开行（Phase 4） |
-| expandedKeys | `Array<string \| number>` | 否 | 展开行的 key 列表（Phase 4） |
-| tree | `boolean` | 否 | 是否为树形数据（Phase 4） |
-| childrenField | `string` | 否 | 子节点字段名（Phase 4） |
-| indent | `number` | 否 | 树形缩进量（Phase 4） |
-| defaultExpandAll | `boolean` | 否 | 是否默认展开所有（Phase 4） |
-| pagination | `false \| SeeTablePagination` | 否 | 分页配置（Phase 4） |
-| virtual | `boolean` | 否 | 是否开启虚拟行（Phase 5） |
-| virtualX | `boolean` | 否 | 是否开启虚拟列（Phase 5） |
-| rowHeight | `number` | 否 | 行高，虚拟滚动时必填（Phase 5） |
-| estimatedRowHeight | `number` | 否 | 预估行高，动态高度虚拟滚动使用（Phase 5） |
-| buffer | `number` | 否 | 虚拟滚动缓冲行数（Phase 5） |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| data | `T[]` | 否 | - | 表格数据 |
+| columns | `SeeTableColumn<T>[]` | 否 | - | 列配置 |
+| rowKey | `string \| ((row: T, index: number) => string \| number)` | 否 | - | 行唯一标识字段名或函数 |
+| loading | `boolean` | 否 | - | 是否加载中 |
+| error | `boolean` | 否 | - | 是否加载出错 |
+| emptyText | `string` | 否 | - | 空状态文字 |
+| border | `boolean` | 否 | - | 是否显示边框 |
+| stripe | `boolean` | 否 | - | 是否显示斑马纹 |
+| size | `'small' \| 'medium' \| 'large'` | 否 | - | 表格尺寸 |
+| height | `string \| number` | 否 | - | 表格固定高度（启用纵向滚动） |
+| maxHeight | `string \| number` | 否 | - | 表格最大高度（启用纵向滚动） |
+| showHeader | `boolean` | 否 | - | 是否显示表头 |
+| stickyHeader | `boolean` | 否 | - | 吸顶表头（Phase 4） |
+| selectable | `boolean` | 否 | - | 是否可选择行（Phase 4） |
+| selectedKeys | `Array<string \| number>` | 否 | - | 选中行的 key 列表（Phase 4） |
+| defaultSelectedKeys | `Array<string \| number>` | 否 | - | 默认选中行的 key 列表（Phase 4） |
+| sortable | `boolean` | 否 | - | 是否可排序（Phase 4） |
+| sortKey | `string` | 否 | - | 排序字段（Phase 4） |
+| sortOrder | `'asc' \| 'desc' \| ''` | 否 | - | 排序方向（Phase 4） |
+| expandable | `boolean` | 否 | - | 是否可展开行（Phase 4） |
+| expandedKeys | `Array<string \| number>` | 否 | - | 展开行的 key 列表（Phase 4） |
+| tree | `boolean` | 否 | - | 是否为树形数据（Phase 4） |
+| childrenField | `string` | 否 | - | 子节点字段名（Phase 4） |
+| indent | `number` | 否 | - | 树形缩进量（Phase 4） |
+| defaultExpandAll | `boolean` | 否 | - | 是否默认展开所有（Phase 4） |
+| pagination | `false \| SeeTablePagination` | 否 | - | 分页配置（Phase 4） |
+| virtual | `boolean` | 否 | - | 是否开启虚拟行（Phase 5） |
+| virtualX | `boolean` | 否 | - | 是否开启虚拟列（Phase 5） |
+| rowHeight | `number` | 否 | - | 行高，虚拟滚动时必填（Phase 5） |
+| estimatedRowHeight | `number` | 否 | - | 预估行高，动态高度虚拟滚动使用（Phase 5） |
+| buffer | `number` | 否 | - | 虚拟滚动缓冲行数（Phase 5） |
 
 **Events**
 
@@ -2165,22 +2165,22 @@ show()
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| list | `T[]` | 否 | 数据列表 |
-| itemHeight | `number` | 是 | 列表项高度（px），固定高度模式必填 |
-| height | `number \| string` | 否 | 可视区域高度（px 或 CSS 值），默认 '100%' |
-| keyField | `string` | 否 | 唯一标识字段名 |
-| buffer | `number` | 否 | 上下缓冲项目数，默认 5 |
-| scrollTop | `number` | 否 | 初始滚动偏移量（px） |
-| scrollIntoIndex | `number` | 否 | 跳转到指定索引 |
-| horizontal | `boolean` | 否 | 是否横向滚动 |
-| itemGap | `number` | 否 | 列表项间距（px） |
-| estimatedItemHeight | `number` | 否 | 预估列表项高度（px），动态高度模式使用 |
-| dynamic | `boolean` | 否 | 是否启用动态高度，默认 false |
-| lowerThreshold | `number` | 否 | 触发加载更多的距离阈值（px） |
-| upperThreshold | `number` | 否 | 触发加载更少的距离阈值（px） |
-| showScrollbar | `boolean` | 否 | 是否显示滚动条 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| list | `T[]` | 否 | - | 数据列表 |
+| itemHeight | `number` | 是 | - | 列表项高度（px），固定高度模式必填 |
+| height | `number \| string` | 否 | - | 可视区域高度（px 或 CSS 值），默认 '100%' |
+| keyField | `string` | 否 | - | 唯一标识字段名 |
+| buffer | `number` | 否 | - | 上下缓冲项目数，默认 5 |
+| scrollTop | `number` | 否 | - | 初始滚动偏移量（px） |
+| scrollIntoIndex | `number` | 否 | - | 跳转到指定索引 |
+| horizontal | `boolean` | 否 | - | 是否横向滚动 |
+| itemGap | `number` | 否 | - | 列表项间距（px） |
+| estimatedItemHeight | `number` | 否 | - | 预估列表项高度（px），动态高度模式使用 |
+| dynamic | `boolean` | 否 | - | 是否启用动态高度，默认 false |
+| lowerThreshold | `number` | 否 | - | 触发加载更多的距离阈值（px） |
+| upperThreshold | `number` | 否 | - | 触发加载更少的距离阈值（px） |
+| showScrollbar | `boolean` | 否 | - | 是否显示滚动条 |
 
 **Events**
 
@@ -2220,20 +2220,20 @@ show()
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| show | `boolean` | 否 | 是否显示（v-model） @default false |
-| title | `string` | 否 | 标题 @default '' |
-| description | `string` | 否 | 描述文字 @default '' |
-| actions | `ActionSheetAction[]` | 否 | 选项列表 @default [] |
-| cancelText | `string` | 否 | 取消按钮文字 @default '取消' |
-| isShowCancelBtn | `boolean` | 否 | 是否显示取消按钮 @default true |
-| zIndex | `number` | 否 | z-index @default 1001 |
-| duration | `number` | 否 | 动画时长 @default 300 |
-| isCloseOnClickOverlay | `boolean` | 否 | 点击遮罩是否关闭 @default true |
-| isRound | `boolean` | 否 | 是否圆角 @default true |
-| isSafeArea | `boolean` | 否 | 是否适配安全区 @default true |
-| beforeClose | `(() => boolean \| Promise<boolean>) \| null` | 否 | 关闭前钩子 @default null |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| show | `boolean` | 否 | false | 是否显示（v-model） |
+| title | `string` | 否 | '' | 标题 |
+| description | `string` | 否 | '' | 描述文字 |
+| actions | `ActionSheetAction[]` | 否 | [] | 选项列表 |
+| cancelText | `string` | 否 | '取消' | 取消按钮文字 |
+| isShowCancelBtn | `boolean` | 否 | true | 是否显示取消按钮 |
+| zIndex | `number` | 否 | 1001 | z-index |
+| duration | `number` | 否 | 300 | 动画时长 |
+| isCloseOnClickOverlay | `boolean` | 否 | true | 点击遮罩是否关闭 |
+| isRound | `boolean` | 否 | true | 是否圆角 |
+| isSafeArea | `boolean` | 否 | true | 是否适配安全区 |
+| beforeClose | `(() => boolean \| Promise<boolean>) \| null` | 否 | null | 关闭前钩子 |
 
 **Slots**: `header`, `default`, `action`
 
@@ -2254,21 +2254,21 @@ show()
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| type | `'success' \| 'error' \| 'warning' \| 'info'` | 否 | 提示类型 @default 'info' |
-| title | `string` | 否 | 标题 @default '' |
-| content | `string` | 否 | 内容文字 @default '' |
-| effect | `'light' \| 'dark' \| 'border'` | 否 | 显示效果 @default 'light' |
-| isClosable | `boolean` | 否 | 是否可关闭 @default false |
-| isShowIcon | `boolean` | 否 | 是否显示图标 @default true |
-| icon | `string` | 否 | 自定义图标（覆盖类型图标） @default '' |
-| isCollapsible | `boolean` | 否 | 是否可折叠（长内容时） @default false |
-| isCollapsed | `boolean` | 否 | 默认是否折叠 @default false |
-| actionText | `string` | 否 | 操作文字 @default '' |
-| isCenter | `boolean` | 否 | 文字是否居中 @default false |
-| isShow | `boolean` | 否 | 是否显示（v-model） @default true |
-| isAnimated | `boolean` | 否 | 是否启用动画 @default true |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| type | `'success' \| 'error' \| 'warning' \| 'info'` | 否 | 'info' | 提示类型 |
+| title | `string` | 否 | '' | 标题 |
+| content | `string` | 否 | '' | 内容文字 |
+| effect | `'light' \| 'dark' \| 'border'` | 否 | 'light' | 显示效果 |
+| isClosable | `boolean` | 否 | false | 是否可关闭 |
+| isShowIcon | `boolean` | 否 | true | 是否显示图标 |
+| icon | `string` | 否 | '' | 自定义图标（覆盖类型图标） |
+| isCollapsible | `boolean` | 否 | false | 是否可折叠（长内容时） |
+| isCollapsed | `boolean` | 否 | false | 默认是否折叠 |
+| actionText | `string` | 否 | '' | 操作文字 |
+| isCenter | `boolean` | 否 | false | 文字是否居中 |
+| isShow | `boolean` | 否 | true | 是否显示（v-model） |
+| isAnimated | `boolean` | 否 | true | 是否启用动画 |
 
 **Slots**: `icon`, `default`, `title`
 
@@ -2291,11 +2291,11 @@ show()
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `(string \| number)[]` | 否 | 当前展开项 name 数组（v-model） @default [] |
-| isAccordion | `boolean` | 否 | 是否手风琴模式 @default false |
-| isShowBorder | `boolean` | 否 | 是否显示边框 @default true |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `(string \| number)[]` | 否 | [] | 当前展开项 name 数组（v-model） |
+| isAccordion | `boolean` | 否 | false | 是否手风琴模式 |
+| isShowBorder | `boolean` | 否 | true | 是否显示边框 |
 
 **Slots**: `default`
 
@@ -2321,14 +2321,14 @@ show()
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| text | `string` | 否 | 要复制的文字 @default '' |
-| isShowToast | `boolean` | 否 | 复制成功后是否显示 Toast @default true |
-| toastMessage | `string` | 否 | 成功提示文字 @default '复制成功' |
-| toastDuration | `number` | 否 | Toast 显示时长 @default 1500 |
-| isDisabled | `boolean` | 否 | 是否禁用复制 @default false |
-| isHighlight | `boolean` | 否 | 点击时是否高亮文字 @default false |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| text | `string` | 否 | '' | 要复制的文字 |
+| isShowToast | `boolean` | 否 | true | 复制成功后是否显示 Toast |
+| toastMessage | `string` | 否 | '复制成功' | 成功提示文字 |
+| toastDuration | `number` | 否 | 1500 | Toast 显示时长 |
+| isDisabled | `boolean` | 否 | false | 是否禁用复制 |
+| isHighlight | `boolean` | 否 | false | 点击时是否高亮文字 |
 
 **Slots**: `default`
 
@@ -2352,25 +2352,25 @@ show()
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| show | `boolean` | 否 | 是否显示（v-model） @default false |
-| title | `string` | 否 | 标题 @default '' |
-| content | `string` | 否 | 内容文字 @default '' |
-| isShowHeader | `boolean` | 否 | 是否显示标题栏 @default true |
-| isShowFooter | `boolean` | 否 | 是否显示底部按钮区 @default true |
-| confirmText | `string` | 否 | 确认按钮文字 @default '确认' |
-| cancelText | `string` | 否 | 取消按钮文字 @default '取消' |
-| isShowCancelBtn | `boolean` | 否 | 是否显示取消按钮 @default true |
-| confirmType | `'primary' \| 'danger' \| 'warning'` | 否 | 确认按钮类型 @default 'primary' |
-| isConfirmLoading | `boolean` | 否 | 确认按钮是否加载中 @default false |
-| isConfirmDisabled | `boolean` | 否 | 确认按钮是否禁用 @default false |
-| width | `string` | 否 | 模态框宽度 @default '600rpx' |
-| zIndex | `number` | 否 | z-index @default 1001 |
-| duration | `number` | 否 | 动画时长(ms) @default 300 |
-| isCloseOnClickOverlay | `boolean` | 否 | 点击遮罩是否关闭 @default false |
-| isLockScroll | `boolean` | 否 | 是否锁定背景滚动 @default true |
-| beforeClose | `((action: 'confirm' \| 'cancel') => boolean \| Promise<boolean>) \| null` | 否 | 关闭前钩子，接收触发来源 action 参数 @default null |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| show | `boolean` | 否 | false | 是否显示（v-model） |
+| title | `string` | 否 | '' | 标题 |
+| content | `string` | 否 | '' | 内容文字 |
+| isShowHeader | `boolean` | 否 | true | 是否显示标题栏 |
+| isShowFooter | `boolean` | 否 | true | 是否显示底部按钮区 |
+| confirmText | `string` | 否 | '确认' | 确认按钮文字 |
+| cancelText | `string` | 否 | '取消' | 取消按钮文字 |
+| isShowCancelBtn | `boolean` | 否 | true | 是否显示取消按钮 |
+| confirmType | `'primary' \| 'danger' \| 'warning'` | 否 | 'primary' | 确认按钮类型 |
+| isConfirmLoading | `boolean` | 否 | false | 确认按钮是否加载中 |
+| isConfirmDisabled | `boolean` | 否 | false | 确认按钮是否禁用 |
+| width | `string` | 否 | '600rpx' | 模态框宽度 |
+| zIndex | `number` | 否 | 1001 | z-index |
+| duration | `number` | 否 | 300 | 动画时长(ms) |
+| isCloseOnClickOverlay | `boolean` | 否 | false | 点击遮罩是否关闭 |
+| isLockScroll | `boolean` | 否 | true | 是否锁定背景滚动 |
+| beforeClose | `((action: 'confirm' \| 'cancel') => boolean \| Promise<boolean>) \| null` | 否 | null | 关闭前钩子，接收触发来源 action 参数 |
 
 **Slots**: `header`, `default`, `footer`
 
@@ -2392,22 +2392,22 @@ if (res.confirm) { /* 用户点击了确认 */ }
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| text | `string` | 否 | 通知文字 @default '' |
-| type | `'info' \| 'warning' \| 'error'` | 否 | 通知类型 @default 'info' |
-| speed | `number` | 否 | 滚动速度(px/s) @default 50 |
-| isScrollable | `boolean` | 否 | 是否可滚动（false 则文字不滚动） @default true |
-| delay | `number` | 否 | 滚动开始前停顿(ms) @default 1000 |
-| isClosable | `boolean` | 否 | 是否可关闭 @default false |
-| isShowIcon | `boolean` | 否 | 是否显示左侧图标 @default true |
-| icon | `string` | 否 | 自定义图标（留空时按 type 显示内置图标） @default '' |
-| rightIcon | `string` | 否 | 右侧图标 @default '' |
-| isShow | `boolean` | 否 | 是否显示（v-model） @default true |
-| isPauseOnTouch | `boolean` | 否 | 触摸时是否暂停滚动 @default true |
-| vertical | `boolean` | 否 | 是否垂直滚动（多条消息轮播） @default false |
-| messages | `string[]` | 否 | 多条消息（vertical=true 时） @default [] |
-| verticalInterval | `number` | 否 | 垂直轮播间隔(ms) @default 3000 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| text | `string` | 否 | '' | 通知文字 |
+| type | `'info' \| 'warning' \| 'error'` | 否 | 'info' | 通知类型 |
+| speed | `number` | 否 | 50 | 滚动速度(px/s) |
+| isScrollable | `boolean` | 否 | true | 是否可滚动（false 则文字不滚动） |
+| delay | `number` | 否 | 1000 | 滚动开始前停顿(ms) |
+| isClosable | `boolean` | 否 | false | 是否可关闭 |
+| isShowIcon | `boolean` | 否 | true | 是否显示左侧图标 |
+| icon | `string` | 否 | '' | 自定义图标（留空时按 type 显示内置图标） |
+| rightIcon | `string` | 否 | '' | 右侧图标 |
+| isShow | `boolean` | 否 | true | 是否显示（v-model） |
+| isPauseOnTouch | `boolean` | 否 | true | 触摸时是否暂停滚动 |
+| vertical | `boolean` | 否 | false | 是否垂直滚动（多条消息轮播） |
+| messages | `string[]` | 否 | [] | 多条消息（vertical=true 时） |
+| verticalInterval | `number` | 否 | 3000 | 垂直轮播间隔(ms) |
 
 **Slots**: `left-icon`, `default`, `right-icon`
 
@@ -2427,18 +2427,18 @@ if (res.confirm) { /* 用户点击了确认 */ }
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| show | `boolean` | 否 | 是否显示 @default false |
-| message | `string` | 否 | 通知文字 @default '' |
-| type | `'success' \| 'error' \| 'warning' \| 'info'` | 否 | 通知类型 @default 'info' |
-| duration | `number` | 否 | 显示时长(ms) @default 3000 |
-| icon | `string` | 否 | 自定义图标 @default '' |
-| color | `string` | 否 | 自定义文字色 @default '' |
-| background | `string` | 否 | 自定义背景色 @default '' |
-| isClosable | `boolean` | 否 | 是否可手动关闭 @default false |
-| zIndex | `number` | 否 | z-index @default 2000 |
-| isSafeArea | `boolean` | 否 | 是否适配安全区 @default true |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| show | `boolean` | 否 | false | 是否显示 |
+| message | `string` | 否 | '' | 通知文字 |
+| type | `'success' \| 'error' \| 'warning' \| 'info'` | 否 | 'info' | 通知类型 |
+| duration | `number` | 否 | 3000 | 显示时长(ms) |
+| icon | `string` | 否 | '' | 自定义图标 |
+| color | `string` | 否 | '' | 自定义文字色 |
+| background | `string` | 否 | '' | 自定义背景色 |
+| isClosable | `boolean` | 否 | false | 是否可手动关闭 |
+| zIndex | `number` | 否 | 2000 | z-index |
+| isSafeArea | `boolean` | 否 | true | 是否适配安全区 |
 
 **Slots**: `icon`
 
@@ -2461,23 +2461,23 @@ notify.show({ message: '自定义通知', type: 'warning', isClosable: true })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| show | `boolean` | 否 | 是否显示（v-model） @default false |
-| position | `\| 'top'` | 否 | 弹出位置 @default 'bottom' |
-| trigger | `'click' \| 'hover' \| 'manual'` | 否 | 触发方式 @default 'click' |
-| title | `string` | 否 | 标题 @default '' |
-| width | `string` | 否 | 弹出宽度 @default 'auto' |
-| maxWidth | `string` | 否 | 最大宽度 @default '500rpx' |
-| offset | `number` | 否 | 偏移距离(rpx) @default 12 |
-| zIndex | `number` | 否 | z-index @default 2000 |
-| isShowArrow | `boolean` | 否 | 是否显示箭头 @default true |
-| isShowCloseBtn | `boolean` | 否 | 是否显示关闭按钮 @default false |
-| isCloseOnClickOutside | `boolean` | 否 | 点击外部是否关闭 @default true |
-| isCloseOnClickContent | `boolean` | 否 | 点击内容是否关闭 @default false |
-| isDisabled | `boolean` | 否 | 是否禁用 @default false |
-| isAnimated | `boolean` | 否 | 是否启用动画 @default true |
-| duration | `number` | 否 | 动画时长(ms) @default 250 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| show | `boolean` | 否 | false | 是否显示（v-model） |
+| position | `\| 'top'` | 否 | 'bottom' | 弹出位置 |
+| trigger | `'click' \| 'hover' \| 'manual'` | 否 | 'click' | 触发方式 |
+| title | `string` | 否 | '' | 标题 |
+| width | `string` | 否 | 'auto' | 弹出宽度 |
+| maxWidth | `string` | 否 | '500rpx' | 最大宽度 |
+| offset | `number` | 否 | 12 | 偏移距离(rpx) |
+| zIndex | `number` | 否 | 2000 | z-index |
+| isShowArrow | `boolean` | 否 | true | 是否显示箭头 |
+| isShowCloseBtn | `boolean` | 否 | false | 是否显示关闭按钮 |
+| isCloseOnClickOutside | `boolean` | 否 | true | 点击外部是否关闭 |
+| isCloseOnClickContent | `boolean` | 否 | false | 点击内容是否关闭 |
+| isDisabled | `boolean` | 否 | false | 是否禁用 |
+| isAnimated | `boolean` | 否 | true | 是否启用动画 |
+| duration | `number` | 否 | 250 | 动画时长(ms) |
 
 **Slots**: `default`, `title`, `content`, `footer`
 
@@ -2505,27 +2505,27 @@ notify.show({ message: '自定义通知', type: 'warning', isClosable: true })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| show | `boolean` | 否 | 是否显示弹出层（v-model） @default false |
-| position | `'top' \| 'bottom' \| 'left' \| 'right' \| 'center'` | 否 | 弹出位置 @default 'bottom' |
-| zIndex | `number` | 否 | z-index @default 1000 |
-| duration | `number` | 否 | 动画时长(ms) @default 300 |
-| isOverlay | `boolean` | 否 | 是否显示遮罩 @default true |
-| overlayBackground | `string` | 否 | 遮罩背景色 @default 'var(--see-overlay-bg)' |
-| overlayOpacity | `number` | 否 | 遮罩透明度 @default 1 |
-| isCloseOnClickOverlay | `boolean` | 否 | 点击遮罩是否关闭 @default true |
-| isLockScroll | `boolean` | 否 | 是否锁定背景滚动 @default true |
-| isShowCloseBtn | `boolean` | 否 | 是否显示关闭按钮 @default false |
-| closeBtnPosition | `string` | 否 | 关闭按钮位置 @default 'top-right' |
-| isRound | `boolean` | 否 | 是否圆角（top/bottom 弹出时） @default true |
-| borderRadius | `string` | 否 | 自定义圆角值 @default '32rpx 32rpx 0 0' |
-| isSafeArea | `boolean` | 否 | 是否适配安全区 @default true |
-| isShowHeader | `boolean` | 否 | 是否显示标题栏 @default false |
-| title | `string` | 否 | 标题文字 @default '' |
-| transitionName | `string` | 否 | 过渡动画名称 @default 'see-popup' |
-| isCloseOnPressBack | `boolean` | 否 | 是否响应返回键（App/H5） @default true |
-| beforeClose | `(() => boolean \| Promise<boolean>) \| null` | 否 | 关闭前钩子，返回 false 可阻止关闭 @default null |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| show | `boolean` | 否 | false | 是否显示弹出层（v-model） |
+| position | `'top' \| 'bottom' \| 'left' \| 'right' \| 'center'` | 否 | 'bottom' | 弹出位置 |
+| zIndex | `number` | 否 | 1000 | z-index |
+| duration | `number` | 否 | 300 | 动画时长(ms) |
+| isOverlay | `boolean` | 否 | true | 是否显示遮罩 |
+| overlayBackground | `string` | 否 | 'var(--see-overlay-bg)' | 遮罩背景色 |
+| overlayOpacity | `number` | 否 | 1 | 遮罩透明度 |
+| isCloseOnClickOverlay | `boolean` | 否 | true | 点击遮罩是否关闭 |
+| isLockScroll | `boolean` | 否 | true | 是否锁定背景滚动 |
+| isShowCloseBtn | `boolean` | 否 | false | 是否显示关闭按钮 |
+| closeBtnPosition | `string` | 否 | 'top-right' | 关闭按钮位置 |
+| isRound | `boolean` | 否 | true | 是否圆角（top/bottom 弹出时） |
+| borderRadius | `string` | 否 | '32rpx 32rpx 0 0' | 自定义圆角值 |
+| isSafeArea | `boolean` | 否 | true | 是否适配安全区 |
+| isShowHeader | `boolean` | 否 | false | 是否显示标题栏 |
+| title | `string` | 否 | '' | 标题文字 |
+| transitionName | `string` | 否 | 'see-popup' | 过渡动画名称 |
+| isCloseOnPressBack | `boolean` | 否 | true | 是否响应返回键（App/H5） |
+| beforeClose | `(() => boolean \| Promise<boolean>) \| null` | 否 | null | 关闭前钩子，返回 false 可阻止关闭 |
 
 **Slots**: `header`, `close-btn`, `default`
 
@@ -2549,19 +2549,19 @@ notify.show({ message: '自定义通知', type: 'warning', isClosable: true })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| refreshing | `boolean` | 否 | 是否处于刷新中（支持 v-model:refreshing） @default false |
-| isDisabled | `boolean` | 否 | 是否禁用下拉刷新 @default false |
-| pullingText | `string` | 否 | 下拉过程提示文案 @default '下拉即可刷新' |
-| loosingText | `string` | 否 | 释放即可刷新文案 @default '释放即可刷新' |
-| loadingText | `string` | 否 | 加载中文案 @default '加载中...' |
-| successText | `string` | 否 | 刷新成功文案（空则跳过成功态） @default '' |
-| successDuration | `number` | 否 | 成功提示展示时长（ms） @default 500 |
-| pullDistance | `number` | 否 | 触发刷新的下拉距离（px） @default 50 |
-| headHeight | `number` | 否 | 头部内容区高度（px） @default 50 |
-| damping | `number` | 否 | 下拉阻尼系数（0-1，越小越难拉） @default 0.5 |
-| scrollTop | `number` | 否 | 外部滚动位置（px）。大于 0 时禁止下拉；不传则 H5 读窗口滚动，小程序默认视为顶部 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| refreshing | `boolean` | 否 | false | 是否处于刷新中（支持 v-model:refreshing） |
+| isDisabled | `boolean` | 否 | false | 是否禁用下拉刷新 |
+| pullingText | `string` | 否 | '下拉即可刷新' | 下拉过程提示文案 |
+| loosingText | `string` | 否 | '释放即可刷新' | 释放即可刷新文案 |
+| loadingText | `string` | 否 | '加载中...' | 加载中文案 |
+| successText | `string` | 否 | '' | 刷新成功文案（空则跳过成功态） |
+| successDuration | `number` | 否 | 500 | 成功提示展示时长（ms） |
+| pullDistance | `number` | 否 | 50 | 触发刷新的下拉距离（px） |
+| headHeight | `number` | 否 | 50 | 头部内容区高度（px） |
+| damping | `number` | 否 | 0.5 | 下拉阻尼系数（0-1，越小越难拉） |
+| scrollTop | `number` | 否 | - | 外部滚动位置（px）。大于 0 时禁止下拉；不传则 H5 读窗口滚动，小程序默认视为顶部 |
 
 **Slots**: `pulling`, `loosing`, `loading`, `success`, `default`
 
@@ -2590,20 +2590,20 @@ notify.show({ message: '自定义通知', type: 'warning', isClosable: true })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| show | `boolean` | 否 | 是否显示（v-model:show） @default false |
-| title | `string` | 否 | 标题 @default '' |
-| description | `string` | 否 | 描述 @default '' |
-| options | `ShareSheetOption[] \| ShareSheetOption[][]` | 否 | 选项；支持一维或二维（多行） @default [] |
-| cancelText | `string` | 否 | 取消按钮文字 @default '取消' |
-| isShowCancelBtn | `boolean` | 否 | 是否显示取消按钮 @default true |
-| columnNum | `number` | 否 | 每行显示个数（仅一维 options 时生效） @default 4 |
-| zIndex | `number` | 否 | z-index @default 1001 |
-| duration | `number` | 否 | 动画时长 @default 300 |
-| isCloseOnClickOverlay | `boolean` | 否 | 点击遮罩是否关闭 @default true |
-| isRound | `boolean` | 否 | 是否圆角 @default true |
-| isSafeArea | `boolean` | 否 | 是否适配安全区 @default true |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| show | `boolean` | 否 | false | 是否显示（v-model:show） |
+| title | `string` | 否 | '' | 标题 |
+| description | `string` | 否 | '' | 描述 |
+| options | `ShareSheetOption[] \| ShareSheetOption[][]` | 否 | [] | 选项；支持一维或二维（多行） |
+| cancelText | `string` | 否 | '取消' | 取消按钮文字 |
+| isShowCancelBtn | `boolean` | 否 | true | 是否显示取消按钮 |
+| columnNum | `number` | 否 | 4 | 每行显示个数（仅一维 options 时生效） |
+| zIndex | `number` | 否 | 1001 | z-index |
+| duration | `number` | 否 | 300 | 动画时长 |
+| isCloseOnClickOverlay | `boolean` | 否 | true | 点击遮罩是否关闭 |
+| isRound | `boolean` | 否 | true | 是否圆角 |
+| isSafeArea | `boolean` | 否 | true | 是否适配安全区 |
 
 **示例**
 
@@ -2618,17 +2618,17 @@ notify.show({ message: '自定义通知', type: 'warning', isClosable: true })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| leftActions | `SwipeActionItem[]` | 否 | 左侧操作按钮 @default [] |
-| rightActions | `SwipeActionItem[]` | 否 | 右侧操作按钮 @default [] |
-| isDisabled | `boolean` | 否 | 是否禁用滑动 @default false |
-| threshold | `number` | 否 | 滑动阈值（占按钮宽度的比例） @default 0.3 |
-| swipeWidth | `number` | 否 | 滑动宽度（0=自动计算按钮总宽） @default 0 |
-| isCloseOnClick | `boolean` | 否 | 点击操作按钮后是否自动关闭 @default true |
-| isCloseOnTouchOutside | `boolean` | 否 | 触摸其他区域是否关闭 @default true |
-| name | `string \| number` | 否 | 标识符（用于 group 互斥） @default '' |
-| isAnimated | `boolean` | 否 | 是否启用回弹动画 @default true |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| leftActions | `SwipeActionItem[]` | 否 | [] | 左侧操作按钮 |
+| rightActions | `SwipeActionItem[]` | 否 | [] | 右侧操作按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用滑动 |
+| threshold | `number` | 否 | 0.3 | 滑动阈值（占按钮宽度的比例） |
+| swipeWidth | `number` | 否 | 0 | 滑动宽度（0=自动计算按钮总宽） |
+| isCloseOnClick | `boolean` | 否 | true | 点击操作按钮后是否自动关闭 |
+| isCloseOnTouchOutside | `boolean` | 否 | true | 触摸其他区域是否关闭 |
+| name | `string \| number` | 否 | '' | 标识符（用于 group 互斥） |
+| isAnimated | `boolean` | 否 | true | 是否启用回弹动画 |
 
 **Slots**: `default`
 
@@ -2653,17 +2653,17 @@ notify.show({ message: '自定义通知', type: 'warning', isClosable: true })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| show | `boolean` | 否 | 是否显示（v-model） @default false |
-| message | `string` | 否 | 提示文字 @default '' |
-| type | `'success' \| 'error' \| 'warning' \| 'info' \| 'loading' \| 'default'` | 否 | 提示类型 @default 'default' |
-| icon | `string` | 否 | 自定义图标名称 @default '' |
-| duration | `number` | 否 | 显示时长(ms)，0 表示不自动关闭 @default 2000 |
-| position | `'center' \| 'top' \| 'bottom'` | 否 | 显示位置 @default 'center' |
-| isOverlay | `boolean` | 否 | 是否显示遮罩 @default false |
-| zIndex | `number` | 否 | z-index @default 2000 |
-| isCloseOnClickOverlay | `boolean` | 否 | 点击遮罩是否关闭 @default false |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| show | `boolean` | 否 | false | 是否显示（v-model） |
+| message | `string` | 否 | '' | 提示文字 |
+| type | `'success' \| 'error' \| 'warning' \| 'info' \| 'loading' \| 'default'` | 否 | 'default' | 提示类型 |
+| icon | `string` | 否 | '' | 自定义图标名称 |
+| duration | `number` | 否 | 2000 | 显示时长(ms)，0 表示不自动关闭 |
+| position | `'center' \| 'top' \| 'bottom'` | 否 | 'center' | 显示位置 |
+| isOverlay | `boolean` | 否 | false | 是否显示遮罩 |
+| zIndex | `number` | 否 | 2000 | z-index |
+| isCloseOnClickOverlay | `boolean` | 否 | false | 点击遮罩是否关闭 |
 
 **Slots**: `icon`, `default`
 
@@ -2686,22 +2686,22 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| content | `string` | 否 | 提示文字 @default '' |
-| position | `\| 'top'` | 否 | 提示位置 @default 'top' |
-| trigger | `'hover' \| 'click' \| 'longpress' \| 'manual'` | 否 | 触发方式 @default 'longpress' |
-| show | `boolean` | 否 | 手动控制显示（trigger='manual' 时） @default false |
-| delay | `number` | 否 | 延迟显示时间(ms) @default 200 |
-| hideDelay | `number` | 否 | 延迟隐藏时间(ms) @default 200 |
-| maxWidth | `string` | 否 | 最大宽度 @default '400rpx' |
-| effect | `'dark' \| 'light'` | 否 | 显示效果 @default 'dark' |
-| offset | `number` | 否 | 偏移距离(rpx) @default 8 |
-| zIndex | `number` | 否 | z-index @default 2000 |
-| isDisabled | `boolean` | 否 | 是否禁用 @default false |
-| isShowArrow | `boolean` | 否 | 是否显示箭头 @default true |
-| isAnimated | `boolean` | 否 | 是否启用动画 @default true |
-| duration | `number` | 否 | 动画时长(ms) @default 200 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| content | `string` | 否 | '' | 提示文字 |
+| position | `\| 'top'` | 否 | 'top' | 提示位置 |
+| trigger | `'hover' \| 'click' \| 'longpress' \| 'manual'` | 否 | 'longpress' | 触发方式 |
+| show | `boolean` | 否 | false | 手动控制显示（trigger='manual' 时） |
+| delay | `number` | 否 | 200 | 延迟显示时间(ms) |
+| hideDelay | `number` | 否 | 200 | 延迟隐藏时间(ms) |
+| maxWidth | `string` | 否 | '400rpx' | 最大宽度 |
+| effect | `'dark' \| 'light'` | 否 | 'dark' | 显示效果 |
+| offset | `number` | 否 | 8 | 偏移距离(rpx) |
+| zIndex | `number` | 否 | 2000 | z-index |
+| isDisabled | `boolean` | 否 | false | 是否禁用 |
+| isShowArrow | `boolean` | 否 | true | 是否显示箭头 |
+| isAnimated | `boolean` | 否 | true | 是否启用动画 |
+| duration | `number` | 否 | 200 | 动画时长(ms) |
 
 **Slots**: `default`, `content`
 
@@ -2727,15 +2727,15 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| visibilityHeight | `number` | 否 | 显示阈值（px），滚动超过此值显示按钮 |
-| right | `number` | 否 | 距离右边的距离（px） |
-| bottom | `number` | 否 | 距离底部的距离（px） |
-| zIndex | `number` | 否 | 层级 |
-| duration | `number` | 否 | 滚动动画时长（ms） |
-| target | `string` | 否 | 指定滚动容器选择器 |
-| isCustom | `boolean` | 否 | 是否使用自定义插槽 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| visibilityHeight | `number` | 否 | - | 显示阈值（px），滚动超过此值显示按钮 |
+| right | `number` | 否 | - | 距离右边的距离（px） |
+| bottom | `number` | 否 | - | 距离底部的距离（px） |
+| zIndex | `number` | 否 | - | 层级 |
+| duration | `number` | 否 | - | 滚动动画时长（ms） |
+| target | `string` | 否 | - | 指定滚动容器选择器 |
+| isCustom | `boolean` | 否 | - | 是否使用自定义插槽 |
 
 **Slots**: `default`
 
@@ -2759,18 +2759,18 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `CityInfo \| null` | 否 | 当前选中的城市 |
-| hotCities | `CityInfo[]` | 否 | 热门城市列表 |
-| cities | `CityInfo[]` | 否 | 城市数据列表 |
-| isShowSearch | `boolean` | 否 | 是否显示搜索框 |
-| isShowLocation | `boolean` | 否 | 是否显示定位功能 |
-| isShowHistory | `boolean` | 否 | 是否显示最近访问 |
-| isInternational | `boolean` | 否 | 是否支持国际城市 |
-| maxHistory | `number` | 否 | 最近访问最大数量 |
-| searchPlaceholder | `string` | 否 | 搜索框占位文字 |
-| locateText | `string` | 否 | 定位按钮文字 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `CityInfo \| null` | 否 | - | 当前选中的城市 |
+| hotCities | `CityInfo[]` | 否 | - | 热门城市列表 |
+| cities | `CityInfo[]` | 否 | - | 城市数据列表 |
+| isShowSearch | `boolean` | 否 | - | 是否显示搜索框 |
+| isShowLocation | `boolean` | 否 | - | 是否显示定位功能 |
+| isShowHistory | `boolean` | 否 | - | 是否显示最近访问 |
+| isInternational | `boolean` | 否 | - | 是否支持国际城市 |
+| maxHistory | `number` | 否 | - | 最近访问最大数量 |
+| searchPlaceholder | `string` | 否 | - | 搜索框占位文字 |
+| locateText | `string` | 否 | - | 定位按钮文字 |
 
 **示例**
 
@@ -2799,13 +2799,13 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `Record<string, any>` | 否 | 当前选中值（各 item 的值） |
-| zIndex | `number` | 否 | 层级 |
-| duration | `number` | 否 | 动画时长（ms） |
-| isOverlay | `boolean` | 否 | 是否显示遮罩 |
-| closeOnClickOverlay | `boolean` | 否 | 点击遮罩是否关闭 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `Record<string, any>` | 否 | - | 当前选中值（各 item 的值） |
+| zIndex | `number` | 否 | - | 层级 |
+| duration | `number` | 否 | - | 动画时长（ms） |
+| isOverlay | `boolean` | 否 | - | 是否显示遮罩 |
+| closeOnClickOverlay | `boolean` | 否 | - | 点击遮罩是否关闭 |
 
 **Slots**: `menu`, `panels`
 
@@ -2833,14 +2833,14 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| name | `string` | 是 | 唯一标识 |
-| title | `string` | 否 | 显示标题 |
-| menuType | `DropdownMenuType` | 否 | 菜单类型 |
-| options | `DropdownOption[]` | 否 | 选项列表 |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| placeholder | `string` | 否 | 占位文字 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| name | `string` | 是 | - | 唯一标识 |
+| title | `string` | 否 | - | 显示标题 |
+| menuType | `DropdownMenuType` | 否 | - | 菜单类型 |
+| options | `DropdownOption[]` | 否 | - | 选项列表 |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| placeholder | `string` | 否 | - | 占位文字 |
 
 **示例**
 
@@ -2862,9 +2862,9 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| name | `string` | 是 | 对应的 dropdown-item 的 name |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| name | `string` | 是 | - | 对应的 dropdown-item 的 name |
 
 **Slots**: `default`
 
@@ -2889,15 +2889,15 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| type | `'default' \| 'search' \| 'network' \| 'error' \| '404' \| 'custom'` | 否 | 空状态类型 |
-| image | `string` | 否 | 自定义图片 |
-| title | `string` | 否 | 标题文字 |
-| description | `string` | 否 | 描述文字 |
-| actionText | `string` | 否 | 操作按钮文字 |
-| isShowAction | `boolean` | 否 | 是否显示操作按钮 |
-| imageSize | `string` | 否 | 图片尺寸 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| type | `'default' \| 'search' \| 'network' \| 'error' \| '404' \| 'custom'` | 否 | - | 空状态类型 |
+| image | `string` | 否 | - | 自定义图片 |
+| title | `string` | 否 | - | 标题文字 |
+| description | `string` | 否 | - | 描述文字 |
+| actionText | `string` | 否 | - | 操作按钮文字 |
+| isShowAction | `boolean` | 否 | - | 是否显示操作按钮 |
+| imageSize | `string` | 否 | - | 图片尺寸 |
 
 **Slots**: `image`, `action`
 
@@ -2928,24 +2928,24 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| position | `'right-bottom' \| 'left-bottom' \| 'right-top' \| 'left-top'` | 否 | 预设贴边位置（与 right/bottom/left/top 叠加，未显式传偏移时使用默认间距） @default 'right-bottom' |
-| right | `number` | 否 | 距右边距离（px）；传了则覆盖 position 右侧默认值 |
-| bottom | `number` | 否 | 距底部距离（px） |
-| left | `number` | 否 | 距左边距离（px） |
-| top | `number` | 否 | 距顶部距离（px） |
-| icon | `string` | 否 | 图标（Unicode / emoji / 文字） @default '+' |
-| text | `string` | 否 | 可选文字（与图标并排；空则只显示图标） @default '' |
-| type | `'primary' \| 'success' \| 'warning' \| 'error' \| 'info'` | 否 | 主题类型 @default 'primary' |
-| size | `'small' \| 'middle' \| 'large'` | 否 | 尺寸 @default 'middle' |
-| shape | `'circle' \| 'square'` | 否 | 形状 @default 'circle' |
-| zIndex | `number` | 否 | 层级 @default 999 |
-| isDisabled | `boolean` | 否 | 是否禁用 @default false |
-| bgColor | `string` | 否 | 自定义背景色（覆盖 type） |
-| color | `string` | 否 | 自定义前景色 |
-| ariaLabel | `string` | 否 | 无障碍标签（默认取 text 或「悬浮按钮」） |
-| isCustom | `boolean` | 否 | 是否使用自定义插槽（隐藏默认图标/文字） @default false |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| position | `'right-bottom' \| 'left-bottom' \| 'right-top' \| 'left-top'` | 否 | 'right-bottom' | 预设贴边位置（与 right/bottom/left/top 叠加，未显式传偏移时使用默认间距） |
+| right | `number` | 否 | - | 距右边距离（px）；传了则覆盖 position 右侧默认值 |
+| bottom | `number` | 否 | - | 距底部距离（px） |
+| left | `number` | 否 | - | 距左边距离（px） |
+| top | `number` | 否 | - | 距顶部距离（px） |
+| icon | `string` | 否 | '+' | 图标（Unicode / emoji / 文字） |
+| text | `string` | 否 | '' | 可选文字（与图标并排；空则只显示图标） |
+| type | `'primary' \| 'success' \| 'warning' \| 'error' \| 'info'` | 否 | 'primary' | 主题类型 |
+| size | `'small' \| 'middle' \| 'large'` | 否 | 'middle' | 尺寸 |
+| shape | `'circle' \| 'square'` | 否 | 'circle' | 形状 |
+| zIndex | `number` | 否 | 999 | 层级 |
+| isDisabled | `boolean` | 否 | false | 是否禁用 |
+| bgColor | `string` | 否 | - | 自定义背景色（覆盖 type） |
+| color | `string` | 否 | - | 自定义前景色 |
+| ariaLabel | `string` | 否 | - | 无障碍标签（默认取 text 或「悬浮按钮」） |
+| isCustom | `boolean` | 否 | false | 是否使用自定义插槽（隐藏默认图标/文字） |
 
 **Slots**: `default`
 
@@ -2968,16 +2968,16 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | `IndexListItem[]` | 否 | 数据列表 |
-| indexList | `string[]` | 否 | 自定义索引列表 |
-| indexKey | `string` | 否 | 索引字段名 |
-| isPinyin | `boolean` | 否 | 是否启用拼音索引 |
-| isShowSearch | `boolean` | 否 | 是否显示搜索框 |
-| isStickyHeader | `boolean` | 否 | 分组标题是否吸顶 |
-| height | `string \| number` | 否 | 列表高度 |
-| isVirtual | `boolean` | 否 | 是否启用虚拟滚动 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| data | `IndexListItem[]` | 否 | - | 数据列表 |
+| indexList | `string[]` | 否 | - | 自定义索引列表 |
+| indexKey | `string` | 否 | - | 索引字段名 |
+| isPinyin | `boolean` | 否 | - | 是否启用拼音索引 |
+| isShowSearch | `boolean` | 否 | - | 是否显示搜索框 |
+| isStickyHeader | `boolean` | 否 | - | 分组标题是否吸顶 |
+| height | `string \| number` | 否 | - | 列表高度 |
+| isVirtual | `boolean` | 否 | - | 是否启用虚拟滚动 |
 
 **示例**
 
@@ -3006,25 +3006,25 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| title | `string` | 否 | 导航栏标题 |
-| isFixed | `boolean` | 否 | 是否固定在顶部 |
-| isShowLeft | `boolean` | 否 | 是否显示左侧区域 |
-| isShowRight | `boolean` | 否 | 是否显示右侧区域 |
-| leftText | `string` | 否 | 左侧文字 |
-| leftArrow | `boolean` | 否 | 左侧是否显示箭头 |
-| rightText | `string` | 否 | 右侧文字 |
-| rightIcon | `string` | 否 | 右侧图标名称 |
-| isSearch | `boolean` | 否 | 是否为搜索模式 |
-| searchPlaceholder | `string` | 否 | 搜索栏占位文字 |
-| isFrosted | `boolean` | 否 | 是否启用毛玻璃效果 |
-| zIndex | `number` | 否 | 层级 |
-| safeAreaInsetTop | `boolean` | 否 | 是否适配顶部安全区 |
-| bgColor | `string` | 否 | 自定义背景色 |
-| titleColor | `string` | 否 | 自定义标题颜色 |
-| border | `boolean` | 否 | 是否显示底部边框 |
-| placeholder | `boolean` | 否 | fixed 定位时是否生成占位元素 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | - | 导航栏标题 |
+| isFixed | `boolean` | 否 | - | 是否固定在顶部 |
+| isShowLeft | `boolean` | 否 | - | 是否显示左侧区域 |
+| isShowRight | `boolean` | 否 | - | 是否显示右侧区域 |
+| leftText | `string` | 否 | - | 左侧文字 |
+| leftArrow | `boolean` | 否 | - | 左侧是否显示箭头 |
+| rightText | `string` | 否 | - | 右侧文字 |
+| rightIcon | `string` | 否 | - | 右侧图标名称 |
+| isSearch | `boolean` | 否 | - | 是否为搜索模式 |
+| searchPlaceholder | `string` | 否 | - | 搜索栏占位文字 |
+| isFrosted | `boolean` | 否 | - | 是否启用毛玻璃效果 |
+| zIndex | `number` | 否 | - | 层级 |
+| safeAreaInsetTop | `boolean` | 否 | - | 是否适配顶部安全区 |
+| bgColor | `string` | 否 | - | 自定义背景色 |
+| titleColor | `string` | 否 | - | 自定义标题颜色 |
+| border | `boolean` | 否 | - | 是否显示底部边框 |
+| placeholder | `boolean` | 否 | - | fixed 定位时是否生成占位元素 |
 
 **Slots**: `left`, `center`, `right`
 
@@ -3048,12 +3048,12 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| title | `string` | 否 | 导航栏标题 |
-| isShowBack | `boolean` | 否 | 是否显示返回按钮 |
-| height | `string` | 否 | 自定义高度 |
-| bgColor | `string` | 否 | 自定义背景色 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | - | 导航栏标题 |
+| isShowBack | `boolean` | 否 | - | 是否显示返回按钮 |
+| height | `string` | 否 | - | 自定义高度 |
+| bgColor | `string` | 否 | - | 自定义背景色 |
 
 **Slots**: `left`, `center`, `right`
 
@@ -3072,19 +3072,19 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `number` | 否 | 当前页码 |
-| total | `number` | 否 | 总条数 |
-| pageSize | `number` | 否 | 每页条数 |
-| mode | `'button' \| 'simple' \| 'number'` | 否 | 显示模式 |
-| maxPages | `number` | 否 | 最多显示页码数 |
-| isShowTotal | `boolean` | 否 | 是否显示总数 |
-| isShowSizeChanger | `boolean` | 否 | 是否显示每页条数选择器 |
-| pageSizeOptions | `number[]` | 否 | 每页条数选项 |
-| prevText | `string` | 否 | 上一页文字 |
-| nextText | `string` | 否 | 下一页文字 |
-| isDisabled | `boolean` | 否 | 是否禁用 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `number` | 否 | - | 当前页码 |
+| total | `number` | 否 | - | 总条数 |
+| pageSize | `number` | 否 | - | 每页条数 |
+| mode | `'button' \| 'simple' \| 'number'` | 否 | - | 显示模式 |
+| maxPages | `number` | 否 | - | 最多显示页码数 |
+| isShowTotal | `boolean` | 否 | - | 是否显示总数 |
+| isShowSizeChanger | `boolean` | 否 | - | 是否显示每页条数选择器 |
+| pageSizeOptions | `number[]` | 否 | - | 每页条数选项 |
+| prevText | `string` | 否 | - | 上一页文字 |
+| nextText | `string` | 否 | - | 下一页文字 |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
 
 **示例**
 
@@ -3113,15 +3113,15 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `string \| number` | 否 | 当前选中项（name 或索引） @default 0 |
-| items | `SidebarItem[]` | 否 | 选项列表 @default [] |
-| width | `string` | 否 | 宽度 @default '180rpx' |
-| activeColor | `string` | 否 | 选中色（指示条与文字） @default '' |
-| inactiveColor | `string` | 否 | 未选中文字色 @default '' |
-| bgColor | `string` | 否 | 背景色 @default '' |
-| showIndicator | `boolean` | 否 | 是否显示左侧选中指示条 @default true |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string \| number` | 否 | 0 | 当前选中项（name 或索引） |
+| items | `SidebarItem[]` | 否 | [] | 选项列表 |
+| width | `string` | 否 | '180rpx' | 宽度 |
+| activeColor | `string` | 否 | '' | 选中色（指示条与文字） |
+| inactiveColor | `string` | 否 | '' | 未选中文字色 |
+| bgColor | `string` | 否 | '' | 背景色 |
+| showIndicator | `boolean` | 否 | true | 是否显示左侧选中指示条 |
 
 **示例**
 
@@ -3147,16 +3147,16 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `number` | 否 | 当前步骤索引 |
-| steps | `StepItem[]` | 否 | 步骤列表 |
-| direction | `'horizontal' \| 'vertical'` | 否 | 方向 |
-| activeColor | `string` | 否 | 激活时颜色 |
-| inactiveColor | `string` | 否 | 未激活时颜色 |
-| isDotStyle | `boolean` | 否 | 是否使用圆点样式 |
-| isClickable | `boolean` | 否 | 是否可点击切换 |
-| isFreeJump | `boolean` | 否 | 是否允许自由跳转（默认 false：只允许回退到已完成步骤） |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `number` | 否 | - | 当前步骤索引 |
+| steps | `StepItem[]` | 否 | - | 步骤列表 |
+| direction | `'horizontal' \| 'vertical'` | 否 | - | 方向 |
+| activeColor | `string` | 否 | - | 激活时颜色 |
+| inactiveColor | `string` | 否 | - | 未激活时颜色 |
+| isDotStyle | `boolean` | 否 | - | 是否使用圆点样式 |
+| isClickable | `boolean` | 否 | - | 是否可点击切换 |
+| isFreeJump | `boolean` | 否 | - | 是否允许自由跳转（默认 false：只允许回退到已完成步骤） |
 
 **示例**
 
@@ -3184,15 +3184,15 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `string \| number` | 否 | 当前选中的值 |
-| options | `SubsectionOption[]` | 否 | 选项列表 |
-| type | `'default' \| 'button' \| 'pill'` | 否 | 样式类型 |
-| size | `'small' \| 'default' \| 'large'` | 否 | 尺寸 |
-| activeColor | `string` | 否 | 选中时背景色 |
-| isDisabled | `boolean` | 否 | 是否全部禁用 |
-| isFullWidth | `boolean` | 否 | 是否占满整行宽度 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string \| number` | 否 | - | 当前选中的值 |
+| options | `SubsectionOption[]` | 否 | - | 选项列表 |
+| type | `'default' \| 'button' \| 'pill'` | 否 | - | 样式类型 |
+| size | `'small' \| 'default' \| 'large'` | 否 | - | 尺寸 |
+| activeColor | `string` | 否 | - | 选中时背景色 |
+| isDisabled | `boolean` | 否 | - | 是否全部禁用 |
+| isFullWidth | `boolean` | 否 | - | 是否占满整行宽度 |
 
 **示例**
 
@@ -3214,15 +3214,15 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| name | `string \| number` | 是 | 唯一标识 |
-| title | `string` | 否 | 标签标题 |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| badge | `string \| number` | 否 | 徽标内容 |
-| dot | `boolean` | 否 | 是否显示红点 |
-| icon | `string` | 否 | 图标名称 |
-| closable | `boolean` | 否 | 是否可关闭 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| name | `string \| number` | 是 | - | 唯一标识 |
+| title | `string` | 否 | - | 标签标题 |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| badge | `string \| number` | 否 | - | 徽标内容 |
+| dot | `boolean` | 否 | - | 是否显示红点 |
+| icon | `string` | 否 | - | 图标名称 |
+| closable | `boolean` | 否 | - | 是否可关闭 |
 
 **Slots**: `default`
 
@@ -3244,20 +3244,20 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `string \| number` | 否 | 当前选中的 tab name |
-| tabs | `TabbarItem[]` | 否 | tab 列表 |
-| isFixed | `boolean` | 否 | 是否固定在底部 |
-| isFrosted | `boolean` | 否 | 是否启用毛玻璃效果 |
-| zIndex | `number` | 否 | 层级 |
-| safeAreaInsetBottom | `boolean` | 否 | 是否适配底部安全区 |
-| activeColor | `string` | 否 | 选中时颜色 |
-| inactiveColor | `string` | 否 | 未选中时颜色 |
-| bgColor | `string` | 否 | 自定义背景色 |
-| border | `boolean` | 否 | 是否显示顶部边框 |
-| route | `boolean` | 否 | 是否为路由模式 |
-| placeholder | `boolean` | 否 | fixed 定位时是否生成占位元素 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string \| number` | 否 | - | 当前选中的 tab name |
+| tabs | `TabbarItem[]` | 否 | - | tab 列表 |
+| isFixed | `boolean` | 否 | - | 是否固定在底部 |
+| isFrosted | `boolean` | 否 | - | 是否启用毛玻璃效果 |
+| zIndex | `number` | 否 | - | 层级 |
+| safeAreaInsetBottom | `boolean` | 否 | - | 是否适配底部安全区 |
+| activeColor | `string` | 否 | - | 选中时颜色 |
+| inactiveColor | `string` | 否 | - | 未选中时颜色 |
+| bgColor | `string` | 否 | - | 自定义背景色 |
+| border | `boolean` | 否 | - | 是否显示顶部边框 |
+| route | `boolean` | 否 | - | 是否为路由模式 |
+| placeholder | `boolean` | 否 | - | fixed 定位时是否生成占位元素 |
 
 **示例**
 
@@ -3285,23 +3285,23 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| modelValue | `string \| number` | 否 | 当前选中的 tab name |
-| type | `'line' \| 'card' \| 'button'` | 否 | 标签样式类型 |
-| isSwipeable | `boolean` | 否 | 是否可滑动切换 |
-| isSticky | `boolean` | 否 | 是否使用粘性布局 |
-| stickyOffsetTop | `number` | 否 | 粘性布局偏移量 |
-| duration | `number` | 否 | 切换动画时长（ms） |
-| isScrollable | `boolean` | 否 | 标签栏是否可滚动 |
-| lineWidth | `number` | 否 | 指示器宽度（px） |
-| lineHeight | `number` | 否 | 指示器高度（px） |
-| activeColor | `string` | 否 | 选中时颜色 |
-| inactiveColor | `string` | 否 | 未选中时颜色 |
-| bgColor | `string` | 否 | 自定义背景色 |
-| isLazy | `boolean` | 否 | 是否启用懒加载 |
-| isCache | `boolean` | 否 | 是否启用缓存（KeepAlive） |
-| isShowBadge | `boolean` | 否 | 是否显示 Badge |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string \| number` | 否 | - | 当前选中的 tab name |
+| type | `'line' \| 'card' \| 'button'` | 否 | - | 标签样式类型 |
+| isSwipeable | `boolean` | 否 | - | 是否可滑动切换 |
+| isSticky | `boolean` | 否 | - | 是否使用粘性布局 |
+| stickyOffsetTop | `number` | 否 | - | 粘性布局偏移量 |
+| duration | `number` | 否 | - | 切换动画时长（ms） |
+| isScrollable | `boolean` | 否 | - | 标签栏是否可滚动 |
+| lineWidth | `number` | 否 | - | 指示器宽度（px） |
+| lineHeight | `number` | 否 | - | 指示器高度（px） |
+| activeColor | `string` | 否 | - | 选中时颜色 |
+| inactiveColor | `string` | 否 | - | 未选中时颜色 |
+| bgColor | `string` | 否 | - | 自定义背景色 |
+| isLazy | `boolean` | 否 | - | 是否启用懒加载 |
+| isCache | `boolean` | 否 | - | 是否启用缓存（KeepAlive） |
+| isShowBadge | `boolean` | 否 | - | 是否显示 Badge |
 
 **Slots**: `default`
 
@@ -3331,26 +3331,26 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | `import('../../utils/hooks/useTree').TreeNode[]` | 否 | 树形数据 |
-| modelValue | `(string \| number)[]` | 否 | 选中的节点 key 列表 |
-| selectMode | `'single' \| 'multiple' \| 'check-cascade'` | 否 | 选择模式 |
-| childrenField | `string` | 否 | 子节点字段名 |
-| labelField | `string` | 否 | 标签字段名 |
-| keyField | `string` | 否 | 主键字段名 |
-| isAccordion | `boolean` | 否 | 是否启用手风琴模式 |
-| isShowConnector | `boolean` | 否 | 是否显示连接线 |
-| isCheckable | `boolean` | 否 | 是否显示复选框 |
-| isExpandAll | `boolean` | 否 | 是否默认展开所有节点 |
-| isFilterable | `boolean` | 否 | 是否可搜索 |
-| isLazy | `boolean` | 否 | 是否启用懒加载 |
-| isVirtual | `boolean` | 否 | 是否启用虚拟滚动 |
-| virtualHeight | `number` | 否 | 虚拟滚动可视区域高度 |
-| nodeHeight | `number` | 否 | 节点高度（虚拟滚动用） |
-| indent | `number` | 否 | 缩进量（px） |
-| emptyText | `string` | 否 | 空数据提示文字 |
-| searchPlaceholder | `string` | 否 | 搜索框占位文字 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| data | `import('../../utils/hooks/useTree').TreeNode[]` | 否 | - | 树形数据 |
+| modelValue | `(string \| number)[]` | 否 | - | 选中的节点 key 列表 |
+| selectMode | `'single' \| 'multiple' \| 'check-cascade'` | 否 | - | 选择模式 |
+| childrenField | `string` | 否 | - | 子节点字段名 |
+| labelField | `string` | 否 | - | 标签字段名 |
+| keyField | `string` | 否 | - | 主键字段名 |
+| isAccordion | `boolean` | 否 | - | 是否启用手风琴模式 |
+| isShowConnector | `boolean` | 否 | - | 是否显示连接线 |
+| isCheckable | `boolean` | 否 | - | 是否显示复选框 |
+| isExpandAll | `boolean` | 否 | - | 是否默认展开所有节点 |
+| isFilterable | `boolean` | 否 | - | 是否可搜索 |
+| isLazy | `boolean` | 否 | - | 是否启用懒加载 |
+| isVirtual | `boolean` | 否 | - | 是否启用虚拟滚动 |
+| virtualHeight | `number` | 否 | - | 虚拟滚动可视区域高度 |
+| nodeHeight | `number` | 否 | - | 节点高度（虚拟滚动用） |
+| indent | `number` | 否 | - | 缩进量（px） |
+| emptyText | `string` | 否 | - | 空数据提示文字 |
+| searchPlaceholder | `string` | 否 | - | 搜索框占位文字 |
 
 **示例**
 
@@ -3381,23 +3381,23 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| content | `string` | 否 |  |
-| breaks | `boolean` | 否 |  |
-| linkify | `boolean` | 否 |  |
-| gfm | `boolean` | 否 |  |
-| highlight | `(code: string, lang: string) => string` | 否 |  |
-| tagStyle | `Record<string, string>` | 否 |  |
-| selectable | `boolean` | 否 |  |
-| previewImage | `boolean` | 否 |  |
-| imageUrls | `string[]` | 否 |  |
-| emptyText | `string` | 否 |  |
-| lazyLoad | `boolean` | 否 |  |
-| containerClass | `string` | 否 |  |
-| containerStyle | `string \| Record<string, string \| number>` | 否 |  |
-| allowedTags | `string[]` | 否 |  |
-| allowedAttrs | `string[]` | 否 |  |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| content | `string` | 否 | - |  |
+| breaks | `boolean` | 否 | - |  |
+| linkify | `boolean` | 否 | - |  |
+| gfm | `boolean` | 否 | - |  |
+| highlight | `(code: string, lang: string) => string` | 否 | - |  |
+| tagStyle | `Record<string, string>` | 否 | - |  |
+| selectable | `boolean` | 否 | - |  |
+| previewImage | `boolean` | 否 | - |  |
+| imageUrls | `string[]` | 否 | - |  |
+| emptyText | `string` | 否 | - |  |
+| lazyLoad | `boolean` | 否 | - |  |
+| containerClass | `string` | 否 | - |  |
+| containerStyle | `string \| Record<string, string \| number>` | 否 | - |  |
+| allowedTags | `string[]` | 否 | - |  |
+| allowedAttrs | `string[]` | 否 | - |  |
 
 **Events**
 
@@ -3426,21 +3426,21 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| content | `string` | 否 |  |
-| tagStyle | `Record<string, string>` | 否 |  |
-| selectable | `boolean` | 否 |  |
-| previewImage | `boolean` | 否 |  |
-| imageUrls | `string[]` | 否 |  |
-| emptyText | `string` | 否 |  |
-| lazyLoad | `boolean` | 否 |  |
-| preserveNewline | `boolean` | 否 |  |
-| containerClass | `string` | 否 |  |
-| containerStyle | `string \| Record<string, string \| number>` | 否 |  |
-| space | `'' \| 'ensp' \| 'emsp' \| 'nbsp'` | 否 |  |
-| allowedTags | `string[]` | 否 |  |
-| allowedAttrs | `string[]` | 否 |  |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| content | `string` | 否 | - |  |
+| tagStyle | `Record<string, string>` | 否 | - |  |
+| selectable | `boolean` | 否 | - |  |
+| previewImage | `boolean` | 否 | - |  |
+| imageUrls | `string[]` | 否 | - |  |
+| emptyText | `string` | 否 | - |  |
+| lazyLoad | `boolean` | 否 | - |  |
+| preserveNewline | `boolean` | 否 | - |  |
+| containerClass | `string` | 否 | - |  |
+| containerStyle | `string \| Record<string, string \| number>` | 否 | - |  |
+| space | `'' \| 'ensp' \| 'emsp' \| 'nbsp'` | 否 | - |  |
+| allowedTags | `string[]` | 否 | - |  |
+| allowedAttrs | `string[]` | 否 | - |  |
 
 **Events**
 
@@ -3471,20 +3471,20 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| amount | `string \| number` | 否 | 主金额 |
-| unit | `string` | 否 | 金额单位前缀 |
-| discountText | `string` | 否 | 折扣文案（与 amount 互斥，优先于 amount） |
-| condition | `string` | 否 | 使用条件 |
-| title | `string` | 否 | 主标题 |
-| description | `string` | 否 | 描述 |
-| validDate | `string` | 否 | 有效期文案 |
-| buttonText | `string` | 否 | 按钮文字 |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| status | `'available' \| 'received' \| 'used' \| 'expired'` | 否 | 状态 |
-| type | `'primary' \| 'warning' \| 'success' \| 'error'` | 否 | 主题色 |
-| tag | `string` | 否 | 右上角标签 |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| amount | `string \| number` | 否 | - | 主金额 |
+| unit | `string` | 否 | - | 金额单位前缀 |
+| discountText | `string` | 否 | - | 折扣文案（与 amount 互斥，优先于 amount） |
+| condition | `string` | 否 | - | 使用条件 |
+| title | `string` | 否 | - | 主标题 |
+| description | `string` | 否 | - | 描述 |
+| validDate | `string` | 否 | - | 有效期文案 |
+| buttonText | `string` | 否 | - | 按钮文字 |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| status | `'available' \| 'received' \| 'used' \| 'expired'` | 否 | - | 状态 |
+| type | `'primary' \| 'warning' \| 'success' \| 'error'` | 否 | - | 主题色 |
+| tag | `string` | 否 | - | 右上角标签 |
 
 **Events**
 
@@ -3511,20 +3511,20 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| width | `number \| string` | 否 | 宽度（数值默认 rpx） |
-| height | `number \| string` | 否 | 高度（数值默认 rpx） |
-| coverColor | `string` | 否 | 覆盖层纯色 |
-| coverImage | `string` | 否 | 覆盖图片地址（优先于 coverColor） |
-| coverText | `string` | 否 | 覆盖层文字 |
-| coverTextColor | `string` | 否 | 覆盖层文字颜色 |
-| coverTextSize | `number` | 否 | 覆盖层文字字号（rpx） |
-| brushSize | `number` | 否 | 笔刷半径（rpx） |
-| threshold | `number` | 否 | 揭晓阈值（百分比，0-100） |
-| isDisabled | `boolean` | 否 | 是否禁用 |
-| autoReveal | `boolean` | 否 | 达到阈值是否自动揭晓（清除全部覆盖） |
-| canvasId | `string` | 否 | Canvas ID（多实例时需唯一） |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| width | `number \| string` | 否 | - | 宽度（数值默认 rpx） |
+| height | `number \| string` | 否 | - | 高度（数值默认 rpx） |
+| coverColor | `string` | 否 | - | 覆盖层纯色 |
+| coverImage | `string` | 否 | - | 覆盖图片地址（优先于 coverColor） |
+| coverText | `string` | 否 | - | 覆盖层文字 |
+| coverTextColor | `string` | 否 | - | 覆盖层文字颜色 |
+| coverTextSize | `number` | 否 | - | 覆盖层文字字号（rpx） |
+| brushSize | `number` | 否 | - | 笔刷半径（rpx） |
+| threshold | `number` | 否 | - | 揭晓阈值（百分比，0-100） |
+| isDisabled | `boolean` | 否 | - | 是否禁用 |
+| autoReveal | `boolean` | 否 | - | 达到阈值是否自动揭晓（清除全部覆盖） |
+| canvasId | `string` | 否 | - | Canvas ID（多实例时需唯一） |
 
 **Events**
 
@@ -3556,20 +3556,20 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 
 **Props**
 
-| 属性 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| content | `string \| string[]` | 否 | 水印内容，单行字符串或多行数组 |
-| gap | `[number, number]` | 否 | 水印间距 [x, y]（rpx） |
-| offset | `[number, number]` | 否 | 起始偏移 [x, y]（rpx） |
-| rotate | `number \| string` | 否 | 旋转角度（deg） |
-| fontSize | `number \| string` | 否 | 字号（数值默认拼 rpx，字符串原样） |
-| fontColor | `string` | 否 | 字色 |
-| fontWeight | `string \| number` | 否 | 字重 |
-| fontFamily | `string` | 否 | 字体 |
-| zIndex | `number` | 否 | 层级 |
-| fullScreen | `boolean` | 否 | 是否全屏覆盖（fixed 定位） |
-| width | `number \| string` | 否 | 容器宽度（数值拼 rpx） |
-| height | `number \| string` | 否 | 容器高度（数值拼 rpx） |
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| content | `string \| string[]` | 否 | - | 水印内容，单行字符串或多行数组 |
+| gap | `[number, number]` | 否 | - | 水印间距 [x, y]（rpx） |
+| offset | `[number, number]` | 否 | - | 起始偏移 [x, y]（rpx） |
+| rotate | `number \| string` | 否 | - | 旋转角度（deg） |
+| fontSize | `number \| string` | 否 | - | 字号（数值默认拼 rpx，字符串原样） |
+| fontColor | `string` | 否 | - | 字色 |
+| fontWeight | `string \| number` | 否 | - | 字重 |
+| fontFamily | `string` | 否 | - | 字体 |
+| zIndex | `number` | 否 | - | 层级 |
+| fullScreen | `boolean` | 否 | - | 是否全屏覆盖（fixed 定位） |
+| width | `number \| string` | 否 | - | 容器宽度（数值拼 rpx） |
+| height | `number \| string` | 否 | - | 容器高度（数值拼 rpx） |
 
 **Slots**: `default`
 

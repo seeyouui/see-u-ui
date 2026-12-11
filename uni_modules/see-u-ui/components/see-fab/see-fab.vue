@@ -119,7 +119,7 @@ const fabStyle = computed(() => {
     fontSize: sizeToken.font,
     gap: sizeToken.gap,
     background: props.bgColor || TYPE_BG[props.type] || TYPE_BG.primary,
-    color: props.color || '#fff'
+    color: props.color || 'var(--see-dark-text, #fff)'
   }
   return style
 })

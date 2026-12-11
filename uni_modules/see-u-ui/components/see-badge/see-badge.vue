@@ -92,11 +92,11 @@ const emit = defineEmits<{
 
 /** 主题色配置 */
 const themeColorMap = {
-  info: { bg: '#919399', text: '#ffffff' },
-  primary: '#0066cc',
-  error: '#dd001b',
-  warning: '#ff6600',
-  success: '#19be6b'
+  info: { bg: 'var(--see-info-dark, #919399)', text: 'var(--see-dark-text, #ffffff)' },
+  primary: 'var(--see-primary, #3ca7ff)',
+  error: 'var(--see-error, #ff6b6b)',
+  warning: 'var(--see-warning, #ffb645)',
+  success: 'var(--see-success, #37d497)'
 }
 
 /** 计算是否显示徽标 */
@@ -168,7 +168,7 @@ const getTextColor = (): string => {
   if (typeof themeColor === 'object') {
     return themeColor.text
   }
-  return '#ffffff'
+  return 'var(--see-dark-text, #ffffff)'
 }
 
 /** 计算徽标内容样式 */
