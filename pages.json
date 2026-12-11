@@ -224,6 +224,13 @@
       }
     },
     {
+      "path": "pages/seeColorPicker/index",
+      "style": {
+        "navigationBarTitleText": "ColorPicker 颜色选择器",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seePasswordInput/index",
       "style": {
         "navigationBarTitleText": "PasswordInput 密码输入框"
