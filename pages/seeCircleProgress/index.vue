@@ -21,6 +21,26 @@
         <see-circle-progress :percentage="55" size="140rpx" stroke-width="8rpx" :show-text="false" />
       </view>
 
+      <text class="title">{{ t('circleProgress.demo.start') }}</text>
+      <view class="demo-card demo-card--row">
+        <see-circle-progress :percentage="60" start-position="top" />
+        <see-circle-progress :percentage="60" start-position="right" />
+        <see-circle-progress :percentage="60" start-position="bottom" />
+        <see-circle-progress :percentage="60" start-position="left" />
+      </view>
+
+      <text class="title">{{ t('circleProgress.demo.fill') }}</text>
+      <view class="demo-card demo-card--row">
+        <see-circle-progress :percentage="75" fill-color="#ecf5ff" text-color="#2979ff" text-size="32rpx" />
+        <see-circle-progress :percentage="45" fill-color="#fdf6ec" text-color="#e6a23c" active-color="#e6a23c" />
+      </view>
+
+      <text class="title">{{ t('circleProgress.demo.reverse') }}</text>
+      <view class="demo-card demo-card--row">
+        <see-circle-progress :percentage="70" :clockwise="false" />
+        <see-circle-progress :percentage="70" inactive />
+      </view>
+
       <text class="title">{{ t('circleProgress.demo.slot') }}</text>
       <view class="demo-card demo-card--row">
         <see-circle-progress :percentage="72">

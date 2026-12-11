@@ -1914,7 +1914,7 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 
 ### CircleProgress 环形进度条 `<see-circle-progress>`
 
-环形进度条，用于任务完成度、仪表盘等场景。支持状态色、自定义直径/环宽、中心文案插槽，CSS 半环实现兼容 H5 / 小程序 / App。
+环形进度展示：状态色、自定义直径/环宽、起始方位、填充色与中心文案插槽，CSS 半环跨端实现。
 文档: https://www.seeuui.cn/components/circle-progress/
 
 **Props**
@@ -1927,6 +1927,10 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 | strokeWidth | `string` | 否 | '12rpx' | 环宽 |
 | trackColor | `string` | 否 | 'var(--see-fill-color-light, #f2f3f5)' | 轨道颜色 |
 | activeColor | `string` | 否 | - | 进度颜色（覆盖 status） |
+| fillColor | `string` | 否 | 'var(--see-bg-color, #ffffff)' | 圆环内部填充色 |
+| textColor | `string` | 否 | 'var(--see-text-color, #303133)' | 中心文字颜色 |
+| textSize | `string` | 否 | '28rpx' | 中心文字字号 |
+| startPosition | `'top' \| 'right' \| 'bottom' \| 'left'` | 否 | 'top' | 进度起始位置 |
 | status | `'normal' \| 'success' \| 'warning' \| 'error'` | 否 | 'normal' | 状态色 |
 | showText | `boolean` | 否 | true | 是否显示中心文字 |
 | format | `(percentage: number) => string` | 否 | - | 文案格式化 |
@@ -1949,12 +1953,7 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 <see-circle-progress :percentage="65" />
 ```
 ```html
-<see-circle-progress :percentage="100" status="success" />
-<see-circle-progress :percentage="68" status="warning" />
-<see-circle-progress :percentage="42" status="error" />
-```
-```html
-<see-circle-progress :percentage="80" size="200rpx" stroke-width="16rpx" active-color="#9c27b0" />
+<see-circle-progress :percentage="60" start-position="right" fill-color="#ecf5ff" text-color="#2979ff" />
 ```
 
 ### CountDown 倒计时 `<see-count-down>`

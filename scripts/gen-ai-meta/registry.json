@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T14:07:42.240Z",
+  "generatedAt": "2026-12-11T14:14:15.844Z",
   "total": 104,
   "withMeta": 104,
   "components": [
@@ -1667,7 +1667,7 @@
       "title": "环形进度条",
       "titleEn": "CircleProgress",
       "category": "数据组件",
-      "description": "环形进度条，用于任务完成度、仪表盘等场景。支持状态色、自定义直径/环宽、中心文案插槽，CSS 半环实现兼容 H5 / 小程序 / App。",
+      "description": "环形进度展示：状态色、自定义直径/环宽、起始方位、填充色与中心文案插槽，CSS 半环跨端实现。",
       "docUrl": "/components/circle-progress/",
       "props": [
         {
@@ -1710,6 +1710,34 @@
           "required": false,
           "type": "string",
           "description": "进度颜色（覆盖 status）"
+        },
+        {
+          "name": "fillColor",
+          "required": false,
+          "type": "string",
+          "description": "圆环内部填充色",
+          "default": "'var(--see-bg-color, #ffffff)'"
+        },
+        {
+          "name": "textColor",
+          "required": false,
+          "type": "string",
+          "description": "中心文字颜色",
+          "default": "'var(--see-text-color, #303133)'"
+        },
+        {
+          "name": "textSize",
+          "required": false,
+          "type": "string",
+          "description": "中心文字字号",
+          "default": "'28rpx'"
+        },
+        {
+          "name": "startPosition",
+          "required": false,
+          "type": "'top' | 'right' | 'bottom' | 'left'",
+          "description": "进度起始位置",
+          "default": "'top'"
         },
         {
           "name": "status",
@@ -1772,12 +1800,8 @@
           "code": "<see-circle-progress :percentage=\"65\" />"
         },
         {
-          "title": "状态色",
-          "code": "<see-circle-progress :percentage=\"100\" status=\"success\" />\n<see-circle-progress :percentage=\"68\" status=\"warning\" />\n<see-circle-progress :percentage=\"42\" status=\"error\" />"
-        },
-        {
-          "title": "自定义尺寸与颜色",
-          "code": "<see-circle-progress :percentage=\"80\" size=\"200rpx\" stroke-width=\"16rpx\" active-color=\"#9c27b0\" />"
+          "title": "起始方位与填充",
+          "code": "<see-circle-progress :percentage=\"60\" start-position=\"right\" fill-color=\"#ecf5ff\" text-color=\"#2979ff\" />"
         }
       ],
       "related": []

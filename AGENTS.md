@@ -85,7 +85,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 ### 数据组件
 
 - `<see-barrage>` — 轻量弹幕组件，支持多通道、自定义颜色/速度，可通过 list 或 add() 动态投放。 例：`<see-barrage :list="[{ text: '你好 SeeYouUI' }, { text: '弹幕来了', color: '#3c9cff' }]" />`
-- `<see-circle-progress>` — 环形进度条，用于任务完成度、仪表盘等场景。支持状态色、自定义直径/环宽、中心文案插槽，CSS 半环实现兼容 H5 / 小程序 / App。 例：`<see-circle-progress :percentage="65" />`
+- `<see-circle-progress>` — 环形进度展示：状态色、自定义直径/环宽、起始方位、填充色与中心文案插槽，CSS 半环跨端实现。 例：`<see-circle-progress :percentage="65" />`
 - `<see-count-down>` — 倒计时组件，用于验证码、活动、支付剩余时间与订单超时场景，支持自定义格式、毫秒级、服务端时间校准与作用域插槽 例：`<see-count-down :time="60000" @on-finish="onFinish" />`
 - `<see-count-to>` — 数字滚动组件，用于统计卡片、金额变化与数据大屏，支持起止值、缓动动画、小数位、千分位分隔与前后缀 例：`<see-count-to :startVal="0" :endVal="2024" />`
 - `<see-line-progress>` — 线形进度条组件，用于任务/上传/步骤进度展示，支持 normal/success/warning/error 状态、条纹动画、内外文本与圆角 例：`<see-line-progress :percentage="50" />`
