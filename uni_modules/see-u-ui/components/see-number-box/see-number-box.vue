@@ -471,7 +471,7 @@ function detachMouseUpHandler(): void {
 }
 
 /** ---- 输入框事件 ---- */
-function onInput(e: { detail?: { value?: string }; target?: EventTarget | null }): void {
+function onInput(e: any): void {
   const value = (e.detail?.value ?? (e.target as HTMLInputElement)?.value ?? '') as string
   inputText.value = value
 

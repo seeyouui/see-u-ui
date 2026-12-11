@@ -82,19 +82,19 @@ export interface SeeCalendarProps {
 }
 
 /** SeeCalendar Emits */
-export interface SeeCalendarEmits {
+export type SeeCalendarEmits = {
   /** v-model 更新（点击确认或单/多选立即触发） */
-  'update:modelValue': (value: Date | Date[]) => void
+  'update:modelValue': [value: Date | Date[]]
   /** 选中变化（实时） */
-  onSelect: (value: Date | Date[]) => void
+  onSelect: [value: Date | Date[]]
   /** 点击确认按钮 */
-  onConfirm: (value: Date | Date[]) => void
+  onConfirm: [value: Date | Date[]]
   /** 点击任意日期格子（包括禁用） */
-  onClickDay: (day: CalendarDay) => void
+  onClickDay: [day: CalendarDay]
   /** 范围选择超出 maxRange */
-  onOverRange: () => void
+  onOverRange: []
   /** 滚动到某月（保留接口） */
-  onMonthShow: (info: { year: number; month: number }) => void
+  onMonthShow: [info: { year: number; month: number }]
 }
 
 export type { FormContext } from '../../utils/shared/form-types'

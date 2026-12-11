@@ -1,8 +1,4 @@
-import { computed, type ComputedRef, type MaybeRefOrGetter } from 'vue'
-
-function toValueCompat<T>(v: T | (() => T)): T {
-  return typeof v === 'function' ? (v as () => T)() : v
-}
+import { computed, toValue, type ComputedRef, type MaybeRefOrGetter } from 'vue'
 
 type NumberInput = MaybeRefOrGetter<number | string | null | undefined>
 
@@ -70,13 +66,13 @@ export function useCurrencyFormat(amount: NumberInput, options: CurrencyOptions 
   const { placeholder = '-' } = options
 
   return computed(() => {
-    const val = toValueCompat(amount)
+    const val = toValue(amount)
 
     if (val === null || val === undefined || val === '') {
       return placeholder
     }
 
-    const res = formatCurrency(val, options)
+    const res = formatCurrency(val as string | number, options)
     return res === '' ? placeholder : res
   })
 }

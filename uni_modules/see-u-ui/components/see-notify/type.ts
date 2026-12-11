@@ -62,13 +62,13 @@ export interface SeeNotifyProps {
 /**
  * SeeNotify 组件事件
  */
-export interface SeeNotifyEmits {
+export type SeeNotifyEmits = {
   /** 点击通知时触发 */
-  onClick: () => void
+  onClick: []
   /** 关闭时触发 */
-  onClose: () => void
+  onClose: []
   /** v-model 更新 */
-  'update:show': (value: boolean) => void
+  'update:show': [value: boolean]
 }
 
 /**

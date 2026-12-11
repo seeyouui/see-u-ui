@@ -57,15 +57,15 @@ export interface SeeTabPaneProps {
 /**
  * SeeTabs 事件
  */
-export interface SeeTabsEmits {
+export type SeeTabsEmits = {
   /** tab 切换 */
-  (e: 'onChange', name: string | number, title: string): void
+  onChange: [name: string | number, title: string]
   /** tab 点击（切换前触发） */
-  (e: 'onClick', name: string | number, title: string): void
+  onClick: [name: string | number, title: string]
   /** 标签关闭 */
-  (e: 'onClose', name: string | number): void
+  onClose: [name: string | number]
   /** v-model 更新 */
-  (e: 'update:modelValue', value: string | number): void
+  'update:modelValue': [value: string | number]
 }
 
 /**

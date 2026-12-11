@@ -232,7 +232,7 @@ const searchStyle = computed(() => {
 /**
  * @title 处理输入事件
  */
-const handleInput = (event: { detail?: { value?: string } }) => {
+const handleInput = (event: any) => {
   const value = event.detail?.value ?? ''
   emit('update:modelValue', value)
   emit('onInput', value)
@@ -241,7 +241,7 @@ const handleInput = (event: { detail?: { value?: string } }) => {
 /**
  * @title 处理聚焦事件
  */
-const handleFocus = (event: { detail?: { value?: string } }) => {
+const handleFocus = (event: any) => {
   focused.value = true
   emit('onFocus', event)
 }
@@ -249,7 +249,7 @@ const handleFocus = (event: { detail?: { value?: string } }) => {
 /**
  * @title 处理失焦事件
  */
-const handleBlur = (event: { detail?: { value?: string } }) => {
+const handleBlur = (event: any) => {
   focused.value = false
   emit('onBlur', event)
   emit('onChange', props.modelValue)

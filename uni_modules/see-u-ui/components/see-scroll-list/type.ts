@@ -60,8 +60,8 @@ export interface ScrollViewScrollEvent {
 /**
  * SeeScrollList 组件事件
  */
-export interface SeeScrollListEmits {
-  (e: 'onScroll', event: ScrollViewScrollEvent): void
-  (e: 'onScrollToLower'): void
-  (e: 'onScrollToUpper'): void
+export type SeeScrollListEmits = {
+  onScroll: [event: ScrollViewScrollEvent]
+  onScrollToLower: []
+  onScrollToUpper: []
 }

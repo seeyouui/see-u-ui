@@ -13,5 +13,5 @@
     "strict": false,
     "skipLibCheck": true
   },
-  "include": ["**/*.ts", "**/*.tsx", "**/*.vue", "tests/**/*", "vitest.config.ts"]
+  "include": ["**/*.ts", "**/*.tsx", "**/*.vue", "tests/**/*", "vitest.config.ts", "shims-uni.d.ts"]
 }

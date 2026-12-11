@@ -29,9 +29,9 @@ export interface SeePaginationProps {
 /**
  * SeePagination 事件
  */
-export interface SeePaginationEmits {
+export type SeePaginationEmits = {
   /** 页码变更 */
-  (e: 'onChange', page: number, pageSize: number): void
+  onChange: [page: number, pageSize: number]
   /** v-model 更新 */
-  (e: 'update:modelValue', value: number): void
+  'update:modelValue': [value: number]
 }

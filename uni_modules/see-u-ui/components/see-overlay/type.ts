@@ -43,9 +43,9 @@ export interface SeeOverlayProps {
 /**
  * SeeOverlay 组件事件
  */
-export interface SeeOverlayEmits {
-  onClick: () => void
-  onClose: () => void
-  onOpen: () => void
-  'update:show': (value: boolean) => void
+export type SeeOverlayEmits = {
+  onClick: []
+  onClose: []
+  onOpen: []
+  'update:show': [value: boolean]
 }

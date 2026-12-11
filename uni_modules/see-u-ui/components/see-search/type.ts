@@ -46,23 +46,23 @@ export interface SeeSearchProps {
 }
 
 /** SeeSearch Events */
-export interface SeeSearchEmits {
+export type SeeSearchEmits = {
   /** 输入时触发 */
-  onInput: (value: string) => void
+  onInput: [value: string]
   /** 值变化时触发 */
-  onChange: (value: string) => void
+  onChange: [value: string]
   /** 聚焦时触发 */
-  onFocus: (event: InputFocusBlurEvent) => void
+  onFocus: [event: InputFocusBlurEvent]
   /** 失焦时触发 */
-  onBlur: (event: InputFocusBlurEvent) => void
+  onBlur: [event: InputFocusBlurEvent]
   /** 清除时触发 */
-  onClear: () => void
+  onClear: []
   /** 搜索时触发（键盘确认） */
-  onSearch: (value: string) => void
+  onSearch: [value: string]
   /** 取消时触发 */
-  onCancel: () => void
+  onCancel: []
   /** v-model 更新 */
-  'update:modelValue': (value: string) => void
+  'update:modelValue': [value: string]
 }
 
 /** SeeSearch 暴露方法 */

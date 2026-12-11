@@ -92,21 +92,21 @@ export interface SeeUploadProps {
 }
 
 /** SeeUpload Events */
-export interface SeeUploadEmits {
+export type SeeUploadEmits = {
   /** 文件列表变化时触发 */
-  onChange: (fileList: UploadFileItem[]) => void
+  onChange: [fileList: UploadFileItem[]]
   /** 文件超出大小限制时触发 */
-  onOversize: (file: UploadFileItem) => void
+  onOversize: [file: UploadFileItem]
   /** 删除文件时触发 */
-  onDelete: (file: UploadFileItem) => void
+  onDelete: [file: UploadFileItem]
   /** 预览文件时触发 */
-  onPreview: (file: UploadFileItem) => void
+  onPreview: [file: UploadFileItem]
   /** 点击上传区域时触发 */
-  onClickUpload: () => void
+  onClickUpload: []
   /** 上传失败时触发 */
-  onError: (error: Error) => void
+  onError: [error: Error]
   /** v-model 更新 */
-  'update:modelValue': (fileList: UploadFileItem[]) => void
+  'update:modelValue': [fileList: UploadFileItem[]]
 }
 
 export type { FormContext } from '../../utils/shared/form-types'

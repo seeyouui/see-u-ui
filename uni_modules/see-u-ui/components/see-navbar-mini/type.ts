@@ -15,7 +15,7 @@ export interface SeeNavbarMiniProps {
 /**
  * SeeNavbarMini 事件
  */
-export interface SeeNavbarMiniEmits {
+export type SeeNavbarMiniEmits = {
   /** 返回按钮点击 */
-  (e: 'onBack'): void
+  onBack: []
 }

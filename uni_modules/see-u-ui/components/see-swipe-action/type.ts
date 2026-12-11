@@ -77,11 +77,11 @@ export interface SeeSwipeActionProps {
 /**
  * SeeSwipeAction 组件事件
  */
-export interface SeeSwipeActionEmits {
+export type SeeSwipeActionEmits = {
   /** 点击操作按钮 */
-  onClick: (action: SwipeActionItem, index: number, side: 'left' | 'right') => void
+  onClick: [action: SwipeActionItem, index: number, side: 'left' | 'right']
   /** 滑动打开时触发 */
-  onOpen: (side: 'left' | 'right') => void
+  onOpen: [side: 'left' | 'right']
   /** 关闭时触发 */
-  onClose: () => void
+  onClose: []
 }

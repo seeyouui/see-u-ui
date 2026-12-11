@@ -30,7 +30,9 @@
     "lint-staged": "^16.2.7",
     "prettier": "^3.7.4",
     "vitest": "^4.0.16",
-    "vue-eslint-parser": "^10.2.0"
+    "vue-eslint-parser": "^10.2.0",
+    "vue-tsc": "^2.2.12",
+    "typescript": "~5.9.3"
   },
   "scripts": {
     "lint": "eslint . --fix",
@@ -51,7 +53,8 @@
     "ai:sync-npm": "node scripts/sync-npm.mjs",
     "ai:gen": "pnpm ai:registry && pnpm ai:artifacts && pnpm ai:web-types && pnpm ai:format",
     "ai:format": "prettier --write --log-level warn scripts/gen-ai-meta/registry.json scripts/gen-ai-meta/report.json uni_modules/see-u-ui/web-types.json AGENTS.md CLAUDE.md",
-    "ai:check": "pnpm ai:gen && git diff --exit-code -- scripts/gen-ai-meta/registry.json scripts/gen-ai-meta/report.json uni_modules/see-u-ui/web-types.json AGENTS.md CLAUDE.md llms.txt llms-full.txt .cursorrules scripts/gen-ai-meta/_artifacts.txt scripts/gen-ai-meta/_web-types.txt scripts/gen-ai-meta/metrics.txt"
+    "ai:check": "pnpm ai:gen && git diff --exit-code -- scripts/gen-ai-meta/registry.json scripts/gen-ai-meta/report.json uni_modules/see-u-ui/web-types.json AGENTS.md CLAUDE.md llms.txt llms-full.txt .cursorrules scripts/gen-ai-meta/_artifacts.txt scripts/gen-ai-meta/_web-types.txt scripts/gen-ai-meta/metrics.txt",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.typecheck.json"
   },
   "config": {
     "commitizen": {

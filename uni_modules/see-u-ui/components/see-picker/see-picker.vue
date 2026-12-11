@@ -343,6 +343,12 @@ const triggerClasses = computed(() => {
 /**
  * @title 获取联动模式下的显示文本
  */
+function getPickerChildren(option: PickerOption | undefined): PickerOption[] | undefined {
+  if (!option) return undefined
+  const raw = option[props.childrenKey]
+  return Array.isArray(raw) ? (raw as PickerOption[]) : undefined
+}
+
 function getCascadeDisplayText(): string {
   const texts: string[] = []
   let columns: PickerOption[] = props.columns as PickerOption[]
@@ -351,8 +357,9 @@ function getCascadeDisplayText(): string {
     const idx = selectedIndices.value[i]
     if (idx >= 0 && columns[idx]) {
       texts.push(String(columns[idx][props.labelKey]))
-      if (columns[idx][props.childrenKey]) {
-        columns = columns[idx][props.childrenKey]!
+      const next = getPickerChildren(columns[idx])
+      if (next) {
+        columns = next
       } else {
         break
       }
@@ -407,8 +414,9 @@ function initCascadeIndices(): void {
     const actualIdx = idx >= 0 ? idx : 0
     indices.push(actualIdx)
 
-    if (columns[actualIdx]?.[props.childrenKey]) {
-      columns = columns[actualIdx][props.childrenKey]!
+    const nextCols = getPickerChildren(columns[actualIdx])
+    if (nextCols) {
+      columns = nextCols
       cascadeColumns.push(columns)
     } else {
       break
@@ -418,8 +426,8 @@ function initCascadeIndices(): void {
   // 如果没有初始值，沿默认 index(0) 逐层向下把所有联动层建满
   if (indices.length === 0 && columns.length > 0) {
     indices.push(0)
-    while (columns[0]?.[props.childrenKey]) {
-      columns = columns[0][props.childrenKey]!
+    while (getPickerChildren(columns[0])) {
+      columns = getPickerChildren(columns[0])!
       cascadeColumns.push(columns)
       indices.push(0)
     }
@@ -603,8 +611,9 @@ function updateCascadeChildren(parentColIndex: number): void {
   columns.length = parentColIndex + 1
 
   // 添加子列
-  if (parentOption[props.childrenKey]) {
-    columns.push(parentOption[props.childrenKey]!)
+  const childCol = getPickerChildren(parentOption)
+  if (childCol) {
+    columns.push(childCol)
     // 新列默认选中第一个
     if (selectedIndices.value.length <= parentColIndex + 1) {
       selectedIndices.value.push(0)
@@ -636,41 +645,27 @@ function updateCascadeChildren(parentColIndex: number): void {
 /**
  * @title 获取当前选中值
  */
+function getOptionValue(opt: PickerOption | undefined): string | number | '' {
+  if (!opt) return ''
+  const v = opt[props.valueKey]
+  return typeof v === 'string' || typeof v === 'number' ? v : ''
+}
+
 function getCurrentValue(): string | number | (string | number)[] {
   const columns = displayColumns.value
 
   if (props.isCascade) {
-    return selectedIndices.value
-      .map((idx, colIndex) => {
-        const col = columns[colIndex]
-        if (col && col[idx]) {
-          return col[idx][props.valueKey]
-        }
-        return ''
-      })
-      .filter((v) => v !== '')
+    return selectedIndices.value.map((idx, colIndex) => getOptionValue(columns[colIndex]?.[idx])).filter((v) => v !== '')
   }
 
   // 单列模式
   if (columns.length === 1) {
     const idx = selectedIndices.value[0]
-    const col = columns[0]
-    if (col && col[idx]) {
-      return col[idx][props.valueKey]
-    }
-    return ''
+    return getOptionValue(columns[0]?.[idx])
   }
 
   // 多列模式
-  return columns
-    .map((col, i) => {
-      const idx = selectedIndices.value[i]
-      if (col && col[idx]) {
-        return col[idx][props.valueKey]
-      }
-      return ''
-    })
-    .filter((v) => v !== '')
+  return columns.map((col, i) => getOptionValue(col?.[selectedIndices.value[i]])).filter((v) => v !== '')
 }
 
 /**

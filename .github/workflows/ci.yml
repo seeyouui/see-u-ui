@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   quality:
-    name: Lint · Format · Test
+    name: Lint · Format · Typecheck · Test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,6 +36,9 @@ jobs:
 
       - name: Format
         run: pnpm format:check
+
+      - name: Typecheck (library)
+        run: pnpm typecheck
 
       - name: Unit tests (H5)
         run: pnpm test:run

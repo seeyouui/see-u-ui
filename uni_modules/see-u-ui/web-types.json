@@ -8741,6 +8741,14 @@
                 "type": "string"
               },
               "description": "空数据提示文字"
+            },
+            {
+              "name": "searchPlaceholder",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "搜索框占位文字"
             }
           ],
           "events": [],

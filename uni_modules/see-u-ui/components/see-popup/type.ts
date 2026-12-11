@@ -107,17 +107,17 @@ export interface SeePopupProps {
 /**
  * SeePopup 组件事件
  */
-export interface SeePopupEmits {
+export type SeePopupEmits = {
   /** 弹出层打开时触发 */
-  onOpen: () => void
+  onOpen: []
   /** 弹出层打开动画结束时触发 */
-  onOpened: () => void
+  onOpened: []
   /** 弹出层关闭时触发 */
-  onClose: () => void
+  onClose: []
   /** 弹出层关闭动画结束时触发 */
-  onClosed: () => void
+  onClosed: []
   /** 点击遮罩时触发 */
-  onClickOverlay: () => void
+  onClickOverlay: []
   /** v-model 更新 */
-  'update:show': (value: boolean) => void
+  'update:show': [value: boolean]
 }

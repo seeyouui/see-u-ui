@@ -330,7 +330,7 @@ const inputClasses = computed(() => {
  * @title 处理输入事件
  * @description 处理用户输入，支持 formatter/parser 和 v-model 双向绑定
  */
-const handleInput = (event: InputEvent) => {
+const handleInput = (event: any) => {
   let value: string | number = event.detail?.value ?? ''
 
   // parser: 将格式化后的内容解析回原始值
@@ -370,7 +370,7 @@ const handleInput = (event: InputEvent) => {
 /**
  * @title 处理聚焦事件
  */
-const handleFocus = (event: InputEvent) => {
+const handleFocus = (event: any) => {
   focused.value = true
   emit('onFocus', event)
 }
@@ -379,7 +379,7 @@ const handleFocus = (event: InputEvent) => {
  * @title 处理失焦事件
  * @description 触发 onBlur、onChange，同步 useField 校验
  */
-const handleBlur = (event: InputEvent) => {
+const handleBlur = (event: any) => {
   focused.value = false
   emit('onBlur', event)
   emit('onChange', props.modelValue)
@@ -392,7 +392,7 @@ const handleBlur = (event: InputEvent) => {
 /**
  * @title 处理键盘确认事件
  */
-const handleConfirm = (_event: InputEvent) => {
+const handleConfirm = (_event: any) => {
   emit('onConfirm', props.modelValue)
 }
 

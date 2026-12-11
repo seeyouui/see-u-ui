@@ -53,13 +53,13 @@ export interface SeeCityLocateProps {
 /**
  * SeeCityLocate 事件
  */
-export interface SeeCityLocateEmits {
+export type SeeCityLocateEmits = {
   /** 选择城市 */
-  (e: 'onSelect', city: CityInfo): void
+  onSelect: [city: CityInfo]
   /** 定位成功 */
-  (e: 'onLocate', city: CityInfo): void
+  onLocate: [city: CityInfo]
   /** 定位失败 */
-  (e: 'onLocateError', error: string): void
+  onLocateError: [error: string]
   /** v-model 更新 */
-  (e: 'update:modelValue', city: CityInfo): void
+  'update:modelValue': [city: CityInfo]
 }

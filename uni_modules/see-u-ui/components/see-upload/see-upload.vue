@@ -455,8 +455,13 @@ async function chooseImage(count: number): Promise<UploadFileItem[]> {
       sourceType: getSourceType(),
       success: async (res) => {
         const files: UploadFileItem[] = []
+        const tempFiles = (Array.isArray(res.tempFiles) ? res.tempFiles : [res.tempFiles]).filter(Boolean) as Array<{
+          path?: string
+          size?: number
+          type?: string
+        }>
         for (const path of res.tempFilePaths) {
-          const tempFile = res.tempFiles.find((f) => f.path === path)
+          const tempFile = tempFiles.find((f) => f.path === path)
           let finalPath = path
 
           // 压缩图片
@@ -499,14 +504,21 @@ async function chooseVideo(): Promise<UploadFileItem[]> {
       maxDuration: 60,
       camera: props.isCamera ? 'front' : 'back',
       success: (res) => {
+        // uni-app 各端 ChooseVideoSuccess 字段不完全一致，做窄化扩展
+        const video = res as {
+          tempFilePath: string
+          size: number
+          type?: string
+          thumbTempFilePath?: string
+        }
         const file: UploadFileItem = {
           id: generateFileId(),
-          url: res.tempFilePath,
-          tempFilePath: res.tempFilePath,
-          size: res.size,
-          type: res.type || 'video/mp4',
-          name: res.tempFilePath.split('/').pop() || '',
-          thumb: res.thumbTempFilePath || '',
+          url: video.tempFilePath,
+          tempFilePath: video.tempFilePath,
+          size: video.size,
+          type: video.type || 'video/mp4',
+          name: video.tempFilePath.split('/').pop() || '',
+          thumb: video.thumbTempFilePath || '',
           status: 'done'
         }
         resolve([file])

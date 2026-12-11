@@ -32,19 +32,19 @@ export interface SeeParseProps {
   allowedAttrs?: string[]
 }
 
-export interface SeeParseEmits {
+export type SeeParseEmits = {
   /** 内容解析完成 */
-  (e: 'onLoad', nodes: SeeParseNode[]): void
+  onLoad: [nodes: SeeParseNode[]]
   /** 解析失败 */
-  (e: 'onError', err: Error): void
+  onError: [err: Error]
   /** 点击富文本容器 */
-  (e: 'onClick', event: any): void
+  onClick: [event: any]
   /** 点击链接（H5 默认拦截 javascript: 协议） */
-  (e: 'onLinkTap', href: string, event: any): void
+  onLinkTap: [href: string, event: any]
   /** 点击图片 */
-  (e: 'onImgTap', src: string, urls: string[], event: any): void
+  onImgTap: [src: string, urls: string[], event: any]
   /** 组件挂载就绪 */
-  (e: 'onReady'): void
+  onReady: []
 }
 
 export type { UseHtmlParserOptions }

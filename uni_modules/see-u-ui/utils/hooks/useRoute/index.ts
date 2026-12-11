@@ -79,7 +79,8 @@ export function useRoute(): UseRouteReturn {
       const url = appendParams(options.url, options.params)
       uni.navigateTo({
         url,
-        animationType: options.animationType,
+        // RouteOptions 含 APP 扩展动画名，与官方 NavigateToOptions 不完全重叠
+        animationType: options.animationType as any,
         animationDuration: 300,
         success: () => {
           currentRoute.value = { path: options.url, params: options.params || {} }

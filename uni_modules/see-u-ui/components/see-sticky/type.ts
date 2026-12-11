@@ -26,6 +26,6 @@ export interface SeeStickyProps {
 /**
  * SeeSticky 组件事件
  */
-export interface SeeStickyEmits {
-  (e: 'onScroll', data: { isFixed: boolean; scrollTop: number }): void
+export type SeeStickyEmits = {
+  onScroll: [data: { isFixed: boolean; scrollTop: number }]
 }

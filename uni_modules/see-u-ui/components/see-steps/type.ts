@@ -37,11 +37,11 @@ export interface SeeStepsProps {
 /**
  * SeeSteps 事件
  */
-export interface SeeStepsEmits {
+export type SeeStepsEmits = {
   /** 步骤切换 */
-  (e: 'onChange', index: number, step: StepItem): void
+  onChange: [index: number, step: StepItem]
   /** v-model 同步（点击切换时） */
-  (e: 'update:modelValue', value: number): void
+  'update:modelValue': [value: number]
   /** 完成所有步骤 */
-  (e: 'onFinish'): void
+  onFinish: []
 }

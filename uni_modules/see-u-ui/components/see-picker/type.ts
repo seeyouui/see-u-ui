@@ -67,17 +67,17 @@ export interface SeePickerProps {
 }
 
 /** SeePicker Events */
-export interface SeePickerEmits {
+export type SeePickerEmits = {
   /** 选中值变化时触发 */
-  onChange: (value: string | number | (string | number)[], index: number) => void
+  onChange: [value: string | number | (string | number)[], index: number]
   /** 确认时触发 */
-  onConfirm: (value: string | number | (string | number)[]) => void
+  onConfirm: [value: string | number | (string | number)[]]
   /** 取消时触发 */
-  onCancel: () => void
+  onCancel: []
   /** 列变化时触发（联动模式） */
-  onColumnChange: (index: number) => void
+  onColumnChange: [index: number]
   /** v-model 更新 */
-  'update:modelValue': (value: string | number | (string | number)[]) => void
+  'update:modelValue': [value: string | number | (string | number)[]]
 }
 
 /** 滚轮状态 */

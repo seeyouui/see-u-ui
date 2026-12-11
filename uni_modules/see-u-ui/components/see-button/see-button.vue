@@ -169,7 +169,7 @@ const getHoverClass = computed(() => {
  *
  * @param {Event} e 触摸或点击事件对象
  */
-const onTouchstart = (e: TouchEvent) => {
+const onTouchstart = (e: TouchEvent | PointerEvent | MouseEvent | Event) => {
   active.value = false
   nextTick(() => activeWaves(e))
 }
@@ -196,7 +196,8 @@ const onClick = (e: unknown) => {
  *
  * @param {TouchEvent} e 触摸事件
  */
-const activeWaves = (e: TouchEvent) => {
+const activeWaves = (e: TouchEvent | PointerEvent | MouseEvent | Event) => {
+  const te = e as TouchEvent
   getClientRect().then((data: ClientRectData) => {
     if (!data?.height) return
 
@@ -210,33 +211,33 @@ const activeWaves = (e: TouchEvent) => {
 
     // #ifdef H5
     // H5 走 click，无 touches，取 clientX/clientY，changedTouches 兜底
-    if (typeof e.clientX === 'number') {
-      touchesX = e.clientX
-      touchesY = e.clientY as number
-    } else if (e.changedTouches && e.changedTouches[0]) {
-      touchesX = e.changedTouches[0].clientX
-      touchesY = e.changedTouches[0].clientY
-    } else if (e.touches && e.touches[0]) {
-      touchesX = e.touches[0].clientX
-      touchesY = e.touches[0].clientY
+    if (typeof te.clientX === 'number') {
+      touchesX = te.clientX
+      touchesY = te.clientY as number
+    } else if (te.changedTouches && te.changedTouches[0]) {
+      touchesX = te.changedTouches[0].clientX
+      touchesY = te.changedTouches[0].clientY
+    } else if (te.touches && te.touches[0]) {
+      touchesX = te.touches[0].clientX
+      touchesY = te.touches[0].clientY
     }
     // #endif
 
     // #ifndef H5
     // #ifdef MP-BAIDU
-    touchesX = e.changedTouches[0].clientX
-    touchesY = e.changedTouches[0].clientY
+    touchesX = te.changedTouches[0].clientX
+    touchesY = te.changedTouches[0].clientY
     // #endif
 
     // #ifdef MP-ALIPAY
-    touchesX = e.detail.clientX
-    touchesY = e.detail.clientY
+    touchesX = te.detail.clientX
+    touchesY = te.detail.clientY
     // #endif
 
     // #ifndef MP-BAIDU
     // #ifndef MP-ALIPAY
-    touchesX = e.touches[0].clientX
-    touchesY = e.touches[0].clientY
+    touchesX = te.touches[0].clientX
+    touchesY = te.touches[0].clientY
     // #endif
     // #endif
     // #endif

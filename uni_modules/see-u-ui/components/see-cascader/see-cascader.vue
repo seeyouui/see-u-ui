@@ -286,11 +286,16 @@ const triggerClasses = computed(() => {
 /**
  * 将选项列表映射为节点列表
  */
+function getOptionChildren(option: CascaderOption): CascaderOption[] | undefined {
+  const raw = option[cKey.value]
+  return Array.isArray(raw) ? (raw as CascaderOption[]) : undefined
+}
+
 function mapOptionsToNodes(options: CascaderOption[], level: number): CascaderNode[] {
   return options.map((option) => {
     const value = option[vKey.value] ?? ''
     const text = option[lKey.value] ?? ''
-    const children = option[cKey.value]
+    const children = getOptionChildren(option)
     const isLeaf = props.isLazy ? option.isLeaf !== false : !children || children.length === 0
 
     return {
@@ -350,7 +355,7 @@ function initPanelsFromValue(): void {
     })
 
     const matchedOption = nodes[matchedIndex].option
-    const children = matchedOption[cKey.value]
+    const children = getOptionChildren(matchedOption)
 
     if (children && children.length > 0) {
       currentOptions = children
@@ -366,7 +371,7 @@ function initPanelsFromValue(): void {
     if (lastPanel.selectedValue != null) {
       const lastNode = lastPanel.nodes.find((n) => n.isSelected)
       if (lastNode && !lastNode.isLeaf) {
-        const children = lastNode.option[cKey.value]
+        const children = getOptionChildren(lastNode.option)
         if (children && children.length > 0) {
           newPanels.push({
             level: newPanels.length,
@@ -431,7 +436,7 @@ function handleOptionClick(node: CascaderNode): void {
     loadChildren(node)
   } else {
     // 有子选项，进入下一级
-    const children = node.option[cKey.value]
+    const children = getOptionChildren(node.option)
     if (children && children.length > 0) {
       const nextLevel = node.level + 1
       panels.value.push({

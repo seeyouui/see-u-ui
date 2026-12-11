@@ -556,7 +556,7 @@ function handleClear(): void {
 /**
  * @title 处理搜索输入
  */
-function handleSearchInput(event: { detail: { value: string } }): void {
+function handleSearchInput(event: any): void {
   const query = event.detail?.value ?? ''
   searchQuery.value = query
 

@@ -261,7 +261,7 @@ defineExpose({
       <view ref="containerRef" class="see-virtual-list__track" :style="trackStyle">
         <view
           v-for="item in visibleItems"
-          :key="keyField ? ((item.item as Record<string, unknown>)[keyField] ?? item.index) : item.index"
+          :key="String(keyField ? ((item.item as Record<string, unknown>)[keyField] ?? item.index) : item.index)"
           class="see-virtual-list__item"
           :style="itemStyle"
           @tap="handleItemClick(item.item, item.index)"

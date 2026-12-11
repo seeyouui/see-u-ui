@@ -87,15 +87,15 @@ export interface SeeActionSheetProps {
 /**
  * SeeActionSheet 组件事件
  */
-export interface SeeActionSheetEmits {
+export type SeeActionSheetEmits = {
   /** 选择选项时触发 */
-  onSelect: (action: ActionSheetAction, index: number) => void
+  onSelect: [action: ActionSheetAction, index: number]
   /** 点击取消时触发 */
-  onCancel: () => void
+  onCancel: []
   /** 打开时触发 */
-  onOpen: () => void
+  onOpen: []
   /** 关闭时触发 */
-  onClose: () => void
+  onClose: []
   /** v-model 更新 */
-  'update:show': (value: boolean) => void
+  'update:show': [value: boolean]
 }

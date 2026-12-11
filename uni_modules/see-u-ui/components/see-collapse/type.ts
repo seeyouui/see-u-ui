@@ -22,11 +22,11 @@ export interface SeeCollapseProps {
 /**
  * SeeCollapse 父容器事件
  */
-export interface SeeCollapseEmits {
+export type SeeCollapseEmits = {
   /** 展开项变化时触发 */
-  onChange: (activeNames: (string | number)[]) => void
+  onChange: [activeNames: (string | number)[]]
   /** v-model 更新 */
-  'update:modelValue': (value: (string | number)[]) => void
+  'update:modelValue': [value: (string | number)[]]
 }
 
 /**
@@ -67,9 +67,9 @@ export interface SeeCollapseItemProps {
 /**
  * SeeCollapseItem 子项事件
  */
-export interface SeeCollapseItemEmits {
+export type SeeCollapseItemEmits = {
   /** 点击标题时触发 */
-  onClick: (name: string | number) => void
+  onClick: [name: string | number]
 }
 
 /**

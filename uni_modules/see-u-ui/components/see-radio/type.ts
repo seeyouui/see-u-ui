@@ -24,11 +24,11 @@ export interface RadioProps {
 }
 
 /** Radio 事件 */
-export interface RadioEmits {
+export type RadioEmits = {
   /** 状态变化时触发 */
-  onChange: (value: string | number | boolean) => void
+  onChange: [value: string | number | boolean]
   /** v-model 更新 */
-  'update:modelValue': (value: string | number | boolean) => void
+  'update:modelValue': [value: string | number | boolean]
 }
 
 /** RadioGroup 组件 Props */
