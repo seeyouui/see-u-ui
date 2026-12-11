@@ -73,6 +73,7 @@ import { SeePullRefresh } from './components/see-pull-refresh/index'
 import { SeeFloatingPanel } from './components/see-floating-panel/index'
 import { SeeFloatingBubble } from './components/see-floating-bubble/index'
 import { SeeHighlight } from './components/see-highlight/index'
+import { SeeTransition } from './components/see-transition/index'
 import { SeeTour } from './components/see-tour/index'
 import { SeeSubmitBar } from './components/see-submit-bar/index'
 import { SeeGoodsAction, SeeGoodsActionIcon, SeeGoodsActionButton } from './components/see-goods-action/index'
@@ -239,6 +240,7 @@ const components: Component[] = [
   SeeFloatingPanel,
   SeeFloatingBubble,
   SeeHighlight,
+  SeeTransition,
   SeeTour,
   SeeSubmitBar,
   SeeGoodsAction,
@@ -471,6 +473,7 @@ export type {
   FloatingBubbleGap
 } from './components/see-floating-bubble/type'
 export type { SeeHighlightProps, SeeHighlightEmits, HighlightSegment } from './components/see-highlight/type'
+export type { SeeTransitionProps, SeeTransitionEmits, SeeTransitionExpose, TransitionName } from './components/see-transition/type'
 export type { SeeLoadMoreProps, SeeLoadMoreEmits, LoadMoreStatus } from './components/see-load-more/type'
 export type { SeeTourProps, SeeTourEmits, SeeTourExpose, TourStep, TourPlacement } from './components/see-tour/type'
 export type { SeeSubmitBarProps, SubmitBarButtonType } from './components/see-submit-bar/type'

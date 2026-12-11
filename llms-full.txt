@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 116 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 117 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -454,6 +454,37 @@
 ```
 ```html
 <see-text-ellipsis position="middle" content="前缀很长……后缀也很长" />
+```
+
+### Transition 过渡动画 `<see-transition>`
+
+声明式进入/离开过渡，内置 fade / slide / zoom 等动画，基于 useTransition，适合包裹任意内容做显隐动效。
+文档: https://www.seeuui.cn/components/transition/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| show | `boolean` | 否 | false | 是否展示（支持 v-model:show） |
+| name | `\| 'fade'` | 否 | 'fade' | 动画类型 |
+| duration | `number \| { enter?: number; leave?: number }` | 否 | 300 | 动画时长（ms）；可传对象分别控制进入/离开 |
+| isAppear | `boolean` | 否 | false | 初次渲染且 show=true 时是否播放进入动画 |
+| customClass | `string` | 否 | '' | 自定义根节点 class |
+| isDestroyOnHide | `boolean` | 否 | true | 离开动画结束后是否销毁插槽内容（false 时仅隐藏） |
+
+**Slots**: `default`
+
+**示例**
+
+```html
+<see-transition :show="show" name="fade">
+  <view>内容</view>
+</see-transition>
+```
+```html
+<see-transition v-model:show="show" name="slide-up" :duration="280">
+  <view class="card">面板</view>
+</see-transition>
 ```
 
 ## 表单组件

@@ -12510,6 +12510,73 @@
           ]
         },
         {
+          "name": "see-transition",
+          "description": "声明式进入/离开过渡，内置 fade / slide / zoom 等动画，基于 useTransition，适合包裹任意内容做显隐动效。",
+          "doc-url": "https://www.seeuui.cn/components/transition/",
+          "attributes": [
+            {
+              "name": "show",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否展示（支持 v-model:show）",
+              "default": "false"
+            },
+            {
+              "name": "name",
+              "value": {
+                "kind": "expression",
+                "type": "| 'fade'"
+              },
+              "description": "动画类型",
+              "default": "'fade'"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "number | { enter?: number; leave?: number }"
+              },
+              "description": "动画时长（ms）；可传对象分别控制进入/离开",
+              "default": "300"
+            },
+            {
+              "name": "isAppear",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "初次渲染且 show=true 时是否播放进入动画",
+              "default": "false"
+            },
+            {
+              "name": "customClass",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义根节点 class",
+              "default": "''"
+            },
+            {
+              "name": "isDestroyOnHide",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "离开动画结束后是否销毁插槽内容（false 时仅隐藏）",
+              "default": "true"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-tree",
           "description": "树形控件,展示层级数据,支持单选/多选/级联勾选、手风琴、连接线、搜索过滤、懒加载与虚拟滚动",
           "doc-url": "https://www.seeuui.cn/components/tree/",
