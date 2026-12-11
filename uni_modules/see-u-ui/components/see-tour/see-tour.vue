@@ -497,7 +497,7 @@ defineExpose({ next, prev, finish, skip, refresh: refreshTarget })
 }
 
 .see-tour__btn--primary {
-  color: #fff;
+  color: var(--see-dark-text, #fff);
   background: var(--see-primary, #3c9cff);
 }
 
