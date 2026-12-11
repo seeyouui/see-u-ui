@@ -13,7 +13,7 @@
         <text class="see-no-network__icon-text">{{ props.icon || '📡' }}</text>
       </view>
       <text class="see-no-network__text">{{ displayText }}</text>
-      <view class="see-no-network__retry" @click="handleRetry">
+      <view class="see-no-network__retry" @tap="handleRetry" @click="handleRetry">
         <text class="see-no-network__retry-text">{{ displayRetryText }}</text>
       </view>
     </view>
@@ -32,7 +32,7 @@
  * @property {String} icon 图标名称
  * @property {Boolean} autoCheck 是否自动监听
  * @property {Number} retryInterval 自动重试间隔(ms)
- * @event {Function} onRetry 点击重试时触发
+ * @event {Function} onRetry 点击/轻触重试时触发（模板同时绑定 @tap 与 @click，跨端一致）
  * @event {Function} onNetworkChange 网络状态变化时触发
  */
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
@@ -111,9 +111,16 @@ const checkNetwork = () => {
   // #endif
 }
 
+// 部分端同一手势会同时触发 tap 与 click；同步锁 + 微任务释放，避免连发又不挡住有意的多次重试
+let retryLock = false
 const handleRetry = () => {
+  if (retryLock) return
+  retryLock = true
   emit('onRetry')
   checkNetwork()
+  Promise.resolve().then(() => {
+    retryLock = false
+  })
 }
 
 onMounted(() => {

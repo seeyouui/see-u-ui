@@ -38,6 +38,20 @@ describe('SeeLoadingPage', () => {
     expect(message.text().length).toBeGreaterThan(0)
   })
 
+  it('hides message text when isShowMessage is false', () => {
+    const wrapper = mount(SeeLoadingPage, {
+      props: { loading: true, message: '加载中...', isShowMessage: false }
+    })
+    expect(wrapper.find('.see-loading-page__message').exists()).toBe(false)
+  })
+
+  it('still hides message when isShowMessage is false even with empty message', () => {
+    const wrapper = mount(SeeLoadingPage, {
+      props: { loading: true, message: '', isShowMessage: false }
+    })
+    expect(wrapper.find('.see-loading-page__message').exists()).toBe(false)
+  })
+
   it('applies fullscreen class when isFullscreen is true', () => {
     const wrapper = mount(SeeLoadingPage, {
       props: { loading: true, isFullscreen: true }

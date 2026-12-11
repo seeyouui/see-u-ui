@@ -1505,6 +1505,7 @@
 | --- | --- | --- | --- |
 | loading | `boolean` | 否 | @default true |
 | message | `string` | 否 | @default '加载中...' |
+| isShowMessage | `boolean` | 否 | @default true |
 | iconType | `LoadingIconType` | 否 | @default 'spinner' |
 | iconSize | `string` | 否 | @default '80rpx' |
 | isFullscreen | `boolean` | 否 | @default false |

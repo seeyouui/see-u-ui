@@ -13,7 +13,7 @@
     >
       <view class="see-loading-page__content">
         <see-loading-icon :type="props.iconType" :size="props.iconSize" />
-        <text v-if="resolvedMessage" class="see-loading-page__message">
+        <text v-if="props.isShowMessage && resolvedMessage" class="see-loading-page__message">
           {{ resolvedMessage }}
         </text>
       </view>
@@ -33,6 +33,7 @@
  * @tutorial https://www.seeuui.cn/components/loading-page/
  * @property {Boolean} loading 是否加载中
  * @property {String} message 加载提示文字
+ * @property {Boolean} isShowMessage 是否显示加载提示文字
  * @property {String} iconType 加载图标类型
  * @property {String} iconSize 加载图标大小
  * @property {Boolean} isFullscreen 是否全屏
@@ -50,6 +51,7 @@ const { t } = useI18n()
 const props = withDefaults(defineProps<SeeLoadingPageProps>(), {
   loading: true,
   message: '',
+  isShowMessage: true,
   iconType: 'spinner',
   iconSize: '80rpx',
   isFullscreen: false,
