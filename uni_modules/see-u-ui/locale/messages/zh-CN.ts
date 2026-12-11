@@ -75,6 +75,7 @@ import shareSheet from './shareSheet'
 import signature from './signature'
 import pullRefresh from './pullRefresh'
 import submitBar from './submitBar'
+import goodsAction from './goodsAction'
 import countTo from './countTo'
 import list from './list'
 import virtualList from './virtualList'
@@ -168,6 +169,7 @@ const zhCN = {
   ...signature['zh-CN'],
   ...pullRefresh['zh-CN'],
   ...submitBar['zh-CN'],
+  ...goodsAction['zh-CN'],
   ...countTo['zh-CN'],
   ...list['zh-CN'],
   ...virtualList['zh-CN'],
