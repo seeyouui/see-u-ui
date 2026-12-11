@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T21:42:36.844Z",
-  "total": 130,
-  "withMeta": 130,
+  "generatedAt": "2026-12-11T21:50:31.730Z",
+  "total": 131,
+  "withMeta": 131,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -3896,6 +3896,108 @@
         {
           "title": "垂直分割",
           "code": "<see-divider is-vertical />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeDrag",
+      "tag": "see-drag",
+      "title": "拖拽",
+      "titleEn": "Drag",
+      "category": "布局组件",
+      "description": "通用拖拽容器：限制轴向、边界内移动、松手吸边与受控 offset，适合包裹任意内容做可拖动悬浮块。",
+      "docUrl": "/components/drag/",
+      "props": [
+        {
+          "name": "direction",
+          "required": false,
+          "type": "'x' | 'y' | 'both' | 'lock'",
+          "description": "拖拽轴向；lock 表示不可拖拽",
+          "default": "'both'"
+        },
+        {
+          "name": "isAttract",
+          "required": false,
+          "type": "boolean",
+          "description": "松手后是否吸边（水平）",
+          "default": "false"
+        },
+        {
+          "name": "boundary",
+          "required": false,
+          "type": "DragBoundary",
+          "description": "拖拽边界（相对屏幕边缘的内边距，px） top: 0, left: 0, right: 0, bottom: 0 }",
+          "default": "{"
+        },
+        {
+          "name": "offset",
+          "required": false,
+          "type": "DragOffset",
+          "description": "受控偏移（可用 v-model:offset）"
+        },
+        {
+          "name": "left",
+          "required": false,
+          "type": "number",
+          "description": "初始距左（px）；未传 offset 时生效",
+          "default": "24"
+        },
+        {
+          "name": "top",
+          "required": false,
+          "type": "number",
+          "description": "初始距顶（px）；未传 offset 时生效",
+          "default": "120"
+        },
+        {
+          "name": "width",
+          "required": false,
+          "type": "number",
+          "description": "元素宽度（用于边界计算；不传则用测量或默认 48）"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number",
+          "description": "元素高度（用于边界计算；不传则用测量或默认 48）"
+        },
+        {
+          "name": "zIndex",
+          "required": false,
+          "type": "number",
+          "description": "层级",
+          "default": "90"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用拖拽与点击",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "'可拖拽区域'"
+        }
+      ],
+      "emits": [],
+      "slots": ["default"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-drag><view class=\"box\">拖我</view></see-drag>"
+        },
+        {
+          "title": "仅横向 + 吸边",
+          "code": "<see-drag direction=\"x\" :is-attract=\"true\"><view class=\"box\">X</view></see-drag>"
+        },
+        {
+          "title": "边界限制",
+          "code": "<see-drag :boundary=\"{ top: 80, left: 16, right: 16, bottom: 80 }\"><view class=\"box\">Bound</view></see-drag>"
         }
       ],
       "related": []

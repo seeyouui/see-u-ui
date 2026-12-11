@@ -87,6 +87,7 @@ import lineProgress from './lineProgress'
 import circleProgress from './circleProgress'
 import fab from './fab'
 import fixedNav from './fixedNav'
+import drag from './drag'
 import sidebar from './sidebar'
 import shareSheet from './shareSheet'
 import imagePreview from './imagePreview'
@@ -218,6 +219,7 @@ const zhCN = {
   ...circleProgress['zh-CN'],
   ...fab['zh-CN'],
   ...fixedNav['zh-CN'],
+  ...drag['zh-CN'],
   ...sidebar['zh-CN'],
   ...shareSheet['zh-CN'],
   ...imagePreview['zh-CN'],

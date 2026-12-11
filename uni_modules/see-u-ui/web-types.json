@@ -4282,6 +4282,115 @@
           ]
         },
         {
+          "name": "see-drag",
+          "description": "通用拖拽容器：限制轴向、边界内移动、松手吸边与受控 offset，适合包裹任意内容做可拖动悬浮块。",
+          "doc-url": "https://www.seeuui.cn/components/drag/",
+          "attributes": [
+            {
+              "name": "direction",
+              "value": {
+                "kind": "expression",
+                "type": "'x' | 'y' | 'both' | 'lock'"
+              },
+              "description": "拖拽轴向；lock 表示不可拖拽",
+              "default": "'both'"
+            },
+            {
+              "name": "isAttract",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "松手后是否吸边（水平）",
+              "default": "false"
+            },
+            {
+              "name": "boundary",
+              "value": {
+                "kind": "expression",
+                "type": "DragBoundary"
+              },
+              "description": "拖拽边界（相对屏幕边缘的内边距，px） top: 0, left: 0, right: 0, bottom: 0 }",
+              "default": "{"
+            },
+            {
+              "name": "offset",
+              "value": {
+                "kind": "expression",
+                "type": "DragOffset"
+              },
+              "description": "受控偏移（可用 v-model:offset）"
+            },
+            {
+              "name": "left",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "初始距左（px）；未传 offset 时生效",
+              "default": "24"
+            },
+            {
+              "name": "top",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "初始距顶（px）；未传 offset 时生效",
+              "default": "120"
+            },
+            {
+              "name": "width",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "元素宽度（用于边界计算；不传则用测量或默认 48）"
+            },
+            {
+              "name": "height",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "元素高度（用于边界计算；不传则用测量或默认 48）"
+            },
+            {
+              "name": "zIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "层级",
+              "default": "90"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用拖拽与点击",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "'可拖拽区域'"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-dropdown",
           "description": "下拉菜单容器，通过 #menu 插槽放置菜单项、#panels 插槽放置面板，管理面板展开/收起、遮罩与选项变更事件",
           "doc-url": "https://www.seeuui.cn/components/dropdown/",
