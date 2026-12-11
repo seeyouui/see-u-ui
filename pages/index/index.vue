@@ -167,6 +167,7 @@ const list = [
       { en: 'Watermark', zh: '水印', url: '/pages/seeWatermark/index' },
       { en: 'Coupon', zh: '优惠券', url: '/pages/seeCoupon/index' },
       { en: 'CouponList', zh: '优惠券列表', url: '/pages/seeCouponList/index' },
+      { en: 'CouponCell', zh: '优惠券单元格', url: '/pages/seeCouponCell/index' },
       { en: 'ProductCard', zh: '商品卡片', url: '/pages/seeProductCard/index' },
       { en: 'Sku', zh: '商品规格', url: '/pages/seeSku/index' },
       { en: 'ScratchCard', zh: '刮刮卡', url: '/pages/seeScratchCard/index' },

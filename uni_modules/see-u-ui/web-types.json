@@ -3152,6 +3152,106 @@
           ]
         },
         {
+          "name": "see-coupon-cell",
+          "description": "结算页优惠券入口单元格。展示已选优惠或可用数量，点击可打开 CouponList；与 CouponList 的 coupons / chosenId 对齐。",
+          "doc-url": "https://www.seeuui.cn/components/coupon-cell/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "左侧标题",
+              "default": "'优惠券'"
+            },
+            {
+              "name": "editable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否可点击（显示右侧箭头并触发 onClick）",
+              "default": "true"
+            },
+            {
+              "name": "border",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示下边框",
+              "default": "true"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "金额货币符号（已选中时展示）",
+              "default": "'¥'"
+            },
+            {
+              "name": "coupons",
+              "value": {
+                "kind": "expression",
+                "type": "CouponListItem[]"
+              },
+              "description": "可用优惠券列表（与 SeeCouponList 的 coupons 对齐）",
+              "default": "[]"
+            },
+            {
+              "name": "chosenId",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "当前选中优惠券 id（与 SeeCouponList 的 v-model 对齐；空表示未选）",
+              "default": "''"
+            },
+            {
+              "name": "emptyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无可用优惠券时的右侧文案",
+              "default": "'暂无可用'"
+            },
+            {
+              "name": "countText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "有可用但未选中时的右侧文案，`{count}` 为数量占位",
+              "default": "'有 {count} 张可用'"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "title"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "extra"
+            }
+          ]
+        },
+        {
           "name": "see-coupon-list",
           "description": "优惠券列表。可用/不可用分组切换、选中、空状态，内嵌 SeeCoupon 卡片，适用于结算页选券。",
           "doc-url": "https://www.seeuui.cn/components/coupon-list/",

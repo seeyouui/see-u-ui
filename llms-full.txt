@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 107 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 108 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -3836,6 +3836,39 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-coupon discountText="8.5折" title="会员折扣券" type="warning" status="received" tag="限量" />
+```
+
+### CouponCell 优惠券单元格 `<see-coupon-cell>`
+
+结算页优惠券入口单元格。展示已选优惠或可用数量，点击可打开 CouponList；与 CouponList 的 coupons / chosenId 对齐。
+文档: https://www.seeuui.cn/components/coupon-cell/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '优惠券' | 左侧标题 |
+| editable | `boolean` | 否 | true | 是否可点击（显示右侧箭头并触发 onClick） |
+| border | `boolean` | 否 | true | 是否显示下边框 |
+| currency | `string` | 否 | '¥' | 金额货币符号（已选中时展示） |
+| coupons | `CouponListItem[]` | 否 | [] | 可用优惠券列表（与 SeeCouponList 的 coupons 对齐） |
+| chosenId | `string \| number` | 否 | '' | 当前选中优惠券 id（与 SeeCouponList 的 v-model 对齐；空表示未选） |
+| emptyText | `string` | 否 | '暂无可用' | 无可用优惠券时的右侧文案 |
+| countText | `string` | 否 | '有 {count} 张可用' | 有可用但未选中时的右侧文案，`{count}` 为数量占位 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**Slots**: `title`, `value`, `extra`
+
+**示例**
+
+```html
+<see-coupon-cell :coupons="coupons" @on-click="openList" />
+```
+```html
+<see-coupon-cell :coupons="coupons" :chosen-id="1" currency="¥" @on-click="openList" />
+```
+```html
+<see-coupon-cell :coupons="[]" :editable="false" />
 ```
 
 ### CouponList 优惠券列表 `<see-coupon-list>`

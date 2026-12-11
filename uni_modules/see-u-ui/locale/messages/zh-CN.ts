@@ -87,6 +87,7 @@ import addressList from './addressList'
 import contactCard from './contactCard'
 import contactList from './contactList'
 import couponList from './couponList'
+import couponCell from './couponCell'
 import area from './area'
 import rollingText from './rollingText'
 import barrage from './barrage'
@@ -195,6 +196,7 @@ const zhCN = {
   ...contactCard['zh-CN'],
   ...contactList['zh-CN'],
   ...couponList['zh-CN'],
+  ...couponCell['zh-CN'],
   ...area['zh-CN'],
   ...rollingText['zh-CN'],
   ...barrage['zh-CN'],
