@@ -367,6 +367,12 @@
       }
     },
     {
+      "path": "pages/seeAddressList/index",
+      "style": {
+        "navigationBarTitleText": "AddressList 地址列表"
+      }
+    },
+    {
       "path": "pages/seeCountDown/index",
       "style": {
         "navigationBarTitleText": "CountDown 倒计时"

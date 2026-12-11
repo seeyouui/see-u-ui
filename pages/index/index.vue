@@ -163,7 +163,8 @@ const list = [
       { en: 'Coupon', zh: '优惠券', url: '/pages/seeCoupon/index' },
       { en: 'ScratchCard', zh: '刮刮卡', url: '/pages/seeScratchCard/index' },
       { en: 'SubmitBar', zh: '提交订单栏', url: '/pages/seeSubmitBar/index' },
-      { en: 'GoodsAction', zh: '商品导航', url: '/pages/seeGoodsAction/index' }
+      { en: 'GoodsAction', zh: '商品导航', url: '/pages/seeGoodsAction/index' },
+      { en: 'AddressList', zh: '地址列表', url: '/pages/seeAddressList/index' }
     ]
   }
 ]

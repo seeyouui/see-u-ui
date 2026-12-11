@@ -76,6 +76,7 @@ import signature from './signature'
 import pullRefresh from './pullRefresh'
 import submitBar from './submitBar'
 import goodsAction from './goodsAction'
+import addressList from './addressList'
 import countTo from './countTo'
 import list from './list'
 import virtualList from './virtualList'
@@ -170,6 +171,7 @@ const en = {
   ...pullRefresh.en,
   ...submitBar.en,
   ...goodsAction.en,
+  ...addressList.en,
   ...countTo.en,
   ...list.en,
   ...virtualList.en,
