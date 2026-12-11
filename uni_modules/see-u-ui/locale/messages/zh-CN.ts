@@ -74,6 +74,7 @@ import textEllipsis from './textEllipsis'
 import avatar from './avatar'
 import album from './album'
 import divider from './divider'
+import sortButton from './sortButton'
 import curtain from './curtain'
 import avatarGroup from './avatarGroup'
 import lineProgress from './lineProgress'
@@ -195,6 +196,7 @@ const zhCN = {
   ...avatar['zh-CN'],
   ...album['zh-CN'],
   ...divider['zh-CN'],
+  ...sortButton['zh-CN'],
   ...curtain['zh-CN'],
   ...avatarGroup['zh-CN'],
   ...lineProgress['zh-CN'],

@@ -65,6 +65,7 @@ import { SeeLineProgress } from './components/see-line-progress/index'
 import { SeeCircleProgress } from './components/see-circle-progress/index'
 import { SeeFab } from './components/see-fab/index'
 import { SeeSidebar } from './components/see-sidebar/index'
+import { SeeSortButton } from './components/see-sort-button/index'
 import { SeeShareSheet } from './components/see-share-sheet/index'
 import { SeeImagePreview } from './components/see-image-preview/index'
 import { SeeTreeSelect } from './components/see-tree-select/index'
@@ -236,6 +237,7 @@ const components: Component[] = [
   // 导航补充
   SeeFab,
   SeeSidebar,
+  SeeSortButton,
   SeeShareSheet,
   SeeImagePreview,
   SeeTreeSelect,
@@ -418,6 +420,7 @@ export {
   SeeScratchCard,
   SeeFab,
   SeeSidebar,
+  SeeSortButton,
   SeeShareSheet,
   SeeImagePreview,
   SeeTreeSelect,
@@ -467,6 +470,7 @@ export type { SeeSpaceProps, SpaceSize, SpaceDirection, SpaceAlign } from './com
 export type { SeeDividerProps, DividerContentPosition } from './components/see-divider/type'
 export type { SeeFabProps, FabType, FabSize, FabShape, FabPosition, FabDragAxis, SeeFabDragOffset } from './components/see-fab/type'
 export type { SeeSidebarProps, SidebarItem } from './components/see-sidebar/type'
+export type { SeeSortButtonProps, SeeSortButtonEmits, SortButtonOrder } from './components/see-sort-button/type'
 export type { SeeShareSheetProps, ShareSheetOption, ShareSheetNativePayload } from './components/see-share-sheet/type'
 export type { SeeImagePreviewProps } from './components/see-image-preview/type'
 export type { SeeTreeSelectProps, TreeSelectItem, TreeSelectChild } from './components/see-tree-select/type'

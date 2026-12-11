@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T19:58:14.607Z",
-  "total": 120,
-  "withMeta": 120,
+  "generatedAt": "2026-12-11T20:05:49.959Z",
+  "total": 121,
+  "withMeta": 121,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -9755,6 +9755,79 @@
         {
           "title": "范围选择",
           "code": "<see-slider v-model=\"range\" is-range is-show-value @on-change=\"handleChange\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeSortButton",
+      "tag": "see-sort-button",
+      "title": "排序按钮",
+      "titleEn": "SortButton",
+      "category": "导航组件",
+      "description": "列表/工具栏排序按钮：在升序、降序与未排序间循环切换，适合筛选条与表头旁的独立排序入口。",
+      "docUrl": "/components/sort-button/",
+      "props": [
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "'' | 'asc' | 'desc'",
+          "description": "当前排序（v-model）；空字符串表示未排序",
+          "default": "''"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "按钮文案（也可用默认插槽）",
+          "default": "''"
+        },
+        {
+          "name": "isAllowReset",
+          "required": false,
+          "type": "boolean",
+          "description": "点击是否允许回到未排序（asc → desc → ''）",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用",
+          "default": "false"
+        },
+        {
+          "name": "activeColor",
+          "required": false,
+          "type": "string",
+          "description": "激活色（升/降序箭头与文字）",
+          "default": "'var(--see-primary, #3c9cff)'"
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": "string",
+          "description": "默认文字/箭头色",
+          "default": "'var(--see-main-color)'"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签（默认用 title）",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": ["default"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-sort-button v-model=\"order\" title=\"价格\" @on-change=\"onChange\" />"
+        },
+        {
+          "title": "不允许重置为未排序",
+          "code": "<see-sort-button v-model=\"order\" title=\"销量\" :is-allow-reset=\"false\" />"
         }
       ],
       "related": []

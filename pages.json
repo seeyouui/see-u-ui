@@ -379,6 +379,13 @@
       }
     },
     {
+      "path": "pages/seeSortButton/index",
+      "style": {
+        "navigationBarTitleText": "SortButton 排序按钮",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeShareSheet/index",
       "style": {
         "navigationBarTitleText": "ShareSheet 分享面板"
