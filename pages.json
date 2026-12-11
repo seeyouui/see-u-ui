@@ -349,6 +349,12 @@
       }
     },
     {
+      "path": "pages/seeImagePreview/index",
+      "style": {
+        "navigationBarTitleText": "ImagePreview 图片预览"
+      }
+    },
+    {
       "path": "pages/seeSignature/index",
       "style": {
         "navigationBarTitleText": "Signature 签名板"
