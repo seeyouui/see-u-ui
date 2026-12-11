@@ -71,6 +71,7 @@ import waterfall from './waterfall'
 import box from './box'
 import space from './space'
 import textEllipsis from './textEllipsis'
+import avatar from './avatar'
 import lineProgress from './lineProgress'
 import circleProgress from './circleProgress'
 import fab from './fab'
@@ -183,6 +184,7 @@ const zhCN = {
   ...box['zh-CN'],
   ...space['zh-CN'],
   ...textEllipsis['zh-CN'],
+  ...avatar['zh-CN'],
   ...lineProgress['zh-CN'],
   ...circleProgress['zh-CN'],
   ...fab['zh-CN'],
