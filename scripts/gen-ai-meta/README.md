@@ -39,6 +39,14 @@
 - **一致性校验**：`report.json` 会列出 `missingMeta`（缺元数据）、`metaError`（语法错误）、`noProps`（未解析到属性）。`noProps` 里的 `see-config`（配置提供者）、`see-icon`（占位）为合理无属性组件。
 - 联合字面量类型（如 `type ButtonSize = 'default' | ...`）会自动内联到 registry，AI 可直接看到合法取值。
 
+## 环境变量 / 路径解析
+
+- `SEE_UI_DOC_ROOT`：文档仓库根（写入 `docs/public/llms*.txt`、读 sidebar / 组件文档）。未设置时依次尝试：
+  1. 与本库同级的 `../see-u-ui-doc`
+  2. 历史 Windows 路径 `E:/000seeuui/see-u-ui-doc`（仅当目录存在）
+- `SEE_UI_NPM_ROOT`：npm 发布仓库根（写入 `src/web-types.json`）。未设置时依次尝试 `../see-u-ui-npm` 与历史路径。
+- 目标目录不存在时生成器会跳过写入（不再凭空创建盘符路径）。
+
 ## 技术说明
 
 - 生成器用 Node 原生解析（`--experimental-strip-types` 直接 import `meta.ts`），零重型依赖。

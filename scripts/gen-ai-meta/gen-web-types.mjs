@@ -4,12 +4,12 @@ import fs from 'node:fs'
 import path from 'node:path'
 import url from 'node:url'
 
+import { ROOT, resolveNpmRoot } from './resolve-roots.mjs'
+
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
-const ROOT = path.resolve(__dirname, '../..')
 const PKG_DIR = path.join(ROOT, 'uni_modules/see-u-ui')
-// npm 发布根的 src/（= uni_modules 镜像，files:["src"] 会带上发布）；仅在存在时写入
-// 可通过环境变量 SEE_UI_NPM_ROOT 覆盖（默认值为维护者本地路径）
-const NPM_SRC = path.join(process.env.SEE_UI_NPM_ROOT || 'E:/000seeuui/see-u-ui-npm', 'src')
+// npm src/: SEE_UI_NPM_ROOT → sibling ../see-u-ui-npm → legacy Windows path；仅在存在时写入
+const NPM_SRC = path.join(resolveNpmRoot(), 'src')
 const SITE = 'https://www.seeuui.cn'
 
 const reg = JSON.parse(fs.readFileSync(path.join(__dirname, 'registry.json'), 'utf8'))
