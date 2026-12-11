@@ -1,8 +1,28 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
 import SeeFab from '../../uni_modules/see-u-ui/components/see-fab/see-fab.vue'
 
+const touchEvent = (type: string, touches: Array<{ clientX: number; clientY: number }>) => {
+  const event = new Event(type, { bubbles: true, cancelable: true }) as Event & {
+    touches: typeof touches
+  }
+  Object.defineProperty(event, 'touches', { value: touches })
+  Object.defineProperty(event, 'changedTouches', { value: touches })
+  return event
+}
+
 describe('SeeFab', () => {
+  beforeEach(() => {
+    vi.stubGlobal('uni', {
+      getSystemInfoSync: () => ({ windowWidth: 375, windowHeight: 667, screenWidth: 375, screenHeight: 667 })
+    })
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
   it('renders default floating button with a11y role', () => {
     const wrapper = mount(SeeFab)
     const root = wrapper.find('.see-fab')
@@ -50,5 +70,42 @@ describe('SeeFab', () => {
     const style = wrapper.find('.see-fab').attributes('style') || ''
     expect(style).toContain('right: 12px')
     expect(style).toContain('bottom: 48px')
+  })
+
+  it('drags and magnets to the nearer edge, emits onDragEnd', async () => {
+    const wrapper = mount(SeeFab, {
+      props: { isDraggable: true, isMagnet: true, magnetGap: 16, position: 'right-bottom' }
+    })
+    const root = wrapper.find('.see-fab')
+    expect(root.classes()).toContain('see-fab--draggable')
+
+    const el = root.element as HTMLElement
+    el.dispatchEvent(touchEvent('touchstart', [{ clientX: 300, clientY: 500 }]))
+    el.dispatchEvent(touchEvent('touchmove', [{ clientX: 40, clientY: 480 }]))
+    await nextTick()
+    el.dispatchEvent(touchEvent('touchend', [{ clientX: 40, clientY: 480 }]))
+    await nextTick()
+
+    const end = wrapper.emitted('onDragEnd')?.[0]?.[0] as {
+      left: number
+      top: number
+      right: number
+      bottom: number
+    }
+    expect(end).toBeTruthy()
+    expect(end.left).toBe(16)
+    expect(typeof end.top).toBe('number')
+    expect(typeof end.right).toBe('number')
+  })
+
+  it('does not emit onClick after a drag move', async () => {
+    const wrapper = mount(SeeFab, { props: { isDraggable: true } })
+    const el = wrapper.find('.see-fab').element as HTMLElement
+    el.dispatchEvent(touchEvent('touchstart', [{ clientX: 200, clientY: 400 }]))
+    el.dispatchEvent(touchEvent('touchmove', [{ clientX: 180, clientY: 380 }]))
+    el.dispatchEvent(touchEvent('touchend', [{ clientX: 180, clientY: 380 }]))
+    await nextTick()
+    await wrapper.trigger('tap')
+    expect(wrapper.emitted('onClick')).toBeFalsy()
   })
 })

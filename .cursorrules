@@ -114,7 +114,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-dropdown-item>` — 下拉菜单项，作为 see-dropdown 的 #menu 子组件，通过 name 与面板关联，显示标题与展开箭头，支持禁用  例：`<template>`
 - `<see-dropdown-panel>` — 下拉菜单面板，作为 see-dropdown 的 #panels 子组件，通过 name 与菜单项关联,对应项激活时展示插槽内容  例：`<template>`
 - `<see-empty>` — 空状态占位，内置默认/搜索/网络/错误/404 多种预设图标与文案，支持自定义图片、标题、描述及操作按钮  例：`<template>`
-- `<see-fab>` — 页面级悬浮操作按钮（Floating Action Button）。支持贴边位置、主题色、尺寸/形状、图标与文字、自定义插槽，适合新建、反馈等快捷入口。  例：`<see-fab icon="+" @on-click="onAdd" />`
+- `<see-fab>` — 页面级悬浮按钮：贴边位置、可拖拽吸边、主题色、尺寸/形状、图标文字与自定义插槽。  例：`<see-fab icon="+" @on-click="onAdd" />`
 - `<see-index-list>` — 索引列表，将数据按索引字段分组展示，支持吸顶分组标题、右侧字母导航、搜索与拼音索引  例：`<template>`
 - `<see-navbar>` — 自定义导航栏，支持标题、左右按钮、返回箭头、搜索模式、毛玻璃、安全区适配与 fixed 固定占位  例：`<template>`
 - `<see-navbar-mini>` — 迷你导航栏，轻量版标题栏，支持返回按钮、自定义高度与背景色,适用于子页面顶部导航  例：`<template>`

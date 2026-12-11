@@ -9,6 +9,15 @@ export type FabShape = 'circle' | 'square'
 
 export type FabPosition = 'right-bottom' | 'left-bottom' | 'right-top' | 'left-top'
 
+export type FabDragAxis = 'x' | 'y' | 'both'
+
+export interface SeeFabDragOffset {
+  left: number
+  top: number
+  right: number
+  bottom: number
+}
+
 export interface SeeFabProps {
   /**
    * 预设贴边位置（与 right/bottom/left/top 叠加，未显式传偏移时使用默认间距）
@@ -67,6 +76,26 @@ export interface SeeFabProps {
    */
   isDisabled?: boolean
   /**
+   * 是否可拖拽
+   * @default false
+   */
+  isDraggable?: boolean
+  /**
+   * 拖拽轴向
+   * @default 'both'
+   */
+  dragAxis?: FabDragAxis
+  /**
+   * 拖拽结束后是否吸边
+   * @default true
+   */
+  isMagnet?: boolean
+  /**
+   * 吸边时与屏幕边缘的间距（px）
+   * @default 16
+   */
+  magnetGap?: number
+  /**
    * 自定义背景色（覆盖 type）
    */
   bgColor?: string
@@ -88,4 +117,6 @@ export interface SeeFabProps {
 export type SeeFabEmits = {
   /** 点击 */
   onClick: []
+  /** 拖拽结束（含吸边后的位置） */
+  onDragEnd: [offset: SeeFabDragOffset]
 }

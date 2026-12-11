@@ -3372,7 +3372,7 @@
         },
         {
           "name": "see-fab",
-          "description": "页面级悬浮操作按钮（Floating Action Button）。支持贴边位置、主题色、尺寸/形状、图标与文字、自定义插槽，适合新建、反馈等快捷入口。",
+          "description": "页面级悬浮按钮：贴边位置、可拖拽吸边、主题色、尺寸/形状、图标文字与自定义插槽。",
           "doc-url": "https://www.seeuui.cn/components/fab/",
           "attributes": [
             {
@@ -3478,6 +3478,42 @@
               },
               "description": "是否禁用",
               "default": "false"
+            },
+            {
+              "name": "isDraggable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否可拖拽",
+              "default": "false"
+            },
+            {
+              "name": "dragAxis",
+              "value": {
+                "kind": "expression",
+                "type": "'x' | 'y' | 'both'"
+              },
+              "description": "拖拽轴向",
+              "default": "'both'"
+            },
+            {
+              "name": "isMagnet",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "拖拽结束后是否吸边",
+              "default": "true"
+            },
+            {
+              "name": "magnetGap",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "吸边时与屏幕边缘的间距（px）",
+              "default": "16"
             },
             {
               "name": "bgColor",

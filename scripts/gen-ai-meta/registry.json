@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T14:25:49.919Z",
+  "generatedAt": "2026-12-11T14:35:51.583Z",
   "total": 105,
   "withMeta": 105,
   "components": [
@@ -3099,7 +3099,7 @@
       "title": "悬浮按钮",
       "titleEn": "Fab",
       "category": "导航组件",
-      "description": "页面级悬浮操作按钮（Floating Action Button）。支持贴边位置、主题色、尺寸/形状、图标与文字、自定义插槽，适合新建、反馈等快捷入口。",
+      "description": "页面级悬浮按钮：贴边位置、可拖拽吸边、主题色、尺寸/形状、图标文字与自定义插槽。",
       "docUrl": "/components/fab/",
       "props": [
         {
@@ -3181,6 +3181,34 @@
           "type": "boolean",
           "description": "是否禁用",
           "default": "false"
+        },
+        {
+          "name": "isDraggable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否可拖拽",
+          "default": "false"
+        },
+        {
+          "name": "dragAxis",
+          "required": false,
+          "type": "'x' | 'y' | 'both'",
+          "description": "拖拽轴向",
+          "default": "'both'"
+        },
+        {
+          "name": "isMagnet",
+          "required": false,
+          "type": "boolean",
+          "description": "拖拽结束后是否吸边",
+          "default": "true"
+        },
+        {
+          "name": "magnetGap",
+          "required": false,
+          "type": "number",
+          "description": "吸边时与屏幕边缘的间距（px）",
+          "default": "16"
         },
         {
           "name": "bgColor",
