@@ -5,7 +5,11 @@ import SeeAvatar from '../../uni_modules/see-u-ui/components/see-avatar/see-avat
 
 const SeeIconStub = defineComponent({
   name: 'SeeIcon',
-  props: { name: String, size: [String, Number], color: String },
+  props: {
+    name: { type: String, default: '' },
+    size: { type: [String, Number], default: '' },
+    color: { type: String, default: '' }
+  },
   setup: (props) => () => h('text', { class: 'see-icon-stub' }, props.name || '')
 })
 
