@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<SeeSignatureProps>(), {
   height: '400rpx',
   penColor: '',
   penWidth: 3,
-  backgroundColor: '#ffffff',
+  backgroundColor: 'var(--see-bg-color, #ffffff)',
   isDisabled: false,
   exportType: 'png',
   placeholder: ''
@@ -33,7 +33,7 @@ const rootStyle = computed(() => ({
   height: props.height,
   background: props.backgroundColor
 }))
-const resolvedPenColor = computed(() => props.penColor || '#323233')
+const resolvedPenColor = computed(() => props.penColor || 'var(--see-text-color, #323233)')
 
 let drawing = false
 let lastX = 0

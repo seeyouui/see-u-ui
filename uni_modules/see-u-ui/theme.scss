@@ -155,6 +155,26 @@
   --see-empty-description-color: var(--see-tips-color);
   --see-empty-action-bg: var(--see-primary);
   --see-empty-action-color: #ffffff;
+
+  /* ---------- 语义别名（兼容组件内常用命名，随主题切换） ---------- */
+  --see-text-color: var(--see-main-color);
+  --see-text-color-disabled: var(--see-light-color);
+  --see-text-color-placeholder: var(--see-tips-color);
+  --see-sub-color: var(--see-content-color);
+  --see-bg-color-secondary: var(--see-surface-color);
+  --see-bg-secondary: var(--see-surface-color);
+  --see-bg-disabled: var(--see-info-disabled);
+  --see-disabled-color: var(--see-light-color);
+  --see-fill-color-light: var(--see-info-light);
+  --see-fill-color-lighter: var(--see-border-four-color);
+  --see-search-bg: var(--see-surface-color);
+  --see-skeleton-bg: var(--see-info-light);
+  --see-skeleton-highlight: var(--see-border-four-color);
+  --see-skeleton-global-bg: var(--see-info-light);
+  --see-skeleton-global-highlight: var(--see-border-four-color);
+  --see-mask-color: var(--see-overlay-bg);
+  --see-index-list-search-height: 72rpx;
+  --see-loading-speed: 0.8s;
 }
 
 /* =========================================================
@@ -252,6 +272,26 @@
   --see-dropdown-panel-bg: var(--see-surface-color);
   --see-tree-connector-color: var(--see-border-color);
   --see-tree-hover-bg: rgba(255, 255, 255, 0.05);
+
+  /* ---------- 语义别名（暗色） ---------- */
+  --see-text-color: var(--see-main-color);
+  --see-text-color-disabled: var(--see-disabled-text);
+  --see-text-color-placeholder: var(--see-tips-color);
+  --see-sub-color: var(--see-content-color);
+  --see-bg-color-secondary: var(--see-surface-color);
+  --see-bg-secondary: var(--see-surface-color);
+  --see-bg-disabled: var(--see-info-disabled);
+  --see-disabled-color: var(--see-light-color);
+  --see-fill-color-light: var(--see-info-light);
+  --see-fill-color-lighter: var(--see-border-four-color);
+  --see-search-bg: var(--see-surface-color);
+  --see-skeleton-bg: rgba(255, 255, 255, 0.06);
+  --see-skeleton-highlight: rgba(255, 255, 255, 0.12);
+  --see-skeleton-global-bg: rgba(255, 255, 255, 0.06);
+  --see-skeleton-global-highlight: rgba(255, 255, 255, 0.12);
+  --see-mask-color: var(--see-overlay-bg);
+  --see-index-list-search-height: 72rpx;
+  --see-loading-speed: 0.8s;
 }
 
 /* 4.1 默认状态 (Default) */

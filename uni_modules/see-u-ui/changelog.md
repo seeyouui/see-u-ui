@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> 主题语义别名补齐（text-color / fill-color / skeleton 等），暗色模式可随 CSS 变量切换；Image/Badge/Fab/Sidebar/Signature/Coupon 硬编码色改为主题 token
+
 > > - <Badge type="tip" text="优化" /> pages/tests vue-tsc 清零：演示页原生 button 类型、SwipeAction primary、Table pagination 默认值推断；CI 增加 typecheck:all
 
 > > - <Badge type="tip" text="新增" /> 新增 PullRefresh 下拉刷新：自定义文案/插槽、阻尼与触发距离、成功态，支持 v-model:refreshing / finish()

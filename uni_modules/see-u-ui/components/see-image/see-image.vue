@@ -269,8 +269,8 @@ defineExpose({
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #f5f5f5;
-  color: #999;
+  background-color: var(--see-fill-color-light, #f5f5f5);
+  color: var(--see-tips-color, #999);
   font-size: 14px;
   min-height: 100px;
 
@@ -293,11 +293,11 @@ defineExpose({
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #f0f0f0;
-  color: #ccc;
+  background-color: var(--see-fill-color-lighter, #f0f0f0);
+  color: var(--see-light-color, #ccc);
   font-size: 14px;
   min-height: 100px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--see-border-three-color, #e0e0e0);
 
   .error-text {
     text-align: center;
@@ -344,7 +344,7 @@ defineExpose({
   display: block;
   margin-top: 8px;
   font-size: 12px;
-  color: #999;
+  color: var(--see-tips-color, #999);
   text-align: center;
 }
 </style>

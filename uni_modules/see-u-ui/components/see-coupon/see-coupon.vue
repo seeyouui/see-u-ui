@@ -252,7 +252,7 @@ $error-light: var(--see-error-light, #fff2f2);
     width: 24rpx;
     height: 24rpx;
     border-radius: 50%;
-    background: #f5f6f7;
+    background: var(--see-fill-color-light, #f5f6f7);
     flex-shrink: 0;
     &--top {
       margin-top: -12rpx;
