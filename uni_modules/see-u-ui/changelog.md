@@ -1,5 +1,6 @@
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> MP 套件：Lazyload / Filter / Drag / FixedNav（round 104）
 > > - <Badge type="tip" text="新增" /> 新增 Filter 筛选面板：多分组单选/多选、重置与确认（round 103）
 > > - <Badge type="tip" text="新增" /> 新增 Lazyload 懒加载：进入视口再渲染插槽，支持 offset / 占位高度 / unload（round 102）
 > > - <Badge type="tip" text="优化" /> 单元测试：Link / Text；清理 Avatar stub 与 LoadMore/Album lint（round 101）
