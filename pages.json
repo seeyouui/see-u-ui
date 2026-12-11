@@ -385,6 +385,12 @@
       }
     },
     {
+      "path": "pages/seeBarrage/index",
+      "style": {
+        "navigationBarTitleText": "Barrage 弹幕"
+      }
+    },
+    {
       "path": "pages/seeCountDown/index",
       "style": {
         "navigationBarTitleText": "CountDown 倒计时"

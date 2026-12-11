@@ -79,6 +79,7 @@ import goodsAction from './goodsAction'
 import addressList from './addressList'
 import area from './area'
 import rollingText from './rollingText'
+import barrage from './barrage'
 import countTo from './countTo'
 import list from './list'
 import virtualList from './virtualList'
@@ -176,6 +177,7 @@ const en = {
   ...addressList.en,
   ...area.en,
   ...rollingText.en,
+  ...barrage.en,
   ...countTo.en,
   ...list.en,
   ...virtualList.en,

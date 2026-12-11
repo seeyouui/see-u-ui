@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 96
+版本: 1.3.3 | 组件数: 97
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -63,6 +63,7 @@
 - `<see-waterfall>` Waterfall 瀑布流：瀑布流布局组件，将数据按索引轮询分配到多列不等高排列，支持自定义项内容、列数、间距及触底加载更多。 [文档](https://www.seeuui.cn/components/waterfall/)
 
 ## 数据组件
+- `<see-barrage>` Barrage 弹幕：轻量弹幕组件，支持多通道、自定义颜色/速度，可通过 list 或 add() 动态投放。 [文档](https://www.seeuui.cn/components/barrage/)
 - `<see-circle-progress>` CircleProgress 环形进度条：环形进度条，用于任务完成度、仪表盘等场景。支持状态色、自定义直径/环宽、中心文案插槽，CSS 半环实现兼容 H5 / 小程序 / App。 [文档](https://www.seeuui.cn/components/circle-progress/)
 - `<see-count-down>` CountDown 倒计时：倒计时组件，用于验证码、活动、支付剩余时间与订单超时场景，支持自定义格式、毫秒级、服务端时间校准与作用域插槽 [文档](https://www.seeuui.cn/components/count-down/)
 - `<see-count-to>` CountTo 数字滚动：数字滚动组件，用于统计卡片、金额变化与数据大屏，支持起止值、缓动动画、小数位、千分位分隔与前后缀 [文档](https://www.seeuui.cn/components/count-to/)
