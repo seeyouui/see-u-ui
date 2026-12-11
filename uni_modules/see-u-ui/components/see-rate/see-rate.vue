@@ -1,10 +1,27 @@
 <template>
-  <view class="see-rate" :class="{ 'is-disabled': mergedDisabled, 'is-readonly': mergedReadonly }" :style="rateStyle">
-    <view v-for="index in count" :key="index" class="see-rate__item" :style="itemStyle">
+  <view
+    class="see-rate"
+    :class="{ 'is-disabled': mergedDisabled, 'is-readonly': mergedReadonly }"
+    :style="rateStyle"
+    role="slider"
+    :aria-valuemin="0"
+    :aria-valuemax="count"
+    :aria-valuenow="modelValue"
+    :aria-disabled="mergedDisabled ? 'true' : 'false'"
+    :aria-readonly="mergedReadonly ? 'true' : undefined"
+    :aria-label="name || '评分'"
+  >
+    <view v-for="index in count" :key="index" class="see-rate__item" :style="itemStyle" role="presentation">
       <!-- 左半星（半星模式） -->
-      <view v-if="allowHalf" class="see-rate__half see-rate__half--left" @click="onTapHalf(index, 'left')"></view>
+      <view
+        v-if="allowHalf"
+        class="see-rate__half see-rate__half--left"
+        role="button"
+        :aria-label="index - 0.5 + '星'"
+        @click="onTapHalf(index, 'left')"
+      ></view>
       <!-- 右半星 / 整星 -->
-      <view class="see-rate__half see-rate__half--right" @click="onTapHalf(index, 'right')"></view>
+      <view class="see-rate__half see-rate__half--right" role="button" :aria-label="index + '星'" @click="onTapHalf(index, 'right')"></view>
       <!-- 背景图标（未选中） -->
       <text class="see-rate__icon see-rate__icon--void" :style="{ fontSize: size + 'px', color: mergedVoidColor }">
         {{ voidIcon }}

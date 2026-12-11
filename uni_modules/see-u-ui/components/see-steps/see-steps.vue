@@ -1,6 +1,16 @@
 <template>
-  <view class="see-steps" :class="stepsClass">
-    <view v-for="(step, index) in steps" :key="index" class="see-steps__item" :class="getStepClass(index, step)" @tap="handleStepClick(index, step)">
+  <view class="see-steps" :class="stepsClass" role="list" aria-label="步骤条">
+    <view
+      v-for="(step, index) in steps"
+      :key="index"
+      class="see-steps__item"
+      :class="getStepClass(index, step)"
+      role="listitem"
+      :aria-current="getStepStatus(index, step) === 'process' ? 'step' : undefined"
+      :aria-disabled="!isClickable ? 'true' : undefined"
+      :aria-label="step.title"
+      @tap="handleStepClick(index, step)"
+    >
       <!-- 图标区域 -->
       <view class="see-steps__icon" :style="getIconStyle(index, step)">
         <view v-if="isDotStyle" class="see-steps__dot" />

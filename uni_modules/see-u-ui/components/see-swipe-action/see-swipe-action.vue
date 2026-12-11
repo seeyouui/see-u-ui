@@ -1,5 +1,5 @@
 <template>
-  <view class="see-swipe-action" :class="{ 'see-swipe-action--disabled': isDisabled }">
+  <view class="see-swipe-action" :class="{ 'see-swipe-action--disabled': isDisabled }" :aria-disabled="isDisabled ? 'true' : 'false'">
     <!-- 左侧操作按钮 -->
     <view v-if="leftActions.length > 0" class="see-swipe-action__actions see-swipe-action__actions--left" :style="leftActionsStyle">
       <view
@@ -8,6 +8,9 @@
         class="see-swipe-action__btn"
         :class="`see-swipe-action__btn--${action.style || 'default'}`"
         :style="getActionStyle(action)"
+        role="button"
+        :aria-label="action.text || action.icon || '操作'"
+        :aria-disabled="action.isDisabled ? 'true' : 'false'"
         @click.stop="handleActionClick(action, index, 'left')"
       >
         <text v-if="action.icon" class="see-swipe-action__btn-icon">{{ action.icon }}</text>
@@ -35,6 +38,9 @@
         class="see-swipe-action__btn"
         :class="`see-swipe-action__btn--${action.style || 'default'}`"
         :style="getActionStyle(action)"
+        role="button"
+        :aria-label="action.text || action.icon || '操作'"
+        :aria-disabled="action.isDisabled ? 'true' : 'false'"
         @click.stop="handleActionClick(action, index, 'right')"
       >
         <text v-if="action.icon" class="see-swipe-action__btn-icon">{{ action.icon }}</text>
