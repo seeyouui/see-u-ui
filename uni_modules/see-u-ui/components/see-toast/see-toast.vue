@@ -43,6 +43,7 @@
  * @event {Function} onClose Toast 关闭时触发
  */
 import { computed, ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
+import { raf } from '../../utils/shared/raf'
 import type { SeeToastProps, SeeToastEmits, ToastType } from './type'
 import { toastManager } from './toast-manager'
 
@@ -147,7 +148,7 @@ const open = (imperative = false) => {
 
   // 延迟添加动画类，让浏览器先绘制初始状态（opacity: 0），再过渡到可见
   nextTick(() => {
-    requestAnimationFrame(() => {
+    raf(() => {
       showAnimation.value = true
     })
   })

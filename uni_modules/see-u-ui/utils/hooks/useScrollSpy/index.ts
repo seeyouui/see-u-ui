@@ -1,4 +1,5 @@
 import { ref, onMounted, onUnmounted } from 'vue'
+import { raf, cancelRaf } from '../../shared/raf'
 // #ifndef H5
 import { onPageScroll } from '@dcloudio/uni-app'
 // #endif
@@ -86,7 +87,7 @@ export function useScrollSpy(options: UseScrollSpyOptions = {}): UseScrollSpyRet
     } else {
       // 默认 rAF 节流
       if (rafId) return
-      rafId = requestAnimationFrame(() => {
+      rafId = raf(() => {
         rafId = 0
         if (pendingScrollTop !== null) {
           applyScrollTop(pendingScrollTop)
@@ -148,7 +149,7 @@ export function useScrollSpy(options: UseScrollSpyOptions = {}): UseScrollSpyRet
     }
     // #endif
     if (rafId) {
-      cancelAnimationFrame(rafId)
+      cancelRaf(rafId)
       rafId = 0
     }
     if (throttleTimer !== null) {
