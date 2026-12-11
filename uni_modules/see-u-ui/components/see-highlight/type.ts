@@ -24,7 +24,7 @@ export interface SeeHighlightProps {
   isAutoEscape?: boolean
   /**
    * 高亮片段颜色
-   * @default 'var(--see-primary, #3c9cff)'
+   * @default 'var(--see-highlight-mark-color, var(--see-primary, #3c9cff))'
    */
   color?: string
   /**

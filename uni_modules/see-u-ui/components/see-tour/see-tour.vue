@@ -462,7 +462,7 @@ defineExpose({ next, prev, finish, skip, refresh: refreshTarget })
   padding: 24rpx;
   background: var(--see-bg-color-secondary, #fff);
   border-radius: 16rpx;
-  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.18);
+  box-shadow: var(--see-tour-card-shadow, 0 8rpx 32rpx rgba(0, 0, 0, 0.18));
   color: var(--see-text-color, #323233);
 }
 

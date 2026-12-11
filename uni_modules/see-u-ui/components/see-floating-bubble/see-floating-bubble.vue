@@ -274,7 +274,7 @@ const onTouchEnd = () => {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  box-shadow: 0 8rpx 28rpx rgba(0, 0, 0, 0.2);
+  box-shadow: var(--see-floating-bubble-shadow, 0 8rpx 28rpx rgba(0, 0, 0, 0.2));
   transition:
     opacity 0.2s ease,
     transform 0.2s ease,

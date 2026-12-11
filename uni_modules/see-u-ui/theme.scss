@@ -72,6 +72,10 @@
   --see-shadow-large: 0 8px 24px rgba(0, 0, 0, 0.12);
   --see-card-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
   --see-card-shadow-hover: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  --see-floating-bubble-shadow: 0 8rpx 28rpx rgba(0, 0, 0, 0.2);
+  --see-floating-panel-shadow: 0 -4rpx 24rpx rgba(0, 0, 0, 0.08);
+  --see-tour-card-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.18);
+  --see-highlight-mark-color: var(--see-primary, #3c9cff);
 
   /* 遮罩层 */
   --see-overlay-bg: rgba(0, 0, 0, 0.6);
@@ -245,12 +249,16 @@
   --see-swiper-indicator-bg: rgba(0, 0, 0, 0.5);
   --see-swiper-indicator-color: #ffffff;
 
-  /* 阴影 */
-  --see-shadow-small: 0 1px 3px rgba(0, 0, 0, 0.1);
-  --see-shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.1);
-  --see-shadow-large: 0 8px 24px rgba(0, 0, 0, 0.12);
-  --see-card-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
-  --see-card-shadow-hover: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  /* 阴影（暗色：加深黑影，保证浮层在深色底上仍可见） */
+  --see-shadow-small: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --see-shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --see-shadow-large: 0 10px 28px rgba(0, 0, 0, 0.55);
+  --see-card-shadow: 0 2rpx 14rpx rgba(0, 0, 0, 0.35);
+  --see-card-shadow-hover: 0 6rpx 22rpx rgba(0, 0, 0, 0.45);
+  --see-floating-bubble-shadow: 0 10rpx 32rpx rgba(0, 0, 0, 0.55);
+  --see-floating-panel-shadow: 0 -6rpx 28rpx rgba(0, 0, 0, 0.45);
+  --see-tour-card-shadow: 0 10rpx 36rpx rgba(0, 0, 0, 0.55);
+  --see-highlight-mark-color: var(--see-primary, #3c9cff);
 
   /* 遮罩层 */
   --see-overlay-bg: rgba(0, 0, 0, 0.6);
