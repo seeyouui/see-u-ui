@@ -7,13 +7,15 @@
         'see-no-network--fullscreen': props.isFullscreen
       }
     ]"
+    role="alert"
+    :aria-label="displayText"
   >
     <view class="see-no-network__content">
       <view class="see-no-network__icon">
         <text class="see-no-network__icon-text">{{ props.icon || '📡' }}</text>
       </view>
       <text class="see-no-network__text">{{ displayText }}</text>
-      <view class="see-no-network__retry" @tap="handleRetry" @click="handleRetry">
+      <view class="see-no-network__retry" role="button" :aria-label="displayRetryText" @tap="handleRetry" @click="handleRetry">
         <text class="see-no-network__retry-text">{{ displayRetryText }}</text>
       </view>
     </view>

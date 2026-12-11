@@ -3,7 +3,15 @@
   <Teleport to="body">
     <view v-show="visible" class="see-popup" :class="popupClasses" :style="popupStyle" @click="handleOverlayClick">
       <view class="see-popup__overlay" :class="{ 'see-popup__overlay--active': isShow }" :style="overlayStyle" />
-      <view class="see-popup__container" :class="containerClasses" :style="containerStyle" @click.stop>
+      <view
+        class="see-popup__container"
+        :class="containerClasses"
+        :style="containerStyle"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="title || undefined"
+        @click.stop
+      >
         <!-- 标题栏 -->
         <view v-if="isShowHeader || title || $slots.header" class="see-popup__header">
           <slot name="header">
@@ -30,7 +38,15 @@
   <!-- #ifndef H5 -->
   <view v-show="visible" class="see-popup" :class="popupClasses" :style="popupStyle" @click="handleOverlayClick">
     <view class="see-popup__overlay" :class="{ 'see-popup__overlay--active': isShow }" :style="overlayStyle" />
-    <view class="see-popup__container" :class="containerClasses" :style="containerStyle" @click.stop>
+    <view
+      class="see-popup__container"
+      :class="containerClasses"
+      :style="containerStyle"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="title || undefined"
+      @click.stop
+    >
       <!-- 标题栏 -->
       <view v-if="isShowHeader || title || $slots.header" class="see-popup__header">
         <slot name="header">

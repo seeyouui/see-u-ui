@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 无障碍基础：Switch / Button / LoadingPage / NoNetwork / Empty / Overlay / Popup 补齐 role 与常用 aria 属性（H5 屏幕阅读器可用；小程序端按平台能力渐进增强）
+
 > > - <Badge type="tip" text="优化" /> test:mp 用例扩展：覆盖 NoNetwork（uni 网络 API / tap）、LoadingPage isShowMessage、SkeletonGlobal rows
 
 > > - <Badge type="warning" text="修复" /> AI registry 解析：多行 JSDoc 中 `@default` 不再覆盖属性说明，`llms-full` / web-types / MCP 可同时保留描述与默认值

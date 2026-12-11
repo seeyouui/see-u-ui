@@ -1,5 +1,5 @@
 <template>
-  <view class="see-empty" :class="{ 'see-empty--custom': type === 'custom' }">
+  <view class="see-empty" :class="{ 'see-empty--custom': type === 'custom' }" role="status" :aria-label="displayTitle">
     <!-- 图片区域 -->
     <view class="see-empty__image" :style="imageStyle">
       <slot name="image">
@@ -14,7 +14,7 @@
     <text v-if="displayDescription" class="see-empty__description">{{ displayDescription }}</text>
 
     <!-- 操作按钮 -->
-    <view v-if="isShowAction && actionText" class="see-empty__action" @tap="handleAction">
+    <view v-if="isShowAction && actionText" class="see-empty__action" role="button" :aria-label="actionText" @tap="handleAction">
       <slot name="action">
         <text class="see-empty__action-text">{{ actionText }}</text>
       </slot>
