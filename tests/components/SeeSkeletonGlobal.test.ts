@@ -49,4 +49,36 @@ describe('SeeSkeletonGlobal', () => {
     expect(style).toContain('--see-skeleton-global-bg: #eeeeee')
     expect(style).toContain('--see-skeleton-global-highlight: #ffffff')
   })
+  it('默认 rows=5 时渲染 5 张默认卡片', async () => {
+    const wrapper = mount(SeeSkeletonGlobal)
+    show()
+    await nextTick()
+    expect(wrapper.findAll('.see-skeleton-global__card')).toHaveLength(5)
+  })
+
+  it('rows 控制默认插槽卡片数量', async () => {
+    const wrapper = mount(SeeSkeletonGlobal, { props: { rows: 3 } })
+    show()
+    await nextTick()
+    expect(wrapper.findAll('.see-skeleton-global__card')).toHaveLength(3)
+  })
+
+  it('rows=0 时默认插槽不渲染卡片', async () => {
+    const wrapper = mount(SeeSkeletonGlobal, { props: { rows: 0 } })
+    show()
+    await nextTick()
+    expect(wrapper.find('.see-skeleton-global').exists()).toBe(true)
+    expect(wrapper.findAll('.see-skeleton-global__card')).toHaveLength(0)
+  })
+
+  it('自定义默认插槽时不受 rows 影响', async () => {
+    const wrapper = mount(SeeSkeletonGlobal, {
+      props: { rows: 8 },
+      slots: { default: '<view class="custom-skel">x</view>' }
+    })
+    show()
+    await nextTick()
+    expect(wrapper.find('.custom-skel').exists()).toBe(true)
+    expect(wrapper.findAll('.see-skeleton-global__card')).toHaveLength(0)
+  })
 })
