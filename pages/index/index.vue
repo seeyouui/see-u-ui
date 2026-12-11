@@ -92,6 +92,7 @@ const list = [
       { en: 'LoadingPage', zh: '加载页', url: '/pages/seeLoadingPage/index' },
       { en: 'ScrollList', zh: '横向滚动列表', url: '/pages/seeScrollList/index' },
       { en: 'Line', zh: '线条', url: '/pages/seeLine/index' },
+      { en: 'Divider', zh: '分割线', url: '/pages/seeDivider/index' },
       { en: 'Card', zh: '卡片', url: '/pages/seeCard/index' },
       { en: 'Overlay', zh: '遮罩层', url: '/pages/seeOverlay/index' },
       { en: 'NoNetwork', zh: '无网络提示', url: '/pages/seeNoNetwork/index' },
