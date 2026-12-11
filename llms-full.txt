@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 97 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 98 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -3581,6 +3581,33 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-area v-model:show="show" :area-list="areaList" :columns-num="3" />
+```
+
+### ContactCard 联系人卡片 `<see-contact-card>`
+
+订单页联系人卡片。支持添加态与编辑态，展示姓名与电话，适用于确认订单与收货人信息入口。
+文档: https://www.seeuui.cn/components/contact-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| type | `'add' \| 'edit'` | 否 | 'add' | 卡片类型：add 添加态 / edit 展示已选联系人 |
+| name | `string` | 否 | '' | 联系人姓名（type=edit） |
+| tel | `string` | 否 | '' | 联系人电话（type=edit） |
+| addText | `string` | 否 | '添加联系人' | 添加态文案 |
+| editable | `boolean` | 否 | true | 是否可点击（显示右侧箭头） |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**Slots**: `icon`, `default`, `extra`
+
+**示例**
+
+```html
+<see-contact-card type="add" @on-click="onAdd" />
+```
+```html
+<see-contact-card type="edit" name="张三" tel="13000000000" @on-click="onEdit" />
 ```
 
 ### Coupon 优惠券 `<see-coupon>`

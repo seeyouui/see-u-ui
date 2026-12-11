@@ -65,6 +65,7 @@ import { SeePullRefresh } from './components/see-pull-refresh/index'
 import { SeeSubmitBar } from './components/see-submit-bar/index'
 import { SeeGoodsAction, SeeGoodsActionIcon, SeeGoodsActionButton } from './components/see-goods-action/index'
 import { SeeAddressList } from './components/see-address-list/index'
+import { SeeContactCard } from './components/see-contact-card/index'
 import { SeeArea } from './components/see-area/index'
 import { SeeRollingText } from './components/see-rolling-text/index'
 import { SeeBarrage } from './components/see-barrage/index'
@@ -213,6 +214,7 @@ const components: Component[] = [
   SeeGoodsActionIcon,
   SeeGoodsActionButton,
   SeeAddressList,
+  SeeContactCard,
   SeeArea,
   SeeRollingText,
   SeeBarrage
@@ -372,6 +374,7 @@ export {
   SeeGoodsActionIcon,
   SeeGoodsActionButton,
   SeeAddressList,
+  SeeContactCard,
   SeeArea,
   SeeRollingText,
   SeeBarrage
@@ -405,6 +408,7 @@ export type {
   GoodsActionButtonType
 } from './components/see-goods-action/type'
 export type { SeeAddressListProps, AddressListItem } from './components/see-address-list/type'
+export type { SeeContactCardProps, ContactCardType } from './components/see-contact-card/type'
 export type { SeeAreaProps, AreaList, AreaOption, AreaResult } from './components/see-area/type'
 export { areaListToOptions } from './components/see-area/area-utils'
 export type { SeeRollingTextProps, RollingTextDirection, RollingTextStopOrder } from './components/see-rolling-text/type'

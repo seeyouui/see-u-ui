@@ -167,6 +167,7 @@ const list = [
       { en: 'SubmitBar', zh: '提交订单栏', url: '/pages/seeSubmitBar/index' },
       { en: 'GoodsAction', zh: '商品导航', url: '/pages/seeGoodsAction/index' },
       { en: 'AddressList', zh: '地址列表', url: '/pages/seeAddressList/index' },
+      { en: 'ContactCard', zh: '联系人卡片', url: '/pages/seeContactCard/index' },
       { en: 'Area', zh: '省市区选择', url: '/pages/seeArea/index' }
     ]
   }
