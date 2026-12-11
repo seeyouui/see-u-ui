@@ -1,115 +1,90 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
 import SeeSticky from '../../uni_modules/see-u-ui/components/see-sticky/see-sticky.vue'
 
-describe('SeeSticky 组件测试', () => {
-  const originalUni = (globalThis as any).uni
-
+describe('SeeSticky', () => {
   beforeEach(() => {
-    vi.clearAllMocks()
+    vi.useFakeTimers()
+    // @ts-expect-error uni mock
+    globalThis.uni = {
+      createSelectorQuery: () => {
+        const rects: any[] = []
+        const q: any = {
+          in() {
+            return q
+          },
+          select(sel: string) {
+            q._sel = sel
+            return q
+          },
+          boundingClientRect() {
+            if (String(q._sel).includes('placeholder')) {
+              rects.push({ top: -10, bottom: 30, left: 12, width: 300, height: 40 })
+            } else if (String(q._sel).includes('see-sticky') && !String(q._sel).includes('placeholder')) {
+              rects.push({ top: -10, bottom: 30, left: 12, width: 300, height: 40 })
+            } else {
+              rects.push({ top: -20, bottom: 200, left: 0, width: 375, height: 220 })
+            }
+            return q
+          },
+          exec(cb: (res: any) => void) {
+            cb([...rects])
+            rects.length = 0
+          }
+        }
+        return q
+      }
+    }
   })
 
   afterEach(() => {
-    // 恢复原始 uni 对象
-    ;(globalThis as any).uni = originalUni
+    vi.useRealTimers()
   })
 
-  describe('基本渲染', () => {
-    it('应该能够正常渲染', () => {
-      const wrapper = mount(SeeSticky, {
-        slots: { default: '<text>吸顶内容</text>' }
-      })
-      expect(wrapper.exists()).toBe(true)
-      expect(wrapper.find('.see-sticky').exists()).toBe(true)
-    })
-
-    it('应该显示插槽内容', () => {
-      const wrapper = mount(SeeSticky, {
-        slots: { default: '<text>测试内容</text>' }
-      })
-      expect(wrapper.html()).toContain('测试内容')
-    })
+  it('renders placeholder and content', () => {
+    const wrapper = mount(SeeSticky, { slots: { default: () => 'Sticky' } })
+    expect(wrapper.find('.see-sticky__placeholder').exists()).toBe(true)
+    expect(wrapper.text()).toContain('Sticky')
   })
 
-  describe('Props 默认值', () => {
-    it('应该有正确的默认值', () => {
-      const wrapper = mount(SeeSticky)
-      expect(wrapper.props('offsetTop')).toBe(0)
-      expect(wrapper.props('zIndex')).toBe(99)
-      expect(wrapper.props('isEnabled')).toBe(true)
-    })
+  it('exposes check()', () => {
+    const wrapper = mount(SeeSticky)
+    const vm = wrapper.vm as unknown as { check: (n?: number) => void }
+    expect(typeof vm.check).toBe('function')
   })
 
-  describe('初始状态', () => {
-    it('初始状态不应该有 fixed 类', () => {
-      const wrapper = mount(SeeSticky)
-      expect(wrapper.find('.see-sticky--fixed').exists()).toBe(false)
-    })
+  it('becomes fixed when placeholder above offsetTop', async () => {
+    const wrapper = mount(SeeSticky, { props: { offsetTop: 0 } })
+    const vm = wrapper.vm as unknown as { check: (n?: number) => void }
+    vm.check(80)
+    await nextTick()
+    vi.runAllTimers()
+    await nextTick()
+    // allow promise microtasks from measureRects
+    await Promise.resolve()
+    await nextTick()
+    expect(wrapper.find('.see-sticky--fixed').exists()).toBe(true)
   })
 
-  describe('Props 验证', () => {
-    it('应该接受 offsetTop 属性', () => {
-      const wrapper = mount(SeeSticky, {
-        props: { offsetTop: 50 }
-      })
-      expect(wrapper.props('offsetTop')).toBe(50)
-    })
-
-    it('应该接受 zIndex 属性', () => {
-      const wrapper = mount(SeeSticky, {
-        props: { zIndex: 200 }
-      })
-      expect(wrapper.props('zIndex')).toBe(200)
-    })
-
-    it('应该接受 isEnabled 属性', () => {
-      const wrapper = mount(SeeSticky, {
-        props: { isEnabled: false }
-      })
-      expect(wrapper.props('isEnabled')).toBe(false)
-    })
+  it('does not fix when disabled', async () => {
+    const wrapper = mount(SeeSticky, { props: { isEnabled: false } })
+    const vm = wrapper.vm as unknown as { check: (n?: number) => void }
+    vm.check(80)
+    await nextTick()
+    vi.runAllTimers()
+    await Promise.resolve()
+    await nextTick()
+    expect(wrapper.find('.see-sticky--fixed').exists()).toBe(false)
   })
 
-  describe('CSS 类名', () => {
-    it('应该有 see-sticky 基础类名', () => {
-      const wrapper = mount(SeeSticky)
-      expect(wrapper.find('.see-sticky').exists()).toBe(true)
-    })
-  })
-
-  describe('吸顶功能', () => {
-    // 测试环境为 H5：H5 端监听 window scroll；小程序 / App 端使用 @dcloudio/uni-app 的 onPageScroll 页面生命周期
-    it('H5 端应该在挂载时注册 window 滚动监听', () => {
-      const addSpy = vi.spyOn(window, 'addEventListener')
-      mount(SeeSticky)
-      expect(addSpy).toHaveBeenCalledWith('scroll', expect.any(Function), expect.objectContaining({ passive: true }))
-      addSpy.mockRestore()
-    })
-
-    it('isEnabled 为 false 时不应该响应滚动', async () => {
-      const wrapper = mount(SeeSticky, {
-        props: { isEnabled: false }
-      })
-      // 即使触发滚动，也不应该添加 fixed 类
-      expect(wrapper.find('.see-sticky--fixed').exists()).toBe(false)
-    })
-
-    it('H5 端应该在组件卸载时取消 window 滚动监听', () => {
-      const removeSpy = vi.spyOn(window, 'removeEventListener')
-      const wrapper = mount(SeeSticky)
-      wrapper.unmount()
-      expect(removeSpy).toHaveBeenCalledWith('scroll', expect.any(Function))
-      removeSpy.mockRestore()
-    })
-
-    it('应该在吸顶时触发 onScroll 事件', async () => {
-      const wrapper = mount(SeeSticky, {
-        props: { offsetTop: 50 }
-      })
-      wrapper.vm.$emit('onScroll', { isFixed: true, scrollTop: 100 })
-      // 注意：由于测试环境的限制，无法完全模拟滚动吸顶行为
-      // 这里主要验证事件绑定是否正确
-      expect(wrapper.emitted('onScroll')).toBeTruthy()
-    })
+  it('reacts to scrollTop prop', async () => {
+    const wrapper = mount(SeeSticky, { props: { scrollTop: 0 } })
+    await wrapper.setProps({ scrollTop: 120 })
+    await nextTick()
+    vi.runAllTimers()
+    await Promise.resolve()
+    await nextTick()
+    expect(wrapper.find('.see-sticky--fixed').exists()).toBe(true)
   })
 })

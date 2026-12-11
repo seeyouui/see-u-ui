@@ -86,7 +86,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-skeleton>` — 骨架屏占位组件，加载时按配置显示头像、标题、多行占位块，支持行数/行宽/形状及闪烁动画，加载完成显示插槽内容。  例：`<see-skeleton :loading="isLoading" :rows="3">`
 - `<see-skeleton-global>` — 全局全屏骨架屏，内置导航栏+卡片预设布局，由 useSkeletonGlobal 的 show/hide 控制显隐，可自定义行数、动画与颜色。  例：`<template>`
 - `<see-space>` — 设置元素之间的间距。支持水平/垂直方向、预设或自定义间距、对齐、换行与子项拉伸，适合按钮组、标签组等场景。  例：`<see-space>`
-- `<see-sticky>` — 吸顶组件，滚动时将内容固定在距顶部指定位置，常用于导航栏、标题栏，支持自定义偏移、层级并可开关。  例：`<see-sticky :offset-top="0">`
+- `<see-sticky>` — 吸顶组件：页面或 scroll-view 滚动时固定内容；支持 offsetTop、container 边界限制，以及 scrollTop / check() 与小程序 scroll-view 联动。  例：`<see-sticky :offset-top="0">`
 - `<see-swiper>` — 轮播图组件，基于数据渲染图片/自定义内容，支持自动播放、循环、dots/digital 指示器及切换、点击事件。  例：`<see-swiper :list="list" height="300rpx" @on-click="onItemClick" @on-change="onChange" />`
 - `<see-waterfall>` — 瀑布流布局组件，将数据按索引轮询分配到多列不等高排列，支持自定义项内容、列数、间距及触底加载更多。  例：`<see-waterfall :list="list" :columns="2" gap="16rpx" @on-click="handleClick" />`
 
