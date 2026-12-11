@@ -59,6 +59,7 @@ import { SeeLineProgress } from './components/see-line-progress/index'
 import { SeeCircleProgress } from './components/see-circle-progress/index'
 import { SeeFab } from './components/see-fab/index'
 import { SeeSidebar } from './components/see-sidebar/index'
+import { SeeShareSheet } from './components/see-share-sheet/index'
 import { SeeCountDown } from './components/see-count-down/index'
 import { SeeCountTo } from './components/see-count-to/index'
 import { SeeList } from './components/see-list/index'
@@ -195,7 +196,8 @@ const components: Component[] = [
   SeeScratchCard,
   // 导航补充
   SeeFab,
-  SeeSidebar
+  SeeSidebar,
+  SeeShareSheet
 ]
 
 export interface SeeYouUIOptions {
@@ -343,7 +345,8 @@ export {
   SeeCoupon,
   SeeScratchCard,
   SeeFab,
-  SeeSidebar
+  SeeSidebar,
+  SeeShareSheet
 }
 
 export default {
@@ -363,6 +366,7 @@ export type { SeeCircleProgressProps, SeeCircleProgressStatus } from './componen
 export type { SeeSpaceProps, SpaceSize, SpaceDirection, SpaceAlign } from './components/see-space/type'
 export type { SeeFabProps, FabType, FabSize, FabShape, FabPosition } from './components/see-fab/type'
 export type { SeeSidebarProps, SidebarItem } from './components/see-sidebar/type'
+export type { SeeShareSheetProps, ShareSheetOption } from './components/see-share-sheet/type'
 export type { SeeCountDownProps, SeeCountDownTimeData } from './components/see-count-down/type'
 export type { SeeCountToProps } from './components/see-count-to/type'
 export type { SeeListProps, SeeListItemScope, SeeListGroupScope } from './components/see-list/type'

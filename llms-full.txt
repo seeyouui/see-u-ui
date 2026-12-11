@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 88 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 89 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -2515,6 +2515,34 @@ notify.show({ message: '自定义通知', type: 'warning', isClosable: true })
 <see-popup v-model:show="show" position="center" :is-show-close-btn="true" @on-close="onClose">
   <view style="padding: 40rpx;">居中内容</view>
 </see-popup>
+```
+
+### ShareSheet 分享面板 `<see-share-sheet>`
+
+底部弹出的分享面板，以宫格展示分享渠道。支持一维/多行选项、取消按钮，基于 see-popup。
+文档: https://www.seeuui.cn/components/share-sheet/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| show | `boolean` | 否 | 是否显示（v-model:show） @default false |
+| title | `string` | 否 | 标题 @default '' |
+| description | `string` | 否 | 描述 @default '' |
+| options | `ShareSheetOption[] \| ShareSheetOption[][]` | 否 | 选项；支持一维或二维（多行） @default [] |
+| cancelText | `string` | 否 | 取消按钮文字 @default '取消' |
+| isShowCancelBtn | `boolean` | 否 | 是否显示取消按钮 @default true |
+| columnNum | `number` | 否 | 每行显示个数（仅一维 options 时生效） @default 4 |
+| zIndex | `number` | 否 | z-index @default 1001 |
+| duration | `number` | 否 | 动画时长 @default 300 |
+| isCloseOnClickOverlay | `boolean` | 否 | 点击遮罩是否关闭 @default true |
+| isRound | `boolean` | 否 | 是否圆角 @default true |
+| isSafeArea | `boolean` | 否 | 是否适配安全区 @default true |
+
+**示例**
+
+```html
+<see-share-sheet v-model:show="show" title="立即分享给好友" :options="options" @on-select="onSelect" />
 ```
 
 ### SwipeAction 滑动单元格 `<see-swipe-action>`
