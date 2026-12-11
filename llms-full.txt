@@ -2433,7 +2433,7 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 
 ### ImagePreview 图片预览 `<see-image-preview>`
 
-全屏图片预览，支持左右滑动、页码指示、关闭按钮与点击关闭，H5 / 小程序 / App 通用。
+全屏图片预览：左右滑动、双击/捏合缩放、页码指示、关闭按钮与点击关闭，H5 / 小程序 / App 通用。
 文档: https://www.seeuui.cn/components/image-preview/
 
 **Props**
@@ -2453,6 +2453,9 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 | duration | `number` | 否 | 300 | 动画时长 ms |
 | isLockScroll | `boolean` | 否 | true | 是否锁定背景滚动 |
 | mode | `string` | 否 | 'aspectFit' | 图片裁剪模式 |
+| isZoomable | `boolean` | 否 | true | 是否允许双击/捏合缩放 |
+| maxZoom | `number` | 否 | 3 | 最大缩放倍数 |
+| doubleTapZoom | `number` | 否 | 2 | 双击目标缩放倍数 |
 | ariaLabel | `string` | 否 | '图片预览' | 无障碍标签 |
 
 **Slots**: `default`
@@ -2463,7 +2466,7 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 <see-image-preview v-model:show="show" :images="images" :start-position="0" @on-change="onChange" />
 ```
 ```html
-<see-image-preview v-model:show="show" :images="images" :is-close-on-click-image="false" />
+<see-image-preview v-model:show="show" :images="images" :is-zoomable="false" />
 ```
 
 ### Modal 模态框 `<see-modal>`

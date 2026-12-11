@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> ImagePreview：双击/捏合缩放、maxZoom/doubleTapZoom、缩放时禁用滑动，onScale 事件
+
 > > - <Badge type="tip" text="优化" /> CircleProgress：新增 fillColor / textColor / textSize / startPosition（top|right|bottom|left），演示页补齐起始方位、填充与逆时针
 
 > > - <Badge type="tip" text="新增" /> 新增 PasswordInput 密码输入框：基于 SeeCode 薄封装，默认遮罩与数字键盘

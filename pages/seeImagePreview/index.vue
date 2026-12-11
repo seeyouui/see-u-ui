@@ -9,6 +9,7 @@
         <see-button type="primary" :title="t('imagePreview.demo.open')" @click="openAt(0)" />
         <see-button class="mt" type="info" :title="t('imagePreview.demo.openAt')" @click="openAt(1)" />
         <see-button class="mt" type="warning" :title="t('imagePreview.demo.noCloseOnImage')" @click="openKeep" />
+        <text class="hint">{{ t('imagePreview.demo.zoomHint') }}</text>
         <text v-if="lastIndex >= 0" class="hint">{{ t('imagePreview.demo.current') }}: {{ lastIndex }}</text>
       </view>
 

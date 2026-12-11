@@ -17,11 +17,22 @@
         :current="current"
         :circular="isLoop"
         :duration="duration"
+        :disable-touch="isSwipeDisabled"
         @change="handleSwiperChange"
         @tap.stop="handleImageAreaTap"
       >
         <swiper-item v-for="(src, index) in images" :key="src + '-' + index" class="see-image-preview__item">
-          <image class="see-image-preview__image" :src="src" :mode="mode" :lazy-load="false" @tap.stop="handleImageTap" />
+          <view
+            class="see-image-preview__zoom"
+            :style="index === current ? zoomStyle : undefined"
+            @touchstart="onTouchStart"
+            @touchmove.stop.prevent="onTouchMove"
+            @touchend="onTouchEnd"
+            @touchcancel="onTouchEnd"
+            @tap.stop="handleZoomTap"
+          >
+            <image class="see-image-preview__image" :src="src" :mode="mode" :lazy-load="false" />
+          </view>
         </swiper-item>
       </swiper>
 
@@ -33,7 +44,7 @@
         <text class="see-image-preview__close-icon">×</text>
       </view>
 
-      <slot :index="current" :image="images[current]" />
+      <slot :index="current" :image="images[current]" :scale="scale" />
     </view>
   </Teleport>
   <!-- #endif -->
@@ -55,11 +66,22 @@
       :current="current"
       :circular="isLoop"
       :duration="duration"
+      :disable-touch="isSwipeDisabled"
       @change="handleSwiperChange"
       @tap.stop="handleImageAreaTap"
     >
       <swiper-item v-for="(src, index) in images" :key="src + '-' + index" class="see-image-preview__item">
-        <image class="see-image-preview__image" :src="src" :mode="mode" :lazy-load="false" @tap.stop="handleImageTap" />
+        <view
+          class="see-image-preview__zoom"
+          :style="index === current ? zoomStyle : undefined"
+          @touchstart="onTouchStart"
+          @touchmove.stop.prevent="onTouchMove"
+          @touchend="onTouchEnd"
+          @touchcancel="onTouchEnd"
+          @tap.stop="handleZoomTap"
+        >
+          <image class="see-image-preview__image" :src="src" :mode="mode" :lazy-load="false" />
+        </view>
       </swiper-item>
     </swiper>
 
@@ -71,7 +93,7 @@
       <text class="see-image-preview__close-icon">×</text>
     </view>
 
-    <slot :index="current" :image="images[current]" />
+    <slot :index="current" :image="images[current]" :scale="scale" />
   </view>
   <!-- #endif -->
 </template>
@@ -79,7 +101,7 @@
 <script lang="ts" setup>
 /**
  * SeeImagePreview 图片预览
- * @description 全屏图片预览，支持左右滑动、页码指示、关闭按钮与点击关闭，H5 / 小程序 / App 通用
+ * @description 全屏图片预览，支持左右滑动、双击/捏合缩放、页码指示、关闭按钮与点击关闭，H5 / 小程序 / App 通用
  * @tutorial https://www.seeuui.cn/components/image-preview/
  * @property {Boolean} show 是否显示（v-model:show）
  * @property {Array} images 图片 URL 列表
@@ -94,9 +116,13 @@
  * @property {Number} duration 动画时长
  * @property {Boolean} isLockScroll 是否锁定背景滚动
  * @property {String} mode 图片裁剪模式
+ * @property {Boolean} isZoomable 是否允许缩放
+ * @property {Number} maxZoom 最大缩放倍数
+ * @property {Number} doubleTapZoom 双击目标缩放倍数
  * @event {Function} onChange 切换图片
  * @event {Function} onClose 关闭
  * @event {Function} onOpen 打开
+ * @event {Function} onScale 缩放变化
  */
 import { computed, ref, watch, type Ref } from 'vue'
 import { useLockScroll } from '../../utils/hooks/useLockScroll'
@@ -118,6 +144,9 @@ const props = withDefaults(defineProps<SeeImagePreviewProps>(), {
   duration: 300,
   isLockScroll: true,
   mode: 'aspectFit',
+  isZoomable: true,
+  maxZoom: 3,
+  doubleTapZoom: 2,
   ariaLabel: '图片预览'
 })
 
@@ -128,6 +157,20 @@ const isShow = ref(false)
 const current = ref(0)
 let closeTimer: ReturnType<typeof setTimeout> | null = null
 
+const scale = ref(1)
+const translateX = ref(0)
+const translateY = ref(0)
+const isPinching = ref(false)
+
+let lastTapAt = 0
+let pinchStartDistance = 0
+let pinchStartScale = 1
+let panStartX = 0
+let panStartY = 0
+let panOriginX = 0
+let panOriginY = 0
+let moving = false
+
 const lockFlag = computed(() => props.isLockScroll && props.show) as Ref<boolean>
 useLockScroll(lockFlag)
 
@@ -137,11 +180,44 @@ const clampIndex = (index: number) => {
   return Math.min(Math.max(0, index), len - 1)
 }
 
+const clampScale = (value: number) => {
+  const max = props.maxZoom > 1 ? props.maxZoom : 3
+  return Math.min(Math.max(1, value), max)
+}
+
 const rootStyle = computed(() => ({
   zIndex: props.zIndex,
   backgroundColor: props.overlayBackground,
   transition: `opacity ${props.duration}ms ease`
 }))
+
+const zoomStyle = computed(() => ({
+  transform: `translate3d(${translateX.value}px, ${translateY.value}px, 0) scale(${scale.value})`,
+  transition: isPinching.value || moving ? 'none' : 'transform 0.2s ease'
+}))
+
+const isSwipeDisabled = computed(() => scale.value > 1.01 || isPinching.value)
+
+const resetZoom = () => {
+  scale.value = 1
+  translateX.value = 0
+  translateY.value = 0
+  isPinching.value = false
+  moving = false
+  emit('onScale', 1)
+}
+
+const setScale = (next: number, keepCenter = true) => {
+  const clamped = clampScale(next)
+  scale.value = clamped
+  if (clamped <= 1.01) {
+    translateX.value = 0
+    translateY.value = 0
+  } else if (!keepCenter) {
+    // leave translate as-is
+  }
+  emit('onScale', clamped)
+}
 
 const open = () => {
   if (closeTimer) {
@@ -149,8 +225,8 @@ const open = () => {
     closeTimer = null
   }
   current.value = clampIndex(props.startPosition)
+  resetZoom()
   visible.value = true
-  // next frame for fade-in
   setTimeout(() => {
     isShow.value = true
   }, 16)
@@ -164,6 +240,7 @@ const close = () => {
   emit('onClose')
   closeTimer = setTimeout(() => {
     visible.value = false
+    resetZoom()
     closeTimer = null
   }, props.duration)
 }
@@ -176,6 +253,7 @@ watch(
       isShow.value = false
       closeTimer = setTimeout(() => {
         visible.value = false
+        resetZoom()
         closeTimer = null
       }, props.duration)
       emit('onClose')
@@ -195,20 +273,138 @@ const handleSwiperChange = (e: { detail?: { current?: number } }) => {
   const next = clampIndex(e?.detail?.current ?? 0)
   if (next === current.value) return
   current.value = next
+  resetZoom()
   emit('onChange', next)
 }
 
 const handleOverlayTap = () => {
+  if (scale.value > 1.01) {
+    resetZoom()
+    return
+  }
   if (props.isCloseOnClickOverlay) close()
-}
-
-const handleImageTap = () => {
-  if (props.isCloseOnClickImage) close()
 }
 
 const handleImageAreaTap = () => {
-  // tapping empty swiper area (letterbox) behaves like overlay
+  if (scale.value > 1.01) {
+    resetZoom()
+    return
+  }
   if (props.isCloseOnClickOverlay) close()
+}
+
+const handleZoomTap = () => {
+  // single tap close is handled after double-tap window in touchend; keep for platforms that only emit tap
+  if (!props.isZoomable && props.isCloseOnClickImage && scale.value <= 1.01) {
+    close()
+  }
+}
+
+type TouchLike = { clientX?: number; pageX?: number; clientY?: number; pageY?: number }
+
+const listTouches = (list: TouchList | TouchLike[] | undefined | null): TouchLike[] => {
+  if (!list) return []
+  if (Array.isArray(list)) return list
+  const out: TouchLike[] = []
+  for (let i = 0; i < list.length; i++) out.push(list.item(i) as TouchLike)
+  return out
+}
+
+const getTouchPoint = (touch: TouchLike) => ({
+  x: touch.clientX ?? touch.pageX ?? 0,
+  y: touch.clientY ?? touch.pageY ?? 0
+})
+
+const distanceBetween = (a: TouchLike, b: TouchLike) => {
+  const pa = getTouchPoint(a)
+  const pb = getTouchPoint(b)
+  const dx = pa.x - pb.x
+  const dy = pa.y - pb.y
+  return Math.sqrt(dx * dx + dy * dy)
+}
+
+const onTouchStart = (e: TouchEvent) => {
+  if (!props.isZoomable) return
+  const touches = listTouches(e.touches)
+  if (touches.length >= 2) {
+    isPinching.value = true
+    moving = true
+    pinchStartDistance = distanceBetween(touches[0], touches[1]) || 1
+    pinchStartScale = scale.value
+    return
+  }
+  if (touches.length === 1 && scale.value > 1.01) {
+    moving = true
+    const p = getTouchPoint(touches[0])
+    panStartX = p.x
+    panStartY = p.y
+    panOriginX = translateX.value
+    panOriginY = translateY.value
+  }
+}
+
+const onTouchMove = (e: TouchEvent) => {
+  if (!props.isZoomable) return
+  const touches = listTouches(e.touches)
+  if (touches.length >= 2 && isPinching.value) {
+    const dist = distanceBetween(touches[0], touches[1]) || 1
+    const next = clampScale((dist / pinchStartDistance) * pinchStartScale)
+    scale.value = next
+    if (next <= 1.01) {
+      translateX.value = 0
+      translateY.value = 0
+    }
+    return
+  }
+  if (touches.length === 1 && scale.value > 1.01) {
+    const p = getTouchPoint(touches[0])
+    translateX.value = panOriginX + (p.x - panStartX)
+    translateY.value = panOriginY + (p.y - panStartY)
+  }
+}
+
+const onTouchEnd = (e: TouchEvent) => {
+  if (!props.isZoomable) {
+    if (props.isCloseOnClickImage) close()
+    return
+  }
+
+  const remains = listTouches(e.touches).length
+  if (isPinching.value && remains < 2) {
+    isPinching.value = false
+    moving = false
+    setScale(scale.value)
+    if (scale.value <= 1.01) resetZoom()
+    return
+  }
+
+  if (remains === 0) {
+    moving = false
+    if (scale.value <= 1.01) {
+      translateX.value = 0
+      translateY.value = 0
+    }
+
+    const now = Date.now()
+    if (now - lastTapAt < 280) {
+      lastTapAt = 0
+      if (scale.value > 1.01) {
+        resetZoom()
+      } else {
+        setScale(props.doubleTapZoom > 1 ? props.doubleTapZoom : 2)
+      }
+      return
+    }
+    lastTapAt = now
+
+    // delayed single-tap close when not zoomed
+    setTimeout(() => {
+      if (lastTapAt && Date.now() - lastTapAt >= 280 && scale.value <= 1.01 && props.isCloseOnClickImage) {
+        lastTapAt = 0
+        close()
+      }
+    }, 300)
+  }
 }
 </script>
 
@@ -241,11 +437,23 @@ const handleImageAreaTap = () => {
   justify-content: center;
   width: 100%;
   height: 100%;
+  overflow: hidden;
+}
+
+.see-image-preview__zoom {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  will-change: transform;
 }
 
 .see-image-preview__image {
   width: 100%;
   height: 100%;
+  pointer-events: none;
 }
 
 .see-image-preview__index {

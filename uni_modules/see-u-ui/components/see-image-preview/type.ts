@@ -68,6 +68,21 @@ export interface SeeImagePreviewProps {
    */
   mode?: string
   /**
+   * 是否允许双击/捏合缩放
+   * @default true
+   */
+  isZoomable?: boolean
+  /**
+   * 最大缩放倍数
+   * @default 3
+   */
+  maxZoom?: number
+  /**
+   * 双击目标缩放倍数
+   * @default 2
+   */
+  doubleTapZoom?: number
+  /**
    * 无障碍标签
    * @default '图片预览'
    */
@@ -78,5 +93,6 @@ export type SeeImagePreviewEmits = {
   onChange: [index: number]
   onClose: []
   onOpen: []
+  onScale: [scale: number]
   'update:show': [value: boolean]
 }

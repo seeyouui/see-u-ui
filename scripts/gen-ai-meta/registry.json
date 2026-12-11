@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T14:14:15.844Z",
+  "generatedAt": "2026-12-11T14:18:42.403Z",
   "total": 104,
   "withMeta": 104,
   "components": [
@@ -3739,7 +3739,7 @@
       "title": "图片预览",
       "titleEn": "ImagePreview",
       "category": "反馈组件",
-      "description": "全屏图片预览，支持左右滑动、页码指示、关闭按钮与点击关闭，H5 / 小程序 / App 通用。",
+      "description": "全屏图片预览：左右滑动、双击/捏合缩放、页码指示、关闭按钮与点击关闭，H5 / 小程序 / App 通用。",
       "docUrl": "/components/image-preview/",
       "props": [
         {
@@ -3834,6 +3834,27 @@
           "default": "'aspectFit'"
         },
         {
+          "name": "isZoomable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否允许双击/捏合缩放",
+          "default": "true"
+        },
+        {
+          "name": "maxZoom",
+          "required": false,
+          "type": "number",
+          "description": "最大缩放倍数",
+          "default": "3"
+        },
+        {
+          "name": "doubleTapZoom",
+          "required": false,
+          "type": "number",
+          "description": "双击目标缩放倍数",
+          "default": "2"
+        },
+        {
           "name": "ariaLabel",
           "required": false,
           "type": "string",
@@ -3849,8 +3870,8 @@
           "code": "<see-image-preview v-model:show=\"show\" :images=\"images\" :start-position=\"0\" @on-change=\"onChange\" />"
         },
         {
-          "title": "点击图片不关闭",
-          "code": "<see-image-preview v-model:show=\"show\" :images=\"images\" :is-close-on-click-image=\"false\" />"
+          "title": "禁用缩放",
+          "code": "<see-image-preview v-model:show=\"show\" :images=\"images\" :is-zoomable=\"false\" />"
         }
       ],
       "related": []
