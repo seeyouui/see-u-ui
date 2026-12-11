@@ -400,6 +400,105 @@
           ]
         },
         {
+          "name": "see-album",
+          "description": "图片宫格相册，支持单图/多图布局、最大展示数与 +N 角标，点击可联动 ImagePreview 全屏预览。",
+          "doc-url": "https://www.seeuui.cn/components/album/",
+          "attributes": [
+            {
+              "name": "urls",
+              "value": {
+                "kind": "expression",
+                "type": "string[]"
+              },
+              "description": "图片 URL 列表",
+              "default": "[]"
+            },
+            {
+              "name": "column",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "每行最多展示张数（1-5）",
+              "default": "3"
+            },
+            {
+              "name": "maxCount",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "最多展示张数，超出显示 +N；0 表示不限制",
+              "default": "0"
+            },
+            {
+              "name": "singleSize",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "单图时边长（仅 urls.length===1）",
+              "default": "'360rpx'"
+            },
+            {
+              "name": "multipleSize",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "多图时每格边长；空则按列数自适应撑满",
+              "default": "''"
+            },
+            {
+              "name": "space",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "图片间距",
+              "default": "'8rpx'"
+            },
+            {
+              "name": "fit",
+              "value": {
+                "kind": "expression",
+                "type": "'aspectFill' | 'aspectFit' | 'widthFix' | 'heightFix' | 'scaleToFill'"
+              },
+              "description": "图片裁剪模式",
+              "default": "'aspectFill'"
+            },
+            {
+              "name": "isPreview",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "点击是否打开全屏预览",
+              "default": "true"
+            },
+            {
+              "name": "radius",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "圆角",
+              "default": "'8rpx'"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-alert",
           "description": "页面内联的警告提示条，支持 success/error/warning/info 四种类型与 light/dark/border 三种效果，可选图标、可关闭、可折叠长内容",
           "doc-url": "https://www.seeuui.cn/components/alert/",

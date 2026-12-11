@@ -50,6 +50,7 @@ const list = [
       { en: 'Highlight', zh: '文本高亮', url: '/pages/seeHighlight/index' },
       { en: 'Transition', zh: '过渡动画', url: '/pages/seeTransition/index' },
       { en: 'Avatar', zh: '头像', url: '/pages/seeAvatar/index' },
+      { en: 'Album', zh: '相册', url: '/pages/seeAlbum/index' },
       { en: 'AvatarGroup', zh: '头像组', url: '/pages/seeAvatarGroup/index' },
       { en: 'Link', zh: '链接', url: '/pages/seeLink/index' },
       { en: 'Icon', zh: '图标', url: '/pages/seeIcon/index' },

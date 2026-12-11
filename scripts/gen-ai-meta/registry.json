@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T19:08:39.921Z",
-  "total": 117,
-  "withMeta": 117,
+  "generatedAt": "2026-12-11T19:23:45.802Z",
+  "total": 118,
+  "withMeta": 118,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -335,6 +335,100 @@
         {
           "title": "不可配送地址",
           "code": "<see-address-list v-model=\"chosenId\" :list=\"list\" :disabled-list=\"disabledList\" disabled-text=\"以下地址超出配送范围\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeAlbum",
+      "tag": "see-album",
+      "title": "相册",
+      "titleEn": "Album",
+      "category": "基础组件",
+      "description": "图片宫格相册，支持单图/多图布局、最大展示数与 +N 角标，点击可联动 ImagePreview 全屏预览。",
+      "docUrl": "/components/album/",
+      "props": [
+        {
+          "name": "urls",
+          "required": false,
+          "type": "string[]",
+          "description": "图片 URL 列表",
+          "default": "[]"
+        },
+        {
+          "name": "column",
+          "required": false,
+          "type": "number",
+          "description": "每行最多展示张数（1-5）",
+          "default": "3"
+        },
+        {
+          "name": "maxCount",
+          "required": false,
+          "type": "number",
+          "description": "最多展示张数，超出显示 +N；0 表示不限制",
+          "default": "0"
+        },
+        {
+          "name": "singleSize",
+          "required": false,
+          "type": "string",
+          "description": "单图时边长（仅 urls.length===1）",
+          "default": "'360rpx'"
+        },
+        {
+          "name": "multipleSize",
+          "required": false,
+          "type": "string",
+          "description": "多图时每格边长；空则按列数自适应撑满",
+          "default": "''"
+        },
+        {
+          "name": "space",
+          "required": false,
+          "type": "string",
+          "description": "图片间距",
+          "default": "'8rpx'"
+        },
+        {
+          "name": "fit",
+          "required": false,
+          "type": "'aspectFill' | 'aspectFit' | 'widthFix' | 'heightFix' | 'scaleToFill'",
+          "description": "图片裁剪模式",
+          "default": "'aspectFill'"
+        },
+        {
+          "name": "isPreview",
+          "required": false,
+          "type": "boolean",
+          "description": "点击是否打开全屏预览",
+          "default": "true"
+        },
+        {
+          "name": "radius",
+          "required": false,
+          "type": "string",
+          "description": "圆角",
+          "default": "'8rpx'"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-album :urls=\"urls\" />"
+        },
+        {
+          "title": "两列 + 最多 4 张",
+          "code": "<see-album :urls=\"urls\" :column=\"2\" :max-count=\"4\" />"
         }
       ],
       "related": []

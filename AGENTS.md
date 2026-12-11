@@ -23,10 +23,11 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（117 个）
+## 组件清单（118 个）
 
 ### 基础组件
 
+- `<see-album>` — 图片宫格相册，支持单图/多图布局、最大展示数与 +N 角标，点击可联动 ImagePreview 全屏预览。 例：`<see-album :urls="urls" />`
 - `<see-avatar>` — 用户头像：支持图片、文字首字母与图标占位，可配置尺寸与圆形/方形形状，适合列表与个人中心。 例：`<see-avatar src="https://www.seeuui.cn/logo.png" />`
 - `<see-avatar-group>` — 叠放展示多个头像，超出 max 显示 +N 溢出徽标，适合协作成员与评论列表。 例：`<see-avatar-group :avatars="[{ text: 'A' }, { text: 'B' }, { src: 'https://www.seeuui.cn/logo.png' }]" />`
 - `<see-badge>` — 徽标数组件，用于显示未读消息数量、状态提示等，支持圆点/数字两种形式、主题色、最大值溢出、绝对定位与显隐动画 例：`<see-badge :value="5" type="error"></see-badge>`
