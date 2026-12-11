@@ -3,9 +3,9 @@ import { mount, flushPromises } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import SeePullRefresh from '../../uni_modules/see-u-ui/components/see-pull-refresh/see-pull-refresh.vue'
 
-const mountPR = (props: Record<string, unknown> = {}, slots: Record<string, unknown> = {}) =>
+const mountPR = (props: Record<string, unknown> = {}, slots: Record<string, string> = {}) =>
   mount(SeePullRefresh, {
-    props,
+    props: props as never,
     slots,
     global: {
       stubs: {

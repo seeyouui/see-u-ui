@@ -331,6 +331,11 @@ defineExpose({
       color: var(--see-text);
     }
 
+    &--primary {
+      background-color: var(--see-primary);
+      color: var(--see-text);
+    }
+
     &--danger {
       background-color: var(--see-error);
       color: var(--see-text);

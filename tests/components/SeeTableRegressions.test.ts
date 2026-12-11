@@ -146,7 +146,7 @@ describe('SeeTable regressions', () => {
     // In test env, the handler fires but detail may be empty.
     // The important thing is that onRangeChange is wired up.
     // We verify the event binding exists by checking the component's emits config.
-    expect(wrapper.vm.$emits || wrapper.emitted).toBeDefined()
+    expect(wrapper.emitted || typeof wrapper.vm.$emit === 'function').toBeTruthy()
     wrapper.unmount()
   })
 

@@ -12,7 +12,7 @@ describe('useGesture (H5)', () => {
 
   it('elementRef 为 null 时调用 bindEvents 不应抛错', () => {
     const elRef = ref<HTMLElement | null>(null)
-    const api = useGesture(elRef, { onTap: vi.fn() })
+    const api = useGesture(elRef, { onSwipe: vi.fn() })
     expect(() => api.bindEvents()).not.toThrow()
   })
 
@@ -42,7 +42,7 @@ describe('useGesture (H5)', () => {
     const onLongPress = vi.fn()
     const el = document.createElement('div')
     const elRef = ref<HTMLElement | null>(el)
-    const api = useGesture(elRef, { onLongPress, longPressThreshold: 300 })
+    const api = useGesture(elRef, { onLongPress, longPressDelay: 300 })
     api.bindEvents()
     // 手工构造一个带 touches 的 TouchEvent 替身（jsdom TouchEvent.touches 为空数组）
     const tStart: any = new Event('touchstart', { bubbles: true })

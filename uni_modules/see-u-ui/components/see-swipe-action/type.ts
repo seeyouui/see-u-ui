@@ -1,7 +1,7 @@
 /**
  * SwipeAction 操作按钮样式
  */
-export type SwipeActionStyle = 'default' | 'danger' | 'success' | 'warning'
+export type SwipeActionStyle = 'default' | 'primary' | 'danger' | 'success' | 'warning'
 
 /**
  * SwipeAction 操作按钮
