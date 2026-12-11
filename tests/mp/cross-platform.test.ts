@@ -1,0 +1,96 @@
+/**
+ * 微信小程序平台（MP-WEIXIN）用例：验证条件编译后的非 H5 分支
+ * 运行：pnpm test:mp
+ *
+ * 模拟小程序逻辑层：没有 requestAnimationFrame；页面滚动只能通过
+ * @dcloudio/uni-app 的 onPageScroll 页面生命周期获得（setup.ts 中的 mock 会登记回调）。
+ */
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { defineComponent, h, nextTick } from 'vue'
+import { mount } from '@vue/test-utils'
+import { onPageScroll } from '@dcloudio/uni-app'
+import SeeSticky from '../../uni_modules/see-u-ui/components/see-sticky/see-sticky.vue'
+import SeeBackTop from '../../uni_modules/see-u-ui/components/see-backtop/see-backtop.vue'
+import { useScrollSpy, type UseScrollSpyReturn } from '../../uni_modules/see-u-ui/utils/hooks/useScrollSpy'
+
+const triggerPageScroll = (scrollTop: number) => (globalThis as any).__triggerPageScroll(scrollTop)
+
+describe('MP-WEIXIN 跨端分支', () => {
+  // 注意：不能用 vi.stubGlobal / unstubAllGlobals，setup.ts 中的 uni mock 也是 stubGlobal 注入的
+  const g = globalThis as any
+  const nativeRaf = g.requestAnimationFrame
+  const nativeCaf = g.cancelAnimationFrame
+
+  beforeEach(() => {
+    vi.useFakeTimers()
+    g.requestAnimationFrame = undefined
+    g.cancelAnimationFrame = undefined
+    ;(globalThis as any).__pageScrollHandlers.clear()
+    vi.mocked(onPageScroll).mockClear()
+  })
+
+  afterEach(() => {
+    g.requestAnimationFrame = nativeRaf
+    g.cancelAnimationFrame = nativeCaf
+    vi.useRealTimers()
+  })
+
+  it('条件编译生效：当前平台为 MP-WEIXIN', () => {
+    expect((globalThis as any).__UNI_PLATFORM__).toBe('MP-WEIXIN')
+  })
+
+  describe('SeeSticky', () => {
+    it('通过 onPageScroll 页面生命周期监听，不注册 window 滚动事件', () => {
+      const addSpy = vi.spyOn(window, 'addEventListener')
+      mount(SeeSticky)
+      expect(onPageScroll).toHaveBeenCalledTimes(1)
+      expect(addSpy.mock.calls.some(([type]) => type === 'scroll')).toBe(false)
+      addSpy.mockRestore()
+    })
+
+    it('没有 requestAnimationFrame 时页面滚动不报错，并能进入吸顶状态', async () => {
+      const wrapper = mount(SeeSticky, { props: { offsetTop: 0 } })
+      expect(() => triggerPageScroll(200)).not.toThrow()
+      vi.advanceTimersByTime(20)
+      await nextTick()
+      expect(wrapper.emitted('onScroll')?.[0]?.[0]).toMatchObject({ isFixed: true, scrollTop: 200 })
+      expect(wrapper.find('.see-sticky--fixed').exists()).toBe(true)
+    })
+
+    it('卸载后不再响应页面滚动', () => {
+      const wrapper = mount(SeeSticky)
+      wrapper.unmount()
+      triggerPageScroll(200)
+      vi.advanceTimersByTime(20)
+      expect(wrapper.emitted('onScroll')).toBeUndefined()
+    })
+  })
+
+  describe('SeeBackTop', () => {
+    it('页面滚动超过阈值后显示', async () => {
+      const wrapper = mount(SeeBackTop, { props: { visibilityHeight: 200 } })
+      triggerPageScroll(300)
+      await nextTick()
+      expect(wrapper.find('.see-backtop').attributes('style') || '').not.toContain('display: none')
+    })
+  })
+
+  describe('useScrollSpy', () => {
+    it('无 rAF 时回退到定时器节流，正确更新 scrollTop 与方向', () => {
+      let spy!: UseScrollSpyReturn
+      mount(
+        defineComponent({
+          setup() {
+            spy = useScrollSpy()
+            return () => h('div')
+          }
+        })
+      )
+      triggerPageScroll(120)
+      expect(spy.scrollTop.value).toBe(0)
+      vi.advanceTimersByTime(20)
+      expect(spy.scrollTop.value).toBe(120)
+      expect(spy.scrollDirection.value).toBe('down')
+    })
+  })
+})

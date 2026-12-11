@@ -6,22 +6,31 @@ import { conditionalCompilationPlugin } from './tests/plugins/conditional-compil
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
 
-// 测试环境默认使用 H5 平台
-const TEST_PLATFORM = process.env.UNI_PLATFORM || 'H5'
-
-export default defineConfig({
-  plugins: [vue(), conditionalCompilationPlugin(TEST_PLATFORM)],
-  test: {
-    globals: true,
-    environment: 'jsdom',
-    setupFiles: ['./tests/setup.ts'],
-    include: ['**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
-    exclude: ['node_modules', 'dist', '.idea', '.git', '.cache', 'unpackage']
-  },
-  resolve: {
-    alias: {
-      '@': resolve(__dirname, './'),
-      '@/uni_modules': resolve(__dirname, './uni_modules')
+/**
+ * 按平台创建测试配置
+ * - H5（默认）：运行 tests/ 下除 tests/mp 以外的全部用例
+ * - 小程序平台（如 MP-WEIXIN）：只运行 tests/mp 下针对非 H5 分支的用例
+ *   （见 vitest.mp.config.ts / pnpm test:mp）
+ */
+export function createVitestConfig(platform = process.env.UNI_PLATFORM || 'H5') {
+  const isH5 = platform.toUpperCase() === 'H5'
+  return defineConfig({
+    plugins: [vue(), conditionalCompilationPlugin(platform)],
+    test: {
+      globals: true,
+      environment: 'jsdom',
+      setupFiles: ['./tests/setup.ts'],
+      env: { UNI_PLATFORM: platform },
+      include: isH5 ? ['**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'] : ['tests/mp/**/*.{test,spec}.ts'],
+      exclude: ['node_modules', 'dist', '.idea', '.git', '.cache', 'unpackage', ...(isH5 ? ['tests/mp/**'] : [])]
+    },
+    resolve: {
+      alias: {
+        '@': resolve(__dirname, './'),
+        '@/uni_modules': resolve(__dirname, './uni_modules')
+      }
     }
-  }
-})
+  })
+}
+
+export default createVitestConfig()
