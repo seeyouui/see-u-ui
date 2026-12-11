@@ -12,7 +12,7 @@
       class="see-address-list__item"
       :class="{ 'see-address-list__item--disabled': item.isDisabled }"
       role="listitem"
-      :aria-selected="isSwitchable ? String(isChecked(item)) : undefined"
+      :aria-selected="isSwitchable ? isChecked(item) : undefined"
       @tap="handleClickItem(item, index, false)"
     >
       <view v-if="isSwitchable" class="see-address-list__radio" :style="radioStyle(item)" aria-hidden="true">
