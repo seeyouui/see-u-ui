@@ -11,7 +11,11 @@ import { mount } from '@vue/test-utils'
 import { onPageScroll } from '@dcloudio/uni-app'
 import SeeSticky from '../../uni_modules/see-u-ui/components/see-sticky/see-sticky.vue'
 import SeeBackTop from '../../uni_modules/see-u-ui/components/see-backtop/see-backtop.vue'
+import SeeNoNetwork from '../../uni_modules/see-u-ui/components/see-no-network/see-no-network.vue'
+import SeeLoadingPage from '../../uni_modules/see-u-ui/components/see-loading-page/see-loading-page.vue'
+import SeeSkeletonGlobal from '../../uni_modules/see-u-ui/components/see-skeleton-global/see-skeleton-global.vue'
 import { useScrollSpy, type UseScrollSpyReturn } from '../../uni_modules/see-u-ui/utils/hooks/useScrollSpy'
+import { useSkeletonGlobal } from '../../uni_modules/see-u-ui/utils/hooks/useSkeletonGlobal'
 
 const triggerPageScroll = (scrollTop: number) => (globalThis as any).__triggerPageScroll(scrollTop)
 
@@ -91,6 +95,58 @@ describe('MP-WEIXIN 跨端分支', () => {
       vi.advanceTimersByTime(20)
       expect(spy.scrollTop.value).toBe(120)
       expect(spy.scrollDirection.value).toBe('down')
+    })
+  })
+
+  describe('SeeNoNetwork', () => {
+    it('通过 uni.getNetworkType / onNetworkStatusChange 监听，不注册 window online/offline', async () => {
+      const uniApi = (globalThis as any).uni
+      const getNetworkType = vi.fn((opts: any) => opts.success?.({ networkType: 'wifi' }))
+      const onNetworkStatusChange = vi.fn()
+      const offNetworkStatusChange = vi.fn()
+      ;(globalThis as any).uni = {
+        ...uniApi,
+        getNetworkType,
+        onNetworkStatusChange,
+        offNetworkStatusChange
+      }
+      const addSpy = vi.spyOn(window, 'addEventListener')
+      const wrapper = mount(SeeNoNetwork, { props: { autoCheck: true } })
+      await nextTick()
+      expect(getNetworkType).toHaveBeenCalled()
+      expect(onNetworkStatusChange).toHaveBeenCalled()
+      expect(addSpy.mock.calls.some(([type]) => type === 'online' || type === 'offline')).toBe(false)
+      wrapper.unmount()
+      addSpy.mockRestore()
+      ;(globalThis as any).uni = uniApi
+    })
+
+    it('重试按钮 tap 触发 onRetry', async () => {
+      const wrapper = mount(SeeNoNetwork, { props: { show: true, autoCheck: false } })
+      await wrapper.find('.see-no-network__retry').trigger('tap')
+      expect(wrapper.emitted('onRetry')).toBeTruthy()
+      expect(wrapper.emitted('onRetry')!.length).toBe(1)
+    })
+  })
+
+  describe('SeeLoadingPage', () => {
+    it('isShowMessage=false 时不渲染提示文字', () => {
+      const wrapper = mount(SeeLoadingPage, {
+        props: { loading: true, isShowMessage: false, message: '加载中' }
+      })
+      expect(wrapper.find('.see-loading-page__message').exists()).toBe(false)
+    })
+  })
+
+  describe('SeeSkeletonGlobal', () => {
+    it('rows 控制默认卡片数量', async () => {
+      const { show, forceHide } = useSkeletonGlobal()
+      const wrapper = mount(SeeSkeletonGlobal, { props: { rows: 2 } })
+      show()
+      await nextTick()
+      expect(wrapper.findAll('.see-skeleton-global__card')).toHaveLength(2)
+      forceHide()
+      wrapper.unmount()
     })
   })
 })
