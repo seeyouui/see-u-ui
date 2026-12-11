@@ -70,6 +70,7 @@ import { SeePullRefresh } from './components/see-pull-refresh/index'
 import { SeeSubmitBar } from './components/see-submit-bar/index'
 import { SeeGoodsAction, SeeGoodsActionIcon, SeeGoodsActionButton } from './components/see-goods-action/index'
 import { SeeAddressList } from './components/see-address-list/index'
+import { SeeAddressEdit } from './components/see-address-edit/index'
 import { SeeContactCard } from './components/see-contact-card/index'
 import { SeeContactList } from './components/see-contact-list/index'
 import { SeeCouponList } from './components/see-coupon-list/index'
@@ -226,6 +227,7 @@ const components: Component[] = [
   SeeGoodsActionIcon,
   SeeGoodsActionButton,
   SeeAddressList,
+  SeeAddressEdit,
   SeeContactCard,
   SeeContactList,
   SeeCouponList,
@@ -393,6 +395,7 @@ export {
   SeeGoodsActionIcon,
   SeeGoodsActionButton,
   SeeAddressList,
+  SeeAddressEdit,
   SeeContactCard,
   SeeContactList,
   SeeCouponList,
@@ -433,6 +436,7 @@ export type {
   GoodsActionButtonType
 } from './components/see-goods-action/type'
 export type { SeeAddressListProps, AddressListItem } from './components/see-address-list/type'
+export type { SeeAddressEditProps, AddressEditInfo } from './components/see-address-edit/type'
 export type { SeeContactCardProps, ContactCardType } from './components/see-contact-card/type'
 export type { SeeContactListProps, ContactListItem } from './components/see-contact-list/type'
 export type { SeeCouponListProps, CouponListItem } from './components/see-coupon-list/type'
