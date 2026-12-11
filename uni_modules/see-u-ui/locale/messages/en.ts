@@ -10,6 +10,7 @@ import picker from './picker'
 import upload from './upload'
 import imgCropper from './imgCropper'
 import result from './result'
+import timeline from './timeline'
 import pagination from './pagination'
 import table from './table'
 import empty from './empty'
@@ -202,6 +203,7 @@ const en = {
   ...curtain.en,
   ...imgCropper.en,
   ...result.en,
+  ...timeline.en,
   ...avatarGroup.en,
   ...lineProgress.en,
   ...circleProgress.en,

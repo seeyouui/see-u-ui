@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 123 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 124 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -2555,6 +2555,33 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
   @on-sort-change="onSortChange"
   @on-row-click="onRowClick"
 />
+```
+
+### Timeline 时间轴 `<see-timeline>`
+
+垂直时间轴：展示事件节点、时间与内容，支持自定义节点色/图标、空心点与倒序，适合物流轨迹、审核记录与动态流。
+文档: https://www.seeuui.cn/components/timeline/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| items | `TimelineItem[]` | 否 | [] | 时间轴数据 |
+| direction | `'vertical'` | 否 | 'vertical' | 方向（目前垂直为主，保留扩展） |
+| activeColor | `string` | 否 | 'var(--see-primary, #3c9cff)' | 节点默认色 |
+| lineColor | `string` | 否 | 'var(--see-border-color, #ebedf0)' | 轴线颜色 |
+| isReverse | `boolean` | 否 | false | 是否倒序展示（最新在上） |
+| ariaLabel | `string` | 否 | '时间轴' | 无障碍标签 |
+
+**Slots**: `item`
+
+**示例**
+
+```html
+<see-timeline :items="[{ title: '下单', time: '10:00', content: '已创建订单' }, { title: '发货', time: '12:00' }]" />
+```
+```html
+<see-timeline :items="list" is-reverse />
 ```
 
 ### VirtualList 虚拟列表 `<see-virtual-list>`

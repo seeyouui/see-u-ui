@@ -12860,6 +12860,73 @@
           "slots": []
         },
         {
+          "name": "see-timeline",
+          "description": "垂直时间轴：展示事件节点、时间与内容，支持自定义节点色/图标、空心点与倒序，适合物流轨迹、审核记录与动态流。",
+          "doc-url": "https://www.seeuui.cn/components/timeline/",
+          "attributes": [
+            {
+              "name": "items",
+              "value": {
+                "kind": "expression",
+                "type": "TimelineItem[]"
+              },
+              "description": "时间轴数据",
+              "default": "[]"
+            },
+            {
+              "name": "direction",
+              "value": {
+                "kind": "expression",
+                "type": "'vertical'"
+              },
+              "description": "方向（目前垂直为主，保留扩展）",
+              "default": "'vertical'"
+            },
+            {
+              "name": "activeColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "节点默认色",
+              "default": "'var(--see-primary, #3c9cff)'"
+            },
+            {
+              "name": "lineColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "轴线颜色",
+              "default": "'var(--see-border-color, #ebedf0)'"
+            },
+            {
+              "name": "isReverse",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否倒序展示（最新在上）",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "'时间轴'"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "item"
+            }
+          ]
+        },
+        {
           "name": "see-toast",
           "description": "轻量的全局消息轻提示，支持 success/error/warning/info/loading 类型与 top/center/bottom 位置；主要通过命令式 API toast.success() / toast.loading() 等调用",
           "doc-url": "https://www.seeuui.cn/components/toast/",
