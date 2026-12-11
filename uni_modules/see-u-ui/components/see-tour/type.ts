@@ -75,6 +75,10 @@ export interface SeeTourProps {
    * @default 'center'
    */
   missingStrategy?: TourMissingStrategy
+  /** 根节点无障碍标签 */
+  ariaLabel?: string
+  /** 操作按钮组无障碍标签 */
+  ariaActionsLabel?: string
 }
 
 export type SeeTourEmits = {

@@ -1,7 +1,21 @@
 <template>
-  <view class="see-floating-panel" :class="rootClass" :style="rootStyle">
+  <view
+    class="see-floating-panel"
+    :class="rootClass"
+    :style="rootStyle"
+    role="dialog"
+    :aria-label="ariaLabel || '浮动面板'"
+    :aria-valuenow="Math.round(currentHeight)"
+    :aria-valuemin="Math.round(resolvedAnchors[0] || 0)"
+    :aria-valuemax="Math.round(resolvedAnchors[resolvedAnchors.length - 1] || 0)"
+  >
     <view
       class="see-floating-panel__header"
+      role="slider"
+      :aria-label="ariaHeaderLabel || '拖动调整高度'"
+      :aria-valuenow="Math.round(currentHeight)"
+      :aria-valuemin="Math.round(resolvedAnchors[0] || 0)"
+      :aria-valuemax="Math.round(resolvedAnchors[resolvedAnchors.length - 1] || 0)"
       @touchstart.stop="onHeaderTouchStart"
       @touchmove.stop.prevent="onTouchMove"
       @touchend.stop="onTouchEnd"
@@ -52,7 +66,9 @@ const props = withDefaults(defineProps<SeeFloatingPanelProps>(), {
   isLockScroll: false,
   isSafeArea: true,
   zIndex: 999,
-  customClass: ''
+  customClass: '',
+  ariaLabel: '',
+  ariaHeaderLabel: ''
 })
 
 const emit = defineEmits<SeeFloatingPanelEmits>()

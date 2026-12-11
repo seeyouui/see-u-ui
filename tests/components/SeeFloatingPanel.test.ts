@@ -85,4 +85,18 @@ describe('SeeFloatingPanel', () => {
     // delta +200 → 300, snaps to 300
     expect(wrapper.emitted('onHeightChange')?.at(-1)).toEqual([{ height: 300 }])
   })
+
+  it('exposes dialog/slider a11y attributes', async () => {
+    const wrapper = mount(SeeFloatingPanel, {
+      props: { anchors: [100, 300], height: 100, ariaLabel: '详情面板', ariaHeaderLabel: '拖动手柄' }
+    })
+    await nextTick()
+    const root = wrapper.find('.see-floating-panel')
+    expect(root.attributes('role')).toBe('dialog')
+    expect(root.attributes('aria-label')).toBe('详情面板')
+    const header = wrapper.find('.see-floating-panel__header')
+    expect(header.attributes('role')).toBe('slider')
+    expect(header.attributes('aria-label')).toBe('拖动手柄')
+    expect(header.attributes('aria-valuenow')).toBe('100')
+  })
 })
