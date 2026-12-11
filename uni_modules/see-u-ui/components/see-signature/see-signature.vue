@@ -137,12 +137,40 @@ const clear = () => {
 
 const isEmpty = () => !hasContent.value
 
+const toTempFilePath = (): Promise<string> => {
+  return new Promise((resolve) => {
+    try {
+      const uniApi = typeof uni !== 'undefined' ? uni : null
+      const canvasToTemp = uniApi
+        ? (uniApi as { canvasToTempFilePath?: (opts: Record<string, unknown>, inst?: unknown) => void }).canvasToTempFilePath
+        : undefined
+      if (!canvasToTemp) {
+        resolve('')
+        return
+      }
+      const fileType = props.exportType === 'jpg' ? 'jpg' : 'png'
+      canvasToTemp(
+        {
+          canvasId,
+          fileType,
+          quality: 1,
+          success: (res: { tempFilePath?: string }) => resolve(res.tempFilePath || ''),
+          fail: () => resolve('')
+        },
+        instance?.proxy as never
+      )
+    } catch {
+      resolve('')
+    }
+  })
+}
+
 const toDataURL = async (): Promise<string> => {
   if (h5Canvas) {
     const type = props.exportType === 'jpg' ? 'image/jpeg' : 'image/png'
     return h5Canvas.toDataURL(type)
   }
-  return ''
+  return toTempFilePath()
 }
 
 const onMouseMove = (e: MouseEvent) => {
@@ -190,7 +218,7 @@ onUnmounted(() => {
   h5Ctx = null
 })
 
-defineExpose<SeeSignatureExpose>({ clear, isEmpty, toDataURL })
+defineExpose<SeeSignatureExpose>({ clear, isEmpty, toDataURL, toTempFilePath })
 </script>
 <style lang="scss" scoped>
 .see-signature {

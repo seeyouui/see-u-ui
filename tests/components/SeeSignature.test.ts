@@ -30,4 +30,16 @@ describe('SeeSignature', () => {
     const wrapper = mount(SeeSignature, { props: { isDisabled: true } })
     expect(wrapper.find('.see-signature').classes()).toContain('see-signature--disabled')
   })
+
+  it('exposes toDataURL and toTempFilePath', async () => {
+    const wrapper = mount(SeeSignature)
+    const exposed = wrapper.vm as unknown as {
+      toDataURL: () => Promise<string>
+      toTempFilePath: () => Promise<string>
+    }
+    expect(typeof exposed.toDataURL).toBe('function')
+    expect(typeof exposed.toTempFilePath).toBe('function')
+    const mp = await exposed.toTempFilePath()
+    expect(typeof mp).toBe('string')
+  })
 })
