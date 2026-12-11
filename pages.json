@@ -361,6 +361,12 @@
       }
     },
     {
+      "path": "pages/seeProductCard/index",
+      "style": {
+        "navigationBarTitleText": "ProductCard 商品卡片"
+      }
+    },
+    {
       "path": "pages/seeSignature/index",
       "style": {
         "navigationBarTitleText": "Signature 签名板"

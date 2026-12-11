@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 103 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 104 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -3825,6 +3825,35 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
   <see-goods-action-icon icon="⭐" text="收藏" is-dot @on-click="onFav" />
   <see-goods-action-button text="立即购买" @on-click="onBuy" />
 </see-goods-action>
+```
+
+### ProductCard 商品卡片 `<see-product-card>`
+
+商品信息卡片：缩略图、标题、描述、标签、价格/原价与数量，适合订单与商品列表。
+文档: https://www.seeuui.cn/components/product-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 标题 |
+| desc | `string` | 否 | '' | 描述 |
+| thumb | `string` | 否 | '' | 缩略图 |
+| price | `string \| number` | 否 | '' | 价格 |
+| originPrice | `string \| number` | 否 | '' | 划线原价 |
+| num | `string \| number` | 否 | '' | 数量文案（如 'x2'）或数字 |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| tags | `string[]` | 否 | [] | 标签列表（简单字符串） |
+| isLazyLoad | `boolean` | 否 | true | 缩略图是否懒加载 |
+| thumbRadius | `string` | 否 | '12rpx' | 缩略图圆角 |
+| isClickable | `boolean` | 否 | true | 是否可点击整卡 |
+
+**Slots**: `thumb`, `title`, `desc`, `tags`, `price`, `num`, `footer`, `bottom`
+
+**示例**
+
+```html
+<see-product-card title="SeeYouUI 周边 T 恤" desc="纯棉 / 多色可选" thumb="https://www.seeuui.cn/logo.png" :price="89" :origin-price="129" :num="1" :tags="['包邮', '热销']" />
 ```
 
 ### ScratchCard 刮刮卡 `<see-scratch-card>`

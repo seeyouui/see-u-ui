@@ -7060,6 +7060,139 @@
           ]
         },
         {
+          "name": "see-product-card",
+          "description": "商品信息卡片：缩略图、标题、描述、标签、价格/原价与数量，适合订单与商品列表。",
+          "doc-url": "https://www.seeuui.cn/components/product-card/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "标题",
+              "default": "''"
+            },
+            {
+              "name": "desc",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "描述",
+              "default": "''"
+            },
+            {
+              "name": "thumb",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "缩略图",
+              "default": "''"
+            },
+            {
+              "name": "price",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "价格",
+              "default": "''"
+            },
+            {
+              "name": "originPrice",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "划线原价",
+              "default": "''"
+            },
+            {
+              "name": "num",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "数量文案（如 'x2'）或数字",
+              "default": "''"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "tags",
+              "value": {
+                "kind": "expression",
+                "type": "string[]"
+              },
+              "description": "标签列表（简单字符串）",
+              "default": "[]"
+            },
+            {
+              "name": "isLazyLoad",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "缩略图是否懒加载",
+              "default": "true"
+            },
+            {
+              "name": "thumbRadius",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "缩略图圆角",
+              "default": "'12rpx'"
+            },
+            {
+              "name": "isClickable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否可点击整卡",
+              "default": "true"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "thumb"
+            },
+            {
+              "name": "title"
+            },
+            {
+              "name": "desc"
+            },
+            {
+              "name": "tags"
+            },
+            {
+              "name": "price"
+            },
+            {
+              "name": "num"
+            },
+            {
+              "name": "footer"
+            },
+            {
+              "name": "bottom"
+            }
+          ]
+        },
+        {
           "name": "see-pull-refresh",
           "description": "下拉刷新容器。支持自定义文案/插槽、阻尼与触发距离、成功态提示，以及 v-model:refreshing / finish() 控制刷新结束。跨端触摸实现，可配合 scrollTop 在 scroll-view 内使用。",
           "doc-url": "https://www.seeuui.cn/components/pull-refresh/",
