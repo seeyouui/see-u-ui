@@ -19,6 +19,9 @@ import SeeShareSheet from '../../uni_modules/see-u-ui/components/see-share-sheet
 import SeePullRefresh from '../../uni_modules/see-u-ui/components/see-pull-refresh/see-pull-refresh.vue'
 import SeeFab from '../../uni_modules/see-u-ui/components/see-fab/see-fab.vue'
 import SeeScratchCard from '../../uni_modules/see-u-ui/components/see-scratch-card/see-scratch-card.vue'
+import SeeFloatingPanel from '../../uni_modules/see-u-ui/components/see-floating-panel/see-floating-panel.vue'
+import SeeTour from '../../uni_modules/see-u-ui/components/see-tour/see-tour.vue'
+import type { SeeTourExpose } from '../../uni_modules/see-u-ui/components/see-tour/type'
 import type { SeeSignatureExpose } from '../../uni_modules/see-u-ui/components/see-signature/type'
 import { useScrollSpy, type UseScrollSpyReturn } from '../../uni_modules/see-u-ui/utils/hooks/useScrollSpy'
 import { useSkeletonGlobal } from '../../uni_modules/see-u-ui/utils/hooks/useSkeletonGlobal'
@@ -301,6 +304,141 @@ describe('MP-WEIXIN 跨端分支', () => {
       expect(canvas.attributes('canvas-id') || canvas.attributes('id')).toBe('mp-scratch-r57')
       expect(wrapper.find('.see-scratch-card').exists()).toBe(true)
       wrapper.unmount()
+    })
+  })
+
+  describe('SeeFloatingPanel', () => {
+    it('默认锚点高度优先使用 uni.getSystemInfoSync.windowHeight，不依赖 window.innerHeight', async () => {
+      const uniApi = (globalThis as any).uni
+      const getSystemInfoSync = vi.fn(() => ({
+        windowWidth: 375,
+        windowHeight: 720,
+        screenWidth: 375,
+        screenHeight: 720
+      }))
+      ;(globalThis as any).uni = { ...uniApi, getSystemInfoSync }
+
+      const wrapper = mount(SeeFloatingPanel)
+      await nextTick()
+      expect(getSystemInfoSync).toHaveBeenCalled()
+      const style = wrapper.find('.see-floating-panel').attributes('style') || ''
+      // default second anchor = round(720 * 0.6) = 432; initial height = first anchor 100
+      expect(style).toContain('height: 100px')
+      wrapper.unmount()
+      ;(globalThis as any).uni = uniApi
+    })
+
+    it('MP 触摸拖拽 header 可吸附到更高锚点', async () => {
+      const uniApi = (globalThis as any).uni
+      ;(globalThis as any).uni = {
+        ...uniApi,
+        getSystemInfoSync: () => ({ windowHeight: 667, screenHeight: 667 })
+      }
+      const wrapper = mount(SeeFloatingPanel, {
+        props: { anchors: [100, 300], height: 100 }
+      })
+      await nextTick()
+      const header = wrapper.find('.see-floating-panel__header')
+      await header.trigger('touchstart', { touches: [{ clientY: 500 }] })
+      await header.trigger('touchmove', { touches: [{ clientY: 300 }] })
+      await header.trigger('touchend', { changedTouches: [{ clientY: 300 }] })
+      await nextTick()
+      expect(wrapper.emitted('onHeightChange')?.at(-1)).toEqual([{ height: 300 }])
+      wrapper.unmount()
+      ;(globalThis as any).uni = uniApi
+    })
+  })
+
+  describe('SeeTour', () => {
+    const steps = [
+      { element: '#mp-tour-a', content: 'one' },
+      { element: '#mp-tour-b', content: 'two' }
+    ]
+
+    it('MP：通过 createSelectorQuery 测量目标并渲染高亮，不依赖 document.querySelector', async () => {
+      const uniApi = (globalThis as any).uni
+      const pageScrollTo = vi.fn((opts: { success?: () => void; complete?: () => void }) => {
+        opts.success?.()
+        opts.complete?.()
+      })
+      const createSelectorQuery = vi.fn(() => {
+        const api: any = {
+          in: () => api,
+          select: () => api,
+          selectViewport: () => api,
+          boundingClientRect: () => api,
+          scrollOffset: (cb?: (r: any) => void) => {
+            cb?.({ scrollTop: 0 })
+            return api
+          },
+          exec: (cb?: (res: unknown) => void) => {
+            cb?.([{ left: 12, top: 90, width: 120, height: 36 }, { scrollTop: 0 }])
+          }
+        }
+        return api
+      })
+      ;(globalThis as any).uni = {
+        ...uniApi,
+        createSelectorQuery,
+        pageScrollTo,
+        getSystemInfoSync: () => ({ windowWidth: 375, windowHeight: 667 })
+      }
+
+      const wrapper = mount(SeeTour, { props: { modelValue: true, steps, isScrollIntoView: false } })
+      await nextTick()
+      await Promise.resolve()
+      await Promise.resolve()
+      await nextTick()
+      expect(createSelectorQuery).toHaveBeenCalled()
+      expect(wrapper.find('.see-tour__highlight').exists()).toBe(true)
+      expect(wrapper.text()).toContain('one')
+      wrapper.unmount()
+      ;(globalThis as any).uni = uniApi
+    })
+
+    it('MP：目标在视口外时调用 uni.pageScrollTo', async () => {
+      const uniApi = (globalThis as any).uni
+      const pageScrollTo = vi.fn((opts: { success?: () => void; complete?: () => void }) => {
+        opts.success?.()
+        opts.complete?.()
+      })
+      const createSelectorQuery = vi.fn(() => {
+        const api: any = {
+          in: () => api,
+          select: () => api,
+          selectViewport: () => api,
+          boundingClientRect: () => api,
+          scrollOffset: (cb?: (r: any) => void) => {
+            cb?.({ scrollTop: 0 })
+            return api
+          },
+          exec: (cb?: (res: unknown) => void) => {
+            cb?.([{ left: 12, top: 900, width: 120, height: 36 }, { scrollTop: 0 }])
+          }
+        }
+        return api
+      })
+      ;(globalThis as any).uni = {
+        ...uniApi,
+        createSelectorQuery,
+        pageScrollTo,
+        getSystemInfoSync: () => ({ windowWidth: 375, windowHeight: 667 })
+      }
+
+      const wrapper = mount(SeeTour, {
+        props: { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 10 }
+      })
+      await nextTick()
+      await Promise.resolve()
+      await vi.advanceTimersByTimeAsync(80)
+      await nextTick()
+      expect(pageScrollTo).toHaveBeenCalled()
+      const exposed = wrapper.vm as unknown as SeeTourExpose
+      exposed.skip()
+      await nextTick()
+      expect(wrapper.emitted('onSkip')).toBeTruthy()
+      wrapper.unmount()
+      ;(globalThis as any).uni = uniApi
     })
   })
 })
