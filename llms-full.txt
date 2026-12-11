@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 131 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 132 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -1859,6 +1859,36 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
     <view>span=8 offset=8</view>
   </see-layout-item>
 </see-layout>
+```
+
+### Lazyload 懒加载 `<see-lazyload>`
+
+通用懒加载容器：进入视口后再渲染默认插槽，支持预加载边距、占位高度、离开卸载与强制显示，适合长列表卡片、重型区块与首屏之外的内容。
+文档: https://www.seeuui.cn/components/lazyload/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| disabled | `boolean` | 否 | false | 是否禁用懒加载（true 时立即渲染默认插槽） |
+| offset | `number \| string` | 否 | 0 | 预加载边距（px），传入 relativeToViewport 的四边 margin |
+| height | `number \| string` | 否 | '' | 占位高度，未加载时可减少布局抖动（数字按 px） |
+| unload | `boolean` | 否 | false | 离开视口后是否卸载已加载内容 |
+| customClass | `string` | 否 | '' | 自定义根节点 class |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**Slots**: `default`, `placeholder`
+
+**示例**
+
+```html
+<see-lazyload height="200"><see-image src="https://example.com/a.jpg" /></see-lazyload>
+```
+```html
+<see-lazyload :offset="100"><view>重型内容</view></see-lazyload>
+```
+```html
+<see-lazyload :unload="true" height="160"><view>可卸载区块</view></see-lazyload>
 ```
 
 ### Line 线条 `<see-line>`
