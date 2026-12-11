@@ -27,6 +27,8 @@ import SeeDrag from '../../uni_modules/see-u-ui/components/see-drag/see-drag.vue
 import SeeFixedNav from '../../uni_modules/see-u-ui/components/see-fixed-nav/see-fixed-nav.vue'
 import SeeStatistic from '../../uni_modules/see-u-ui/components/see-statistic/see-statistic.vue'
 import SeeBreadcrumb from '../../uni_modules/see-u-ui/components/see-breadcrumb/see-breadcrumb.vue'
+import SeeAnchor from '../../uni_modules/see-u-ui/components/see-anchor/see-anchor.vue'
+import SeeEmpty from '../../uni_modules/see-u-ui/components/see-empty/see-empty.vue'
 import type { SeeTourExpose } from '../../uni_modules/see-u-ui/components/see-tour/type'
 import type { SeeSignatureExpose } from '../../uni_modules/see-u-ui/components/see-signature/type'
 import { useScrollSpy, type UseScrollSpyReturn } from '../../uni_modules/see-u-ui/utils/hooks/useScrollSpy'
@@ -609,6 +611,82 @@ describe('MP-WEIXIN 跨端分支', () => {
       expect(wrapper.text()).toContain('…')
       expect(wrapper.text()).toContain('首页')
       expect(wrapper.text()).toContain('当前')
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeeAnchor', () => {
+    it('MP：可挂载并默认激活首项', async () => {
+      const wrapper = mount(SeeAnchor, {
+        props: {
+          items: [
+            { href: '#intro', title: '简介' },
+            { href: 'api', title: 'API' }
+          ]
+        }
+      })
+      await nextTick()
+      expect(wrapper.find('.see-anchor').exists()).toBe(true)
+      expect(wrapper.attributes('role')).toBe('navigation')
+      expect(wrapper.find('.see-anchor__item--active').text()).toContain('简介')
+      wrapper.unmount()
+    })
+
+    it('MP：点击调用 uni.pageScrollTo（非 document 滚动）', async () => {
+      const uniApi = (globalThis as any).uni
+      const pageScrollTo = vi.fn()
+      ;(globalThis as any).uni = { ...uniApi, pageScrollTo }
+      const wrapper = mount(SeeAnchor, {
+        props: {
+          items: [
+            { href: 'a', title: 'A' },
+            { href: 'b', title: 'B' }
+          ]
+        }
+      })
+      await nextTick()
+      await wrapper.findAll('.see-anchor__item')[1].trigger('tap')
+      expect(wrapper.emitted('onClick')?.[0]?.[0]).toEqual({ href: 'b', title: 'B' })
+      expect(pageScrollTo).toHaveBeenCalled()
+      const arg = pageScrollTo.mock.calls[0][0]
+      expect(arg.selector).toBe('#b')
+      wrapper.unmount()
+      ;(globalThis as any).uni = uniApi
+    })
+
+    it('MP：水平方向不渲染 ink', async () => {
+      const wrapper = mount(SeeAnchor, {
+        props: {
+          direction: 'horizontal',
+          isShowInk: true,
+          items: [{ href: 'a', title: 'A' }]
+        }
+      })
+      await nextTick()
+      expect(wrapper.classes()).toContain('see-anchor--horizontal')
+      expect(wrapper.find('.see-anchor__ink').exists()).toBe(false)
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeeEmpty', () => {
+    it('MP：可挂载默认类型', async () => {
+      const wrapper = mount(SeeEmpty, { props: { type: 'default' } })
+      await nextTick()
+      expect(wrapper.find('.see-empty').exists()).toBe(true)
+      expect(wrapper.attributes('role')).toBe('status')
+      wrapper.unmount()
+    })
+
+    it('MP：image 属性渲染 image 节点', async () => {
+      const wrapper = mount(SeeEmpty, {
+        props: { image: 'https://www.seeuui.cn/logo.png', type: 'custom', title: 'Empty' }
+      })
+      await nextTick()
+      const img = wrapper.find('.see-empty__img')
+      expect(img.exists()).toBe(true)
+      expect(img.attributes('src')).toBe('https://www.seeuui.cn/logo.png')
+      expect(wrapper.find('.see-empty__icon').exists()).toBe(false)
       wrapper.unmount()
     })
   })
