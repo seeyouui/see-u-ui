@@ -78,6 +78,7 @@ import submitBar from './submitBar'
 import goodsAction from './goodsAction'
 import addressList from './addressList'
 import contactCard from './contactCard'
+import contactList from './contactList'
 import area from './area'
 import rollingText from './rollingText'
 import barrage from './barrage'
@@ -177,6 +178,7 @@ const zhCN = {
   ...goodsAction['zh-CN'],
   ...addressList['zh-CN'],
   ...contactCard['zh-CN'],
+  ...contactList['zh-CN'],
   ...area['zh-CN'],
   ...rollingText['zh-CN'],
   ...barrage['zh-CN'],

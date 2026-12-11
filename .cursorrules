@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（98 个）
+## 组件清单（99 个）
 
 ### 基础组件
 - `<see-badge>` — 徽标数组件，用于显示未读消息数量、状态提示等，支持圆点/数字两种形式、主题色、最大值溢出、绝对定位与显隐动画  例：`<see-badge :value="5" type="error"></see-badge>`
@@ -133,6 +133,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-address-list>` — 收货地址列表。支持选中、默认标签、不可配送分组、编辑与底部新增按钮，适用于订单确认与地址管理页。  例：`<see-address-list v-model="chosenId" :list="list" @on-add="onAdd" @on-edit="onEdit" @on-select="onSelect" />`
 - `<see-area>` — 底部弹出的省市区选择器。支持 Vant 风格 areaList 或树形 options，可选 2/3 列，确认后返回码路径与文案。  例：`<see-area v-model:show="show" v-model="codes" :options="options" @on-confirm="onConfirm" />`
 - `<see-contact-card>` — 订单页联系人卡片。支持添加态与编辑态，展示姓名与电话，适用于确认订单与收货人信息入口。  例：`<see-contact-card type="add" @on-click="onAdd" />`
+- `<see-contact-list>` — 联系人列表。支持选中、默认标签、编辑与底部新建，适用于订单联系人选择与通讯录管理。  例：`<see-contact-list v-model="chosenId" :list="list" @on-add="onAdd" @on-edit="onEdit" @on-select="onSelect" />`
 - `<see-coupon>` — 优惠券卡片组件，支持满减/折扣两种券面、四种主题色、可用/已领/已用/过期状态与领取按钮  例：`<see-coupon :amount="10" unit="¥" condition="满 100 元可用" title="新人专享券" validDate="2026-12-31 到期" buttonText="立即领取" @on-button-click="onReceive" />`
 - `<see-goods-action>` — 用于商品详情页底部的操作栏。左侧放置图标按钮（客服/购物车等），右侧放置主操作按钮（加入购物车/立即购买），支持徽标、安全区与固定底部。  例：`<see-goods-action>`
 - `<see-scratch-card>` — 基于 Canvas 的刮刮卡组件，覆盖层可用纯色/图片/文字，可配笔刷大小与揭晓阈值，达到阈值自动揭晓奖品插槽内容  例：`<see-scratch-card :width="300" :height="160" coverText="刮一刮">`

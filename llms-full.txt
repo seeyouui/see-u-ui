@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 98 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 99 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -3608,6 +3608,31 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-contact-card type="edit" name="张三" tel="13000000000" @on-click="onEdit" />
+```
+
+### ContactList 联系人列表 `<see-contact-list>`
+
+联系人列表。支持选中、默认标签、编辑与底部新建，适用于订单联系人选择与通讯录管理。
+文档: https://www.seeuui.cn/components/contact-list/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string \| number` | 否 | '' | 当前选中联系人 id（v-model） |
+| list | `ContactListItem[]` | 否 | [] | 联系人列表 |
+| defaultTagText | `string` | 否 | '默认' | 默认标签文案 |
+| addText | `string` | 否 | '新建联系人' | 底部新增按钮文案 |
+| isShowAddButton | `boolean` | 否 | true | 是否显示底部新增按钮 |
+| checkedColor | `string` | 否 | '' | 选中色 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**Slots**: `empty`, `edit-icon`
+
+**示例**
+
+```html
+<see-contact-list v-model="chosenId" :list="list" @on-add="onAdd" @on-edit="onEdit" @on-select="onSelect" />
 ```
 
 ### Coupon 优惠券 `<see-coupon>`

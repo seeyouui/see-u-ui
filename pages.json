@@ -379,6 +379,12 @@
       }
     },
     {
+      "path": "pages/seeContactList/index",
+      "style": {
+        "navigationBarTitleText": "ContactList 联系人列表"
+      }
+    },
+    {
       "path": "pages/seeArea/index",
       "style": {
         "navigationBarTitleText": "Area 省市区选择"

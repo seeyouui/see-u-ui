@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T13:33:22.848Z",
-  "total": 98,
-  "withMeta": 98,
+  "generatedAt": "2026-12-11T13:37:41.151Z",
+  "total": 99,
+  "withMeta": 99,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -2114,6 +2114,75 @@
         {
           "title": "展示联系人",
           "code": "<see-contact-card type=\"edit\" name=\"张三\" tel=\"13000000000\" @on-click=\"onEdit\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeContactList",
+      "tag": "see-contact-list",
+      "title": "联系人列表",
+      "titleEn": "ContactList",
+      "category": "业务组件",
+      "description": "联系人列表。支持选中、默认标签、编辑与底部新建，适用于订单联系人选择与通讯录管理。",
+      "docUrl": "/components/contact-list/",
+      "props": [
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "string | number",
+          "description": "当前选中联系人 id（v-model）",
+          "default": "''"
+        },
+        {
+          "name": "list",
+          "required": false,
+          "type": "ContactListItem[]",
+          "description": "联系人列表",
+          "default": "[]"
+        },
+        {
+          "name": "defaultTagText",
+          "required": false,
+          "type": "string",
+          "description": "默认标签文案",
+          "default": "'默认'"
+        },
+        {
+          "name": "addText",
+          "required": false,
+          "type": "string",
+          "description": "底部新增按钮文案",
+          "default": "'新建联系人'"
+        },
+        {
+          "name": "isShowAddButton",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示底部新增按钮",
+          "default": "true"
+        },
+        {
+          "name": "checkedColor",
+          "required": false,
+          "type": "string",
+          "description": "选中色",
+          "default": "''"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": ["empty", "edit-icon"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-contact-list v-model=\"chosenId\" :list=\"list\" @on-add=\"onAdd\" @on-edit=\"onEdit\" @on-select=\"onSelect\" />"
         }
       ],
       "related": []
