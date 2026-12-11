@@ -1,5 +1,11 @@
 <template>
-  <view class="see-form-item" :class="formItemClasses" :data-field="props.field">
+  <view
+    class="see-form-item"
+    :class="formItemClasses"
+    :data-field="props.field"
+    :aria-invalid="validateStatus === 'error' ? 'true' : 'false'"
+    :aria-required="mergedIsRequired ? 'true' : undefined"
+  >
     <!-- 标签区域 -->
     <view v-if="hasLabel" class="see-form-item__label" :class="labelClasses" :style="labelStyle">
       <slot name="label">
@@ -14,7 +20,12 @@
         <slot></slot>
       </view>
       <!-- 错误信息 -->
-      <view v-if="mergedIsShowMessage && validateStatus === 'error' && validateMessage" class="see-form-item__error">
+      <view
+        v-if="mergedIsShowMessage && validateStatus === 'error' && validateMessage"
+        class="see-form-item__error"
+        role="alert"
+        aria-live="assertive"
+      >
         <slot name="error">
           <text class="see-form-item__error-text">{{ validateMessage }}</text>
         </slot>

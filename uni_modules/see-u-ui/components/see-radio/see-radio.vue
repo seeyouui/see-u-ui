@@ -1,5 +1,14 @@
 <template>
-  <view class="see-radio" :class="radioClasses" :style="radioStyle" @click="handleClick">
+  <view
+    class="see-radio"
+    :class="radioClasses"
+    :style="radioStyle"
+    role="radio"
+    :aria-checked="isChecked ? 'true' : 'false'"
+    :aria-disabled="mergedDisabled || mergedReadonly ? 'true' : 'false'"
+    :aria-label="label !== undefined && label !== null && label !== '' ? String(label) : undefined"
+    @click="handleClick"
+  >
     <!-- 单选框圆圈 -->
     <view class="see-radio__circle" :class="{ 'is-checked': isChecked }">
       <view v-if="isChecked" class="see-radio__inner" :style="innerStyle"></view>

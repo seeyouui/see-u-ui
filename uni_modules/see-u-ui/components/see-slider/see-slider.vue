@@ -1,5 +1,5 @@
 <template>
-  <view class="see-slider" :class="sliderClasses">
+  <view class="see-slider" :class="sliderClasses" :aria-disabled="mergedDisabled || mergedReadonly ? 'true' : 'false'">
     <!-- 值显示 - 范围模式左侧 / 单值模式 -->
     <text v-if="isShowValue" class="see-slider__value see-slider__value--start">
       {{ displayStartValue }}
@@ -39,6 +39,12 @@
         class="see-slider__thumb see-slider__thumb--min"
         :class="{ 'is-dragging': activeThumb === 'min' }"
         :style="getThumbStyle('min')"
+        role="slider"
+        :aria-valuemin="min"
+        :aria-valuemax="currentMax"
+        :aria-valuenow="currentMin"
+        :aria-disabled="mergedDisabled || mergedReadonly ? 'true' : 'false'"
+        aria-label="最小值"
       >
         <view v-if="isShowValue && activeThumb === 'min'" class="see-slider__tooltip">
           {{ displayMinValue }}
@@ -53,6 +59,12 @@
           'see-slider__thumb--max': isRange
         }"
         :style="getThumbStyle('max')"
+        role="slider"
+        :aria-valuemin="isRange ? currentMin : min"
+        :aria-valuemax="max"
+        :aria-valuenow="currentMax"
+        :aria-disabled="mergedDisabled || mergedReadonly ? 'true' : 'false'"
+        :aria-label="isRange ? '最大值' : undefined"
       >
         <view v-if="isShowValue && !isRange && isDragging" class="see-slider__tooltip">
           {{ displayMaxValue }}

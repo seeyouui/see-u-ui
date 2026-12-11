@@ -1,5 +1,5 @@
 <template>
-  <view class="see-form" :class="formClasses">
+  <view class="see-form" :class="formClasses" role="form">
     <slot></slot>
   </view>
 </template>

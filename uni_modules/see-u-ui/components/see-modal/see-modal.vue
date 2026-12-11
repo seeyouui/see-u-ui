@@ -14,11 +14,11 @@
     @on-click-overlay="handleClickOverlay"
     @update:show="handleUpdateShow"
   >
-    <view class="see-modal" :style="modalStyle">
+    <view class="see-modal" :style="modalStyle" role="document">
       <!-- 标题栏 -->
       <view v-if="isShowHeader && (title || $slots.header)" class="see-modal__header">
         <slot name="header">
-          <text class="see-modal__title">{{ title }}</text>
+          <text id="see-modal-title" class="see-modal__title">{{ title }}</text>
         </slot>
       </view>
 
@@ -33,7 +33,13 @@
       <view v-if="isShowFooter" class="see-modal__footer">
         <slot name="footer">
           <view class="see-modal__buttons">
-            <view v-if="isShowCancelBtn" class="see-modal__btn see-modal__btn--cancel" @click="handleCancel">
+            <view
+              v-if="isShowCancelBtn"
+              class="see-modal__btn see-modal__btn--cancel"
+              role="button"
+              :aria-label="resolvedCancelText"
+              @click="handleCancel"
+            >
               <text class="see-modal__btn-text see-modal__btn-text--cancel">{{ resolvedCancelText }}</text>
             </view>
             <view
@@ -43,6 +49,10 @@
                 'see-modal__btn--loading': isConfirmLoading,
                 'see-modal__btn--disabled': isConfirmDisabled
               }"
+              role="button"
+              :aria-label="resolvedConfirmText"
+              :aria-disabled="isConfirmDisabled || isConfirmLoading ? 'true' : 'false'"
+              :aria-busy="isConfirmLoading ? 'true' : 'false'"
               @click="handleConfirm"
             >
               <view v-if="isConfirmLoading" class="see-modal__loading">
