@@ -86,7 +86,11 @@ export function createApp() {
 
 `uni_modules` 安装时把前缀换成 `@/uni_modules/see-u-ui/components/...`（入口文件名同样是 `see-$1.vue`，不是 `index.vue`）。
 
-### 5. 使用
+### 5. 按需引入（Tree-Shaking）
+
+具名导入不会再强制拉全量组件：`import { SeeButton } from 'see-u-ui'`。Vite 可用 `import { SeeYouUIResolver } from 'see-u-ui/resolver'` 配合 unplugin-vue-components。详情见文档「配置」。
+
+### 6. 使用
 
 ```vue
 <template>

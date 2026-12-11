@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(bundle): tree-shaking DX — split install entry, SeeYouUIResolver, sideEffects (round 109)
+
 - feat(anchor): 新增 SeeAnchor 锚点导航（点击定位/滚动高亮） round 108
 
 - test(mp): 增加 Statistic / Breadcrumb MP 套件 round 107

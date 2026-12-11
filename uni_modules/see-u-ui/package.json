@@ -83,5 +83,12 @@
         }
       }
     }
-  }
+  },
+  "sideEffects": [
+    "*.css",
+    "*.scss",
+    "./theme.scss",
+    "./index.scss",
+    "./variables.scss"
+  ]
 }
