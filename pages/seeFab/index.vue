@@ -3,22 +3,22 @@
     <view class="page">
       <text class="title">{{ t('fab.demo.basic') }}</text>
       <view class="demo-card">
-        <text class="hint">右下角「+」为主悬浮按钮</text>
+        <text class="hint">{{ t('fab.demo.basicHint') }}</text>
       </view>
 
       <text class="title">{{ t('fab.demo.text') }}</text>
       <view class="demo-card">
-        <text class="hint">{{ t('fab.demo.feedback') }} — 右下偏上</text>
+        <text class="hint">{{ t('fab.demo.feedback') }} — {{ t('fab.demo.textHint') }}</text>
       </view>
 
       <text class="title">{{ t('fab.demo.type') }} / {{ t('fab.demo.position') }}</text>
       <view class="demo-card">
-        <text class="hint">左下 success · 左上 warning square · 右上 disabled</text>
+        <text class="hint">{{ t('fab.demo.typeHint') }}</text>
       </view>
 
       <text class="title">{{ t('fab.demo.size') }}</text>
       <view class="demo-card">
-        <text class="hint">small / middle / large · circle / square</text>
+        <text class="hint">{{ t('fab.demo.sizeHint') }}</text>
       </view>
 
       <text class="title">{{ t('fab.demo.drag') }}</text>
