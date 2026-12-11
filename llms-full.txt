@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 87 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 88 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -3010,6 +3010,40 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
     @on-change="onChange"
   />
 </template>
+```
+
+### Sidebar 侧边导航 `<see-sidebar>`
+
+垂直侧边导航，用于分类切换。支持徽标/红点、禁用项、选中指示条与自定义宽度/颜色。
+文档: https://www.seeuui.cn/components/sidebar/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| modelValue | `string \| number` | 否 | 当前选中项（name 或索引） @default 0 |
+| items | `SidebarItem[]` | 否 | 选项列表 @default [] |
+| width | `string` | 否 | 宽度 @default '180rpx' |
+| activeColor | `string` | 否 | 选中色（指示条与文字） @default '' |
+| inactiveColor | `string` | 否 | 未选中文字色 @default '' |
+| bgColor | `string` | 否 | 背景色 @default '' |
+| showIndicator | `boolean` | 否 | 是否显示左侧选中指示条 @default true |
+
+**示例**
+
+```html
+<see-sidebar v-model="active" :items="[
+  { title: '分类一' },
+  { title: '分类二' },
+  { title: '分类三' }
+]" />
+```
+```html
+<see-sidebar v-model="active" :items="[
+  { title: '热门', badge: 5 },
+  { title: '新品', dot: true },
+  { title: '下架', isDisabled: true }
+]" />
 ```
 
 ### Steps 步骤条 `<see-steps>`

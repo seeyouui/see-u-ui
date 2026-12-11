@@ -70,6 +70,7 @@ import space from './space'
 import lineProgress from './lineProgress'
 import circleProgress from './circleProgress'
 import fab from './fab'
+import sidebar from './sidebar'
 import countTo from './countTo'
 import list from './list'
 import virtualList from './virtualList'
@@ -158,6 +159,7 @@ const zhCN = {
   ...lineProgress['zh-CN'],
   ...circleProgress['zh-CN'],
   ...fab['zh-CN'],
+  ...sidebar['zh-CN'],
   ...countTo['zh-CN'],
   ...list['zh-CN'],
   ...virtualList['zh-CN'],
