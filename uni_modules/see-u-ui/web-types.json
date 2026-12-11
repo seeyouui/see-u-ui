@@ -10691,6 +10691,82 @@
           "slots": []
         },
         {
+          "name": "see-sort-button",
+          "description": "列表/工具栏排序按钮：在升序、降序与未排序间循环切换，适合筛选条与表头旁的独立排序入口。",
+          "doc-url": "https://www.seeuui.cn/components/sort-button/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "'' | 'asc' | 'desc'"
+              },
+              "description": "当前排序（v-model）；空字符串表示未排序",
+              "default": "''"
+            },
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "按钮文案（也可用默认插槽）",
+              "default": "''"
+            },
+            {
+              "name": "isAllowReset",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "点击是否允许回到未排序（asc → desc → ''）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用",
+              "default": "false"
+            },
+            {
+              "name": "activeColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "激活色（升/降序箭头与文字）",
+              "default": "'var(--see-primary, #3c9cff)'"
+            },
+            {
+              "name": "color",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "默认文字/箭头色",
+              "default": "'var(--see-main-color)'"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（默认用 title）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-space",
           "description": "设置元素之间的间距。支持水平/垂直方向、预设或自定义间距、对齐、换行与子项拉伸，适合按钮组、标签组等场景。",
           "doc-url": "https://www.seeuui.cn/components/space/",

@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 120
+版本: 1.3.3 | 组件数: 121
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -115,6 +115,7 @@
 - `<see-navbar-mini>` NavbarMini 迷你导航栏：迷你导航栏，轻量版标题栏，支持返回按钮、自定义高度与背景色,适用于子页面顶部导航 [文档](https://www.seeuui.cn/components/navbar-mini/)
 - `<see-pagination>` Pagination 分页器：分页器，支持 button/simple/number 三种模式，可显示总数、每页条数选择器,v-model 绑定当前页 [文档](https://www.seeuui.cn/components/pagination/)
 - `<see-sidebar>` Sidebar 侧边导航：垂直侧边导航，用于分类切换。支持徽标/红点、禁用项、选中指示条与自定义宽度/颜色。 [文档](https://www.seeuui.cn/components/sidebar/)
+- `<see-sort-button>` SortButton 排序按钮：列表/工具栏排序按钮：在升序、降序与未排序间循环切换，适合筛选条与表头旁的独立排序入口。 [文档](https://www.seeuui.cn/components/sort-button/)
 - `<see-steps>` Steps 步骤条：步骤条，展示流程进度，支持横向/纵向、圆点样式、步骤状态(等待/进行/完成/错误)与点击跳转 [文档](https://www.seeuui.cn/components/steps/)
 - `<see-subsection>` Subsection 分段器：分段选择器,在若干互斥选项间单选切换,支持 default/button/pill 三种样式、多种尺寸与自定义选中色 [文档](https://www.seeuui.cn/components/subsection/)
 - `<see-tab-pane>` Tabs 标签页：标签页面板,作为 see-tabs 的子组件,通过 name 关联标签,支持标题、图标、徽标、红点、禁用与可关闭 [文档](https://www.seeuui.cn/components/tabs/)
