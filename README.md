@@ -26,6 +26,74 @@
 - 🔨 深入每个细节的主题定制能力。
 - 🔑 完善的文档和示例，帮助您快速上手。
 
+## 快速开始
+
+完整步骤见 [官方文档 · 安装](https://www.seeuui.cn/install.html) 与 [配置](https://www.seeuui.cn/config.html)。下面是最小可用配置。
+
+### 1. 安装
+
+```bash
+# npm
+npm i see-u-ui
+# 或 pnpm / yarn
+pnpm add see-u-ui
+```
+
+也支持从 [DCloud 插件市场](https://ext.dcloud.net.cn/plugin?id=26088) 导入到 `uni_modules/see-u-ui`。需要 SCSS（`sass` + `sass-loader@10`）。
+
+想最快上手可直接 clone [see-u-ui-project](https://github.com/seeyouui/see-u-ui-project) 模板仓库。
+
+### 2. 注册（main.js / main.ts）
+
+```js
+import { createSSRApp } from 'vue'
+import App from './App.vue'
+import SeeYouUI from 'see-u-ui'
+
+export function createApp() {
+  const app = createSSRApp(App)
+  app.use(SeeYouUI)
+  return { app }
+}
+```
+
+### 3. 主题（uni.scss）
+
+```scss
+/* npm */
+@import 'see-u-ui/src/theme.scss';
+/* uni_modules */
+/* @import '@/uni_modules/see-u-ui/theme.scss'; */
+```
+
+### 4. easycom（pages.json）
+
+配置后模板里可直接写 `<see-button>`，无需 import：
+
+```json
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^see-layout-item$": "see-u-ui/src/components/see-layout/see-layout-item.vue",
+      "^see-grid-item$": "see-u-ui/src/components/see-grid/see-grid-item.vue",
+      "^see-collapse-item$": "see-u-ui/src/components/see-collapse/see-collapse-item.vue",
+      "^see-(.*)": "see-u-ui/src/components/see-$1/see-$1.vue"
+    }
+  }
+}
+```
+
+`uni_modules` 安装时把前缀换成 `@/uni_modules/see-u-ui/components/...`（入口文件名同样是 `see-$1.vue`，不是 `index.vue`）。
+
+### 5. 使用
+
+```vue
+<template>
+  <see-button title="主要按钮" type="primary" />
+</template>
+```
+
 ## 本地开发
 
 ```bash

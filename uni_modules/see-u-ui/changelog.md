@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> README 补充快速开始：安装、注册、主题、easycom（正确入口 `see-$1.vue`）与最小示例
+
 > > - <Badge type="warning" text="修复" /> SkeletonGlobal 的 `rows` 属性此前未生效；现在按 `rows` 生成默认卡片骨架（自定义默认插槽时不受影响）
 
 > > - <Badge type="warning" text="修复" /> NoNetwork 重试按钮补齐 `@tap`（保留 `@click`），与 Empty 等组件一致；同一手势 tap+click 只触发一次 `onRetry`
