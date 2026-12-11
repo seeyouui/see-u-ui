@@ -10832,6 +10832,87 @@
           "slots": []
         },
         {
+          "name": "see-tree-select",
+          "description": "左侧导航 + 右侧选项的分类选择器，支持单选/多选、徽标与禁用，适合电商类目筛选。",
+          "doc-url": "https://www.seeuui.cn/components/tree-select/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "string | number | Array<string | number>"
+              },
+              "description": "选中的选项 id（单选为单个值，多选为数组）；支持 v-model",
+              "default": "undefined"
+            },
+            {
+              "name": "mainActiveIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "左侧导航激活索引；支持 v-model:mainActiveIndex",
+              "default": "0"
+            },
+            {
+              "name": "items",
+              "value": {
+                "kind": "expression",
+                "type": "TreeSelectItem[]"
+              },
+              "description": "分类数据",
+              "default": "[]"
+            },
+            {
+              "name": "isMultiple",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否多选",
+              "default": "false"
+            },
+            {
+              "name": "max",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "多选时最多可选数量，0 表示不限制",
+              "default": "0"
+            },
+            {
+              "name": "height",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "组件高度",
+              "default": "'600rpx'"
+            },
+            {
+              "name": "sidebarWidth",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "左侧导航宽度",
+              "default": "'180rpx'"
+            },
+            {
+              "name": "activeColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "选中色",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-upload",
           "description": "文件上传,v-model 绑定文件列表,支持图片/视频/文件类型、多选、数量与大小限制、预览、删除、压缩及自定义上传函数",
           "doc-url": "https://www.seeuui.cn/components/upload/",

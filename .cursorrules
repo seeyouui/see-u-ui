@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（102 个）
+## 组件清单（103 个）
 
 ### 基础组件
 - `<see-badge>` — 徽标数组件，用于显示未读消息数量、状态提示等，支持圆点/数字两种形式、主题色、最大值溢出、绝对定位与显隐动画  例：`<see-badge :value="5" type="error"></see-badge>`
@@ -126,6 +126,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-tabbar>` — 底部导航栏,通过 tabs 数组配置标签,支持徽标/红点、中央凸起按钮、毛玻璃、路由模式与底部安全区适配  例：`<template>`
 - `<see-tabs>` — 标签页容器,内嵌 see-tab-pane 子组件,支持 line/card/button 样式、滑动切换、吸顶、滚动标签栏、懒加载与徽标  例：`<template>`
 - `<see-tree>` — 树形控件,展示层级数据,支持单选/多选/级联勾选、手风琴、连接线、搜索过滤、懒加载与虚拟滚动  例：`<template>`
+- `<see-tree-select>` — 左侧导航 + 右侧选项的分类选择器，支持单选/多选、徽标与禁用，适合电商类目筛选。  例：`<see-tree-select v-model="activeId" v-model:main-active-index="mainIndex" :items="items" />`
 
 ### 内容解析
 - `<see-markdown>` — Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表格/删除线/任务列表、代码高亮、图片预览与链接点击  例：`<see-markdown :content="md" />`

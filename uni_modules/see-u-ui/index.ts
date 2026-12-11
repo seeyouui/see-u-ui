@@ -62,6 +62,7 @@ import { SeeFab } from './components/see-fab/index'
 import { SeeSidebar } from './components/see-sidebar/index'
 import { SeeShareSheet } from './components/see-share-sheet/index'
 import { SeeImagePreview } from './components/see-image-preview/index'
+import { SeeTreeSelect } from './components/see-tree-select/index'
 import { SeeSignature } from './components/see-signature/index'
 import { SeePullRefresh } from './components/see-pull-refresh/index'
 import { SeeSubmitBar } from './components/see-submit-bar/index'
@@ -213,6 +214,7 @@ const components: Component[] = [
   SeeSidebar,
   SeeShareSheet,
   SeeImagePreview,
+  SeeTreeSelect,
   SeeSignature,
   SeePullRefresh,
   SeeSubmitBar,
@@ -377,6 +379,7 @@ export {
   SeeSidebar,
   SeeShareSheet,
   SeeImagePreview,
+  SeeTreeSelect,
   SeeSignature,
   SeePullRefresh,
   SeeSubmitBar,
@@ -411,6 +414,7 @@ export type { SeeFabProps, FabType, FabSize, FabShape, FabPosition } from './com
 export type { SeeSidebarProps, SidebarItem } from './components/see-sidebar/type'
 export type { SeeShareSheetProps, ShareSheetOption } from './components/see-share-sheet/type'
 export type { SeeImagePreviewProps } from './components/see-image-preview/type'
+export type { SeeTreeSelectProps, TreeSelectItem, TreeSelectChild } from './components/see-tree-select/type'
 export type { SeeSignatureProps } from './components/see-signature/type'
 export type { SeePullRefreshProps, PullRefreshStatus } from './components/see-pull-refresh/type'
 export type { SeeSubmitBarProps, SubmitBarButtonType } from './components/see-submit-bar/type'
