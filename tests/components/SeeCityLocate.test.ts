@@ -2,10 +2,13 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import SeeCityLocate from '../../uni_modules/see-u-ui/components/see-city-locate/see-city-locate.vue'
 import { builtinCities, defaultHotCities } from '../../uni_modules/see-u-ui/components/see-city-locate/city-data'
+import { createI18n } from '../../uni_modules/see-u-ui/locale'
 
 describe('SeeCityLocate', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    // 城市名称随语言切换；本组用例断言中文城市名，显式指定 zh-CN（H5 下 jsdom 默认语言为 en-US）
+    createI18n({ locale: 'zh-CN' })
   })
 
   it('基础渲染', () => {
@@ -145,5 +148,11 @@ describe('SeeCityLocate', () => {
     expect(city).toHaveProperty('pinyin')
     expect(city).toHaveProperty('firstLetter')
     expect(city).toHaveProperty('level')
+  })
+
+  it('英文环境下显示英文城市名', () => {
+    createI18n({ locale: 'en' })
+    const wrapper = mount(SeeCityLocate)
+    expect(wrapper.text()).toContain('Beijing')
   })
 })

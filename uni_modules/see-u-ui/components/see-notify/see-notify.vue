@@ -41,6 +41,7 @@
  * @event {Function} onClose 关闭时触发
  */
 import { computed, ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
+import { raf } from '../../utils/shared/raf'
 import type { SeeNotifyProps, SeeNotifyEmits, NotifyType } from './type'
 import { notifyManager } from './notify-manager'
 
@@ -171,7 +172,7 @@ const open = (imperative = false) => {
 
   // 延迟添加动画类，让浏览器先绘制初始状态（translateY(-100%)），再过渡到可见
   nextTick(() => {
-    requestAnimationFrame(() => {
+    raf(() => {
       showAnimation.value = true
     })
   })

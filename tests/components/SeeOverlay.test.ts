@@ -28,7 +28,7 @@ describe('SeeOverlay 组件测试', () => {
       const wrapper = mount(SeeOverlay)
       expect(wrapper.props('show')).toBe(false)
       expect(wrapper.props('zIndex')).toBe(1000)
-      expect(wrapper.props('background')).toBe('rgba(0, 0, 0, 0.6)')
+      expect(wrapper.props('background')).toBe('var(--see-overlay-bg)')
       expect(wrapper.props('opacity')).toBe(1)
       expect(wrapper.props('clickable')).toBe(true)
       expect(wrapper.props('isAnimated')).toBe(true)
@@ -61,12 +61,13 @@ describe('SeeOverlay 组件测试', () => {
       expect(style).toContain('opacity: 0.5')
     })
 
-    it('应该应用 position: fixed', () => {
+    it('定位样式由 .see-overlay 类提供，内联样式只包含动态值', () => {
       const wrapper = mount(SeeOverlay, {
         props: { show: true }
       })
-      const style = wrapper.find('.see-overlay').attributes('style')
-      expect(style).toContain('position: fixed')
+      const overlay = wrapper.find('.see-overlay')
+      expect(overlay.classes()).toContain('see-overlay')
+      expect(overlay.attributes('style')).toContain('z-index: 1000')
     })
   })
 

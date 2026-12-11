@@ -7,7 +7,8 @@ import { extractSidebarMap } from './extract-sidebar.mjs'
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '../..')
 const COMP_DIR = path.join(ROOT, 'uni_modules/see-u-ui/components')
-const DOC_DIR = 'E:/000seeuui/see-u-ui-doc/docs/components'
+// 文档仓库根目录可通过环境变量 SEE_UI_DOC_ROOT 覆盖（默认值为维护者本地路径）
+const DOC_DIR = path.join(process.env.SEE_UI_DOC_ROOT || 'E:/000seeuui/see-u-ui-doc', 'docs/components')
 
 // 子组件 -> 父组件（继承分组与文档）
 const PARENT = {
@@ -30,12 +31,19 @@ const FALLBACK_CAT = {
 }
 
 function pascal(slug) {
-  return slug.split('-').map((s) => s[0].toUpperCase() + s.slice(1)).join('')
+  return slug
+    .split('-')
+    .map((s) => s[0].toUpperCase() + s.slice(1))
+    .join('')
 }
 
 function readDoc(short) {
   const p = path.join(DOC_DIR, short, 'index.md')
-  try { return fs.readFileSync(p, 'utf8') } catch { return '' }
+  try {
+    return fs.readFileSync(p, 'utf8')
+  } catch {
+    return ''
+  }
 }
 
 function extractDesc(docSrc, fallback) {
@@ -78,7 +86,10 @@ function main() {
   for (const slug of slugs) {
     const dir = path.join(COMP_DIR, slug)
     const metaPath = path.join(dir, 'meta.ts')
-    if (fs.existsSync(metaPath)) { skipped.push(slug); continue }
+    if (fs.existsSync(metaPath)) {
+      skipped.push(slug)
+      continue
+    }
 
     const short = slug.replace(/^see-/, '')
     let sbInfo = sb[short]
@@ -123,8 +134,10 @@ export default meta
     created++
   }
 
-  fs.writeFileSync(path.join(__dirname, '_draftmetrics.txt'),
-    `created=${created} skipped=${skipped.length} noCat=${noCat.length} noCatList=${noCat.join(',')}`)
+  fs.writeFileSync(
+    path.join(__dirname, '_draftmetrics.txt'),
+    `created=${created} skipped=${skipped.length} noCat=${noCat.length} noCatList=${noCat.join(',')}`
+  )
 }
 
 main()

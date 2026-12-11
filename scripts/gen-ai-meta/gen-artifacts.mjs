@@ -6,7 +6,8 @@ import url from 'node:url'
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '../..')
-const DOC_PUBLIC = 'E:/000seeuui/see-u-ui-doc/docs/public'
+// 文档仓库根目录可通过环境变量 SEE_UI_DOC_ROOT 覆盖（默认值为维护者本地路径）
+const DOC_PUBLIC = path.join(process.env.SEE_UI_DOC_ROOT || 'E:/000seeuui/see-u-ui-doc', 'docs/public')
 const SITE = 'https://www.seeuui.cn'
 
 const reg = JSON.parse(fs.readFileSync(path.join(__dirname, 'registry.json'), 'utf8'))
@@ -30,7 +31,9 @@ function genLlmsTxt() {
   L.push('')
   L.push('## 使用约定')
   L.push('- 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。')
-  L.push('- 事件模板绑定统一 kebab-case：内部 emit `onChange` 对应模板 `@on-change`（个别如 button 为 `@click`）。布尔属性用 `is` 前缀（如 `isDisabled`）。')
+  L.push(
+    '- 事件模板绑定统一 kebab-case：内部 emit `onChange` 对应模板 `@on-change`（个别如 button 为 `@click`）。布尔属性用 `is` 前缀（如 `isDisabled`）。'
+  )
   L.push('- 全局注册：`app.use(SeeYouUI)`；按需引入：`import { SeeButton } from "see-u-ui"`。')
   L.push('')
   for (const cat of cats) {
@@ -112,7 +115,9 @@ function genAgents() {
   L.push('- **标签前缀**：所有组件以 `see-` 开头，如 `<see-button>`、`<see-input>`。')
   L.push('- **组件名**：PascalCase，如 `SeeButton`、`SeeInput`。')
   L.push('- **布尔属性**：以 `is` 前缀命名，如 `isDisabled`、`isReadonly`、`isClearable`、`isHollow`。')
-  L.push('- **事件**：模板绑定名统一 kebab-case，内部 emit `onXxx` 对应模板 `@on-xxx`，如 `<see-input @on-change="fn" />`；个别原生语义事件保持原名，如 `<see-button @click="fn" />`。')
+  L.push(
+    '- **事件**：模板绑定名统一 kebab-case，内部 emit `onXxx` 对应模板 `@on-xxx`，如 `<see-input @on-change="fn" />`；个别原生语义事件保持原名，如 `<see-button @click="fn" />`。'
+  )
   L.push('- **双向绑定**：表单类组件支持 `v-model`，如 `<see-input v-model="value" />`。')
   L.push('')
   L.push('## 引入方式')
@@ -164,5 +169,7 @@ writeOut('AGENTS.md', agents, [ROOT])
 fs.writeFileSync(path.join(ROOT, '.cursorrules'), agents)
 fs.writeFileSync(path.join(ROOT, 'CLAUDE.md'), agents)
 
-fs.writeFileSync(path.join(__dirname, '_artifacts.txt'),
-  'llms=' + llms.length + ' full=' + full.length + ' agents=' + agents.length + ' cats=' + cats.length)
+fs.writeFileSync(
+  path.join(__dirname, '_artifacts.txt'),
+  'llms=' + llms.length + ' full=' + full.length + ' agents=' + agents.length + ' cats=' + cats.length
+)

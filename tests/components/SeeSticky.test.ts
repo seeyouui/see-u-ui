@@ -78,20 +78,12 @@ describe('SeeSticky 组件测试', () => {
   })
 
   describe('吸顶功能', () => {
-    it('应该在 onMounted 时注册页面滚动监听', () => {
-      const onPageScroll = vi.fn()
-      ;(globalThis as any).uni = {
-        ...originalUni,
-        onPageScroll,
-        createSelectorQuery: vi.fn().mockReturnValue({
-          select: vi.fn().mockReturnThis(),
-          boundingClientRect: vi.fn().mockReturnThis(),
-          exec: vi.fn().mockReturnValue(null)
-        })
-      }
-
+    // 测试环境为 H5：H5 端监听 window scroll；小程序 / App 端使用 @dcloudio/uni-app 的 onPageScroll 页面生命周期
+    it('H5 端应该在挂载时注册 window 滚动监听', () => {
+      const addSpy = vi.spyOn(window, 'addEventListener')
       mount(SeeSticky)
-      expect(onPageScroll).toHaveBeenCalled()
+      expect(addSpy).toHaveBeenCalledWith('scroll', expect.any(Function), expect.objectContaining({ passive: true }))
+      addSpy.mockRestore()
     })
 
     it('isEnabled 为 false 时不应该响应滚动', async () => {
@@ -102,23 +94,12 @@ describe('SeeSticky 组件测试', () => {
       expect(wrapper.find('.see-sticky--fixed').exists()).toBe(false)
     })
 
-    it('应该在组件卸载时取消滚动监听', () => {
-      const offPageScroll = vi.fn()
-      const onPageScroll = vi.fn()
-      ;(globalThis as any).uni = {
-        ...originalUni,
-        onPageScroll,
-        offPageScroll,
-        createSelectorQuery: vi.fn().mockReturnValue({
-          select: vi.fn().mockReturnThis(),
-          boundingClientRect: vi.fn().mockReturnThis(),
-          exec: vi.fn().mockReturnValue(null)
-        })
-      }
-
+    it('H5 端应该在组件卸载时取消 window 滚动监听', () => {
+      const removeSpy = vi.spyOn(window, 'removeEventListener')
       const wrapper = mount(SeeSticky)
       wrapper.unmount()
-      expect(offPageScroll).toHaveBeenCalled()
+      expect(removeSpy).toHaveBeenCalledWith('scroll', expect.any(Function))
+      removeSpy.mockRestore()
     })
 
     it('应该在吸顶时触发 onScroll 事件', async () => {

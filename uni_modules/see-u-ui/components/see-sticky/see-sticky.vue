@@ -18,7 +18,11 @@
  * @property {String} container 容器选择器
  * @event {Function} onScroll 滚动时触发，参数为 { isFixed, scrollTop }
  */
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, getCurrentInstance } from 'vue'
+// #ifndef H5
+import { onPageScroll } from '@dcloudio/uni-app'
+// #endif
+import { raf } from '../../utils/shared/raf'
 import type { SeeStickyProps, SeeStickyEmits } from './type'
 
 defineOptions({ name: 'SeeSticky' })
@@ -30,6 +34,10 @@ const props = withDefaults(defineProps<SeeStickyProps>(), {
 })
 
 const emit = defineEmits<SeeStickyEmits>()
+
+// 当前组件实例：SelectorQuery 需要 .in(proxy) 限定查询范围，
+// 否则小程序端无法查到自定义组件内部节点，且同页多个吸顶组件会互相串位
+const instance = getCurrentInstance()
 
 const isFixed = ref(false)
 const scrollTop = ref(0)
@@ -55,15 +63,16 @@ const placeholderStyle = computed(() => {
   return { height: `${contentHeight.value}px` }
 })
 
-// 统一的滚动处理函数（使用 requestAnimationFrame 节流）
+// 统一的滚动处理函数（使用跨端安全的 raf 节流，小程序 / App 自动回退到 setTimeout）
 // 关键：始终以占位元素(.see-sticky__placeholder)测量原始位置。
 // 内容切 fixed 后其自身 top 恒等于 offsetTop，无法用于判断退出吸顶；
 // 占位元素留在文档流中，其 top 能真实反映滚动位置，据此判断进入/退出。
 const handleScroll = (scrollPos?: number) => {
   if (!props.isEnabled || ticking) return
   ticking = true
-  requestAnimationFrame(() => {
+  raf(() => {
     const query = uni.createSelectorQuery()
+    if (instance?.proxy) query.in(instance.proxy as any)
     query.select('.see-sticky__placeholder').boundingClientRect()
     query.select('.see-sticky').boundingClientRect()
     query.exec((res) => {
@@ -92,10 +101,13 @@ const handleH5Scroll = () => handleScroll()
 // #endif
 
 // #ifndef H5
-// 小程序/App 环境下的页面滚动回调（命名函数，便于取消监听）
-const handlePageScroll = (e: { scrollTop: number }) => {
+// 小程序 / App 端：uni-app 没有 uni.onPageScroll 这个全局 API，
+// 必须使用 @dcloudio/uni-app 导出的页面生命周期 onPageScroll（组件卸载时由框架自动清理）
+let disposed = false
+onPageScroll((e: { scrollTop: number }) => {
+  if (disposed) return
   handleScroll(e.scrollTop)
-}
+})
 // #endif
 
 onMounted(() => {
@@ -103,10 +115,6 @@ onMounted(() => {
   if (typeof window !== 'undefined') {
     window.addEventListener('scroll', handleH5Scroll, { passive: true })
   }
-  // #endif
-
-  // #ifndef H5
-  uni.onPageScroll(handlePageScroll)
   // #endif
 })
 
@@ -118,7 +126,7 @@ onUnmounted(() => {
   // #endif
 
   // #ifndef H5
-  uni.offPageScroll(handlePageScroll)
+  disposed = true
   // #endif
 })
 </script>

@@ -14,7 +14,8 @@ export interface SeeOverlayProps {
   zIndex?: number
   /**
    * 背景色
-   * @default 'rgba(0, 0, 0, 0.6)'
+   * 默认读取主题变量 --see-overlay-bg（rgba(0, 0, 0, 0.6)），可通过覆盖该 CSS 变量统一修改
+   * @default 'var(--see-overlay-bg)'
    */
   background?: string
   /**

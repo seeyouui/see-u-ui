@@ -46,6 +46,40 @@ config.global.config = {
   }
 }
 
+// ==================== jsdom 环境适配 ====================
+
+/**
+ * 让 jsdom 的 CSSStyleDeclaration 保留 rpx 单位
+ *
+ * jsdom 依赖的 cssstyle 会校验长度单位，不认识 uni-app 的 rpx，
+ * 导致 `style.fontSize = '60rpx'`、`style.padding = '20rpx'` 这类赋值被静默丢弃，
+ * 测试里就无法断言组件生成的内联样式。真实运行时由 uni-app 编译器 / 运行时处理 rpx，
+ * 这里只在原生 setter 拒绝了含 rpx 的值时，用 cssstyle 内部的 _setProperty 原样写入。
+ */
+const patchRpxStyle = () => {
+  const proto = (globalThis as any).CSSStyleDeclaration?.prototype
+  if (!proto || proto.__seeRpxPatched) return
+  const RPX_RE = /\drpx\b/
+  for (const key of Object.getOwnPropertyNames(proto)) {
+    const desc = Object.getOwnPropertyDescriptor(proto, key)
+    if (!desc || typeof desc.set !== 'function' || !desc.configurable) continue
+    if (key === 'cssText' || key.startsWith('_')) continue
+    const originalSet = desc.set
+    const cssName = key.includes('-') ? key : key.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase())
+    Object.defineProperty(proto, key, {
+      ...desc,
+      set(value: unknown) {
+        originalSet.call(this, value)
+        if (typeof value === 'string' && RPX_RE.test(value) && !this.getPropertyValue(cssName) && typeof this._setProperty === 'function') {
+          this._setProperty(cssName, value)
+        }
+      }
+    })
+  }
+  Object.defineProperty(proto, '__seeRpxPatched', { value: true })
+}
+patchRpxStyle()
+
 // ==================== 类型定义 ====================
 interface UniApiOptions {
   success?: (res?: any) => void

@@ -47,6 +47,12 @@ const TestWrapper = defineComponent({
 
 import { ref } from 'vue'
 
+// 面板容器使用 v-show（关闭后保留面板内部状态），通过内联 display 判断可见性
+const isPanelsVisible = (wrapper: { find: (selector: string) => any }) => {
+  const panels = wrapper.find('.see-dropdown__panels')
+  return panels.exists() && !(panels.attributes('style') || '').includes('display: none')
+}
+
 describe('SeeDropdown', () => {
   beforeEach(() => {
     vi.clearAllMocks()
@@ -72,7 +78,7 @@ describe('SeeDropdown', () => {
     const wrapper = mount(TestWrapper)
     await wrapper.findAll('.see-dropdown-item')[0].trigger('tap')
     await wrapper.vm.$nextTick()
-    expect(wrapper.find('.see-dropdown__panels').exists()).toBe(true)
+    expect(isPanelsVisible(wrapper)).toBe(true)
   })
 
   it('再次点击菜单项关闭面板', async () => {
@@ -80,11 +86,11 @@ describe('SeeDropdown', () => {
     // 点击展开
     await wrapper.findAll('.see-dropdown-item')[0].trigger('tap')
     await wrapper.vm.$nextTick()
-    expect(wrapper.find('.see-dropdown__panels').exists()).toBe(true)
+    expect(isPanelsVisible(wrapper)).toBe(true)
     // 再次点击关闭
     await wrapper.findAll('.see-dropdown-item')[0].trigger('tap')
     await wrapper.vm.$nextTick()
-    expect(wrapper.find('.see-dropdown__panels').exists()).toBe(false)
+    expect(isPanelsVisible(wrapper)).toBe(false)
   })
 
   it('点击不同菜单项切换面板', async () => {
@@ -121,10 +127,10 @@ describe('SeeDropdown', () => {
     })
     await wrapper.findAll('.see-dropdown-item')[0].trigger('tap')
     await wrapper.vm.$nextTick()
-    expect(wrapper.find('.see-dropdown__panels').exists()).toBe(true)
+    expect(isPanelsVisible(wrapper)).toBe(true)
     await wrapper.find('.see-dropdown__overlay').trigger('tap')
     await wrapper.vm.$nextTick()
-    expect(wrapper.find('.see-dropdown__panels').exists()).toBe(false)
+    expect(isPanelsVisible(wrapper)).toBe(false)
   })
 
   it('禁用的菜单项不响应点击', async () => {
@@ -138,7 +144,7 @@ describe('SeeDropdown', () => {
     })
     await wrapper.findAll('.see-dropdown-item')[1].trigger('tap')
     await wrapper.vm.$nextTick()
-    expect(wrapper.find('.see-dropdown__panels').exists()).toBe(false)
+    expect(isPanelsVisible(wrapper)).toBe(false)
   })
 
   it('禁用项有 disabled 样式', () => {
@@ -167,27 +173,27 @@ describe('SeeDropdown', () => {
     const wrapper = mount(TestWrapper)
     ;(wrapper.vm as any).open('sort')
     await wrapper.vm.$nextTick()
-    expect(wrapper.find('.see-dropdown__panels').exists()).toBe(true)
+    expect(isPanelsVisible(wrapper)).toBe(true)
   })
 
   it('expose.close 可关闭指定面板', async () => {
     const wrapper = mount(TestWrapper)
     ;(wrapper.vm as any).open('sort')
     await wrapper.vm.$nextTick()
-    expect(wrapper.find('.see-dropdown__panels').exists()).toBe(true)
+    expect(isPanelsVisible(wrapper)).toBe(true)
     ;(wrapper.vm as any).close('sort')
     await wrapper.vm.$nextTick()
-    expect(wrapper.find('.see-dropdown__panels').exists()).toBe(false)
+    expect(isPanelsVisible(wrapper)).toBe(false)
   })
 
   it('expose.closeAll 可关闭所有面板', async () => {
     const wrapper = mount(TestWrapper)
     ;(wrapper.vm as any).open('sort')
     await wrapper.vm.$nextTick()
-    expect(wrapper.find('.see-dropdown__panels').exists()).toBe(true)
+    expect(isPanelsVisible(wrapper)).toBe(true)
     ;(wrapper.vm as any).closeAll()
     await wrapper.vm.$nextTick()
-    expect(wrapper.find('.see-dropdown__panels').exists()).toBe(false)
+    expect(isPanelsVisible(wrapper)).toBe(false)
   })
 
   it('单个菜单项场景', () => {
@@ -214,6 +220,6 @@ describe('SeeDropdown', () => {
     await wrapper.findAll('.see-dropdown-item')[0].trigger('tap')
     await wrapper.vm.$nextTick()
     // 面板内容应该可见
-    expect(wrapper.find('.see-dropdown__panels').exists()).toBe(true)
+    expect(isPanelsVisible(wrapper)).toBe(true)
   })
 })

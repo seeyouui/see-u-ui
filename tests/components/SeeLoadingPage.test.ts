@@ -5,8 +5,9 @@ import SeeLoadingPage from '../../uni_modules/see-u-ui/components/see-loading-pa
 describe('SeeLoadingPage', () => {
   it('shows loading mask when loading is true (default)', () => {
     const wrapper = mount(SeeLoadingPage)
-    expect(wrapper.find('.see-loading-page__mask').exists()).toBe(true)
-    expect(wrapper.find('.see-loading-page__body').exists()).toBe(false)
+    expect(wrapper.find('.see-loading-page__mask').isVisible()).toBe(true)
+    // 内容区域始终渲染（保留页面状态），由遮罩覆盖
+    expect(wrapper.find('.see-loading-page__body').exists()).toBe(true)
   })
 
   it('shows slot content when loading is false', () => {
@@ -16,7 +17,7 @@ describe('SeeLoadingPage', () => {
         default: '<div class="test-content">Hello</div>'
       }
     })
-    expect(wrapper.find('.see-loading-page__mask').exists()).toBe(false)
+    expect(wrapper.find('.see-loading-page__mask').isVisible()).toBe(false)
     expect(wrapper.find('.see-loading-page__body').exists()).toBe(true)
     expect(wrapper.find('.test-content').text()).toBe('Hello')
   })
@@ -28,11 +29,13 @@ describe('SeeLoadingPage', () => {
     expect(wrapper.find('.see-loading-page__message').text()).toBe('正在加载数据...')
   })
 
-  it('hides message when message is empty', () => {
+  it('falls back to the localized default message when message is empty', () => {
     const wrapper = mount(SeeLoadingPage, {
       props: { loading: true, message: '' }
     })
-    expect(wrapper.find('.see-loading-page__message').exists()).toBe(false)
+    const message = wrapper.find('.see-loading-page__message')
+    expect(message.exists()).toBe(true)
+    expect(message.text().length).toBeGreaterThan(0)
   })
 
   it('applies fullscreen class when isFullscreen is true', () => {
@@ -64,7 +67,8 @@ describe('SeeLoadingPage', () => {
       props: { loading: true, background: '#f5f5f5' }
     })
     const mask = wrapper.find('.see-loading-page__mask')
-    expect(mask.attributes('style')).toContain('#f5f5f5')
+    // jsdom 会把十六进制颜色规范化为 rgb()
+    expect(mask.attributes('style')).toContain('rgb(245, 245, 245)')
   })
 
   it('applies zIndex when fullscreen', () => {

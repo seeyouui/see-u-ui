@@ -198,7 +198,7 @@ describe('SeeSwiper 组件测试', () => {
       })
       const firstItem = wrapper.findAllComponents({ name: 'uni-swiper-item' })[0]
 
-      await firstItem.trigger('click')
+      await firstItem.find('view').trigger('tap')
 
       expect(wrapper.emitted('onClick')).toBeTruthy()
       expect(wrapper.emitted('onClick')![0]).toEqual([mockList[0], 0])

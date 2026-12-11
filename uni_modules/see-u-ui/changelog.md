@@ -1,3 +1,12 @@
+## 未发布
+
+> > - <Badge type="warning" text="修复" /> 跨端崩溃：Sticky 在小程序 / App 端调用不存在的 `uni.onPageScroll` / `uni.offPageScroll`，改用 `@dcloudio/uni-app` 的 `onPageScroll` 页面生命周期；SelectorQuery 增加 `.in(组件实例)`，修复小程序端查不到节点、同页多个 Sticky 互相串位
+> > - <Badge type="warning" text="修复" /> 跨端崩溃：Sticky、Toast、Notify、useScrollSpy 在小程序 / App 逻辑层直接调用 `requestAnimationFrame`，新增跨端安全的 `raf` / `cancelRaf` 工具（无 rAF 时回退到 16ms setTimeout）
+> > - <Badge type="warning" text="修复" /> Table 文本列排序改用中文拼音排序规则并开启数字感知（"第2项" < "第10项"）
+> > - <Badge type="warning" text="修复" /> ScrollList 根节点缺少 `see-scroll-list` 类导致根样式不生效；实现文档已声明但未生效的 `isAnimated`（滚动动画）与 `loadMoreThreshold`（触底阈值）属性
+> > - <Badge type="warning" text="修复" /> 文档默认值与实现不一致：LoadingIcon `size` 默认值为 `100rpx`，Overlay `background` 默认值为 `var(--see-overlay-bg)`
+> > - <Badge type="tip" text="优化" /> 工程化：新增 GitHub Actions CI（lint / format / 单测），修复 `pnpm install --frozen-lockfile` 失败、ESLint 报错，单测由 44 个失败修复为全部通过
+
 ## 1.3.3
 
 > > - <Badge type="warning" text="修复" /> 修复中英文侧边栏中 Badge 组件的错误跳转链接

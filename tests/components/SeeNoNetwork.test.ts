@@ -121,6 +121,8 @@ describe('SeeNoNetwork 组件测试', () => {
     })
 
     it('多次点击应该触发多次 onRetry 事件', async () => {
+      // 保持离线：重试检测到网络恢复时组件会自动隐藏
+      const onLineSpy = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
       const wrapper = mount(SeeNoNetwork, {
         props: {
           show: true,
@@ -131,6 +133,7 @@ describe('SeeNoNetwork 组件测试', () => {
       await wrapper.find('.see-no-network__retry').trigger('click')
       await wrapper.find('.see-no-network__retry').trigger('click')
       expect(wrapper.emitted('onRetry')!.length).toBe(3)
+      onLineSpy.mockRestore()
     })
   })
 
