@@ -12,6 +12,9 @@ const zhCN = {
   'cascader.demo.customBtnText': '自定义按钮文字',
   'cascader.demo.sizes': '不同尺寸',
   'cascader.demo.noBorder': '无边框',
+  'cascader.demo.clearable': '可清空',
+  'cascader.demo.separator': '自定义分隔符',
+  'cascader.demo.manualConfirm': '叶子不自动确认',
 
   'cascader.demo.placeholderRegion': '请选择地区',
   'cascader.demo.placeholderTab': '带标签页导航',
@@ -23,6 +26,9 @@ const zhCN = {
   'cascader.demo.placeholderDefault': '默认尺寸',
   'cascader.demo.placeholderLarge': '大尺寸',
   'cascader.demo.placeholderNoBorder': '无边框样式',
+  'cascader.demo.placeholderClearable': '可清空选择',
+  'cascader.demo.placeholderSeparator': '自定义分隔符',
+  'cascader.demo.placeholderManual': '选叶子后需点确认',
 
   'cascader.demo.toolbarRegion': '选择地区',
   'cascader.demo.toolbarLazy': '懒加载选择',
@@ -47,6 +53,9 @@ const en = {
   'cascader.demo.customBtnText': 'Custom Button Text',
   'cascader.demo.sizes': 'Sizes',
   'cascader.demo.noBorder': 'No Border',
+  'cascader.demo.clearable': 'Clearable',
+  'cascader.demo.separator': 'Custom Separator',
+  'cascader.demo.manualConfirm': 'Manual Confirm on Leaf',
 
   'cascader.demo.placeholderRegion': 'Please select a region',
   'cascader.demo.placeholderTab': 'With tab navigation',
@@ -58,6 +67,9 @@ const en = {
   'cascader.demo.placeholderDefault': 'Default',
   'cascader.demo.placeholderLarge': 'Large',
   'cascader.demo.placeholderNoBorder': 'No border style',
+  'cascader.demo.placeholderClearable': 'Clearable select',
+  'cascader.demo.placeholderSeparator': 'Custom separator',
+  'cascader.demo.placeholderManual': 'Confirm after leaf',
 
   'cascader.demo.toolbarRegion': 'Select Region',
   'cascader.demo.toolbarLazy': 'Lazy Load Select',

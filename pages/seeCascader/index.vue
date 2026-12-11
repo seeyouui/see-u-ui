@@ -81,6 +81,44 @@
       <view class="content">
         <see-cascader v-model="borderValue" :options="areaData" :is-border="false" :placeholder="t('cascader.demo.placeholderNoBorder')" />
       </view>
+
+      <text class="title">{{ t('cascader.demo.clearable') }}</text>
+      <view class="content">
+        <see-cascader
+          v-model="clearableValue"
+          :options="areaData"
+          is-clearable
+          :placeholder="t('cascader.demo.placeholderClearable')"
+          :toolbar-title="t('cascader.demo.toolbarRegion')"
+          @on-clear="handleClear"
+        />
+        <text class="result-text">{{ t('cascader.demo.selectedValue') }}{{ JSON.stringify(clearableValue) }}</text>
+      </view>
+
+      <text class="title">{{ t('cascader.demo.separator') }}</text>
+      <view class="content">
+        <see-cascader
+          v-model="separatorValue"
+          :options="areaData"
+          separator=" > "
+          is-clearable
+          :placeholder="t('cascader.demo.placeholderSeparator')"
+          :toolbar-title="t('cascader.demo.toolbarRegion')"
+        />
+        <text class="result-text">{{ t('cascader.demo.selectedValue') }}{{ JSON.stringify(separatorValue) }}</text>
+      </view>
+
+      <text class="title">{{ t('cascader.demo.manualConfirm') }}</text>
+      <view class="content">
+        <see-cascader
+          v-model="manualValue"
+          :options="areaData"
+          :is-close-on-select-leaf="false"
+          :placeholder="t('cascader.demo.placeholderManual')"
+          :toolbar-title="t('cascader.demo.toolbarRegion')"
+        />
+        <text class="result-text">{{ t('cascader.demo.selectedValue') }}{{ JSON.stringify(manualValue) }}</text>
+      </view>
     </view>
   </see-config>
 </template>
@@ -207,6 +245,13 @@ const sizeValue1 = ref<(string | number)[]>([])
 const sizeValue2 = ref<(string | number)[]>([])
 const sizeValue3 = ref<(string | number)[]>([])
 const borderValue = ref<(string | number)[]>([])
+const clearableValue = ref<(string | number)[]>(['zhejiang', 'hangzhou', 'xihu'])
+const separatorValue = ref<(string | number)[]>(['jiangsu', 'nanjing', 'xuanwu'])
+const manualValue = ref<(string | number)[]>([])
+
+const handleClear = () => {
+  console.log('cleared')
+}
 
 const handleBasicConfirm = (value: (string | number)[]) => {
   console.log('基础确认：', value)

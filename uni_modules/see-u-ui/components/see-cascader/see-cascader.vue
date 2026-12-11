@@ -5,7 +5,10 @@
       <text class="see-cascader__trigger-text" :class="{ 'is-placeholder': !displayText }">
         {{ displayText || resolvedPlaceholder }}
       </text>
-      <text class="see-cascader__arrow see-cascader-icon-arrow"></text>
+      <view v-if="isShowClear" class="see-cascader__clear" @click.stop="handleClear">
+        <text class="see-cascader__clear-icon see-cascader-icon-close"></text>
+      </view>
+      <text v-else class="see-cascader__arrow see-cascader-icon-arrow"></text>
     </view>
 
     <!-- 弹出面板 -->
@@ -94,7 +97,10 @@
  * @property {String}   size          尺寸
  * @property {Boolean}  isBorder      是否显示边框（默认 true）
  * @property {String}   name          表单字段名
- * @property {Boolean}  isShowTab     是否显示标签页（默认 true）
+ * @property {Boolean}  isShowTab             是否显示标签页（默认 true）
+ * @property {Boolean}  isClearable           是否显示清除按钮（默认 false）
+ * @property {String}   separator             触发区选中文本分隔符（默认 ' / '）
+ * @property {Boolean}  isCloseOnSelectLeaf   选中叶子后是否自动确认关闭（默认 true）
  */
 import { ref, computed, watch, inject, nextTick } from 'vue'
 import { formKey } from '../../utils/shared/form-keys'
@@ -144,6 +150,12 @@ const props = withDefaults(
     name?: string
     /** 是否显示标签页 */
     isShowTab?: boolean
+    /** 是否显示清除按钮 */
+    isClearable?: boolean
+    /** 触发区选中文本分隔符 */
+    separator?: string
+    /** 选中叶子节点后是否自动确认并关闭 */
+    isCloseOnSelectLeaf?: boolean
   }>(),
   {
     modelValue: () => [],
@@ -163,7 +175,10 @@ const props = withDefaults(
     size: 'default',
     isBorder: true,
     name: '',
-    isShowTab: true
+    isShowTab: true,
+    isClearable: false,
+    separator: ' / ',
+    isCloseOnSelectLeaf: true
   }
 )
 
@@ -175,6 +190,8 @@ const emit = defineEmits<{
   (e: 'onConfirm', value: (string | number)[]): void
   /** 取消时触发 */
   (e: 'onCancel'): void
+  /** 清除时触发 */
+  (e: 'onClear'): void
   /** 切换层级 tab 时触发 */
   (e: 'onTabChange', index: number): void
   /** v-model 更新 */
@@ -264,7 +281,7 @@ const displayText = computed(() => {
       break
     }
   }
-  return selectedTexts.length > 0 ? selectedTexts.join(' / ') : ''
+  return selectedTexts.length > 0 ? selectedTexts.join(props.separator) : ''
 })
 
 /** ---------- classes ---------- */
@@ -279,6 +296,12 @@ const triggerClasses = computed(() => {
   if (mergedBorder.value) classes.push('is-border')
   if (visible.value) classes.push('is-open')
   return classes
+})
+
+/** 是否显示清除按钮 */
+const isShowClear = computed(() => {
+  if (!props.isClearable || mergedDisabled.value || mergedReadonly.value) return false
+  return Array.isArray(props.modelValue) && props.modelValue.length > 0
 })
 
 /** ---------- methods ---------- */
@@ -427,10 +450,12 @@ function handleOptionClick(node: CascaderNode): void {
   // 中间层点击仅更新内部 panels，不改写外部 modelValue；
   // 仅在叶子确认或点击「确定」时才 emit（见 onConfirm）。
   if (node.isLeaf) {
-    // 叶子节点，选中后直接确认
-    nextTick(() => {
-      onConfirm()
-    })
+    // 叶子节点：默认自动确认；可通过 isCloseOnSelectLeaf=false 仅选中、需点确认
+    if (props.isCloseOnSelectLeaf) {
+      nextTick(() => {
+        onConfirm()
+      })
+    }
   } else if (props.isLazy && node.option.isLeaf === false) {
     // 懒加载模式：加载子选项
     loadChildren(node)
@@ -492,6 +517,17 @@ function handleTabClick(index: number): void {
 }
 
 /**
+ * 清除选中值
+ */
+function handleClear(): void {
+  if (mergedDisabled.value || mergedReadonly.value) return
+  emit('update:modelValue', [])
+  emit('onChange', [])
+  emit('onClear')
+  initPanelsFromValue()
+}
+
+/**
  * 确认选择
  */
 function onConfirm(): void {
@@ -537,6 +573,15 @@ watch(
   },
   { immediate: true, deep: false }
 )
+
+defineExpose({
+  /** 打开面板 */
+  open,
+  /** 关闭面板 */
+  close,
+  /** 清除选中值 */
+  clear: handleClear
+})
 </script>
 
 <style lang="scss" scoped>
@@ -877,6 +922,32 @@ watch(
 }
 
 /* ---------- 内置图标字符 ---------- */
+.see-cascader__clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: 8rpx;
+  padding: 4rpx;
+}
+
+.see-cascader__clear-icon {
+  font-size: 28rpx;
+  color: var(--see-tips-color);
+  line-height: 1;
+}
+
+.see-cascader__clear:active .see-cascader__clear-icon {
+  color: var(--see-content-color);
+}
+
+.see-cascader-icon-close {
+  &::before {
+    content: '\2715';
+    font-size: 18rpx;
+  }
+}
+
 .see-cascader-icon-arrow {
   &::before {
     content: '\25BC';
