@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T18:49:50.739Z",
+  "generatedAt": "2026-12-11T18:54:42.495Z",
   "total": 116,
   "withMeta": 116,
   "components": [
@@ -4364,7 +4364,7 @@
           "required": false,
           "type": "string",
           "description": "高亮片段颜色",
-          "default": "'var(--see-primary, #3c9cff)'"
+          "default": "'var(--see-highlight-mark-color, var(--see-primary, #3c9cff))'"
         },
         {
           "name": "bgColor",

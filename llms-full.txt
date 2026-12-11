@@ -193,7 +193,7 @@
 | keywords | `string \| string[]` | 否 | '' | 需要高亮的关键词（字符串或数组） |
 | isCaseSensitive | `boolean` | 否 | false | 是否区分大小写 |
 | isAutoEscape | `boolean` | 否 | true | 是否自动转义正则特殊字符 |
-| color | `string` | 否 | 'var(--see-primary, #3c9cff)' | 高亮片段颜色 |
+| color | `string` | 否 | 'var(--see-highlight-mark-color, var(--see-primary, #3c9cff))' | 高亮片段颜色 |
 | bgColor | `string` | 否 | 'transparent' | 高亮片段背景色 |
 | textColor | `string` | 否 | '' | 未高亮文本颜色（空则继承） |
 | highlightClass | `string` | 否 | '' | 自定义高亮 class |

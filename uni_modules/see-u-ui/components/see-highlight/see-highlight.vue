@@ -40,7 +40,7 @@ const props = withDefaults(defineProps<SeeHighlightProps>(), {
   keywords: '',
   isCaseSensitive: false,
   isAutoEscape: true,
-  color: 'var(--see-primary, #3c9cff)',
+  color: 'var(--see-highlight-mark-color, var(--see-primary, #3c9cff))',
   bgColor: 'transparent',
   textColor: '',
   highlightClass: '',

@@ -242,7 +242,7 @@ defineExpose({ snapTo })
   box-sizing: border-box;
   background: var(--see-bg-color-secondary, #fff);
   border-radius: 32rpx 32rpx 0 0;
-  box-shadow: 0 -4rpx 24rpx rgba(0, 0, 0, 0.08);
+  box-shadow: var(--see-floating-panel-shadow, 0 -4rpx 24rpx rgba(0, 0, 0, 0.08));
   transition-property: height;
   transition-timing-function: cubic-bezier(0.18, 0.89, 0.32, 1.28);
   overflow: hidden;

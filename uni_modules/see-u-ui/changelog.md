@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="优化" /> 主题：暗色阴影加深；FloatingBubble / FloatingPanel / Tour / Highlight 改用 --see-\*-shadow / --see-highlight-mark-color 令牌（round 72）
+
 > > - <Badge type="tip" text="优化" /> Avatar / AvatarGroup / Tour：前景色改用 --see-dark-text；Avatar 主色回退值与组件库统一为 #3c9cff
 
 > > - <Badge type="tip" text="新增" /> 新增 Highlight 文本高亮：多关键词、大小写、自动转义与自定义高亮样式

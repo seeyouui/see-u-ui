@@ -4783,7 +4783,7 @@
                 "type": "string"
               },
               "description": "高亮片段颜色",
-              "default": "'var(--see-primary, #3c9cff)'"
+              "default": "'var(--see-highlight-mark-color, var(--see-primary, #3c9cff))'"
             },
             {
               "name": "bgColor",
