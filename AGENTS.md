@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（133 个）
+## 组件清单（134 个）
 
 ### 基础组件
 
@@ -106,6 +106,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-load-more>` — 列表底部加载状态条，支持 more / loading / finished / error 四态、自定义文案与分割线，适合搭配自定义滚动列表使用。 例：`<see-load-more :status="status" @on-load="onLoad" />`
 - `<see-marquee>` — 通用无限跑马灯：支持左右/上下方向、速度/间距/延迟、触摸暂停与受控暂停，默认插槽可放文字、标签或图片，适合公告、品牌墙与活动条。 例：`<see-marquee text="欢迎使用 SeeYouUI 组件库，跨端 · 主题化 · 开箱即用" />`
 - `<see-rolling-text>` — 数字/字符翻滚动画组件，适合金额跳动、统计展示与抽奖结果等场景，支持方向、停止顺序与手动 start()。 例：`<see-rolling-text :text="1234" :start-text="0" />`
+- `<see-statistic>` — 展示指标数值：标题、前缀/后缀、千分位与精度、可选滚动动画与涨跌趋势，适合仪表盘、数据卡片与运营概览。 例：`<see-statistic title="活跃用户" :value="112893" />`
 - `<see-table>` — 功能完整的表格组件，支持列配置、边框斑马纹、固定表头/列、排序、多选、行展开、树形数据、分页与虚拟滚动 例：`<see-table :columns="columns" :data="data" rowKey="id" :border="true" :stripe="true" />`
 - `<see-timeline>` — 垂直时间轴：展示事件节点、时间与内容，支持自定义节点色/图标、空心点与倒序，适合物流轨迹、审核记录与动态流。 例：`<see-timeline :items="[{ title: '下单', time: '10:00', content: '已创建订单' }, { title: '发货', time: '12:00' }]" />`
 - `<see-virtual-list>` — 虚拟列表组件，仅渲染可视区域项以承载海量数据，支持固定/动态高度、横向滚动、缓冲区与触底加载 例：`<see-virtual-list :list="list" :itemHeight="50" height="400px">`

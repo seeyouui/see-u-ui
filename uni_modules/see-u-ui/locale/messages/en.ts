@@ -116,6 +116,7 @@ import price from './price'
 import lazyload from './lazyload'
 import filter from './filter'
 import countTo from './countTo'
+import statistic from './statistic'
 import list from './list'
 import loadMore from './loadMore'
 import virtualList from './virtualList'
@@ -250,6 +251,7 @@ const en = {
   ...lazyload.en,
   ...filter.en,
   ...countTo.en,
+  ...statistic.en,
   ...list.en,
   ...loadMore.en,
   ...virtualList.en,

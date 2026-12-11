@@ -619,6 +619,13 @@
       }
     },
     {
+      "path": "pages/seeStatistic/index",
+      "style": {
+        "navigationBarTitleText": "Statistic 统计数值",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeList/index",
       "style": {
         "navigationBarTitleText": "List 列表"

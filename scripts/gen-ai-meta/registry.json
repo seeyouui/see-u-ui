@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T22:28:19.344Z",
-  "total": 133,
-  "withMeta": 133,
+  "generatedAt": "2026-12-11T22:53:04.544Z",
+  "total": 134,
+  "withMeta": 134,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -11007,6 +11007,160 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeStatistic",
+      "tag": "see-statistic",
+      "title": "统计数值",
+      "titleEn": "Statistic",
+      "category": "数据组件",
+      "description": "展示指标数值：标题、前缀/后缀、千分位与精度、可选滚动动画与涨跌趋势，适合仪表盘、数据卡片与运营概览。",
+      "docUrl": "/components/statistic/",
+      "props": [
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "标题",
+          "default": "''"
+        },
+        {
+          "name": "value",
+          "required": false,
+          "type": "number | string",
+          "description": "统计数值",
+          "default": "0"
+        },
+        {
+          "name": "precision",
+          "required": false,
+          "type": "number",
+          "description": "小数精度",
+          "default": "0"
+        },
+        {
+          "name": "prefix",
+          "required": false,
+          "type": "string",
+          "description": "前缀",
+          "default": "''"
+        },
+        {
+          "name": "suffix",
+          "required": false,
+          "type": "string",
+          "description": "后缀",
+          "default": "''"
+        },
+        {
+          "name": "groupSeparator",
+          "required": false,
+          "type": "string",
+          "description": "千分位分隔符（空字符串则不分组）",
+          "default": "','"
+        },
+        {
+          "name": "decimalSeparator",
+          "required": false,
+          "type": "string",
+          "description": "小数点字符",
+          "default": "'.'"
+        },
+        {
+          "name": "isAnimate",
+          "required": false,
+          "type": "boolean",
+          "description": "是否启用数字滚动动画",
+          "default": "false"
+        },
+        {
+          "name": "startValue",
+          "required": false,
+          "type": "number",
+          "description": "动画起始值",
+          "default": "0"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "type": "number",
+          "description": "动画时长（毫秒）",
+          "default": "2000"
+        },
+        {
+          "name": "trend",
+          "required": false,
+          "type": "'up' | 'down' | 'none'",
+          "description": "趋势方向",
+          "default": "'none'"
+        },
+        {
+          "name": "trendText",
+          "required": false,
+          "type": "string",
+          "description": "趋势文案（如涨跌幅）",
+          "default": "''"
+        },
+        {
+          "name": "description",
+          "required": false,
+          "type": "string",
+          "description": "描述文案（展示在数值下方）",
+          "default": "''"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "'small' | 'default' | 'large'",
+          "description": "尺寸",
+          "default": "'default'"
+        },
+        {
+          "name": "valueColor",
+          "required": false,
+          "type": "string",
+          "description": "数值颜色",
+          "default": "'var(--see-text-color, #303133)'"
+        },
+        {
+          "name": "titleColor",
+          "required": false,
+          "type": "string",
+          "description": "标题颜色",
+          "default": "'var(--see-tips-color, #909399)'"
+        },
+        {
+          "name": "align",
+          "required": false,
+          "type": "'left' | 'center' | 'right'",
+          "description": "对齐方式",
+          "default": "'left'"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签（空则自动生成）",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": ["title", "prefix", "suffix", "description", "extra"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-statistic title=\"活跃用户\" :value=\"112893\" />"
+        },
+        {
+          "title": "前缀后缀与精度",
+          "code": "<see-statistic title=\"成交额\" :value=\"268500.56\" prefix=\"¥\" :precision=\"2\" suffix=\"元\" />"
+        },
+        {
+          "title": "动画 + 趋势",
+          "code": "<see-statistic title=\"访客\" :value=\"8846\" is-animate trend=\"up\" trend-text=\"12.5%\" description=\"较昨日\" />"
+        }
+      ],
+      "related": ["SeeCountTo", "SeePrice", "SeeRollingText"]
     },
     {
       "name": "SeeSteps",
