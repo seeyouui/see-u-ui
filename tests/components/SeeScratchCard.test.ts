@@ -168,4 +168,21 @@ describe('SeeScratchCard', () => {
     // reveal 强制覆盖 autoReveal，仍应添加 revealed 类
     expect(wrapper.find('.see-scratch-card--revealed').exists()).toBe(true)
   })
+  it('coverTextColor CSS variable does not crash draw path on H5', async () => {
+    const wrapper = mount(SeeScratchCard, {
+      props: {
+        coverText: '刮一刮',
+        coverTextColor: 'var(--see-dark-text, #ffffff)',
+        coverColor: 'var(--see-fill-color, #b8b8b8)'
+      },
+      attachTo: document.body
+    })
+    await nextTick()
+    expect(wrapper.find('.see-scratch-card').exists()).toBe(true)
+    // force a re-render / prop update to exercise setFillStyle resolve path
+    await wrapper.setProps({ coverText: '再刮一次' })
+    await nextTick()
+    expect(wrapper.find('.see-scratch-card').exists()).toBe(true)
+    wrapper.unmount()
+  })
 })

@@ -7,13 +7,13 @@ export interface SeeScratchCardProps {
   width?: number | string
   /** 高度（数值默认 rpx） */
   height?: number | string
-  /** 覆盖层纯色 */
+  /** 覆盖层纯色（H5 支持 CSS 变量，绘制时解析） */
   coverColor?: string
   /** 覆盖图片地址（优先于 coverColor） */
   coverImage?: string
   /** 覆盖层文字 */
   coverText?: string
-  /** 覆盖层文字颜色 */
+  /** 覆盖层文字颜色（H5 支持 CSS 变量，绘制时解析；小程序请传 hex/rgb） */
   coverTextColor?: string
   /** 覆盖层文字字号（rpx） */
   coverTextSize?: number

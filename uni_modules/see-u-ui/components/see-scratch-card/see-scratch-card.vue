@@ -31,10 +31,10 @@
  *
  * @property {Number|String} width            宽度（数值默认 rpx）
  * @property {Number|String} height           高度（数值默认 rpx）
- * @property {String}        coverColor       覆盖层纯色（默认银色 #c8c8c8）
+ * @property {String}        coverColor       覆盖层纯色（默认银色 #b8b8b8；H5 支持 CSS 变量，绘制时解析）
  * @property {String}        coverImage       覆盖图片地址（优先于 coverColor）
  * @property {String}        coverText        覆盖层文字（默认 "刮一刮"）
- * @property {String}        coverTextColor   覆盖层文字颜色
+ * @property {String}        coverTextColor   覆盖层文字颜色（H5 支持 CSS 变量，绘制时解析；小程序请传可解析色值）
  * @property {Number}        coverTextSize    覆盖层文字字号（rpx）
  * @property {Number}        brushSize        笔刷半径（rpx）
  * @property {Number}        threshold        揭晓阈值百分比（0-100）
@@ -457,12 +457,38 @@ function drawGuideLine(w: number, h: number) {
   }
 }
 
+/** ---------- 解析 canvas 可用颜色（H5 将 CSS 变量解析为计算色）---------- */
+function resolveCanvasColor(color: string): string {
+  if (!color) return color
+  // #ifdef H5
+  if (typeof document !== 'undefined' && color.includes('var(')) {
+    try {
+      const el = document.createElement('div')
+      el.style.color = color
+      el.style.position = 'fixed'
+      el.style.left = '-99999px'
+      el.style.visibility = 'hidden'
+      document.body.appendChild(el)
+      const resolved = getComputedStyle(el).color
+      document.body.removeChild(el)
+      if (resolved && resolved !== 'rgba(0, 0, 0, 0)' && resolved !== 'transparent') {
+        return resolved
+      }
+    } catch {
+      /* noop */
+    }
+  }
+  // #endif
+  return color
+}
+
 /** ---------- 兼容 setFillStyle ---------- */
 function setFillStyle(color: string) {
   if (!ctx) return
+  const resolved = resolveCanvasColor(color)
   try {
-    ctx.fillStyle = color
-    if (typeof ctx.setFillStyle === 'function') ctx.setFillStyle(color)
+    ctx.fillStyle = resolved
+    if (typeof ctx.setFillStyle === 'function') ctx.setFillStyle(resolved)
   } catch {
     /* noop */
   }
