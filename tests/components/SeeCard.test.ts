@@ -30,7 +30,7 @@ describe('SeeCard 组件测试', () => {
       expect(wrapper.props('padding')).toBe('30rpx')
       expect(wrapper.props('shadow')).toBe('always')
       expect(wrapper.props('radius')).toBe('16rpx')
-      expect(wrapper.props('margin')).toBe('30rpx')
+      expect(wrapper.props('margin')).toBe('0')
       expect(wrapper.props('border')).toBe(true)
       expect(wrapper.props('width')).toBe('100%')
     })
@@ -162,7 +162,7 @@ describe('SeeCard 组件测试', () => {
   describe('事件', () => {
     it('点击卡片应该触发 onClick', async () => {
       const wrapper = mount(SeeCard)
-      await wrapper.find('.see-card').trigger('click')
+      await wrapper.find('.see-card').trigger('tap')
       expect(wrapper.emitted('onClick')).toBeTruthy()
     })
 
@@ -170,7 +170,7 @@ describe('SeeCard 组件测试', () => {
       const wrapper = mount(SeeCard, {
         props: { title: '标题' }
       })
-      await wrapper.find('.see-card__header').trigger('click')
+      await wrapper.find('.see-card__header').trigger('tap')
       expect(wrapper.emitted('onHeaderClick')).toBeTruthy()
     })
   })

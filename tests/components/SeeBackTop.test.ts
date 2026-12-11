@@ -1,5 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+// H5 端滚动处理使用 requestAnimationFrame 节流，断言前需等待一帧
+const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+
 import SeeBackTop from '../../uni_modules/see-u-ui/components/see-backtop/see-backtop.vue'
 
 describe('SeeBackTop', () => {
@@ -21,6 +24,7 @@ describe('SeeBackTop', () => {
     // 模拟滚动
     Object.defineProperty(window, 'scrollY', { value: 300, writable: true, configurable: true })
     window.dispatchEvent(new Event('scroll'))
+    await nextFrame()
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.see-backtop').isVisible()).toBe(true)
   })
@@ -70,6 +74,7 @@ describe('SeeBackTop', () => {
     // 滚动到 600（超过 500 阈值）
     Object.defineProperty(window, 'scrollY', { value: 600, writable: true, configurable: true })
     window.dispatchEvent(new Event('scroll'))
+    await nextFrame()
     await wrapper.vm.$nextTick()
     // v-show 应该移除 display: none
     const style = wrapper.find('.see-backtop').attributes('style') || ''

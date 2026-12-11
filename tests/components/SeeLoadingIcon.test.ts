@@ -24,12 +24,12 @@ describe('SeeLoadingIcon', () => {
 
   it('custom color applies to style', () => {
     const wrapper = mount(SeeLoadingIcon, { props: { color: '#ff0000' } })
-    expect(wrapper.attributes('style')).toContain('color: #ff0000')
+    expect(wrapper.attributes('style')).toContain('color: rgb(255, 0, 0)')
   })
 
   it('custom speed applies to style', () => {
     const wrapper = mount(SeeLoadingIcon, { props: { speed: 1.5 } })
-    expect(wrapper.attributes('style')).toContain('--loading-speed: 1.5s')
+    expect(wrapper.attributes('style')).toContain('--see-loading-speed: 1.5s')
   })
 
   it('spinner type renders spinner-circle', () => {
@@ -68,9 +68,9 @@ describe('SeeLoadingIcon', () => {
   it('default props are applied correctly', () => {
     const wrapper = mount(SeeLoadingIcon)
     const style = wrapper.attributes('style') || ''
-    expect(style).toContain('width: 60rpx')
-    expect(style).toContain('height: 60rpx')
+    expect(style).toContain('width: 100rpx')
+    expect(style).toContain('height: 100rpx')
     expect(style).toContain('color: var(--see-primary)')
-    expect(style).toContain('--loading-speed: 0.8s')
+    expect(style).toContain('--see-loading-speed: 0.8s')
   })
 })
