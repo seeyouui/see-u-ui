@@ -63,6 +63,7 @@ import { SeeShareSheet } from './components/see-share-sheet/index'
 import { SeeSignature } from './components/see-signature/index'
 import { SeePullRefresh } from './components/see-pull-refresh/index'
 import { SeeSubmitBar } from './components/see-submit-bar/index'
+import { SeeGoodsAction, SeeGoodsActionIcon, SeeGoodsActionButton } from './components/see-goods-action/index'
 import { SeeCountDown } from './components/see-count-down/index'
 import { SeeCountTo } from './components/see-count-to/index'
 import { SeeList } from './components/see-list/index'
@@ -203,7 +204,10 @@ const components: Component[] = [
   SeeShareSheet,
   SeeSignature,
   SeePullRefresh,
-  SeeSubmitBar
+  SeeSubmitBar,
+  SeeGoodsAction,
+  SeeGoodsActionIcon,
+  SeeGoodsActionButton
 ]
 
 export interface SeeYouUIOptions {
@@ -355,7 +359,10 @@ export {
   SeeShareSheet,
   SeeSignature,
   SeePullRefresh,
-  SeeSubmitBar
+  SeeSubmitBar,
+  SeeGoodsAction,
+  SeeGoodsActionIcon,
+  SeeGoodsActionButton
 }
 
 export default {
@@ -379,6 +386,12 @@ export type { SeeShareSheetProps, ShareSheetOption } from './components/see-shar
 export type { SeeSignatureProps } from './components/see-signature/type'
 export type { SeePullRefreshProps, PullRefreshStatus } from './components/see-pull-refresh/type'
 export type { SeeSubmitBarProps, SubmitBarButtonType } from './components/see-submit-bar/type'
+export type {
+  SeeGoodsActionProps,
+  SeeGoodsActionIconProps,
+  SeeGoodsActionButtonProps,
+  GoodsActionButtonType
+} from './components/see-goods-action/type'
 export type { SeeCountDownProps, SeeCountDownTimeData } from './components/see-count-down/type'
 export type { SeeCountToProps } from './components/see-count-to/type'
 export type { SeeListProps, SeeListItemScope, SeeListGroupScope } from './components/see-list/type'

@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 92 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 93 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -3502,6 +3502,39 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-coupon discountText="8.5折" title="会员折扣券" type="warning" status="received" tag="限量" />
+```
+
+### GoodsAction 商品导航 `<see-goods-action>`
+
+用于商品详情页底部的操作栏。左侧放置图标按钮（客服/购物车等），右侧放置主操作按钮（加入购物车/立即购买），支持徽标、安全区与固定底部。
+文档: https://www.seeuui.cn/components/goods-action/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| isFixed | `boolean` | 否 | true | 是否固定在底部 |
+| isSafeArea | `boolean` | 否 | true | 是否开启底部安全区适配 |
+| zIndex | `number` | 否 | 100 | 层级 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**Slots**: `default`
+
+**示例**
+
+```html
+<see-goods-action>
+  <see-goods-action-icon icon="💬" text="客服" @on-click="onChat" />
+  <see-goods-action-icon icon="🛒" text="购物车" :badge="5" @on-click="onCart" />
+  <see-goods-action-button type="warning" text="加入购物车" @on-click="onAdd" />
+  <see-goods-action-button type="error" text="立即购买" @on-click="onBuy" />
+</see-goods-action>
+```
+```html
+<see-goods-action>
+  <see-goods-action-icon icon="⭐" text="收藏" is-dot @on-click="onFav" />
+  <see-goods-action-button text="立即购买" @on-click="onBuy" />
+</see-goods-action>
 ```
 
 ### ScratchCard 刮刮卡 `<see-scratch-card>`

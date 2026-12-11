@@ -3114,6 +3114,55 @@
           ]
         },
         {
+          "name": "see-goods-action",
+          "description": "用于商品详情页底部的操作栏。左侧放置图标按钮（客服/购物车等），右侧放置主操作按钮（加入购物车/立即购买），支持徽标、安全区与固定底部。",
+          "doc-url": "https://www.seeuui.cn/components/goods-action/",
+          "attributes": [
+            {
+              "name": "isFixed",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否固定在底部",
+              "default": "true"
+            },
+            {
+              "name": "isSafeArea",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否开启底部安全区适配",
+              "default": "true"
+            },
+            {
+              "name": "zIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "层级",
+              "default": "100"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-grid",
           "description": "宫格布局容器，搭配 see-grid-item 使用，可配置列数、间距、边框、正方形及点击反馈，子项支持图标、文字与跳转。",
           "doc-url": "https://www.seeuui.cn/components/grid/",

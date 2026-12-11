@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 GoodsAction 商品导航：图标按钮（徽标/红点）+ 主操作按钮，安全区与固定底部
+
 > > - <Badge type="tip" text="新增" /> 新增 SubmitBar 提交订单栏：合计金额、提示文案、提交按钮、安全区与固定底部
 
 > > - <Badge type="tip" text="优化" /> AI registry / web-types：props 独立 `default` 字段；`@default` 支持引号内空格（如 CSS var()）

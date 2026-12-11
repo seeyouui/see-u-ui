@@ -75,6 +75,7 @@ import shareSheet from './shareSheet'
 import signature from './signature'
 import pullRefresh from './pullRefresh'
 import submitBar from './submitBar'
+import goodsAction from './goodsAction'
 import countTo from './countTo'
 import list from './list'
 import virtualList from './virtualList'
@@ -168,6 +169,7 @@ const en = {
   ...signature.en,
   ...pullRefresh.en,
   ...submitBar.en,
+  ...goodsAction.en,
   ...countTo.en,
   ...list.en,
   ...virtualList.en,

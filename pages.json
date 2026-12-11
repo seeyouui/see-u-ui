@@ -361,6 +361,12 @@
       }
     },
     {
+      "path": "pages/seeGoodsAction/index",
+      "style": {
+        "navigationBarTitleText": "GoodsAction 商品导航"
+      }
+    },
+    {
       "path": "pages/seeCountDown/index",
       "style": {
         "navigationBarTitleText": "CountDown 倒计时"
