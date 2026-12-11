@@ -20,7 +20,7 @@ describe('SeeBarrage', () => {
     const wrapper = mount(SeeBarrage, {
       props: { list: [], autoPlay: false }
     })
-    const vm = wrapper.vm as unknown as { add: (item: string | { text: string }) => void }
+    const vm = wrapper.vm as unknown as { add: (item: string | { text: string; color?: string; speed?: number }) => void }
     vm.add('动态弹幕')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('动态弹幕')
