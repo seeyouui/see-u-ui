@@ -32,7 +32,6 @@ export function splitDefaultDesc(desc) {
   return { default: def, description }
 }
 
-
 /** 提取平衡括号内容：从 startIdx(指向左括号 open) 起，返回内部文本 */
 function extractBalanced(text, startIdx, open, close) {
   let depth = 0

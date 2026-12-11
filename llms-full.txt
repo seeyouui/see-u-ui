@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 91 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 92 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -3547,6 +3547,41 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 <see-scratch-card :width="400" :height="200" coverColor="#c0c0c0" :brushSize="40" :threshold="60" :autoReveal="true" @on-complete="onComplete">
   <view class="prize">谢谢参与</view>
 </see-scratch-card>
+```
+
+### SubmitBar 提交订单栏 `<see-submit-bar>`
+
+用于订单结算页底部的提交栏。展示合计金额、提示文案与提交按钮，支持禁用/加载、安全区与固定底部，可插槽扩展左侧内容。
+文档: https://www.seeuui.cn/components/submit-bar/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| price | `number` | 否 | 0 | 金额（分或元，取决于 decimalLength；默认按元） |
+| decimalLength | `number` | 否 | 2 | 金额小数位数 |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| label | `string` | 否 | '合计：' | 价格左侧文案 |
+| suffixLabel | `string` | 否 | '' | 价格右侧文案 |
+| buttonText | `string` | 否 | '提交订单' | 按钮文字 |
+| buttonType | `'primary' \| 'success' \| 'warning' \| 'error' \| 'info'` | 否 | 'primary' | 按钮类型 |
+| isDisabled | `boolean` | 否 | false | 按钮是否禁用 |
+| isLoading | `boolean` | 否 | false | 按钮是否加载中 |
+| tip | `string` | 否 | '' | 顶部提示文案 |
+| isSafeArea | `boolean` | 否 | true | 是否显示顶部安全区占位（固定底部时） |
+| isFixed | `boolean` | 否 | true | 是否固定在底部 |
+| zIndex | `number` | 否 | 100 | 层级 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**Slots**: `tip`, `default`, `button`
+
+**示例**
+
+```html
+<see-submit-bar :price="30.5" button-text="提交订单" @on-submit="onSubmit" />
+```
+```html
+<see-submit-bar :price="128" tip="你的收货地址不在配送范围内" button-text="结算" />
 ```
 
 ### Watermark 水印 `<see-watermark>`
