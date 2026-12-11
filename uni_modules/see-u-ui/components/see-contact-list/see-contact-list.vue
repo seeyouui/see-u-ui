@@ -185,7 +185,7 @@ const handleEdit = (item: ContactListItem, index: number) => {
   padding-bottom: calc(16rpx + constant(safe-area-inset-bottom));
   padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
   background: var(--see-bg-color, #fff);
-  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.04);
+  box-shadow: var(--see-bottom-bar-shadow, 0 -4rpx 16rpx rgba(0, 0, 0, 0.06));
 }
 
 .see-contact-list__add {

@@ -43,7 +43,7 @@ const resolvedAriaLabel = computed(() => props.ariaLabel || '商品导航')
   min-height: 100rpx;
   padding-left: 8rpx;
   background: var(--see-bg-color, #fff);
-  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.06);
+  box-shadow: var(--see-bottom-bar-shadow, 0 -4rpx 16rpx rgba(0, 0, 0, 0.06));
   box-sizing: border-box;
 }
 
