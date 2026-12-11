@@ -107,7 +107,8 @@ const list = [
       { en: 'Waterfall', zh: '瀑布流', url: '/pages/seeWaterfall/index' },
       { en: 'Box', zh: '盒子', url: '/pages/seeBox/index' },
       { en: 'Space', zh: '间距', url: '/pages/seeSpace/index' },
-      { en: 'SafeArea', zh: '安全区', url: '/pages/seeSafeArea/index' }
+      { en: 'SafeArea', zh: '安全区', url: '/pages/seeSafeArea/index' },
+      { en: 'Lazyload', zh: '懒加载', url: '/pages/seeLazyload/index' }
     ]
   },
   {

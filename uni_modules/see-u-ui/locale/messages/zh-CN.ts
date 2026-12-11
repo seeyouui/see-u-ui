@@ -113,6 +113,7 @@ import rollingText from './rollingText'
 import barrage from './barrage'
 import marquee from './marquee'
 import price from './price'
+import lazyload from './lazyload'
 import countTo from './countTo'
 import list from './list'
 import loadMore from './loadMore'
@@ -245,6 +246,7 @@ const zhCN = {
   ...barrage['zh-CN'],
   ...marquee['zh-CN'],
   ...price['zh-CN'],
+  ...lazyload['zh-CN'],
   ...countTo['zh-CN'],
   ...list['zh-CN'],
   ...loadMore['zh-CN'],

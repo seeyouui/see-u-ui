@@ -1,5 +1,6 @@
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Lazyload 懒加载：进入视口再渲染插槽，支持 offset / 占位高度 / unload（round 102）
 > > - <Badge type="tip" text="优化" /> 单元测试：Link / Text；清理 Avatar stub 与 LoadMore/Album lint（round 101）
 > > - <Badge type="tip" text="优化" /> 单元测试：Input / Tag / Badge 套件（round 100）
 > > - <Badge type="tip" text="新增" /> 新增 Drag 拖拽容器：轴向限制、边界与松手吸边（round 99）

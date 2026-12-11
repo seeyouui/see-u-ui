@@ -383,6 +383,13 @@
       }
     },
     {
+      "path": "pages/seeLazyload/index",
+      "style": {
+        "navigationBarTitleText": "Lazyload 懒加载",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeLineProgress/index",
       "style": {
         "navigationBarTitleText": "LineProgress 线形进度条"

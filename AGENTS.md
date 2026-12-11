@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（131 个）
+## 组件清单（132 个）
 
 ### 基础组件
 
@@ -80,6 +80,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-drag>` — 通用拖拽容器：限制轴向、边界内移动、松手吸边与受控 offset，适合包裹任意内容做可拖动悬浮块。 例：`<see-drag><view class="box">拖我</view></see-drag>`
 - `<see-grid>` — 宫格布局容器，搭配 see-grid-item 使用，可配置列数、间距、边框、正方形及点击反馈，子项支持图标、文字与跳转。 例：`<see-grid :columns="4" :border="true">`
 - `<see-layout>` — 基于 Flex 的 24 列栅格布局容器，搭配 see-layout-item 使用，子项通过 span 占列、offset 偏移或自定义 flex。 例：`<see-layout :gap="20">`
+- `<see-lazyload>` — 通用懒加载容器：进入视口后再渲染默认插槽，支持预加载边距、占位高度、离开卸载与强制显示，适合长列表卡片、重型区块与首屏之外的内容。 例：`<see-lazyload height="200"><see-image src="https://example.com/a.jpg" /></see-lazyload>`
 - `<see-line>` — 水平或垂直分割线，支持实线/虚线、自定义颜色、粗细、长度和外边距。 例：`<see-line color="#e5e5e5" margin="20rpx 0" />`
 - `<see-loading-icon>` — 加载动画图标，支持 spinner / circular / dots / pulse 四种类型，可自定义尺寸、颜色和动画速度。 例：`<see-loading-icon type="spinner" size="60rpx" color="#3c9cff" />`
 - `<see-loading-page>` — 页面/区域加载状态遮罩，内置加载动画与提示文字，可选全屏，支持自定义图标类型、大小、背景和层级。 例：`<see-loading-page :loading="isLoading" message="加载中...">`

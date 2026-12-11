@@ -6622,6 +6622,76 @@
           ]
         },
         {
+          "name": "see-lazyload",
+          "description": "通用懒加载容器：进入视口后再渲染默认插槽，支持预加载边距、占位高度、离开卸载与强制显示，适合长列表卡片、重型区块与首屏之外的内容。",
+          "doc-url": "https://www.seeuui.cn/components/lazyload/",
+          "attributes": [
+            {
+              "name": "disabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用懒加载（true 时立即渲染默认插槽）",
+              "default": "false"
+            },
+            {
+              "name": "offset",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "预加载边距（px），传入 relativeToViewport 的四边 margin",
+              "default": "0"
+            },
+            {
+              "name": "height",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "占位高度，未加载时可减少布局抖动（数字按 px）",
+              "default": "''"
+            },
+            {
+              "name": "unload",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "离开视口后是否卸载已加载内容",
+              "default": "false"
+            },
+            {
+              "name": "customClass",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义根节点 class",
+              "default": "''"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            },
+            {
+              "name": "placeholder"
+            }
+          ]
+        },
+        {
           "name": "see-line",
           "description": "水平或垂直分割线，支持实线/虚线、自定义颜色、粗细、长度和外边距。",
           "doc-url": "https://www.seeuui.cn/components/line/",
