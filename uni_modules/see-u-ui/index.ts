@@ -45,6 +45,7 @@ import { SeeKeyboard } from './components/see-keyboard/index'
 // 布局组件
 import { SeeBox } from './components/see-box/index'
 import { SeeSpace } from './components/see-space/index'
+import { SeeSafeArea } from './components/see-safe-area/index'
 import { SeeDivider } from './components/see-divider/index'
 import { SeeLine } from './components/see-line/index'
 import { SeeOverlay } from './components/see-overlay/index'
@@ -191,6 +192,7 @@ const components: Component[] = [
   // 布局组件
   SeeBox,
   SeeSpace,
+  SeeSafeArea,
   SeeDivider,
   SeeLine,
   SeeOverlay,
@@ -375,6 +377,7 @@ export {
   // 布局组件
   SeeBox,
   SeeSpace,
+  SeeSafeArea,
   SeeDivider,
   SeeLine,
   SeeOverlay,
@@ -480,6 +483,7 @@ export type { SeeImgCropperProps, SeeImgCropperEmits, SeeImgCropperExpose, ImgCr
 export type { SeeLineProgressProps, SeeLineProgressStatus } from './components/see-line-progress/type'
 export type { SeeCircleProgressProps, SeeCircleProgressStatus, SeeCircleProgressStartPosition } from './components/see-circle-progress/type'
 export type { SeeSpaceProps, SpaceSize, SpaceDirection, SpaceAlign } from './components/see-space/type'
+export type { SeeSafeAreaProps, SeeSafeAreaEmits, SafeAreaPosition } from './components/see-safe-area/type'
 export type { SeeDividerProps, DividerContentPosition } from './components/see-divider/type'
 export type { SeeFabProps, FabType, FabSize, FabShape, FabPosition, FabDragAxis, SeeFabDragOffset } from './components/see-fab/type'
 export type { SeeSidebarProps, SidebarItem } from './components/see-sidebar/type'

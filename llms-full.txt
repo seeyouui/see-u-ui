@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 125 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 126 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -1933,6 +1933,32 @@
 <see-overlay v-model:show="show" :opacity="0.5" :duration="300">
   <view>遮罩上的内容</view>
 </see-overlay>
+```
+
+### SafeArea 安全区 `<see-safe-area>`
+
+页面安全区适配：按 top/bottom/left/right/all 自动填充 env(safe-area-inset-*)，可叠加 offset，适合底部操作条、顶部状态栏占位与全面屏边距。
+文档: https://www.seeuui.cn/components/safe-area/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| position | `'top' \| 'bottom' \| 'left' \| 'right' \| 'top-bottom' \| 'all'` | 否 | 'bottom' | 需要适配的边缘 |
+| isEnabled | `boolean` | 否 | true | 是否启用（便于条件关闭） |
+| offset | `string` | 否 | '' | 自定义额外内边距（叠加在安全区之上，支持 CSS 长度） |
+| customClass | `string` | 否 | - | 根节点自定义类名 |
+| ariaLabel | `string` | 否 | - | 无障碍标签 |
+
+**Slots**: `default`
+
+**示例**
+
+```html
+<see-safe-area position="bottom"><view>底部内容</view></see-safe-area>
+```
+```html
+<see-safe-area position="top-bottom"><view>页面主体</view></see-safe-area>
 ```
 
 ### ScrollList 横向滚动列表 `<see-scroll-list>`

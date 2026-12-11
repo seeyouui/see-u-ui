@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（125 个）
+## 组件清单（126 个）
 
 ### 基础组件
 
@@ -83,6 +83,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-loading-page>` — 页面/区域加载状态遮罩，内置加载动画与提示文字，可选全屏，支持自定义图标类型、大小、背景和层级。 例：`<see-loading-page :loading="isLoading" message="加载中...">`
 - `<see-no-network>` — 无网络提示组件，可自动监听设备网络状态并在断网时显示提示，支持手动重试、全屏及自定义文案。 例：`<see-no-network @on-retry="handleRetry" @on-network-change="handleChange" />`
 - `<see-overlay>` — 全屏半透明遮罩层，常用于弹窗、抽屉的背景，支持点击关闭、渐显动画、自定义背景色、透明度与层级。 例：`<see-overlay v-model:show="show" @on-click="show = false" />`
+- `<see-safe-area>` — 页面安全区适配：按 top/bottom/left/right/all 自动填充 env(safe-area-inset-\*)，可叠加 offset，适合底部操作条、顶部状态栏占位与全面屏边距。 例：`<see-safe-area position="bottom"><view>底部内容</view></see-safe-area>`
 - `<see-scroll-list>` — 横向滚动列表，基于数据数组渲染列表项，支持自定义项内容、项间距、滚动条及触底/触顶加载更多事件。 例：`<see-scroll-list :list="['推荐', '热门', '关注', '科技', '财经']">`
 - `<see-skeleton>` — 骨架屏占位组件，加载时按配置显示头像、标题、多行占位块，支持行数/行宽/形状及闪烁动画，加载完成显示插槽内容。 例：`<see-skeleton :loading="isLoading" :rows="3">`
 - `<see-skeleton-global>` — 全局全屏骨架屏，内置导航栏+卡片预设布局，由 useSkeletonGlobal 的 show/hide 控制显隐，可自定义行数、动画与颜色。 例：`<template>`

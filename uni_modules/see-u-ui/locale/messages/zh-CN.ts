@@ -12,6 +12,7 @@ import imgCropper from './imgCropper'
 import result from './result'
 import timeline from './timeline'
 import qrcode from './qrcode'
+import safeArea from './safeArea'
 import pagination from './pagination'
 import table from './table'
 import empty from './empty'
@@ -206,6 +207,7 @@ const zhCN = {
   ...result['zh-CN'],
   ...timeline['zh-CN'],
   ...qrcode['zh-CN'],
+  ...safeArea['zh-CN'],
   ...avatarGroup['zh-CN'],
   ...lineProgress['zh-CN'],
   ...circleProgress['zh-CN'],

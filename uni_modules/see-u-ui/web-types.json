@@ -9728,6 +9728,62 @@
           "slots": []
         },
         {
+          "name": "see-safe-area",
+          "description": "页面安全区适配：按 top/bottom/left/right/all 自动填充 env(safe-area-inset-*)，可叠加 offset，适合底部操作条、顶部状态栏占位与全面屏边距。",
+          "doc-url": "https://www.seeuui.cn/components/safe-area/",
+          "attributes": [
+            {
+              "name": "position",
+              "value": {
+                "kind": "expression",
+                "type": "'top' | 'bottom' | 'left' | 'right' | 'top-bottom' | 'all'"
+              },
+              "description": "需要适配的边缘",
+              "default": "'bottom'"
+            },
+            {
+              "name": "isEnabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否启用（便于条件关闭）",
+              "default": "true"
+            },
+            {
+              "name": "offset",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义额外内边距（叠加在安全区之上，支持 CSS 长度）",
+              "default": "''"
+            },
+            {
+              "name": "customClass",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "根节点自定义类名"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-scratch-card",
           "description": "基于 Canvas 的刮刮卡组件，覆盖层可用纯色/图片/文字，可配笔刷大小与揭晓阈值，达到阈值自动揭晓奖品插槽内容",
           "doc-url": "https://www.seeuui.cn/components/scratch-card/",

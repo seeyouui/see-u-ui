@@ -369,6 +369,13 @@
       }
     },
     {
+      "path": "pages/seeSafeArea/index",
+      "style": {
+        "navigationBarTitleText": "SafeArea 安全区",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeLineProgress/index",
       "style": {
         "navigationBarTitleText": "LineProgress 线形进度条"
