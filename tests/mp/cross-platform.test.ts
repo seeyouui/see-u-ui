@@ -519,7 +519,7 @@ describe('MP-WEIXIN 跨端分支', () => {
         getSystemInfoSync: () => ({ windowWidth: 375, windowHeight: 667 })
       }
       const wrapper = mount(SeeDrag, {
-        props: { direction: 'all', isAttract: false },
+        props: { direction: 'both', isAttract: false },
         slots: { default: () => h('view', { class: 'drag-child' }, 'D') }
       })
       await nextTick()
