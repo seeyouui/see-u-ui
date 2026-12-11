@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 123
+版本: 1.3.3 | 组件数: 124
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -81,6 +81,7 @@
 - `<see-load-more>` LoadMore 加载更多：列表底部加载状态条，支持 more / loading / finished / error 四态、自定义文案与分割线，适合搭配自定义滚动列表使用。 [文档](https://www.seeuui.cn/components/load-more/)
 - `<see-rolling-text>` RollingText 翻滚文本：数字/字符翻滚动画组件，适合金额跳动、统计展示与抽奖结果等场景，支持方向、停止顺序与手动 start()。 [文档](https://www.seeuui.cn/components/rolling-text/)
 - `<see-table>` Table 表格：功能完整的表格组件，支持列配置、边框斑马纹、固定表头/列、排序、多选、行展开、树形数据、分页与虚拟滚动 [文档](https://www.seeuui.cn/components/table/)
+- `<see-timeline>` Timeline 时间轴：垂直时间轴：展示事件节点、时间与内容，支持自定义节点色/图标、空心点与倒序，适合物流轨迹、审核记录与动态流。 [文档](https://www.seeuui.cn/components/timeline/)
 - `<see-virtual-list>` VirtualList 虚拟列表：虚拟列表组件，仅渲染可视区域项以承载海量数据，支持固定/动态高度、横向滚动、缓冲区与触底加载 [文档](https://www.seeuui.cn/components/virtual-list/)
 
 ## 反馈组件

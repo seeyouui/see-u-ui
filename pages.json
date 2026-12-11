@@ -562,6 +562,13 @@
       }
     },
     {
+      "path": "pages/seeTimeline/index",
+      "style": {
+        "navigationBarTitleText": "Timeline 时间轴",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeLoadMore/index",
       "style": {
         "navigationBarTitleText": "LoadMore 加载更多",

@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T20:23:04.169Z",
-  "total": 123,
-  "withMeta": 123,
+  "generatedAt": "2026-12-11T20:27:45.574Z",
+  "total": 124,
+  "withMeta": 124,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -11761,6 +11761,72 @@
         {
           "title": "限制字数并自动增高",
           "code": "<see-textarea v-model=\"value\" :maxlength=\"200\" is-show-word-limit is-auto-height />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeTimeline",
+      "tag": "see-timeline",
+      "title": "时间轴",
+      "titleEn": "Timeline",
+      "category": "数据组件",
+      "description": "垂直时间轴：展示事件节点、时间与内容，支持自定义节点色/图标、空心点与倒序，适合物流轨迹、审核记录与动态流。",
+      "docUrl": "/components/timeline/",
+      "props": [
+        {
+          "name": "items",
+          "required": false,
+          "type": "TimelineItem[]",
+          "description": "时间轴数据",
+          "default": "[]"
+        },
+        {
+          "name": "direction",
+          "required": false,
+          "type": "'vertical'",
+          "description": "方向（目前垂直为主，保留扩展）",
+          "default": "'vertical'"
+        },
+        {
+          "name": "activeColor",
+          "required": false,
+          "type": "string",
+          "description": "节点默认色",
+          "default": "'var(--see-primary, #3c9cff)'"
+        },
+        {
+          "name": "lineColor",
+          "required": false,
+          "type": "string",
+          "description": "轴线颜色",
+          "default": "'var(--see-border-color, #ebedf0)'"
+        },
+        {
+          "name": "isReverse",
+          "required": false,
+          "type": "boolean",
+          "description": "是否倒序展示（最新在上）",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "'时间轴'"
+        }
+      ],
+      "emits": [],
+      "slots": ["item"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-timeline :items=\"[{ title: '下单', time: '10:00', content: '已创建订单' }, { title: '发货', time: '12:00' }]\" />"
+        },
+        {
+          "title": "倒序",
+          "code": "<see-timeline :items=\"list\" is-reverse />"
         }
       ],
       "related": []

@@ -94,6 +94,7 @@ import { SeeBarrage } from './components/see-barrage/index'
 import { SeeCountDown } from './components/see-count-down/index'
 import { SeeCountTo } from './components/see-count-to/index'
 import { SeeList } from './components/see-list/index'
+import { SeeTimeline } from './components/see-timeline/index'
 import { SeeLoadMore } from './components/see-load-more/index'
 import { SeeVirtualList } from './components/see-virtual-list/index'
 import { SeeTable } from './components/see-table/index'
@@ -212,6 +213,7 @@ const components: Component[] = [
   SeeCountDown,
   SeeCountTo,
   SeeList,
+  SeeTimeline,
   SeeLoadMore,
   SeeVirtualList,
   SeeTable,
@@ -394,6 +396,7 @@ export {
   SeeCountDown,
   SeeCountTo,
   SeeList,
+  SeeTimeline,
   SeeLoadMore,
   SeeVirtualList,
   SeeTable,
@@ -520,6 +523,7 @@ export type { SeeBarrageProps, BarrageItem } from './components/see-barrage/type
 export type { SeeCountDownProps, SeeCountDownTimeData } from './components/see-count-down/type'
 export type { SeeCountToProps } from './components/see-count-to/type'
 export type { SeeListProps, SeeListItemScope, SeeListGroupScope } from './components/see-list/type'
+export type { SeeTimelineProps, SeeTimelineEmits, TimelineItem } from './components/see-timeline/type'
 export type {
   SeeVirtualListProps,
   SeeVirtualListItemScope,
