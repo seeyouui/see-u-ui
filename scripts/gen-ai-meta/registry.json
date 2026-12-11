@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T14:59:32.050Z",
-  "total": 107,
-  "withMeta": 107,
+  "generatedAt": "2026-12-11T15:06:37.497Z",
+  "total": 108,
+  "withMeta": 108,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -2886,6 +2886,97 @@
         {
           "title": "折扣券与状态",
           "code": "<see-coupon discountText=\"8.5折\" title=\"会员折扣券\" type=\"warning\" status=\"received\" tag=\"限量\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeCouponCell",
+      "tag": "see-coupon-cell",
+      "title": "优惠券单元格",
+      "titleEn": "CouponCell",
+      "category": "业务组件",
+      "description": "结算页优惠券入口单元格。展示已选优惠或可用数量，点击可打开 CouponList；与 CouponList 的 coupons / chosenId 对齐。",
+      "docUrl": "/components/coupon-cell/",
+      "props": [
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "左侧标题",
+          "default": "'优惠券'"
+        },
+        {
+          "name": "editable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否可点击（显示右侧箭头并触发 onClick）",
+          "default": "true"
+        },
+        {
+          "name": "border",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示下边框",
+          "default": "true"
+        },
+        {
+          "name": "currency",
+          "required": false,
+          "type": "string",
+          "description": "金额货币符号（已选中时展示）",
+          "default": "'¥'"
+        },
+        {
+          "name": "coupons",
+          "required": false,
+          "type": "CouponListItem[]",
+          "description": "可用优惠券列表（与 SeeCouponList 的 coupons 对齐）",
+          "default": "[]"
+        },
+        {
+          "name": "chosenId",
+          "required": false,
+          "type": "string | number",
+          "description": "当前选中优惠券 id（与 SeeCouponList 的 v-model 对齐；空表示未选）",
+          "default": "''"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string",
+          "description": "无可用优惠券时的右侧文案",
+          "default": "'暂无可用'"
+        },
+        {
+          "name": "countText",
+          "required": false,
+          "type": "string",
+          "description": "有可用但未选中时的右侧文案，`{count}` 为数量占位",
+          "default": "'有 {count} 张可用'"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": ["title", "value", "extra"],
+      "examples": [
+        {
+          "title": "未选中",
+          "code": "<see-coupon-cell :coupons=\"coupons\" @on-click=\"openList\" />"
+        },
+        {
+          "title": "已选中",
+          "code": "<see-coupon-cell :coupons=\"coupons\" :chosen-id=\"1\" currency=\"¥\" @on-click=\"openList\" />"
+        },
+        {
+          "title": "暂无可用",
+          "code": "<see-coupon-cell :coupons=\"[]\" :editable=\"false\" />"
         }
       ],
       "related": []

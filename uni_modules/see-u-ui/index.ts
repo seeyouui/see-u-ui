@@ -75,6 +75,7 @@ import { SeeContactCard } from './components/see-contact-card/index'
 import { SeeContactEdit } from './components/see-contact-edit/index'
 import { SeeContactList } from './components/see-contact-list/index'
 import { SeeCouponList } from './components/see-coupon-list/index'
+import { SeeCouponCell } from './components/see-coupon-cell/index'
 import { SeeArea } from './components/see-area/index'
 import { SeeRollingText } from './components/see-rolling-text/index'
 import { SeeBarrage } from './components/see-barrage/index'
@@ -233,6 +234,7 @@ const components: Component[] = [
   SeeContactEdit,
   SeeContactList,
   SeeCouponList,
+  SeeCouponCell,
   SeeArea,
   SeeRollingText,
   SeeBarrage
@@ -402,6 +404,7 @@ export {
   SeeContactEdit,
   SeeContactList,
   SeeCouponList,
+  SeeCouponCell,
   SeeArea,
   SeeRollingText,
   SeeBarrage
@@ -444,6 +447,7 @@ export type { SeeContactCardProps, ContactCardType } from './components/see-cont
 export type { SeeContactEditProps, ContactEditInfo } from './components/see-contact-edit/type'
 export type { SeeContactListProps, ContactListItem } from './components/see-contact-list/type'
 export type { SeeCouponListProps, CouponListItem } from './components/see-coupon-list/type'
+export type { SeeCouponCellProps } from './components/see-coupon-cell/type'
 export type { SeePasswordInputProps } from './components/see-password-input/type'
 export type { SeeAreaProps, AreaList, AreaOption, AreaResult } from './components/see-area/type'
 export { areaListToOptions } from './components/see-area/area-utils'

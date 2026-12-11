@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（107 个）
+## 组件清单（108 个）
 
 ### 基础组件
 
@@ -148,6 +148,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-contact-edit>` — 联系人编辑表单,编辑姓名/电话与默认联系人,支持保存删除与校验,对齐 ContactList / ContactCard 例：`<see-contact-edit v-model="contact" is-show-delete @on-save="onSave" @on-delete="onDelete" />`
 - `<see-contact-list>` — 联系人列表。支持选中、默认标签、编辑与底部新建，适用于订单联系人选择与通讯录管理。 例：`<see-contact-list v-model="chosenId" :list="list" @on-add="onAdd" @on-edit="onEdit" @on-select="onSelect" />`
 - `<see-coupon>` — 优惠券卡片组件，支持满减/折扣两种券面、四种主题色、可用/已领/已用/过期状态与领取按钮 例：`<see-coupon :amount="10" unit="¥" condition="满 100 元可用" title="新人专享券" validDate="2026-12-31 到期" buttonText="立即领取" @on-button-click="onReceive" />`
+- `<see-coupon-cell>` — 结算页优惠券入口单元格。展示已选优惠或可用数量，点击可打开 CouponList；与 CouponList 的 coupons / chosenId 对齐。 例：`<see-coupon-cell :coupons="coupons" @on-click="openList" />`
 - `<see-coupon-list>` — 优惠券列表。可用/不可用分组切换、选中、空状态，内嵌 SeeCoupon 卡片，适用于结算页选券。 例：`<see-coupon-list v-model="chosenId" :coupons="coupons" :disabled-coupons="disabledCoupons" @on-change="onChange" />`
 - `<see-goods-action>` — 用于商品详情页底部的操作栏。左侧放置图标按钮（客服/购物车等），右侧放置主操作按钮（加入购物车/立即购买），支持徽标、安全区与固定底部。 例：`<see-goods-action>`
 - `<see-product-card>` — 商品信息卡片：缩略图、标题、描述、标签、价格/原价与数量，适合订单与商品列表。 例：`<see-product-card title="SeeYouUI 周边 T 恤" desc="纯棉 / 多色可选" thumb="https://www.seeuui.cn/logo.png" :price="89" :origin-price="129" :num="1" :tags="['包邮', '热销']" />`
