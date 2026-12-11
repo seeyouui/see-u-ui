@@ -1665,8 +1665,8 @@
 | --- | --- | --- | --- |
 | rows | `number` | 否 | @default 5 |
 | animate | `boolean` | 否 | @default true |
-| bgColor | `string` | 否 | @default 'var(--see-skeleton-bg, #f0f0f0)' |
-| highlightColor | `string` | 否 | @default 'var(--see-skeleton-highlight, #e0e0e0)' |
+| bgColor | `string` | 否 | @default ''（未设置时使用主题变量 --see-info） |
+| highlightColor | `string` | 否 | @default ''（未设置时使用主题变量 --see-bg-color） |
 
 **Slots**: `default`
 

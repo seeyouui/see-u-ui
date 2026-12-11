@@ -13,13 +13,13 @@ export interface SeeSkeletonGlobalProps {
    */
   animate?: boolean
   /**
-   * 骨架背景色
-   * @default 'var(--see-skeleton-bg, #f0f0f0)'
+   * 骨架背景色，未设置时使用主题变量 --see-info（自动适配暗色模式）
+   * @default ''
    */
   bgColor?: string
   /**
-   * 高亮色
-   * @default 'var(--see-skeleton-highlight, #e0e0e0)'
+   * 动画高亮色，未设置时使用主题变量 --see-bg-color（自动适配暗色模式）
+   * @default ''
    */
   highlightColor?: string
 }
