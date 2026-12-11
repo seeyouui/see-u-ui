@@ -7025,6 +7025,78 @@
           ]
         },
         {
+          "name": "see-sidebar",
+          "description": "垂直侧边导航，用于分类切换。支持徽标/红点、禁用项、选中指示条与自定义宽度/颜色。",
+          "doc-url": "https://www.seeuui.cn/components/sidebar/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "当前选中项（name 或索引）",
+              "default": "0"
+            },
+            {
+              "name": "items",
+              "value": {
+                "kind": "expression",
+                "type": "SidebarItem[]"
+              },
+              "description": "选项列表",
+              "default": "[]"
+            },
+            {
+              "name": "width",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "宽度",
+              "default": "'180rpx'"
+            },
+            {
+              "name": "activeColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "选中色（指示条与文字）",
+              "default": "''"
+            },
+            {
+              "name": "inactiveColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "未选中文字色",
+              "default": "''"
+            },
+            {
+              "name": "bgColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "背景色",
+              "default": "''"
+            },
+            {
+              "name": "showIndicator",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示左侧选中指示条",
+              "default": "true"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-skeleton",
           "description": "骨架屏占位组件，加载时按配置显示头像、标题、多行占位块，支持行数/行宽/形状及闪烁动画，加载完成显示插槽内容。",
           "doc-url": "https://www.seeuui.cn/components/skeleton/",

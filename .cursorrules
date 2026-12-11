@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（87 个）
+## 组件清单（88 个）
 
 ### 基础组件
 - `<see-badge>` — 徽标数组件，用于显示未读消息数量、状态提示等，支持圆点/数字两种形式、主题色、最大值溢出、绝对定位与显隐动画  例：`<see-badge :value="5" type="error"></see-badge>`
@@ -112,6 +112,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-navbar>` — 自定义导航栏，支持标题、左右按钮、返回箭头、搜索模式、毛玻璃、安全区适配与 fixed 固定占位  例：`<template>`
 - `<see-navbar-mini>` — 迷你导航栏，轻量版标题栏，支持返回按钮、自定义高度与背景色,适用于子页面顶部导航  例：`<template>`
 - `<see-pagination>` — 分页器，支持 button/simple/number 三种模式，可显示总数、每页条数选择器,v-model 绑定当前页  例：`<template>`
+- `<see-sidebar>` — 垂直侧边导航，用于分类切换。支持徽标/红点、禁用项、选中指示条与自定义宽度/颜色。  例：`<see-sidebar v-model="active" :items="[`
 - `<see-steps>` — 步骤条，展示流程进度，支持横向/纵向、圆点样式、步骤状态(等待/进行/完成/错误)与点击跳转  例：`<template>`
 - `<see-subsection>` — 分段选择器,在若干互斥选项间单选切换,支持 default/button/pill 三种样式、多种尺寸与自定义选中色  例：`<template>`
 - `<see-tab-pane>` — 标签页面板,作为 see-tabs 的子组件,通过 name 关联标签,支持标题、图标、徽标、红点、禁用与可关闭  例：`<template>`

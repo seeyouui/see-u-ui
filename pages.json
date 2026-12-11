@@ -331,6 +331,12 @@
       }
     },
     {
+      "path": "pages/seeSidebar/index",
+      "style": {
+        "navigationBarTitleText": "Sidebar 侧边导航"
+      }
+    },
+    {
       "path": "pages/seeCountDown/index",
       "style": {
         "navigationBarTitleText": "CountDown 倒计时"

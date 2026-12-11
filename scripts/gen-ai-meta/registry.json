@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T12:11:45.264Z",
-  "total": 87,
-  "withMeta": 87,
+  "generatedAt": "2026-12-11T12:15:38.697Z",
+  "total": 88,
+  "withMeta": 88,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -6300,6 +6300,72 @@
         {
           "title": "多选可搜索",
           "code": "<see-select v-model=\"list\" :options=\"options\" is-multiple is-filterable is-clearable />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeSidebar",
+      "tag": "see-sidebar",
+      "title": "侧边导航",
+      "titleEn": "Sidebar",
+      "category": "导航组件",
+      "description": "垂直侧边导航，用于分类切换。支持徽标/红点、禁用项、选中指示条与自定义宽度/颜色。",
+      "docUrl": "/components/sidebar/",
+      "props": [
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "string | number",
+          "description": "当前选中项（name 或索引） @default 0"
+        },
+        {
+          "name": "items",
+          "required": false,
+          "type": "SidebarItem[]",
+          "description": "选项列表 @default []"
+        },
+        {
+          "name": "width",
+          "required": false,
+          "type": "string",
+          "description": "宽度 @default '180rpx'"
+        },
+        {
+          "name": "activeColor",
+          "required": false,
+          "type": "string",
+          "description": "选中色（指示条与文字） @default ''"
+        },
+        {
+          "name": "inactiveColor",
+          "required": false,
+          "type": "string",
+          "description": "未选中文字色 @default ''"
+        },
+        {
+          "name": "bgColor",
+          "required": false,
+          "type": "string",
+          "description": "背景色 @default ''"
+        },
+        {
+          "name": "showIndicator",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示左侧选中指示条 @default true"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-sidebar v-model=\"active\" :items=\"[\n  { title: '分类一' },\n  { title: '分类二' },\n  { title: '分类三' }\n]\" />"
+        },
+        {
+          "title": "徽标与禁用",
+          "code": "<see-sidebar v-model=\"active\" :items=\"[\n  { title: '热门', badge: 5 },\n  { title: '新品', dot: true },\n  { title: '下架', isDisabled: true }\n]\" />"
         }
       ],
       "related": []
