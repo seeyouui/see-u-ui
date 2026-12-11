@@ -672,7 +672,7 @@ defineExpose({
     transform: translate(-50%, -50%);
     background-color: var(--see-surface-color);
     border-radius: 50%;
-    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.12);
+    box-shadow: var(--see-slider-thumb-shadow, 0 4rpx 12rpx rgba(0, 0, 0, 0.12));
     z-index: 10;
     cursor: grab;
 
@@ -690,7 +690,7 @@ defineExpose({
 
     &.is-dragging {
       cursor: grabbing;
-      box-shadow: 0 6rpx 24rpx rgba(0, 0, 0, 0.2);
+      box-shadow: var(--see-slider-thumb-shadow-active, 0 6rpx 24rpx rgba(0, 0, 0, 0.2));
       transform: translate(-50%, -50%) scale(1.2);
     }
 

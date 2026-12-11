@@ -277,7 +277,7 @@ defineExpose<SeeSwitchInstance>({
     position: absolute;
     left: 4rpx;
     background-color: var(--see-surface-color);
-    box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.15);
+    box-shadow: var(--see-switch-node-shadow, 0 2rpx 4rpx rgba(0, 0, 0, 0.15));
     transition: transform 0.3s ease;
   }
 

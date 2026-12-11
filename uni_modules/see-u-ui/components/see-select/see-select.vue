@@ -860,7 +860,7 @@ defineExpose({
   margin-top: 8rpx;
   background-color: var(--see-bg-color);
   border-radius: var(--select-border-radius);
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.12);
+  box-shadow: var(--see-select-dropdown-shadow, 0 4rpx 16rpx rgba(0, 0, 0, 0.12));
   max-height: var(--select-dropdown-max-height);
   overflow: hidden;
   opacity: 0;
@@ -1017,17 +1017,9 @@ defineExpose({
 
 /* ---------- 暗黑模式适配 ---------- */
 @media (prefers-color-scheme: dark) {
-  .see-select__dropdown {
-    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.3);
-  }
-
   .see-select__search-input {
     background-color: var(--see-bg-color);
   }
-}
-
-.see-theme-dark .see-select__dropdown {
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.3);
 }
 
 .see-theme-dark .see-select__search-input {
