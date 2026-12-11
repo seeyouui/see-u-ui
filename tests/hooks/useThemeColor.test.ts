@@ -1,6 +1,4 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { ref } from 'vue'
-
 // ==================== mock storage ====================
 const storage = new Map<string, string>()
 

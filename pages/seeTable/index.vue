@@ -185,17 +185,6 @@ const emptyList = ref<unknown[]>([])
 const isLoading = ref(false)
 const hasError = ref(false)
 
-const toggleLoading = () => {
-  isLoading.value = true
-  setTimeout(() => {
-    isLoading.value = false
-  }, 2000)
-}
-
-const toggleError = () => {
-  hasError.value = !hasError.value
-}
-
 // ========== 事件演示 ==========
 const lastEvent = ref('')
 

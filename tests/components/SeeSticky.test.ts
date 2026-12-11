@@ -103,7 +103,6 @@ describe('SeeSticky 组件测试', () => {
     })
 
     it('应该在吸顶时触发 onScroll 事件', async () => {
-      const onScroll = vi.fn()
       const wrapper = mount(SeeSticky, {
         props: { offsetTop: 50 }
       })

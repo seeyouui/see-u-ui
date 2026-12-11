@@ -50,6 +50,7 @@ interface SeeIconProps {
 
 const props = withDefaults(defineProps<SeeIconProps>(), {
   name: '',
+  size: '',
   color: '',
   customPrefix: '',
   customFont: '',
@@ -98,7 +99,7 @@ const iconStyle = computed(() => {
   const style: Record<string, string | number> = {}
 
   // 处理大小
-  if (props.size !== undefined && props.size !== null) {
+  if (props.size !== undefined && props.size !== null && props.size !== '') {
     const sizeValue = typeof props.size === 'number' ? `${props.size}px` : props.size
     style.fontSize = sizeValue
     // 图片图标需要设置宽高

@@ -21,7 +21,6 @@
  */
 import { computed, provide, inject } from 'vue'
 import { formKey, radioGroupKey } from '../../utils/shared/form-keys'
-import type { RadioGroupContext, FormContext } from '../see-radio/type'
 
 defineOptions({ name: 'SeeRadioGroup' })
 

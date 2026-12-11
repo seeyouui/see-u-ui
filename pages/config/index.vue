@@ -127,7 +127,7 @@ const { t, locale, setLocale } = useI18n()
 useNavbarI18n('navbar.config')
 
 // 全局骨架屏演示
-const { show, hide, visible: skeletonVisible } = useSkeletonGlobal()
+const { show, hide } = useSkeletonGlobal()
 const skeletonEnabled = ref(false)
 
 const toggleSkeleton = (e: any) => {
