@@ -69,6 +69,7 @@ import { SeeLineProgress } from './components/see-line-progress/index'
 import { SeeCircleProgress } from './components/see-circle-progress/index'
 import { SeeFab } from './components/see-fab/index'
 import { SeeFixedNav } from './components/see-fixed-nav/index'
+import { SeeDrag } from './components/see-drag/index'
 import { SeeSidebar } from './components/see-sidebar/index'
 import { SeeSortButton } from './components/see-sort-button/index'
 import { SeeShareSheet } from './components/see-share-sheet/index'
@@ -252,6 +253,7 @@ const components: Component[] = [
   // 导航补充
   SeeFab,
   SeeFixedNav,
+  SeeDrag,
   SeeSidebar,
   SeeSortButton,
   SeeShareSheet,
@@ -444,6 +446,7 @@ export {
   SeeScratchCard,
   SeeFab,
   SeeFixedNav,
+  SeeDrag,
   SeeSidebar,
   SeeSortButton,
   SeeShareSheet,
@@ -501,6 +504,7 @@ export type { SeeStickyProps, SeeStickyEmits, SeeStickyExpose } from './componen
 export type { SeeDividerProps, DividerContentPosition } from './components/see-divider/type'
 export type { SeeFabProps, FabType, FabSize, FabShape, FabPosition, FabDragAxis, SeeFabDragOffset } from './components/see-fab/type'
 export type { SeeFixedNavProps, SeeFixedNavEmits, FixedNavItem, FixedNavPosition } from './components/see-fixed-nav/type'
+export type { SeeDragProps, SeeDragEmits, DragDirection, DragBoundary, DragOffset } from './components/see-drag/type'
 export type { SeeSidebarProps, SidebarItem } from './components/see-sidebar/type'
 export type { SeeSortButtonProps, SeeSortButtonEmits, SortButtonOrder } from './components/see-sort-button/type'
 export type { SeeShareSheetProps, ShareSheetOption, ShareSheetNativePayload } from './components/see-share-sheet/type'

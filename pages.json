@@ -408,6 +408,13 @@
       }
     },
     {
+      "path": "pages/seeDrag/index",
+      "style": {
+        "navigationBarTitleText": "Drag 拖拽",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeSidebar/index",
       "style": {
         "navigationBarTitleText": "Sidebar 侧边导航"

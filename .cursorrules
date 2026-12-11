@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（130 个）
+## 组件清单（131 个）
 
 ### 基础组件
 - `<see-album>` — 图片宫格相册，支持单图/多图布局、最大展示数与 +N 角标，点击可联动 ImagePreview 全屏预览。  例：`<see-album :urls="urls" />`
@@ -74,6 +74,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-card>` — 卡片容器组件，支持标题、副标题、头部/底部插槽，可配置阴影、圆角、边框，并提供点击事件。  例：`<see-card title="卡片标题" sub-title="副标题">`
 - `<see-cell>` — 列表单元格组件，支持图标、标题、描述、右侧值、箭头，可设必填星号、跳转链接及点击反馈。  例：`<see-cell title="标题" value="内容" />`
 - `<see-divider>` — 水平/垂直分割线，支持虚线、hairline、中间文案与左右对齐；纯线条场景可继续使用 SeeLine  例：`<see-divider content="文本" />`
+- `<see-drag>` — 通用拖拽容器：限制轴向、边界内移动、松手吸边与受控 offset，适合包裹任意内容做可拖动悬浮块。  例：`<see-drag><view class="box">拖我</view></see-drag>`
 - `<see-grid>` — 宫格布局容器，搭配 see-grid-item 使用，可配置列数、间距、边框、正方形及点击反馈，子项支持图标、文字与跳转。  例：`<see-grid :columns="4" :border="true">`
 - `<see-layout>` — 基于 Flex 的 24 列栅格布局容器，搭配 see-layout-item 使用，子项通过 span 占列、offset 偏移或自定义 flex。  例：`<see-layout :gap="20">`
 - `<see-line>` — 水平或垂直分割线，支持实线/虚线、自定义颜色、粗细、长度和外边距。  例：`<see-line color="#e5e5e5" margin="20rpx 0" />`
