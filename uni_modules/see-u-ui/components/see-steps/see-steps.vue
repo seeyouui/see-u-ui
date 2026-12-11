@@ -184,7 +184,7 @@ const handleStepClick = (index: number, step: StepItem) => {
 
   &__icon-text {
     font-size: 24rpx;
-    color: #ffffff;
+    color: var(--see-dark-text, #ffffff);
     font-weight: bold;
   }
 
@@ -244,7 +244,7 @@ const handleStepClick = (index: number, step: StepItem) => {
   }
 
   &__item--process &__icon-number {
-    color: #ffffff;
+    color: var(--see-dark-text, #ffffff);
   }
 
   &__item--process &__dot {

@@ -90,7 +90,7 @@ const getTextStyle = (option: SubsectionOption) => {
   }
   // button 模式下激活项文字颜色
   if (props.type === 'button' && props.modelValue === option.value) {
-    style.color = '#ffffff'
+    style.color = 'var(--see-dark-text, #ffffff)'
   }
   return style
 }
@@ -149,7 +149,7 @@ const handleClick = (option: SubsectionOption) => {
 
   &--default &__item--active {
     .see-subsection__text {
-      color: var(--see-subsection-active-color, #ffffff);
+      color: var(--see-subsection-active-color, var(--see-dark-text, #ffffff));
     }
   }
 
@@ -178,7 +178,7 @@ const handleClick = (option: SubsectionOption) => {
     background: var(--see-subsection-active-bg, var(--see-primary));
 
     .see-subsection__text {
-      color: var(--see-subsection-active-color, #ffffff);
+      color: var(--see-subsection-active-color, var(--see-dark-text, #ffffff));
     }
   }
 
@@ -194,7 +194,7 @@ const handleClick = (option: SubsectionOption) => {
 
   &--pill &__item--active {
     .see-subsection__text {
-      color: var(--see-subsection-active-color, #ffffff);
+      color: var(--see-subsection-active-color, var(--see-dark-text, #ffffff));
     }
   }
 

@@ -448,7 +448,7 @@ defineExpose({
     word-break: break-all;
 
     .see-tooltip__content--dark & {
-      color: #ffffff;
+      color: var(--see-dark-text, #ffffff);
     }
 
     .see-tooltip__content--light & {

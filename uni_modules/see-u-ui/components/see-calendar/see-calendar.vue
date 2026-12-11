@@ -615,7 +615,7 @@ void formContext
       .see-calendar__day-text {
         position: relative;
         z-index: 1;
-        color: #ffffff;
+        color: var(--see-dark-text, #ffffff);
       }
       &::before {
         content: '';
@@ -637,7 +637,7 @@ void formContext
       .see-calendar__day-text {
         position: relative;
         z-index: 1;
-        color: #ffffff;
+        color: var(--see-dark-text, #ffffff);
       }
       &::before {
         content: '';
@@ -693,7 +693,7 @@ void formContext
   &__day--end &__day-bottom,
   &__day--start-end &__day-top,
   &__day--start-end &__day-bottom {
-    color: #ffffff;
+    color: var(--see-dark-text, #ffffff);
     position: relative;
     z-index: 1;
   }
@@ -709,7 +709,7 @@ void formContext
     justify-content: center;
     height: 80rpx;
     font-size: 28rpx;
-    color: #ffffff;
+    color: var(--see-dark-text, #ffffff);
     background-color: var(--see-primary, #3ca7ff);
     border-radius: 40rpx;
     transition: background-color 0.15s ease;

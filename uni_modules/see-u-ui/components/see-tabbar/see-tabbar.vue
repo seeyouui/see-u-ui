@@ -288,7 +288,7 @@ defineExpose<SeeTabbarExpose>({
 
   &__badge-text {
     font-size: 18rpx;
-    color: #ffffff;
+    color: var(--see-dark-text, #ffffff);
     line-height: 1;
   }
 
@@ -318,7 +318,7 @@ defineExpose<SeeTabbarExpose>({
 
   &__center-icon {
     font-size: 48rpx;
-    color: #ffffff;
+    color: var(--see-dark-text, #ffffff);
   }
 
   &__placeholder {

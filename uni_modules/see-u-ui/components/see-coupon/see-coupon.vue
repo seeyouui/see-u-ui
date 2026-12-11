@@ -176,7 +176,7 @@ $error-light: var(--see-error-light, #fff2f2);
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: #fff;
+    color: var(--see-dark-text, #fff);
     text-align: center;
     position: relative;
   }
@@ -191,7 +191,7 @@ $error-light: var(--see-error-light, #fff2f2);
   &__unit {
     font-size: 30rpx;
     font-weight: 600;
-    color: #fff;
+    color: var(--see-dark-text, #fff);
     margin-right: 2rpx;
     margin-top: 10rpx;
     opacity: 0.9;
@@ -200,7 +200,7 @@ $error-light: var(--see-error-light, #fff2f2);
   &__amount {
     font-size: 72rpx;
     font-weight: 800;
-    color: #fff;
+    color: var(--see-dark-text, #fff);
     line-height: 0.9;
     letter-spacing: -2rpx;
   }
@@ -208,7 +208,7 @@ $error-light: var(--see-error-light, #fff2f2);
   &__discount {
     font-size: 56rpx;
     font-weight: 800;
-    color: #fff;
+    color: var(--see-dark-text, #fff);
     line-height: 0.95;
     letter-spacing: -1rpx;
   }
@@ -319,7 +319,7 @@ $error-light: var(--see-error-light, #fff2f2);
     padding: 12rpx 24rpx;
     border-radius: 28rpx;
     font-size: 24rpx;
-    color: #fff;
+    color: var(--see-dark-text, #fff);
     line-height: 1.2;
     white-space: nowrap;
     transition: opacity 0.2s ease;
@@ -350,7 +350,7 @@ $error-light: var(--see-error-light, #fff2f2);
     right: 0;
     padding: 4rpx 12rpx;
     font-size: 20rpx;
-    color: #fff;
+    color: var(--see-dark-text, #fff);
     background: rgba(0, 0, 0, 0.55);
     border-radius: 0 16rpx 0 12rpx;
     z-index: 1;
