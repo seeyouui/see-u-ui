@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T21:33:33.411Z",
-  "total": 129,
-  "withMeta": 129,
+  "generatedAt": "2026-12-11T21:42:36.844Z",
+  "total": 130,
+  "withMeta": 130,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -4255,6 +4255,139 @@
         {
           "title": "左下角",
           "code": "<see-fab position=\"left-bottom\" icon=\"☎\" type=\"info\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeFixedNav",
+      "tag": "see-fixed-nav",
+      "title": "悬浮导航",
+      "titleEn": "FixedNav",
+      "category": "导航组件",
+      "description": "贴边悬浮导航：展开收起导航项列表，支持左右贴边、遮罩、自定义按钮/列表插槽，适合商品详情快捷入口与运营悬浮菜单。",
+      "docUrl": "/components/fixed-nav/",
+      "props": [
+        {
+          "name": "show",
+          "required": false,
+          "type": "boolean",
+          "description": "是否展开（v-model:show）",
+          "default": "false"
+        },
+        {
+          "name": "list",
+          "required": false,
+          "type": "FixedNavItem[]",
+          "description": "导航项列表",
+          "default": "[]"
+        },
+        {
+          "name": "position",
+          "required": false,
+          "type": "'left' | 'right'",
+          "description": "贴边方向",
+          "default": "'right'"
+        },
+        {
+          "name": "offsetTop",
+          "required": false,
+          "type": "number | string",
+          "description": "距顶部距离（支持 px 数字或 CSS 长度）；与 offsetBottom 互斥优先 top",
+          "default": "'auto'"
+        },
+        {
+          "name": "offsetBottom",
+          "required": false,
+          "type": "number | string",
+          "description": "距底部距离",
+          "default": "'40%'"
+        },
+        {
+          "name": "activeText",
+          "required": false,
+          "type": "string",
+          "description": "展开态按钮文案",
+          "default": "'收起导航'"
+        },
+        {
+          "name": "inactiveText",
+          "required": false,
+          "type": "string",
+          "description": "收起态按钮文案",
+          "default": "'快速导航'"
+        },
+        {
+          "name": "isOverlay",
+          "required": false,
+          "type": "boolean",
+          "description": "展开时是否显示遮罩",
+          "default": "true"
+        },
+        {
+          "name": "isCloseOnClickOverlay",
+          "required": false,
+          "type": "boolean",
+          "description": "点击遮罩是否收起",
+          "default": "true"
+        },
+        {
+          "name": "isCloseOnSelect",
+          "required": false,
+          "type": "boolean",
+          "description": "选中后是否自动收起",
+          "default": "true"
+        },
+        {
+          "name": "bgColor",
+          "required": false,
+          "type": "string",
+          "description": "导航条背景色",
+          "default": "'var(--see-bg-color-secondary, #fff)'"
+        },
+        {
+          "name": "activeColor",
+          "required": false,
+          "type": "string",
+          "description": "展开按钮/选中强调色",
+          "default": "'var(--see-primary, #3c9cff)'"
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": "string",
+          "description": "文字颜色",
+          "default": "'var(--see-main-color, #303133)'"
+        },
+        {
+          "name": "zIndex",
+          "required": false,
+          "type": "number",
+          "description": "层级",
+          "default": "1100"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签（整组）",
+          "default": "'悬浮导航'"
+        }
+      ],
+      "emits": [],
+      "slots": ["list", "item", "btn"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-fixed-nav v-model:show=\"show\" :list=\"list\" @on-select=\"onSelect\" />"
+        },
+        {
+          "title": "左侧贴边",
+          "code": "<see-fixed-nav v-model:show=\"show\" position=\"left\" :list=\"list\" />"
+        },
+        {
+          "title": "无遮罩",
+          "code": "<see-fixed-nav v-model:show=\"show\" :list=\"list\" :is-overlay=\"false\" />"
         }
       ],
       "related": []

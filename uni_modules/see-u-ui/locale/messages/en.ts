@@ -86,6 +86,7 @@ import avatarGroup from './avatarGroup'
 import lineProgress from './lineProgress'
 import circleProgress from './circleProgress'
 import fab from './fab'
+import fixedNav from './fixedNav'
 import sidebar from './sidebar'
 import shareSheet from './shareSheet'
 import imagePreview from './imagePreview'
@@ -216,6 +217,7 @@ const en = {
   ...lineProgress.en,
   ...circleProgress.en,
   ...fab.en,
+  ...fixedNav.en,
   ...sidebar.en,
   ...shareSheet.en,
   ...imagePreview.en,

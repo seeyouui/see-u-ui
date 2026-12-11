@@ -157,6 +157,7 @@ const list = [
       { en: 'Tabbar', zh: '底部导航栏', url: '/pages/seeTabbar/index' },
       { en: 'BackTop', zh: '返回顶部', url: '/pages/seeBackTop/index' },
       { en: 'Fab', zh: '悬浮按钮', url: '/pages/seeFab/index' },
+      { en: 'FixedNav', zh: '悬浮导航', url: '/pages/seeFixedNav/index' },
       { en: 'Sidebar', zh: '侧边导航', url: '/pages/seeSidebar/index' },
       { en: 'SortButton', zh: '排序按钮', url: '/pages/seeSortButton/index' },
       { en: 'Tour', zh: '漫游式引导', url: '/pages/seeTour/index' },

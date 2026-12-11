@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 129 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 130 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -3698,6 +3698,45 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 ```
 ```html
 <see-fab position="left-bottom" icon="☎" type="info" />
+```
+
+### FixedNav 悬浮导航 `<see-fixed-nav>`
+
+贴边悬浮导航：展开收起导航项列表，支持左右贴边、遮罩、自定义按钮/列表插槽，适合商品详情快捷入口与运营悬浮菜单。
+文档: https://www.seeuui.cn/components/fixed-nav/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| show | `boolean` | 否 | false | 是否展开（v-model:show） |
+| list | `FixedNavItem[]` | 否 | [] | 导航项列表 |
+| position | `'left' \| 'right'` | 否 | 'right' | 贴边方向 |
+| offsetTop | `number \| string` | 否 | 'auto' | 距顶部距离（支持 px 数字或 CSS 长度）；与 offsetBottom 互斥优先 top |
+| offsetBottom | `number \| string` | 否 | '40%' | 距底部距离 |
+| activeText | `string` | 否 | '收起导航' | 展开态按钮文案 |
+| inactiveText | `string` | 否 | '快速导航' | 收起态按钮文案 |
+| isOverlay | `boolean` | 否 | true | 展开时是否显示遮罩 |
+| isCloseOnClickOverlay | `boolean` | 否 | true | 点击遮罩是否收起 |
+| isCloseOnSelect | `boolean` | 否 | true | 选中后是否自动收起 |
+| bgColor | `string` | 否 | 'var(--see-bg-color-secondary, #fff)' | 导航条背景色 |
+| activeColor | `string` | 否 | 'var(--see-primary, #3c9cff)' | 展开按钮/选中强调色 |
+| color | `string` | 否 | 'var(--see-main-color, #303133)' | 文字颜色 |
+| zIndex | `number` | 否 | 1100 | 层级 |
+| ariaLabel | `string` | 否 | '悬浮导航' | 无障碍标签（整组） |
+
+**Slots**: `list`, `item`, `btn`
+
+**示例**
+
+```html
+<see-fixed-nav v-model:show="show" :list="list" @on-select="onSelect" />
+```
+```html
+<see-fixed-nav v-model:show="show" position="left" :list="list" />
+```
+```html
+<see-fixed-nav v-model:show="show" :list="list" :is-overlay="false" />
 ```
 
 ### IndexList 索引列表 `<see-index-list>`
