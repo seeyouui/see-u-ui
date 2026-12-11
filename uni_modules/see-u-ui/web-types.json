@@ -7061,6 +7061,72 @@
           "slots": []
         },
         {
+          "name": "see-space",
+          "description": "设置元素之间的间距。支持水平/垂直方向、预设或自定义间距、对齐、换行与子项拉伸，适合按钮组、标签组等场景。",
+          "doc-url": "https://www.seeuui.cn/components/space/",
+          "attributes": [
+            {
+              "name": "direction",
+              "value": {
+                "kind": "expression",
+                "type": "'horizontal' | 'vertical'"
+              },
+              "description": "间距方向",
+              "default": "'horizontal'"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "'small' | 'middle' | 'large' | string | number"
+              },
+              "description": "间距大小：预设 small / middle / large，或自定义 CSS 长度 / 数字（按 rpx）",
+              "default": "'middle'"
+            },
+            {
+              "name": "align",
+              "value": {
+                "kind": "expression",
+                "type": "'start' | 'end' | 'center' | 'baseline' | 'stretch'"
+              },
+              "description": "交叉轴对齐",
+              "default": "'center'"
+            },
+            {
+              "name": "wrap",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否自动换行（仅 horizontal）",
+              "default": "false"
+            },
+            {
+              "name": "fill",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否让子项在主轴上拉伸填满（设置 flex: 1）",
+              "default": "false"
+            },
+            {
+              "name": "customClass",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义根节点 class"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-steps",
           "description": "步骤条，展示流程进度，支持横向/纵向、圆点样式、步骤状态(等待/进行/完成/错误)与点击跳转",
           "doc-url": "https://www.seeuui.cn/components/steps/",

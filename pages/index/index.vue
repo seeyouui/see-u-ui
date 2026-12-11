@@ -93,7 +93,8 @@ const list = [
       { en: 'Skeleton', zh: '骨架屏', url: '/pages/seeSkeleton/index' },
       { en: 'Sticky', zh: '吸顶', url: '/pages/seeSticky/index' },
       { en: 'Waterfall', zh: '瀑布流', url: '/pages/seeWaterfall/index' },
-      { en: 'Box', zh: '盒子', url: '/pages/seeBox/index' }
+      { en: 'Box', zh: '盒子', url: '/pages/seeBox/index' },
+      { en: 'Space', zh: '间距', url: '/pages/seeSpace/index' }
     ]
   },
   {

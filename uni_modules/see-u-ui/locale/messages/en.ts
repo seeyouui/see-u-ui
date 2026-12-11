@@ -66,6 +66,7 @@ import skeleton from './skeleton'
 import sticky from './sticky'
 import waterfall from './waterfall'
 import box from './box'
+import space from './space'
 import lineProgress from './lineProgress'
 import countTo from './countTo'
 import list from './list'
@@ -151,6 +152,7 @@ const en = {
   ...sticky.en,
   ...waterfall.en,
   ...box.en,
+  ...space.en,
   ...lineProgress.en,
   ...countTo.en,
   ...list.en,

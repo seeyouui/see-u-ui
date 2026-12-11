@@ -66,6 +66,7 @@ import skeleton from './skeleton'
 import sticky from './sticky'
 import waterfall from './waterfall'
 import box from './box'
+import space from './space'
 import lineProgress from './lineProgress'
 import countTo from './countTo'
 import list from './list'
@@ -151,6 +152,7 @@ const zhCN = {
   ...sticky['zh-CN'],
   ...waterfall['zh-CN'],
   ...box['zh-CN'],
+  ...space['zh-CN'],
   ...lineProgress['zh-CN'],
   ...countTo['zh-CN'],
   ...list['zh-CN'],
