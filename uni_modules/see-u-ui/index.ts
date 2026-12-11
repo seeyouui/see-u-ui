@@ -491,6 +491,7 @@ export type { SeeLineProgressProps, SeeLineProgressStatus } from './components/s
 export type { SeeCircleProgressProps, SeeCircleProgressStatus, SeeCircleProgressStartPosition } from './components/see-circle-progress/type'
 export type { SeeSpaceProps, SpaceSize, SpaceDirection, SpaceAlign } from './components/see-space/type'
 export type { SeeSafeAreaProps, SeeSafeAreaEmits, SafeAreaPosition } from './components/see-safe-area/type'
+export type { SeeStickyProps, SeeStickyEmits, SeeStickyExpose } from './components/see-sticky/type'
 export type { SeeDividerProps, DividerContentPosition } from './components/see-divider/type'
 export type { SeeFabProps, FabType, FabSize, FabShape, FabPosition, FabDragAxis, SeeFabDragOffset } from './components/see-fab/type'
 export type { SeeSidebarProps, SidebarItem } from './components/see-sidebar/type'

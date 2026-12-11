@@ -11516,7 +11516,7 @@
         },
         {
           "name": "see-sticky",
-          "description": "吸顶组件，滚动时将内容固定在距顶部指定位置，常用于导航栏、标题栏，支持自定义偏移、层级并可开关。",
+          "description": "吸顶组件：页面或 scroll-view 滚动时固定内容；支持 offsetTop、container 边界限制，以及 scrollTop / check() 与小程序 scroll-view 联动。",
           "doc-url": "https://www.seeuui.cn/components/sticky/",
           "attributes": [
             {
@@ -11552,7 +11552,15 @@
                 "kind": "expression",
                 "type": "string"
               },
-              "description": "容器选择器（指定容器边界）"
+              "description": "容器选择器（页面内节点）。吸顶内容不会滚出该容器底部，适合卡片/分区内吸顶。 注意：选择器需能被页面级 SelectorQuery 命中（勿加组件作用域限制）。"
+            },
+            {
+              "name": "scrollTop",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "受控滚动位置（px）。在 scroll-view 内使用时，把 @scroll 的 scrollTop 传进来，或调用 check()。 小程序/App 页面滚动仍自动走 onPageScroll；scroll-view 不会触发页面滚动，必须联动本属性或 check()。"
             }
           ],
           "events": [],
