@@ -11682,7 +11682,7 @@
         },
         {
           "name": "see-tour",
-          "description": "分步高亮引导，帮助用户了解页面功能。支持步骤列表、遮罩镂空、提示面板与上一步/下一步/跳过/完成。",
+          "description": "分步高亮引导，帮助用户了解页面功能。支持步骤列表、遮罩镂空、提示面板、滚动入视、缺失元素策略与自定义高亮插槽。",
           "doc-url": "https://www.seeuui.cn/components/tour/",
           "attributes": [
             {
@@ -11812,10 +11812,40 @@
                 "type": "string"
               },
               "description": "自定义 class"
+            },
+            {
+              "name": "isScrollIntoView",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "目标不在视口内时是否自动滚动到可见区域",
+              "default": "true"
+            },
+            {
+              "name": "scrollDuration",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "滚动动画时长（ms），传给 uni.pageScrollTo",
+              "default": "280"
+            },
+            {
+              "name": "missingStrategy",
+              "value": {
+                "kind": "expression",
+                "type": "'center' | 'skip' | 'finish' | 'wait'"
+              },
+              "description": "找不到目标元素时的策略： - center：面板居中，无高亮（默认） - skip：自动跳到下一步 - finish：结束引导 - wait：停留当前步，仅展示文案、无高亮",
+              "default": "'center'"
             }
           ],
           "events": [],
           "slots": [
+            {
+              "name": "highlight"
+            },
             {
               "name": "content"
             }

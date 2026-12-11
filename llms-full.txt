@@ -3537,7 +3537,7 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 
 ### Tour 漫游式引导 `<see-tour>`
 
-分步高亮引导，帮助用户了解页面功能。支持步骤列表、遮罩镂空、提示面板与上一步/下一步/跳过/完成。
+分步高亮引导，帮助用户了解页面功能。支持步骤列表、遮罩镂空、提示面板、滚动入视、缺失元素策略与自定义高亮插槽。
 文档: https://www.seeuui.cn/components/tour/
 
 **Props**
@@ -3560,8 +3560,11 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 | isShowButtons | `boolean` | 否 | - | 是否显示操作按钮 |
 | zIndex | `number` | 否 | - | 层级 |
 | customClass | `string` | 否 | - | 自定义 class |
+| isScrollIntoView | `boolean` | 否 | true | 目标不在视口内时是否自动滚动到可见区域 |
+| scrollDuration | `number` | 否 | 280 | 滚动动画时长（ms），传给 uni.pageScrollTo |
+| missingStrategy | `'center' \| 'skip' \| 'finish' \| 'wait'` | 否 | 'center' | 找不到目标元素时的策略： - center：面板居中，无高亮（默认） - skip：自动跳到下一步 - finish：结束引导 - wait：停留当前步，仅展示文案、无高亮 |
 
-**Slots**: `content`
+**Slots**: `highlight`, `content`
 
 **示例**
 
@@ -3570,6 +3573,12 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 ```
 ```html
 <see-tour v-model="show" :steps="steps" :is-click-mask-next="true" />
+```
+```html
+<see-tour v-model="show" :steps="steps" missing-strategy="skip" />
+```
+```html
+<see-tour v-model="show" :steps="steps"><template #highlight="{ rect }"><view v-if="rect" class="my-hl" /></template></see-tour>
 ```
 
 ### Tree 树形组件 `<see-tree>`

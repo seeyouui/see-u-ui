@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T17:01:04.180Z",
+  "generatedAt": "2026-12-11T17:11:06.331Z",
   "total": 111,
   "withMeta": 111,
   "components": [
@@ -10710,7 +10710,7 @@
       "title": "漫游式引导",
       "titleEn": "Tour",
       "category": "导航组件",
-      "description": "分步高亮引导，帮助用户了解页面功能。支持步骤列表、遮罩镂空、提示面板与上一步/下一步/跳过/完成。",
+      "description": "分步高亮引导，帮助用户了解页面功能。支持步骤列表、遮罩镂空、提示面板、滚动入视、缺失元素策略与自定义高亮插槽。",
       "docUrl": "/components/tour/",
       "props": [
         {
@@ -10808,10 +10808,31 @@
           "required": false,
           "type": "string",
           "description": "自定义 class"
+        },
+        {
+          "name": "isScrollIntoView",
+          "required": false,
+          "type": "boolean",
+          "description": "目标不在视口内时是否自动滚动到可见区域",
+          "default": "true"
+        },
+        {
+          "name": "scrollDuration",
+          "required": false,
+          "type": "number",
+          "description": "滚动动画时长（ms），传给 uni.pageScrollTo",
+          "default": "280"
+        },
+        {
+          "name": "missingStrategy",
+          "required": false,
+          "type": "'center' | 'skip' | 'finish' | 'wait'",
+          "description": "找不到目标元素时的策略： - center：面板居中，无高亮（默认） - skip：自动跳到下一步 - finish：结束引导 - wait：停留当前步，仅展示文案、无高亮",
+          "default": "'center'"
         }
       ],
       "emits": [],
-      "slots": ["content"],
+      "slots": ["highlight", "content"],
       "examples": [
         {
           "title": "基本使用",
@@ -10820,6 +10841,14 @@
         {
           "title": "点击遮罩下一步",
           "code": "<see-tour v-model=\"show\" :steps=\"steps\" :is-click-mask-next=\"true\" />"
+        },
+        {
+          "title": "目标缺失时跳过",
+          "code": "<see-tour v-model=\"show\" :steps=\"steps\" missing-strategy=\"skip\" />"
+        },
+        {
+          "title": "自定义高亮",
+          "code": "<see-tour v-model=\"show\" :steps=\"steps\"><template #highlight=\"{ rect }\"><view v-if=\"rect\" class=\"my-hl\" /></template></see-tour>"
         }
       ],
       "related": []

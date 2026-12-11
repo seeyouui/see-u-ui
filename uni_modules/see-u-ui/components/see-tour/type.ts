@@ -3,6 +3,9 @@
  */
 export type TourPlacement = 'auto' | 'top' | 'bottom' | 'left' | 'right'
 
+/** 目标元素找不到时的策略 */
+export type TourMissingStrategy = 'center' | 'skip' | 'finish' | 'wait'
+
 export interface TourStep {
   /** 高亮目标选择器，如 #step1 或 .foo */
   element?: string
@@ -14,6 +17,10 @@ export interface TourStep {
   offset?: number
   /** 提示位置 */
   placement?: TourPlacement
+  /** 覆盖全局缺失策略 */
+  missingStrategy?: TourMissingStrategy
+  /** 覆盖是否滚动到可见区域 */
+  isScrollIntoView?: boolean
 }
 
 export interface SeeTourProps {
@@ -49,6 +56,25 @@ export interface SeeTourProps {
   zIndex?: number
   /** 自定义 class */
   customClass?: string
+  /**
+   * 目标不在视口内时是否自动滚动到可见区域
+   * @default true
+   */
+  isScrollIntoView?: boolean
+  /**
+   * 滚动动画时长（ms），传给 uni.pageScrollTo
+   * @default 280
+   */
+  scrollDuration?: number
+  /**
+   * 找不到目标元素时的策略：
+   * - center：面板居中，无高亮（默认）
+   * - skip：自动跳到下一步
+   * - finish：结束引导
+   * - wait：停留当前步，仅展示文案、无高亮
+   * @default 'center'
+   */
+  missingStrategy?: TourMissingStrategy
 }
 
 export type SeeTourEmits = {
@@ -59,6 +85,8 @@ export type SeeTourEmits = {
   onNext: [payload: { current: number; total: number }]
   onFinish: [payload: { current: number; total: number }]
   onSkip: [payload: { current: number; total: number }]
+  /** 目标元素未找到 */
+  onMissing: [payload: { current: number; element?: string; strategy: TourMissingStrategy }]
 }
 
 export type SeeTourExpose = {
@@ -66,4 +94,6 @@ export type SeeTourExpose = {
   prev: () => void
   finish: () => void
   skip: () => void
+  /** 重新测量当前目标（滚动/布局变化后可调用） */
+  refresh: () => void
 }
