@@ -440,4 +440,85 @@ describe('SeeCalendar', () => {
     expect(wrapper.find('.see-calendar__day--end').exists()).toBe(true)
     expect(wrapper.findAll('.see-calendar__day--middle').length).toBeGreaterThan(0)
   })
+
+  // ============================================================
+  // 范围 UX：起止标签 / rangePrompt
+  // ============================================================
+
+  it('范围：起止日期显示默认开始/结束底部文案', async () => {
+    const wrapper = mount(SeeCalendar, {
+      props: {
+        mode: 'range',
+        defaultDate: ANCHOR,
+        monthsCount: 1,
+        modelValue: [buildDate(2026, 6, 10), buildDate(2026, 6, 15)]
+      }
+    })
+    await nextTick()
+    const start = wrapper.find('.see-calendar__day--start')
+    const end = wrapper.find('.see-calendar__day--end')
+    expect(start.exists()).toBe(true)
+    expect(end.exists()).toBe(true)
+    expect(start.text()).toContain('Start')
+    expect(end.text()).toContain('End')
+  })
+
+  it('范围：自定义 startText / endText', async () => {
+    const wrapper = mount(SeeCalendar, {
+      props: {
+        mode: 'range',
+        defaultDate: ANCHOR,
+        monthsCount: 1,
+        startText: '入住',
+        endText: '离店',
+        modelValue: [buildDate(2026, 6, 10), buildDate(2026, 6, 12)]
+      }
+    })
+    await nextTick()
+    expect(wrapper.find('.see-calendar__day--start').text()).toContain('入住')
+    expect(wrapper.find('.see-calendar__day--end').text()).toContain('离店')
+  })
+
+  it('范围：formatter bottomInfo 优先于起止文案', async () => {
+    const wrapper = mount(SeeCalendar, {
+      props: {
+        mode: 'range',
+        defaultDate: ANCHOR,
+        monthsCount: 1,
+        modelValue: [buildDate(2026, 6, 10), buildDate(2026, 6, 12)],
+        formatter: (day) => {
+          if (day.date && day.date.getDate() === 10) {
+            return { ...day, bottomInfo: '自定义' }
+          }
+          return day
+        }
+      }
+    })
+    await nextTick()
+    expect(wrapper.find('.see-calendar__day--start').text()).toContain('自定义')
+    expect(wrapper.find('.see-calendar__day--start').text()).not.toContain('Start')
+  })
+
+  it('范围：超出 maxRange 触发 onOverRange 并调用 showToast', async () => {
+    const showToast = vi.fn()
+    // @ts-expect-error test stub
+    globalThis.uni = { ...(globalThis.uni || {}), showToast }
+    const wrapper = mount(SeeCalendar, {
+      props: {
+        mode: 'range',
+        defaultDate: ANCHOR,
+        monthsCount: 1,
+        maxRange: 3,
+        isShowConfirm: false,
+        isShowRangePrompt: true
+      }
+    })
+    const days = wrapper.findAll('.see-calendar__day:not(.see-calendar__day--disabled):not(.see-calendar__day--placeholder)')
+    await days[0].trigger('tap')
+    await days[5].trigger('tap')
+    expect(wrapper.emitted('onOverRange')).toBeTruthy()
+    expect(showToast).toHaveBeenCalled()
+    const arg = showToast.mock.calls[0][0]
+    expect(String(arg.title)).toContain('3')
+  })
 })
