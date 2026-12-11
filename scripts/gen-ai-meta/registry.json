@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T15:06:37.497Z",
+  "generatedAt": "2026-12-11T15:12:52.332Z",
   "total": 108,
   "withMeta": 108,
   "components": [
@@ -1223,6 +1223,30 @@
           "required": false,
           "type": "number",
           "description": ""
+        },
+        {
+          "name": "startText",
+          "required": false,
+          "type": "string",
+          "description": "范围起点底部文案"
+        },
+        {
+          "name": "endText",
+          "required": false,
+          "type": "string",
+          "description": "范围终点底部文案"
+        },
+        {
+          "name": "isShowRangePrompt",
+          "required": false,
+          "type": "boolean",
+          "description": "超出 maxRange 时是否弹出提示"
+        },
+        {
+          "name": "rangePrompt",
+          "required": false,
+          "type": "string",
+          "description": "超出 maxRange 提示文案，{maxRange} 为占位"
         }
       ],
       "emits": [

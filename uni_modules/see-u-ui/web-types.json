@@ -1374,6 +1374,38 @@
                 "kind": "expression",
                 "type": "number"
               }
+            },
+            {
+              "name": "startText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "范围起点底部文案"
+            },
+            {
+              "name": "endText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "范围终点底部文案"
+            },
+            {
+              "name": "isShowRangePrompt",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "超出 maxRange 时是否弹出提示"
+            },
+            {
+              "name": "rangePrompt",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "超出 maxRange 提示文案，{maxRange} 为占位"
             }
           ],
           "events": [

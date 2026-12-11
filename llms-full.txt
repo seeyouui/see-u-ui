@@ -363,6 +363,10 @@
 | confirmDisabledText | `string` | 否 | - |  |
 | isShowConfirm | `boolean` | 否 | - |  |
 | monthsCount | `number` | 否 | - |  |
+| startText | `string` | 否 | - | 范围起点底部文案 |
+| endText | `string` | 否 | - | 范围终点底部文案 |
+| isShowRangePrompt | `boolean` | 否 | - | 超出 maxRange 时是否弹出提示 |
+| rangePrompt | `string` | 否 | - | 超出 maxRange 提示文案，{maxRange} 为占位 |
 
 **Events**
 

@@ -32,7 +32,7 @@
             <template v-if="day.type !== 'placeholder'">
               <text v-if="day.topInfo" class="see-calendar__day-top">{{ day.topInfo }}</text>
               <text class="see-calendar__day-text">{{ day.text }}</text>
-              <text v-if="day.bottomInfo" class="see-calendar__day-bottom">{{ day.bottomInfo }}</text>
+              <text v-if="displayBottomInfo(day)" class="see-calendar__day-bottom">{{ displayBottomInfo(day) }}</text>
             </template>
           </view>
         </view>
@@ -65,6 +65,10 @@
  * @property {Number}                          firstDayOfWeek    一周起始日（0=日，1=一，...，6=六）
  * @property {Function}                        formatter         自定义日期格子
  * @property {Number}                          maxRange          范围模式最大可选天数
+ * @property {String}                          startText         范围起点底部文案
+ * @property {String}                          endText           范围终点底部文案
+ * @property {Boolean}                         isShowRangePrompt 超出 maxRange 时是否 toast 提示
+ * @property {String}                          rangePrompt       超出 maxRange 提示文案
  * @property {Boolean}                         allowSameDay      范围模式允许起止同一天
  * @property {Number | String}                 rowHeight         日期行高（rpx）
  * @property {Boolean}                         isShowMark        是否显示月份水印（默认 true）
@@ -132,6 +136,14 @@ const props = withDefaults(
     confirmDisabledText?: string
     isShowConfirm?: boolean
     monthsCount?: number
+    /** 范围起点底部文案 */
+    startText?: string
+    /** 范围终点底部文案 */
+    endText?: string
+    /** 超出 maxRange 时是否弹出提示 */
+    isShowRangePrompt?: boolean
+    /** 超出 maxRange 提示文案，{maxRange} 为占位 */
+    rangePrompt?: string
   }>(),
   {
     modelValue: '',
@@ -154,7 +166,11 @@ const props = withDefaults(
     confirmText: '',
     confirmDisabledText: '',
     isShowConfirm: true,
-    monthsCount: 6
+    monthsCount: 6,
+    startText: '',
+    endText: '',
+    isShowRangePrompt: true,
+    rangePrompt: ''
   }
 )
 
@@ -375,6 +391,33 @@ function getDateSelectionState(date: Date): string {
   return ''
 }
 
+const resolvedStartText = computed(() => props.startText || t('calendar.start'))
+const resolvedEndText = computed(() => props.endText || t('calendar.end'))
+const resolvedRangePrompt = computed(() => {
+  const tpl = props.rangePrompt || t('calendar.rangePrompt')
+  return tpl.replace('{maxRange}', String(props.maxRange))
+})
+
+/** 范围起止底部标签：formatter 已设 bottomInfo 时不覆盖 */
+function displayBottomInfo(day: CalendarDay): string {
+  if (day.bottomInfo) return day.bottomInfo
+  if (props.mode !== 'range' || !day.date) return ''
+  const state = getDateSelectionState(day.date)
+  if (state === 'start') return resolvedStartText.value
+  if (state === 'end') return resolvedEndText.value
+  if (state === 'start-end') return resolvedStartText.value + '/' + resolvedEndText.value
+  return ''
+}
+
+function showRangePromptToast() {
+  if (!props.isShowRangePrompt || props.maxRange <= 0) return
+  try {
+    uni.showToast({ title: resolvedRangePrompt.value, icon: 'none' })
+  } catch {
+    // ignore in non-uni env
+  }
+}
+
 /** ---------- 行高样式 ---------- */
 const dayStyle = computed(() => {
   const h = typeof props.rowHeight === 'number' ? `${props.rowHeight}rpx` : String(props.rowHeight)
@@ -454,6 +497,7 @@ function handleRangeSelect(date: Date) {
   // maxRange 校验
   if (props.maxRange > 0 && diffDays(s, e) > props.maxRange) {
     emit('onOverRange')
+    showRangePromptToast()
     // 不完成选择：当前日期作为新起点
     innerValue.value = [date]
     emit('onSelect', [date])

@@ -55,6 +55,26 @@ export interface SeeCalendarProps {
   maxRange?: number
   /** 范围模式允许起止为同一天 */
   allowSameDay?: boolean
+  /**
+   * 范围起点底部文案
+   * @default ''
+   */
+  startText?: string
+  /**
+   * 范围终点底部文案
+   * @default ''
+   */
+  endText?: string
+  /**
+   * 超出 maxRange 时是否弹出提示
+   * @default true
+   */
+  isShowRangePrompt?: boolean
+  /**
+   * 超出 maxRange 提示文案，{maxRange} 为占位
+   * @default ''
+   */
+  rangePrompt?: string
   /** 日期行高（rpx） */
   rowHeight?: number | string
   /** 是否显示月份水印 */
