@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
-import { ref, defineComponent, h } from 'vue'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+import { ref, defineComponent, h, effectScope } from 'vue'
 import { mount, enableAutoUnmount } from '@vue/test-utils'
 import { useLockScroll, resetLockScroll } from '../../uni_modules/see-u-ui/utils/hooks/useLockScroll'
 
@@ -90,5 +90,28 @@ describe('useLockScroll', () => {
     const b = ref(true)
     mountWithLock(b)
     expect(document.body.style.position).toBe('fixed')
+  })
+
+  describe('非 H5 环境（无 document）', () => {
+    afterEach(() => {
+      vi.unstubAllGlobals()
+    })
+
+    it('resetLockScroll 不应抛错', () => {
+      vi.stubGlobal('document', undefined)
+      expect(() => resetLockScroll()).not.toThrow()
+    })
+
+    it('lock / unlock 不应访问 DOM，且状态正常切换', () => {
+      vi.stubGlobal('document', undefined)
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      const scope = effectScope()
+      const api = scope.run(() => useLockScroll(ref(true)))!
+      expect(api.locked.value).toBe(true)
+      expect(() => api.unlock()).not.toThrow()
+      expect(api.locked.value).toBe(false)
+      scope.stop()
+      warn.mockRestore()
+    })
   })
 })

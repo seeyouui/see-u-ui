@@ -10,11 +10,23 @@ let savedScrollTop = 0
 let isBodyLocked = false
 
 /**
+ * 是否存在可操作的 DOM（仅 H5）
+ * 小程序 / App 逻辑层没有 document，直接访问会抛出 ReferenceError；
+ * 这些平台由 page-meta / 遮罩层 catchtouchmove 等方式阻止滚动穿透，这里只维护计数。
+ */
+const hasDOM = () => typeof document !== 'undefined' && !!document.body
+
+/**
  * 锁定背景滚动（H5）
  * @description 记录当前滚动位置并禁止 body 滚动
  */
 function lockBody() {
   if (isBodyLocked) {
+    lockCount++
+    return
+  }
+  if (!hasDOM()) {
+    isBodyLocked = true
     lockCount++
     return
   }
@@ -35,13 +47,14 @@ function unlockBody() {
   lockCount--
   if (lockCount <= 0) {
     lockCount = 0
+    isBodyLocked = false
+    if (!hasDOM()) return
     document.body.style.overflow = ''
     document.body.style.position = ''
     document.body.style.top = ''
     document.body.style.width = ''
     document.documentElement.scrollTop = savedScrollTop
     document.body.scrollTop = savedScrollTop
-    isBodyLocked = false
   }
 }
 
@@ -101,6 +114,7 @@ export function useLockScroll(isLocked: Ref<boolean>) {
 export function resetLockScroll() {
   lockCount = 0
   isBodyLocked = false
+  if (!hasDOM()) return
   document.body.style.overflow = ''
   document.body.style.position = ''
   document.body.style.top = ''

@@ -487,8 +487,11 @@ function getTouchPoint(e: any): { x: number; y: number } | null {
 
   // pageX/pageY 兜底
   if (e.pageX !== undefined) {
-    const x = e.pageX - canvasRect.left - (window?.pageXOffset || 0)
-    const y = e.pageY - canvasRect.top - (window?.pageYOffset || 0)
+    // 小程序 / App 没有 window：window?.xxx 对未声明的标识符仍会抛 ReferenceError，必须用 typeof 判断
+    const scrollX = typeof window !== 'undefined' ? window.pageXOffset || 0 : 0
+    const scrollY = typeof window !== 'undefined' ? window.pageYOffset || 0 : 0
+    const x = e.pageX - canvasRect.left - scrollX
+    const y = e.pageY - canvasRect.top - scrollY
     return { x, y }
   }
 
