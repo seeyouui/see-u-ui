@@ -2774,6 +2774,156 @@
           ]
         },
         {
+          "name": "see-fab",
+          "description": "页面级悬浮操作按钮（Floating Action Button）。支持贴边位置、主题色、尺寸/形状、图标与文字、自定义插槽，适合新建、反馈等快捷入口。",
+          "doc-url": "https://www.seeuui.cn/components/fab/",
+          "attributes": [
+            {
+              "name": "position",
+              "value": {
+                "kind": "expression",
+                "type": "'right-bottom' | 'left-bottom' | 'right-top' | 'left-top'"
+              },
+              "description": "预设贴边位置（与 right/bottom/left/top 叠加，未显式传偏移时使用默认间距）",
+              "default": "'right-bottom'"
+            },
+            {
+              "name": "right",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "距右边距离（px）；传了则覆盖 position 右侧默认值"
+            },
+            {
+              "name": "bottom",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "距底部距离（px）"
+            },
+            {
+              "name": "left",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "距左边距离（px）"
+            },
+            {
+              "name": "top",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "距顶部距离（px）"
+            },
+            {
+              "name": "icon",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "图标（Unicode / emoji / 文字）",
+              "default": "'+'"
+            },
+            {
+              "name": "text",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "可选文字（与图标并排；空则只显示图标）",
+              "default": "''"
+            },
+            {
+              "name": "type",
+              "value": {
+                "kind": "expression",
+                "type": "'primary' | 'success' | 'warning' | 'error' | 'info'"
+              },
+              "description": "主题类型",
+              "default": "'primary'"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "'small' | 'middle' | 'large'"
+              },
+              "description": "尺寸",
+              "default": "'middle'"
+            },
+            {
+              "name": "shape",
+              "value": {
+                "kind": "expression",
+                "type": "'circle' | 'square'"
+              },
+              "description": "形状",
+              "default": "'circle'"
+            },
+            {
+              "name": "zIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "层级",
+              "default": "999"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用",
+              "default": "false"
+            },
+            {
+              "name": "bgColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义背景色（覆盖 type）"
+            },
+            {
+              "name": "color",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义前景色"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（默认取 text 或「悬浮按钮」）"
+            },
+            {
+              "name": "isCustom",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否使用自定义插槽（隐藏默认图标/文字）",
+              "default": "false"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-form",
           "description": "表单容器,通过 model 绑定数据、rules 定义校验规则,统一管理内部 see-form-item 的标签位置、尺寸、禁用与整体校验/重置",
           "doc-url": "https://www.seeuui.cn/components/form/",

@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T12:03:15.323Z",
-  "total": 86,
-  "withMeta": 86,
+  "generatedAt": "2026-12-11T12:11:45.264Z",
+  "total": 87,
+  "withMeta": 87,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -2497,6 +2497,130 @@
         {
           "title": "带操作按钮",
           "code": "<template>\n  <see-empty\n    type=\"network\"\n    title=\"网络异常\"\n    description=\"请检查网络后重试\"\n    action-text=\"重新加载\"\n    :is-show-action=\"true\"\n    @on-action=\"reload\"\n  />\n</template>"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeFab",
+      "tag": "see-fab",
+      "title": "悬浮按钮",
+      "titleEn": "Fab",
+      "category": "导航组件",
+      "description": "页面级悬浮操作按钮（Floating Action Button）。支持贴边位置、主题色、尺寸/形状、图标与文字、自定义插槽，适合新建、反馈等快捷入口。",
+      "docUrl": "/components/fab/",
+      "props": [
+        {
+          "name": "position",
+          "required": false,
+          "type": "'right-bottom' | 'left-bottom' | 'right-top' | 'left-top'",
+          "description": "预设贴边位置（与 right/bottom/left/top 叠加，未显式传偏移时使用默认间距） @default 'right-bottom'"
+        },
+        {
+          "name": "right",
+          "required": false,
+          "type": "number",
+          "description": "距右边距离（px）；传了则覆盖 position 右侧默认值"
+        },
+        {
+          "name": "bottom",
+          "required": false,
+          "type": "number",
+          "description": "距底部距离（px）"
+        },
+        {
+          "name": "left",
+          "required": false,
+          "type": "number",
+          "description": "距左边距离（px）"
+        },
+        {
+          "name": "top",
+          "required": false,
+          "type": "number",
+          "description": "距顶部距离（px）"
+        },
+        {
+          "name": "icon",
+          "required": false,
+          "type": "string",
+          "description": "图标（Unicode / emoji / 文字） @default '+'"
+        },
+        {
+          "name": "text",
+          "required": false,
+          "type": "string",
+          "description": "可选文字（与图标并排；空则只显示图标） @default ''"
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "'primary' | 'success' | 'warning' | 'error' | 'info'",
+          "description": "主题类型 @default 'primary'"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "'small' | 'middle' | 'large'",
+          "description": "尺寸 @default 'middle'"
+        },
+        {
+          "name": "shape",
+          "required": false,
+          "type": "'circle' | 'square'",
+          "description": "形状 @default 'circle'"
+        },
+        {
+          "name": "zIndex",
+          "required": false,
+          "type": "number",
+          "description": "层级 @default 999"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用 @default false"
+        },
+        {
+          "name": "bgColor",
+          "required": false,
+          "type": "string",
+          "description": "自定义背景色（覆盖 type）"
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": "string",
+          "description": "自定义前景色"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签（默认取 text 或「悬浮按钮」）"
+        },
+        {
+          "name": "isCustom",
+          "required": false,
+          "type": "boolean",
+          "description": "是否使用自定义插槽（隐藏默认图标/文字） @default false"
+        }
+      ],
+      "emits": [],
+      "slots": ["default"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-fab icon=\"+\" @on-click=\"onAdd\" />"
+        },
+        {
+          "title": "带文字",
+          "code": "<see-fab icon=\"✎\" text=\"反馈\" type=\"success\" />"
+        },
+        {
+          "title": "左下角",
+          "code": "<see-fab position=\"left-bottom\" icon=\"☎\" type=\"info\" />"
         }
       ],
       "related": []

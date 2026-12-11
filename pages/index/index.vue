@@ -133,6 +133,7 @@ const list = [
       { en: 'NavbarMini', zh: '迷你导航栏', url: '/pages/seeNavbarMini/index' },
       { en: 'Tabbar', zh: '底部导航栏', url: '/pages/seeTabbar/index' },
       { en: 'BackTop', zh: '返回顶部', url: '/pages/seeBackTop/index' },
+      { en: 'Fab', zh: '悬浮按钮', url: '/pages/seeFab/index' },
       { en: 'Tabs', zh: '标签页', url: '/pages/seeTabs/index' },
       { en: 'Subsection', zh: '分段器', url: '/pages/seeSubsection/index' },
       { en: 'Dropdown', zh: '下拉菜单', url: '/pages/seeDropdown/index' },

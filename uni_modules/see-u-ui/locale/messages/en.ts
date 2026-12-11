@@ -69,6 +69,7 @@ import box from './box'
 import space from './space'
 import lineProgress from './lineProgress'
 import circleProgress from './circleProgress'
+import fab from './fab'
 import countTo from './countTo'
 import list from './list'
 import virtualList from './virtualList'
@@ -156,6 +157,7 @@ const en = {
   ...space.en,
   ...lineProgress.en,
   ...circleProgress.en,
+  ...fab.en,
   ...countTo.en,
   ...list.en,
   ...virtualList.en,
