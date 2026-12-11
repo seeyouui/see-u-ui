@@ -87,7 +87,7 @@ const handleSubmit = () => {
 .see-submit-bar {
   width: 100%;
   background: var(--see-bg-color, #fff);
-  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.06);
+  box-shadow: var(--see-bottom-bar-shadow, 0 -4rpx 16rpx rgba(0, 0, 0, 0.06));
 }
 
 .see-submit-bar--fixed {

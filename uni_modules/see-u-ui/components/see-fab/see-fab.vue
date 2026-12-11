@@ -296,7 +296,7 @@ const onTouchEnd = () => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.18);
+  box-shadow: var(--see-fab-shadow, 0 8rpx 24rpx rgba(0, 0, 0, 0.18));
   transition:
     opacity 0.2s ease,
     transform 0.2s ease,

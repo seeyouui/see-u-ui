@@ -777,7 +777,7 @@ onBeforeUnmount(() => {
   border-radius: 24rpx;
   background-color: var(--see-bg-color, #fff);
   box-sizing: border-box;
-  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.06);
+  box-shadow: var(--see-card-shadow, 0 2rpx 12rpx rgba(0, 0, 0, 0.06));
 
   &--disabled {
     opacity: 0.5;

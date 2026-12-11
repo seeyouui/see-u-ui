@@ -159,7 +159,7 @@ $error-light: var(--see-error-light, #fff2f2);
   border-radius: 16rpx;
   overflow: hidden;
   background-color: var(--see-bg-color, #fff);
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  box-shadow: var(--see-card-shadow, 0 2rpx 12rpx rgba(0, 0, 0, 0.06));
   box-sizing: border-box;
   transition: opacity 0.2s ease;
 
