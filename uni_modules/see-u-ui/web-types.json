@@ -3797,7 +3797,7 @@
               "name": "closePosition",
               "value": {
                 "kind": "expression",
-                "type": "| 'inset'"
+                "type": "'inset' | 'top' | 'bottom' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'"
               },
               "description": "关闭按钮位置",
               "default": "'bottom'"

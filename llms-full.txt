@@ -2720,7 +2720,7 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 | mode | `string` | 否 | 'widthFix' | 图片裁剪模式 |
 | radius | `string` | 否 | '16rpx' | 图片圆角 |
 | to | `string` | 否 | '' | 点击图片跳转链接（http/https 打开；其它路径走 uni.navigateTo） |
-| closePosition | `\| 'inset'` | 否 | 'bottom' | 关闭按钮位置 |
+| closePosition | `'inset' \| 'top' \| 'bottom' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | 否 | 'bottom' | 关闭按钮位置 |
 | isShowCloseBtn | `boolean` | 否 | true | 是否显示关闭按钮 |
 | isCloseOnClickOverlay | `boolean` | 否 | false | 点击遮罩是否关闭 |
 | isCloseOnClickImage | `boolean` | 否 | false | 点击图片是否关闭 |

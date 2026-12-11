@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T19:54:42.276Z",
+  "generatedAt": "2026-12-11T19:58:14.607Z",
   "total": 120,
   "withMeta": 120,
   "components": [
@@ -3458,7 +3458,7 @@
         {
           "name": "closePosition",
           "required": false,
-          "type": "| 'inset'",
+          "type": "'inset' | 'top' | 'bottom' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
           "description": "关闭按钮位置",
           "default": "'bottom'"
         },
