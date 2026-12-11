@@ -383,6 +383,122 @@
           ]
         },
         {
+          "name": "see-area",
+          "description": "底部弹出的省市区选择器。支持 Vant 风格 areaList 或树形 options，可选 2/3 列，确认后返回码路径与文案。",
+          "doc-url": "https://www.seeuui.cn/components/area/",
+          "attributes": [
+            {
+              "name": "show",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示（v-model:show）",
+              "default": "false"
+            },
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "(string | number)[]"
+              },
+              "description": "当前选中码路径（v-model）",
+              "default": "[]"
+            },
+            {
+              "name": "areaList",
+              "value": {
+                "kind": "expression",
+                "type": "AreaList"
+              },
+              "description": "Vant 风格地区数据（与 options 二选一）"
+            },
+            {
+              "name": "options",
+              "value": {
+                "kind": "expression",
+                "type": "AreaOption[]"
+              },
+              "description": "树形地区选项",
+              "default": "[]"
+            },
+            {
+              "name": "columnsNum",
+              "value": {
+                "kind": "expression",
+                "type": "2 | 3"
+              },
+              "description": "显示列数：3=省市区，2=省市",
+              "default": "3"
+            },
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "标题",
+              "default": "'请选择地区'"
+            },
+            {
+              "name": "confirmText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "确认按钮文字",
+              "default": "'确认'"
+            },
+            {
+              "name": "cancelText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "取消按钮文字",
+              "default": "'取消'"
+            },
+            {
+              "name": "visibleItemCount",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "每列可见项数",
+              "default": "5"
+            },
+            {
+              "name": "isRound",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否圆角",
+              "default": "true"
+            },
+            {
+              "name": "isSafeArea",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否适配安全区",
+              "default": "true"
+            },
+            {
+              "name": "zIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "z-index",
+              "default": "1001"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-backtop",
           "description": "返回顶部按钮，页面滚动超过阈值时浮现，点击平滑滚动回顶部，支持自定义位置、层级与图标插槽",
           "doc-url": "https://www.seeuui.cn/components/backtop/",
