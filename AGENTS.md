@@ -100,7 +100,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-alert>` — 页面内联的警告提示条，支持 success/error/warning/info 四种类型与 light/dark/border 三种效果，可选图标、可关闭、可折叠长内容 例：`<see-alert type="info" title="信息提示" content="这是一条信息提示" />`
 - `<see-collapse>` — 折叠面板容器，配合 see-collapse-item 子项使用，v-model 绑定展开项 name 数组，支持手风琴模式（isAccordion）与子项图标、禁用、懒加载 例：`<see-collapse v-model="activeNames" @on-change="onChange">`
 - `<see-copy>` — 点击即复制文本到剪贴板的包裹容器，通过 text 指定内容，复制成功可自动弹 Toast 提示，支持成功/失败事件回调 例：`<see-copy text="要复制的文字内容" @on-success="onSuccess">`
-- `<see-image-preview>` — 全屏图片预览，支持左右滑动、页码指示、关闭按钮与点击关闭，H5 / 小程序 / App 通用。 例：`<see-image-preview v-model:show="show" :images="images" :start-position="0" @on-change="onChange" />`
+- `<see-image-preview>` — 全屏图片预览：左右滑动、双击/捏合缩放、页码指示、关闭按钮与点击关闭，H5 / 小程序 / App 通用。 例：`<see-image-preview v-model:show="show" :images="images" :start-position="0" @on-change="onChange" />`
 - `<see-modal>` — 居中弹出的模态对话框，v-model:show 控制显隐，支持标题/内容/确认取消按钮、确认按钮类型与加载态、beforeClose 钩子；同时提供命令式 API modal.confirm() / modal.alert() 返回 Promise 例：`<see-modal v-model:show="show" title="提示" content="确认删除该数据？" confirm-type="danger" @on-confirm="onConfirm" @on-cancel="onCancel" />`
 - `<see-notice-bar>` — 横向滚动的通知栏，内容超长时自动跑马灯滚动，支持 info/warning/error 类型、左右图标、可关闭，以及 vertical 多条消息垂直轮播 例：`<see-notice-bar text="这是一条通知消息，内容超出时会自动滚动" type="warning" :is-closable="true" @on-close="onClose" />`
 - `<see-notify>` — 从顶部滑入的全局消息通知条，支持 success/error/warning/info 四种类型、自定义颜色与时长；主要通过命令式 API notify.success() / notify.error() 等调用 例：`import { notify } from '@/uni_modules/see-u-ui'`

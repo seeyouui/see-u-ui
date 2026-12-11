@@ -4039,7 +4039,7 @@
         },
         {
           "name": "see-image-preview",
-          "description": "全屏图片预览，支持左右滑动、页码指示、关闭按钮与点击关闭，H5 / 小程序 / App 通用。",
+          "description": "全屏图片预览：左右滑动、双击/捏合缩放、页码指示、关闭按钮与点击关闭，H5 / 小程序 / App 通用。",
           "doc-url": "https://www.seeuui.cn/components/image-preview/",
           "attributes": [
             {
@@ -4158,6 +4158,33 @@
               },
               "description": "图片裁剪模式",
               "default": "'aspectFit'"
+            },
+            {
+              "name": "isZoomable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否允许双击/捏合缩放",
+              "default": "true"
+            },
+            {
+              "name": "maxZoom",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "最大缩放倍数",
+              "default": "3"
+            },
+            {
+              "name": "doubleTapZoom",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "双击目标缩放倍数",
+              "default": "2"
             },
             {
               "name": "ariaLabel",
