@@ -6292,6 +6292,114 @@
           "slots": []
         },
         {
+          "name": "see-password-input",
+          "description": "密码输入框。基于 SeeCode 的薄封装，默认遮罩与数字键盘，适用于支付密码与验证码场景。",
+          "doc-url": "https://www.seeuui.cn/components/password-input/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "绑定值（v-model）",
+              "default": "''"
+            },
+            {
+              "name": "length",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "密码长度",
+              "default": "6"
+            },
+            {
+              "name": "isFocus",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否自动聚焦",
+              "default": "false"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用",
+              "default": "false"
+            },
+            {
+              "name": "isReadonly",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否只读",
+              "default": "false"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "CodeSize"
+              },
+              "description": "尺寸",
+              "default": "'default'"
+            },
+            {
+              "name": "type",
+              "value": {
+                "kind": "expression",
+                "type": "CodeType"
+              },
+              "description": "显示类型",
+              "default": "'box'"
+            },
+            {
+              "name": "isMask",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否遮罩（圆点）",
+              "default": "true"
+            },
+            {
+              "name": "gap",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "格子间距，单位 rpx",
+              "default": "16"
+            },
+            {
+              "name": "isCursor",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示光标",
+              "default": "true"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-picker",
           "description": "滚轮选择器,支持单列、多列及联动三种模式,通过 columns 传选项,可自定义键名、toolbar 与可见项数",
           "doc-url": "https://www.seeuui.cn/components/picker/",

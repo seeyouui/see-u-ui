@@ -33,6 +33,7 @@ import { SeeDatetimePicker } from './components/see-datetime-picker/index'
 import { SeeCalendar } from './components/see-calendar/index'
 import { SeeUpload } from './components/see-upload/index'
 import { SeeCode } from './components/see-code/index'
+import { SeePasswordInput } from './components/see-password-input/index'
 import { SeeKeyboard } from './components/see-keyboard/index'
 
 // 布局组件
@@ -155,6 +156,7 @@ const components: Component[] = [
   SeeCalendar,
   SeeUpload,
   SeeCode,
+  SeePasswordInput,
   SeeKeyboard,
   // 布局组件
   SeeBox,
@@ -314,6 +316,7 @@ export {
   SeeCalendar,
   SeeUpload,
   SeeCode,
+  SeePasswordInput,
   SeeKeyboard,
   // 布局组件
   SeeBox,
@@ -417,6 +420,7 @@ export type { SeeAddressListProps, AddressListItem } from './components/see-addr
 export type { SeeContactCardProps, ContactCardType } from './components/see-contact-card/type'
 export type { SeeContactListProps, ContactListItem } from './components/see-contact-list/type'
 export type { SeeCouponListProps, CouponListItem } from './components/see-coupon-list/type'
+export type { SeePasswordInputProps } from './components/see-password-input/type'
 export type { SeeAreaProps, AreaList, AreaOption, AreaResult } from './components/see-area/type'
 export { areaListToOptions } from './components/see-area/area-utils'
 export type { SeeRollingTextProps, RollingTextDirection, RollingTextStopOrder } from './components/see-rolling-text/type'
