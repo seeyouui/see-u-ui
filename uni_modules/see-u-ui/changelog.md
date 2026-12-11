@@ -1,5 +1,7 @@
 ## 未发布
 
+- test(mp): Tabs / Navbar / CellGroup MP suites (round 113)
+
 - feat(cell-group): 新增 SeeCellGroup 单元格分组（title/inset/border） round 112
 
 - test(mp): Anchor / Empty MP suites (round 111)
