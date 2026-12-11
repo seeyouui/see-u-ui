@@ -12029,6 +12029,193 @@
           ]
         },
         {
+          "name": "see-statistic",
+          "description": "展示指标数值：标题、前缀/后缀、千分位与精度、可选滚动动画与涨跌趋势，适合仪表盘、数据卡片与运营概览。",
+          "doc-url": "https://www.seeuui.cn/components/statistic/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "标题",
+              "default": "''"
+            },
+            {
+              "name": "value",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "统计数值",
+              "default": "0"
+            },
+            {
+              "name": "precision",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "小数精度",
+              "default": "0"
+            },
+            {
+              "name": "prefix",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "前缀",
+              "default": "''"
+            },
+            {
+              "name": "suffix",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "后缀",
+              "default": "''"
+            },
+            {
+              "name": "groupSeparator",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "千分位分隔符（空字符串则不分组）",
+              "default": "','"
+            },
+            {
+              "name": "decimalSeparator",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "小数点字符",
+              "default": "'.'"
+            },
+            {
+              "name": "isAnimate",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否启用数字滚动动画",
+              "default": "false"
+            },
+            {
+              "name": "startValue",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "动画起始值",
+              "default": "0"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "动画时长（毫秒）",
+              "default": "2000"
+            },
+            {
+              "name": "trend",
+              "value": {
+                "kind": "expression",
+                "type": "'up' | 'down' | 'none'"
+              },
+              "description": "趋势方向",
+              "default": "'none'"
+            },
+            {
+              "name": "trendText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "趋势文案（如涨跌幅）",
+              "default": "''"
+            },
+            {
+              "name": "description",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "描述文案（展示在数值下方）",
+              "default": "''"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "'small' | 'default' | 'large'"
+              },
+              "description": "尺寸",
+              "default": "'default'"
+            },
+            {
+              "name": "valueColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "数值颜色",
+              "default": "'var(--see-text-color, #303133)'"
+            },
+            {
+              "name": "titleColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "标题颜色",
+              "default": "'var(--see-tips-color, #909399)'"
+            },
+            {
+              "name": "align",
+              "value": {
+                "kind": "expression",
+                "type": "'left' | 'center' | 'right'"
+              },
+              "description": "对齐方式",
+              "default": "'left'"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（空则自动生成）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "title"
+            },
+            {
+              "name": "prefix"
+            },
+            {
+              "name": "suffix"
+            },
+            {
+              "name": "description"
+            },
+            {
+              "name": "extra"
+            }
+          ]
+        },
+        {
           "name": "see-steps",
           "description": "步骤条，展示流程进度，支持横向/纵向、圆点样式、步骤状态(等待/进行/完成/错误)与点击跳转",
           "doc-url": "https://www.seeuui.cn/components/steps/",

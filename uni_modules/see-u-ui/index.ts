@@ -102,6 +102,7 @@ import { SeePrice } from './components/see-price/index'
 import { SeeFilter } from './components/see-filter/index'
 import { SeeCountDown } from './components/see-count-down/index'
 import { SeeCountTo } from './components/see-count-to/index'
+import { SeeStatistic } from './components/see-statistic/index'
 import { SeeList } from './components/see-list/index'
 import { SeeTimeline } from './components/see-timeline/index'
 import { SeeLoadMore } from './components/see-load-more/index'
@@ -225,6 +226,7 @@ const components: Component[] = [
   SeeCircleProgress,
   SeeCountDown,
   SeeCountTo,
+  SeeStatistic,
   SeeList,
   SeeTimeline,
   SeeLoadMore,
@@ -417,6 +419,7 @@ export {
   SeeCircleProgress,
   SeeCountDown,
   SeeCountTo,
+  SeeStatistic,
   SeeList,
   SeeTimeline,
   SeeLoadMore,
@@ -567,6 +570,7 @@ export type {
 } from './components/see-filter/type'
 export type { SeeCountDownProps, SeeCountDownTimeData } from './components/see-count-down/type'
 export type { SeeCountToProps } from './components/see-count-to/type'
+export type { SeeStatisticProps, SeeStatisticEmits, SeeStatisticExpose, StatisticSize, StatisticTrend } from './components/see-statistic/type'
 export type { SeeListProps, SeeListItemScope, SeeListGroupScope } from './components/see-list/type'
 export type { SeeTimelineProps, SeeTimelineEmits, TimelineItem } from './components/see-timeline/type'
 export type {

@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 133 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 134 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -2664,6 +2664,48 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 ```
 ```html
 <see-rolling-text text="8888" start-text="0000" direction="down" stop-order="rtl" />
+```
+
+### Statistic 统计数值 `<see-statistic>`
+
+展示指标数值：标题、前缀/后缀、千分位与精度、可选滚动动画与涨跌趋势，适合仪表盘、数据卡片与运营概览。
+文档: https://www.seeuui.cn/components/statistic/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 标题 |
+| value | `number \| string` | 否 | 0 | 统计数值 |
+| precision | `number` | 否 | 0 | 小数精度 |
+| prefix | `string` | 否 | '' | 前缀 |
+| suffix | `string` | 否 | '' | 后缀 |
+| groupSeparator | `string` | 否 | ',' | 千分位分隔符（空字符串则不分组） |
+| decimalSeparator | `string` | 否 | '.' | 小数点字符 |
+| isAnimate | `boolean` | 否 | false | 是否启用数字滚动动画 |
+| startValue | `number` | 否 | 0 | 动画起始值 |
+| duration | `number` | 否 | 2000 | 动画时长（毫秒） |
+| trend | `'up' \| 'down' \| 'none'` | 否 | 'none' | 趋势方向 |
+| trendText | `string` | 否 | '' | 趋势文案（如涨跌幅） |
+| description | `string` | 否 | '' | 描述文案（展示在数值下方） |
+| size | `'small' \| 'default' \| 'large'` | 否 | 'default' | 尺寸 |
+| valueColor | `string` | 否 | 'var(--see-text-color, #303133)' | 数值颜色 |
+| titleColor | `string` | 否 | 'var(--see-tips-color, #909399)' | 标题颜色 |
+| align | `'left' \| 'center' \| 'right'` | 否 | 'left' | 对齐方式 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（空则自动生成） |
+
+**Slots**: `title`, `prefix`, `suffix`, `description`, `extra`
+
+**示例**
+
+```html
+<see-statistic title="活跃用户" :value="112893" />
+```
+```html
+<see-statistic title="成交额" :value="268500.56" prefix="¥" :precision="2" suffix="元" />
+```
+```html
+<see-statistic title="访客" :value="8846" is-animate trend="up" trend-text="12.5%" description="较昨日" />
 ```
 
 ### Table 表格 `<see-table>`
