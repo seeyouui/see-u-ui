@@ -1,0 +1,281 @@
+import type { App, Component } from 'vue'
+
+import type { I18nInstance } from './locale/type'
+
+import { SeeButton } from './components/see-button/index'
+import { SeeText } from './components/see-text/index'
+import { SeeTextEllipsis } from './components/see-text-ellipsis/index'
+import { SeeAvatar } from './components/see-avatar/index'
+import { SeeAlbum } from './components/see-album/index'
+import { SeeAvatarGroup } from './components/see-avatar-group/index'
+import { SeeLink } from './components/see-link/index'
+import { SeeTag } from './components/see-tag/index'
+import { SeeBadge } from './components/see-badge/index'
+import { SeeIcon } from './components/see-icon/index'
+import { SeeImage } from './components/see-image/index'
+import { SeeQrcode } from './components/see-qrcode/index'
+import { SeeConfig } from './components/see-config/index'
+import { SeeForm } from './components/see-form/index'
+import { SeeFormItem } from './components/see-form-item/index'
+import { SeeInput } from './components/see-input/index'
+import { SeeTextarea } from './components/see-textarea/index'
+import { SeeCheckbox, SeeCheckboxGroup } from './components/see-checkbox/index'
+import { SeeRadio, SeeRadioGroup } from './components/see-radio/index'
+import { SeeSwitch } from './components/see-switch/index'
+import { SeeRate } from './components/see-rate/index'
+import { SeeSlider } from './components/see-slider/index'
+import { SeeNumberBox } from './components/see-number-box/index'
+import { SeeSearch } from './components/see-search/index'
+import { SeeSelect } from './components/see-select/index'
+import { SeePicker } from './components/see-picker/index'
+import { SeeCascader } from './components/see-cascader/index'
+import { SeeDatetimePicker } from './components/see-datetime-picker/index'
+import { SeeCalendar } from './components/see-calendar/index'
+import { SeeUpload } from './components/see-upload/index'
+import { SeeImgCropper } from './components/see-img-cropper/index'
+import { SeeColorPicker } from './components/see-color-picker/index'
+import { SeeCode } from './components/see-code/index'
+import { SeePasswordInput } from './components/see-password-input/index'
+import { SeeKeyboard } from './components/see-keyboard/index'
+import { SeeBox } from './components/see-box/index'
+import { SeeSpace } from './components/see-space/index'
+import { SeeSafeArea } from './components/see-safe-area/index'
+import { SeeLazyload } from './components/see-lazyload/index'
+import { SeeDivider } from './components/see-divider/index'
+import { SeeLine } from './components/see-line/index'
+import { SeeOverlay } from './components/see-overlay/index'
+import { SeeNoNetwork } from './components/see-no-network/index'
+import { SeeLayout, SeeLayoutItem } from './components/see-layout/index'
+import { SeeCell } from './components/see-cell/index'
+import { SeeCard } from './components/see-card/index'
+import { SeeGrid, SeeGridItem } from './components/see-grid/index'
+import { SeeSticky } from './components/see-sticky/index'
+import { SeeLoadingIcon } from './components/see-loading-icon/index'
+import { SeeLoadingPage } from './components/see-loading-page/index'
+import { SeeSkeleton } from './components/see-skeleton/index'
+import { SeeSkeletonGlobal } from './components/see-skeleton-global/index'
+import { SeeSwiper } from './components/see-swiper/index'
+import { SeeScrollList } from './components/see-scroll-list/index'
+import { SeeWaterfall } from './components/see-waterfall/index'
+import { SeeLineProgress } from './components/see-line-progress/index'
+import { SeeCircleProgress } from './components/see-circle-progress/index'
+import { SeeFab } from './components/see-fab/index'
+import { SeeFixedNav } from './components/see-fixed-nav/index'
+import { SeeDrag } from './components/see-drag/index'
+import { SeeSidebar } from './components/see-sidebar/index'
+import { SeeBreadcrumb } from './components/see-breadcrumb/index'
+import { SeeAnchor } from './components/see-anchor/index'
+import { SeeSortButton } from './components/see-sort-button/index'
+import { SeeShareSheet } from './components/see-share-sheet/index'
+import { SeeImagePreview } from './components/see-image-preview/index'
+import { SeeTreeSelect } from './components/see-tree-select/index'
+import { SeeProductCard } from './components/see-product-card/index'
+import { SeeSku } from './components/see-sku/index'
+import { SeeSignature } from './components/see-signature/index'
+import { SeePullRefresh } from './components/see-pull-refresh/index'
+import { SeeFloatingPanel } from './components/see-floating-panel/index'
+import { SeeFloatingBubble } from './components/see-floating-bubble/index'
+import { SeeHighlight } from './components/see-highlight/index'
+import { SeeTransition } from './components/see-transition/index'
+import { SeeTour } from './components/see-tour/index'
+import { SeeSubmitBar } from './components/see-submit-bar/index'
+import { SeeGoodsAction, SeeGoodsActionIcon, SeeGoodsActionButton } from './components/see-goods-action/index'
+import { SeeAddressList } from './components/see-address-list/index'
+import { SeeAddressEdit } from './components/see-address-edit/index'
+import { SeeContactCard } from './components/see-contact-card/index'
+import { SeeContactEdit } from './components/see-contact-edit/index'
+import { SeeContactList } from './components/see-contact-list/index'
+import { SeeCouponList } from './components/see-coupon-list/index'
+import { SeeCouponCell } from './components/see-coupon-cell/index'
+import { SeeArea } from './components/see-area/index'
+import { SeeRollingText } from './components/see-rolling-text/index'
+import { SeeBarrage } from './components/see-barrage/index'
+import { SeeMarquee } from './components/see-marquee/index'
+import { SeePrice } from './components/see-price/index'
+import { SeeFilter } from './components/see-filter/index'
+import { SeeCountDown } from './components/see-count-down/index'
+import { SeeCountTo } from './components/see-count-to/index'
+import { SeeStatistic } from './components/see-statistic/index'
+import { SeeList } from './components/see-list/index'
+import { SeeTimeline } from './components/see-timeline/index'
+import { SeeLoadMore } from './components/see-load-more/index'
+import { SeeVirtualList } from './components/see-virtual-list/index'
+import { SeeTable } from './components/see-table/index'
+import { SeePopup } from './components/see-popup/index'
+import { SeeToast } from './components/see-toast/index'
+import { SeeNotify } from './components/see-notify/index'
+import { SeeModal } from './components/see-modal/index'
+import { SeeActionSheet } from './components/see-action-sheet/index'
+import { SeeTooltip } from './components/see-tooltip/index'
+import { SeePopover } from './components/see-popover/index'
+import { SeeAlert } from './components/see-alert/index'
+import { SeeResult } from './components/see-result/index'
+import { SeeNoticeBar } from './components/see-notice-bar/index'
+import { SeeCollapse, SeeCollapseItem } from './components/see-collapse/index'
+import { SeeSwipeAction } from './components/see-swipe-action/index'
+import { SeeCopy } from './components/see-copy/index'
+import { SeeCurtain } from './components/see-curtain/index'
+import { SeeParse } from './components/see-parse/index'
+import { SeeMarkdown } from './components/see-markdown/index'
+import { SeeWatermark } from './components/see-watermark/index'
+import { SeeCoupon } from './components/see-coupon/index'
+import { SeeScratchCard } from './components/see-scratch-card/index'
+
+const components: Component[] = [
+  // 原有组件
+  SeeButton,
+  SeeText,
+  SeeTextEllipsis,
+  SeeAvatar,
+  SeeAvatarGroup,
+  SeeAlbum,
+  SeeLink,
+  SeeTag,
+  SeeBadge,
+  SeeIcon,
+  SeeImage,
+  SeeQrcode,
+  SeeConfig,
+  // 表单体系
+  SeeForm,
+  SeeFormItem,
+  SeeInput,
+  SeeTextarea,
+  SeeCheckbox,
+  SeeCheckboxGroup,
+  SeeRadio,
+  SeeRadioGroup,
+  SeeSwitch,
+  SeeRate,
+  SeeSlider,
+  SeeNumberBox,
+  SeeSearch,
+  SeeSelect,
+  SeePicker,
+  SeeCascader,
+  SeeDatetimePicker,
+  SeeCalendar,
+  SeeUpload,
+  SeeImgCropper,
+  SeeColorPicker,
+  SeeCode,
+  SeePasswordInput,
+  SeeKeyboard,
+  // 布局组件
+  SeeBox,
+  SeeSpace,
+  SeeSafeArea,
+  SeeLazyload,
+  SeeDivider,
+  SeeLine,
+  SeeOverlay,
+  SeeNoNetwork,
+  SeeLayout,
+  SeeLayoutItem,
+  SeeCell,
+  SeeCard,
+  SeeGrid,
+  SeeGridItem,
+  SeeSticky,
+  SeeLoadingIcon,
+  SeeLoadingPage,
+  SeeSkeleton,
+  SeeSkeletonGlobal,
+  SeeSwiper,
+  SeeScrollList,
+  SeeWaterfall,
+  // 数据组件
+  SeeLineProgress,
+  SeeCircleProgress,
+  SeeCountDown,
+  SeeCountTo,
+  SeeStatistic,
+  SeeList,
+  SeeTimeline,
+  SeeLoadMore,
+  SeeVirtualList,
+  SeeTable,
+  // 反馈组件
+  SeePopup,
+  SeeToast,
+  SeeResult,
+  SeeNotify,
+  SeeModal,
+  SeeActionSheet,
+  SeeTooltip,
+  SeePopover,
+  SeeAlert,
+  SeeNoticeBar,
+  SeeCollapse,
+  SeeCollapseItem,
+  SeeSwipeAction,
+  SeeCopy,
+  SeeCurtain,
+  // 内容解析
+  SeeParse,
+  SeeMarkdown,
+  // 业务组件
+  SeeWatermark,
+  SeeCoupon,
+  SeeScratchCard,
+  // 导航补充
+  SeeFab,
+  SeeFixedNav,
+  SeeDrag,
+  SeeSidebar,
+  SeeBreadcrumb,
+  SeeAnchor,
+  SeeSortButton,
+  SeeShareSheet,
+  SeeImagePreview,
+  SeeTreeSelect,
+  SeeProductCard,
+  SeeSku,
+  SeeSignature,
+  SeePullRefresh,
+  SeeFloatingPanel,
+  SeeFloatingBubble,
+  SeeHighlight,
+  SeeTransition,
+  SeeTour,
+  SeeSubmitBar,
+  SeeGoodsAction,
+  SeeGoodsActionIcon,
+  SeeGoodsActionButton,
+  SeeAddressList,
+  SeeAddressEdit,
+  SeeContactCard,
+  SeeContactEdit,
+  SeeContactList,
+  SeeCouponList,
+  SeeCouponCell,
+  SeeArea,
+  SeeRollingText,
+  SeeBarrage,
+  SeeMarquee,
+  SeePrice,
+  SeeFilter
+]
+
+export interface SeeYouUIOptions {
+  i18n?: I18nInstance
+}
+
+const install = (app: App, options?: SeeYouUIOptions) => {
+  components.forEach((component) => {
+    const name = (component as { name?: string }).name
+    if (name) {
+      app.component(name, component)
+    } else {
+      console.warn('SeeYouUI: 组件缺少 name 属性，无法自动注册', component)
+    }
+  })
+
+  // 安装 i18n 实例（如果用户传入了自定义 i18n）
+  if (options?.i18n) {
+    options.i18n.install(app)
+  }
+}
+
+export { install }
+export default { install }
