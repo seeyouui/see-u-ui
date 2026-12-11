@@ -41,15 +41,15 @@ export interface SeeNavbarProps {
 /**
  * SeeNavbar 事件
  */
-export interface SeeNavbarEmits {
+export type SeeNavbarEmits = {
   /** 左侧按钮点击 */
-  (e: 'onLeftClick'): void
+  onLeftClick: []
   /** 右侧按钮点击 */
-  (e: 'onRightClick', index: number): void
+  onRightClick: [index: number]
   /** 搜索触发 */
-  (e: 'onSearch', query: string): void
+  onSearch: [query: string]
   /** 返回按钮点击 */
-  (e: 'onBack'): void
+  onBack: []
 }
 
 /**

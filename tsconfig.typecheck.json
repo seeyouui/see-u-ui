@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["es2022", "dom"],
+    "types": ["@dcloudio/types", "vue"]
+  },
+  "include": ["shims-uni.d.ts", "uni_modules/see-u-ui/**/*.ts", "uni_modules/see-u-ui/**/*.vue"],
+  "exclude": ["node_modules", "dist", "**/__tests__/**"]
+}

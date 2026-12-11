@@ -62,11 +62,11 @@ export interface SeeToastProps {
 /**
  * SeeToast 组件事件
  */
-export interface SeeToastEmits {
+export type SeeToastEmits = {
   /** Toast 关闭时触发 */
-  onClose: () => void
+  onClose: []
   /** v-model 更新 */
-  'update:show': (value: boolean) => void
+  'update:show': [value: boolean]
 }
 
 /**

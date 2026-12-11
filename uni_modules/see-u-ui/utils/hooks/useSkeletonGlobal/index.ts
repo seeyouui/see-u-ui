@@ -1,4 +1,4 @@
-import { ref, computed } from 'vue'
+import { ref, computed, type ComputedRef } from 'vue'
 
 /**
  * 全局骨架屏状态（全局共享）
@@ -16,9 +16,9 @@ export interface UseSkeletonGlobalReturn {
   /** 强制隐藏（重置计数器） */
   forceHide: () => void
   /** 骨架屏是否可见 */
-  visible: ReturnType<typeof computed<boolean>>
+  visible: ComputedRef<boolean>
   /** 当前活跃的骨架屏数量 */
-  count: ReturnType<typeof computed<number>>
+  count: ComputedRef<number>
 }
 
 /**

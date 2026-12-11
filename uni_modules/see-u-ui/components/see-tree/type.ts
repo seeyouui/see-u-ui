@@ -38,28 +38,26 @@ export interface SeeTreeProps {
   indent?: number
   /** 空数据提示文字 */
   emptyText?: string
+  /** 搜索框占位文字 */
+  searchPlaceholder?: string
 }
 
 /**
  * SeeTree 事件
  */
-export interface SeeTreeEmits {
+export type SeeTreeEmits = {
   /** 节点点击 */
-  (e: 'onNodeClick', node: import('../../utils/hooks/useTree').TreeNode): void
+  onNodeClick: [node: import('../../utils/hooks/useTree').TreeNode]
   /** 节点展开/折叠 */
-  (e: 'onNodeExpand', node: import('../../utils/hooks/useTree').TreeNode, expanded: boolean): void
+  onNodeExpand: [node: import('../../utils/hooks/useTree').TreeNode, expanded: boolean]
   /** 选中状态变更 */
-  (e: 'onCheckChange', checkedKeys: (string | number)[], node: import('../../utils/hooks/useTree').TreeNode): void
+  onCheckChange: [checkedKeys: (string | number)[], node: import('../../utils/hooks/useTree').TreeNode]
   /** 懒加载触发 */
-  (
-    e: 'onLazyLoad',
-    node: import('../../utils/hooks/useTree').TreeNode,
-    resolve: (children: import('../../utils/hooks/useTree').TreeNode[]) => void
-  ): void
+  onLazyLoad: [node: import('../../utils/hooks/useTree').TreeNode, resolve: (children: import('../../utils/hooks/useTree').TreeNode[]) => void]
   /** 搜索触发 */
-  (e: 'onSearch', query: string, filteredNodes: import('../../utils/hooks/useTree').TreeNode[]): void
+  onSearch: [query: string, filteredNodes: import('../../utils/hooks/useTree').TreeNode[]]
   /** v-model 更新（单选为选中 key，可勾选为勾选 key 列表） */
-  (e: 'update:modelValue', value: (string | number)[]): void
+  'update:modelValue': [value: (string | number)[]]
 }
 
 /**

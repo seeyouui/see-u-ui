@@ -213,7 +213,7 @@ function shouldShowCursor(index: number): boolean {
  * @title 处理输入事件
  * @description 截取到指定长度，更新 v-model，触发 onChange / onComplete
  */
-function handleInput(e: { detail?: { value: string }; target?: { value: string } }) {
+function handleInput(e: any) {
   if (mergedDisabled.value || mergedReadonly.value) return
 
   let value = String(e.detail?.value ?? e.target?.value ?? '')
@@ -307,8 +307,10 @@ function focusInput() {
   isFocused.value = true
   // #ifdef H5
   nextTick(() => {
+    const inputInst = inputRef.value as { $el?: HTMLElement } | HTMLInputElement | null | undefined
     const el =
-      (inputRef.value?.$el?.querySelector?.('input') as HTMLInputElement | undefined) || (inputRef.value as unknown as HTMLInputElement | null)
+      (inputInst && '$el' in inputInst ? (inputInst.$el?.querySelector?.('input') as HTMLInputElement | undefined) : undefined) ||
+      (inputInst as HTMLInputElement | null | undefined)
     if (el && typeof el.focus === 'function') {
       el.focus()
     }

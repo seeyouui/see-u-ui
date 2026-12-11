@@ -57,15 +57,15 @@ export interface SeeTabbarProps {
 /**
  * SeeTabbar 事件
  */
-export interface SeeTabbarEmits {
+export type SeeTabbarEmits = {
   /** tab 切换 */
-  (e: 'onChange', name: string | number, index: number): void
+  onChange: [name: string | number, index: number]
   /** tab 点击（切换前触发） */
-  (e: 'onClick', name: string | number, index: number): void
+  onClick: [name: string | number, index: number]
   /** 中央按钮点击 */
-  (e: 'onCenterClick'): void
+  onCenterClick: []
   /** v-model 更新 */
-  (e: 'update:modelValue', value: string | number): void
+  'update:modelValue': [value: string | number]
 }
 
 /**

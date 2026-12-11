@@ -184,7 +184,7 @@ async function initCanvas() {
     } else {
       const findCanvas = (el: Element): HTMLCanvasElement | null => {
         if (el.tagName === 'CANVAS') return el as HTMLCanvasElement
-        for (const child of el.children) {
+        for (const child of Array.from(el.children)) {
           const found = findCanvas(child)
           if (found) return found
         }
@@ -259,7 +259,6 @@ async function initCanvas() {
 
   // #ifndef H5
   try {
-    // @ts-expect-error 小程序平台使用 uni.createCanvasContext
     ctx = uni.createCanvasContext(resolvedCanvasId.value, instance?.proxy)
     canvasPxWidth = cssW
     canvasPxHeight = cssH

@@ -57,19 +57,19 @@ export interface SeeKeyboardProps {
 }
 
 /** SeeKeyboard Events */
-export interface SeeKeyboardEmits {
+export type SeeKeyboardEmits = {
   /** 按键输入时触发 */
-  onInput: (key: string) => void
+  onInput: [key: string]
   /** 删除时触发 */
-  onDelete: () => void
+  onDelete: []
   /** 确认时触发 */
-  onConfirm: () => void
+  onConfirm: []
   /** 关闭时触发 */
-  onClose: () => void
+  onClose: []
   /** 打开时触发 */
-  onOpen: () => void
+  onOpen: []
   /** v-model 更新 */
-  'update:modelValue': (value: boolean) => void
+  'update:modelValue': [value: boolean]
 }
 
 /** 键盘常量配置 */

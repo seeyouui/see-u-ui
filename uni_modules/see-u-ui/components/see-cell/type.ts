@@ -66,6 +66,6 @@ export interface SeeCellProps {
 /**
  * SeeCell 组件事件
  */
-export interface SeeCellEmits {
-  (e: 'onClick'): void
+export type SeeCellEmits = {
+  onClick: []
 }

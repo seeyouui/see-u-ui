@@ -104,11 +104,11 @@ export interface SeePopoverProps {
 /**
  * SeePopover 组件事件
  */
-export interface SeePopoverEmits {
+export type SeePopoverEmits = {
   /** 显示时触发 */
-  onOpen: () => void
+  onOpen: []
   /** 隐藏时触发 */
-  onClose: () => void
+  onClose: []
   /** v-model 更新 */
-  'update:show': (value: boolean) => void
+  'update:show': [value: boolean]
 }

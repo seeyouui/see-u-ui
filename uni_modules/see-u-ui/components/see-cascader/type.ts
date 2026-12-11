@@ -110,15 +110,15 @@ export interface SeeCascaderProps {
 }
 
 /** SeeCascader Events */
-export interface SeeCascaderEmits {
+export type SeeCascaderEmits = {
   /** 值变化时触发 */
-  onChange: (value: (string | number)[]) => void
+  onChange: [value: (string | number)[]]
   /** 确认时触发 */
-  onConfirm: (value: (string | number)[]) => void
+  onConfirm: [value: (string | number)[]]
   /** 取消时触发 */
-  onCancel: () => void
+  onCancel: []
   /** 切换层级 tab 时触发 */
-  onTabChange: (index: number) => void
+  onTabChange: [index: number]
   /** v-model 更新 */
-  'update:modelValue': (value: (string | number)[]) => void
+  'update:modelValue': [value: (string | number)[]]
 }

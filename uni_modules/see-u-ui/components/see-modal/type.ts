@@ -97,21 +97,21 @@ export interface SeeModalProps {
 /**
  * SeeModal 组件事件
  */
-export interface SeeModalEmits {
+export type SeeModalEmits = {
   /** 点击确认按钮 */
-  onConfirm: () => void
+  onConfirm: []
   /** 点击取消按钮 */
-  onCancel: () => void
+  onCancel: []
   /** 打开时触发 */
-  onOpen: () => void
+  onOpen: []
   /** 打开动画结束 */
-  onOpened: () => void
+  onOpened: []
   /** 关闭时触发 */
-  onClose: () => void
+  onClose: []
   /** 关闭动画结束 */
-  onClosed: () => void
+  onClosed: []
   /** v-model 更新 */
-  'update:show': (value: boolean) => void
+  'update:show': [value: boolean]
 }
 
 /**

@@ -29,11 +29,11 @@ export interface SeeScratchCardProps {
   canvasId?: string
 }
 
-export interface SeeScratchCardEmits {
+export type SeeScratchCardEmits = {
   /** 第一次开始刮 */
-  onStart: () => void
+  onStart: []
   /** 刮开进度变化（百分比） */
-  onProgress: (percent: number) => void
+  onProgress: [percent: number]
   /** 达到阈值时触发 */
-  onComplete: (percent: number) => void
+  onComplete: [percent: number]
 }

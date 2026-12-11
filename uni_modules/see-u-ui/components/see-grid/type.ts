@@ -75,6 +75,6 @@ export interface SeeGridItemProps {
 /**
  * SeeGridItem 组件事件
  */
-export interface SeeGridItemEmits {
-  (e: 'onClick', index: number): void
+export type SeeGridItemEmits = {
+  onClick: [index: number]
 }

@@ -26,7 +26,7 @@ export interface SeeEmptyProps {
 /**
  * SeeEmpty 事件
  */
-export interface SeeEmptyEmits {
+export type SeeEmptyEmits = {
   /** 操作按钮点击 */
-  (e: 'onAction'): void
+  onAction: []
 }

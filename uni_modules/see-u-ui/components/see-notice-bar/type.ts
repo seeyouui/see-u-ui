@@ -82,13 +82,13 @@ export interface SeeNoticeBarProps {
 /**
  * SeeNoticeBar 组件事件
  */
-export interface SeeNoticeBarEmits {
+export type SeeNoticeBarEmits = {
   /** 点击通知条 */
-  onClick: () => void
+  onClick: []
   /** 关闭时触发 */
-  onClose: () => void
+  onClose: []
   /** 点击右侧图标 */
-  onRightClick: () => void
+  onRightClick: []
   /** v-model 更新 */
-  'update:isShow': (value: boolean) => void
+  'update:isShow': [value: boolean]
 }

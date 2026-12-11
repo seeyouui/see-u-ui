@@ -75,8 +75,8 @@ export interface SeeSwiperProps {
 /**
  * SeeSwiper 组件事件
  */
-export interface SeeSwiperEmits {
-  (e: 'onChange', index: number): void
-  (e: 'update:current', index: number): void
-  (e: 'onClick', item: SwiperItemData, index: number): void
+export type SeeSwiperEmits = {
+  onChange: [index: number]
+  'update:current': [index: number]
+  onClick: [item: SwiperItemData, index: number]
 }

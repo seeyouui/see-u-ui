@@ -42,7 +42,7 @@ export interface SeeWaterfallProps {
 /**
  * SeeWaterfall 组件事件
  */
-export interface SeeWaterfallEmits {
-  (e: 'onLoadMore'): void
-  (e: 'onClick', item: WaterfallItem, index: number): void
+export type SeeWaterfallEmits = {
+  onLoadMore: []
+  onClick: [item: WaterfallItem, index: number]
 }

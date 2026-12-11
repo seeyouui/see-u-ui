@@ -267,7 +267,7 @@ watch(
  * @title 处理输入事件
  * @description 处理 textarea 的输入事件，同步更新 v-model 并触发 onInput
  */
-const handleInput = (e: TextareaInputEvent) => {
+const handleInput = (e: any) => {
   const value = e.detail?.value ?? ''
   innerValue.value = value
   emit('update:modelValue', value)
@@ -278,7 +278,7 @@ const handleInput = (e: TextareaInputEvent) => {
  * @title 处理聚焦事件
  * @description 触发 onFocus 事件并更新聚焦状态
  */
-const handleFocus = (e: TextareaInputEvent) => {
+const handleFocus = (e: any) => {
   isFocused.value = true
   emit('onFocus', e)
 }
@@ -287,7 +287,7 @@ const handleFocus = (e: TextareaInputEvent) => {
  * @title 处理失焦事件
  * @description 触发 onBlur 和 onChange 事件并更新聚焦状态
  */
-const handleBlur = (e: TextareaInputEvent) => {
+const handleBlur = (e: any) => {
   isFocused.value = false
   emit('onBlur', e)
   emit('onChange', innerValue.value)
@@ -299,7 +299,7 @@ const handleBlur = (e: TextareaInputEvent) => {
  * @title 处理键盘确认事件
  * @description 触发 onConfirm 事件
  */
-const handleConfirm = (_e: TextareaInputEvent) => {
+const handleConfirm = (_e: any) => {
   emit('onConfirm', innerValue.value)
 }
 

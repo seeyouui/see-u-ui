@@ -35,9 +35,9 @@ export interface SeeCouponProps {
   tag?: string
 }
 
-export interface SeeCouponEmits {
+export type SeeCouponEmits = {
   /** 点击整张卡片 */
-  onClick: (payload: { amount?: string | number; status?: CouponStatus }) => void
+  onClick: [payload: { amount?: string | number; status?: CouponStatus }]
   /** 点击按钮 */
-  onButtonClick: (payload: { amount?: string | number; status?: CouponStatus }) => void
+  onButtonClick: [payload: { amount?: string | number; status?: CouponStatus }]
 }

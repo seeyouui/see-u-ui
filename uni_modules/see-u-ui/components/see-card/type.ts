@@ -45,7 +45,7 @@ export interface SeeCardProps {
 /**
  * SeeCard 组件事件
  */
-export interface SeeCardEmits {
-  (e: 'onClick'): void
-  (e: 'onHeaderClick'): void
+export type SeeCardEmits = {
+  onClick: []
+  onHeaderClick: []
 }

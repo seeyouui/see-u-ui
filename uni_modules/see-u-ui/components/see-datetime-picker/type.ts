@@ -75,15 +75,15 @@ export interface SeeDatetimePickerProps {
 }
 
 /** SeeDatetimePicker Events */
-export interface SeeDatetimePickerEmits {
+export type SeeDatetimePickerEmits = {
   /** 值变化时触发 */
-  onChange: (value: Date) => void
+  onChange: [value: Date]
   /** 确认时触发 */
-  onConfirm: (value: Date) => void
+  onConfirm: [value: Date]
   /** 取消时触发 */
-  onCancel: () => void
+  onCancel: []
   /** v-model 更新 */
-  'update:modelValue': (value: Date) => void
+  'update:modelValue': [value: Date]
 }
 
 export type { FormContext } from '../../utils/shared/form-types'

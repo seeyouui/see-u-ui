@@ -78,7 +78,7 @@ export interface SeeButtonProps {
 }
 
 /** SeeButton Events */
-export interface SeeButtonEmits {
+export type SeeButtonEmits = {
   /** 点击按钮时触发（禁用/loading 状态下不触发） */
-  click: (event: unknown) => void
+  click: [event: unknown]
 }

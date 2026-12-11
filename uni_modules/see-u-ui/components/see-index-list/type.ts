@@ -38,9 +38,9 @@ export interface SeeIndexListProps {
 /**
  * SeeIndexList 事件
  */
-export interface SeeIndexListEmits {
+export type SeeIndexListEmits = {
   /** 选中项 */
-  (e: 'onSelect', item: IndexListItem): void
+  onSelect: [item: IndexListItem]
   /** 索引变更 */
-  (e: 'onIndexChange', index: string): void
+  onIndexChange: [index: string]
 }

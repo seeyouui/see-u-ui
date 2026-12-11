@@ -68,23 +68,23 @@ export interface SeeInputProps {
 }
 
 /** SeeInput Events */
-export interface SeeInputEmits {
+export type SeeInputEmits = {
   /** 输入时触发 */
-  onInput: (value: string | number) => void
+  onInput: [value: string | number]
   /** 聚焦时触发 */
-  onFocus: (event: InputEvent) => void
+  onFocus: [event: InputEvent]
   /** 失焦时触发 */
-  onBlur: (event: InputEvent) => void
+  onBlur: [event: InputEvent]
   /** 清除时触发 */
-  onClear: () => void
+  onClear: []
   /** 值变化时触发（失焦后） */
-  onChange: (value: string | number) => void
+  onChange: [value: string | number]
   /** 键盘确认时触发 */
-  onConfirm: (value: string | number) => void
+  onConfirm: [value: string | number]
   /** 键盘高度变化时触发 */
-  onKeyboardHeightChange: (height: number) => void
+  onKeyboardHeightChange: [height: number]
   /** v-model 更新 */
-  'update:modelValue': (value: string | number) => void
+  'update:modelValue': [value: string | number]
 }
 
 /** SeeInput 实例暴露的方法 */

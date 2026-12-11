@@ -33,9 +33,9 @@ export interface SeeSubsectionProps {
 /**
  * SeeSubsection 事件
  */
-export interface SeeSubsectionEmits {
+export type SeeSubsectionEmits = {
   /** 选项切换 */
-  (e: 'onChange', value: string | number, option: SubsectionOption): void
+  onChange: [value: string | number, option: SubsectionOption]
   /** v-model 更新 */
-  (e: 'update:modelValue', value: string | number): void
+  'update:modelValue': [value: string | number]
 }

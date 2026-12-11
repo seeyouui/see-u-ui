@@ -18,8 +18,8 @@ export interface SelectOption {
 /** 选择器尺寸 */
 export type SelectSize = 'small' | 'default' | 'large'
 
-/** 渲染用选项（含分组标记的联合类型） */
-export type DisplayOption = SelectOption | (SelectOption & { isGroup: boolean })
+/** 渲染用选项（分组标题带 isGroup: true） */
+export type DisplayOption = SelectOption & { isGroup?: boolean }
 
 /** SeeSelect Props */
 export interface SeeSelectProps {
@@ -62,19 +62,19 @@ export interface SeeSelectProps {
 }
 
 /** SeeSelect Events */
-export interface SeeSelectEmits {
+export type SeeSelectEmits = {
   /** 值变化时触发 */
-  onChange: (value: string | number | (string | number)[]) => void
+  onChange: [value: string | number | (string | number)[]]
   /** 下拉框显示/隐藏时触发 */
-  onVisibleChange: (visible: boolean) => void
+  onVisibleChange: [visible: boolean]
   /** 多选移除标签时触发 */
-  onRemoveTag: (value: string | number) => void
+  onRemoveTag: [value: string | number]
   /** 清除时触发 */
-  onClear: () => void
+  onClear: []
   /** 搜索时触发 */
-  onSearch: (query: string) => void
+  onSearch: [query: string]
   /** v-model 更新 */
-  'update:modelValue': (value: string | number | (string | number)[]) => void
+  'update:modelValue': [value: string | number | (string | number)[]]
 }
 
 export type { FormContext } from '../../utils/shared/form-types'

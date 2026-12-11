@@ -3095,6 +3095,7 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 | nodeHeight | `number` | 否 | 节点高度（虚拟滚动用） |
 | indent | `number` | 否 | 缩进量（px） |
 | emptyText | `string` | 否 | 空数据提示文字 |
+| searchPlaceholder | `string` | 否 | 搜索框占位文字 |
 
 **示例**
 

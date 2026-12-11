@@ -39,8 +39,8 @@ export interface SeeNoNetworkProps {
 /**
  * SeeNoNetwork 组件事件
  */
-export interface SeeNoNetworkEmits {
-  onRetry: () => void
-  onNetworkChange: (online: boolean) => void
-  'update:show': (value: boolean) => void
+export type SeeNoNetworkEmits = {
+  onRetry: []
+  onNetworkChange: [online: boolean]
+  'update:show': [value: boolean]
 }

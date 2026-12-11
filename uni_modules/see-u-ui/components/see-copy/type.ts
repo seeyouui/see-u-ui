@@ -37,13 +37,13 @@ export interface SeeCopyProps {
 /**
  * SeeCopy 组件事件
  */
-export interface SeeCopyEmits {
+export type SeeCopyEmits = {
   /** 复制成功时触发 */
-  onSuccess: (text: string) => void
+  onSuccess: [text: string]
   /** 复制失败时触发 */
-  onError: (error: Error) => void
+  onError: [error: Error]
   /** 点击时触发（复制前） */
-  onClick: (text: string) => void
+  onClick: [text: string]
 }
 
 /**

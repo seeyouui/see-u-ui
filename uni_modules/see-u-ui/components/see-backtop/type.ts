@@ -21,7 +21,7 @@ export interface SeeBackTopProps {
 /**
  * SeeBackTop 事件
  */
-export interface SeeBackTopEmits {
+export type SeeBackTopEmits = {
   /** 点击事件 */
-  (e: 'onClick'): void
+  onClick: []
 }

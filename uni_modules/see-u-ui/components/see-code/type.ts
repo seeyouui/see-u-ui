@@ -41,17 +41,17 @@ export interface SeeCodeProps {
 }
 
 /** SeeCode Events */
-export interface SeeCodeEmits {
+export type SeeCodeEmits = {
   /** 值变化时触发 */
-  onChange: (value: string) => void
+  onChange: [value: string]
   /** 输入完成时触发（达到指定长度） */
-  onComplete: (value: string) => void
+  onComplete: [value: string]
   /** 聚焦时触发 */
-  onFocus: () => void
+  onFocus: []
   /** 失焦时触发 */
-  onBlur: () => void
+  onBlur: []
   /** v-model 更新 */
-  'update:modelValue': (value: string) => void
+  'update:modelValue': [value: string]
 }
 
 /** SeeCode 组件实例暴露的方法 */

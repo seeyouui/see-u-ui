@@ -12,7 +12,7 @@ import { useTableColumns } from './hooks/useTableColumns'
 import { useTableSort } from './hooks/useTableSort'
 import { useTableSelection } from './hooks/useTableSelection'
 import { useTableExpand } from './hooks/useTableExpand'
-import { useTableTree } from './hooks/useTableTree'
+import { useTableTree, type TreeFlatRow } from './hooks/useTableTree'
 import { useTablePagination } from './hooks/useTablePagination'
 import { useTableVirtual } from './hooks/useTableVirtual'
 
@@ -244,10 +244,21 @@ const {
   tableWidth: scrollableColumnsWidth
 })
 
-/** 虚拟行渲染数据 */
+/** 虚拟行渲染数据（普通/树形混合，模板里按场景选用） */
 const virtualRows = computed(() => {
   if (!props.virtual) return renderSourceData.value
   return renderSourceData.value.slice(rowStartIndex.value, rowEndIndex.value)
+})
+
+/** 树形场景下的渲染行（保证 flatRow.row / depth / hasChildren 类型可用） */
+const treeRenderRows = computed<TreeFlatRow[]>(() => {
+  let rows = flatRows.value
+  if (showPagination.value) {
+    const start = (currentPage.value - 1) * pageSize.value
+    rows = rows.slice(start, start + pageSize.value)
+  }
+  if (!props.virtual) return rows
+  return rows.slice(rowStartIndex.value, rowEndIndex.value)
 })
 
 /** 虚拟滚动实际使用的行高 */
@@ -616,7 +627,7 @@ const pageNumbers = computed(() => {
             <!-- 树形数据渲染 -->
             <template v-if="tree">
               <template
-                v-for="(flatRow, localIndex) in virtual ? virtualRows : flatRows"
+                v-for="(flatRow, localIndex) in treeRenderRows"
                 :key="getRowKey(flatRow.row, virtual ? rowStartIndex + localIndex : localIndex)"
               >
                 <view

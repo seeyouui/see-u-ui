@@ -175,7 +175,6 @@ const handleLocate = () => {
   uni.getLocation({
     type: 'gcj02',
     // 超时设置（部分小程序端支持），避免长时间无响应卡在"定位中"
-    // @ts-expect-error - uni-app 类型定义未覆盖该字段
     timeout: 10000,
     success: (res) => {
       const { latitude, longitude } = res

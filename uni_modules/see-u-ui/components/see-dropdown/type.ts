@@ -60,13 +60,13 @@ export interface SeeDropdownPanelProps {
 /**
  * SeeDropdown 事件
  */
-export interface SeeDropdownEmits {
+export type SeeDropdownEmits = {
   /** 选项变更 */
-  (e: 'onChange', value: any, name: string): void
+  onChange: [value: any, name: string]
   /** 面板打开 */
-  (e: 'onOpen', name: string): void
+  onOpen: [name: string]
   /** 面板关闭 */
-  (e: 'onClose', name: string): void
+  onClose: [name: string]
 }
 
 /**

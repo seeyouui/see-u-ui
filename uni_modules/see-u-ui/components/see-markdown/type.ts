@@ -33,19 +33,19 @@ export interface SeeMarkdownProps {
   allowedAttrs?: string[]
 }
 
-export interface SeeMarkdownEmits {
+export type SeeMarkdownEmits = {
   /** 内容解析完成，回调 (html, nodes) */
-  (e: 'onLoad', html: string, nodes: any[]): void
+  onLoad: [html: string, nodes: any[]]
   /** 解析失败 */
-  (e: 'onError', err: Error): void
+  onError: [err: Error]
   /** 点击根容器 */
-  (e: 'onClick', event: any): void
+  onClick: [event: any]
   /** 点击链接 */
-  (e: 'onLinkTap', href: string, event: any): void
+  onLinkTap: [href: string, event: any]
   /** 点击图片 */
-  (e: 'onImgTap', src: string, urls: string[], event: any): void
+  onImgTap: [src: string, urls: string[], event: any]
   /** 组件挂载就绪 */
-  (e: 'onReady'): void
+  onReady: []
 }
 
 export type { MarkdownParserOptions }

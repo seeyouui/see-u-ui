@@ -82,13 +82,13 @@ export interface SeeAlertProps {
 /**
  * SeeAlert 组件事件
  */
-export interface SeeAlertEmits {
+export type SeeAlertEmits = {
   /** 关闭时触发 */
-  onClose: (event: Event) => void
+  onClose: [event: Event]
   /** 点击操作文字时触发 */
-  onAction: (event: Event) => void
+  onAction: [event: Event]
   /** v-model 更新 */
-  'update:isShow': (value: boolean) => void
+  'update:isShow': [value: boolean]
   /** 折叠状态更新 */
-  'update:isCollapsed': (value: boolean) => void
+  'update:isCollapsed': [value: boolean]
 }

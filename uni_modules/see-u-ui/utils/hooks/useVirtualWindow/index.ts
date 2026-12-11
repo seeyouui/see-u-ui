@@ -25,7 +25,7 @@ export interface UseVirtualWindowOptions {
   /** 预估单项尺寸（px），动态高度模式使用 */
   estimatedItemSize?: Ref<number> | number
   /** 是否启用动态高度，默认 false */
-  dynamic?: boolean
+  dynamic?: Ref<boolean> | boolean
   /** 滚动偏移量（px） */
   scrollOffset?: Ref<number> | number
 }

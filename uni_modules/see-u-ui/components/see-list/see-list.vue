@@ -203,7 +203,7 @@ onMounted(() => {
           <view class="see-list__items" :style="itemStyle">
             <view
               v-for="(item, index) in group!.items"
-              :key="keyField ? ((item as Record<string, unknown>)[keyField] ?? index) : index"
+              :key="String(keyField ? ((item as Record<string, unknown>)[keyField] ?? index) : index)"
               class="see-list__item"
               :class="{ 'see-list__item--divided': divided }"
               @tap="handleClickItem(item, index)"
@@ -221,7 +221,7 @@ onMounted(() => {
         <view class="see-list__items" :style="itemStyle">
           <view
             v-for="(item, index) in safeList"
-            :key="keyField ? ((item as Record<string, unknown>)[keyField] ?? index) : index"
+            :key="String(keyField ? ((item as Record<string, unknown>)[keyField] ?? index) : index)"
             class="see-list__item"
             :class="{ 'see-list__item--divided': divided }"
             @tap="handleClickItem(item, index)"
