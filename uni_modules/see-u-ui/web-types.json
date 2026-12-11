@@ -2319,6 +2319,58 @@
           ]
         },
         {
+          "name": "see-cell-group",
+          "description": "单元格分组容器：标题、圆角卡片（inset）、外边框；自动去掉末行 Cell 底边框，适合设置页与表单列表。",
+          "doc-url": "https://www.seeuui.cn/components/cell-group/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "分组标题",
+              "default": "''"
+            },
+            {
+              "name": "isInset",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否展示为圆角卡片（左右留白）",
+              "default": "false"
+            },
+            {
+              "name": "border",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示外边框（非 inset 时为顶/底 hairline；inset 时为描边）",
+              "default": "true"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（未设 title 时建议传入）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "title"
+            },
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-checkbox",
           "description": "复选框,可单独使用绑定布尔值,也可置于 see-checkbox-group 内多选,支持半选、边框、选中色与尺寸",
           "doc-url": "https://www.seeuui.cn/components/checkbox/",

@@ -284,6 +284,14 @@
       }
     },
     {
+      "path": "pages/seeCellGroup/index",
+      "style": {
+        "navigationBarTitleText": "CellGroup 单元格分组",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeLoadingIcon/index",
       "style": {
         "navigationBarTitleText": "LoadingIcon 加载动画"

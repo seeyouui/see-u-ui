@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(cell-group): 新增 SeeCellGroup 单元格分组（title/inset/border） round 112
+
 - test(mp): Anchor / Empty MP suites (round 111)
 
 - fix(empty): render image prop; wire 15 entry-missing components into install/index (round 110)

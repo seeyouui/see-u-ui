@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 136
+版本: 1.3.3 | 组件数: 137
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -57,6 +57,7 @@
 - `<see-box>` Box 盒子：基础布局容器，通过属性快捷配置内边距、外边距、背景色、圆角、阴影、边框，并内置 Flex 布局（方向/对齐/换行/间距）。 [文档](https://www.seeuui.cn/components/box/)
 - `<see-card>` Card 卡片：卡片容器组件，支持标题、副标题、头部/底部插槽，可配置阴影、圆角、边框，并提供点击事件。 [文档](https://www.seeuui.cn/components/card/)
 - `<see-cell>` Cell 单元格：列表单元格组件，支持图标、标题、描述、右侧值、箭头，可设必填星号、跳转链接及点击反馈。 [文档](https://www.seeuui.cn/components/cell/)
+- `<see-cell-group>` CellGroup 单元格分组：单元格分组容器：标题、圆角卡片（inset）、外边框；自动去掉末行 Cell 底边框，适合设置页与表单列表。 [文档](https://www.seeuui.cn/components/cell-group/)
 - `<see-divider>` Divider 分割线：水平/垂直分割线，支持虚线、hairline、中间文案与左右对齐；纯线条场景可继续使用 SeeLine [文档](https://www.seeuui.cn/components/divider/)
 - `<see-drag>` Drag 拖拽：通用拖拽容器：限制轴向、边界内移动、松手吸边与受控 offset，适合包裹任意内容做可拖动悬浮块。 [文档](https://www.seeuui.cn/components/drag/)
 - `<see-grid>` Grid 宫格布局：宫格布局容器，搭配 see-grid-item 使用，可配置列数、间距、边框、正方形及点击反馈，子项支持图标、文字与跳转。 [文档](https://www.seeuui.cn/components/grid/)

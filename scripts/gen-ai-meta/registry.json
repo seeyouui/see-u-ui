@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T23:11:06.279Z",
-  "total": 136,
-  "withMeta": 136,
+  "generatedAt": "2026-12-11T23:44:35.636Z",
+  "total": 137,
+  "withMeta": 137,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -2099,6 +2099,58 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeCellGroup",
+      "tag": "see-cell-group",
+      "title": "单元格分组",
+      "titleEn": "CellGroup",
+      "category": "布局组件",
+      "description": "单元格分组容器：标题、圆角卡片（inset）、外边框；自动去掉末行 Cell 底边框，适合设置页与表单列表。",
+      "docUrl": "/components/cell-group/",
+      "props": [
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "分组标题",
+          "default": "''"
+        },
+        {
+          "name": "isInset",
+          "required": false,
+          "type": "boolean",
+          "description": "是否展示为圆角卡片（左右留白）",
+          "default": "false"
+        },
+        {
+          "name": "border",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示外边框（非 inset 时为顶/底 hairline；inset 时为描边）",
+          "default": "true"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签（未设 title 时建议传入）",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": ["title", "default"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-cell-group title=\"设置\"><see-cell title=\"昵称\" value=\"Mike\" is-link /><see-cell title=\"手机号\" value=\"138****0000\" /></see-cell-group>"
+        },
+        {
+          "title": "圆角卡片",
+          "code": "<see-cell-group title=\"账号\" is-inset><see-cell title=\"安全中心\" is-link /></see-cell-group>"
+        }
+      ],
+      "related": ["SeeCell", "SeeCard", "SeeDivider"]
     },
     {
       "name": "SeeCheckbox",

@@ -47,6 +47,7 @@ import { SeeOverlay } from './components/see-overlay/index'
 import { SeeNoNetwork } from './components/see-no-network/index'
 import { SeeLayout, SeeLayoutItem } from './components/see-layout/index'
 import { SeeCell } from './components/see-cell/index'
+import { SeeCellGroup } from './components/see-cell-group/index'
 import { SeeCard } from './components/see-card/index'
 import { SeeGrid, SeeGridItem } from './components/see-grid/index'
 import { SeeSticky } from './components/see-sticky/index'
@@ -189,6 +190,7 @@ const components: Component[] = [
   SeeLayout,
   SeeLayoutItem,
   SeeCell,
+  SeeCellGroup,
   SeeCard,
   SeeGrid,
   SeeGridItem,

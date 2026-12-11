@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 136 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 137 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -1712,6 +1712,31 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 ```
 ```html
 <see-cell title="设置" icon="⚙" is-required to="/pages/setting/index" @on-click="handleClick" />
+```
+
+### CellGroup 单元格分组 `<see-cell-group>`
+
+单元格分组容器：标题、圆角卡片（inset）、外边框；自动去掉末行 Cell 底边框，适合设置页与表单列表。
+文档: https://www.seeuui.cn/components/cell-group/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 分组标题 |
+| isInset | `boolean` | 否 | false | 是否展示为圆角卡片（左右留白） |
+| border | `boolean` | 否 | true | 是否显示外边框（非 inset 时为顶/底 hairline；inset 时为描边） |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（未设 title 时建议传入） |
+
+**Slots**: `title`, `default`
+
+**示例**
+
+```html
+<see-cell-group title="设置"><see-cell title="昵称" value="Mike" is-link /><see-cell title="手机号" value="138****0000" /></see-cell-group>
+```
+```html
+<see-cell-group title="账号" is-inset><see-cell title="安全中心" is-link /></see-cell-group>
 ```
 
 ### Divider 分割线 `<see-divider>`
