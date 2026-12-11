@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 99 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 100 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -3673,6 +3673,33 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-coupon discountText="8.5折" title="会员折扣券" type="warning" status="received" tag="限量" />
+```
+
+### CouponList 优惠券列表 `<see-coupon-list>`
+
+优惠券列表。可用/不可用分组切换、选中、空状态，内嵌 SeeCoupon 卡片，适用于结算页选券。
+文档: https://www.seeuui.cn/components/coupon-list/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string \| number` | 否 | '' | 当前选中优惠券 id（v-model） |
+| coupons | `CouponListItem[]` | 否 | [] | 可用优惠券列表 |
+| disabledCoupons | `CouponListItem[]` | 否 | [] | 不可用优惠券列表 |
+| enabledTitle | `string` | 否 | '可使用' | 可用 tab 文案 |
+| disabledTitle | `string` | 否 | '不可用' | 不可用 tab 文案 |
+| isShowCount | `boolean` | 否 | true | 是否显示数量角标 |
+| isSwitchable | `boolean` | 否 | true | 是否可切换选中（点击可用券） |
+| emptyText | `string` | 否 | '暂无优惠券' | 空状态文案 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**Slots**: `empty`, `disabled-empty`
+
+**示例**
+
+```html
+<see-coupon-list v-model="chosenId" :coupons="coupons" :disabled-coupons="disabledCoupons" @on-change="onChange" />
 ```
 
 ### GoodsAction 商品导航 `<see-goods-action>`
