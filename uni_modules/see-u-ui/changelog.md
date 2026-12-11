@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 RollingText 翻滚文本：数字/字符翻滚动画，支持方向、停止顺序与手动 start()
+
 > > - <Badge type="tip" text="新增" /> 新增 Area 省市区选择：支持 areaList / 树形 options、2/3 列、确认返回码路径与文案
 
 > > - <Badge type="tip" text="新增" /> 新增 AddressList 地址列表：选中、默认标签、不可配送分组、编辑与新增

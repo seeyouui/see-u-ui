@@ -106,7 +106,8 @@ const list = [
       { en: 'CircleProgress', zh: '环形进度条', url: '/pages/seeCircleProgress/index' },
       { en: 'Table', zh: '表格', url: '/pages/seeTable/index' },
       { en: 'CountDown', zh: '倒计时', url: '/pages/seeCountDown/index' },
-      { en: 'CountTo', zh: '数字滚动', url: '/pages/seeCountTo/index' }
+      { en: 'CountTo', zh: '数字滚动', url: '/pages/seeCountTo/index' },
+      { en: 'RollingText', zh: '翻滚文本', url: '/pages/seeRollingText/index' }
     ]
   },
   {

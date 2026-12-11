@@ -78,6 +78,7 @@ import submitBar from './submitBar'
 import goodsAction from './goodsAction'
 import addressList from './addressList'
 import area from './area'
+import rollingText from './rollingText'
 import countTo from './countTo'
 import list from './list'
 import virtualList from './virtualList'
@@ -174,6 +175,7 @@ const en = {
   ...goodsAction.en,
   ...addressList.en,
   ...area.en,
+  ...rollingText.en,
   ...countTo.en,
   ...list.en,
   ...virtualList.en,

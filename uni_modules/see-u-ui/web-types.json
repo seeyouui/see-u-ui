@@ -6872,6 +6872,105 @@
           "slots": []
         },
         {
+          "name": "see-rolling-text",
+          "description": "数字/字符翻滚动画组件，适合金额跳动、统计展示与抽奖结果等场景，支持方向、停止顺序与手动 start()。",
+          "doc-url": "https://www.seeuui.cn/components/rolling-text/",
+          "attributes": [
+            {
+              "name": "text",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "目标文案（数字或字符串，按字符翻滚）",
+              "default": "''"
+            },
+            {
+              "name": "startText",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "起始文案（长度不足时左侧补齐）",
+              "default": "''"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "翻滚总时长（毫秒）",
+              "default": "1000"
+            },
+            {
+              "name": "direction",
+              "value": {
+                "kind": "expression",
+                "type": "'up' | 'down'"
+              },
+              "description": "翻滚方向",
+              "default": "'up'"
+            },
+            {
+              "name": "stopOrder",
+              "value": {
+                "kind": "expression",
+                "type": "'ltr' | 'rtl'"
+              },
+              "description": "各列停止顺序",
+              "default": "'ltr'"
+            },
+            {
+              "name": "height",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "单列高度（rpx）",
+              "default": "40"
+            },
+            {
+              "name": "autoStart",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "自动开始",
+              "default": "true"
+            },
+            {
+              "name": "color",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "文字颜色",
+              "default": "''"
+            },
+            {
+              "name": "fontSize",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "字号（rpx）",
+              "default": "40"
+            },
+            {
+              "name": "fontWeight",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "字重",
+              "default": "600"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-scratch-card",
           "description": "基于 Canvas 的刮刮卡组件，覆盖层可用纯色/图片/文字，可配笔刷大小与揭晓阈值，达到阈值自动揭晓奖品插槽内容",
           "doc-url": "https://www.seeuui.cn/components/scratch-card/",

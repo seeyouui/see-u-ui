@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T13:11:10.806Z",
-  "total": 95,
-  "withMeta": 95,
+  "generatedAt": "2026-12-11T13:15:52.597Z",
+  "total": 96,
+  "withMeta": 96,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -6347,6 +6347,100 @@
         {
           "title": "半星与自定义数量",
           "code": "<see-rate v-model=\"value\" :count=\"5\" allow-half @on-change=\"handleChange\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeRollingText",
+      "tag": "see-rolling-text",
+      "title": "翻滚文本",
+      "titleEn": "RollingText",
+      "category": "数据组件",
+      "description": "数字/字符翻滚动画组件，适合金额跳动、统计展示与抽奖结果等场景，支持方向、停止顺序与手动 start()。",
+      "docUrl": "/components/rolling-text/",
+      "props": [
+        {
+          "name": "text",
+          "required": false,
+          "type": "string | number",
+          "description": "目标文案（数字或字符串，按字符翻滚）",
+          "default": "''"
+        },
+        {
+          "name": "startText",
+          "required": false,
+          "type": "string | number",
+          "description": "起始文案（长度不足时左侧补齐）",
+          "default": "''"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "type": "number",
+          "description": "翻滚总时长（毫秒）",
+          "default": "1000"
+        },
+        {
+          "name": "direction",
+          "required": false,
+          "type": "'up' | 'down'",
+          "description": "翻滚方向",
+          "default": "'up'"
+        },
+        {
+          "name": "stopOrder",
+          "required": false,
+          "type": "'ltr' | 'rtl'",
+          "description": "各列停止顺序",
+          "default": "'ltr'"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number",
+          "description": "单列高度（rpx）",
+          "default": "40"
+        },
+        {
+          "name": "autoStart",
+          "required": false,
+          "type": "boolean",
+          "description": "自动开始",
+          "default": "true"
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": "string",
+          "description": "文字颜色",
+          "default": "''"
+        },
+        {
+          "name": "fontSize",
+          "required": false,
+          "type": "number",
+          "description": "字号（rpx）",
+          "default": "40"
+        },
+        {
+          "name": "fontWeight",
+          "required": false,
+          "type": "number | string",
+          "description": "字重",
+          "default": "600"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-rolling-text :text=\"1234\" :start-text=\"0\" />"
+        },
+        {
+          "title": "向下翻滚",
+          "code": "<see-rolling-text text=\"8888\" start-text=\"0000\" direction=\"down\" stop-order=\"rtl\" />"
         }
       ],
       "related": []
