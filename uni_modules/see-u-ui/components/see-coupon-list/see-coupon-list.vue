@@ -2,26 +2,36 @@
   <view class="see-coupon-list" role="region" :aria-label="resolvedAriaLabel">
     <view class="see-coupon-list__tabs" role="tablist">
       <view
+        id="see-coupon-list-tab-enabled"
         class="see-coupon-list__tab"
         :class="{ 'see-coupon-list__tab--active': activeTab === 'enabled' }"
         role="tab"
         :aria-selected="activeTab === 'enabled'"
+        aria-controls="see-coupon-list-panel-enabled"
         @tap="activeTab = 'enabled'"
       >
         <text class="see-coupon-list__tab-text">{{ enabledTitle }}{{ isShowCount ? '(' + coupons.length + ')' : '' }}</text>
       </view>
       <view
+        id="see-coupon-list-tab-disabled"
         class="see-coupon-list__tab"
         :class="{ 'see-coupon-list__tab--active': activeTab === 'disabled' }"
         role="tab"
         :aria-selected="activeTab === 'disabled'"
+        aria-controls="see-coupon-list-panel-disabled"
         @tap="activeTab = 'disabled'"
       >
         <text class="see-coupon-list__tab-text">{{ disabledTitle }}{{ isShowCount ? '(' + disabledCoupons.length + ')' : '' }}</text>
       </view>
     </view>
 
-    <view v-show="activeTab === 'enabled'" class="see-coupon-list__panel" role="tabpanel">
+    <view
+      v-show="activeTab === 'enabled'"
+      id="see-coupon-list-panel-enabled"
+      class="see-coupon-list__panel"
+      role="tabpanel"
+      aria-labelledby="see-coupon-list-tab-enabled"
+    >
       <view v-if="!coupons.length" class="see-coupon-list__empty">
         <slot name="empty">
           <text class="see-coupon-list__empty-text">{{ emptyText }}</text>
@@ -32,6 +42,9 @@
         :key="item.id"
         class="see-coupon-list__row"
         :class="{ 'see-coupon-list__row--checked': isChecked(item) }"
+        role="radio"
+        :aria-checked="isChecked(item) ? 'true' : 'false'"
+        :aria-label="rowAriaLabel(item)"
         @tap="handleSelect(item, index)"
       >
         <view v-if="isSwitchable" class="see-coupon-list__check" :style="checkStyle(item)" aria-hidden="true">
@@ -56,7 +69,13 @@
       </view>
     </view>
 
-    <view v-show="activeTab === 'disabled'" class="see-coupon-list__panel" role="tabpanel">
+    <view
+      v-show="activeTab === 'disabled'"
+      id="see-coupon-list-panel-disabled"
+      class="see-coupon-list__panel"
+      role="tabpanel"
+      aria-labelledby="see-coupon-list-tab-disabled"
+    >
       <view v-if="!disabledCoupons.length" class="see-coupon-list__empty">
         <slot name="disabled-empty">
           <text class="see-coupon-list__empty-text">{{ emptyText }}</text>
@@ -66,6 +85,9 @@
         v-for="(item, index) in disabledCoupons"
         :key="'d-' + item.id"
         class="see-coupon-list__row see-coupon-list__row--disabled"
+        role="button"
+        aria-disabled="true"
+        :aria-label="rowAriaLabel(item, true)"
         @tap="emit('onClickDisabled', item, index)"
       >
         <view class="see-coupon-list__card">
@@ -117,6 +139,14 @@ const emit = defineEmits<SeeCouponListEmits>()
 const activeTab = ref<'enabled' | 'disabled'>('enabled')
 const resolvedAriaLabel = computed(() => props.ariaLabel || '优惠券列表')
 const activeColor = 'var(--see-primary, #3c9cff)'
+
+function rowAriaLabel(item: CouponListItem, disabled = false): string {
+  const parts = [item.title, item.discountText || (item.amount != null ? String(item.amount) : ''), item.condition || item.reason]
+    .filter(Boolean)
+    .map(String)
+  const base = parts.join('，') || String(item.id)
+  return disabled ? base + '，不可用' : base
+}
 
 const isChecked = (item: CouponListItem) => String(item.id) === String(props.modelValue)
 

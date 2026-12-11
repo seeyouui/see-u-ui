@@ -54,4 +54,15 @@ describe('SeeCouponList', () => {
     })
     expect(wrapper.find('.custom-empty').exists()).toBe(true)
   })
+
+  it('exposes radio a11y on enabled rows and tab controls', async () => {
+    const wrapper = mount(SeeCouponList, {
+      props: { modelValue: 1, coupons }
+    })
+    const rows = wrapper.findAll('.see-coupon-list__row')
+    expect(rows[0].attributes('role')).toBe('radio')
+    expect(rows[0].attributes('aria-checked')).toBe('true')
+    expect(rows[1].attributes('aria-checked')).toBe('false')
+    expect(wrapper.find('#see-coupon-list-tab-enabled').attributes('aria-controls')).toBe('see-coupon-list-panel-enabled')
+  })
 })
