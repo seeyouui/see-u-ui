@@ -31,6 +31,13 @@
       }
     },
     {
+      "path": "pages/seeTextEllipsis/index",
+      "style": {
+        "navigationBarTitleText": "TextEllipsis 文本省略",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeColor/index",
       "style": {
         "navigationBarTitleText": "Color 色彩",

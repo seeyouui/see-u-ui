@@ -7,6 +7,7 @@ import type { CreateI18nOptions, I18nInstance, I18nUseReturn, LocaleMessages } f
 // 原有组件
 import { SeeButton } from './components/see-button/index'
 import { SeeText } from './components/see-text/index'
+import { SeeTextEllipsis } from './components/see-text-ellipsis/index'
 import { SeeLink } from './components/see-link/index'
 import { SeeTag } from './components/see-tag/index'
 import { SeeBadge } from './components/see-badge/index'
@@ -136,6 +137,7 @@ const components: Component[] = [
   // 原有组件
   SeeButton,
   SeeText,
+  SeeTextEllipsis,
   SeeLink,
   SeeTag,
   SeeBadge,
@@ -303,6 +305,7 @@ export {
   // 原有组件
   SeeButton,
   SeeText,
+  SeeTextEllipsis,
   SeeLink,
   SeeTag,
   SeeBadge,
@@ -417,6 +420,7 @@ export default {
 // 类型导出
 export type { CreateI18nOptions, I18nInstance, I18nUseReturn, LocaleMessages }
 export type { SeeButtonProps, SeeButtonEmits, ButtonType, ButtonSize } from './components/see-button/type'
+export type { SeeTextEllipsisProps, SeeTextEllipsisEmits, SeeTextEllipsisExpose, TextEllipsisPosition } from './components/see-text-ellipsis/type'
 export type { FormRule, FormInstance, FormItemInstance, ValidateResult, ValidateError } from './utils/shared/form-types'
 export type { CascaderOption } from './components/see-cascader/type'
 export type { SelectOption } from './components/see-select/type'

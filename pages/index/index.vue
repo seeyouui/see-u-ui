@@ -46,6 +46,7 @@ const list = [
       { en: 'Color', zh: '色彩', url: '/pages/seeColor/index' },
       { en: 'Button', zh: '按钮', url: '/pages/seeButton/index' },
       { en: 'Text', zh: '文本', url: '/pages/seeText/index' },
+      { en: 'TextEllipsis', zh: '文本省略', url: '/pages/seeTextEllipsis/index' },
       { en: 'Link', zh: '链接', url: '/pages/seeLink/index' },
       { en: 'Icon', zh: '图标', url: '/pages/seeIcon/index' },
       { en: 'Image', zh: '图片', url: '/pages/seeImage/index' },
