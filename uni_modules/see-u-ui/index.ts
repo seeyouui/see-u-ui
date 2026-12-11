@@ -36,6 +36,7 @@ import { SeeCascader } from './components/see-cascader/index'
 import { SeeDatetimePicker } from './components/see-datetime-picker/index'
 import { SeeCalendar } from './components/see-calendar/index'
 import { SeeUpload } from './components/see-upload/index'
+import { SeeImgCropper } from './components/see-img-cropper/index'
 import { SeeCode } from './components/see-code/index'
 import { SeePasswordInput } from './components/see-password-input/index'
 import { SeeKeyboard } from './components/see-keyboard/index'
@@ -179,6 +180,7 @@ const components: Component[] = [
   SeeDatetimePicker,
   SeeCalendar,
   SeeUpload,
+  SeeImgCropper,
   SeeCode,
   SeePasswordInput,
   SeeKeyboard,
@@ -359,6 +361,7 @@ export {
   SeeDatetimePicker,
   SeeCalendar,
   SeeUpload,
+  SeeImgCropper,
   SeeCode,
   SeePasswordInput,
   SeeKeyboard,
@@ -464,6 +467,7 @@ export type { CascaderOption } from './components/see-cascader/type'
 export type { SelectOption } from './components/see-select/type'
 export type { PickerOption, PickerColumn } from './components/see-picker/type'
 export type { UploadFileItem } from './components/see-upload/type'
+export type { SeeImgCropperProps, SeeImgCropperEmits, SeeImgCropperExpose, ImgCropperResult } from './components/see-img-cropper/type'
 export type { SeeLineProgressProps, SeeLineProgressStatus } from './components/see-line-progress/type'
 export type { SeeCircleProgressProps, SeeCircleProgressStatus, SeeCircleProgressStartPosition } from './components/see-circle-progress/type'
 export type { SeeSpaceProps, SpaceSize, SpaceDirection, SpaceAlign } from './components/see-space/type'

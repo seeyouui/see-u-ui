@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 121 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 122 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -873,6 +873,45 @@
 <see-form-item label="手机号" field="phone" :rules="phoneRules" is-required>
   <see-input v-model="formData.phone" />
 </see-form-item>
+```
+
+### ImgCropper 图片裁剪 `<see-img-cropper>`
+
+图片裁剪弹层：固定裁剪框内拖动/捏合缩放图片，支持旋转与导出，适合头像、封面等上传前二次裁切场景。
+文档: https://www.seeuui.cn/components/img-cropper/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| show | `boolean` | 否 | false | 是否显示（v-model:show） |
+| src | `string` | 否 | '' | 待裁剪图片地址（本地临时路径或网络 URL） |
+| aspectRatio | `number` | 否 | 1 | 裁剪框宽高比（宽/高），例如 1 为正方形、16/9 为宽屏 |
+| cropWidth | `string` | 否 | '560rpx' | 裁剪框宽度（CSS 长度，高度由 aspectRatio 推导） |
+| maxZoom | `number` | 否 | 3 | 最大缩放倍数（相对铺满裁剪框的基准） |
+| isShowRotate | `boolean` | 否 | true | 是否显示旋转按钮 |
+| exportType | `'png' \| 'jpg'` | 否 | 'png' | 导出图片类型 |
+| quality | `number` | 否 | 0.92 | JPG 质量 0-1 |
+| outputWidth | `number` | 否 | 0 | 导出宽度（px）；不传则按原图像素裁剪尺寸 |
+| cancelText | `string` | 否 | '取消' | 取消按钮文案 |
+| confirmText | `string` | 否 | '完成' | 确认按钮文案 |
+| title | `string` | 否 | '裁剪' | 顶部标题 |
+| overlayBackground | `string` | 否 | 'rgba(0, 0, 0, 0.9)' | 遮罩背景 |
+| zIndex | `number` | 否 | 2100 | z-index |
+| duration | `number` | 否 | 280 | 动画时长 ms |
+| isLockScroll | `boolean` | 否 | true | 是否锁定背景滚动 |
+| ariaLabel | `string` | 否 | '图片裁剪' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-img-cropper v-model:show="show" :src="src" @on-confirm="onConfirm" />
+```
+```html
+<see-img-cropper v-model:show="show" :src="src" :aspect-ratio="16/9" />
+```
+```html
+<see-img-cropper v-model:show="show" :src="src" export-type="jpg" :quality="0.9" :output-width="720" />
 ```
 
 ### Input 输入框 `<see-input>`
