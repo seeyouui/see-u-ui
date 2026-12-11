@@ -23,7 +23,9 @@ const props = withDefaults(defineProps<SeeCountDownProps>(), {
   zeroPad: true,
   textColor: 'var(--see-text-color, #303133)',
   fontSize: '28rpx',
-  block: false
+  block: false,
+  ariaLabel: '',
+  ariaLive: 'off'
 })
 
 const emit = defineEmits<{
@@ -65,6 +67,8 @@ const formatted = computed(() => {
   if (props.format) return text
   return text.replace(/:/g, props.separator)
 })
+
+const resolvedAriaLabel = computed(() => props.ariaLabel || formatted.value)
 
 const rootClasses = computed(() => [
   'see-count-down',
@@ -115,7 +119,7 @@ defineExpose({
 </script>
 
 <template>
-  <view :class="rootClasses" :style="rootStyle">
+  <view :class="rootClasses" :style="rootStyle" role="timer" :aria-label="resolvedAriaLabel" :aria-live="ariaLive" aria-atomic="true">
     <slot v-bind="slotScope">{{ formatted }}</slot>
   </view>
 </template>
