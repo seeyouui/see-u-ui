@@ -741,12 +741,26 @@ lifecycleHooks.forEach((lifecycle) => {
 })
 
 // ==================== 模块 Mock ====================
+// 页面级 onPageScroll 回调登记表：非 H5 平台用例通过 __triggerPageScroll 模拟页面滚动
+const pageScrollHandlers = new Set<(e: { scrollTop: number }) => void>()
+;(globalThis as any).__pageScrollHandlers = pageScrollHandlers
+;(globalThis as any).__triggerPageScroll = (scrollTop: number) => {
+  pageScrollHandlers.forEach((handler) => handler({ scrollTop }))
+}
+
 vi.mock('@dcloudio/uni-app', () => ({
   onShow: vi.fn(),
   onHide: vi.fn(),
   onLaunch: vi.fn(),
+  onLoad: vi.fn(),
+  onReady: vi.fn(),
   onUnload: vi.fn(),
-  onError: vi.fn()
+  onError: vi.fn(),
+  onReachBottom: vi.fn(),
+  onPullDownRefresh: vi.fn(),
+  onPageScroll: vi.fn((handler: (e: { scrollTop: number }) => void) => {
+    ;(globalThis as any).__pageScrollHandlers.add(handler)
+  })
 }))
 
 // ==================== 触摸事件 Mock ====================

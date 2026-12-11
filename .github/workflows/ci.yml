@@ -40,6 +40,9 @@ jobs:
       - name: Unit tests (H5)
         run: pnpm test:run
 
+      - name: Unit tests (MP-WEIXIN branches)
+        run: pnpm test:mp
+
       - name: AI artifacts up to date (registry / web-types / llms / AGENTS)
         run: pnpm ai:check
         env:
