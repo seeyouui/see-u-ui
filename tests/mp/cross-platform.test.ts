@@ -16,6 +16,9 @@ import SeeLoadingPage from '../../uni_modules/see-u-ui/components/see-loading-pa
 import SeeSkeletonGlobal from '../../uni_modules/see-u-ui/components/see-skeleton-global/see-skeleton-global.vue'
 import SeeSignature from '../../uni_modules/see-u-ui/components/see-signature/see-signature.vue'
 import SeeShareSheet from '../../uni_modules/see-u-ui/components/see-share-sheet/see-share-sheet.vue'
+import SeePullRefresh from '../../uni_modules/see-u-ui/components/see-pull-refresh/see-pull-refresh.vue'
+import SeeFab from '../../uni_modules/see-u-ui/components/see-fab/see-fab.vue'
+import SeeScratchCard from '../../uni_modules/see-u-ui/components/see-scratch-card/see-scratch-card.vue'
 import type { SeeSignatureExpose } from '../../uni_modules/see-u-ui/components/see-signature/type'
 import { useScrollSpy, type UseScrollSpyReturn } from '../../uni_modules/see-u-ui/utils/hooks/useScrollSpy'
 import { useSkeletonGlobal } from '../../uni_modules/see-u-ui/utils/hooks/useSkeletonGlobal'
@@ -193,6 +196,111 @@ describe('MP-WEIXIN 跨端分支', () => {
       wrapper.unmount()
       if (hadShare && nav) nav.share = prevShare
       ;(globalThis as any).uni = uniApi
+    })
+  })
+
+  describe('SeePullRefresh', () => {
+    const touch = async (wrapper: ReturnType<typeof mount>, type: 'touchstart' | 'touchmove' | 'touchend', clientY: number) => {
+      if (type === 'touchend') {
+        return wrapper.trigger(type, {
+          touches: [],
+          changedTouches: [{ clientX: 0, clientY }]
+        })
+      }
+      return wrapper.trigger(type, {
+        touches: [{ clientX: 0, clientY }],
+        changedTouches: [{ clientX: 0, clientY }]
+      })
+    }
+
+    const mountPR = (props: Record<string, unknown> = {}) =>
+      mount(SeePullRefresh, {
+        props: props as never,
+        global: {
+          stubs: {
+            SeeLoadingIcon: {
+              name: 'SeeLoadingIcon',
+              template: '<view class="stub-loading-icon" />'
+            }
+          }
+        }
+      })
+
+    it('无 document 时不传 scrollTop 视为顶部，可下拉触发刷新', async () => {
+      const wrapper = mountPR({ pullDistance: 50, damping: 1 })
+      await touch(wrapper, 'touchstart', 0)
+      await touch(wrapper, 'touchmove', 80)
+      await touch(wrapper, 'touchend', 80)
+      await nextTick()
+      expect(wrapper.emitted('onRefresh')).toBeTruthy()
+      expect(wrapper.emitted('onUpdate:refreshing')?.[0]).toEqual([true])
+      wrapper.unmount()
+    })
+
+    it('外部 scrollTop > 0 时禁止下拉（小程序应透传页面滚动）', async () => {
+      const wrapper = mountPR({ pullDistance: 50, damping: 1, scrollTop: 40 })
+      await touch(wrapper, 'touchstart', 0)
+      await touch(wrapper, 'touchmove', 80)
+      await touch(wrapper, 'touchend', 80)
+      await nextTick()
+      expect(wrapper.emitted('onRefresh')).toBeFalsy()
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeeFab', () => {
+    const touchEvent = (type: string, touches: { clientX: number; clientY: number }[]) => {
+      const ev = new Event(type, { bubbles: true, cancelable: true }) as any
+      ev.touches = touches
+      ev.changedTouches = touches
+      return ev
+    }
+
+    it('可拖拽吸边：优先 uni.getSystemInfoSync 取窗口尺寸，不依赖 window.innerWidth', async () => {
+      const uniApi = (globalThis as any).uni
+      const getSystemInfoSync = vi.fn(() => ({
+        windowWidth: 375,
+        windowHeight: 667,
+        screenWidth: 375,
+        screenHeight: 667
+      }))
+      ;(globalThis as any).uni = { ...uniApi, getSystemInfoSync }
+
+      const wrapper = mount(SeeFab, {
+        props: { isDraggable: true, isMagnet: true, magnetGap: 16, position: 'right-bottom' }
+      })
+      const el = wrapper.find('.see-fab').element as HTMLElement
+      el.dispatchEvent(touchEvent('touchstart', [{ clientX: 300, clientY: 500 }]))
+      el.dispatchEvent(touchEvent('touchmove', [{ clientX: 40, clientY: 480 }]))
+      await nextTick()
+      el.dispatchEvent(touchEvent('touchend', [{ clientX: 40, clientY: 480 }]))
+      await nextTick()
+
+      expect(getSystemInfoSync).toHaveBeenCalled()
+      const end = wrapper.emitted('onDragEnd')?.[0]?.[0] as { left: number }
+      expect(end).toBeTruthy()
+      expect(end.left).toBe(16)
+      wrapper.unmount()
+      ;(globalThis as any).uni = uniApi
+    })
+  })
+
+  describe('SeeScratchCard', () => {
+    it('MP 分支可挂载：canvas-id 生效，coverColor 含 var() 不抛错', async () => {
+      const wrapper = mount(SeeScratchCard, {
+        props: {
+          canvasId: 'mp-scratch-r57',
+          coverColor: 'var(--see-fill-color, #b8b8b8)',
+          coverText: '刮开'
+        }
+      })
+      await nextTick()
+      const canvas = wrapper.find('canvas')
+      expect(canvas.exists()).toBe(true)
+      // 小程序条件编译走 canvas-id；H5 的 CSS 变量测色分支已剔除，挂载不应抛错
+      expect(canvas.attributes('canvas-id') || canvas.attributes('id')).toBe('mp-scratch-r57')
+      expect(wrapper.find('.see-scratch-card').exists()).toBe(true)
+      wrapper.unmount()
     })
   })
 })
