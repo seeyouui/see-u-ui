@@ -67,10 +67,23 @@ function genLlmsFull() {
       if (c.props.length) {
         L.push('**Props**')
         L.push('')
-        L.push('| 属性 | 类型 | 必填 | 说明 |')
-        L.push('| --- | --- | --- | --- |')
+        L.push('| 属性 | 类型 | 必填 | 默认值 | 说明 |')
+        L.push('| --- | --- | --- | --- | --- |')
         for (const p of c.props) {
-          L.push('| ' + p.name + ' | `' + p.type.replace(/\|/g, '\\|') + '` | ' + (p.required ? '是' : '否') + ' | ' + (p.description || '') + ' |')
+          const def = p.default != null ? String(p.default).replace(/\|/g, '\\|') : '-'
+          L.push(
+            '| ' +
+              p.name +
+              ' | `' +
+              p.type.replace(/\|/g, '\\|') +
+              '` | ' +
+              (p.required ? '是' : '否') +
+              ' | ' +
+              def +
+              ' | ' +
+              (p.description || '') +
+              ' |'
+          )
         }
         L.push('')
       }

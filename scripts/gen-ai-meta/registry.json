@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T12:33:46.201Z",
+  "generatedAt": "2026-12-11T12:48:10.437Z",
   "total": 91,
   "withMeta": 91,
   "components": [
@@ -18,73 +18,85 @@
           "name": "show",
           "required": false,
           "type": "boolean",
-          "description": "是否显示（v-model） @default false"
+          "description": "是否显示（v-model）",
+          "default": "false"
         },
         {
           "name": "title",
           "required": false,
           "type": "string",
-          "description": "标题 @default ''"
+          "description": "标题",
+          "default": "''"
         },
         {
           "name": "description",
           "required": false,
           "type": "string",
-          "description": "描述文字 @default ''"
+          "description": "描述文字",
+          "default": "''"
         },
         {
           "name": "actions",
           "required": false,
           "type": "ActionSheetAction[]",
-          "description": "选项列表 @default []"
+          "description": "选项列表",
+          "default": "[]"
         },
         {
           "name": "cancelText",
           "required": false,
           "type": "string",
-          "description": "取消按钮文字 @default '取消'"
+          "description": "取消按钮文字",
+          "default": "'取消'"
         },
         {
           "name": "isShowCancelBtn",
           "required": false,
           "type": "boolean",
-          "description": "是否显示取消按钮 @default true"
+          "description": "是否显示取消按钮",
+          "default": "true"
         },
         {
           "name": "zIndex",
           "required": false,
           "type": "number",
-          "description": "z-index @default 1001"
+          "description": "z-index",
+          "default": "1001"
         },
         {
           "name": "duration",
           "required": false,
           "type": "number",
-          "description": "动画时长 @default 300"
+          "description": "动画时长",
+          "default": "300"
         },
         {
           "name": "isCloseOnClickOverlay",
           "required": false,
           "type": "boolean",
-          "description": "点击遮罩是否关闭 @default true"
+          "description": "点击遮罩是否关闭",
+          "default": "true"
         },
         {
           "name": "isRound",
           "required": false,
           "type": "boolean",
-          "description": "是否圆角 @default true"
+          "description": "是否圆角",
+          "default": "true"
         },
         {
           "name": "isSafeArea",
           "required": false,
           "type": "boolean",
-          "description": "是否适配安全区 @default true"
+          "description": "是否适配安全区",
+          "default": "true"
         },
         {
           "name": "beforeClose",
           "required": false,
           "type": "(() => boolean | Promise<boolean>) | null",
-          "description": "关闭前钩子 @default null"
+          "description": "关闭前钩子",
+          "default": "null"
         }
       ],
       "emits": [],
@@ -114,79 +126,92 @@
           "name": "type",
           "required": false,
           "type": "'success' | 'error' | 'warning' | 'info'",
-          "description": "提示类型 @default 'info'"
+          "description": "提示类型",
+          "default": "'info'"
         },
         {
           "name": "title",
           "required": false,
           "type": "string",
-          "description": "标题 @default ''"
+          "description": "标题",
+          "default": "''"
         },
         {
           "name": "content",
           "required": false,
           "type": "string",
-          "description": "内容文字 @default ''"
+          "description": "内容文字",
+          "default": "''"
         },
         {
           "name": "effect",
           "required": false,
           "type": "'light' | 'dark' | 'border'",
-          "description": "显示效果 @default 'light'"
+          "description": "显示效果",
+          "default": "'light'"
         },
         {
           "name": "isClosable",
           "required": false,
           "type": "boolean",
-          "description": "是否可关闭 @default false"
+          "description": "是否可关闭",
+          "default": "false"
         },
         {
           "name": "isShowIcon",
           "required": false,
           "type": "boolean",
-          "description": "是否显示图标 @default true"
+          "description": "是否显示图标",
+          "default": "true"
         },
         {
           "name": "icon",
           "required": false,
           "type": "string",
-          "description": "自定义图标（覆盖类型图标） @default ''"
+          "description": "自定义图标（覆盖类型图标）",
+          "default": "''"
         },
         {
           "name": "isCollapsible",
           "required": false,
           "type": "boolean",
-          "description": "是否可折叠（长内容时） @default false"
+          "description": "是否可折叠（长内容时）",
+          "default": "false"
         },
         {
           "name": "isCollapsed",
           "required": false,
           "type": "boolean",
-          "description": "默认是否折叠 @default false"
+          "description": "默认是否折叠",
+          "default": "false"
         },
         {
           "name": "actionText",
           "required": false,
           "type": "string",
-          "description": "操作文字 @default ''"
+          "description": "操作文字",
+          "default": "''"
         },
         {
           "name": "isCenter",
           "required": false,
           "type": "boolean",
-          "description": "文字是否居中 @default false"
+          "description": "文字是否居中",
+          "default": "false"
         },
         {
           "name": "isShow",
           "required": false,
           "type": "boolean",
-          "description": "是否显示（v-model） @default true"
+          "description": "是否显示（v-model）",
+          "default": "true"
         },
         {
           "name": "isAnimated",
           "required": false,
           "type": "boolean",
-          "description": "是否启用动画 @default true"
+          "description": "是否启用动画",
+          "default": "true"
         }
       ],
       "emits": [],
@@ -402,13 +427,15 @@
           "name": "padding",
           "required": false,
           "type": "string",
-          "description": "内边距，支持 CSS padding 值 @default '0'"
+          "description": "内边距，支持 CSS padding 值",
+          "default": "'0'"
         },
         {
           "name": "margin",
           "required": false,
           "type": "string",
-          "description": "外边距，支持 CSS margin 值 @default '0'"
+          "description": "外边距，支持 CSS margin 值",
+          "default": "'0'"
         },
         {
           "name": "bgColor",
@@ -420,7 +447,8 @@
           "name": "width",
           "required": false,
           "type": "string",
-          "description": "宽度，支持 CSS 宽度值 @default '100%'"
+          "description": "宽度，支持 CSS 宽度值",
+          "default": "'100%'"
         },
         {
           "name": "height",
@@ -432,7 +460,8 @@
           "name": "radius",
           "required": false,
           "type": "string",
-          "description": "圆角大小 @default '0'"
+          "description": "圆角大小",
+          "default": "'0'"
         },
         {
           "name": "shadow",
@@ -444,7 +473,8 @@
           "name": "border",
           "required": false,
           "type": "string",
-          "description": "边框宽度 @default '0'"
+          "description": "边框宽度",
+          "default": "'0'"
         },
         {
           "name": "borderColor",
@@ -845,37 +875,43 @@
           "name": "shadow",
           "required": false,
           "type": "'never' | 'always' | 'hover'",
-          "description": "阴影大小 @default 'always'"
+          "description": "阴影大小",
+          "default": "'always'"
         },
         {
           "name": "padding",
           "required": false,
           "type": "string",
-          "description": "卡片内边距 @default '30rpx'"
+          "description": "卡片内边距",
+          "default": "'30rpx'"
         },
         {
           "name": "radius",
           "required": false,
           "type": "string",
-          "description": "圆角大小 @default '16rpx'"
+          "description": "圆角大小",
+          "default": "'16rpx'"
         },
         {
           "name": "margin",
           "required": false,
           "type": "string",
-          "description": "卡片外边距 @default '30rpx'"
+          "description": "卡片外边距",
+          "default": "'30rpx'"
         },
         {
           "name": "border",
           "required": false,
           "type": "boolean",
-          "description": "是否显示边框 @default true"
+          "description": "是否显示边框",
+          "default": "true"
         },
         {
           "name": "width",
           "required": false,
           "type": "string",
-          "description": "卡片宽度 @default '100%'"
+          "description": "卡片宽度",
+          "default": "'100%'"
         }
       ],
       "emits": [],
@@ -1087,13 +1123,15 @@
           "name": "iconSize",
           "required": false,
           "type": "string",
-          "description": "图标大小 @default '40rpx'"
+          "description": "图标大小",
+          "default": "'40rpx'"
         },
         {
           "name": "isLink",
           "required": false,
           "type": "boolean",
-          "description": "是否显示右侧箭头 @default false"
+          "description": "是否显示右侧箭头",
+          "default": "false"
         },
         {
           "name": "to",
@@ -1105,13 +1143,15 @@
           "name": "isRequired",
           "required": false,
           "type": "boolean",
-          "description": "是否显示表单必填星号 @default false"
+          "description": "是否显示表单必填星号",
+          "default": "false"
         },
         {
           "name": "border",
           "required": false,
           "type": "boolean",
-          "description": "是否显示下边框 @default true"
+          "description": "是否显示下边框",
+          "default": "true"
         },
         {
           "name": "height",
@@ -1123,19 +1163,22 @@
           "name": "clickEffect",
           "required": false,
           "type": "'background' | 'opacity' | 'none'",
-          "description": "点击反馈效果 @default 'background'"
+          "description": "点击反馈效果",
+          "default": "'background'"
         },
         {
           "name": "titleWidth",
           "required": false,
           "type": "string",
-          "description": "标题宽度 @default 'auto'"
+          "description": "标题宽度",
+          "default": "'auto'"
         },
         {
           "name": "isCenter",
           "required": false,
           "type": "boolean",
-          "description": "是否居中 @default false"
+          "description": "是否居中",
+          "default": "false"
         }
       ],
       "emits": [],
@@ -1343,31 +1386,36 @@
           "name": "percentage",
           "required": false,
           "type": "number",
-          "description": "当前进度值（相对 max） @default 0"
+          "description": "当前进度值（相对 max）",
+          "default": "0"
         },
         {
           "name": "max",
           "required": false,
           "type": "number",
-          "description": "最大值 @default 100"
+          "description": "最大值",
+          "default": "100"
         },
         {
           "name": "size",
           "required": false,
           "type": "string",
-          "description": "圆环直径 @default '160rpx'"
+          "description": "圆环直径",
+          "default": "'160rpx'"
         },
         {
           "name": "strokeWidth",
           "required": false,
           "type": "string",
-          "description": "环宽 @default '12rpx'"
+          "description": "环宽",
+          "default": "'12rpx'"
         },
         {
           "name": "trackColor",
           "required": false,
           "type": "string",
-          "description": "轨道颜色 @default 'var(--see-fill-color-light, #f2f3f5)'"
+          "description": "轨道颜色",
+          "default": "'var(--see-fill-color-light, #f2f3f5)'"
         },
         {
           "name": "activeColor",
@@ -1379,13 +1427,15 @@
           "name": "status",
           "required": false,
           "type": "'normal' | 'success' | 'warning' | 'error'",
-          "description": "状态色 @default 'normal'"
+          "description": "状态色",
+          "default": "'normal'"
         },
         {
           "name": "showText",
           "required": false,
           "type": "boolean",
-          "description": "是否显示中心文字 @default true"
+          "description": "是否显示中心文字",
+          "default": "true"
         },
         {
           "name": "format",
@@ -1397,19 +1447,22 @@
           "name": "clockwise",
           "required": false,
           "type": "boolean",
-          "description": "是否顺时针 @default true"
+          "description": "是否顺时针",
+          "default": "true"
         },
         {
           "name": "inactive",
           "required": false,
           "type": "boolean",
-          "description": "是否使用禁用色 @default false"
+          "description": "是否使用禁用色",
+          "default": "false"
         },
         {
           "name": "duration",
           "required": false,
           "type": "number",
-          "description": "动画时长（ms） @default 300"
+          "description": "动画时长（ms）",
+          "default": "300"
         }
       ],
       "emits": [
@@ -1660,19 +1713,22 @@
           "name": "modelValue",
           "required": false,
           "type": "(string | number)[]",
-          "description": "当前展开项 name 数组（v-model） @default []"
+          "description": "当前展开项 name 数组（v-model）",
+          "default": "[]"
         },
         {
           "name": "isAccordion",
           "required": false,
           "type": "boolean",
-          "description": "是否手风琴模式 @default false"
+          "description": "是否手风琴模式",
+          "default": "false"
         },
         {
           "name": "isShowBorder",
           "required": false,
           "type": "boolean",
-          "description": "是否显示边框 @default true"
+          "description": "是否显示边框",
+          "default": "true"
         }
       ],
       "emits": [],
@@ -1721,37 +1777,43 @@
           "name": "text",
           "required": false,
           "type": "string",
-          "description": "要复制的文字 @default ''"
+          "description": "要复制的文字",
+          "default": "''"
         },
         {
           "name": "isShowToast",
           "required": false,
           "type": "boolean",
-          "description": "复制成功后是否显示 Toast @default true"
+          "description": "复制成功后是否显示 Toast",
+          "default": "true"
         },
         {
           "name": "toastMessage",
           "required": false,
           "type": "string",
-          "description": "成功提示文字 @default '复制成功'"
+          "description": "成功提示文字",
+          "default": "'复制成功'"
         },
         {
           "name": "toastDuration",
           "required": false,
           "type": "number",
-          "description": "Toast 显示时长 @default 1500"
+          "description": "Toast 显示时长",
+          "default": "1500"
         },
         {
           "name": "isDisabled",
           "required": false,
           "type": "boolean",
-          "description": "是否禁用复制 @default false"
+          "description": "是否禁用复制",
+          "default": "false"
         },
         {
           "name": "isHighlight",
           "required": false,
           "type": "boolean",
-          "description": "点击时是否高亮文字 @default false"
+          "description": "点击时是否高亮文字",
+          "default": "false"
         }
       ],
       "emits": [],
@@ -2514,7 +2576,8 @@
           "name": "position",
           "required": false,
           "type": "'right-bottom' | 'left-bottom' | 'right-top' | 'left-top'",
-          "description": "预设贴边位置（与 right/bottom/left/top 叠加，未显式传偏移时使用默认间距） @default 'right-bottom'"
+          "description": "预设贴边位置（与 right/bottom/left/top 叠加，未显式传偏移时使用默认间距）",
+          "default": "'right-bottom'"
         },
         {
           "name": "right",
@@ -2544,43 +2607,50 @@
           "name": "icon",
           "required": false,
           "type": "string",
-          "description": "图标（Unicode / emoji / 文字） @default '+'"
+          "description": "图标（Unicode / emoji / 文字）",
+          "default": "'+'"
         },
         {
           "name": "text",
           "required": false,
           "type": "string",
-          "description": "可选文字（与图标并排；空则只显示图标） @default ''"
+          "description": "可选文字（与图标并排；空则只显示图标）",
+          "default": "''"
         },
         {
           "name": "type",
           "required": false,
           "type": "'primary' | 'success' | 'warning' | 'error' | 'info'",
-          "description": "主题类型 @default 'primary'"
+          "description": "主题类型",
+          "default": "'primary'"
         },
         {
           "name": "size",
           "required": false,
           "type": "'small' | 'middle' | 'large'",
-          "description": "尺寸 @default 'middle'"
+          "description": "尺寸",
+          "default": "'middle'"
         },
         {
           "name": "shape",
           "required": false,
           "type": "'circle' | 'square'",
-          "description": "形状 @default 'circle'"
+          "description": "形状",
+          "default": "'circle'"
         },
         {
           "name": "zIndex",
           "required": false,
           "type": "number",
-          "description": "层级 @default 999"
+          "description": "层级",
+          "default": "999"
         },
         {
           "name": "isDisabled",
           "required": false,
           "type": "boolean",
-          "description": "是否禁用 @default false"
+          "description": "是否禁用",
+          "default": "false"
         },
         {
           "name": "bgColor",
@@ -2604,7 +2674,8 @@
           "name": "isCustom",
           "required": false,
           "type": "boolean",
-          "description": "是否使用自定义插槽（隐藏默认图标/文字） @default false"
+          "description": "是否使用自定义插槽（隐藏默认图标/文字）",
+          "default": "false"
         }
       ],
       "emits": [],
@@ -2802,37 +2873,43 @@
           "name": "columns",
           "required": false,
           "type": "number",
-          "description": "列数 @default 4"
+          "description": "列数",
+          "default": "4"
         },
         {
           "name": "gap",
           "required": false,
           "type": "number | string",
-          "description": "间距 @default 0"
+          "description": "间距",
+          "default": "0"
         },
         {
           "name": "border",
           "required": false,
           "type": "boolean",
-          "description": "是否显示边框 @default false"
+          "description": "是否显示边框",
+          "default": "false"
         },
         {
           "name": "borderColor",
           "required": false,
           "type": "string",
-          "description": "边框颜色 @default 'var(--see-border-color)'"
+          "description": "边框颜色",
+          "default": "'var(--see-border-color)'"
         },
         {
           "name": "isSquare",
           "required": false,
           "type": "boolean",
-          "description": "是否正方形显示 @default false"
+          "description": "是否正方形显示",
+          "default": "false"
         },
         {
           "name": "isClickable",
           "required": false,
           "type": "boolean",
-          "description": "是否开启点击反馈 @default false"
+          "description": "是否开启点击反馈",
+          "default": "false"
         }
       ],
       "emits": [],
@@ -3465,31 +3542,36 @@
           "name": "direction",
           "required": false,
           "type": "'row' | 'column'",
-          "description": "Flex 方向 @default 'row'"
+          "description": "Flex 方向",
+          "default": "'row'"
         },
         {
           "name": "wrap",
           "required": false,
           "type": "'nowrap' | 'wrap' | 'wrap-reverse'",
-          "description": "Flex 换行 @default 'wrap'"
+          "description": "Flex 换行",
+          "default": "'wrap'"
         },
         {
           "name": "justify",
           "required": false,
           "type": "'flex-start' | 'flex-end' | 'center' | 'space-between' | 'space-around' | 'space-evenly'",
-          "description": "主轴对齐 @default 'flex-start'"
+          "description": "主轴对齐",
+          "default": "'flex-start'"
         },
         {
           "name": "align",
           "required": false,
           "type": "'flex-start' | 'flex-end' | 'center' | 'stretch' | 'baseline'",
-          "description": "交叉轴对齐 @default 'flex-start'"
+          "description": "交叉轴对齐",
+          "default": "'flex-start'"
         },
         {
           "name": "gap",
           "required": false,
           "type": "number | string",
-          "description": "栅格间距 @default 0"
+          "description": "栅格间距",
+          "default": "0"
         }
       ],
       "emits": [],
@@ -3519,19 +3601,22 @@
           "name": "direction",
           "required": false,
           "type": "'horizontal' | 'vertical'",
-          "description": "方向 @default 'horizontal'"
+          "description": "方向",
+          "default": "'horizontal'"
         },
         {
           "name": "color",
           "required": false,
           "type": "string",
-          "description": "线条颜色 @default 'var(--see-border-color)'"
+          "description": "线条颜色",
+          "default": "'var(--see-border-color)'"
         },
         {
           "name": "size",
           "required": false,
           "type": "string",
-          "description": "线条粗细（宽度） @default '1px'"
+          "description": "线条粗细（宽度）",
+          "default": "'1px'"
         },
         {
           "name": "margin",
@@ -3543,13 +3628,15 @@
           "name": "isDashed",
           "required": false,
           "type": "boolean",
-          "description": "是否虚线 @default false"
+          "description": "是否虚线",
+          "default": "false"
         },
         {
           "name": "length",
           "required": false,
           "type": "string",
-          "description": "长度比例（水平方向时占父容器宽度的比例） @default '100%'"
+          "description": "长度比例（水平方向时占父容器宽度的比例）",
+          "default": "'100%'"
         }
       ],
       "emits": [],
@@ -3911,25 +3998,29 @@
           "name": "type",
           "required": false,
           "type": "'spinner' | 'circular' | 'dots' | 'pulse'",
-          "description": "动画类型 @default 'spinner'"
+          "description": "动画类型",
+          "default": "'spinner'"
         },
         {
           "name": "size",
           "required": false,
           "type": "string",
-          "description": "尺寸 @default '100rpx'"
+          "description": "尺寸",
+          "default": "'100rpx'"
         },
         {
           "name": "color",
           "required": false,
           "type": "string",
-          "description": "颜色 @default 'var(--see-primary)'"
+          "description": "颜色",
+          "default": "'var(--see-primary)'"
         },
         {
           "name": "speed",
           "required": false,
           "type": "number",
-          "description": "动画速度（秒） @default 0.8"
+          "description": "动画速度（秒）",
+          "default": "0.8"
         }
       ],
       "emits": [],
@@ -3959,37 +4050,43 @@
           "name": "loading",
           "required": false,
           "type": "boolean",
-          "description": "是否正在加载 @default true"
+          "description": "是否正在加载",
+          "default": "true"
         },
         {
           "name": "message",
           "required": false,
           "type": "string",
-          "description": "加载提示文字（为空时回退到 i18n；配合 isShowMessage 可完全隐藏） @default '加载中...'"
+          "description": "加载提示文字（为空时回退到 i18n；配合 isShowMessage 可完全隐藏）",
+          "default": "'加载中...'"
         },
         {
           "name": "isShowMessage",
           "required": false,
           "type": "boolean",
-          "description": "是否显示加载提示文字 @default true"
+          "description": "是否显示加载提示文字",
+          "default": "true"
         },
         {
           "name": "iconType",
           "required": false,
           "type": "LoadingIconType",
-          "description": "加载图标类型 @default 'spinner'"
+          "description": "加载图标类型",
+          "default": "'spinner'"
         },
         {
           "name": "iconSize",
           "required": false,
           "type": "string",
-          "description": "加载图标大小 @default '80rpx'"
+          "description": "加载图标大小",
+          "default": "'80rpx'"
         },
         {
           "name": "isFullscreen",
           "required": false,
           "type": "boolean",
-          "description": "是否全屏显示 @default false"
+          "description": "是否全屏显示",
+          "default": "false"
         },
         {
           "name": "background",
@@ -4001,7 +4098,8 @@
           "name": "zIndex",
           "required": false,
           "type": "number",
-          "description": "z-index @default 999"
+          "description": "z-index",
+          "default": "999"
         }
       ],
       "emits": [],
@@ -4176,103 +4274,120 @@
           "name": "show",
           "required": false,
           "type": "boolean",
-          "description": "是否显示（v-model） @default false"
+          "description": "是否显示（v-model）",
+          "default": "false"
         },
         {
           "name": "title",
           "required": false,
           "type": "string",
-          "description": "标题 @default ''"
+          "description": "标题",
+          "default": "''"
         },
         {
           "name": "content",
           "required": false,
           "type": "string",
-          "description": "内容文字 @default ''"
+          "description": "内容文字",
+          "default": "''"
         },
         {
           "name": "isShowHeader",
           "required": false,
           "type": "boolean",
-          "description": "是否显示标题栏 @default true"
+          "description": "是否显示标题栏",
+          "default": "true"
         },
         {
           "name": "isShowFooter",
           "required": false,
           "type": "boolean",
-          "description": "是否显示底部按钮区 @default true"
+          "description": "是否显示底部按钮区",
+          "default": "true"
         },
         {
           "name": "confirmText",
           "required": false,
           "type": "string",
-          "description": "确认按钮文字 @default '确认'"
+          "description": "确认按钮文字",
+          "default": "'确认'"
         },
         {
           "name": "cancelText",
           "required": false,
           "type": "string",
-          "description": "取消按钮文字 @default '取消'"
+          "description": "取消按钮文字",
+          "default": "'取消'"
         },
         {
           "name": "isShowCancelBtn",
           "required": false,
           "type": "boolean",
-          "description": "是否显示取消按钮 @default true"
+          "description": "是否显示取消按钮",
+          "default": "true"
         },
         {
           "name": "confirmType",
           "required": false,
           "type": "'primary' | 'danger' | 'warning'",
-          "description": "确认按钮类型 @default 'primary'"
+          "description": "确认按钮类型",
+          "default": "'primary'"
         },
         {
           "name": "isConfirmLoading",
           "required": false,
           "type": "boolean",
-          "description": "确认按钮是否加载中 @default false"
+          "description": "确认按钮是否加载中",
+          "default": "false"
         },
         {
           "name": "isConfirmDisabled",
           "required": false,
           "type": "boolean",
-          "description": "确认按钮是否禁用 @default false"
+          "description": "确认按钮是否禁用",
+          "default": "false"
         },
         {
           "name": "width",
           "required": false,
           "type": "string",
-          "description": "模态框宽度 @default '600rpx'"
+          "description": "模态框宽度",
+          "default": "'600rpx'"
         },
         {
           "name": "zIndex",
           "required": false,
           "type": "number",
-          "description": "z-index @default 1001"
+          "description": "z-index",
+          "default": "1001"
         },
         {
           "name": "duration",
           "required": false,
           "type": "number",
-          "description": "动画时长(ms) @default 300"
+          "description": "动画时长(ms)",
+          "default": "300"
         },
         {
           "name": "isCloseOnClickOverlay",
           "required": false,
           "type": "boolean",
-          "description": "点击遮罩是否关闭 @default false"
+          "description": "点击遮罩是否关闭",
+          "default": "false"
         },
         {
           "name": "isLockScroll",
           "required": false,
           "type": "boolean",
-          "description": "是否锁定背景滚动 @default true"
+          "description": "是否锁定背景滚动",
+          "default": "true"
         },
         {
           "name": "beforeClose",
           "required": false,
           "type": "((action: 'confirm' | 'cancel') => boolean | Promise<boolean>) | null",
-          "description": "关闭前钩子，接收触发来源 action 参数 @default null"
+          "description": "关闭前钩子，接收触发来源 action 参数",
+          "default": "null"
         }
       ],
       "emits": [],
@@ -4472,7 +4587,8 @@
           "name": "show",
           "required": false,
           "type": "boolean",
-          "description": "是否显示（v-model，如果提供则手动控制） @default false"
+          "description": "是否显示（v-model，如果提供则手动控制）",
+          "default": "false"
         },
         {
           "name": "text",
@@ -4490,7 +4606,8 @@
           "name": "isFullscreen",
           "required": false,
           "type": "boolean",
-          "description": "是否全屏显示 @default false"
+          "description": "是否全屏显示",
+          "default": "false"
         },
         {
           "name": "icon",
@@ -4502,13 +4619,15 @@
           "name": "autoCheck",
           "required": false,
           "type": "boolean",
-          "description": "是否自动监听网络状态 @default true"
+          "description": "是否自动监听网络状态",
+          "default": "true"
         },
         {
           "name": "retryInterval",
           "required": false,
           "type": "number",
-          "description": "重试间隔（毫秒），0 表示不自动重试 @default 0"
+          "description": "重试间隔（毫秒），0 表示不自动重试",
+          "default": "0"
         }
       ],
       "emits": [],
@@ -4538,85 +4657,99 @@
           "name": "text",
           "required": false,
           "type": "string",
-          "description": "通知文字 @default ''"
+          "description": "通知文字",
+          "default": "''"
         },
         {
           "name": "type",
           "required": false,
           "type": "'info' | 'warning' | 'error'",
-          "description": "通知类型 @default 'info'"
+          "description": "通知类型",
+          "default": "'info'"
         },
         {
           "name": "speed",
           "required": false,
           "type": "number",
-          "description": "滚动速度(px/s) @default 50"
+          "description": "滚动速度(px/s)",
+          "default": "50"
         },
         {
           "name": "isScrollable",
           "required": false,
           "type": "boolean",
-          "description": "是否可滚动（false 则文字不滚动） @default true"
+          "description": "是否可滚动（false 则文字不滚动）",
+          "default": "true"
         },
         {
           "name": "delay",
           "required": false,
           "type": "number",
-          "description": "滚动开始前停顿(ms) @default 1000"
+          "description": "滚动开始前停顿(ms)",
+          "default": "1000"
         },
         {
           "name": "isClosable",
           "required": false,
           "type": "boolean",
-          "description": "是否可关闭 @default false"
+          "description": "是否可关闭",
+          "default": "false"
         },
         {
           "name": "isShowIcon",
           "required": false,
           "type": "boolean",
-          "description": "是否显示左侧图标 @default true"
+          "description": "是否显示左侧图标",
+          "default": "true"
         },
         {
           "name": "icon",
           "required": false,
           "type": "string",
-          "description": "自定义图标（留空时按 type 显示内置图标） @default ''"
+          "description": "自定义图标（留空时按 type 显示内置图标）",
+          "default": "''"
         },
         {
           "name": "rightIcon",
           "required": false,
           "type": "string",
-          "description": "右侧图标 @default ''"
+          "description": "右侧图标",
+          "default": "''"
         },
         {
           "name": "isShow",
           "required": false,
           "type": "boolean",
-          "description": "是否显示（v-model） @default true"
+          "description": "是否显示（v-model）",
+          "default": "true"
         },
         {
           "name": "isPauseOnTouch",
           "required": false,
           "type": "boolean",
-          "description": "触摸时是否暂停滚动 @default true"
+          "description": "触摸时是否暂停滚动",
+          "default": "true"
         },
         {
           "name": "vertical",
           "required": false,
           "type": "boolean",
-          "description": "是否垂直滚动（多条消息轮播） @default false"
+          "description": "是否垂直滚动（多条消息轮播）",
+          "default": "false"
         },
         {
           "name": "messages",
           "required": false,
           "type": "string[]",
-          "description": "多条消息（vertical=true 时） @default []"
+          "description": "多条消息（vertical=true 时）",
+          "default": "[]"
         },
         {
           "name": "verticalInterval",
           "required": false,
           "type": "number",
-          "description": "垂直轮播间隔(ms) @default 3000"
+          "description": "垂直轮播间隔(ms)",
+          "default": "3000"
         }
       ],
       "emits": [],
@@ -4646,61 +4779,71 @@
           "name": "show",
           "required": false,
           "type": "boolean",
-          "description": "是否显示 @default false"
+          "description": "是否显示",
+          "default": "false"
         },
         {
           "name": "message",
           "required": false,
           "type": "string",
-          "description": "通知文字 @default ''"
+          "description": "通知文字",
+          "default": "''"
         },
         {
           "name": "type",
           "required": false,
           "type": "'success' | 'error' | 'warning' | 'info'",
-          "description": "通知类型 @default 'info'"
+          "description": "通知类型",
+          "default": "'info'"
         },
         {
           "name": "duration",
           "required": false,
           "type": "number",
-          "description": "显示时长(ms) @default 3000"
+          "description": "显示时长(ms)",
+          "default": "3000"
         },
         {
           "name": "icon",
           "required": false,
           "type": "string",
-          "description": "自定义图标 @default ''"
+          "description": "自定义图标",
+          "default": "''"
         },
         {
           "name": "color",
           "required": false,
           "type": "string",
-          "description": "自定义文字色 @default ''"
+          "description": "自定义文字色",
+          "default": "''"
         },
         {
           "name": "background",
           "required": false,
           "type": "string",
-          "description": "自定义背景色 @default ''"
+          "description": "自定义背景色",
+          "default": "''"
         },
         {
           "name": "isClosable",
           "required": false,
           "type": "boolean",
-          "description": "是否可手动关闭 @default false"
+          "description": "是否可手动关闭",
+          "default": "false"
         },
         {
           "name": "zIndex",
           "required": false,
           "type": "number",
-          "description": "z-index @default 2000"
+          "description": "z-index",
+          "default": "2000"
         },
         {
           "name": "isSafeArea",
           "required": false,
           "type": "boolean",
-          "description": "是否适配安全区 @default true"
+          "description": "是否适配安全区",
+          "default": "true"
         }
       ],
       "emits": [],
@@ -4874,43 +5017,50 @@
           "name": "show",
           "required": false,
           "type": "boolean",
-          "description": "是否显示遮罩层（v-model） @default false"
+          "description": "是否显示遮罩层（v-model）",
+          "default": "false"
         },
         {
           "name": "zIndex",
           "required": false,
           "type": "number",
-          "description": "z-index @default 1000"
+          "description": "z-index",
+          "default": "1000"
         },
         {
           "name": "background",
           "required": false,
           "type": "string",
-          "description": "背景色 默认读取主题变量 --see-overlay-bg（rgba(0, 0, 0, 0.6)），可通过覆盖该 CSS 变量统一修改 @default 'var(--see-overlay-bg)'"
+          "description": "背景色 默认读取主题变量 --see-overlay-bg（rgba(0, 0, 0, 0.6)），可通过覆盖该 CSS 变量统一修改",
+          "default": "'var(--see-overlay-bg)'"
         },
         {
           "name": "opacity",
           "required": false,
           "type": "number",
-          "description": "透明度 @default 1"
+          "description": "透明度",
+          "default": "1"
         },
         {
           "name": "clickable",
           "required": false,
           "type": "boolean",
-          "description": "是否可点击关闭 @default true"
+          "description": "是否可点击关闭",
+          "default": "true"
         },
         {
           "name": "isAnimated",
           "required": false,
           "type": "boolean",
-          "description": "是否启用动画 @default true"
+          "description": "是否启用动画",
+          "default": "true"
         },
         {
           "name": "duration",
           "required": false,
           "type": "number",
-          "description": "动画持续时间（毫秒） @default 300"
+          "description": "动画持续时间（毫秒）",
+          "default": "300"
         }
       ],
       "emits": [],
@@ -5321,91 +5471,106 @@
           "name": "show",
           "required": false,
           "type": "boolean",
-          "description": "是否显示（v-model） @default false"
+          "description": "是否显示（v-model）",
+          "default": "false"
         },
         {
           "name": "position",
           "required": false,
           "type": "| 'top'",
-          "description": "弹出位置 @default 'bottom'"
+          "description": "弹出位置",
+          "default": "'bottom'"
         },
         {
           "name": "trigger",
           "required": false,
           "type": "'click' | 'hover' | 'manual'",
-          "description": "触发方式 @default 'click'"
+          "description": "触发方式",
+          "default": "'click'"
         },
         {
           "name": "title",
           "required": false,
           "type": "string",
-          "description": "标题 @default ''"
+          "description": "标题",
+          "default": "''"
         },
         {
           "name": "width",
           "required": false,
           "type": "string",
-          "description": "弹出宽度 @default 'auto'"
+          "description": "弹出宽度",
+          "default": "'auto'"
         },
         {
           "name": "maxWidth",
           "required": false,
           "type": "string",
-          "description": "最大宽度 @default '500rpx'"
+          "description": "最大宽度",
+          "default": "'500rpx'"
         },
         {
           "name": "offset",
           "required": false,
           "type": "number",
-          "description": "偏移距离(rpx) @default 12"
+          "description": "偏移距离(rpx)",
+          "default": "12"
         },
         {
           "name": "zIndex",
           "required": false,
           "type": "number",
-          "description": "z-index @default 2000"
+          "description": "z-index",
+          "default": "2000"
         },
         {
           "name": "isShowArrow",
           "required": false,
           "type": "boolean",
-          "description": "是否显示箭头 @default true"
+          "description": "是否显示箭头",
+          "default": "true"
         },
         {
           "name": "isShowCloseBtn",
           "required": false,
           "type": "boolean",
-          "description": "是否显示关闭按钮 @default false"
+          "description": "是否显示关闭按钮",
+          "default": "false"
         },
         {
           "name": "isCloseOnClickOutside",
           "required": false,
           "type": "boolean",
-          "description": "点击外部是否关闭 @default true"
+          "description": "点击外部是否关闭",
+          "default": "true"
         },
         {
           "name": "isCloseOnClickContent",
           "required": false,
           "type": "boolean",
-          "description": "点击内容是否关闭 @default false"
+          "description": "点击内容是否关闭",
+          "default": "false"
         },
         {
           "name": "isDisabled",
           "required": false,
           "type": "boolean",
-          "description": "是否禁用 @default false"
+          "description": "是否禁用",
+          "default": "false"
         },
         {
           "name": "isAnimated",
           "required": false,
           "type": "boolean",
-          "description": "是否启用动画 @default true"
+          "description": "是否启用动画",
+          "default": "true"
         },
         {
           "name": "duration",
           "required": false,
           "type": "number",
-          "description": "动画时长(ms) @default 250"
+          "description": "动画时长(ms)",
+          "default": "250"
         }
       ],
       "emits": [],
@@ -5435,115 +5600,134 @@
           "name": "show",
           "required": false,
           "type": "boolean",
-          "description": "是否显示弹出层（v-model） @default false"
+          "description": "是否显示弹出层（v-model）",
+          "default": "false"
         },
         {
           "name": "position",
           "required": false,
           "type": "'top' | 'bottom' | 'left' | 'right' | 'center'",
-          "description": "弹出位置 @default 'bottom'"
+          "description": "弹出位置",
+          "default": "'bottom'"
         },
         {
           "name": "zIndex",
           "required": false,
           "type": "number",
-          "description": "z-index @default 1000"
+          "description": "z-index",
+          "default": "1000"
         },
         {
           "name": "duration",
           "required": false,
           "type": "number",
-          "description": "动画时长(ms) @default 300"
+          "description": "动画时长(ms)",
+          "default": "300"
         },
         {
           "name": "isOverlay",
           "required": false,
           "type": "boolean",
-          "description": "是否显示遮罩 @default true"
+          "description": "是否显示遮罩",
+          "default": "true"
         },
         {
           "name": "overlayBackground",
           "required": false,
           "type": "string",
-          "description": "遮罩背景色 @default 'var(--see-overlay-bg)'"
+          "description": "遮罩背景色",
+          "default": "'var(--see-overlay-bg)'"
         },
         {
           "name": "overlayOpacity",
           "required": false,
           "type": "number",
-          "description": "遮罩透明度 @default 1"
+          "description": "遮罩透明度",
+          "default": "1"
         },
         {
           "name": "isCloseOnClickOverlay",
           "required": false,
           "type": "boolean",
-          "description": "点击遮罩是否关闭 @default true"
+          "description": "点击遮罩是否关闭",
+          "default": "true"
         },
         {
           "name": "isLockScroll",
           "required": false,
           "type": "boolean",
-          "description": "是否锁定背景滚动 @default true"
+          "description": "是否锁定背景滚动",
+          "default": "true"
         },
         {
           "name": "isShowCloseBtn",
           "required": false,
           "type": "boolean",
-          "description": "是否显示关闭按钮 @default false"
+          "description": "是否显示关闭按钮",
+          "default": "false"
         },
         {
           "name": "closeBtnPosition",
           "required": false,
           "type": "string",
-          "description": "关闭按钮位置 @default 'top-right'"
+          "description": "关闭按钮位置",
+          "default": "'top-right'"
         },
         {
           "name": "isRound",
           "required": false,
           "type": "boolean",
-          "description": "是否圆角（top/bottom 弹出时） @default true"
+          "description": "是否圆角（top/bottom 弹出时）",
+          "default": "true"
         },
         {
           "name": "borderRadius",
           "required": false,
           "type": "string",
-          "description": "自定义圆角值 @default '32rpx 32rpx 0 0'"
+          "description": "自定义圆角值",
+          "default": "'32rpx 32rpx 0 0'"
         },
         {
           "name": "isSafeArea",
           "required": false,
           "type": "boolean",
-          "description": "是否适配安全区 @default true"
+          "description": "是否适配安全区",
+          "default": "true"
         },
         {
           "name": "isShowHeader",
           "required": false,
           "type": "boolean",
-          "description": "是否显示标题栏 @default false"
+          "description": "是否显示标题栏",
+          "default": "false"
         },
         {
           "name": "title",
           "required": false,
           "type": "string",
-          "description": "标题文字 @default ''"
+          "description": "标题文字",
+          "default": "''"
         },
         {
           "name": "transitionName",
           "required": false,
           "type": "string",
-          "description": "过渡动画名称 @default 'see-popup'"
+          "description": "过渡动画名称",
+          "default": "'see-popup'"
         },
         {
           "name": "isCloseOnPressBack",
           "required": false,
           "type": "boolean",
-          "description": "是否响应返回键（App/H5） @default true"
+          "description": "是否响应返回键（App/H5）",
+          "default": "true"
         },
         {
           "name": "beforeClose",
           "required": false,
           "type": "(() => boolean | Promise<boolean>) | null",
-          "description": "关闭前钩子，返回 false 可阻止关闭 @default null"
+          "description": "关闭前钩子，返回 false 可阻止关闭",
+          "default": "null"
         }
       ],
       "emits": [],
@@ -5573,61 +5757,71 @@
           "name": "refreshing",
           "required": false,
           "type": "boolean",
-          "description": "是否处于刷新中（支持 v-model:refreshing） @default false"
+          "description": "是否处于刷新中（支持 v-model:refreshing）",
+          "default": "false"
         },
         {
           "name": "isDisabled",
           "required": false,
           "type": "boolean",
-          "description": "是否禁用下拉刷新 @default false"
+          "description": "是否禁用下拉刷新",
+          "default": "false"
         },
         {
           "name": "pullingText",
           "required": false,
           "type": "string",
-          "description": "下拉过程提示文案 @default '下拉即可刷新'"
+          "description": "下拉过程提示文案",
+          "default": "'下拉即可刷新'"
         },
         {
           "name": "loosingText",
           "required": false,
           "type": "string",
-          "description": "释放即可刷新文案 @default '释放即可刷新'"
+          "description": "释放即可刷新文案",
+          "default": "'释放即可刷新'"
         },
         {
           "name": "loadingText",
           "required": false,
           "type": "string",
-          "description": "加载中文案 @default '加载中...'"
+          "description": "加载中文案",
+          "default": "'加载中...'"
         },
         {
           "name": "successText",
           "required": false,
           "type": "string",
-          "description": "刷新成功文案（空则跳过成功态） @default ''"
+          "description": "刷新成功文案（空则跳过成功态）",
+          "default": "''"
         },
         {
           "name": "successDuration",
           "required": false,
           "type": "number",
-          "description": "成功提示展示时长（ms） @default 500"
+          "description": "成功提示展示时长（ms）",
+          "default": "500"
         },
         {
           "name": "pullDistance",
           "required": false,
           "type": "number",
-          "description": "触发刷新的下拉距离（px） @default 50"
+          "description": "触发刷新的下拉距离（px）",
+          "default": "50"
         },
         {
           "name": "headHeight",
           "required": false,
           "type": "number",
-          "description": "头部内容区高度（px） @default 50"
+          "description": "头部内容区高度（px）",
+          "default": "50"
         },
         {
           "name": "damping",
           "required": false,
           "type": "number",
-          "description": "下拉阻尼系数（0-1，越小越难拉） @default 0.5"
+          "description": "下拉阻尼系数（0-1，越小越难拉）",
+          "default": "0.5"
         },
         {
           "name": "scrollTop",
@@ -6035,43 +6229,50 @@
           "name": "scrollX",
           "required": false,
           "type": "boolean",
-          "description": "是否允许横向滚动 @default true"
+          "description": "是否允许横向滚动",
+          "default": "true"
         },
         {
           "name": "scrollY",
           "required": false,
           "type": "boolean",
-          "description": "是否允许纵向滚动 @default false"
+          "description": "是否允许纵向滚动",
+          "default": "false"
         },
         {
           "name": "showScrollbar",
           "required": false,
           "type": "boolean",
-          "description": "是否显示滚动条 @default false"
+          "description": "是否显示滚动条",
+          "default": "false"
         },
         {
           "name": "isAnimated",
           "required": false,
           "type": "boolean",
-          "description": "是否启用滚动动画 @default true"
+          "description": "是否启用滚动动画",
+          "default": "true"
         },
         {
           "name": "paddingLeft",
           "required": false,
           "type": "string",
-          "description": "左侧间距 @default '30rpx'"
+          "description": "左侧间距",
+          "default": "'30rpx'"
         },
         {
           "name": "itemGap",
           "required": false,
           "type": "string",
-          "description": "列表项间距 @default '20rpx'"
+          "description": "列表项间距",
+          "default": "'20rpx'"
         },
         {
           "name": "loadMoreThreshold",
           "required": false,
           "type": "number",
-          "description": "触发加载更多的距离阈值（px） @default 50"
+          "description": "触发加载更多的距离阈值（px）",
+          "default": "50"
         }
       ],
       "emits": [],
@@ -6407,73 +6608,85 @@
           "name": "show",
           "required": false,
           "type": "boolean",
-          "description": "是否显示（v-model:show） @default false"
+          "description": "是否显示（v-model:show）",
+          "default": "false"
         },
         {
           "name": "title",
           "required": false,
           "type": "string",
-          "description": "标题 @default ''"
+          "description": "标题",
+          "default": "''"
         },
         {
           "name": "description",
           "required": false,
           "type": "string",
-          "description": "描述 @default ''"
+          "description": "描述",
+          "default": "''"
         },
         {
           "name": "options",
           "required": false,
           "type": "ShareSheetOption[] | ShareSheetOption[][]",
-          "description": "选项；支持一维或二维（多行） @default []"
+          "description": "选项；支持一维或二维（多行）",
+          "default": "[]"
         },
         {
           "name": "cancelText",
           "required": false,
           "type": "string",
-          "description": "取消按钮文字 @default '取消'"
+          "description": "取消按钮文字",
+          "default": "'取消'"
         },
         {
           "name": "isShowCancelBtn",
           "required": false,
           "type": "boolean",
-          "description": "是否显示取消按钮 @default true"
+          "description": "是否显示取消按钮",
+          "default": "true"
         },
         {
           "name": "columnNum",
           "required": false,
           "type": "number",
-          "description": "每行显示个数（仅一维 options 时生效） @default 4"
+          "description": "每行显示个数（仅一维 options 时生效）",
+          "default": "4"
         },
         {
           "name": "zIndex",
           "required": false,
           "type": "number",
-          "description": "z-index @default 1001"
+          "description": "z-index",
+          "default": "1001"
         },
         {
           "name": "duration",
           "required": false,
           "type": "number",
-          "description": "动画时长 @default 300"
+          "description": "动画时长",
+          "default": "300"
         },
         {
           "name": "isCloseOnClickOverlay",
           "required": false,
           "type": "boolean",
-          "description": "点击遮罩是否关闭 @default true"
+          "description": "点击遮罩是否关闭",
+          "default": "true"
         },
         {
           "name": "isRound",
           "required": false,
           "type": "boolean",
-          "description": "是否圆角 @default true"
+          "description": "是否圆角",
+          "default": "true"
         },
         {
           "name": "isSafeArea",
           "required": false,
           "type": "boolean",
-          "description": "是否适配安全区 @default true"
+          "description": "是否适配安全区",
+          "default": "true"
         }
       ],
       "emits": [],
@@ -6499,43 +6712,50 @@
           "name": "modelValue",
           "required": false,
           "type": "string | number",
-          "description": "当前选中项（name 或索引） @default 0"
+          "description": "当前选中项（name 或索引）",
+          "default": "0"
         },
         {
           "name": "items",
           "required": false,
           "type": "SidebarItem[]",
-          "description": "选项列表 @default []"
+          "description": "选项列表",
+          "default": "[]"
         },
         {
           "name": "width",
           "required": false,
           "type": "string",
-          "description": "宽度 @default '180rpx'"
+          "description": "宽度",
+          "default": "'180rpx'"
         },
         {
           "name": "activeColor",
           "required": false,
           "type": "string",
-          "description": "选中色（指示条与文字） @default ''"
+          "description": "选中色（指示条与文字）",
+          "default": "''"
         },
         {
           "name": "inactiveColor",
           "required": false,
           "type": "string",
-          "description": "未选中文字色 @default ''"
+          "description": "未选中文字色",
+          "default": "''"
         },
         {
           "name": "bgColor",
           "required": false,
           "type": "string",
-          "description": "背景色 @default ''"
+          "description": "背景色",
+          "default": "''"
         },
         {
           "name": "showIndicator",
           "required": false,
           "type": "boolean",
-          "description": "是否显示左侧选中指示条 @default true"
+          "description": "是否显示左侧选中指示条",
+          "default": "true"
         }
       ],
       "emits": [],
@@ -6565,49 +6785,57 @@
           "name": "width",
           "required": false,
           "type": "string",
-          "description": "画布宽度（CSS 长度） @default '100%'"
+          "description": "画布宽度（CSS 长度）",
+          "default": "'100%'"
         },
         {
           "name": "height",
           "required": false,
           "type": "string",
-          "description": "画布高度（CSS 长度） @default '400rpx'"
+          "description": "画布高度（CSS 长度）",
+          "default": "'400rpx'"
         },
         {
           "name": "penColor",
           "required": false,
           "type": "string",
-          "description": "笔触颜色 @default 'var(--see-text-color, #323233)'"
+          "description": "笔触颜色",
+          "default": "'var(--see-text-color, #323233)'"
         },
         {
           "name": "penWidth",
           "required": false,
           "type": "number",
-          "description": "笔触宽度（px） @default 3"
+          "description": "笔触宽度（px）",
+          "default": "3"
         },
         {
           "name": "backgroundColor",
           "required": false,
           "type": "string",
-          "description": "背景色 @default '#ffffff'"
+          "description": "背景色",
+          "default": "'var(--see-bg-color, #ffffff)'"
         },
         {
           "name": "isDisabled",
           "required": false,
           "type": "boolean",
-          "description": "是否禁用 @default false"
+          "description": "是否禁用",
+          "default": "false"
         },
         {
           "name": "exportType",
           "required": false,
           "type": "'png' | 'jpg'",
-          "description": "导出图片类型 @default 'png'"
+          "description": "导出图片类型",
+          "default": "'png'"
         },
         {
           "name": "placeholder",
           "required": false,
           "type": "string",
-          "description": "提示文案（空板时） @default ''"
+          "description": "提示文案（空板时）",
+          "default": "''"
         }
       ],
       "emits": [],
@@ -6633,13 +6861,15 @@
           "name": "loading",
           "required": false,
           "type": "boolean",
-          "description": "是否显示骨架屏（加载中） @default true"
+          "description": "是否显示骨架屏（加载中）",
+          "default": "true"
         },
         {
           "name": "rows",
           "required": false,
           "type": "number",
-          "description": "骨架屏行数 @default 3"
+          "description": "骨架屏行数",
+          "default": "3"
         },
         {
           "name": "rowWidth",
@@ -6651,55 +6881,64 @@
           "name": "rowHeight",
           "required": false,
           "type": "string",
-          "description": "行高 @default '32rpx'"
+          "description": "行高",
+          "default": "'32rpx'"
         },
         {
           "name": "rowGap",
           "required": false,
           "type": "string",
-          "description": "行间距 @default '20rpx'"
+          "description": "行间距",
+          "default": "'20rpx'"
         },
         {
           "name": "avatar",
           "required": false,
           "type": "boolean",
-          "description": "是否显示头像占位 @default false"
+          "description": "是否显示头像占位",
+          "default": "false"
         },
         {
           "name": "avatarSize",
           "required": false,
           "type": "string",
-          "description": "头像大小 @default '80rpx'"
+          "description": "头像大小",
+          "default": "'80rpx'"
         },
         {
           "name": "avatarShape",
           "required": false,
           "type": "'circle' | 'square'",
-          "description": "头像形状 @default 'circle'"
+          "description": "头像形状",
+          "default": "'circle'"
         },
         {
           "name": "title",
           "required": false,
           "type": "boolean",
-          "description": "是否显示标题占位 @default false"
+          "description": "是否显示标题占位",
+          "default": "false"
         },
         {
           "name": "isAnimate",
           "required": false,
           "type": "boolean",
-          "description": "是否启用骨架动画 @default true"
+          "description": "是否启用骨架动画",
+          "default": "true"
         },
         {
           "name": "skeletonBgColor",
           "required": false,
           "type": "string",
-          "description": "骨架背景色 @default 'var(--see-info)'"
+          "description": "骨架背景色",
+          "default": "'var(--see-info)'"
         },
         {
           "name": "highlightColor",
           "required": false,
           "type": "string",
-          "description": "动画高亮色 @default 'var(--see-bg-color)'"
+          "description": "动画高亮色",
+          "default": "'var(--see-bg-color)'"
         }
       ],
       "emits": [],
@@ -6729,25 +6968,29 @@
           "name": "rows",
           "required": false,
           "type": "number",
-          "description": "骨架屏行数 @default 5"
+          "description": "骨架屏行数",
+          "default": "5"
         },
         {
           "name": "animate",
           "required": false,
           "type": "boolean",
-          "description": "是否启用骨架动画 @default true"
+          "description": "是否启用骨架动画",
+          "default": "true"
         },
         {
           "name": "bgColor",
           "required": false,
           "type": "string",
-          "description": "骨架背景色，未设置时使用主题变量 --see-info（自动适配暗色模式） @default ''"
+          "description": "骨架背景色，未设置时使用主题变量 --see-info（自动适配暗色模式）",
+          "default": "''"
         },
         {
           "name": "highlightColor",
           "required": false,
           "type": "string",
-          "description": "动画高亮色，未设置时使用主题变量 --see-bg-color（自动适配暗色模式） @default ''"
+          "description": "动画高亮色，未设置时使用主题变量 --see-bg-color（自动适配暗色模式）",
+          "default": "''"
         }
       ],
       "emits": [],
@@ -6912,31 +7155,36 @@
           "name": "direction",
           "required": false,
           "type": "'horizontal' | 'vertical'",
-          "description": "间距方向 @default 'horizontal'"
+          "description": "间距方向",
+          "default": "'horizontal'"
         },
         {
           "name": "size",
           "required": false,
           "type": "'small' | 'middle' | 'large' | string | number",
-          "description": "间距大小：预设 small / middle / large，或自定义 CSS 长度 / 数字（按 rpx） @default 'middle'"
+          "description": "间距大小：预设 small / middle / large，或自定义 CSS 长度 / 数字（按 rpx）",
+          "default": "'middle'"
         },
         {
           "name": "align",
           "required": false,
           "type": "'start' | 'end' | 'center' | 'baseline' | 'stretch'",
-          "description": "交叉轴对齐 @default 'center'"
+          "description": "交叉轴对齐",
+          "default": "'center'"
         },
         {
           "name": "wrap",
           "required": false,
           "type": "boolean",
-          "description": "是否自动换行（仅 horizontal） @default false"
+          "description": "是否自动换行（仅 horizontal）",
+          "default": "false"
         },
         {
           "name": "fill",
           "required": false,
           "type": "boolean",
-          "description": "是否让子项在主轴上拉伸填满（设置 flex: 1） @default false"
+          "description": "是否让子项在主轴上拉伸填满（设置 flex: 1）",
+          "default": "false"
         },
         {
           "name": "customClass",
@@ -7048,19 +7296,22 @@
           "name": "offsetTop",
           "required": false,
           "type": "number",
-          "description": "吸顶时距离顶部的距离（单位 px） @default 0"
+          "description": "吸顶时距离顶部的距离（单位 px）",
+          "default": "0"
         },
         {
           "name": "zIndex",
           "required": false,
           "type": "number",
-          "description": "z-index @default 99"
+          "description": "z-index",
+          "default": "99"
         },
         {
           "name": "isEnabled",
           "required": false,
           "type": "boolean",
-          "description": "是否开启吸顶 @default true"
+          "description": "是否开启吸顶",
+          "default": "true"
         },
         {
           "name": "container",
@@ -7162,55 +7413,64 @@
           "name": "leftActions",
           "required": false,
           "type": "SwipeActionItem[]",
-          "description": "左侧操作按钮 @default []"
+          "description": "左侧操作按钮",
+          "default": "[]"
         },
         {
           "name": "rightActions",
           "required": false,
           "type": "SwipeActionItem[]",
-          "description": "右侧操作按钮 @default []"
+          "description": "右侧操作按钮",
+          "default": "[]"
         },
         {
           "name": "isDisabled",
           "required": false,
           "type": "boolean",
-          "description": "是否禁用滑动 @default false"
+          "description": "是否禁用滑动",
+          "default": "false"
         },
         {
           "name": "threshold",
           "required": false,
           "type": "number",
-          "description": "滑动阈值（占按钮宽度的比例） @default 0.3"
+          "description": "滑动阈值（占按钮宽度的比例）",
+          "default": "0.3"
         },
         {
           "name": "swipeWidth",
           "required": false,
           "type": "number",
-          "description": "滑动宽度（0=自动计算按钮总宽） @default 0"
+          "description": "滑动宽度（0=自动计算按钮总宽）",
+          "default": "0"
         },
         {
           "name": "isCloseOnClick",
           "required": false,
           "type": "boolean",
-          "description": "点击操作按钮后是否自动关闭 @default true"
+          "description": "点击操作按钮后是否自动关闭",
+          "default": "true"
         },
         {
           "name": "isCloseOnTouchOutside",
           "required": false,
           "type": "boolean",
-          "description": "触摸其他区域是否关闭 @default true"
+          "description": "触摸其他区域是否关闭",
+          "default": "true"
         },
         {
           "name": "name",
           "required": false,
           "type": "string | number",
-          "description": "标识符（用于 group 互斥） @default ''"
+          "description": "标识符（用于 group 互斥）",
+          "default": "''"
         },
         {
           "name": "isAnimated",
           "required": false,
           "type": "boolean",
-          "description": "是否启用回弹动画 @default true"
+          "description": "是否启用回弹动画",
+          "default": "true"
         }
       ],
       "emits": [],
@@ -7246,55 +7506,64 @@
           "name": "height",
           "required": false,
           "type": "string",
-          "description": "高度 @default '300rpx'"
+          "description": "高度",
+          "default": "'300rpx'"
         },
         {
           "name": "autoplay",
           "required": false,
           "type": "boolean",
-          "description": "是否自动播放 @default true"
+          "description": "是否自动播放",
+          "default": "true"
         },
         {
           "name": "interval",
           "required": false,
           "type": "number",
-          "description": "自动播放间隔（毫秒） @default 3000"
+          "description": "自动播放间隔（毫秒）",
+          "default": "3000"
         },
         {
           "name": "duration",
           "required": false,
           "type": "number",
-          "description": "滑动动画时长（毫秒） @default 300"
+          "description": "滑动动画时长（毫秒）",
+          "default": "300"
         },
         {
           "name": "loop",
           "required": false,
           "type": "boolean",
-          "description": "是否循环播放 @default true"
+          "description": "是否循环播放",
+          "default": "true"
         },
         {
           "name": "indicatorType",
           "required": false,
           "type": "'dots' | 'digital' | 'none'",
-          "description": "指示器样式 @default 'dots'"
+          "description": "指示器样式",
+          "default": "'dots'"
         },
         {
           "name": "activeColor",
           "required": false,
           "type": "string",
-          "description": "指示器激活颜色 @default 'var(--see-primary)'"
+          "description": "指示器激活颜色",
+          "default": "'var(--see-primary)'"
         },
         {
           "name": "inactiveColor",
           "required": false,
           "type": "string",
-          "description": "指示器默认颜色 @default 'rgba(255,255,255,0.5)'"
+          "description": "指示器默认颜色",
+          "default": "'rgba(255,255,255,0.5)'"
         },
         {
           "name": "current",
           "required": false,
           "type": "number",
-          "description": "当前页码（v-model） @default 0"
+          "description": "当前页码（v-model）",
+          "default": "0"
         }
       ],
       "emits": [],
@@ -8380,55 +8649,64 @@
           "name": "show",
           "required": false,
           "type": "boolean",
-          "description": "是否显示（v-model） @default false"
+          "description": "是否显示（v-model）",
+          "default": "false"
         },
         {
           "name": "message",
           "required": false,
           "type": "string",
-          "description": "提示文字 @default ''"
+          "description": "提示文字",
+          "default": "''"
         },
         {
           "name": "type",
           "required": false,
           "type": "'success' | 'error' | 'warning' | 'info' | 'loading' | 'default'",
-          "description": "提示类型 @default 'default'"
+          "description": "提示类型",
+          "default": "'default'"
         },
         {
           "name": "icon",
           "required": false,
           "type": "string",
-          "description": "自定义图标名称 @default ''"
+          "description": "自定义图标名称",
+          "default": "''"
         },
         {
           "name": "duration",
           "required": false,
           "type": "number",
-          "description": "显示时长(ms)，0 表示不自动关闭 @default 2000"
+          "description": "显示时长(ms)，0 表示不自动关闭",
+          "default": "2000"
         },
         {
           "name": "position",
           "required": false,
           "type": "'center' | 'top' | 'bottom'",
-          "description": "显示位置 @default 'center'"
+          "description": "显示位置",
+          "default": "'center'"
         },
         {
           "name": "isOverlay",
           "required": false,
           "type": "boolean",
-          "description": "是否显示遮罩 @default false"
+          "description": "是否显示遮罩",
+          "default": "false"
         },
         {
           "name": "zIndex",
           "required": false,
           "type": "number",
-          "description": "z-index @default 2000"
+          "description": "z-index",
+          "default": "2000"
         },
         {
           "name": "isCloseOnClickOverlay",
           "required": false,
           "type": "boolean",
-          "description": "点击遮罩是否关闭 @default false"
+          "description": "点击遮罩是否关闭",
+          "default": "false"
         }
       ],
       "emits": [],
@@ -8458,85 +8736,99 @@
           "name": "content",
           "required": false,
           "type": "string",
-          "description": "提示文字 @default ''"
+          "description": "提示文字",
+          "default": "''"
         },
         {
           "name": "position",
           "required": false,
           "type": "| 'top'",
-          "description": "提示位置 @default 'top'"
+          "description": "提示位置",
+          "default": "'top'"
         },
         {
           "name": "trigger",
           "required": false,
           "type": "'hover' | 'click' | 'longpress' | 'manual'",
-          "description": "触发方式 @default 'longpress'"
+          "description": "触发方式",
+          "default": "'longpress'"
         },
         {
           "name": "show",
           "required": false,
           "type": "boolean",
-          "description": "手动控制显示（trigger='manual' 时） @default false"
+          "description": "手动控制显示（trigger='manual' 时）",
+          "default": "false"
         },
         {
           "name": "delay",
           "required": false,
           "type": "number",
-          "description": "延迟显示时间(ms) @default 200"
+          "description": "延迟显示时间(ms)",
+          "default": "200"
         },
         {
           "name": "hideDelay",
           "required": false,
           "type": "number",
-          "description": "延迟隐藏时间(ms) @default 200"
+          "description": "延迟隐藏时间(ms)",
+          "default": "200"
         },
         {
           "name": "maxWidth",
           "required": false,
           "type": "string",
-          "description": "最大宽度 @default '400rpx'"
+          "description": "最大宽度",
+          "default": "'400rpx'"
         },
         {
           "name": "effect",
           "required": false,
           "type": "'dark' | 'light'",
-          "description": "显示效果 @default 'dark'"
+          "description": "显示效果",
+          "default": "'dark'"
         },
         {
           "name": "offset",
           "required": false,
           "type": "number",
-          "description": "偏移距离(rpx) @default 8"
+          "description": "偏移距离(rpx)",
+          "default": "8"
         },
         {
           "name": "zIndex",
           "required": false,
           "type": "number",
-          "description": "z-index @default 2000"
+          "description": "z-index",
+          "default": "2000"
         },
         {
           "name": "isDisabled",
           "required": false,
           "type": "boolean",
-          "description": "是否禁用 @default false"
+          "description": "是否禁用",
+          "default": "false"
         },
         {
           "name": "isShowArrow",
           "required": false,
           "type": "boolean",
-          "description": "是否显示箭头 @default true"
+          "description": "是否显示箭头",
+          "default": "true"
         },
         {
           "name": "isAnimated",
           "required": false,
           "type": "boolean",
-          "description": "是否启用动画 @default true"
+          "description": "是否启用动画",
+          "default": "true"
         },
         {
           "name": "duration",
           "required": false,
           "type": "number",
-          "description": "动画时长(ms) @default 200"
+          "description": "动画时长(ms)",
+          "default": "200"
         }
       ],
       "emits": [],
@@ -9036,19 +9328,22 @@
           "name": "columns",
           "required": false,
           "type": "number",
-          "description": "列数 @default 2"
+          "description": "列数",
+          "default": "2"
         },
         {
           "name": "gap",
           "required": false,
           "type": "string",
-          "description": "列间距 @default '16rpx'"
+          "description": "列间距",
+          "default": "'16rpx'"
         },
         {
           "name": "hasMore",
           "required": false,
           "type": "boolean",
-          "description": "是否显示加载更多 @default false"
+          "description": "是否显示加载更多",
+          "default": "false"
         }
       ],
       "emits": [],

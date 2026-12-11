@@ -2,6 +2,37 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+/** 从 JSDoc 描述中拆出 @default（支持引号内空格，如 CSS var()） */
+export function splitDefaultDesc(desc) {
+  if (!desc) return { default: undefined, description: '' }
+  const idx = desc.indexOf('@default')
+  if (idx < 0) return { default: undefined, description: desc.trim() }
+  const before = desc.slice(0, idx).trim()
+  let rest = desc.slice(idx + '@default'.length).trim()
+  let def
+  if (rest.startsWith("'") || rest.startsWith('"')) {
+    const q = rest[0]
+    let i = 1
+    while (i < rest.length) {
+      if (rest[i] === '\\') {
+        i += 2
+        continue
+      }
+      if (rest[i] === q) break
+      i++
+    }
+    def = rest.slice(0, i + 1)
+    rest = rest.slice(i + 1).trim()
+  } else {
+    const m = rest.match(/^(\S+)/)
+    def = m ? m[1] : undefined
+    rest = m ? rest.slice(m[1].length).trim() : ''
+  }
+  const description = [before, rest].filter(Boolean).join(' ').trim()
+  return { default: def, description }
+}
+
+
 /** 提取平衡括号内容：从 startIdx(指向左括号 open) 起，返回内部文本 */
 function extractBalanced(text, startIdx, open, close) {
   let depth = 0
@@ -47,11 +78,13 @@ function parsePropEntries(body) {
     // 属性: name?: type  (type 可能含 | 和 <>，取到行尾的分号/逗号/换行前)
     const pm = line.match(/^([a-zA-Z_$][\w$]*)\s*(\?)?\s*:\s*(.+?)[;,]?$/)
     if (pm) {
+      const split = splitDefaultDesc(pendingDesc)
       props.push({
         name: pm[1],
         required: !pm[2],
         type: pm[3].replace(/import\(['"]vue['"]\)\./g, '').trim(),
-        description: pendingDesc
+        description: split.description,
+        default: split.default
       })
       pendingDesc = ''
     }

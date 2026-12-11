@@ -1574,8 +1574,8 @@
                 "kind": "expression",
                 "type": "string"
               },
-              "description": "轨道颜色  #f2f3f5)'",
-              "default": "'var(--see-fill-color-light,"
+              "description": "轨道颜色",
+              "default": "'var(--see-fill-color-light, #f2f3f5)'"
             },
             {
               "name": "activeColor",
@@ -6131,8 +6131,8 @@
                 "kind": "expression",
                 "type": "string"
               },
-              "description": "自定义圆角值  32rpx 0 0'",
-              "default": "'32rpx"
+              "description": "自定义圆角值",
+              "default": "'32rpx 32rpx 0 0'"
             },
             {
               "name": "isSafeArea",
@@ -7365,8 +7365,8 @@
                 "kind": "expression",
                 "type": "string"
               },
-              "description": "笔触颜色  #323233)'",
-              "default": "'var(--see-text-color,"
+              "description": "笔触颜色",
+              "default": "'var(--see-text-color, #323233)'"
             },
             {
               "name": "penWidth",
@@ -7384,7 +7384,7 @@
                 "type": "string"
               },
               "description": "背景色",
-              "default": "'#ffffff'"
+              "default": "'var(--see-bg-color, #ffffff)'"
             },
             {
               "name": "isDisabled",
