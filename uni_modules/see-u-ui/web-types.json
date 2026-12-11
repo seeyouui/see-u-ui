@@ -141,6 +141,112 @@
           ]
         },
         {
+          "name": "see-address-list",
+          "description": "收货地址列表。支持选中、默认标签、不可配送分组、编辑与底部新增按钮，适用于订单确认与地址管理页。",
+          "doc-url": "https://www.seeuui.cn/components/address-list/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "当前选中地址 id（v-model）",
+              "default": "''"
+            },
+            {
+              "name": "list",
+              "value": {
+                "kind": "expression",
+                "type": "AddressListItem[]"
+              },
+              "description": "地址列表",
+              "default": "[]"
+            },
+            {
+              "name": "disabledList",
+              "value": {
+                "kind": "expression",
+                "type": "AddressListItem[]"
+              },
+              "description": "不可配送地址列表",
+              "default": "[]"
+            },
+            {
+              "name": "disabledText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "不可配送区标题",
+              "default": "'以下地址超出配送范围'"
+            },
+            {
+              "name": "defaultTagText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "默认地址标签文案",
+              "default": "'默认'"
+            },
+            {
+              "name": "addButtonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "底部新增按钮文案",
+              "default": "'新增地址'"
+            },
+            {
+              "name": "isShowAddButton",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示底部新增按钮",
+              "default": "true"
+            },
+            {
+              "name": "isSwitchable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否可切换选中",
+              "default": "true"
+            },
+            {
+              "name": "checkedColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "选中色",
+              "default": "''"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "empty"
+            },
+            {
+              "name": "edit-icon"
+            }
+          ]
+        },
+        {
           "name": "see-alert",
           "description": "页面内联的警告提示条，支持 success/error/warning/info 四种类型与 light/dark/border 三种效果，可选图标、可关闭、可折叠长内容",
           "doc-url": "https://www.seeuui.cn/components/alert/",

@@ -64,6 +64,7 @@ import { SeeSignature } from './components/see-signature/index'
 import { SeePullRefresh } from './components/see-pull-refresh/index'
 import { SeeSubmitBar } from './components/see-submit-bar/index'
 import { SeeGoodsAction, SeeGoodsActionIcon, SeeGoodsActionButton } from './components/see-goods-action/index'
+import { SeeAddressList } from './components/see-address-list/index'
 import { SeeCountDown } from './components/see-count-down/index'
 import { SeeCountTo } from './components/see-count-to/index'
 import { SeeList } from './components/see-list/index'
@@ -207,7 +208,8 @@ const components: Component[] = [
   SeeSubmitBar,
   SeeGoodsAction,
   SeeGoodsActionIcon,
-  SeeGoodsActionButton
+  SeeGoodsActionButton,
+  SeeAddressList
 ]
 
 export interface SeeYouUIOptions {
@@ -362,7 +364,8 @@ export {
   SeeSubmitBar,
   SeeGoodsAction,
   SeeGoodsActionIcon,
-  SeeGoodsActionButton
+  SeeGoodsActionButton,
+  SeeAddressList
 }
 
 export default {
@@ -392,6 +395,7 @@ export type {
   SeeGoodsActionButtonProps,
   GoodsActionButtonType
 } from './components/see-goods-action/type'
+export type { SeeAddressListProps, AddressListItem } from './components/see-address-list/type'
 export type { SeeCountDownProps, SeeCountDownTimeData } from './components/see-count-down/type'
 export type { SeeCountToProps } from './components/see-count-to/type'
 export type { SeeListProps, SeeListItemScope, SeeListGroupScope } from './components/see-list/type'

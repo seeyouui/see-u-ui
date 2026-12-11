@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T12:59:11.270Z",
-  "total": 93,
-  "withMeta": 93,
+  "generatedAt": "2026-12-11T13:02:59.033Z",
+  "total": 94,
+  "withMeta": 94,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -109,6 +109,100 @@
         {
           "title": "带标题与描述",
           "code": "<see-action-sheet v-model:show=\"show\" title=\"标题\" description=\"这是一段描述文字\" :actions=\"actions\" @on-cancel=\"onCancel\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeAddressList",
+      "tag": "see-address-list",
+      "title": "地址列表",
+      "titleEn": "AddressList",
+      "category": "业务组件",
+      "description": "收货地址列表。支持选中、默认标签、不可配送分组、编辑与底部新增按钮，适用于订单确认与地址管理页。",
+      "docUrl": "/components/address-list/",
+      "props": [
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "string | number",
+          "description": "当前选中地址 id（v-model）",
+          "default": "''"
+        },
+        {
+          "name": "list",
+          "required": false,
+          "type": "AddressListItem[]",
+          "description": "地址列表",
+          "default": "[]"
+        },
+        {
+          "name": "disabledList",
+          "required": false,
+          "type": "AddressListItem[]",
+          "description": "不可配送地址列表",
+          "default": "[]"
+        },
+        {
+          "name": "disabledText",
+          "required": false,
+          "type": "string",
+          "description": "不可配送区标题",
+          "default": "'以下地址超出配送范围'"
+        },
+        {
+          "name": "defaultTagText",
+          "required": false,
+          "type": "string",
+          "description": "默认地址标签文案",
+          "default": "'默认'"
+        },
+        {
+          "name": "addButtonText",
+          "required": false,
+          "type": "string",
+          "description": "底部新增按钮文案",
+          "default": "'新增地址'"
+        },
+        {
+          "name": "isShowAddButton",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示底部新增按钮",
+          "default": "true"
+        },
+        {
+          "name": "isSwitchable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否可切换选中",
+          "default": "true"
+        },
+        {
+          "name": "checkedColor",
+          "required": false,
+          "type": "string",
+          "description": "选中色",
+          "default": "''"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": ["empty", "edit-icon"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-address-list v-model=\"chosenId\" :list=\"list\" @on-add=\"onAdd\" @on-edit=\"onEdit\" @on-select=\"onSelect\" />"
+        },
+        {
+          "title": "不可配送地址",
+          "code": "<see-address-list v-model=\"chosenId\" :list=\"list\" :disabled-list=\"disabledList\" disabled-text=\"以下地址超出配送范围\" />"
         }
       ],
       "related": []
