@@ -68,6 +68,7 @@ import waterfall from './waterfall'
 import box from './box'
 import space from './space'
 import lineProgress from './lineProgress'
+import circleProgress from './circleProgress'
 import countTo from './countTo'
 import list from './list'
 import virtualList from './virtualList'
@@ -154,6 +155,7 @@ const zhCN = {
   ...box['zh-CN'],
   ...space['zh-CN'],
   ...lineProgress['zh-CN'],
+  ...circleProgress['zh-CN'],
   ...countTo['zh-CN'],
   ...list['zh-CN'],
   ...virtualList['zh-CN'],

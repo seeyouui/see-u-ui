@@ -1528,6 +1528,135 @@
           ]
         },
         {
+          "name": "see-circle-progress",
+          "description": "环形进度条，用于任务完成度、仪表盘等场景。支持状态色、自定义直径/环宽、中心文案插槽，CSS 半环实现兼容 H5 / 小程序 / App。",
+          "doc-url": "https://www.seeuui.cn/components/circle-progress/",
+          "attributes": [
+            {
+              "name": "percentage",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "当前进度值（相对 max）",
+              "default": "0"
+            },
+            {
+              "name": "max",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "最大值",
+              "default": "100"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "圆环直径",
+              "default": "'160rpx'"
+            },
+            {
+              "name": "strokeWidth",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "环宽",
+              "default": "'12rpx'"
+            },
+            {
+              "name": "trackColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "轨道颜色  #f2f3f5)'",
+              "default": "'var(--see-fill-color-light,"
+            },
+            {
+              "name": "activeColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "进度颜色（覆盖 status）"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'normal' | 'success' | 'warning' | 'error'"
+              },
+              "description": "状态色",
+              "default": "'normal'"
+            },
+            {
+              "name": "showText",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示中心文字",
+              "default": "true"
+            },
+            {
+              "name": "format",
+              "value": {
+                "kind": "expression",
+                "type": "(percentage: number) => string"
+              },
+              "description": "文案格式化"
+            },
+            {
+              "name": "clockwise",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否顺时针",
+              "default": "true"
+            },
+            {
+              "name": "inactive",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否使用禁用色",
+              "default": "false"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "动画时长（ms）",
+              "default": "300"
+            }
+          ],
+          "events": [
+            {
+              "name": "on-change"
+            },
+            {
+              "name": "on-complete"
+            }
+          ],
+          "slots": [
+            {
+              "name": "text"
+            },
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-city-locate",
           "description": "城市选择器，内置城市数据按首字母分组，支持搜索、GPS 定位、热门城市、最近访问历史与右侧字母索引导航",
           "doc-url": "https://www.seeuui.cn/components/city-locate/",

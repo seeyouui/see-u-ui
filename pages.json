@@ -319,6 +319,12 @@
       }
     },
     {
+      "path": "pages/seeCircleProgress/index",
+      "style": {
+        "navigationBarTitleText": "CircleProgress 环形进度条"
+      }
+    },
+    {
       "path": "pages/seeCountDown/index",
       "style": {
         "navigationBarTitleText": "CountDown 倒计时"
