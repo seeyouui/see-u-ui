@@ -12,7 +12,13 @@
       <see-index-list :data="basicData" :is-show-search="true" height="400px" />
     </view>
 
-    <!-- 3. 通讯录示例 -->
+    <!-- 3. 吸顶偏移 -->
+    <view class="demo-section">
+      <text class="demo-section__title">{{ t('indexList.demo.stickyOffset') }}</text>
+      <see-index-list :data="basicData" :sticky-offset-top="24" height="360px" />
+    </view>
+
+    <!-- 4. 通讯录示例 -->
     <view class="demo-section">
       <text class="demo-section__title">{{ t('indexList.demo.contacts') }}</text>
       <see-index-list :data="contactData" height="500px" @on-select="onContactSelect" />

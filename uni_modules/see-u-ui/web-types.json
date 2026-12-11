@@ -5364,6 +5364,15 @@
               "description": "分组标题是否吸顶"
             },
             {
+              "name": "stickyOffsetTop",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "吸顶偏移（px），用于避开自定义导航栏等",
+              "default": "0"
+            },
+            {
               "name": "height",
               "value": {
                 "kind": "expression",
@@ -5378,6 +5387,22 @@
                 "type": "boolean"
               },
               "description": "是否启用虚拟滚动"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "根区域无障碍标签"
+            },
+            {
+              "name": "ariaNavLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "右侧索引导航无障碍标签"
             }
           ],
           "events": [],
