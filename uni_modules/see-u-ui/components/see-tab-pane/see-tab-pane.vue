@@ -1,5 +1,5 @@
 <template>
-  <view v-if="shouldRender" v-show="shouldShow" class="see-tab-pane">
+  <view v-if="shouldRender" v-show="shouldShow" class="see-tab-pane" role="tabpanel" :aria-hidden="shouldShow ? 'false' : 'true'">
     <slot />
   </view>
 </template>

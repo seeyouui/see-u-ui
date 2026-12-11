@@ -1,5 +1,5 @@
 <template>
-  <view v-if="isVisible" class="see-navbar" :class="navbarClass" :style="navbarStyle">
+  <view v-if="isVisible" class="see-navbar" :class="navbarClass" :style="navbarStyle" role="banner">
     <!-- 安全区占位 -->
     <!-- #ifdef H5 -->
     <view v-if="safeAreaInsetTop" class="see-navbar__statusbar" style="padding-top: env(safe-area-inset-top)" />
@@ -11,7 +11,7 @@
     <!-- 导航栏主体 -->
     <view class="see-navbar__content" :style="contentStyle">
       <!-- 左侧区域 -->
-      <view v-if="isShowLeft" class="see-navbar__left" @tap="handleLeftClick">
+      <view v-if="isShowLeft" class="see-navbar__left" role="button" :aria-label="leftText || '返回'" @tap="handleLeftClick">
         <slot name="left">
           <view v-if="leftArrow" class="see-navbar__arrow">
             <text class="see-navbar__arrow-icon">‹</text>
@@ -36,12 +36,12 @@
             />
           </view>
           <!-- 标题模式 -->
-          <text v-else class="see-navbar__title" :style="titleStyle">{{ displayTitle }}</text>
+          <text v-else class="see-navbar__title" :style="titleStyle" role="heading" aria-level="1">{{ displayTitle }}</text>
         </slot>
       </view>
 
       <!-- 右侧区域 -->
-      <view v-if="isShowRight" class="see-navbar__right" @tap="handleRightClick">
+      <view v-if="isShowRight" class="see-navbar__right" role="button" :aria-label="displayRightText || rightIcon || '更多'" @tap="handleRightClick">
         <slot name="right">
           <text v-if="displayRightText" class="see-navbar__right-text">{{ displayRightText }}</text>
           <text v-if="rightIcon" class="see-navbar__right-icon">{{ rightIcon }}</text>

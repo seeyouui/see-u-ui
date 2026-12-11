@@ -1,5 +1,5 @@
 <template>
-  <view class="see-radio-group" :class="groupClasses">
+  <view class="see-radio-group" :class="groupClasses" role="radiogroup">
     <slot></slot>
   </view>
 </template>

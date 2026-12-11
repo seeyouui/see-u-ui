@@ -1,5 +1,13 @@
 <template>
-  <view class="see-checkbox" :class="checkboxClasses" @click="handleClick">
+  <view
+    class="see-checkbox"
+    :class="checkboxClasses"
+    role="checkbox"
+    :aria-checked="isIndeterminate && !isChecked ? 'mixed' : isChecked ? 'true' : 'false'"
+    :aria-disabled="mergedDisabled || mergedReadonly ? 'true' : 'false'"
+    :aria-label="label !== undefined && label !== null ? String(label) : undefined"
+    @click="handleClick"
+  >
     <!-- 复选框图标 -->
     <view class="see-checkbox__icon" :style="iconStyle">
       <!-- 半选状态 -->

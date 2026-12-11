@@ -1,5 +1,5 @@
 <template>
-  <view class="see-checkbox-group" :class="groupClasses">
+  <view class="see-checkbox-group" :class="groupClasses" role="group">
     <slot></slot>
   </view>
 </template>

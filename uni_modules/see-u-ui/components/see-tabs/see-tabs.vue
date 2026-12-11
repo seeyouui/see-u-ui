@@ -1,7 +1,7 @@
 <template>
   <view class="see-tabs" :class="tabsClass" :style="tabsStyle">
     <!-- 标签栏 -->
-    <view class="see-tabs__nav" :class="navClass">
+    <view class="see-tabs__nav" :class="navClass" role="tablist">
       <scroll-view
         v-if="isScrollable"
         class="see-tabs__scroll"
@@ -21,6 +21,10 @@
               'see-tabs__tab--disabled': pane.isDisabled,
               'see-tabs__tab--closable': pane.closable
             }"
+            role="tab"
+            :aria-selected="activeName === pane.name ? 'true' : 'false'"
+            :aria-disabled="pane.isDisabled ? 'true' : 'false'"
+            :aria-label="pane.title || undefined"
             @tap="handleTabClick(pane)"
           >
             <text class="see-tabs__tab-text" :style="{ color: activeName === pane.name ? activeColorVar : inactiveColorVar }">
@@ -30,7 +34,9 @@
               <text class="see-tabs__badge-text">{{ pane.badge }}</text>
             </view>
             <view v-if="pane.dot" class="see-tabs__dot" />
-            <text v-if="pane.closable" class="see-tabs__close" @tap.stop="handleClose(pane)">✕</text>
+            <text v-if="pane.closable" class="see-tabs__close" role="button" :aria-label="'关闭 ' + (pane.title || '')" @tap.stop="handleClose(pane)">
+              ✕
+            </text>
           </view>
         </view>
       </scroll-view>
@@ -45,6 +51,10 @@
             'see-tabs__tab--disabled': pane.isDisabled,
             'see-tabs__tab--closable': pane.closable
           }"
+          role="tab"
+          :aria-selected="activeName === pane.name ? 'true' : 'false'"
+          :aria-disabled="pane.isDisabled ? 'true' : 'false'"
+          :aria-label="pane.title || undefined"
           @tap="handleTabClick(pane)"
         >
           <text class="see-tabs__tab-text" :style="{ color: activeName === pane.name ? activeColorVar : inactiveColorVar }">
@@ -54,7 +64,9 @@
             <text class="see-tabs__badge-text">{{ pane.badge }}</text>
           </view>
           <view v-if="pane.dot" class="see-tabs__dot" />
-          <text v-if="pane.closable" class="see-tabs__close" @tap.stop="handleClose(pane)">✕</text>
+          <text v-if="pane.closable" class="see-tabs__close" role="button" :aria-label="'关闭 ' + (pane.title || '')" @tap.stop="handleClose(pane)">
+            ✕
+          </text>
         </view>
       </view>
 
