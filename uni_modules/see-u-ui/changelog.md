@@ -5,6 +5,8 @@
 > > - <Badge type="warning" text="修复" /> Table 文本列排序改用中文拼音排序规则并开启数字感知（"第2项" < "第10项"）
 > > - <Badge type="warning" text="修复" /> ScrollList 根节点缺少 `see-scroll-list` 类导致根样式不生效；实现文档已声明但未生效的 `isAnimated`（滚动动画）与 `loadMoreThreshold`（触底阈值）属性
 > > - <Badge type="warning" text="修复" /> 文档默认值与实现不一致：LoadingIcon `size` 默认值为 `100rpx`，Overlay `background` 默认值为 `var(--see-overlay-bg)`
+> > - <Badge type="warning" text="修复" /> 跨端崩溃：useLockScroll / resetLockScroll 在小程序 / App 端直接访问 document，改为仅在 H5 操作 DOM（其他端只维护锁定计数）；ScratchCard 的 pageX 兜底分支使用 `window?.` 访问未声明的 window 同样会抛错，改用 typeof 判断
+> > - <Badge type="warning" text="修复" /> SkeletonGlobal 的 `bgColor` / `highlightColor` 属性此前完全未生效；现在传入即覆盖，未传入沿用主题变量（适配暗色模式），默认值文档同步更正
 > > - <Badge type="tip" text="优化" /> 工程化：新增 GitHub Actions CI（lint / format / 单测），修复 `pnpm install --frozen-lockfile` 失败、ESLint 报错，单测由 44 个失败修复为全部通过
 
 ## 1.3.3

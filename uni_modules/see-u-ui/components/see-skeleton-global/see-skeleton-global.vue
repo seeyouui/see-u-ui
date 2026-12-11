@@ -1,5 +1,5 @@
 <template>
-  <view v-if="visible" class="see-skeleton-global" :class="{ 'see-skeleton-global--animate': animate }">
+  <view v-if="visible" class="see-skeleton-global" :class="{ 'see-skeleton-global--animate': props.animate }" :style="rootStyle">
     <!-- 状态栏占位 -->
     <view class="see-skeleton-global__status-bar" />
 
@@ -100,11 +100,19 @@ defineOptions({ name: 'SeeSkeletonGlobal' })
 const props = withDefaults(defineProps<SeeSkeletonGlobalProps>(), {
   rows: 5,
   animate: true,
-  bgColor: 'var(--see-skeleton-bg, #f0f0f0)',
-  highlightColor: 'var(--see-skeleton-highlight, #e0e0e0)'
+  bgColor: '',
+  highlightColor: ''
 })
 
 const { visible } = useSkeletonGlobal()
+
+// 仅在传入时覆盖骨架色，未传入时沿用主题变量（--see-info / --see-bg-color），保证暗色模式正常
+const rootStyle = computed(() => {
+  const style: Record<string, string> = {}
+  if (props.bgColor) style['--see-skeleton-global-bg'] = props.bgColor
+  if (props.highlightColor) style['--see-skeleton-global-highlight'] = props.highlightColor
+  return style
+})
 </script>
 
 <style lang="scss" scoped>
@@ -215,7 +223,7 @@ const { visible } = useSkeletonGlobal()
 
   // 骨架块基础样式 - 参考 see-skeleton
   &__block {
-    background-color: var(--see-info);
+    background-color: var(--see-skeleton-global-bg, var(--see-info));
     border-radius: 8rpx;
     position: relative;
     overflow: hidden;
@@ -230,7 +238,7 @@ const { visible } = useSkeletonGlobal()
       left: -100%;
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, var(--see-bg-color) 50%, transparent);
+      background: linear-gradient(90deg, transparent, var(--see-skeleton-global-highlight, var(--see-bg-color)) 50%, transparent);
       animation: see-skeleton-global-shimmer 1.5s ease-in-out infinite;
     }
   }

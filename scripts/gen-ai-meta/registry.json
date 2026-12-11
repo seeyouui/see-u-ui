@@ -6184,13 +6184,13 @@
           "name": "bgColor",
           "required": false,
           "type": "string",
-          "description": "@default 'var(--see-skeleton-bg, #f0f0f0)'"
+          "description": "@default ''（未设置时使用主题变量 --see-info）"
         },
         {
           "name": "highlightColor",
           "required": false,
           "type": "string",
-          "description": "@default 'var(--see-skeleton-highlight, #e0e0e0)'"
+          "description": "@default ''（未设置时使用主题变量 --see-bg-color）"
         }
       ],
       "emits": [],
