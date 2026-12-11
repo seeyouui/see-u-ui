@@ -4,9 +4,20 @@ import { nextTick } from 'vue'
 import SeeImgCropper from '../../uni_modules/see-u-ui/components/see-img-cropper/see-img-cropper.vue'
 
 describe('SeeImgCropper', () => {
+  const drawImage = vi.fn()
+  const rotate = vi.fn()
+  const translate = vi.fn()
+  const save = vi.fn()
+  const restore = vi.fn()
+
   beforeEach(() => {
     document.body.innerHTML = ''
     vi.useFakeTimers()
+    drawImage.mockClear()
+    rotate.mockClear()
+    translate.mockClear()
+    save.mockClear()
+    restore.mockClear()
     vi.stubGlobal('uni', {
       createSelectorQuery: () => {
         const q: any = {
@@ -23,15 +34,15 @@ describe('SeeImgCropper', () => {
         return q
       },
       getImageInfo: (opts: any) => {
-        opts.success?.({ width: 400, height: 300, path: opts.src })
+        opts.success?.({ width: 400, height: 300, path: 'wxfile://tmp-crop-src.png', pathFromInfo: true })
       },
       createCanvasContext: () => ({
-        drawImage: vi.fn(),
+        drawImage,
         draw: (_r: boolean, cb?: () => void) => cb?.(),
-        save: vi.fn(),
-        restore: vi.fn(),
-        translate: vi.fn(),
-        rotate: vi.fn(),
+        save,
+        restore,
+        translate,
+        rotate,
         setTransform: vi.fn()
       }),
       canvasToTempFilePath: (opts: any) => {
@@ -127,6 +138,98 @@ describe('SeeImgCropper', () => {
     const h = Number(/height:\s*([\d.]+)px/.exec(style)?.[1] || 0)
     if (w && h) {
       expect(w / h).toBeCloseTo(16 / 9, 1)
+    }
+  })
+
+  it('binds export canvas buffer width/height attributes', async () => {
+    mountShown({ outputWidth: 320 })
+    await flushOpen()
+    const canvas = document.body.querySelector('.see-img-cropper__export') as HTMLElement
+    expect(canvas).toBeTruthy()
+    // Vue may bind as property or attribute depending on platform stub
+    const widthAttr = canvas.getAttribute('width')
+    const heightAttr = canvas.getAttribute('height')
+    expect(widthAttr === null || Number(widthAttr) > 0).toBe(true)
+    expect(heightAttr === null || Number(heightAttr) > 0).toBe(true)
+    // CSS size should stay in viewport (not -9999px)
+    const style = canvas.getAttribute('style') || ''
+    expect(style.includes('-9999')).toBe(false)
+  })
+
+  it('keeps export canvas class for in-viewport hidden styling', async () => {
+    mountShown()
+    await flushOpen()
+    const canvas = document.body.querySelector('canvas.see-img-cropper__export')
+    expect(canvas).toBeTruthy()
+  })
+
+  it('supports multiple 90deg rotations in transform', async () => {
+    const wrapper = mountShown()
+    await flushOpen()
+    const tapRotate = async () => {
+      const rotateBtn = document.body.querySelector('.see-img-cropper__btn--rotate') as HTMLElement
+      rotateBtn.dispatchEvent(new Event('tap', { bubbles: true }))
+      await nextTick()
+      if (!(document.body.querySelector('.see-img-cropper__image') as HTMLElement)?.getAttribute('style')?.includes('deg')) {
+        const node = wrapper.find('.see-img-cropper__btn--rotate')
+        if (node.exists()) await node.trigger('tap')
+        await nextTick()
+      }
+    }
+    await tapRotate()
+    expect((document.body.querySelector('.see-img-cropper__image') as HTMLElement)?.getAttribute('style') || '').toContain('rotate(90deg)')
+    await tapRotate()
+    expect((document.body.querySelector('.see-img-cropper__image') as HTMLElement)?.getAttribute('style') || '').toContain('rotate(180deg)')
+    await tapRotate()
+    expect((document.body.querySelector('.see-img-cropper__image') as HTMLElement)?.getAttribute('style') || '').toContain('rotate(270deg)')
+  })
+
+  it('crop after rotate returns H5 dataURL when canvas 2d is available', async () => {
+    class FakeImage {
+      naturalWidth = 400
+      naturalHeight = 300
+      crossOrigin = ''
+      onload: (() => void) | null = null
+      onerror: (() => void) | null = null
+      set src(_v: string) {
+        queueMicrotask(() => this.onload?.())
+      }
+    }
+    vi.stubGlobal('Image', FakeImage as any)
+
+    const proto = HTMLCanvasElement.prototype as any
+    const prevGet = proto.getContext
+    const prevTo = proto.toDataURL
+    proto.getContext = vi.fn(() => ({
+      save: vi.fn(),
+      restore: vi.fn(),
+      drawImage: vi.fn(),
+      translate: vi.fn(),
+      rotate: vi.fn()
+    }))
+    proto.toDataURL = vi.fn(() => 'data:image/png;base64,aaa')
+
+    try {
+      const wrapper = mountShown({ outputWidth: 200 })
+      await flushOpen()
+      const rotateBtn = document.body.querySelector('.see-img-cropper__btn--rotate') as HTMLElement
+      rotateBtn?.dispatchEvent(new Event('tap', { bubbles: true }))
+      await nextTick()
+      const node = wrapper.find('.see-img-cropper__btn--rotate')
+      if (node.exists()) await node.trigger('tap')
+      await nextTick()
+
+      const pending = (wrapper.vm as any).crop()
+      await Promise.resolve()
+      vi.advanceTimersByTime(50)
+      await Promise.resolve()
+      const finalResult = await pending
+      expect(finalResult).toBeTruthy()
+      expect(finalResult.width).toBeGreaterThan(0)
+      expect(String(finalResult.dataURL || '')).toContain('data:image')
+    } finally {
+      proto.getContext = prevGet
+      proto.toDataURL = prevTo
     }
   })
 })

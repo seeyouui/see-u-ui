@@ -53,7 +53,14 @@
         </text>
       </view>
 
-      <canvas :id="canvasId" class="see-img-cropper__export" :canvas-id="canvasId" :style="exportCanvasStyle" />
+      <canvas
+        :id="canvasId"
+        class="see-img-cropper__export"
+        :canvas-id="canvasId"
+        :style="exportCanvasStyle"
+        :width="exportCanvasW"
+        :height="exportCanvasH"
+      />
     </view>
   </Teleport>
   <!-- #endif -->
@@ -109,7 +116,14 @@
       </text>
     </view>
 
-    <canvas :id="canvasId" class="see-img-cropper__export" :canvas-id="canvasId" :style="exportCanvasStyle" />
+    <canvas
+      :id="canvasId"
+      class="see-img-cropper__export"
+      :canvas-id="canvasId"
+      :style="exportCanvasStyle"
+      :width="exportCanvasW"
+      :height="exportCanvasH"
+    />
   </view>
   <!-- #endif -->
 </template>
@@ -156,8 +170,13 @@ let closeTimer: ReturnType<typeof setTimeout> | null = null
 
 const naturalW = ref(0)
 const naturalH = ref(0)
+/** getImageInfo 本地路径（MP drawImage 优先使用） */
+const imagePath = ref('')
 const imageReady = ref(false)
 const exporting = ref(false)
+/** 导出画布缓冲尺寸（MP 必须用属性，不能只靠 CSS） */
+const exportCanvasW = ref(300)
+const exportCanvasH = ref(300)
 
 const zoom = ref(1)
 const translateX = ref(0)
@@ -233,14 +252,15 @@ const imageStyle = computed(() => ({
   transformOrigin: 'center center'
 }))
 
-const exportCanvasStyle = computed(() => {
-  const outW = Math.max(1, props.outputWidth || Math.round(cropBoxW.value))
-  const outH = Math.max(1, Math.round(outW / ratio.value))
-  return {
-    width: `${outW}px`,
-    height: `${outH}px`
-  }
-})
+const syncExportCanvasSize = (outW: number, outH: number) => {
+  exportCanvasW.value = Math.max(1, Math.round(outW))
+  exportCanvasH.value = Math.max(1, Math.round(outH))
+}
+
+const exportCanvasStyle = computed(() => ({
+  width: `${exportCanvasW.value}px`,
+  height: `${exportCanvasH.value}px`
+}))
 
 const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max)
 
@@ -296,6 +316,7 @@ const measureStage = () => {
 
 const loadImageInfo = () => {
   imageReady.value = false
+  imagePath.value = ''
   if (!props.src) return
   try {
     uni.getImageInfo({
@@ -303,6 +324,8 @@ const loadImageInfo = () => {
       success: (res) => {
         naturalW.value = res.width || 0
         naturalH.value = res.height || 0
+        // 小程序 drawImage 需要本地路径；H5 可回退到原 src
+        imagePath.value = (res as { path?: string }).path || props.src
         imageReady.value = naturalW.value > 0 && naturalH.value > 0
         resetTransform()
         nextTick(() => clampPan())
@@ -315,6 +338,7 @@ const loadImageInfo = () => {
           img.onload = () => {
             naturalW.value = img.naturalWidth
             naturalH.value = img.naturalHeight
+            imagePath.value = props.src
             imageReady.value = true
             resetTransform()
             nextTick(() => clampPan())
@@ -515,6 +539,7 @@ const exportViaH5 = async (): Promise<ImgCropperResult | null> => {
   const { sx, sy, sw, sh, nw, nh } = computeCropInNatural()
   const outW = Math.max(1, props.outputWidth || Math.round(sw))
   const outH = Math.max(1, Math.round(outW / ratio.value))
+  syncExportCanvasSize(outW, outH)
   const canvas = document.createElement('canvas')
   canvas.width = outW
   canvas.height = outH
@@ -567,101 +592,124 @@ const exportViaH5 = async (): Promise<ImgCropperResult | null> => {
   return { dataURL, tempFilePath: '', width: outW, height: outH }
 }
 
-const exportViaUni = (): Promise<ImgCropperResult | null> => {
-  return new Promise((resolve) => {
-    try {
-      const outW = Math.max(1, props.outputWidth || Math.round(cropBoxW.value))
-      const outH = Math.max(1, Math.round(outW / ratio.value))
-      const rot = ((rotate.value % 360) + 360) % 360
-      const ctx = uni.createCanvasContext(canvasId, instance?.proxy as never)
-      const nw = naturalW.value
-      const nh = naturalH.value
-      const s = displayScale.value
-      const bboxW = rot % 180 === 0 ? nw : nh
-      const bboxH = rot % 180 === 0 ? nh : nw
-      const dispW = bboxW * s
-      const dispH = bboxH * s
-      const imgLeft = cropBoxW.value / 2 - dispW / 2 + translateX.value
-      const imgTop = cropBoxH.value / 2 - dispH / 2 + translateY.value
-      const rsx = Math.max(0, -imgLeft / s)
-      const rsy = Math.max(0, -imgTop / s)
-      const rsw = Math.min(cropBoxW.value / s, bboxW - rsx)
-      const rsh = Math.min(cropBoxH.value / s, bboxH - rsy)
+const exportViaUni = async (): Promise<ImgCropperResult | null> => {
+  try {
+    const outW = Math.max(1, props.outputWidth || Math.round(cropBoxW.value))
+    const outH = Math.max(1, Math.round(outW / ratio.value))
+    syncExportCanvasSize(outW, outH)
+    // 等画布属性宽高生效；MP 离屏/未设缓冲尺寸会导致空白或失败
+    await nextTick()
+    await new Promise<void>((r) => setTimeout(r, 32))
 
-      const finish = () => {
-        ctx.draw(false, () => {
-          const fileType = props.exportType === 'jpg' ? 'jpg' : 'png'
-          uni.canvasToTempFilePath(
-            {
-              canvasId,
-              x: 0,
-              y: 0,
-              width: outW,
-              height: outH,
-              destWidth: outW,
-              destHeight: outH,
-              fileType,
-              quality: props.quality,
-              success: (res: { tempFilePath?: string }) => {
-                resolve({
-                  dataURL: '',
-                  tempFilePath: res.tempFilePath || '',
-                  width: outW,
-                  height: outH
-                })
-              },
-              fail: () => {
-                emit('onError', '导出失败')
-                resolve(null)
-              }
-            },
-            instance?.proxy as never
-          )
-        })
-      }
-
-      if (rot === 0) {
-        ctx.drawImage(props.src, rsx, rsy, rsw, rsh, 0, 0, outW, outH)
-        finish()
-        return
-      }
-
-      // 旋转：先将原图绕中心旋转画到输出画布的逻辑坐标系
-      ctx.save()
-      ctx.translate(outW / 2, outH / 2)
-      ctx.rotate((rot * Math.PI) / 180)
-      const scaleX = outW / rsw
-      const scaleY = outH / rsh
-      // 裁剪区中心对应旋转后 bbox 中的点
-      const cropCenterX = rsx + rsw / 2
-      const cropCenterY = rsy + rsh / 2
-      // 在旋转前坐标系中，原图左上角相对裁剪中心
-      // 90/270 时 bbox 与原图尺寸对调，需要把裁剪中心映射回原图像素
-      let srcCx = cropCenterX
-      let srcCy = cropCenterY
-      if (rot === 90) {
-        srcCx = cropCenterY
-        srcCy = nh - cropCenterX
-      } else if (rot === 180) {
-        srcCx = nw - cropCenterX
-        srcCy = nh - cropCenterY
-      } else if (rot === 270) {
-        srcCx = nw - cropCenterY
-        srcCy = cropCenterX
-      }
-      const drawW = nw * scaleX
-      const drawH = nh * scaleY
-      // 原图中心到裁剪中心的偏移（旋转前）
-      const offX = (nw / 2 - srcCx) * scaleX
-      const offY = (nh / 2 - srcCy) * scaleY
-      ctx.drawImage(props.src, -drawW / 2 + offX, -drawH / 2 + offY, drawW, drawH)
-      ctx.restore()
-      finish()
-    } catch {
-      emit('onError', '导出失败')
-      resolve(null)
+    const rot = ((rotate.value % 360) + 360) % 360
+    const ctx = uni.createCanvasContext(canvasId, instance?.proxy as never)
+    const nw = naturalW.value
+    const nh = naturalH.value
+    const s = displayScale.value
+    if (!nw || !nh || !s) {
+      emit('onError', '导出失败：图片未就绪')
+      return null
     }
-  })
+    const bboxW = rot % 180 === 0 ? nw : nh
+    const bboxH = rot % 180 === 0 ? nh : nw
+    const dispW = bboxW * s
+    const dispH = bboxH * s
+    const imgLeft = cropBoxW.value / 2 - dispW / 2 + translateX.value
+    const imgTop = cropBoxH.value / 2 - dispH / 2 + translateY.value
+    let rsx = Math.max(0, -imgLeft / s)
+    let rsy = Math.max(0, -imgTop / s)
+    let rsw = Math.min(cropBoxW.value / s, bboxW - rsx)
+    let rsh = Math.min(cropBoxH.value / s, bboxH - rsy)
+    // 边界：裁剪区与图片无交集时收束到最小有效矩形
+    if (rsw <= 0 || rsh <= 0 || !Number.isFinite(rsw) || !Number.isFinite(rsh)) {
+      rsx = 0
+      rsy = 0
+      rsw = Math.min(cropBoxW.value / s, bboxW)
+      rsh = Math.min(cropBoxH.value / s, bboxH)
+    }
+    if (rsw <= 0 || rsh <= 0) {
+      emit('onError', '导出失败：裁剪区域无效')
+      return null
+    }
+
+    const drawSrc = imagePath.value || props.src
+    if (!drawSrc) {
+      emit('onError', '导出失败：无可用图片路径')
+      return null
+    }
+
+    const toTemp = (): Promise<ImgCropperResult | null> =>
+      new Promise((resolve) => {
+        ctx.draw(false, () => {
+          // 部分 MP 需在 draw 完成后再稍等一帧再导出
+          setTimeout(() => {
+            const fileType = props.exportType === 'jpg' ? 'jpg' : 'png'
+            uni.canvasToTempFilePath(
+              {
+                canvasId,
+                x: 0,
+                y: 0,
+                width: outW,
+                height: outH,
+                destWidth: outW,
+                destHeight: outH,
+                fileType,
+                quality: props.quality,
+                success: (res: { tempFilePath?: string }) => {
+                  resolve({
+                    dataURL: '',
+                    tempFilePath: res.tempFilePath || '',
+                    width: outW,
+                    height: outH
+                  })
+                },
+                fail: () => {
+                  emit('onError', '导出失败')
+                  resolve(null)
+                }
+              },
+              instance?.proxy as never
+            )
+          }, 48)
+        })
+      })
+
+    if (rot === 0) {
+      ctx.drawImage(drawSrc, rsx, rsy, rsw, rsh, 0, 0, outW, outH)
+      return await toTemp()
+    }
+
+    // 旋转：将原图绕输出画布中心旋转，使裁剪中心对齐画布中心
+    ctx.save()
+    ctx.translate(outW / 2, outH / 2)
+    ctx.rotate((rot * Math.PI) / 180)
+    const scaleX = outW / rsw
+    const scaleY = outH / rsh
+    const cropCenterX = rsx + rsw / 2
+    const cropCenterY = rsy + rsh / 2
+    let srcCx = cropCenterX
+    let srcCy = cropCenterY
+    if (rot === 90) {
+      srcCx = cropCenterY
+      srcCy = nh - cropCenterX
+    } else if (rot === 180) {
+      srcCx = nw - cropCenterX
+      srcCy = nh - cropCenterY
+    } else if (rot === 270) {
+      srcCx = nw - cropCenterY
+      srcCy = cropCenterX
+    }
+    const drawW = nw * scaleX
+    const drawH = nh * scaleY
+    const offX = (nw / 2 - srcCx) * scaleX
+    const offY = (nh / 2 - srcCy) * scaleY
+    ctx.drawImage(drawSrc, -drawW / 2 + offX, -drawH / 2 + offY, drawW, drawH)
+    ctx.restore()
+    return await toTemp()
+  } catch {
+    emit('onError', '导出失败')
+    return null
+  }
 }
 
 const crop = async (): Promise<ImgCropperResult | null> => {
@@ -804,9 +852,11 @@ defineExpose<SeeImgCropperExpose>({ crop })
   padding: 8rpx 24rpx;
 }
 .see-img-cropper__export {
+  /* 必须在可视区域内：移出屏幕会导致小程序 canvasToTempFilePath 失败/空白 */
   position: fixed;
-  left: -9999px;
-  top: -9999px;
+  left: 0;
+  top: 0;
+  z-index: -9999;
   opacity: 0;
   pointer-events: none;
 }
