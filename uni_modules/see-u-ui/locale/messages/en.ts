@@ -73,6 +73,7 @@ import space from './space'
 import textEllipsis from './textEllipsis'
 import avatar from './avatar'
 import album from './album'
+import divider from './divider'
 import avatarGroup from './avatarGroup'
 import lineProgress from './lineProgress'
 import circleProgress from './circleProgress'
@@ -192,6 +193,7 @@ const en = {
   ...textEllipsis.en,
   ...avatar.en,
   ...album.en,
+  ...divider.en,
   ...avatarGroup.en,
   ...lineProgress.en,
   ...circleProgress.en,

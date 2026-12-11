@@ -43,6 +43,7 @@ import { SeeKeyboard } from './components/see-keyboard/index'
 // 布局组件
 import { SeeBox } from './components/see-box/index'
 import { SeeSpace } from './components/see-space/index'
+import { SeeDivider } from './components/see-divider/index'
 import { SeeLine } from './components/see-line/index'
 import { SeeOverlay } from './components/see-overlay/index'
 import { SeeNoNetwork } from './components/see-no-network/index'
@@ -182,6 +183,7 @@ const components: Component[] = [
   // 布局组件
   SeeBox,
   SeeSpace,
+  SeeDivider,
   SeeLine,
   SeeOverlay,
   SeeNoNetwork,
@@ -359,6 +361,7 @@ export {
   // 布局组件
   SeeBox,
   SeeSpace,
+  SeeDivider,
   SeeLine,
   SeeOverlay,
   SeeNoNetwork,
@@ -458,6 +461,7 @@ export type { UploadFileItem } from './components/see-upload/type'
 export type { SeeLineProgressProps, SeeLineProgressStatus } from './components/see-line-progress/type'
 export type { SeeCircleProgressProps, SeeCircleProgressStatus, SeeCircleProgressStartPosition } from './components/see-circle-progress/type'
 export type { SeeSpaceProps, SpaceSize, SpaceDirection, SpaceAlign } from './components/see-space/type'
+export type { SeeDividerProps, DividerContentPosition } from './components/see-divider/type'
 export type { SeeFabProps, FabType, FabSize, FabShape, FabPosition, FabDragAxis, SeeFabDragOffset } from './components/see-fab/type'
 export type { SeeSidebarProps, SidebarItem } from './components/see-sidebar/type'
 export type { SeeShareSheetProps, ShareSheetOption, ShareSheetNativePayload } from './components/see-share-sheet/type'

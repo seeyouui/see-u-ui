@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 118 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 119 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -1617,6 +1617,41 @@
 ```
 ```html
 <see-cell title="设置" icon="⚙" is-required to="/pages/setting/index" @on-click="handleClick" />
+```
+
+### Divider 分割线 `<see-divider>`
+
+水平/垂直分割线，支持虚线、hairline、中间文案与左右对齐；纯线条场景可继续使用 SeeLine
+文档: https://www.seeuui.cn/components/divider/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| isDashed | `boolean` | 否 | false | 是否虚线 |
+| isHairline | `boolean` | 否 | true | 是否细线（0.5px hairline） |
+| isVertical | `boolean` | 否 | false | 是否垂直分割线（垂直时不渲染文案） |
+| contentPosition | `'left' \| 'center' \| 'right'` | 否 | 'center' | 文案位置（仅水平且有默认插槽/content 时生效） |
+| content | `string` | 否 | '' | 文案（也可用默认插槽） |
+| lineColor | `string` | 否 | 'var(--see-border-four-color)' | 线条颜色 |
+| textColor | `string` | 否 | 'var(--see-tips-color)' | 文案颜色 |
+| fontSize | `string` | 否 | '26rpx' | 文案字号 |
+| margin | `string` | 否 | '0' | 左右边距（水平） |
+| verticalHeight | `string` | 否 | '32rpx' | 垂直高度（仅 isVertical） |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**Slots**: `default`
+
+**示例**
+
+```html
+<see-divider content="文本" />
+```
+```html
+<see-divider content="左侧" content-position="left" is-dashed />
+```
+```html
+<see-divider is-vertical />
 ```
 
 ### Grid 宫格布局 `<see-grid>`

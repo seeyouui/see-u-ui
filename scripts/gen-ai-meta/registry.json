@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T19:31:23.112Z",
-  "total": 118,
-  "withMeta": 118,
+  "generatedAt": "2026-12-11T19:40:11.410Z",
+  "total": 119,
+  "withMeta": 119,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -3546,6 +3546,111 @@
         {
           "title": "日期时间带范围",
           "code": "<see-datetime-picker v-model=\"value\" type=\"datetime\" :min-date=\"minDate\" :max-date=\"maxDate\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeDivider",
+      "tag": "see-divider",
+      "title": "分割线",
+      "titleEn": "Divider",
+      "category": "布局组件",
+      "description": "水平/垂直分割线，支持虚线、hairline、中间文案与左右对齐；纯线条场景可继续使用 SeeLine",
+      "docUrl": "/components/divider/",
+      "props": [
+        {
+          "name": "isDashed",
+          "required": false,
+          "type": "boolean",
+          "description": "是否虚线",
+          "default": "false"
+        },
+        {
+          "name": "isHairline",
+          "required": false,
+          "type": "boolean",
+          "description": "是否细线（0.5px hairline）",
+          "default": "true"
+        },
+        {
+          "name": "isVertical",
+          "required": false,
+          "type": "boolean",
+          "description": "是否垂直分割线（垂直时不渲染文案）",
+          "default": "false"
+        },
+        {
+          "name": "contentPosition",
+          "required": false,
+          "type": "'left' | 'center' | 'right'",
+          "description": "文案位置（仅水平且有默认插槽/content 时生效）",
+          "default": "'center'"
+        },
+        {
+          "name": "content",
+          "required": false,
+          "type": "string",
+          "description": "文案（也可用默认插槽）",
+          "default": "''"
+        },
+        {
+          "name": "lineColor",
+          "required": false,
+          "type": "string",
+          "description": "线条颜色",
+          "default": "'var(--see-border-four-color)'"
+        },
+        {
+          "name": "textColor",
+          "required": false,
+          "type": "string",
+          "description": "文案颜色",
+          "default": "'var(--see-tips-color)'"
+        },
+        {
+          "name": "fontSize",
+          "required": false,
+          "type": "string",
+          "description": "文案字号",
+          "default": "'26rpx'"
+        },
+        {
+          "name": "margin",
+          "required": false,
+          "type": "string",
+          "description": "左右边距（水平）",
+          "default": "'0'"
+        },
+        {
+          "name": "verticalHeight",
+          "required": false,
+          "type": "string",
+          "description": "垂直高度（仅 isVertical）",
+          "default": "'32rpx'"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": ["default"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-divider content=\"文本\" />"
+        },
+        {
+          "title": "虚线 + 左对齐文案",
+          "code": "<see-divider content=\"左侧\" content-position=\"left\" is-dashed />"
+        },
+        {
+          "title": "垂直分割",
+          "code": "<see-divider is-vertical />"
         }
       ],
       "related": []
