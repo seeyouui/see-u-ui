@@ -14,66 +14,28 @@
       <view class="see-skeleton-global__navbar-right" />
     </view>
 
-    <!-- 内容区域 -->
+    <!-- 内容区域：默认按 rows 生成卡片骨架；传入默认插槽时可完全自定义 -->
     <view class="see-skeleton-global__body">
       <slot>
-        <!-- 模拟配置页面的卡片布局 -->
-        <view class="see-skeleton-global__card">
+        <view v-for="(row, index) in rowList" :key="index" class="see-skeleton-global__card">
           <view class="see-skeleton-global__card-header">
-            <view class="see-skeleton-global__block" style="width: 160rpx; height: 32rpx" />
+            <view class="see-skeleton-global__block" :style="{ width: headerWidths[index % headerWidths.length], height: '32rpx' }" />
+            <view v-if="index % 3 === 2" class="see-skeleton-global__block see-skeleton-global__switch" />
           </view>
           <view class="see-skeleton-global__card-body">
             <view class="see-skeleton-global__block" style="width: 100%; height: 24rpx" />
-            <view class="see-skeleton-global__block" style="width: 80%; height: 24rpx; margin-top: 16rpx" />
-          </view>
-          <view class="see-skeleton-global__card-actions">
-            <view class="see-skeleton-global__block see-skeleton-global__btn" />
-            <view class="see-skeleton-global__block see-skeleton-global__btn" />
-            <view class="see-skeleton-global__block see-skeleton-global__btn" />
-          </view>
-        </view>
-
-        <!-- 第二个卡片 -->
-        <view class="see-skeleton-global__card">
-          <view class="see-skeleton-global__card-header">
-            <view class="see-skeleton-global__block" style="width: 120rpx; height: 32rpx" />
-          </view>
-          <view class="see-skeleton-global__card-body">
-            <view class="see-skeleton-global__block" style="width: 100%; height: 24rpx" />
-            <view class="see-skeleton-global__block" style="width: 90%; height: 24rpx; margin-top: 16rpx" />
-          </view>
-          <view class="see-skeleton-global__card-actions">
-            <view class="see-skeleton-global__block see-skeleton-global__btn" />
-            <view class="see-skeleton-global__block see-skeleton-global__btn" />
-          </view>
-        </view>
-
-        <!-- 第三个卡片 -->
-        <view class="see-skeleton-global__card">
-          <view class="see-skeleton-global__card-header">
-            <view class="see-skeleton-global__block" style="width: 180rpx; height: 32rpx" />
-            <view class="see-skeleton-global__block" style="width: 100rpx; height: 28rpx" />
-          </view>
-          <view class="see-skeleton-global__card-body">
-            <view class="see-skeleton-global__color-row">
-              <view class="see-skeleton-global__block see-skeleton-global__color-dot" />
-              <view class="see-skeleton-global__block see-skeleton-global__color-dot" />
-              <view class="see-skeleton-global__block see-skeleton-global__color-dot" />
-              <view class="see-skeleton-global__block see-skeleton-global__color-dot" />
+            <view
+              class="see-skeleton-global__block"
+              :style="{
+                width: index === rowList.length - 1 ? '60%' : bodyWidths[index % bodyWidths.length],
+                height: '24rpx',
+                marginTop: '16rpx'
+              }"
+            />
+            <view v-if="index % 3 === 1" class="see-skeleton-global__card-actions" style="border-top: none; padding: 16rpx 0 0">
+              <view class="see-skeleton-global__block see-skeleton-global__btn" />
+              <view class="see-skeleton-global__block see-skeleton-global__btn" />
             </view>
-            <view class="see-skeleton-global__block" style="width: 100%; height: 80rpx; margin-top: 24rpx" />
-            <view class="see-skeleton-global__block" style="width: 100%; height: 80rpx; margin-top: 16rpx" />
-          </view>
-        </view>
-
-        <!-- 第四个卡片 -->
-        <view class="see-skeleton-global__card">
-          <view class="see-skeleton-global__card-header">
-            <view class="see-skeleton-global__block" style="width: 140rpx; height: 32rpx" />
-            <view class="see-skeleton-global__block see-skeleton-global__switch" />
-          </view>
-          <view class="see-skeleton-global__card-body">
-            <view class="see-skeleton-global__block" style="width: 100%; height: 24rpx" />
           </view>
         </view>
       </slot>
@@ -105,6 +67,15 @@ const props = withDefaults(defineProps<SeeSkeletonGlobalProps>(), {
 })
 
 const { visible } = useSkeletonGlobal()
+
+const rowList = computed(() => {
+  const n = Number(props.rows)
+  const count = Number.isFinite(n) && n > 0 ? Math.floor(n) : 0
+  return Array.from({ length: count }, (_, i) => i)
+})
+
+const headerWidths = ['160rpx', '120rpx', '180rpx', '140rpx', '200rpx'] as const
+const bodyWidths = ['80%', '90%', '70%', '85%', '75%'] as const
 
 // 仅在传入时覆盖骨架色，未传入时沿用主题变量（--see-info / --see-bg-color），保证暗色模式正常
 const rootStyle = computed(() => {
