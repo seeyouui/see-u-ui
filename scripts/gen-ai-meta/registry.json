@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T13:47:49.413Z",
-  "total": 101,
-  "withMeta": 101,
+  "generatedAt": "2026-12-11T13:54:33.640Z",
+  "total": 102,
+  "withMeta": 102,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -3705,6 +3705,128 @@
         {
           "title": "开启预览与错误占位",
           "code": "<see-image\n  src=\"https://www.seeuui.cn/logo.png\"\n  width=\"120px\"\n  height=\"120px\"\n  :previewMode=\"true\"\n  :showErrorImage=\"true\"\n  errorImage=\"/static/error.png\"\n  @on-click=\"onClick\"\n/>"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeImagePreview",
+      "tag": "see-image-preview",
+      "title": "图片预览",
+      "titleEn": "ImagePreview",
+      "category": "反馈组件",
+      "description": "全屏图片预览，支持左右滑动、页码指示、关闭按钮与点击关闭，H5 / 小程序 / App 通用。",
+      "docUrl": "/components/image-preview/",
+      "props": [
+        {
+          "name": "show",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示（v-model:show）",
+          "default": "false"
+        },
+        {
+          "name": "images",
+          "required": false,
+          "type": "string[]",
+          "description": "图片 URL 列表",
+          "default": "[]"
+        },
+        {
+          "name": "startPosition",
+          "required": false,
+          "type": "number",
+          "description": "起始位置（从 0 开始）",
+          "default": "0"
+        },
+        {
+          "name": "isShowIndex",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示页码指示器",
+          "default": "true"
+        },
+        {
+          "name": "isShowCloseBtn",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示关闭按钮",
+          "default": "true"
+        },
+        {
+          "name": "isCloseOnClickImage",
+          "required": false,
+          "type": "boolean",
+          "description": "点击图片是否关闭",
+          "default": "true"
+        },
+        {
+          "name": "isCloseOnClickOverlay",
+          "required": false,
+          "type": "boolean",
+          "description": "点击遮罩是否关闭",
+          "default": "true"
+        },
+        {
+          "name": "isLoop",
+          "required": false,
+          "type": "boolean",
+          "description": "是否循环播放",
+          "default": "true"
+        },
+        {
+          "name": "overlayBackground",
+          "required": false,
+          "type": "string",
+          "description": "遮罩背景色",
+          "default": "'rgba(0, 0, 0, 0.9)'"
+        },
+        {
+          "name": "zIndex",
+          "required": false,
+          "type": "number",
+          "description": "z-index",
+          "default": "2000"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "type": "number",
+          "description": "动画时长 ms",
+          "default": "300"
+        },
+        {
+          "name": "isLockScroll",
+          "required": false,
+          "type": "boolean",
+          "description": "是否锁定背景滚动",
+          "default": "true"
+        },
+        {
+          "name": "mode",
+          "required": false,
+          "type": "string",
+          "description": "图片裁剪模式",
+          "default": "'aspectFit'"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "'图片预览'"
+        }
+      ],
+      "emits": [],
+      "slots": ["default"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-image-preview v-model:show=\"show\" :images=\"images\" :start-position=\"0\" @on-change=\"onChange\" />"
+        },
+        {
+          "title": "点击图片不关闭",
+          "code": "<see-image-preview v-model:show=\"show\" :images=\"images\" :is-close-on-click-image=\"false\" />"
         }
       ],
       "related": []

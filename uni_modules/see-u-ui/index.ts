@@ -61,6 +61,7 @@ import { SeeCircleProgress } from './components/see-circle-progress/index'
 import { SeeFab } from './components/see-fab/index'
 import { SeeSidebar } from './components/see-sidebar/index'
 import { SeeShareSheet } from './components/see-share-sheet/index'
+import { SeeImagePreview } from './components/see-image-preview/index'
 import { SeeSignature } from './components/see-signature/index'
 import { SeePullRefresh } from './components/see-pull-refresh/index'
 import { SeeSubmitBar } from './components/see-submit-bar/index'
@@ -211,6 +212,7 @@ const components: Component[] = [
   SeeFab,
   SeeSidebar,
   SeeShareSheet,
+  SeeImagePreview,
   SeeSignature,
   SeePullRefresh,
   SeeSubmitBar,
@@ -374,6 +376,7 @@ export {
   SeeFab,
   SeeSidebar,
   SeeShareSheet,
+  SeeImagePreview,
   SeeSignature,
   SeePullRefresh,
   SeeSubmitBar,
@@ -407,6 +410,7 @@ export type { SeeSpaceProps, SpaceSize, SpaceDirection, SpaceAlign } from './com
 export type { SeeFabProps, FabType, FabSize, FabShape, FabPosition } from './components/see-fab/type'
 export type { SeeSidebarProps, SidebarItem } from './components/see-sidebar/type'
 export type { SeeShareSheetProps, ShareSheetOption } from './components/see-share-sheet/type'
+export type { SeeImagePreviewProps } from './components/see-image-preview/type'
 export type { SeeSignatureProps } from './components/see-signature/type'
 export type { SeePullRefreshProps, PullRefreshStatus } from './components/see-pull-refresh/type'
 export type { SeeSubmitBarProps, SubmitBarButtonType } from './components/see-submit-bar/type'

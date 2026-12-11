@@ -73,6 +73,7 @@ import circleProgress from './circleProgress'
 import fab from './fab'
 import sidebar from './sidebar'
 import shareSheet from './shareSheet'
+import imagePreview from './imagePreview'
 import signature from './signature'
 import pullRefresh from './pullRefresh'
 import submitBar from './submitBar'
@@ -175,6 +176,7 @@ const zhCN = {
   ...fab['zh-CN'],
   ...sidebar['zh-CN'],
   ...shareSheet['zh-CN'],
+  ...imagePreview['zh-CN'],
   ...signature['zh-CN'],
   ...pullRefresh['zh-CN'],
   ...submitBar['zh-CN'],
