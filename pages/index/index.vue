@@ -137,7 +137,8 @@ const list = [
       { en: 'FloatingPanel', zh: '浮动面板', url: '/pages/seeFloatingPanel/index' },
       { en: 'FloatingBubble', zh: '浮动气泡', url: '/pages/seeFloatingBubble/index' },
       { en: 'ImagePreview', zh: '图片预览', url: '/pages/seeImagePreview/index' },
-      { en: 'Copy', zh: '复制功能', url: '/pages/seeCopy/index' }
+      { en: 'Copy', zh: '复制功能', url: '/pages/seeCopy/index' },
+      { en: 'Curtain', zh: '幕帘', url: '/pages/seeCurtain/index' }
     ]
   },
   {

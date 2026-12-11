@@ -3735,6 +3735,166 @@
           ]
         },
         {
+          "name": "see-curtain",
+          "description": "活动/公告幕帘弹窗：居中展示图片或自定义内容，可配置关闭按钮位置、点击跳转与遮罩关闭，适合开屏活动与运营公告。",
+          "doc-url": "https://www.seeuui.cn/components/curtain/",
+          "attributes": [
+            {
+              "name": "show",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示（v-model:show）",
+              "default": "false"
+            },
+            {
+              "name": "src",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "图片地址（也可用默认插槽自定义内容）",
+              "default": "''"
+            },
+            {
+              "name": "width",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "幕帘内容宽度",
+              "default": "'560rpx'"
+            },
+            {
+              "name": "mode",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "图片裁剪模式",
+              "default": "'widthFix'"
+            },
+            {
+              "name": "radius",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "图片圆角",
+              "default": "'16rpx'"
+            },
+            {
+              "name": "to",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "点击图片跳转链接（http/https 打开；其它路径走 uni.navigateTo）",
+              "default": "''"
+            },
+            {
+              "name": "closePosition",
+              "value": {
+                "kind": "expression",
+                "type": "| 'inset'"
+              },
+              "description": "关闭按钮位置",
+              "default": "'bottom'"
+            },
+            {
+              "name": "isShowCloseBtn",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示关闭按钮",
+              "default": "true"
+            },
+            {
+              "name": "isCloseOnClickOverlay",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "点击遮罩是否关闭",
+              "default": "false"
+            },
+            {
+              "name": "isCloseOnClickImage",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "点击图片是否关闭",
+              "default": "false"
+            },
+            {
+              "name": "isLockScroll",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否锁定背景滚动",
+              "default": "true"
+            },
+            {
+              "name": "overlayBackground",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "遮罩背景色",
+              "default": "'var(--see-overlay-bg)'"
+            },
+            {
+              "name": "zIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "z-index",
+              "default": "2000"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "动画时长 ms",
+              "default": "300"
+            },
+            {
+              "name": "closeAriaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "关闭按钮无障碍标签",
+              "default": "'关闭'"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "对话框无障碍标签",
+              "default": "'活动弹窗'"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "close"
+            },
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-datetime-picker",
           "description": "日期时间选择器,滚轮选择,支持 date/time/datetime/year-month/month-day 类型,可限定最小最大日期时间与秒显示",
           "doc-url": "https://www.seeuui.cn/components/datetime-picker/",

@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（119 个）
+## 组件清单（120 个）
 
 ### 基础组件
 
@@ -108,6 +108,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-alert>` — 页面内联的警告提示条，支持 success/error/warning/info 四种类型与 light/dark/border 三种效果，可选图标、可关闭、可折叠长内容 例：`<see-alert type="info" title="信息提示" content="这是一条信息提示" />`
 - `<see-collapse>` — 折叠面板容器，配合 see-collapse-item 子项使用，v-model 绑定展开项 name 数组，支持手风琴模式（isAccordion）与子项图标、禁用、懒加载 例：`<see-collapse v-model="activeNames" @on-change="onChange">`
 - `<see-copy>` — 点击即复制文本到剪贴板的包裹容器，通过 text 指定内容，复制成功可自动弹 Toast 提示，支持成功/失败事件回调 例：`<see-copy text="要复制的文字内容" @on-success="onSuccess">`
+- `<see-curtain>` — 活动/公告幕帘弹窗：居中展示图片或自定义内容，可配置关闭按钮位置、点击跳转与遮罩关闭，适合开屏活动与运营公告。 例：`<see-curtain v-model:show="show" src="https://www.seeuui.cn/logo.png" />`
 - `<see-floating-bubble>` — 可拖拽浮动气泡：支持轴向限制、松手吸边、受控 offset，适合客服入口、活动入口等页面级悬浮交互。与 Fab 相比更偏自由拖拽与受控位置。 例：`<see-floating-bubble icon="💬" @on-click="onOpen" />`
 - `<see-floating-panel>` — 固定在页面底部的可拖拽浮动面板，支持多锚点吸附、内容区拖拽开关与安全区，适合地图详情、商品导购等附加信息场景。 例：`<see-floating-panel>`
 - `<see-image-preview>` — 全屏图片预览：左右滑动、双击/捏合缩放、页码指示、关闭按钮与点击关闭，H5 / 小程序 / App 通用。 例：`<see-image-preview v-model:show="show" :images="images" :start-position="0" @on-change="onChange" />`
