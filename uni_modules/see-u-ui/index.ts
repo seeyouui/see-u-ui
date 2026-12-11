@@ -72,6 +72,7 @@ import { SeeGoodsAction, SeeGoodsActionIcon, SeeGoodsActionButton } from './comp
 import { SeeAddressList } from './components/see-address-list/index'
 import { SeeAddressEdit } from './components/see-address-edit/index'
 import { SeeContactCard } from './components/see-contact-card/index'
+import { SeeContactEdit } from './components/see-contact-edit/index'
 import { SeeContactList } from './components/see-contact-list/index'
 import { SeeCouponList } from './components/see-coupon-list/index'
 import { SeeArea } from './components/see-area/index'
@@ -229,6 +230,7 @@ const components: Component[] = [
   SeeAddressList,
   SeeAddressEdit,
   SeeContactCard,
+  SeeContactEdit,
   SeeContactList,
   SeeCouponList,
   SeeArea,
@@ -397,6 +399,7 @@ export {
   SeeAddressList,
   SeeAddressEdit,
   SeeContactCard,
+  SeeContactEdit,
   SeeContactList,
   SeeCouponList,
   SeeArea,
@@ -438,6 +441,7 @@ export type {
 export type { SeeAddressListProps, AddressListItem } from './components/see-address-list/type'
 export type { SeeAddressEditProps, AddressEditInfo } from './components/see-address-edit/type'
 export type { SeeContactCardProps, ContactCardType } from './components/see-contact-card/type'
+export type { SeeContactEditProps, ContactEditInfo } from './components/see-contact-edit/type'
 export type { SeeContactListProps, ContactListItem } from './components/see-contact-list/type'
 export type { SeeCouponListProps, CouponListItem } from './components/see-coupon-list/type'
 export type { SeePasswordInputProps } from './components/see-password-input/type'

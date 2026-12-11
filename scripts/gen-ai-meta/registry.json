@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T14:51:46.961Z",
-  "total": 106,
-  "withMeta": 106,
+  "generatedAt": "2026-12-11T14:59:32.050Z",
+  "total": 107,
+  "withMeta": 107,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -2297,6 +2297,96 @@
         {
           "title": "展示联系人",
           "code": "<see-contact-card type=\"edit\" name=\"张三\" tel=\"13000000000\" @on-click=\"onEdit\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeContactEdit",
+      "tag": "see-contact-edit",
+      "title": "联系人编辑",
+      "titleEn": "ContactEdit",
+      "category": "业务组件",
+      "description": "联系人编辑表单,编辑姓名/电话与默认联系人,支持保存删除与校验,对齐 ContactList / ContactCard",
+      "docUrl": "/components/contact-edit/",
+      "props": [
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "ContactEditInfo",
+          "description": "联系人信息（v-model）",
+          "default": "{}"
+        },
+        {
+          "name": "isShowSetDefault",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示设为默认",
+          "default": "true"
+        },
+        {
+          "name": "isShowDelete",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示删除按钮",
+          "default": "false"
+        },
+        {
+          "name": "saveButtonText",
+          "required": false,
+          "type": "string",
+          "description": "保存按钮文案",
+          "default": "'保存'"
+        },
+        {
+          "name": "deleteButtonText",
+          "required": false,
+          "type": "string",
+          "description": "删除按钮文案",
+          "default": "'删除'"
+        },
+        {
+          "name": "namePlaceholder",
+          "required": false,
+          "type": "string",
+          "description": "姓名占位",
+          "default": "'姓名'"
+        },
+        {
+          "name": "telPlaceholder",
+          "required": false,
+          "type": "string",
+          "description": "电话占位",
+          "default": "'电话'"
+        },
+        {
+          "name": "defaultSwitchLabel",
+          "required": false,
+          "type": "string",
+          "description": "默认开关文案",
+          "default": "'设为默认联系人'"
+        },
+        {
+          "name": "isDisableSave",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用保存",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-contact-edit v-model=\"contact\" is-show-delete @on-save=\"onSave\" @on-delete=\"onDelete\" />"
         }
       ],
       "related": []

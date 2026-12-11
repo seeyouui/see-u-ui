@@ -415,6 +415,13 @@
         "navigationBarTitleText": "ContactCard 联系人卡片"
       }
     },
+    ,
+    {
+      "path": "pages/seeContactEdit/index",
+      "style": {
+        "navigationBarTitleText": "ContactEdit 联系人编辑"
+      }
+    },
     {
       "path": "pages/seeContactList/index",
       "style": {
