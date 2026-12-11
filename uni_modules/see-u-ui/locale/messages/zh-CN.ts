@@ -76,6 +76,7 @@ import shareSheet from './shareSheet'
 import imagePreview from './imagePreview'
 import treeSelect from './treeSelect'
 import productCard from './productCard'
+import sku from './sku'
 import signature from './signature'
 import pullRefresh from './pullRefresh'
 import submitBar from './submitBar'
@@ -181,6 +182,7 @@ const zhCN = {
   ...imagePreview['zh-CN'],
   ...treeSelect['zh-CN'],
   ...productCard['zh-CN'],
+  ...sku['zh-CN'],
   ...signature['zh-CN'],
   ...pullRefresh['zh-CN'],
   ...submitBar['zh-CN'],

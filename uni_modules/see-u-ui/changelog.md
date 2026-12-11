@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Sku 商品规格：规格树库存联动、数量步进、加入购物车/立即购买弹层
+
 > > - <Badge type="tip" text="新增" /> ImagePreview：双击/捏合缩放、maxZoom/doubleTapZoom、缩放时禁用滑动，onScale 事件
 
 > > - <Badge type="tip" text="优化" /> CircleProgress：新增 fillColor / textColor / textSize / startPosition（top|right|bottom|left），演示页补齐起始方位、填充与逆时针

@@ -64,6 +64,7 @@ import { SeeShareSheet } from './components/see-share-sheet/index'
 import { SeeImagePreview } from './components/see-image-preview/index'
 import { SeeTreeSelect } from './components/see-tree-select/index'
 import { SeeProductCard } from './components/see-product-card/index'
+import { SeeSku } from './components/see-sku/index'
 import { SeeSignature } from './components/see-signature/index'
 import { SeePullRefresh } from './components/see-pull-refresh/index'
 import { SeeSubmitBar } from './components/see-submit-bar/index'
@@ -217,6 +218,7 @@ const components: Component[] = [
   SeeImagePreview,
   SeeTreeSelect,
   SeeProductCard,
+  SeeSku,
   SeeSignature,
   SeePullRefresh,
   SeeSubmitBar,
@@ -383,6 +385,7 @@ export {
   SeeImagePreview,
   SeeTreeSelect,
   SeeProductCard,
+  SeeSku,
   SeeSignature,
   SeePullRefresh,
   SeeSubmitBar,
@@ -419,6 +422,7 @@ export type { SeeShareSheetProps, ShareSheetOption } from './components/see-shar
 export type { SeeImagePreviewProps } from './components/see-image-preview/type'
 export type { SeeTreeSelectProps, TreeSelectItem, TreeSelectChild } from './components/see-tree-select/type'
 export type { SeeProductCardProps } from './components/see-product-card/type'
+export type { SeeSkuProps, SeeSkuGoods, SeeSkuTreeItem, SeeSkuTreeValue, SeeSkuListItem, SeeSkuSelectedDetail } from './components/see-sku/type'
 export type { SeeSignatureProps } from './components/see-signature/type'
 export type { SeePullRefreshProps, PullRefreshStatus } from './components/see-pull-refresh/type'
 export type { SeeSubmitBarProps, SubmitBarButtonType } from './components/see-submit-bar/type'
