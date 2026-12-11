@@ -1,5 +1,8 @@
 ## 未发布
 
+> > - <Badge type="warning" text="修复" /> NoNetwork 重试按钮补齐 `@tap`（保留 `@click`），与 Empty 等组件一致；同一手势 tap+click 只触发一次 `onRetry`
+> > - <Badge type="tip" text="新增" /> LoadingPage 新增 `isShowMessage`（默认 `true`），可隐藏加载提示文字，仅保留图标
+
 > > - <Badge type="warning" text="修复" /> 跨端崩溃：Sticky 在小程序 / App 端调用不存在的 `uni.onPageScroll` / `uni.offPageScroll`，改用 `@dcloudio/uni-app` 的 `onPageScroll` 页面生命周期；SelectorQuery 增加 `.in(组件实例)`，修复小程序端查不到节点、同页多个 Sticky 互相串位
 > > - <Badge type="warning" text="修复" /> 跨端崩溃：Sticky、Toast、Notify、useScrollSpy 在小程序 / App 逻辑层直接调用 `requestAnimationFrame`，新增跨端安全的 `raf` / `cancelRaf` 工具（无 rAF 时回退到 16ms setTimeout）
 > > - <Badge type="warning" text="修复" /> Table 文本列排序改用中文拼音排序规则并开启数字感知（"第2项" < "第10项"）

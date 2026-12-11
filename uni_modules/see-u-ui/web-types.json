@@ -3998,6 +3998,14 @@
               "default": "'加载中...'"
             },
             {
+              "name": "isShowMessage",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "default": "true"
+            },
+            {
               "name": "iconType",
               "value": {
                 "kind": "expression",

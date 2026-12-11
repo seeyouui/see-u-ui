@@ -120,6 +120,33 @@ describe('SeeNoNetwork 组件测试', () => {
       expect(wrapper.emitted('onRetry')!.length).toBe(1)
     })
 
+    it('轻触（tap）重试按钮应该触发 onRetry 事件', async () => {
+      const wrapper = mount(SeeNoNetwork, {
+        props: {
+          show: true,
+          autoCheck: false
+        }
+      })
+      await wrapper.find('.see-no-network__retry').trigger('tap')
+      expect(wrapper.emitted('onRetry')).toBeTruthy()
+      expect(wrapper.emitted('onRetry')!.length).toBe(1)
+    })
+
+    it('同一手势同时触发 tap 与 click 时 onRetry 只触发一次', async () => {
+      const wrapper = mount(SeeNoNetwork, {
+        props: {
+          show: true,
+          autoCheck: false
+        }
+      })
+      const retry = wrapper.find('.see-no-network__retry')
+      // 同步连发，模拟部分端 tap+click 同手势
+      retry.trigger('tap')
+      retry.trigger('click')
+      await wrapper.vm.$nextTick()
+      expect(wrapper.emitted('onRetry')!.length).toBe(1)
+    })
+
     it('多次点击应该触发多次 onRetry 事件', async () => {
       // 保持离线：重试检测到网络恢复时组件会自动隐藏
       const onLineSpy = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)

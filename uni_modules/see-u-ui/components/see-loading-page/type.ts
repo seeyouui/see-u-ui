@@ -10,10 +10,15 @@ export interface SeeLoadingPageProps {
    */
   loading?: boolean
   /**
-   * 加载提示文字
+   * 加载提示文字（为空时回退到 i18n；配合 isShowMessage 可完全隐藏）
    * @default '加载中...'
    */
   message?: string
+  /**
+   * 是否显示加载提示文字
+   * @default true
+   */
+  isShowMessage?: boolean
   /**
    * 加载图标类型
    * @default 'spinner'

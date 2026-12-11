@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T11:08:05.365Z",
+  "generatedAt": "2026-12-11T11:21:19.772Z",
   "total": 84,
   "withMeta": 84,
   "components": [
@@ -3731,6 +3731,12 @@
           "required": false,
           "type": "string",
           "description": "@default '加载中...'"
+        },
+        {
+          "name": "isShowMessage",
+          "required": false,
+          "type": "boolean",
+          "description": "@default true"
         },
         {
           "name": "iconType",
