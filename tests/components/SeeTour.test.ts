@@ -10,22 +10,44 @@ const steps = [
   { element: '#c', content: 'three' }
 ]
 
-describe('SeeTour', () => {
-  beforeEach(() => {
-    vi.stubGlobal('uni', {
-      getSystemInfoSync: () => ({ windowWidth: 375, windowHeight: 667 }),
-      createSelectorQuery: () => {
-        const api = {
-          in: () => api,
-          select: () => api,
-          boundingClientRect: () => api,
-          exec: (cb: (res: unknown) => void) => {
-            cb([{ left: 20, top: 80, width: 100, height: 40 }])
+const flush = async () => {
+  await nextTick()
+  await Promise.resolve()
+  await Promise.resolve()
+  await nextTick()
+}
+
+const makeUni = (rect: { left: number; top: number; width: number; height: number } | null) => {
+  const pageScrollTo = vi.fn((opts: { success?: () => void; complete?: () => void }) => {
+    opts.success?.()
+    opts.complete?.()
+  })
+  return {
+    getSystemInfoSync: () => ({ windowWidth: 375, windowHeight: 667 }),
+    pageScrollTo,
+    createSelectorQuery: () => {
+      const api = {
+        in: () => api,
+        select: () => api,
+        selectViewport: () => api,
+        boundingClientRect: () => api,
+        scrollOffset: () => api,
+        exec: (cb: (res: unknown) => void) => {
+          if (rect) {
+            cb([rect, { scrollTop: 0 }])
+          } else {
+            cb([null])
           }
         }
-        return api
       }
-    })
+      return api
+    }
+  }
+}
+
+describe('SeeTour', () => {
+  beforeEach(() => {
+    vi.stubGlobal('uni', makeUni({ left: 20, top: 80, width: 100, height: 40 }))
   })
   afterEach(() => {
     vi.unstubAllGlobals()
@@ -38,44 +60,43 @@ describe('SeeTour', () => {
 
   it('shows panel content for current step', async () => {
     const wrapper = mount(SeeTour, { props: { modelValue: true, steps, current: 0 } })
-    await nextTick()
-    await nextTick()
+    await flush()
     expect(wrapper.text()).toContain('one')
     expect(wrapper.text()).toContain('1 / 3')
   })
 
   it('next advances and finish closes', async () => {
     const wrapper = mount(SeeTour, { props: { modelValue: true, steps } })
-    await nextTick()
+    await flush()
     const exposed = wrapper.vm as unknown as SeeTourExpose
     exposed.next()
-    await nextTick()
+    await flush()
     expect(wrapper.emitted('update:current')?.at(-1)).toEqual([1])
     expect(wrapper.emitted('onNext')).toBeTruthy()
     exposed.next()
-    await nextTick()
+    await flush()
     exposed.next() // finish on last
-    await nextTick()
+    await flush()
     expect(wrapper.emitted('onFinish')).toBeTruthy()
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([false])
   })
 
   it('prev goes backward', async () => {
     const wrapper = mount(SeeTour, { props: { modelValue: true, steps, current: 1 } })
-    await nextTick()
+    await flush()
     const exposed = wrapper.vm as unknown as SeeTourExpose
     exposed.prev()
-    await nextTick()
+    await flush()
     expect(wrapper.emitted('update:current')?.at(-1)).toEqual([0])
     expect(wrapper.emitted('onPrev')).toBeTruthy()
   })
 
   it('skip closes and emits', async () => {
     const wrapper = mount(SeeTour, { props: { modelValue: true, steps } })
-    await nextTick()
+    await flush()
     const exposed = wrapper.vm as unknown as SeeTourExpose
     exposed.skip()
-    await nextTick()
+    await flush()
     expect(wrapper.emitted('onSkip')).toBeTruthy()
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([false])
   })
@@ -84,9 +105,107 @@ describe('SeeTour', () => {
     const wrapper = mount(SeeTour, {
       props: { modelValue: true, steps, isClickMaskNext: true }
     })
-    await nextTick()
+    await flush()
     await wrapper.find('.see-tour__mask-tap').trigger('tap')
-    await nextTick()
+    await flush()
     expect(wrapper.emitted('update:current')?.at(-1)).toEqual([1])
+  })
+
+  it('missingStrategy=center keeps panel without highlight and emits onMissing', async () => {
+    vi.stubGlobal('uni', makeUni(null))
+    const wrapper = mount(SeeTour, {
+      props: { modelValue: true, steps, missingStrategy: 'center' }
+    })
+    await flush()
+    await flush()
+    expect(wrapper.emitted('onMissing')?.[0]?.[0]).toMatchObject({
+      current: 0,
+      element: '#a',
+      strategy: 'center'
+    })
+    expect(wrapper.find('.see-tour__highlight').exists()).toBe(false)
+    expect(wrapper.text()).toContain('one')
+  })
+
+  it('missingStrategy=skip advances to next step', async () => {
+    let calls = 0
+    const uniApi = {
+      getSystemInfoSync: () => ({ windowWidth: 375, windowHeight: 667 }),
+      pageScrollTo: vi.fn((opts: { success?: () => void; complete?: () => void }) => {
+        opts.success?.()
+        opts.complete?.()
+      }),
+      createSelectorQuery: () => {
+        const api = {
+          in: () => api,
+          select: () => api,
+          selectViewport: () => api,
+          boundingClientRect: () => api,
+          scrollOffset: () => api,
+          exec: (cb: (res: unknown) => void) => {
+            calls += 1
+            // first step missing, later found
+            if (calls <= 1) cb([null])
+            else cb([{ left: 10, top: 40, width: 80, height: 30 }, { scrollTop: 0 }])
+          }
+        }
+        return api
+      }
+    }
+    vi.stubGlobal('uni', uniApi)
+
+    const wrapper = mount(SeeTour, {
+      props: { modelValue: true, steps, missingStrategy: 'skip' }
+    })
+    await flush()
+    await flush()
+    expect(wrapper.emitted('onMissing')).toBeTruthy()
+    expect(wrapper.emitted('update:current')?.at(-1)?.[0]).toBeGreaterThanOrEqual(1)
+  })
+
+  it('missingStrategy=finish closes tour', async () => {
+    vi.stubGlobal('uni', makeUni(null))
+    const wrapper = mount(SeeTour, {
+      props: { modelValue: true, steps, missingStrategy: 'finish' }
+    })
+    await flush()
+    await flush()
+    expect(wrapper.emitted('onMissing')).toBeTruthy()
+    expect(wrapper.emitted('onFinish')).toBeTruthy()
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([false])
+  })
+
+  it('scrolls into view when target is off-screen', async () => {
+    const uniApi = makeUni({ left: 20, top: 800, width: 100, height: 40 })
+    vi.stubGlobal('uni', uniApi)
+    const wrapper = mount(SeeTour, {
+      props: { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 10 }
+    })
+    await flush()
+    await new Promise((r) => setTimeout(r, 40))
+    await flush()
+    expect(uniApi.pageScrollTo).toHaveBeenCalled()
+    expect(wrapper.find('.see-tour__highlight').exists()).toBe(true)
+  })
+
+  it('highlight slot can replace default highlight', async () => {
+    const wrapper = mount(SeeTour, {
+      props: { modelValue: true, steps },
+      slots: {
+        highlight: '<view class="custom-hl" />'
+      }
+    })
+    await flush()
+    expect(wrapper.find('.custom-hl').exists()).toBe(true)
+  })
+
+  it('expose.refresh remeasures', async () => {
+    const wrapper = mount(SeeTour, { props: { modelValue: true, steps } })
+    await flush()
+    const exposed = wrapper.vm as unknown as SeeTourExpose
+    expect(typeof exposed.refresh).toBe('function')
+    await exposed.refresh()
+    await flush()
+    expect(wrapper.find('.see-tour__highlight').exists()).toBe(true)
   })
 })

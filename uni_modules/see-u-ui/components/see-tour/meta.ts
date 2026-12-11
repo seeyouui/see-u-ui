@@ -6,7 +6,7 @@ const meta: ComponentMeta = {
   title: '漫游式引导',
   titleEn: 'Tour',
   category: '导航组件',
-  description: '分步高亮引导，帮助用户了解页面功能。支持步骤列表、遮罩镂空、提示面板与上一步/下一步/跳过/完成。',
+  description: '分步高亮引导，帮助用户了解页面功能。支持步骤列表、遮罩镂空、提示面板、滚动入视、缺失元素策略与自定义高亮插槽。',
   docUrl: '/components/tour/',
   examples: [
     {
@@ -16,6 +16,14 @@ const meta: ComponentMeta = {
     {
       title: '点击遮罩下一步',
       code: '<see-tour v-model="show" :steps="steps" :is-click-mask-next="true" />'
+    },
+    {
+      title: '目标缺失时跳过',
+      code: '<see-tour v-model="show" :steps="steps" missing-strategy="skip" />'
+    },
+    {
+      title: '自定义高亮',
+      code: '<see-tour v-model="show" :steps="steps"><template #highlight="{ rect }"><view v-if="rect" class="my-hl" /></template></see-tour>'
     }
   ]
 }

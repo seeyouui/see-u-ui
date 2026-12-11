@@ -2,11 +2,13 @@
   <view v-if="modelValue" class="see-tour" :class="customClass" :style="{ zIndex: String(zIndex) }">
     <!-- 全屏透明点击层：可选点击下一步 -->
     <view v-if="isMask" class="see-tour__mask-tap" :style="{ zIndex: String(zIndex) }" @tap="onMaskTap" />
-    <!-- 高亮镂空 -->
-    <view v-if="targetRect" class="see-tour__highlight" :style="highlightStyle" @tap.stop />
+    <!-- 高亮镂空（可自定义） -->
+    <slot name="highlight" :rect="targetRect" :step="activeStep" :padding="pad">
+      <view v-if="targetRect" class="see-tour__highlight" :style="highlightStyle" @tap.stop />
+    </slot>
     <!-- 说明面板 -->
     <view v-if="activeStep" class="see-tour__panel" :style="panelStyle" @tap.stop>
-      <slot name="content">
+      <slot name="content" :step="activeStep" :current="innerCurrent" :total="steps.length">
         <text class="see-tour__content">{{ activeStep.content || '' }}</text>
       </slot>
       <view v-if="isShowButtons" class="see-tour__actions">
@@ -25,7 +27,7 @@
 <script lang="ts" setup>
 /**
  * SeeTour 漫游式引导
- * @description 分步高亮引导，遮罩镂空 + 提示面板
+ * @description 分步高亮引导，遮罩镂空 + 提示面板；支持滚动入视、缺失策略、自定义高亮插槽
  * @tutorial https://www.seeuui.cn/components/tour/
  * @property {Boolean} modelValue 是否显示
  * @property {Array} steps 步骤列表
@@ -42,12 +44,18 @@
  * @property {Boolean} isClickMaskNext 点遮罩下一步
  * @property {Boolean} isShowButtons 显示按钮
  * @property {Number} zIndex 层级
+ * @property {Boolean} isScrollIntoView 目标滚入视口
+ * @property {Number} scrollDuration 滚动时长
+ * @property {String} missingStrategy 缺失策略 center/skip/finish/wait
  * @event {Function} onChange 步骤变化
  * @event {Function} onFinish 完成
  * @event {Function} onSkip 跳过
+ * @event {Function} onMissing 目标未找到
+ * @slot content 自定义说明
+ * @slot highlight 自定义高亮
  */
 import { computed, getCurrentInstance, nextTick, ref, watch } from 'vue'
-import type { SeeTourEmits, SeeTourProps, TourPlacement, TourStep } from './type'
+import type { SeeTourEmits, SeeTourProps, TourMissingStrategy, TourPlacement, TourStep } from './type'
 
 defineOptions({ name: 'SeeTour' })
 
@@ -67,7 +75,10 @@ const props = withDefaults(defineProps<SeeTourProps>(), {
   isClickMaskNext: false,
   isShowButtons: true,
   zIndex: 1100,
-  customClass: ''
+  customClass: '',
+  isScrollIntoView: true,
+  scrollDuration: 280,
+  missingStrategy: 'center'
 })
 
 const emit = defineEmits<SeeTourEmits>()
@@ -76,6 +87,8 @@ const instance = getCurrentInstance()
 const innerCurrent = ref(0)
 const targetRect = ref<{ left: number; top: number; width: number; height: number } | null>(null)
 const winSize = ref({ width: 375, height: 667 })
+/** 防止 missingStrategy=skip 时连环跳步死循环 */
+const skipGuard = ref(0)
 
 const steps = computed(() => props.steps || [])
 const activeStep = computed<TourStep | null>(() => steps.value[innerCurrent.value] || null)
@@ -96,8 +109,10 @@ const measureWindow = () => {
   }
 }
 
+type Rect = { left: number; top: number; width: number; height: number }
+
 const queryTarget = (selector: string) =>
-  new Promise<{ left: number; top: number; width: number; height: number } | null>((resolve) => {
+  new Promise<Rect | null>((resolve) => {
     try {
       const q = uni.createSelectorQuery().in(instance?.proxy || instance)
       q.select(selector)
@@ -134,6 +149,103 @@ const queryTarget = (selector: string) =>
     }
   })
 
+const queryScrollOffset = () =>
+  new Promise<number>((resolve) => {
+    try {
+      const q = uni.createSelectorQuery()
+      q.selectViewport()
+        .scrollOffset()
+        .exec((res: Array<{ scrollTop?: number } | null> | null) => {
+          resolve(Number(res?.[0]?.scrollTop) || 0)
+        })
+    } catch {
+      // #ifdef H5
+      if (typeof window !== 'undefined') {
+        resolve(window.pageYOffset || document.documentElement.scrollTop || 0)
+        return
+      }
+      // #endif
+      resolve(0)
+    }
+  })
+
+const isRectInViewport = (rect: Rect, margin = 24) => {
+  const bottom = rect.top + rect.height
+  return rect.top >= margin && bottom <= winSize.value.height - margin
+}
+
+const scrollTargetIntoView = async (selector: string, rect: Rect) => {
+  // #ifdef H5
+  try {
+    if (typeof document !== 'undefined') {
+      const el = document.querySelector(selector) as HTMLElement | null
+      if (el && typeof el.scrollIntoView === 'function') {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' })
+        await new Promise((r) => setTimeout(r, Math.min(props.scrollDuration, 320)))
+        return
+      }
+    }
+  } catch {
+    /* fall through */
+  }
+  // #endif
+
+  const scrollTop = await queryScrollOffset()
+  const centerOffset = Math.max(0, rect.top + rect.height / 2 - winSize.value.height / 2)
+  const targetTop = Math.max(0, scrollTop + centerOffset)
+  try {
+    await new Promise<void>((resolve) => {
+      uni.pageScrollTo({
+        scrollTop: targetTop,
+        duration: props.scrollDuration,
+        success: () => resolve(),
+        fail: () => resolve(),
+        complete: () => resolve()
+      })
+      // 兜底：部分端无回调
+      setTimeout(() => resolve(), props.scrollDuration + 40)
+    })
+  } catch {
+    /* noop */
+  }
+}
+
+const resolveMissingStrategy = (): TourMissingStrategy => activeStep.value?.missingStrategy || props.missingStrategy || 'center'
+
+const shouldScroll = () => activeStep.value?.isScrollIntoView ?? props.isScrollIntoView
+
+const handleMissing = (element?: string) => {
+  const strategy = resolveMissingStrategy()
+  emit('onMissing', { current: innerCurrent.value, element, strategy })
+  targetRect.value = null
+
+  if (strategy === 'finish') {
+    finish()
+    return
+  }
+  if (strategy === 'skip') {
+    skipGuard.value += 1
+    if (skipGuard.value > steps.value.length + 1) {
+      // 全部缺失则结束，避免死循环
+      finish()
+      return
+    }
+    if (innerCurrent.value >= steps.value.length - 1) {
+      finish()
+      return
+    }
+    const total = steps.value.length
+    const nextIdx = innerCurrent.value + 1
+    innerCurrent.value = nextIdx
+    emit('update:current', nextIdx)
+    emit('onChange', { current: nextIdx })
+    emit('onNext', { current: nextIdx, total })
+    nextTick(() => refreshTarget())
+    return
+  }
+  // center / wait：无高亮，面板走居中或 wait 同样居中展示文案
+}
+
 const refreshTarget = async () => {
   measureWindow()
   const step = activeStep.value
@@ -142,7 +254,19 @@ const refreshTarget = async () => {
     return
   }
   await nextTick()
-  const rect = await queryTarget(step.element)
+  let rect = await queryTarget(step.element)
+  if (!rect) {
+    handleMissing(step.element)
+    return
+  }
+
+  if (shouldScroll() && !isRectInViewport(rect)) {
+    await scrollTargetIntoView(step.element, rect)
+    await nextTick()
+    rect = (await queryTarget(step.element)) || rect
+  }
+
+  skipGuard.value = 0
   targetRect.value = rect
 }
 
@@ -264,11 +388,13 @@ watch(
   () => props.modelValue,
   (show) => {
     if (show) {
+      skipGuard.value = 0
       innerCurrent.value = props.current || 0
       emit('update:current', innerCurrent.value)
       nextTick(() => refreshTarget())
     } else {
       targetRect.value = null
+      skipGuard.value = 0
     }
   },
   { immediate: true }
@@ -291,7 +417,7 @@ watch(
   { deep: true }
 )
 
-defineExpose({ next, prev, finish, skip })
+defineExpose({ next, prev, finish, skip, refresh: refreshTarget })
 </script>
 
 <style lang="scss" scoped>
