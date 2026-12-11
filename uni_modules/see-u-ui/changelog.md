@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Highlight 文本高亮：多关键词、大小写、自动转义与自定义高亮样式
+
 > > - <Badge type="tip" text="新增" /> 新增 FloatingBubble 浮动气泡：可拖拽、轴向限制、松手吸边、受控 offset
 
 > > - <Badge type="tip" text="新增" /> 新增 ContactEdit 联系人编辑：姓名/电话/默认联系人，保存与删除

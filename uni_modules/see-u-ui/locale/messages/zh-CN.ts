@@ -86,6 +86,7 @@ import signature from './signature'
 import pullRefresh from './pullRefresh'
 import floatingPanel from './floatingPanel'
 import floatingBubble from './floatingBubble'
+import highlight from './highlight'
 import tour from './tour'
 import submitBar from './submitBar'
 import goodsAction from './goodsAction'
@@ -201,6 +202,7 @@ const zhCN = {
   ...pullRefresh['zh-CN'],
   ...floatingPanel['zh-CN'],
   ...floatingBubble['zh-CN'],
+  ...highlight['zh-CN'],
   ...tour['zh-CN'],
   ...submitBar['zh-CN'],
   ...goodsAction['zh-CN'],

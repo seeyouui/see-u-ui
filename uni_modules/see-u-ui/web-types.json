@@ -4727,6 +4727,105 @@
           ]
         },
         {
+          "name": "see-highlight",
+          "description": "按关键词高亮文本片段，支持多关键词、大小写、自动转义与自定义高亮样式，适合搜索结果与关键词标注。",
+          "doc-url": "https://www.seeuui.cn/components/highlight/",
+          "attributes": [
+            {
+              "name": "sourceString",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "源文本",
+              "default": "''"
+            },
+            {
+              "name": "keywords",
+              "value": {
+                "kind": "expression",
+                "type": "string | string[]"
+              },
+              "description": "需要高亮的关键词（字符串或数组）",
+              "default": "''"
+            },
+            {
+              "name": "isCaseSensitive",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否区分大小写",
+              "default": "false"
+            },
+            {
+              "name": "isAutoEscape",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否自动转义正则特殊字符",
+              "default": "true"
+            },
+            {
+              "name": "color",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "高亮片段颜色",
+              "default": "'var(--see-primary, #3c9cff)'"
+            },
+            {
+              "name": "bgColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "高亮片段背景色",
+              "default": "'transparent'"
+            },
+            {
+              "name": "textColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "未高亮文本颜色（空则继承）",
+              "default": "''"
+            },
+            {
+              "name": "highlightClass",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义高亮 class",
+              "default": "''"
+            },
+            {
+              "name": "unhighlightClass",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义未高亮 class",
+              "default": "''"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-icon",
           "description": "图标组件，支持 Unicode 字符、图片路径、自定义图标字体等",
           "doc-url": "https://www.seeuui.cn/components/icon/",
