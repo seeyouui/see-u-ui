@@ -37,6 +37,7 @@ import { SeeKeyboard } from './components/see-keyboard/index'
 
 // 布局组件
 import { SeeBox } from './components/see-box/index'
+import { SeeSpace } from './components/see-space/index'
 import { SeeLine } from './components/see-line/index'
 import { SeeOverlay } from './components/see-overlay/index'
 import { SeeNoNetwork } from './components/see-no-network/index'
@@ -142,6 +143,7 @@ const components: Component[] = [
   SeeKeyboard,
   // 布局组件
   SeeBox,
+  SeeSpace,
   SeeLine,
   SeeOverlay,
   SeeNoNetwork,
@@ -282,6 +284,7 @@ export {
   SeeKeyboard,
   // 布局组件
   SeeBox,
+  SeeSpace,
   SeeLine,
   SeeOverlay,
   SeeNoNetwork,
@@ -346,6 +349,7 @@ export type { SelectOption } from './components/see-select/type'
 export type { PickerOption, PickerColumn } from './components/see-picker/type'
 export type { UploadFileItem } from './components/see-upload/type'
 export type { SeeLineProgressProps, SeeLineProgressStatus } from './components/see-line-progress/type'
+export type { SeeSpaceProps, SpaceSize, SpaceDirection, SpaceAlign } from './components/see-space/type'
 export type { SeeCountDownProps, SeeCountDownTimeData } from './components/see-count-down/type'
 export type { SeeCountToProps } from './components/see-count-to/type'
 export type { SeeListProps, SeeListItemScope, SeeListGroupScope } from './components/see-list/type'

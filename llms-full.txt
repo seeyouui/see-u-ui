@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 84 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 85 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -1690,6 +1690,47 @@ show()
 <see-skeleton-global :rows="6" :animate="true">
   <view>自定义骨架内容</view>
 </see-skeleton-global>
+```
+
+### Space 间距 `<see-space>`
+
+设置元素之间的间距。支持水平/垂直方向、预设或自定义间距、对齐、换行与子项拉伸，适合按钮组、标签组等场景。
+文档: https://www.seeuui.cn/components/space/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| direction | `'horizontal' \| 'vertical'` | 否 | 间距方向 @default 'horizontal' |
+| size | `'small' \| 'middle' \| 'large' \| string \| number` | 否 | 间距大小：预设 small / middle / large，或自定义 CSS 长度 / 数字（按 rpx） @default 'middle' |
+| align | `'start' \| 'end' \| 'center' \| 'baseline' \| 'stretch'` | 否 | 交叉轴对齐 @default 'center' |
+| wrap | `boolean` | 否 | 是否自动换行（仅 horizontal） @default false |
+| fill | `boolean` | 否 | 是否让子项在主轴上拉伸填满（设置 flex: 1） @default false |
+| customClass | `string` | 否 | 自定义根节点 class |
+
+**Slots**: `default`
+
+**示例**
+
+```html
+<see-space>
+  <see-button title="按钮" />
+  <see-button title="按钮" type="primary" />
+  <see-button title="按钮" type="success" />
+</see-space>
+```
+```html
+<see-space direction="vertical" size="large">
+  <see-button title="按钮 A" />
+  <see-button title="按钮 B" />
+</see-space>
+```
+```html
+<see-space wrap size="small">
+  <see-tag type="primary">标签1</see-tag>
+  <see-tag type="primary">标签2</see-tag>
+  <see-tag type="primary">标签3</see-tag>
+</see-space>
 ```
 
 ### Sticky 吸顶 `<see-sticky>`

@@ -307,6 +307,12 @@
       }
     },
     {
+      "path": "pages/seeSpace/index",
+      "style": {
+        "navigationBarTitleText": "Space 间距"
+      }
+    },
+    {
       "path": "pages/seeLineProgress/index",
       "style": {
         "navigationBarTitleText": "LineProgress 线形进度条"
