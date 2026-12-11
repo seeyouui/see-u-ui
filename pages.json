@@ -355,6 +355,12 @@
       }
     },
     {
+      "path": "pages/seeTreeSelect/index",
+      "style": {
+        "navigationBarTitleText": "TreeSelect 分类选择"
+      }
+    },
+    {
       "path": "pages/seeSignature/index",
       "style": {
         "navigationBarTitleText": "Signature 签名板"

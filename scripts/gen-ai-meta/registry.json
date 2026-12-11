@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T13:54:33.640Z",
-  "total": 102,
-  "withMeta": 102,
+  "generatedAt": "2026-12-11T13:59:26.092Z",
+  "total": 103,
+  "withMeta": 103,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -9970,6 +9970,86 @@
         {
           "title": "可勾选级联",
           "code": "<template>\n  <see-tree\n    v-model=\"checkedKeys\"\n    :data=\"data\"\n    :is-checkable=\"true\"\n    select-mode=\"check-cascade\"\n    :is-filterable=\"true\"\n    @on-check-change=\"onCheckChange\"\n  />\n</template>"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeTreeSelect",
+      "tag": "see-tree-select",
+      "title": "分类选择",
+      "titleEn": "TreeSelect",
+      "category": "导航组件",
+      "description": "左侧导航 + 右侧选项的分类选择器，支持单选/多选、徽标与禁用，适合电商类目筛选。",
+      "docUrl": "/components/tree-select/",
+      "props": [
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "string | number | Array<string | number>",
+          "description": "选中的选项 id（单选为单个值，多选为数组）；支持 v-model",
+          "default": "undefined"
+        },
+        {
+          "name": "mainActiveIndex",
+          "required": false,
+          "type": "number",
+          "description": "左侧导航激活索引；支持 v-model:mainActiveIndex",
+          "default": "0"
+        },
+        {
+          "name": "items",
+          "required": false,
+          "type": "TreeSelectItem[]",
+          "description": "分类数据",
+          "default": "[]"
+        },
+        {
+          "name": "isMultiple",
+          "required": false,
+          "type": "boolean",
+          "description": "是否多选",
+          "default": "false"
+        },
+        {
+          "name": "max",
+          "required": false,
+          "type": "number",
+          "description": "多选时最多可选数量，0 表示不限制",
+          "default": "0"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "string",
+          "description": "组件高度",
+          "default": "'600rpx'"
+        },
+        {
+          "name": "sidebarWidth",
+          "required": false,
+          "type": "string",
+          "description": "左侧导航宽度",
+          "default": "'180rpx'"
+        },
+        {
+          "name": "activeColor",
+          "required": false,
+          "type": "string",
+          "description": "选中色",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-tree-select v-model=\"activeId\" v-model:main-active-index=\"mainIndex\" :items=\"items\" />"
+        },
+        {
+          "title": "多选",
+          "code": "<see-tree-select v-model=\"activeIds\" :items=\"items\" :is-multiple=\"true\" :max=\"3\" />"
         }
       ],
       "related": []

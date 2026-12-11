@@ -74,6 +74,7 @@ import fab from './fab'
 import sidebar from './sidebar'
 import shareSheet from './shareSheet'
 import imagePreview from './imagePreview'
+import treeSelect from './treeSelect'
 import signature from './signature'
 import pullRefresh from './pullRefresh'
 import submitBar from './submitBar'
@@ -177,6 +178,7 @@ const en = {
   ...sidebar.en,
   ...shareSheet.en,
   ...imagePreview.en,
+  ...treeSelect.en,
   ...signature.en,
   ...pullRefresh.en,
   ...submitBar.en,
