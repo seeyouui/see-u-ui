@@ -427,7 +427,7 @@ export type { SeeCircleProgressProps, SeeCircleProgressStatus, SeeCircleProgress
 export type { SeeSpaceProps, SpaceSize, SpaceDirection, SpaceAlign } from './components/see-space/type'
 export type { SeeFabProps, FabType, FabSize, FabShape, FabPosition, FabDragAxis, SeeFabDragOffset } from './components/see-fab/type'
 export type { SeeSidebarProps, SidebarItem } from './components/see-sidebar/type'
-export type { SeeShareSheetProps, ShareSheetOption } from './components/see-share-sheet/type'
+export type { SeeShareSheetProps, ShareSheetOption, ShareSheetNativePayload } from './components/see-share-sheet/type'
 export type { SeeImagePreviewProps } from './components/see-image-preview/type'
 export type { SeeTreeSelectProps, TreeSelectItem, TreeSelectChild } from './components/see-tree-select/type'
 export type { SeeProductCardProps } from './components/see-product-card/type'

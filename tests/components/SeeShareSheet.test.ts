@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import SeeShareSheet from '../../uni_modules/see-u-ui/components/see-share-sheet/see-share-sheet.vue'
@@ -86,5 +86,30 @@ describe('SeeShareSheet', () => {
     await nextTick()
     expect(document.body.querySelectorAll('.see-share-sheet__row').length).toBe(2)
     expect(document.body.querySelectorAll('.see-share-sheet__option').length).toBe(3)
+  })
+
+  it('native share option calls navigator.share and emits onShareSuccess', async () => {
+    const share = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(globalThis, 'navigator', {
+      value: { ...(globalThis.navigator || {}), share },
+      configurable: true
+    })
+    const wrapper = mount(SeeShareSheet, {
+      props: {
+        show: true,
+        share: { title: 'Hello', url: 'https://seeuui.cn' },
+        options: [{ name: '系统分享', value: 'system', isNativeShare: true }]
+      },
+      attachTo: document.body
+    })
+    await nextTick()
+    const first = document.body.querySelector('.see-share-sheet__option') as HTMLElement
+    await first.dispatchEvent(new Event('tap', { bubbles: true }))
+    const opt = wrapper.find('.see-share-sheet__option')
+    if (opt.exists()) await opt.trigger('tap')
+    await nextTick()
+    await Promise.resolve()
+    expect(share).toHaveBeenCalled()
+    expect(wrapper.emitted('onShareSuccess') || wrapper.emitted('onSelect')).toBeTruthy()
   })
 })

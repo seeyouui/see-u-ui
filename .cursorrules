@@ -102,7 +102,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-popover>` — 依附于触发元素的气泡卡片，默认插槽为触发器、#content 插槽为气泡内容，支持 12 个弹出方位、click/hover/manual 触发方式与箭头、关闭按钮  例：`<see-popover v-model:show="show" position="bottom" trigger="click">`
 - `<see-popup>` — 基础弹出层容器，v-model:show 控制显隐，支持 top/bottom/left/right/center 五个弹出方向、遮罩、圆角、关闭按钮与安全区适配，是多数弹层组件的底层实现  例：`<see-popup v-model:show="show" position="bottom">`
 - `<see-pull-refresh>` — 下拉刷新容器。支持自定义文案/插槽、阻尼与触发距离、成功态提示，以及 v-model:refreshing / finish() 控制刷新结束。跨端触摸实现，可配合 scrollTop 在 scroll-view 内使用。  例：`<see-pull-refresh v-model:refreshing="refreshing" @on-refresh="onRefresh">`
-- `<see-share-sheet>` — 底部弹出的分享面板，以宫格展示分享渠道。支持一维/多行选项、取消按钮，基于 see-popup。  例：`<see-share-sheet v-model:show="show" title="立即分享给好友" :options="options" @on-select="onSelect" />`
+- `<see-share-sheet>` — 底部弹出的分享面板，以宫格展示分享渠道。支持一维/多行选项、取消按钮；选项可开启 isNativeShare 走 H5 Web Share / App uni.share。  例：`<see-share-sheet v-model:show="show" title="立即分享给好友" :options="options" @on-select="onSelect" />`
 - `<see-swipe-action>` — 滑动单元格，左右滑动内容区露出操作按钮，通过 leftActions/rightActions 配置按钮（支持样式、图标、背景色），常用于列表项的删除、置顶等操作  例：`<see-swipe-action :right-actions="actions" @on-click="onClick">`
 - `<see-toast>` — 轻量的全局消息轻提示，支持 success/error/warning/info/loading 类型与 top/center/bottom 位置；主要通过命令式 API toast.success() / toast.loading() 等调用  例：`import { toast } from '@/uni_modules/see-u-ui'`
 - `<see-tooltip>` — 轻量文字提示气泡，默认插槽为触发元素、content 属性为提示文字，支持 12 个方位、longpress/hover/click/manual 触发方式与 dark/light 两种效果  例：`<see-tooltip content="这是一段提示文字" position="top">`

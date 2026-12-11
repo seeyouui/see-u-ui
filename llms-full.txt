@@ -2720,7 +2720,7 @@ notify.show({ message: '自定义通知', type: 'warning', isClosable: true })
 
 ### ShareSheet 分享面板 `<see-share-sheet>`
 
-底部弹出的分享面板，以宫格展示分享渠道。支持一维/多行选项、取消按钮，基于 see-popup。
+底部弹出的分享面板，以宫格展示分享渠道。支持一维/多行选项、取消按钮；选项可开启 isNativeShare 走 H5 Web Share / App uni.share。
 文档: https://www.seeuui.cn/components/share-sheet/
 
 **Props**
@@ -2739,11 +2739,15 @@ notify.show({ message: '自定义通知', type: 'warning', isClosable: true })
 | isCloseOnClickOverlay | `boolean` | 否 | true | 点击遮罩是否关闭 |
 | isRound | `boolean` | 否 | true | 是否圆角 |
 | isSafeArea | `boolean` | 否 | true | 是否适配安全区 |
+| share | `ShareSheetNativePayload` | 否 | - | 默认原生分享内容（选项未单独指定 share 时使用） |
 
 **示例**
 
 ```html
 <see-share-sheet v-model:show="show" title="立即分享给好友" :options="options" @on-select="onSelect" />
+```
+```html
+<see-share-sheet v-model:show="show" :share="sharePayload" :options="nativeOptions" @on-share-success="onOk" />
 ```
 
 ### SwipeAction 滑动单元格 `<see-swipe-action>`
