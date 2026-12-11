@@ -77,6 +77,7 @@ import pullRefresh from './pullRefresh'
 import submitBar from './submitBar'
 import goodsAction from './goodsAction'
 import addressList from './addressList'
+import area from './area'
 import countTo from './countTo'
 import list from './list'
 import virtualList from './virtualList'
@@ -172,6 +173,7 @@ const zhCN = {
   ...submitBar['zh-CN'],
   ...goodsAction['zh-CN'],
   ...addressList['zh-CN'],
+  ...area['zh-CN'],
   ...countTo['zh-CN'],
   ...list['zh-CN'],
   ...virtualList['zh-CN'],

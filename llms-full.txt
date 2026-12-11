@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 94 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 95 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -3493,6 +3493,37 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-address-list v-model="chosenId" :list="list" :disabled-list="disabledList" disabled-text="以下地址超出配送范围" />
+```
+
+### Area 省市区选择 `<see-area>`
+
+底部弹出的省市区选择器。支持 Vant 风格 areaList 或树形 options，可选 2/3 列，确认后返回码路径与文案。
+文档: https://www.seeuui.cn/components/area/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| show | `boolean` | 否 | false | 是否显示（v-model:show） |
+| modelValue | `(string \| number)[]` | 否 | [] | 当前选中码路径（v-model） |
+| areaList | `AreaList` | 否 | - | Vant 风格地区数据（与 options 二选一） |
+| options | `AreaOption[]` | 否 | [] | 树形地区选项 |
+| columnsNum | `2 \| 3` | 否 | 3 | 显示列数：3=省市区，2=省市 |
+| title | `string` | 否 | '请选择地区' | 标题 |
+| confirmText | `string` | 否 | '确认' | 确认按钮文字 |
+| cancelText | `string` | 否 | '取消' | 取消按钮文字 |
+| visibleItemCount | `number` | 否 | 5 | 每列可见项数 |
+| isRound | `boolean` | 否 | true | 是否圆角 |
+| isSafeArea | `boolean` | 否 | true | 是否适配安全区 |
+| zIndex | `number` | 否 | 1001 | z-index |
+
+**示例**
+
+```html
+<see-area v-model:show="show" v-model="codes" :options="options" @on-confirm="onConfirm" />
+```
+```html
+<see-area v-model:show="show" :area-list="areaList" :columns-num="3" />
 ```
 
 ### Coupon 优惠券 `<see-coupon>`

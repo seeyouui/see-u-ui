@@ -164,7 +164,8 @@ const list = [
       { en: 'ScratchCard', zh: '刮刮卡', url: '/pages/seeScratchCard/index' },
       { en: 'SubmitBar', zh: '提交订单栏', url: '/pages/seeSubmitBar/index' },
       { en: 'GoodsAction', zh: '商品导航', url: '/pages/seeGoodsAction/index' },
-      { en: 'AddressList', zh: '地址列表', url: '/pages/seeAddressList/index' }
+      { en: 'AddressList', zh: '地址列表', url: '/pages/seeAddressList/index' },
+      { en: 'Area', zh: '省市区选择', url: '/pages/seeArea/index' }
     ]
   }
 ]

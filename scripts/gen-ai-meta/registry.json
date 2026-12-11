@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T13:02:59.033Z",
-  "total": 94,
-  "withMeta": 94,
+  "generatedAt": "2026-12-11T13:11:10.806Z",
+  "total": 95,
+  "withMeta": 95,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -318,6 +318,113 @@
         {
           "title": "可关闭 + 边框效果",
           "code": "<see-alert type=\"warning\" effect=\"border\" title=\"提示\" content=\"点击右侧可关闭\" :is-closable=\"true\" @on-close=\"onClose\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeArea",
+      "tag": "see-area",
+      "title": "省市区选择",
+      "titleEn": "Area",
+      "category": "业务组件",
+      "description": "底部弹出的省市区选择器。支持 Vant 风格 areaList 或树形 options，可选 2/3 列，确认后返回码路径与文案。",
+      "docUrl": "/components/area/",
+      "props": [
+        {
+          "name": "show",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示（v-model:show）",
+          "default": "false"
+        },
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "(string | number)[]",
+          "description": "当前选中码路径（v-model）",
+          "default": "[]"
+        },
+        {
+          "name": "areaList",
+          "required": false,
+          "type": "AreaList",
+          "description": "Vant 风格地区数据（与 options 二选一）"
+        },
+        {
+          "name": "options",
+          "required": false,
+          "type": "AreaOption[]",
+          "description": "树形地区选项",
+          "default": "[]"
+        },
+        {
+          "name": "columnsNum",
+          "required": false,
+          "type": "2 | 3",
+          "description": "显示列数：3=省市区，2=省市",
+          "default": "3"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "标题",
+          "default": "'请选择地区'"
+        },
+        {
+          "name": "confirmText",
+          "required": false,
+          "type": "string",
+          "description": "确认按钮文字",
+          "default": "'确认'"
+        },
+        {
+          "name": "cancelText",
+          "required": false,
+          "type": "string",
+          "description": "取消按钮文字",
+          "default": "'取消'"
+        },
+        {
+          "name": "visibleItemCount",
+          "required": false,
+          "type": "number",
+          "description": "每列可见项数",
+          "default": "5"
+        },
+        {
+          "name": "isRound",
+          "required": false,
+          "type": "boolean",
+          "description": "是否圆角",
+          "default": "true"
+        },
+        {
+          "name": "isSafeArea",
+          "required": false,
+          "type": "boolean",
+          "description": "是否适配安全区",
+          "default": "true"
+        },
+        {
+          "name": "zIndex",
+          "required": false,
+          "type": "number",
+          "description": "z-index",
+          "default": "1001"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-area v-model:show=\"show\" v-model=\"codes\" :options=\"options\" @on-confirm=\"onConfirm\" />"
+        },
+        {
+          "title": "Vant areaList",
+          "code": "<see-area v-model:show=\"show\" :area-list=\"areaList\" :columns-num=\"3\" />"
         }
       ],
       "related": []
