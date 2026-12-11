@@ -9,6 +9,7 @@ import { SeeButton } from './components/see-button/index'
 import { SeeText } from './components/see-text/index'
 import { SeeTextEllipsis } from './components/see-text-ellipsis/index'
 import { SeeAvatar } from './components/see-avatar/index'
+import { SeeAlbum } from './components/see-album/index'
 import { SeeAvatarGroup } from './components/see-avatar-group/index'
 import { SeeLink } from './components/see-link/index'
 import { SeeTag } from './components/see-tag/index'
@@ -148,6 +149,7 @@ const components: Component[] = [
   SeeTextEllipsis,
   SeeAvatar,
   SeeAvatarGroup,
+  SeeAlbum,
   SeeLink,
   SeeTag,
   SeeBadge,
@@ -324,6 +326,7 @@ export {
   SeeTextEllipsis,
   SeeAvatar,
   SeeAvatarGroup,
+  SeeAlbum,
   SeeLink,
   SeeTag,
   SeeBadge,
@@ -446,6 +449,7 @@ export type { SeeButtonProps, SeeButtonEmits, ButtonType, ButtonSize } from './c
 export type { SeeTextEllipsisProps, SeeTextEllipsisEmits, SeeTextEllipsisExpose, TextEllipsisPosition } from './components/see-text-ellipsis/type'
 export type { SeeAvatarProps, SeeAvatarEmits, AvatarSize, AvatarShape, AvatarFit } from './components/see-avatar/type'
 export type { SeeAvatarGroupProps, SeeAvatarGroupEmits, AvatarGroupItem } from './components/see-avatar-group/type'
+export type { SeeAlbumProps, SeeAlbumEmits, AlbumFit } from './components/see-album/type'
 export type { FormRule, FormInstance, FormItemInstance, ValidateResult, ValidateError } from './utils/shared/form-types'
 export type { CascaderOption } from './components/see-cascader/type'
 export type { SelectOption } from './components/see-select/type'

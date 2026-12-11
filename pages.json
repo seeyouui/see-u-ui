@@ -45,6 +45,13 @@
       }
     },
     {
+      "path": "pages/seeAlbum/index",
+      "style": {
+        "navigationBarTitleText": "Album 相册",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeAvatarGroup/index",
       "style": {
         "navigationBarTitleText": "AvatarGroup 头像组",

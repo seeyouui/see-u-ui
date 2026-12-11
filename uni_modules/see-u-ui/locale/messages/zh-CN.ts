@@ -72,6 +72,7 @@ import box from './box'
 import space from './space'
 import textEllipsis from './textEllipsis'
 import avatar from './avatar'
+import album from './album'
 import avatarGroup from './avatarGroup'
 import lineProgress from './lineProgress'
 import circleProgress from './circleProgress'
@@ -190,6 +191,7 @@ const zhCN = {
   ...space['zh-CN'],
   ...textEllipsis['zh-CN'],
   ...avatar['zh-CN'],
+  ...album['zh-CN'],
   ...avatarGroup['zh-CN'],
   ...lineProgress['zh-CN'],
   ...circleProgress['zh-CN'],
