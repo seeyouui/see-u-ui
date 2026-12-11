@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 135
+版本: 1.3.3 | 组件数: 136
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -113,6 +113,7 @@
 - `<see-tooltip>` Tooltip 长按提示：轻量文字提示气泡，默认插槽为触发元素、content 属性为提示文字，支持 12 个方位、longpress/hover/click/manual 触发方式与 dark/light 两种效果 [文档](https://www.seeuui.cn/components/tooltip/)
 
 ## 导航组件
+- `<see-anchor>` Anchor 锚点导航：页面章节锚点导航：点击滚动定位、滚动高亮当前节，支持垂直/水平布局与受控 modelValue / scrollTop，适合长文与文档页。 [文档](https://www.seeuui.cn/components/anchor/)
 - `<see-backtop>` BackTop 返回顶部：返回顶部按钮，页面滚动超过阈值时浮现，点击平滑滚动回顶部，支持自定义位置、层级与图标插槽 [文档](https://www.seeuui.cn/components/backtop/)
 - `<see-breadcrumb>` Breadcrumb 面包屑：页面路径面包屑：支持站内 to / 外链 href、自定义分隔符、中间折叠与禁用项，适合多级详情与后台层级导航。 [文档](https://www.seeuui.cn/components/breadcrumb/)
 - `<see-city-locate>` CityLocate 城市定位选择：城市选择器，内置城市数据按首字母分组，支持搜索、GPS 定位、热门城市、最近访问历史与右侧字母索引导航 [文档](https://www.seeuui.cn/components/city-locate/)

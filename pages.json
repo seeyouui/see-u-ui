@@ -435,6 +435,13 @@
       }
     },
     {
+      "path": "pages/seeAnchor/index",
+      "style": {
+        "navigationBarTitleText": "Anchor 锚点导航",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeSortButton/index",
       "style": {
         "navigationBarTitleText": "SortButton 排序按钮",

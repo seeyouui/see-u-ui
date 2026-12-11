@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T23:01:50.992Z",
-  "total": 135,
-  "withMeta": 135,
+  "generatedAt": "2026-12-11T23:11:06.279Z",
+  "total": 136,
+  "withMeta": 136,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -547,6 +547,79 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeAnchor",
+      "tag": "see-anchor",
+      "title": "锚点导航",
+      "titleEn": "Anchor",
+      "category": "导航组件",
+      "description": "页面章节锚点导航：点击滚动定位、滚动高亮当前节，支持垂直/水平布局与受控 modelValue / scrollTop，适合长文与文档页。",
+      "docUrl": "/components/anchor/",
+      "props": [
+        {
+          "name": "items",
+          "required": false,
+          "type": "AnchorItem[]",
+          "description": "锚点列表",
+          "default": "[]"
+        },
+        {
+          "name": "offsetTop",
+          "required": false,
+          "type": "number",
+          "description": "滚动偏移（px），用于固定头",
+          "default": "0"
+        },
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "string",
+          "description": "受控当前锚点 href（含或不含 #）",
+          "default": "''"
+        },
+        {
+          "name": "scrollTop",
+          "required": false,
+          "type": "number",
+          "description": "外部滚动位置（小程序 scroll-view / 页面透传）",
+          "default": "undefined"
+        },
+        {
+          "name": "direction",
+          "required": false,
+          "type": "'vertical' | 'horizontal'",
+          "description": "布局方向",
+          "default": "'vertical'"
+        },
+        {
+          "name": "isShowInk",
+          "required": false,
+          "type": "boolean",
+          "description": "是否展示左侧指示条",
+          "default": "true"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "'页面锚点导航'"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-anchor :items=\"[{ href: '#intro', title: '简介' }, { href: '#api', title: 'API' }]\" />"
+        },
+        {
+          "title": "水平布局",
+          "code": "<see-anchor direction=\"horizontal\" :is-show-ink=\"false\" :items=\"items\" />"
+        }
+      ],
+      "related": ["SeeBreadcrumb", "SeeSticky", "SeeSidebar"]
     },
     {
       "name": "SeeArea",
