@@ -438,6 +438,13 @@
       }
     },
     {
+      "path": "pages/seePrice/index",
+      "style": {
+        "navigationBarTitleText": "Price 价格",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeSku/index",
       "style": {
         "navigationBarTitleText": "Sku 商品规格",

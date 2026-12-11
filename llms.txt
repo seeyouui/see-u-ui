@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 128
+版本: 1.3.3 | 组件数: 129
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -147,6 +147,7 @@
 - `<see-coupon-cell>` CouponCell 优惠券单元格：结算页优惠券入口单元格。展示已选优惠或可用数量，点击可打开 CouponList；与 CouponList 的 coupons / chosenId 对齐。 [文档](https://www.seeuui.cn/components/coupon-cell/)
 - `<see-coupon-list>` CouponList 优惠券列表：优惠券列表。可用/不可用分组切换、选中、空状态，内嵌 SeeCoupon 卡片，适用于结算页选券。 [文档](https://www.seeuui.cn/components/coupon-list/)
 - `<see-goods-action>` GoodsAction 商品导航：用于商品详情页底部的操作栏。左侧放置图标按钮（客服/购物车等），右侧放置主操作按钮（加入购物车/立即购买），支持徽标、安全区与固定底部。 [文档](https://www.seeuui.cn/components/goods-action/)
+- `<see-price>` Price 价格：电商价格展示：货币符号、千分位、小数位、划线原价，支持尺寸与拆分样式，适合商品卡、提交栏与订单金额。 [文档](https://www.seeuui.cn/components/price/)
 - `<see-product-card>` ProductCard 商品卡片：商品信息卡片：缩略图、标题、描述、标签、价格/原价与数量，适合订单与商品列表。 [文档](https://www.seeuui.cn/components/product-card/)
 - `<see-scratch-card>` ScratchCard 刮刮卡：基于 Canvas 的刮刮卡组件，覆盖层可用纯色/图片/文字，可配笔刷大小与揭晓阈值，达到阈值自动揭晓奖品插槽内容 [文档](https://www.seeuui.cn/components/scratch-card/)
 - `<see-sku>` Sku 商品规格：商品 SKU 选择弹层：规格树、库存联动、数量步进、加入购物车/立即购买。 [文档](https://www.seeuui.cn/components/sku/)

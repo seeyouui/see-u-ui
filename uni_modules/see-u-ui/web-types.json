@@ -9093,6 +9093,141 @@
           ]
         },
         {
+          "name": "see-price",
+          "description": "电商价格展示：货币符号、千分位、小数位、划线原价，支持尺寸与拆分样式，适合商品卡、提交栏与订单金额。",
+          "doc-url": "https://www.seeuui.cn/components/price/",
+          "attributes": [
+            {
+              "name": "price",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "价格（数字或数字字符串）",
+              "default": "0"
+            },
+            {
+              "name": "originPrice",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "划线原价；空则不展示",
+              "default": "''"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "currencyPosition",
+              "value": {
+                "kind": "expression",
+                "type": "'before' | 'after'"
+              },
+              "description": "货币符号位置",
+              "default": "'before'"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "小数位数（负数表示不强制补齐，按原值展示小数）",
+              "default": "2"
+            },
+            {
+              "name": "isThousands",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否千分位分隔",
+              "default": "true"
+            },
+            {
+              "name": "thousandsSeparator",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "千分位分隔符",
+              "default": "','"
+            },
+            {
+              "name": "decimalSeparator",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "小数点字符",
+              "default": "'.'"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "'mini' | 'small' | 'default' | 'large'"
+              },
+              "description": "尺寸",
+              "default": "'default'"
+            },
+            {
+              "name": "color",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "现价颜色",
+              "default": "'var(--see-error, #f56c6c)'"
+            },
+            {
+              "name": "originColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "原价颜色",
+              "default": "'var(--see-tips-color, #909399)'"
+            },
+            {
+              "name": "isBold",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "现价是否加粗",
+              "default": "true"
+            },
+            {
+              "name": "isSplit",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否缩小货币符号与小数部分",
+              "default": "true"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（空则自动生成）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-product-card",
           "description": "商品信息卡片：缩略图、标题、描述、标签、价格/原价与数量，适合订单与商品列表。",
           "doc-url": "https://www.seeuui.cn/components/product-card/",

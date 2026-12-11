@@ -110,6 +110,7 @@ import area from './area'
 import rollingText from './rollingText'
 import barrage from './barrage'
 import marquee from './marquee'
+import price from './price'
 import countTo from './countTo'
 import list from './list'
 import loadMore from './loadMore'
@@ -239,6 +240,7 @@ const en = {
   ...rollingText.en,
   ...barrage.en,
   ...marquee.en,
+  ...price.en,
   ...countTo.en,
   ...list.en,
   ...loadMore.en,
