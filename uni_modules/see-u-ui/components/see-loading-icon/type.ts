@@ -14,7 +14,7 @@ export interface SeeLoadingIconProps {
   type?: LoadingIconType
   /**
    * 尺寸
-   * @default '60rpx'
+   * @default '100rpx'
    */
   size?: string
   /**

@@ -37,6 +37,22 @@ export interface UseTableSortReturn<T = unknown> {
   getSortOrder: (column: SeeTableColumn<T>) => 'asc' | 'desc' | '' | undefined
 }
 
+/**
+ * 文本比较：优先按中文（拼音）排序规则比较，并开启数字感知（"第2项" < "第10项"）。
+ * 运行环境不支持 Intl / locales 参数时回退到默认 localeCompare。
+ */
+let collator: Intl.Collator | null | undefined
+function compareText(a: string, b: string): number {
+  if (collator === undefined) {
+    try {
+      collator = typeof Intl !== 'undefined' && Intl.Collator ? new Intl.Collator('zh-Hans-CN', { numeric: true }) : null
+    } catch {
+      collator = null
+    }
+  }
+  return collator ? collator.compare(a, b) : a.localeCompare(b)
+}
+
 export function useTableSort<T = unknown>(options: UseTableSortOptions<T>): UseTableSortReturn<T> {
   // 非受控状态
   const innerSortKey = ref('')
@@ -71,7 +87,7 @@ export function useTableSort<T = unknown>(options: UseTableSortOptions<T>): UseT
       if (typeof aVal === 'number' && typeof bVal === 'number') {
         result = aVal - bVal
       } else {
-        result = String(aVal).localeCompare(String(bVal))
+        result = compareText(String(aVal), String(bVal))
       }
 
       return order === 'asc' ? result : -result

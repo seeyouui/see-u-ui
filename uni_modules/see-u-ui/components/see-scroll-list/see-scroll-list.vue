@@ -1,9 +1,11 @@
 <template>
   <scroll-view
-    class="see-scroll-list__scroll"
+    class="see-scroll-list see-scroll-list__scroll"
     :scroll-x="props.scrollX"
     :scroll-y="props.scrollY"
     :show-scrollbar="props.showScrollbar"
+    :scroll-with-animation="props.isAnimated"
+    :lower-threshold="props.loadMoreThreshold"
     :enhanced="true"
     @scroll="handleScroll"
     @scrolltolower="emit('onScrollToLower')"
@@ -51,8 +53,10 @@ const props = withDefaults(defineProps<SeeScrollListProps>(), {
   scrollX: true,
   scrollY: false,
   showScrollbar: false,
+  isAnimated: true,
   paddingLeft: '30rpx',
-  itemGap: '20rpx'
+  itemGap: '20rpx',
+  loadMoreThreshold: 50
 })
 
 const emit = defineEmits<SeeScrollListEmits>()
