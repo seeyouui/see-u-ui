@@ -428,6 +428,13 @@
       }
     },
     {
+      "path": "pages/seeBreadcrumb/index",
+      "style": {
+        "navigationBarTitleText": "Breadcrumb 面包屑",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeSortButton/index",
       "style": {
         "navigationBarTitleText": "SortButton 排序按钮",

@@ -162,6 +162,7 @@ const list = [
       { en: 'Fab', zh: '悬浮按钮', url: '/pages/seeFab/index' },
       { en: 'FixedNav', zh: '悬浮导航', url: '/pages/seeFixedNav/index' },
       { en: 'Sidebar', zh: '侧边导航', url: '/pages/seeSidebar/index' },
+      { en: 'Breadcrumb', zh: '面包屑', url: '/pages/seeBreadcrumb/index' },
       { en: 'SortButton', zh: '排序按钮', url: '/pages/seeSortButton/index' },
       { en: 'Tour', zh: '漫游式引导', url: '/pages/seeTour/index' },
       { en: 'TreeSelect', zh: '分类选择', url: '/pages/seeTreeSelect/index' },

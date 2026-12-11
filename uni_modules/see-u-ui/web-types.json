@@ -1375,6 +1375,76 @@
           ]
         },
         {
+          "name": "see-breadcrumb",
+          "description": "页面路径面包屑：支持站内 to / 外链 href、自定义分隔符、中间折叠与禁用项，适合多级详情与后台层级导航。",
+          "doc-url": "https://www.seeuui.cn/components/breadcrumb/",
+          "attributes": [
+            {
+              "name": "items",
+              "value": {
+                "kind": "expression",
+                "type": "BreadcrumbItem[]"
+              },
+              "description": "面包屑项",
+              "default": "[]"
+            },
+            {
+              "name": "separator",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "分隔符",
+              "default": "'/'"
+            },
+            {
+              "name": "maxCount",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "超过该数量时中间折叠为省略号（0 表示不折叠）",
+              "default": "0"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "'small' | 'default' | 'large'"
+              },
+              "description": "尺寸",
+              "default": "'default'"
+            },
+            {
+              "name": "isReplace",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "全局使用 redirectTo",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "'面包屑导航'"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "separator"
+            },
+            {
+              "name": "item"
+            }
+          ]
+        },
+        {
           "name": "see-button",
           "description": "基于 uni-app button 二次封装，支持 5 种预置类型、4 种尺寸、镂空、水波纹与自定义颜色。",
           "doc-url": "https://www.seeuui.cn/components/button/",

@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T22:53:04.544Z",
-  "total": 134,
-  "withMeta": 134,
+  "generatedAt": "2026-12-11T23:01:50.992Z",
+  "total": 135,
+  "withMeta": 135,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -1237,6 +1237,76 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeBreadcrumb",
+      "tag": "see-breadcrumb",
+      "title": "面包屑",
+      "titleEn": "Breadcrumb",
+      "category": "导航组件",
+      "description": "页面路径面包屑：支持站内 to / 外链 href、自定义分隔符、中间折叠与禁用项，适合多级详情与后台层级导航。",
+      "docUrl": "/components/breadcrumb/",
+      "props": [
+        {
+          "name": "items",
+          "required": false,
+          "type": "BreadcrumbItem[]",
+          "description": "面包屑项",
+          "default": "[]"
+        },
+        {
+          "name": "separator",
+          "required": false,
+          "type": "string",
+          "description": "分隔符",
+          "default": "'/'"
+        },
+        {
+          "name": "maxCount",
+          "required": false,
+          "type": "number",
+          "description": "超过该数量时中间折叠为省略号（0 表示不折叠）",
+          "default": "0"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "'small' | 'default' | 'large'",
+          "description": "尺寸",
+          "default": "'default'"
+        },
+        {
+          "name": "isReplace",
+          "required": false,
+          "type": "boolean",
+          "description": "全局使用 redirectTo",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "'面包屑导航'"
+        }
+      ],
+      "emits": [],
+      "slots": ["separator", "item"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-breadcrumb :items=\"[{ text: '首页', to: '/pages/index/index' }, { text: '分类' }, { text: '详情' }]\" />"
+        },
+        {
+          "title": "自定义分隔符",
+          "code": "<see-breadcrumb separator=\">\" :items=\"[{ text: 'Home', to: '/pages/index/index' }, { text: 'Docs' }, { text: 'Button' }]\" />"
+        },
+        {
+          "title": "中间折叠",
+          "code": "<see-breadcrumb :max-count=\"4\" :items=\"items\" />"
+        }
+      ],
+      "related": ["SeeNavbar", "SeeSteps", "SeeSidebar"]
     },
     {
       "name": "SeeButton",

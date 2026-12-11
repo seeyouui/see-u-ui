@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 134
+版本: 1.3.3 | 组件数: 135
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -114,6 +114,7 @@
 
 ## 导航组件
 - `<see-backtop>` BackTop 返回顶部：返回顶部按钮，页面滚动超过阈值时浮现，点击平滑滚动回顶部，支持自定义位置、层级与图标插槽 [文档](https://www.seeuui.cn/components/backtop/)
+- `<see-breadcrumb>` Breadcrumb 面包屑：页面路径面包屑：支持站内 to / 外链 href、自定义分隔符、中间折叠与禁用项，适合多级详情与后台层级导航。 [文档](https://www.seeuui.cn/components/breadcrumb/)
 - `<see-city-locate>` CityLocate 城市定位选择：城市选择器，内置城市数据按首字母分组，支持搜索、GPS 定位、热门城市、最近访问历史与右侧字母索引导航 [文档](https://www.seeuui.cn/components/city-locate/)
 - `<see-dropdown>` Dropdown 下拉菜单：下拉菜单容器，通过 #menu 插槽放置菜单项、#panels 插槽放置面板，管理面板展开/收起、遮罩与选项变更事件 [文档](https://www.seeuui.cn/components/dropdown/)
 - `<see-dropdown-item>` Dropdown 下拉菜单：下拉菜单项，作为 see-dropdown 的 #menu 子组件，通过 name 与面板关联，显示标题与展开箭头，支持禁用 [文档](https://www.seeuui.cn/components/dropdown/)

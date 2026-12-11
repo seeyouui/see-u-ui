@@ -72,6 +72,7 @@ import { SeeFab } from './components/see-fab/index'
 import { SeeFixedNav } from './components/see-fixed-nav/index'
 import { SeeDrag } from './components/see-drag/index'
 import { SeeSidebar } from './components/see-sidebar/index'
+import { SeeBreadcrumb } from './components/see-breadcrumb/index'
 import { SeeSortButton } from './components/see-sort-button/index'
 import { SeeShareSheet } from './components/see-share-sheet/index'
 import { SeeImagePreview } from './components/see-image-preview/index'
@@ -260,6 +261,7 @@ const components: Component[] = [
   SeeFixedNav,
   SeeDrag,
   SeeSidebar,
+  SeeBreadcrumb,
   SeeSortButton,
   SeeShareSheet,
   SeeImagePreview,
@@ -456,6 +458,7 @@ export {
   SeeFixedNav,
   SeeDrag,
   SeeSidebar,
+  SeeBreadcrumb,
   SeeSortButton,
   SeeShareSheet,
   SeeImagePreview,
@@ -516,6 +519,7 @@ export type { SeeFabProps, FabType, FabSize, FabShape, FabPosition, FabDragAxis,
 export type { SeeFixedNavProps, SeeFixedNavEmits, FixedNavItem, FixedNavPosition } from './components/see-fixed-nav/type'
 export type { SeeDragProps, SeeDragEmits, DragDirection, DragBoundary, DragOffset } from './components/see-drag/type'
 export type { SeeSidebarProps, SidebarItem } from './components/see-sidebar/type'
+export type { SeeBreadcrumbProps, SeeBreadcrumbEmits, BreadcrumbItem, BreadcrumbSize } from './components/see-breadcrumb/type'
 export type { SeeSortButtonProps, SeeSortButtonEmits, SortButtonOrder } from './components/see-sort-button/type'
 export type { SeeShareSheetProps, ShareSheetOption, ShareSheetNativePayload } from './components/see-share-sheet/type'
 export type { SeeImagePreviewProps } from './components/see-image-preview/type'
