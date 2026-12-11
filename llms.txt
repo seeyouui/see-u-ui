@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 127
+版本: 1.3.3 | 组件数: 128
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -82,6 +82,7 @@
 - `<see-line-progress>` LineProgress 线形进度条：线形进度条组件，用于任务/上传/步骤进度展示，支持 normal/success/warning/error 状态、条纹动画、内外文本与圆角 [文档](https://www.seeuui.cn/components/line-progress/)
 - `<see-list>` List 列表：基础数据列表容器，统一处理加载/空/错误/完成状态、上拉加载更多、分组与分割线，列表项通过 item 插槽渲染 [文档](https://www.seeuui.cn/components/list/)
 - `<see-load-more>` LoadMore 加载更多：列表底部加载状态条，支持 more / loading / finished / error 四态、自定义文案与分割线，适合搭配自定义滚动列表使用。 [文档](https://www.seeuui.cn/components/load-more/)
+- `<see-marquee>` Marquee 跑马灯：通用无限跑马灯：支持左右/上下方向、速度/间距/延迟、触摸暂停与受控暂停，默认插槽可放文字、标签或图片，适合公告、品牌墙与活动条。 [文档](https://www.seeuui.cn/components/marquee/)
 - `<see-rolling-text>` RollingText 翻滚文本：数字/字符翻滚动画组件，适合金额跳动、统计展示与抽奖结果等场景，支持方向、停止顺序与手动 start()。 [文档](https://www.seeuui.cn/components/rolling-text/)
 - `<see-table>` Table 表格：功能完整的表格组件，支持列配置、边框斑马纹、固定表头/列、排序、多选、行展开、树形数据、分页与虚拟滚动 [文档](https://www.seeuui.cn/components/table/)
 - `<see-timeline>` Timeline 时间轴：垂直时间轴：展示事件节点、时间与内容，支持自定义节点色/图标、空心点与倒序，适合物流轨迹、审核记录与动态流。 [文档](https://www.seeuui.cn/components/timeline/)
