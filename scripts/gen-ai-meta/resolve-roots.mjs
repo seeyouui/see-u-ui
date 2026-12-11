@@ -33,18 +33,12 @@ function findNearby(dirName) {
 
 export function resolveDocRoot() {
   return (
-    firstExisting([process.env.SEE_UI_DOC_ROOT]) ||
-    findNearby('see-u-ui-doc') ||
-    firstExisting([LEGACY_DOC]) ||
-    path.resolve(ROOT, '../see-u-ui-doc')
+    firstExisting([process.env.SEE_UI_DOC_ROOT]) || findNearby('see-u-ui-doc') || firstExisting([LEGACY_DOC]) || path.resolve(ROOT, '../see-u-ui-doc')
   )
 }
 
 export function resolveNpmRoot() {
   return (
-    firstExisting([process.env.SEE_UI_NPM_ROOT]) ||
-    findNearby('see-u-ui-npm') ||
-    firstExisting([LEGACY_NPM]) ||
-    path.resolve(ROOT, '../see-u-ui-npm')
+    firstExisting([process.env.SEE_UI_NPM_ROOT]) || findNearby('see-u-ui-npm') || firstExisting([LEGACY_NPM]) || path.resolve(ROOT, '../see-u-ui-npm')
   )
 }

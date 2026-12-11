@@ -70,6 +70,7 @@ import sticky from './sticky'
 import waterfall from './waterfall'
 import box from './box'
 import space from './space'
+import textEllipsis from './textEllipsis'
 import lineProgress from './lineProgress'
 import circleProgress from './circleProgress'
 import fab from './fab'
@@ -179,6 +180,7 @@ const en = {
   ...waterfall.en,
   ...box.en,
   ...space.en,
+  ...textEllipsis.en,
   ...lineProgress.en,
   ...circleProgress.en,
   ...fab.en,

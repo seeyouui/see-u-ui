@@ -11109,6 +11109,86 @@
           "slots": []
         },
         {
+          "name": "see-text-ellipsis",
+          "description": "对长文本按行数省略，支持展开/收起与首/中/尾省略位置，适合列表摘要、详情导读等场景。",
+          "doc-url": "https://www.seeuui.cn/components/text-ellipsis/",
+          "attributes": [
+            {
+              "name": "content",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "文本内容（也可用默认插槽）",
+              "default": "''"
+            },
+            {
+              "name": "rows",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "展示行数",
+              "default": "1"
+            },
+            {
+              "name": "expandText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "展开操作文案",
+              "default": "'展开'"
+            },
+            {
+              "name": "collapseText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "收起操作文案",
+              "default": "'收起'"
+            },
+            {
+              "name": "dots",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "省略号",
+              "default": "'...'"
+            },
+            {
+              "name": "position",
+              "value": {
+                "kind": "expression",
+                "type": "'start' | 'middle' | 'end'"
+              },
+              "description": "省略位置（多行时仅 end 生效）",
+              "default": "'end'"
+            },
+            {
+              "name": "isExpandable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否允许展开/收起",
+              "default": "true"
+            },
+            {
+              "name": "customClass",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义根节点 class"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-textarea",
           "description": "多行文本域，支持字数统计、自动增高、指定行数、清除按钮及键盘确认类型，可接入表单校验",
           "doc-url": "https://www.seeuui.cn/components/textarea/",
