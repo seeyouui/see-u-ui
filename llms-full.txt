@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 104 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 105 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -3901,6 +3901,43 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 <see-scratch-card :width="400" :height="200" coverColor="#c0c0c0" :brushSize="40" :threshold="60" :autoReveal="true" @on-complete="onComplete">
   <view class="prize">谢谢参与</view>
 </see-scratch-card>
+```
+
+### Sku 商品规格 `<see-sku>`
+
+商品 SKU 选择弹层：规格树、库存联动、数量步进、加入购物车/立即购买。
+文档: https://www.seeuui.cn/components/sku/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| show | `boolean` | 否 | false | 是否显示（弹层） |
+| goods | `SeeSkuGoods` | 否 | - | 商品信息 |
+| skuTree | `SeeSkuTreeItem[]` | 否 | [] | 规格树 |
+| skuList | `SeeSkuListItem[]` | 否 | [] | SKU 列表 |
+| modelValue | `Array<string \| number \| null>` | 否 | [] | 已选规格值 id（按 tree 顺序），支持 v-model |
+| num | `number` | 否 | 1 | 购买数量，支持 v-model:num |
+| startSaleNum | `number` | 否 | 1 | 起售数量 |
+| quota | `number` | 否 | 0 | 限购数量（0 表示不限，仍受库存约束） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| addCartText | `string` | 否 | '加入购物车' | 加入购物车文案 |
+| buyText | `string` | 否 | '立即购买' | 立即购买文案 |
+| isShowAddCart | `boolean` | 否 | true | 是否显示加入购物车 |
+| isShowBuy | `boolean` | 否 | true | 是否显示立即购买 |
+| isHideSoldout | `boolean` | 否 | false | 隐藏库存为 0 的规格值 |
+| isRound | `boolean` | 否 | true | 弹层圆角 |
+| isSafeArea | `boolean` | 否 | true | 安全区 |
+| zIndex | `number` | 否 | 1000 | z-index |
+| duration | `number` | 否 | 300 | 动画时长 |
+| ariaLabel | `string` | 否 | '商品规格' | 无障碍标签 |
+
+**Slots**: `default`
+
+**示例**
+
+```html
+<see-sku v-model:show="show" :goods="goods" :sku-tree="skuTree" :sku-list="skuList" @on-buy="onBuy" />
 ```
 
 ### SubmitBar 提交订单栏 `<see-submit-bar>`

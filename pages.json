@@ -367,6 +367,13 @@
       }
     },
     {
+      "path": "pages/seeSku/index",
+      "style": {
+        "navigationBarTitleText": "Sku 商品规格",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeSignature/index",
       "style": {
         "navigationBarTitleText": "Signature 签名板"

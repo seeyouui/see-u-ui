@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T14:18:42.403Z",
-  "total": 104,
-  "withMeta": 104,
+  "generatedAt": "2026-12-11T14:25:49.919Z",
+  "total": 105,
+  "withMeta": 105,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -8020,6 +8020,158 @@
         {
           "title": "自定义骨架",
           "code": "<see-skeleton-global :rows=\"6\" :animate=\"true\">\n  <view>自定义骨架内容</view>\n</see-skeleton-global>"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeSku",
+      "tag": "see-sku",
+      "title": "商品规格",
+      "titleEn": "Sku",
+      "category": "业务组件",
+      "description": "商品 SKU 选择弹层：规格树、库存联动、数量步进、加入购物车/立即购买。",
+      "docUrl": "/components/sku/",
+      "props": [
+        {
+          "name": "show",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示（弹层）",
+          "default": "false"
+        },
+        {
+          "name": "goods",
+          "required": false,
+          "type": "SeeSkuGoods",
+          "description": "商品信息"
+        },
+        {
+          "name": "skuTree",
+          "required": false,
+          "type": "SeeSkuTreeItem[]",
+          "description": "规格树",
+          "default": "[]"
+        },
+        {
+          "name": "skuList",
+          "required": false,
+          "type": "SeeSkuListItem[]",
+          "description": "SKU 列表",
+          "default": "[]"
+        },
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "Array<string | number | null>",
+          "description": "已选规格值 id（按 tree 顺序），支持 v-model",
+          "default": "[]"
+        },
+        {
+          "name": "num",
+          "required": false,
+          "type": "number",
+          "description": "购买数量，支持 v-model:num",
+          "default": "1"
+        },
+        {
+          "name": "startSaleNum",
+          "required": false,
+          "type": "number",
+          "description": "起售数量",
+          "default": "1"
+        },
+        {
+          "name": "quota",
+          "required": false,
+          "type": "number",
+          "description": "限购数量（0 表示不限，仍受库存约束）",
+          "default": "0"
+        },
+        {
+          "name": "currency",
+          "required": false,
+          "type": "string",
+          "description": "货币符号",
+          "default": "'¥'"
+        },
+        {
+          "name": "addCartText",
+          "required": false,
+          "type": "string",
+          "description": "加入购物车文案",
+          "default": "'加入购物车'"
+        },
+        {
+          "name": "buyText",
+          "required": false,
+          "type": "string",
+          "description": "立即购买文案",
+          "default": "'立即购买'"
+        },
+        {
+          "name": "isShowAddCart",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示加入购物车",
+          "default": "true"
+        },
+        {
+          "name": "isShowBuy",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示立即购买",
+          "default": "true"
+        },
+        {
+          "name": "isHideSoldout",
+          "required": false,
+          "type": "boolean",
+          "description": "隐藏库存为 0 的规格值",
+          "default": "false"
+        },
+        {
+          "name": "isRound",
+          "required": false,
+          "type": "boolean",
+          "description": "弹层圆角",
+          "default": "true"
+        },
+        {
+          "name": "isSafeArea",
+          "required": false,
+          "type": "boolean",
+          "description": "安全区",
+          "default": "true"
+        },
+        {
+          "name": "zIndex",
+          "required": false,
+          "type": "number",
+          "description": "z-index",
+          "default": "1000"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "type": "number",
+          "description": "动画时长",
+          "default": "300"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "'商品规格'"
+        }
+      ],
+      "emits": [],
+      "slots": ["default"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-sku v-model:show=\"show\" :goods=\"goods\" :sku-tree=\"skuTree\" :sku-list=\"skuList\" @on-buy=\"onBuy\" />"
         }
       ],
       "related": []

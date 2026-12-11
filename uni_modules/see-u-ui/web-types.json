@@ -8739,6 +8739,189 @@
           ]
         },
         {
+          "name": "see-sku",
+          "description": "商品 SKU 选择弹层：规格树、库存联动、数量步进、加入购物车/立即购买。",
+          "doc-url": "https://www.seeuui.cn/components/sku/",
+          "attributes": [
+            {
+              "name": "show",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示（弹层）",
+              "default": "false"
+            },
+            {
+              "name": "goods",
+              "value": {
+                "kind": "expression",
+                "type": "SeeSkuGoods"
+              },
+              "description": "商品信息"
+            },
+            {
+              "name": "skuTree",
+              "value": {
+                "kind": "expression",
+                "type": "SeeSkuTreeItem[]"
+              },
+              "description": "规格树",
+              "default": "[]"
+            },
+            {
+              "name": "skuList",
+              "value": {
+                "kind": "expression",
+                "type": "SeeSkuListItem[]"
+              },
+              "description": "SKU 列表",
+              "default": "[]"
+            },
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "Array<string | number | null>"
+              },
+              "description": "已选规格值 id（按 tree 顺序），支持 v-model",
+              "default": "[]"
+            },
+            {
+              "name": "num",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "购买数量，支持 v-model:num",
+              "default": "1"
+            },
+            {
+              "name": "startSaleNum",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "起售数量",
+              "default": "1"
+            },
+            {
+              "name": "quota",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "限购数量（0 表示不限，仍受库存约束）",
+              "default": "0"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "addCartText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "加入购物车文案",
+              "default": "'加入购物车'"
+            },
+            {
+              "name": "buyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "立即购买文案",
+              "default": "'立即购买'"
+            },
+            {
+              "name": "isShowAddCart",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示加入购物车",
+              "default": "true"
+            },
+            {
+              "name": "isShowBuy",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示立即购买",
+              "default": "true"
+            },
+            {
+              "name": "isHideSoldout",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "隐藏库存为 0 的规格值",
+              "default": "false"
+            },
+            {
+              "name": "isRound",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "弹层圆角",
+              "default": "true"
+            },
+            {
+              "name": "isSafeArea",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "安全区",
+              "default": "true"
+            },
+            {
+              "name": "zIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "z-index",
+              "default": "1000"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "动画时长",
+              "default": "300"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "'商品规格'"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-slider",
           "description": "滑动选择器，拖动滑块选择数值，支持范围选择、垂直模式、步长刻度、值展示与自定义颜色",
           "doc-url": "https://www.seeuui.cn/components/slider/",
