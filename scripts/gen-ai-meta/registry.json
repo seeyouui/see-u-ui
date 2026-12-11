@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T20:27:45.574Z",
-  "total": 124,
-  "withMeta": 124,
+  "generatedAt": "2026-12-11T20:39:48.309Z",
+  "total": 125,
+  "withMeta": 125,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -8348,6 +8348,99 @@
         {
           "title": "自定义文案",
           "code": "<see-pull-refresh\n  v-model:refreshing=\"refreshing\"\n  pulling-text=\"用力拉\"\n  loosing-text=\"松手刷新\"\n  loading-text=\"刷新中\"\n  success-text=\"刷新成功\"\n  @on-refresh=\"onRefresh\"\n/>"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeQrcode",
+      "tag": "see-qrcode",
+      "title": "二维码",
+      "titleEn": "Qrcode",
+      "category": "基础组件",
+      "description": "依赖无关的二维码：字节模式 + L/M/Q/H 纠错，SVG 渲染跨端，支持尺寸/颜色/边距/中心图标，适合分享链接、付款码与邀请码。",
+      "docUrl": "/components/qrcode/",
+      "props": [
+        {
+          "name": "value",
+          "required": false,
+          "type": "string",
+          "description": "二维码内容（文本 / URL 等）",
+          "default": "''"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "number | string",
+          "description": "尺寸（px 数字或带单位字符串）",
+          "default": "160"
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": "string",
+          "description": "前景色（深色模块）",
+          "default": "'#000000'"
+        },
+        {
+          "name": "backgroundColor",
+          "required": false,
+          "type": "string",
+          "description": "背景色",
+          "default": "'#ffffff'"
+        },
+        {
+          "name": "errorLevel",
+          "required": false,
+          "type": "'L' | 'M' | 'Q' | 'H'",
+          "description": "纠错级别 L/M/Q/H",
+          "default": "'M'"
+        },
+        {
+          "name": "margin",
+          "required": false,
+          "type": "number",
+          "description": "静区（模块边距）",
+          "default": "2"
+        },
+        {
+          "name": "isBordered",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示边框",
+          "default": "false"
+        },
+        {
+          "name": "icon",
+          "required": false,
+          "type": "string",
+          "description": "中心图标地址（可选）"
+        },
+        {
+          "name": "iconSize",
+          "required": false,
+          "type": "number | string",
+          "description": "中心图标尺寸",
+          "default": "40"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "'二维码'"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-qrcode value=\"https://www.seeuui.cn\" />"
+        },
+        {
+          "title": "颜色与纠错",
+          "code": "<see-qrcode value=\"SeeYouUI\" color=\"#3c9cff\" error-level=\"H\" :size=\"180\" />"
         }
       ],
       "related": []

@@ -85,6 +85,13 @@
       }
     },
     {
+      "path": "pages/seeQrcode/index",
+      "style": {
+        "navigationBarTitleText": "Qrcode 二维码",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeBadge/index",
       "style": {
         "navigationBarTitleText": "Badge 徽标数"
