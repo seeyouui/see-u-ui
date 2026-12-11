@@ -68,6 +68,7 @@ import { SeeProductCard } from './components/see-product-card/index'
 import { SeeSku } from './components/see-sku/index'
 import { SeeSignature } from './components/see-signature/index'
 import { SeePullRefresh } from './components/see-pull-refresh/index'
+import { SeeFloatingPanel } from './components/see-floating-panel/index'
 import { SeeSubmitBar } from './components/see-submit-bar/index'
 import { SeeGoodsAction, SeeGoodsActionIcon, SeeGoodsActionButton } from './components/see-goods-action/index'
 import { SeeAddressList } from './components/see-address-list/index'
@@ -226,6 +227,7 @@ const components: Component[] = [
   SeeSku,
   SeeSignature,
   SeePullRefresh,
+  SeeFloatingPanel,
   SeeSubmitBar,
   SeeGoodsAction,
   SeeGoodsActionIcon,
@@ -397,6 +399,7 @@ export {
   SeeSku,
   SeeSignature,
   SeePullRefresh,
+  SeeFloatingPanel,
   SeeSubmitBar,
   SeeGoodsAction,
   SeeGoodsActionIcon,
@@ -438,6 +441,7 @@ export type { SeeProductCardProps } from './components/see-product-card/type'
 export type { SeeSkuProps, SeeSkuGoods, SeeSkuTreeItem, SeeSkuTreeValue, SeeSkuListItem, SeeSkuSelectedDetail } from './components/see-sku/type'
 export type { SeeSignatureProps } from './components/see-signature/type'
 export type { SeePullRefreshProps, PullRefreshStatus } from './components/see-pull-refresh/type'
+export type { SeeFloatingPanelProps, SeeFloatingPanelEmits, SeeFloatingPanelExpose } from './components/see-floating-panel/type'
 export type { SeeSubmitBarProps, SubmitBarButtonType } from './components/see-submit-bar/type'
 export type {
   SeeGoodsActionProps,
