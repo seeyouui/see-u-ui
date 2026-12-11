@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T20:39:48.309Z",
-  "total": 125,
-  "withMeta": 125,
+  "generatedAt": "2026-12-11T20:43:38.185Z",
+  "total": 126,
+  "withMeta": 126,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -8876,6 +8876,63 @@
         {
           "title": "向下翻滚",
           "code": "<see-rolling-text text=\"8888\" start-text=\"0000\" direction=\"down\" stop-order=\"rtl\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeSafeArea",
+      "tag": "see-safe-area",
+      "title": "安全区",
+      "titleEn": "SafeArea",
+      "category": "布局组件",
+      "description": "页面安全区适配：按 top/bottom/left/right/all 自动填充 env(safe-area-inset-*)，可叠加 offset，适合底部操作条、顶部状态栏占位与全面屏边距。",
+      "docUrl": "/components/safe-area/",
+      "props": [
+        {
+          "name": "position",
+          "required": false,
+          "type": "'top' | 'bottom' | 'left' | 'right' | 'top-bottom' | 'all'",
+          "description": "需要适配的边缘",
+          "default": "'bottom'"
+        },
+        {
+          "name": "isEnabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否启用（便于条件关闭）",
+          "default": "true"
+        },
+        {
+          "name": "offset",
+          "required": false,
+          "type": "string",
+          "description": "自定义额外内边距（叠加在安全区之上，支持 CSS 长度）",
+          "default": "''"
+        },
+        {
+          "name": "customClass",
+          "required": false,
+          "type": "string",
+          "description": "根节点自定义类名"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签"
+        }
+      ],
+      "emits": [],
+      "slots": ["default"],
+      "examples": [
+        {
+          "title": "底部安全区",
+          "code": "<see-safe-area position=\"bottom\"><view>底部内容</view></see-safe-area>"
+        },
+        {
+          "title": "上下都适配",
+          "code": "<see-safe-area position=\"top-bottom\"><view>页面主体</view></see-safe-area>"
         }
       ],
       "related": []
