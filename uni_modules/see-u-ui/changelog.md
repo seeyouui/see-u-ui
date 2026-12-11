@@ -1,5 +1,7 @@
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 Transition 过渡动画：fade / slide / zoom 等声明式显隐动效（round 73）
+
 > > - <Badge type="tip" text="优化" /> 主题：暗色阴影加深；FloatingBubble / FloatingPanel / Tour / Highlight 改用 --see-\*-shadow / --see-highlight-mark-color 令牌（round 72）
 
 > > - <Badge type="tip" text="优化" /> Avatar / AvatarGroup / Tour：前景色改用 --see-dark-text；Avatar 主色回退值与组件库统一为 #3c9cff

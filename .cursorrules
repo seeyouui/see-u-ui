@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（116 个）
+## 组件清单（117 个）
 
 ### 基础组件
 - `<see-avatar>` — 用户头像：支持图片、文字首字母与图标占位，可配置尺寸与圆形/方形形状，适合列表与个人中心。  例：`<see-avatar src="https://www.seeuui.cn/logo.png" />`
@@ -38,6 +38,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-tag>` — 标签组件，用于标记与分类，支持 6 种主题类型、dark/light/plain 三种效果、大小、圆角、可关闭与自定义颜色，文本通过默认插槽传入  例：`<see-tag>默认</see-tag>`
 - `<see-text>` — 多功能文本组件，通过 mode 处理普通文本/链接/电话/日期/时间距今/金额，并支持数字滚动与打字机效果  例：`<see-text text="我的愿望是世界上没有加班" type="primary"></see-text>`
 - `<see-text-ellipsis>` — 对长文本按行数省略，支持展开/收起与首/中/尾省略位置，适合列表摘要、详情导读等场景。  例：`<see-text-ellipsis content="这是一段很长的文本，超出一行后会省略并显示展开按钮。" />`
+- `<see-transition>` — 声明式进入/离开过渡，内置 fade / slide / zoom 等动画，基于 useTransition，适合包裹任意内容做显隐动效。  例：`<see-transition :show="show" name="fade">`
 
 ### 表单组件
 - `<see-calendar>` — 日历,支持单选/多选/范围三种选择模式,可设最小最大日期、自定义格子文案、月份水印及底部确认按钮  例：`<see-calendar v-model="date" mode="single" @on-confirm="handleConfirm" />`

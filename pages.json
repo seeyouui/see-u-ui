@@ -429,6 +429,13 @@
       }
     },
     {
+      "path": "pages/seeTransition/index",
+      "style": {
+        "navigationBarTitleText": "Transition 过渡动画",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seePullRefresh/index",
       "style": {
         "navigationBarTitleText": "PullRefresh 下拉刷新"

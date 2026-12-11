@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T18:54:42.495Z",
-  "total": 116,
-  "withMeta": 116,
+  "generatedAt": "2026-12-11T19:08:39.921Z",
+  "total": 117,
+  "withMeta": 117,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -11441,6 +11441,72 @@
         {
           "title": "自定义高亮",
           "code": "<see-tour v-model=\"show\" :steps=\"steps\"><template #highlight=\"{ rect }\"><view v-if=\"rect\" class=\"my-hl\" /></template></see-tour>"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeTransition",
+      "tag": "see-transition",
+      "title": "过渡动画",
+      "titleEn": "Transition",
+      "category": "基础组件",
+      "description": "声明式进入/离开过渡，内置 fade / slide / zoom 等动画，基于 useTransition，适合包裹任意内容做显隐动效。",
+      "docUrl": "/components/transition/",
+      "props": [
+        {
+          "name": "show",
+          "required": false,
+          "type": "boolean",
+          "description": "是否展示（支持 v-model:show）",
+          "default": "false"
+        },
+        {
+          "name": "name",
+          "required": false,
+          "type": "| 'fade'",
+          "description": "动画类型",
+          "default": "'fade'"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "type": "number | { enter?: number; leave?: number }",
+          "description": "动画时长（ms）；可传对象分别控制进入/离开",
+          "default": "300"
+        },
+        {
+          "name": "isAppear",
+          "required": false,
+          "type": "boolean",
+          "description": "初次渲染且 show=true 时是否播放进入动画",
+          "default": "false"
+        },
+        {
+          "name": "customClass",
+          "required": false,
+          "type": "string",
+          "description": "自定义根节点 class",
+          "default": "''"
+        },
+        {
+          "name": "isDestroyOnHide",
+          "required": false,
+          "type": "boolean",
+          "description": "离开动画结束后是否销毁插槽内容（false 时仅隐藏）",
+          "default": "true"
+        }
+      ],
+      "emits": [],
+      "slots": ["default"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-transition :show=\"show\" name=\"fade\">\n  <view>内容</view>\n</see-transition>"
+        },
+        {
+          "title": "上滑进入",
+          "code": "<see-transition v-model:show=\"show\" name=\"slide-up\" :duration=\"280\">\n  <view class=\"card\">面板</view>\n</see-transition>"
         }
       ],
       "related": []
