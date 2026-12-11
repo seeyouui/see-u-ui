@@ -14,6 +14,9 @@ import SeeBackTop from '../../uni_modules/see-u-ui/components/see-backtop/see-ba
 import SeeNoNetwork from '../../uni_modules/see-u-ui/components/see-no-network/see-no-network.vue'
 import SeeLoadingPage from '../../uni_modules/see-u-ui/components/see-loading-page/see-loading-page.vue'
 import SeeSkeletonGlobal from '../../uni_modules/see-u-ui/components/see-skeleton-global/see-skeleton-global.vue'
+import SeeSignature from '../../uni_modules/see-u-ui/components/see-signature/see-signature.vue'
+import SeeShareSheet from '../../uni_modules/see-u-ui/components/see-share-sheet/see-share-sheet.vue'
+import type { SeeSignatureExpose } from '../../uni_modules/see-u-ui/components/see-signature/type'
 import { useScrollSpy, type UseScrollSpyReturn } from '../../uni_modules/see-u-ui/utils/hooks/useScrollSpy'
 import { useSkeletonGlobal } from '../../uni_modules/see-u-ui/utils/hooks/useSkeletonGlobal'
 
@@ -147,6 +150,49 @@ describe('MP-WEIXIN 跨端分支', () => {
       expect(wrapper.findAll('.see-skeleton-global__card')).toHaveLength(2)
       forceHide()
       wrapper.unmount()
+    })
+  })
+
+  describe('SeeSignature', () => {
+    it('无 H5 canvas 时 toDataURL 回退 toTempFilePath（uni.canvasToTempFilePath）', async () => {
+      const uniApi = (globalThis as any).uni
+      const canvasToTempFilePath = vi.fn((opts: any) => opts.success?.({ tempFilePath: 'wxfile://tmp/sign.png' }))
+      ;(globalThis as any).uni = { ...uniApi, canvasToTempFilePath }
+      const wrapper = mount(SeeSignature)
+      const exposed = wrapper.vm as unknown as SeeSignatureExpose
+      const path = await exposed.toDataURL()
+      expect(canvasToTempFilePath).toHaveBeenCalled()
+      expect(path).toBe('wxfile://tmp/sign.png')
+      const direct = await exposed.toTempFilePath()
+      expect(direct).toBe('wxfile://tmp/sign.png')
+      wrapper.unmount()
+      ;(globalThis as any).uni = uniApi
+    })
+  })
+
+  describe('SeeShareSheet', () => {
+    it('MP 无 Web Share 时 isNativeShare 走 uni.share（有 provider）', async () => {
+      const uniApi = (globalThis as any).uni
+      const share = vi.fn((opts: any) => opts.success?.())
+      ;(globalThis as any).uni = { ...uniApi, share }
+      // ensure navigator.share absent
+      const nav = globalThis.navigator as any
+      const hadShare = typeof nav?.share === 'function'
+      const prevShare = nav?.share
+      if (nav) delete nav.share
+      const wrapper = mount(SeeShareSheet, {
+        props: {
+          show: true,
+          options: [{ name: '微信', isNativeShare: true, share: { provider: 'weixin', url: 'https://seeuui.cn' } }]
+        }
+      })
+      await wrapper.find('.see-share-sheet__option').trigger('tap')
+      await nextTick()
+      expect(share).toHaveBeenCalled()
+      expect(wrapper.emitted('onShareSuccess')).toBeTruthy()
+      wrapper.unmount()
+      if (hadShare && nav) nav.share = prevShare
+      ;(globalThis as any).uni = uniApi
     })
   })
 })
