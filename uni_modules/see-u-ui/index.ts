@@ -99,6 +99,7 @@ import { SeeRollingText } from './components/see-rolling-text/index'
 import { SeeBarrage } from './components/see-barrage/index'
 import { SeeMarquee } from './components/see-marquee/index'
 import { SeePrice } from './components/see-price/index'
+import { SeeFilter } from './components/see-filter/index'
 import { SeeCountDown } from './components/see-count-down/index'
 import { SeeCountTo } from './components/see-count-to/index'
 import { SeeList } from './components/see-list/index'
@@ -285,7 +286,8 @@ const components: Component[] = [
   SeeRollingText,
   SeeBarrage,
   SeeMarquee,
-  SeePrice
+  SeePrice,
+  SeeFilter
 ]
 
 export interface SeeYouUIOptions {
@@ -478,7 +480,8 @@ export {
   SeeRollingText,
   SeeBarrage,
   SeeMarquee,
-  SeePrice
+  SeePrice,
+  SeeFilter
 }
 
 export default {
@@ -553,6 +556,15 @@ export type { SeeRollingTextProps, RollingTextDirection, RollingTextStopOrder } 
 export type { SeeBarrageProps, BarrageItem } from './components/see-barrage/type'
 export type { SeeMarqueeProps, SeeMarqueeEmits, SeeMarqueeExpose, MarqueeDirection } from './components/see-marquee/type'
 export type { SeePriceProps, SeePriceEmits, PriceSize, CurrencyPosition } from './components/see-price/type'
+export type {
+  SeeFilterProps,
+  SeeFilterEmits,
+  SeeFilterExpose,
+  FilterGroup,
+  FilterOption,
+  FilterValues,
+  FilterSelectType
+} from './components/see-filter/type'
 export type { SeeCountDownProps, SeeCountDownTimeData } from './components/see-count-down/type'
 export type { SeeCountToProps } from './components/see-count-to/type'
 export type { SeeListProps, SeeListItemScope, SeeListGroupScope } from './components/see-list/type'
