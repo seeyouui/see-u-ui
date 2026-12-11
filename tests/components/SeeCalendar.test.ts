@@ -521,4 +521,42 @@ describe('SeeCalendar', () => {
     const arg = showToast.mock.calls[0][0]
     expect(String(arg.title)).toContain('3')
   })
+
+  it('范围：仅选起点时副标题自动提示选结束日期', async () => {
+    const wrapper = mount(SeeCalendar, {
+      props: {
+        mode: 'range',
+        defaultDate: ANCHOR,
+        monthsCount: 1,
+        isShowConfirm: false
+      }
+    })
+    expect(wrapper.find('.see-calendar__subtitle').exists()).toBe(false)
+    const days = wrapper.findAll('.see-calendar__day:not(.see-calendar__day--disabled):not(.see-calendar__day--placeholder)')
+    await days[0].trigger('tap')
+    await nextTick()
+    const sub = wrapper.find('.see-calendar__subtitle')
+    expect(sub.exists()).toBe(true)
+    expect(sub.text()).toMatch(/Select end date|请选择结束日期/)
+    await days[2].trigger('tap')
+    await nextTick()
+    expect(wrapper.find('.see-calendar__subtitle').exists()).toBe(false)
+  })
+
+  it('范围：显式 subtitle 覆盖自动提示', async () => {
+    const wrapper = mount(SeeCalendar, {
+      props: {
+        mode: 'range',
+        defaultDate: ANCHOR,
+        monthsCount: 1,
+        subtitle: '自定义副标题',
+        isShowConfirm: false
+      }
+    })
+    expect(wrapper.find('.see-calendar__subtitle').text()).toBe('自定义副标题')
+    const days = wrapper.findAll('.see-calendar__day:not(.see-calendar__day--disabled):not(.see-calendar__day--placeholder)')
+    await days[0].trigger('tap')
+    await nextTick()
+    expect(wrapper.find('.see-calendar__subtitle').text()).toBe('自定义副标题')
+  })
 })

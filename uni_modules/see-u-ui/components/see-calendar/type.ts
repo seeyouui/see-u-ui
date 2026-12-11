@@ -89,7 +89,7 @@ export interface SeeCalendarProps {
   name?: string
   /** 顶部主标题 */
   title?: string
-  /** 顶部副标题 */
+  /** 顶部副标题；空时范围模式选完起点后自动提示「请选择结束日期」 */
   subtitle?: string
   /** 确认按钮文字 */
   confirmText?: string
