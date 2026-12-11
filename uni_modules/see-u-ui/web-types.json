@@ -7214,6 +7214,87 @@
           "slots": []
         },
         {
+          "name": "see-signature",
+          "description": "手写签名板。支持笔触颜色/宽度、清空与导出图片，适用于合同签署、确认回执等场景。",
+          "doc-url": "https://www.seeuui.cn/components/signature/",
+          "attributes": [
+            {
+              "name": "width",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "画布宽度（CSS 长度）",
+              "default": "'100%'"
+            },
+            {
+              "name": "height",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "画布高度（CSS 长度）",
+              "default": "'400rpx'"
+            },
+            {
+              "name": "penColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "笔触颜色  #323233)'",
+              "default": "'var(--see-text-color,"
+            },
+            {
+              "name": "penWidth",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "笔触宽度（px）",
+              "default": "3"
+            },
+            {
+              "name": "backgroundColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "背景色",
+              "default": "'#ffffff'"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用",
+              "default": "false"
+            },
+            {
+              "name": "exportType",
+              "value": {
+                "kind": "expression",
+                "type": "'png' | 'jpg'"
+              },
+              "description": "导出图片类型",
+              "default": "'png'"
+            },
+            {
+              "name": "placeholder",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "提示文案（空板时）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-skeleton",
           "description": "骨架屏占位组件，加载时按配置显示头像、标题、多行占位块，支持行数/行宽/形状及闪烁动画，加载完成显示插槽内容。",
           "doc-url": "https://www.seeuui.cn/components/skeleton/",

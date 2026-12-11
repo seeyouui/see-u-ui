@@ -136,6 +136,7 @@ const list = [
       { en: 'Fab', zh: '悬浮按钮', url: '/pages/seeFab/index' },
       { en: 'Sidebar', zh: '侧边导航', url: '/pages/seeSidebar/index' },
       { en: 'ShareSheet', zh: '分享面板', url: '/pages/seeShareSheet/index' },
+      { en: 'Signature', zh: '签名板', url: '/pages/seeSignature/index' },
       { en: 'Tabs', zh: '标签页', url: '/pages/seeTabs/index' },
       { en: 'Subsection', zh: '分段器', url: '/pages/seeSubsection/index' },
       { en: 'Dropdown', zh: '下拉菜单', url: '/pages/seeDropdown/index' },

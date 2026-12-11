@@ -343,6 +343,12 @@
       }
     },
     {
+      "path": "pages/seeSignature/index",
+      "style": {
+        "navigationBarTitleText": "Signature 签名板"
+      }
+    },
+    {
       "path": "pages/seeCountDown/index",
       "style": {
         "navigationBarTitleText": "CountDown 倒计时"
