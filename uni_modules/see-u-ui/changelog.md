@@ -1,5 +1,6 @@
 ## 未发布
 
+> > - <Badge type="tip" text="新增" /> 新增 FixedNav 悬浮导航：贴边展开收起、遮罩与插槽（round 98）
 > > - <Badge type="tip" text="新增" /> 新增 Album 相册：宫格布局、+N 角标、联动 ImagePreview（round 74）
 
 > > - <Badge type="tip" text="新增" /> 新增 Transition 过渡动画：fade / slide / zoom 等声明式显隐动效（round 73）

@@ -401,6 +401,13 @@
       }
     },
     {
+      "path": "pages/seeFixedNav/index",
+      "style": {
+        "navigationBarTitleText": "FixedNav 悬浮导航",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeSidebar/index",
       "style": {
         "navigationBarTitleText": "Sidebar 侧边导航"

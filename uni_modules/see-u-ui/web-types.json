@@ -4676,6 +4676,160 @@
           ]
         },
         {
+          "name": "see-fixed-nav",
+          "description": "贴边悬浮导航：展开收起导航项列表，支持左右贴边、遮罩、自定义按钮/列表插槽，适合商品详情快捷入口与运营悬浮菜单。",
+          "doc-url": "https://www.seeuui.cn/components/fixed-nav/",
+          "attributes": [
+            {
+              "name": "show",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否展开（v-model:show）",
+              "default": "false"
+            },
+            {
+              "name": "list",
+              "value": {
+                "kind": "expression",
+                "type": "FixedNavItem[]"
+              },
+              "description": "导航项列表",
+              "default": "[]"
+            },
+            {
+              "name": "position",
+              "value": {
+                "kind": "expression",
+                "type": "'left' | 'right'"
+              },
+              "description": "贴边方向",
+              "default": "'right'"
+            },
+            {
+              "name": "offsetTop",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "距顶部距离（支持 px 数字或 CSS 长度）；与 offsetBottom 互斥优先 top",
+              "default": "'auto'"
+            },
+            {
+              "name": "offsetBottom",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "距底部距离",
+              "default": "'40%'"
+            },
+            {
+              "name": "activeText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "展开态按钮文案",
+              "default": "'收起导航'"
+            },
+            {
+              "name": "inactiveText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "收起态按钮文案",
+              "default": "'快速导航'"
+            },
+            {
+              "name": "isOverlay",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "展开时是否显示遮罩",
+              "default": "true"
+            },
+            {
+              "name": "isCloseOnClickOverlay",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "点击遮罩是否收起",
+              "default": "true"
+            },
+            {
+              "name": "isCloseOnSelect",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "选中后是否自动收起",
+              "default": "true"
+            },
+            {
+              "name": "bgColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "导航条背景色",
+              "default": "'var(--see-bg-color-secondary, #fff)'"
+            },
+            {
+              "name": "activeColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "展开按钮/选中强调色",
+              "default": "'var(--see-primary, #3c9cff)'"
+            },
+            {
+              "name": "color",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "文字颜色",
+              "default": "'var(--see-main-color, #303133)'"
+            },
+            {
+              "name": "zIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "层级",
+              "default": "1100"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（整组）",
+              "default": "'悬浮导航'"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "list"
+            },
+            {
+              "name": "item"
+            },
+            {
+              "name": "btn"
+            }
+          ]
+        },
+        {
           "name": "see-floating-bubble",
           "description": "可拖拽浮动气泡：支持轴向限制、松手吸边、受控 offset，适合客服入口、活动入口等页面级悬浮交互。与 Fab 相比更偏自由拖拽与受控位置。",
           "doc-url": "https://www.seeuui.cn/components/floating-bubble/",
