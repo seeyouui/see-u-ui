@@ -1,6 +1,6 @@
 <template>
   <see-config>
-    <view class="container">
+    <view class="page">
       <text class="title">{{ t('contactEdit.demo.basic') }}</text>
       <view class="content">
         <see-contact-edit v-model="basic" @on-save="onSave" @on-validate-error="onError" />
@@ -8,7 +8,7 @@
       </view>
       <text class="title">{{ t('contactEdit.demo.withDelete') }}</text>
       <view class="content">
-        <see-contact-edit v-model="withDelete" is-show-delete @on-save="onSave" @on-delete="onDelete" />
+        <see-contact-edit v-model="withDelete" is-show-delete @on-save="onSave" @on-delete="onDelete" @on-validate-error="onError" />
       </view>
     </view>
   </see-config>
@@ -16,8 +16,8 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
-import type { ContactEditInfo } from '../../uni_modules/see-u-ui/components/see-contact-edit/type'
+import { useI18n, useNavbarI18n, toast } from '@/uni_modules/see-u-ui'
+import type { ContactEditInfo } from '@/uni_modules/see-u-ui/components/see-contact-edit/type'
 
 const { t } = useI18n()
 useNavbarI18n('navbar.seeContactEdit')
@@ -28,35 +28,41 @@ const lastSaved = ref('')
 
 const onSave = (val: ContactEditInfo) => {
   lastSaved.value = JSON.stringify(val)
+  toast.success(t('contactEdit.demo.toastSaved'))
 }
 const onDelete = () => {
   withDelete.value = { name: '', tel: '' }
+  toast.show({ message: t('contactEdit.demo.toastDeleted') })
 }
 const onError = (msg: string) => {
-  console.log(msg)
+  toast.show({ message: t('contactEdit.demo.toastError') + msg })
 }
 </script>
 
 <style lang="scss" scoped>
-.container {
-  width: 100vw;
-  overflow: hidden;
-  padding: 12px;
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: var(--see-bg-color);
   box-sizing: border-box;
-  .title {
-    font-size: 18px;
-    color: #999;
-  }
-  .content {
-    margin-top: 12px;
-    margin-bottom: 24px;
-  }
-  .result {
-    display: block;
-    margin-top: 12px;
-    font-size: 13px;
-    color: #999;
-    word-break: break-all;
-  }
+}
+.title {
+  display: block;
+  margin: 12rpx 0 16rpx;
+  font-size: 28rpx;
+  color: var(--see-tips-color);
+}
+.content {
+  margin-bottom: 32rpx;
+  overflow: hidden;
+  border-radius: 16rpx;
+  background: var(--see-bg-color-secondary, #fff);
+}
+.result {
+  display: block;
+  padding: 16rpx 24rpx 24rpx;
+  font-size: 24rpx;
+  color: var(--see-tips-color);
+  word-break: break-all;
 }
 </style>
