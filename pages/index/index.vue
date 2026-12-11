@@ -131,6 +131,7 @@ const list = [
       { en: 'SwipeAction', zh: '滑动单元格', url: '/pages/seeSwipeAction/index' },
       { en: 'PullRefresh', zh: '下拉刷新', url: '/pages/seePullRefresh/index' },
       { en: 'FloatingPanel', zh: '浮动面板', url: '/pages/seeFloatingPanel/index' },
+      { en: 'FloatingBubble', zh: '浮动气泡', url: '/pages/seeFloatingBubble/index' },
       { en: 'ImagePreview', zh: '图片预览', url: '/pages/seeImagePreview/index' },
       { en: 'Copy', zh: '复制功能', url: '/pages/seeCopy/index' }
     ]

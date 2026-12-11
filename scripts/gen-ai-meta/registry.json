@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-11T18:25:12.683Z",
-  "total": 113,
-  "withMeta": 113,
+  "generatedAt": "2026-12-11T18:33:58.075Z",
+  "total": 114,
+  "withMeta": 114,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -3804,6 +3804,136 @@
         {
           "title": "左下角",
           "code": "<see-fab position=\"left-bottom\" icon=\"☎\" type=\"info\" />"
+        }
+      ],
+      "related": []
+    },
+    {
+      "name": "SeeFloatingBubble",
+      "tag": "see-floating-bubble",
+      "title": "浮动气泡",
+      "titleEn": "FloatingBubble",
+      "category": "反馈组件",
+      "description": "可拖拽浮动气泡：支持轴向限制、松手吸边、受控 offset，适合客服入口、活动入口等页面级悬浮交互。与 Fab 相比更偏自由拖拽与受控位置。",
+      "docUrl": "/components/floating-bubble/",
+      "props": [
+        {
+          "name": "offset",
+          "required": false,
+          "type": "FloatingBubbleOffset",
+          "description": "气泡偏移（可用 v-model:offset 双向绑定）"
+        },
+        {
+          "name": "axis",
+          "required": false,
+          "type": "'both' | 'x' | 'y' | 'lock'",
+          "description": "拖拽轴向；lock 表示不可拖拽",
+          "default": "'both'"
+        },
+        {
+          "name": "magnetic",
+          "required": false,
+          "type": "FloatingBubbleMagnetic | boolean",
+          "description": "松手后吸边轴向；空字符串不吸边；true 等价于 'x'",
+          "default": "'x'"
+        },
+        {
+          "name": "gap",
+          "required": false,
+          "type": "number | FloatingBubbleGap",
+          "description": "与屏幕边缘的最小间距（px）；可分别设置 x/y",
+          "default": "24"
+        },
+        {
+          "name": "icon",
+          "required": false,
+          "type": "string",
+          "description": "图标（Unicode / emoji / 文字）；有默认插槽时可不传",
+          "default": "'💬'"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "number",
+          "description": "气泡直径（rpx）",
+          "default": "96"
+        },
+        {
+          "name": "zIndex",
+          "required": false,
+          "type": "number",
+          "description": "层级",
+          "default": "999"
+        },
+        {
+          "name": "bgColor",
+          "required": false,
+          "type": "string",
+          "description": "背景色",
+          "default": "'var(--see-primary, #3c9cff)'"
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": "string",
+          "description": "前景色（图标/文字）",
+          "default": "'var(--see-dark-text, #fff)'"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用（不可点击、不可拖拽）",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        },
+        {
+          "name": "right",
+          "required": false,
+          "type": "number",
+          "description": "初始距右（px）；未传 offset 时生效",
+          "default": "24"
+        },
+        {
+          "name": "bottom",
+          "required": false,
+          "type": "number",
+          "description": "初始距底（px）；未传 offset 时生效",
+          "default": "24"
+        },
+        {
+          "name": "left",
+          "required": false,
+          "type": "number",
+          "description": "初始距左（px）；与 right 互斥，优先 left"
+        },
+        {
+          "name": "top",
+          "required": false,
+          "type": "number",
+          "description": "初始距顶（px）；与 bottom 互斥，优先 top"
+        }
+      ],
+      "emits": [],
+      "slots": ["default"],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-floating-bubble icon=\"💬\" @on-click=\"onOpen\" />"
+        },
+        {
+          "title": "仅纵向拖拽并吸顶/底",
+          "code": "<see-floating-bubble axis=\"y\" magnetic=\"y\" icon=\"☎\" />"
+        },
+        {
+          "title": "受控偏移",
+          "code": "<see-floating-bubble v-model:offset=\"offset\" @on-offset-change=\"onChange\" />"
         }
       ],
       "related": []
