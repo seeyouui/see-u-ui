@@ -49,6 +49,7 @@ import color from './color'
 import link from './link'
 import icon from './icon'
 import image from './image'
+import indicator from './indicator'
 import barcode from './barcode'
 import badge from './badge'
 import tag from './tag'
@@ -188,6 +189,7 @@ const zhCN = {
   ...link['zh-CN'],
   ...icon['zh-CN'],
   ...image['zh-CN'],
+  ...indicator['zh-CN'],
   ...barcode['zh-CN'],
   ...badge['zh-CN'],
   ...tag['zh-CN'],

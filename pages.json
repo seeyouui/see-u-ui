@@ -85,6 +85,14 @@
       }
     },
     {
+      "path": "pages/seeIndicator/index",
+      "style": {
+        "navigationBarTitleText": "Indicator 指示器",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeQrcode/index",
       "style": {
         "navigationBarTitleText": "Qrcode 二维码",

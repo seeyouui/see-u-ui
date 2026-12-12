@@ -7161,6 +7161,105 @@
           "slots": []
         },
         {
+          "name": "see-indicator",
+          "description": "独立页码/轮播指示器：dots/line/number 三种形态，支持横向/纵向与点击切换，可搭配自定义轮播或分页内容使用。",
+          "doc-url": "https://www.seeuui.cn/components/indicator/",
+          "attributes": [
+            {
+              "name": "count",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "指示点总数",
+              "default": "0"
+            },
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "当前激活下标（从 0 开始，v-model）",
+              "default": "0"
+            },
+            {
+              "name": "type",
+              "value": {
+                "kind": "expression",
+                "type": "'dots' | 'line' | 'number'"
+              },
+              "description": "样式：圆点 / 短线 / 数字",
+              "default": "'dots'"
+            },
+            {
+              "name": "direction",
+              "value": {
+                "kind": "expression",
+                "type": "'horizontal' | 'vertical'"
+              },
+              "description": "排列方向",
+              "default": "'horizontal'"
+            },
+            {
+              "name": "isClickable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否可点击切换",
+              "default": "false"
+            },
+            {
+              "name": "activeColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "激活色",
+              "default": "'var(--see-primary)'"
+            },
+            {
+              "name": "inactiveColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "未激活色",
+              "default": "'var(--see-border-color)'"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "点/线尺寸",
+              "default": "'16rpx'"
+            },
+            {
+              "name": "gap",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "间距",
+              "default": "'12rpx'"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-input",
           "description": "文本输入框，支持 text/number/password 等类型、清除按钮、字数统计、前后缀图标、密码切换及格式化，可接入表单校验",
           "doc-url": "https://www.seeuui.cn/components/input/",

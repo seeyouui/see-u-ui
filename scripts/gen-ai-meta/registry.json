@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-12T01:53:29.903Z",
-  "total": 145,
-  "withMeta": 145,
+  "generatedAt": "2026-12-12T02:18:21.518Z",
+  "total": 146,
+  "withMeta": 146,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -6544,6 +6544,100 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeIndicator",
+      "tag": "see-indicator",
+      "title": "指示器",
+      "titleEn": "Indicator",
+      "category": "数据组件",
+      "description": "独立页码/轮播指示器：dots/line/number 三种形态，支持横向/纵向与点击切换，可搭配自定义轮播或分页内容使用。",
+      "docUrl": "/components/indicator/",
+      "props": [
+        {
+          "name": "count",
+          "required": false,
+          "type": "number",
+          "description": "指示点总数",
+          "default": "0"
+        },
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "number",
+          "description": "当前激活下标（从 0 开始，v-model）",
+          "default": "0"
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "'dots' | 'line' | 'number'",
+          "description": "样式：圆点 / 短线 / 数字",
+          "default": "'dots'"
+        },
+        {
+          "name": "direction",
+          "required": false,
+          "type": "'horizontal' | 'vertical'",
+          "description": "排列方向",
+          "default": "'horizontal'"
+        },
+        {
+          "name": "isClickable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否可点击切换",
+          "default": "false"
+        },
+        {
+          "name": "activeColor",
+          "required": false,
+          "type": "string",
+          "description": "激活色",
+          "default": "'var(--see-primary)'"
+        },
+        {
+          "name": "inactiveColor",
+          "required": false,
+          "type": "string",
+          "description": "未激活色",
+          "default": "'var(--see-border-color)'"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "string",
+          "description": "点/线尺寸",
+          "default": "'16rpx'"
+        },
+        {
+          "name": "gap",
+          "required": false,
+          "type": "string",
+          "description": "间距",
+          "default": "'12rpx'"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础圆点",
+          "code": "<see-indicator :count=\"5\" v-model=\"current\" />"
+        },
+        {
+          "title": "可点击短线",
+          "code": "<see-indicator :count=\"4\" v-model=\"current\" type=\"line\" is-clickable />"
+        }
+      ],
+      "related": ["SeeSwiper", "SeePagination", "SeeTabs", "SeeSubsection"]
     },
     {
       "name": "SeeInput",
