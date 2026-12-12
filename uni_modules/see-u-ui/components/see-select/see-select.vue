@@ -431,14 +431,12 @@ const virtualOptionRows = computed(() => {
 
 const optionVirtualTrackStyle = computed(() => ({
   paddingTop: optionVirtual.translateOffset.value + 'px',
-  minHeight: optionVirtual.totalSize.value + 'px',
-  boxSizing: 'border-box'
+  minHeight: optionVirtual.totalSize.value + 'px'
 }))
 
 const optionVirtualItemStyle = computed(() => ({
   height: SELECT_OPTION_HEIGHT_PX + 'px',
-  minHeight: SELECT_OPTION_HEIGHT_PX + 'px',
-  boxSizing: 'border-box'
+  minHeight: SELECT_OPTION_HEIGHT_PX + 'px'
 }))
 
 function handleOptionListScroll(e: { detail?: { scrollTop?: number } }): void {

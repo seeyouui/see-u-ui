@@ -1,5 +1,7 @@
 ## 未发布
 
+- fix(select): drop boxSizing from virtual option styles so vue-tsc passes (P12b)
+
 - perf(select): virtualize flat option lists over 50 (perf P12)
 
 - perf(picker): window large column option nodes on open (perf P11)
