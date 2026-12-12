@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
 import SeeTree from '../../uni_modules/see-u-ui/components/see-tree/see-tree.vue'
 
 const mockTreeData = [
@@ -257,5 +258,35 @@ describe('SeeTree', () => {
     })
     // 100 个根节点
     expect(wrapper.findAll('.see-tree__node').length).toBe(100)
+  })
+
+  it('isVirtual 默认关闭时全量渲染展开节点', async () => {
+    const data = Array.from({ length: 5 }, (_, i) => ({
+      id: 'r' + i,
+      label: 'R' + i,
+      children: Array.from({ length: 10 }, (_, j) => ({ id: 'r' + i + '-' + j, label: 'C' + j }))
+    }))
+    const wrapper = mount(SeeTree, { props: { data } })
+    ;(wrapper.vm as any).expandAll()
+    await nextTick()
+    expect(wrapper.findAll('.see-tree__node').length).toBe(55)
+    expect(wrapper.find('.see-tree__virtual-track').exists()).toBe(false)
+  })
+
+  it('isVirtual 开启时窗口化节点', async () => {
+    const data = Array.from({ length: 8 }, (_, i) => ({
+      id: 'r' + i,
+      label: 'R' + i,
+      children: Array.from({ length: 20 }, (_, j) => ({ id: 'r' + i + '-' + j, label: 'C' + j }))
+    }))
+    const wrapper = mount(SeeTree, {
+      props: { data, isVirtual: true, virtualHeight: 400, nodeHeight: 44 }
+    })
+    ;(wrapper.vm as any).expandAll()
+    await nextTick()
+    const nodes = wrapper.findAll('.see-tree__node').length
+    expect(nodes).toBeGreaterThan(0)
+    expect(nodes).toBeLessThan(40)
+    expect(wrapper.find('.see-tree__virtual-track').exists()).toBe(true)
   })
 })

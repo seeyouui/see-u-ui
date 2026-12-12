@@ -4676,9 +4676,9 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 | isExpandAll | `boolean` | 否 | - | 是否默认展开所有节点 |
 | isFilterable | `boolean` | 否 | - | 是否可搜索 |
 | isLazy | `boolean` | 否 | - | 是否启用懒加载 |
-| isVirtual | `boolean` | 否 | - | 是否启用虚拟滚动 |
-| virtualHeight | `number` | 否 | - | 虚拟滚动可视区域高度 |
-| nodeHeight | `number` | 否 | - | 节点高度（虚拟滚动用） |
+| isVirtual | `boolean` | 否 | - | 是否启用虚拟滚动（默认 false；开启后仅渲染可视窗口内的可见节点） |
+| virtualHeight | `number` | 否 | - | 虚拟滚动可视区域高度（px，仅 isVirtual 时生效） |
+| nodeHeight | `number` | 否 | - | 节点高度 px（虚拟滚动行高；仅 isVirtual 时用于窗口计算） |
 | indent | `number` | 否 | - | 缩进量（px） |
 | emptyText | `string` | 否 | - | 空数据提示文字 |
 | searchPlaceholder | `string` | 否 | - | 搜索框占位文字 |

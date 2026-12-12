@@ -5,23 +5,17 @@
       <input class="see-tree__search-input" type="text" :placeholder="displaySearchPlaceholder" :value="searchQuery" @input="handleSearch" />
     </view>
 
-    <!-- 树形列表 -->
-    <scroll-view v-if="flatNodes.length > 0" class="see-tree__scroll" scroll-y :style="scrollStyle">
+    <!-- 默认：全量扁平节点 + v-show 过滤（保持现有行为） -->
+    <scroll-view v-if="!isVirtual && flatNodes.length > 0" class="see-tree__scroll" scroll-y :style="scrollStyle">
       <view
         v-for="flatNode in flatNodes"
         v-show="flatNode.visible"
         :key="getNodeKey(flatNode.node)"
         class="see-tree__node"
-        :class="{
-          'see-tree__node--expanded': flatNode.expanded,
-          'see-tree__node--leaf': flatNode.isLeaf,
-          'see-tree__node--disabled': flatNode.node.isDisabled,
-          'see-tree__node--selected': selectedKey === getNodeKey(flatNode.node)
-        }"
+        :class="nodeClass(flatNode)"
         :style="getNodeStyle(flatNode)"
         @tap="handleNodeClick(flatNode)"
       >
-        <!-- 展开/折叠图标 -->
         <view
           class="see-tree__expand-icon"
           :class="{ 'see-tree__expand-icon--expanded': flatNode.expanded }"
@@ -32,8 +26,6 @@
           </text>
           <text v-else-if="!flatNode.isLeaf" class="see-tree__expand-icon-text">▸</text>
         </view>
-
-        <!-- 复选框 -->
         <view
           v-if="isCheckable"
           class="see-tree__checkbox"
@@ -46,14 +38,58 @@
           <text v-if="flatNode.checked" class="see-tree__checkbox-icon">✓</text>
           <text v-else-if="flatNode.indeterminate" class="see-tree__checkbox-icon">-</text>
         </view>
-
-        <!-- 节点内容 -->
         <view class="see-tree__content">
           <text class="see-tree__label">{{ getNodeLabel(flatNode.node) }}</text>
         </view>
-
-        <!-- 加载状态 -->
         <text v-if="flatNode.loading" class="see-tree__loading">...</text>
+      </view>
+    </scroll-view>
+
+    <!-- 可选虚拟窗口：仅渲染可视区附近的可见节点 -->
+    <scroll-view
+      v-else-if="isVirtual && visibleFlatNodes.length > 0"
+      class="see-tree__scroll"
+      scroll-y
+      :style="scrollStyle"
+      :scroll-top="virtualScrollTop"
+      @scroll="handleVirtualScroll"
+    >
+      <view class="see-tree__virtual-track" :style="virtualTrackStyle">
+        <view
+          v-for="row in virtualRows"
+          :key="getNodeKey(row.flatNode.node)"
+          class="see-tree__node"
+          :class="nodeClass(row.flatNode)"
+          :style="getVirtualNodeStyle(row.flatNode)"
+          @tap="handleNodeClick(row.flatNode)"
+        >
+          <view
+            class="see-tree__expand-icon"
+            :class="{ 'see-tree__expand-icon--expanded': row.flatNode.expanded }"
+            @tap.stop="handleToggleExpand(row.flatNode)"
+          >
+            <text v-if="row.flatNode.hasChildren" class="see-tree__expand-icon-text">
+              {{ row.flatNode.expanded ? '▾' : '▸' }}
+            </text>
+            <text v-else-if="!row.flatNode.isLeaf" class="see-tree__expand-icon-text">▸</text>
+          </view>
+          <view
+            v-if="isCheckable"
+            class="see-tree__checkbox"
+            :class="{
+              'see-tree__checkbox--checked': row.flatNode.checked,
+              'see-tree__checkbox--indeterminate': row.flatNode.indeterminate
+            }"
+            @tap.stop="handleToggleCheck(row.flatNode)"
+          >
+            <text v-if="row.flatNode.checked" class="see-tree__checkbox-icon">✓</text>
+            <text v-else-if="row.flatNode.indeterminate" class="see-tree__checkbox-icon">-</text>
+          </view>
+          <view class="see-tree__content">
+            <text class="see-tree__label">{{ getNodeLabel(row.flatNode.node) }}</text>
+          </view>
+          <text v-if="row.flatNode.loading" class="see-tree__loading">...</text>
+        </view>
       </view>
     </scroll-view>
 
@@ -65,9 +101,11 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, nextTick } from 'vue'
 import { useI18n } from '../../locale'
 import { useTree } from '../../utils/hooks/useTree'
+import type { FlatNode } from '../../utils/hooks/useTree'
+import { useVirtualWindow } from '../../utils/hooks/useVirtualWindow'
 import type { TreeNode, SeeTreeProps, SeeTreeEmits, SeeTreeExpose } from './type'
 
 defineOptions({ name: 'SeeTree' })
@@ -104,11 +142,11 @@ const displayEmptyText = computed(() => props.emptyText || t('noData'))
 const displaySearchPlaceholder = computed(() => props.searchPlaceholder || t('search'))
 
 /** ---------- state ---------- */
-// 用浅拷贝包装一份内部数据，避免 useTree 的写入操作污染父组件传入的 props.data
 const dataRef = ref<TreeNode[]>(props.data ? [...props.data] : [])
 const searchQuery = ref('')
+const virtualScrollOffset = ref(0)
+const virtualScrollTop = ref(0)
 
-// 仅在 props.data 引用变化时同步（非 deep），避免大数据下的循环更新
 watch(
   () => props.data,
   (val) => {
@@ -143,10 +181,8 @@ const {
 })
 
 /** ---------- v-model 接线 ---------- */
-// 标记内部变更引发的 emit，避免 emit → 父级回写 modelValue → watch 再次写入的回环
 let syncingFromModel = false
 
-/** 用 modelValue 初始化内部选中状态（按 selectMode 区分语义） */
 const applyModelValue = (val: (string | number)[]) => {
   const list = Array.isArray(val) ? val : []
   if (props.isCheckable || props.selectMode !== 'single') {
@@ -156,7 +192,6 @@ const applyModelValue = (val: (string | number)[]) => {
   }
 }
 
-/** 将当前内部选中状态回写给父级 */
 const emitModelValue = () => {
   syncingFromModel = true
   if (props.isCheckable || props.selectMode !== 'single') {
@@ -164,13 +199,11 @@ const emitModelValue = () => {
   } else {
     emit('update:modelValue', selectedKey.value != null ? [selectedKey.value] : [])
   }
-  // 同一 tick 内父级回写后 watch 才触发，用微任务解除标记
   Promise.resolve().then(() => {
     syncingFromModel = false
   })
 }
 
-// immediate: true 使首屏即根据 modelValue 初始化选中状态
 watch(
   () => props.modelValue,
   (val) => {
@@ -180,13 +213,45 @@ watch(
   { immediate: true, deep: false }
 )
 
-/** ---------- computed ---------- */
+/** ---------- virtual window (opt-in) ---------- */
+const visibleFlatNodes = computed(() => flatNodes.value.filter((n) => n.visible))
+
+const treeVirtual = useVirtualWindow({
+  total: computed(() => (props.isVirtual ? visibleFlatNodes.value.length : 0)),
+  itemSize: computed(() => props.nodeHeight),
+  viewportSize: computed(() => props.virtualHeight),
+  buffer: 6,
+  scrollOffset: virtualScrollOffset
+})
+
+const virtualRows = computed(() => {
+  if (!props.isVirtual) return [] as Array<{ flatNode: FlatNode; index: number }>
+  const list = visibleFlatNodes.value
+  const rows: Array<{ flatNode: FlatNode; index: number }> = []
+  for (let i = treeVirtual.startIndex.value; i < treeVirtual.endIndex.value; i++) {
+    const flatNode = list[i]
+    if (flatNode) rows.push({ flatNode, index: i })
+  }
+  return rows
+})
+
+const virtualTrackStyle = computed(() => ({
+  paddingTop: treeVirtual.translateOffset.value + 'px',
+  minHeight: treeVirtual.totalSize.value + 'px'
+}))
+
 const scrollStyle = computed(() => {
   if (props.isVirtual) {
     return { height: `${props.virtualHeight}px` }
   }
   return {}
 })
+
+const handleVirtualScroll = (e: { detail?: { scrollTop?: number } }) => {
+  if (!props.isVirtual) return
+  const top = e?.detail?.scrollTop
+  if (typeof top === 'number') virtualScrollOffset.value = top
+}
 
 /** ---------- methods ---------- */
 const getNodeKey = (node: TreeNode): string | number => {
@@ -197,13 +262,28 @@ const getNodeLabel = (node: TreeNode): string => {
   return (node as any)[props.labelField] || ''
 }
 
-const getNodeStyle = (flatNode: any) => {
+const nodeClass = (flatNode: FlatNode) => ({
+  'see-tree__node--expanded': flatNode.expanded,
+  'see-tree__node--leaf': flatNode.isLeaf,
+  'see-tree__node--disabled': flatNode.node.isDisabled,
+  'see-tree__node--selected': selectedKey.value === getNodeKey(flatNode.node)
+})
+
+const getNodeStyle = (flatNode: FlatNode) => {
   return {
     paddingLeft: `${flatNode.level * props.indent + 16}px`
   }
 }
 
-const handleNodeClick = (flatNode: any) => {
+const getVirtualNodeStyle = (flatNode: FlatNode) => {
+  return {
+    paddingLeft: `${flatNode.level * props.indent + 16}px`,
+    height: `${props.nodeHeight}px`,
+    minHeight: `${props.nodeHeight}px`
+  }
+}
+
+const handleNodeClick = (flatNode: FlatNode) => {
   if (flatNode.node.isDisabled) return
 
   emit('onNodeClick', flatNode.node)
@@ -219,13 +299,13 @@ const handleNodeClick = (flatNode: any) => {
   }
 }
 
-const handleToggleExpand = (flatNode: any) => {
+const handleToggleExpand = (flatNode: FlatNode) => {
   if (flatNode.node.isDisabled) return
   toggleExpand(getNodeKey(flatNode.node))
   emit('onNodeExpand', flatNode.node, !flatNode.expanded)
 }
 
-const handleToggleCheck = (flatNode: any) => {
+const handleToggleCheck = (flatNode: FlatNode) => {
   if (flatNode.node.isDisabled) return
   toggleCheck(getNodeKey(flatNode.node))
   emit('onCheckChange', Array.from(checkedKeys.value), flatNode.node)
@@ -243,8 +323,20 @@ const handleSearch = (e: any) => {
   )
 }
 
-const scrollToNode = (_key: string | number) => {
-  // 实现滚动到指定节点
+const scrollToNode = (key: string | number) => {
+  if (!props.isVirtual) {
+    // 非虚拟路径：保留原 stub（无 scroll-into-view id）
+    return
+  }
+  const list = visibleFlatNodes.value
+  const index = list.findIndex((n) => getNodeKey(n.node) === key)
+  if (index < 0) return
+  const offset = index * props.nodeHeight
+  virtualScrollTop.value = offset === virtualScrollTop.value ? offset + 0.01 : offset
+  nextTick(() => {
+    virtualScrollTop.value = offset
+    virtualScrollOffset.value = offset
+  })
 }
 
 /** ---------- expose ---------- */
@@ -281,6 +373,10 @@ defineExpose<SeeTreeExpose>({
   }
 
   &__scroll {
+    width: 100%;
+  }
+
+  &__virtual-track {
     width: 100%;
   }
 

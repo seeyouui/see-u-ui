@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-12T04:54:23.756Z",
+  "generatedAt": "2026-12-12T05:05:41.814Z",
   "total": 146,
   "withMeta": 146,
   "components": [
@@ -14481,19 +14481,19 @@
           "name": "isVirtual",
           "required": false,
           "type": "boolean",
-          "description": "是否启用虚拟滚动"
+          "description": "是否启用虚拟滚动（默认 false；开启后仅渲染可视窗口内的可见节点）"
         },
         {
           "name": "virtualHeight",
           "required": false,
           "type": "number",
-          "description": "虚拟滚动可视区域高度"
+          "description": "虚拟滚动可视区域高度（px，仅 isVirtual 时生效）"
         },
         {
           "name": "nodeHeight",
           "required": false,
           "type": "number",
-          "description": "节点高度（虚拟滚动用）"
+          "description": "节点高度 px（虚拟滚动行高；仅 isVirtual 时用于窗口计算）"
         },
         {
           "name": "indent",
