@@ -85,7 +85,8 @@ pnpm perf:bench
 | P7    | https://github.com/seeyouui/see-u-ui/pull/140 **MERGED**                   | Drop unnecessary deep watchers (Calendar/Table pagination)     | 50 Calendar setProps ~75–85ms both ways (≈no jsdom delta) | **hygiene** (not counted as speedup)             |
 | P8    | https://github.com/seeyouui/see-u-ui/pull/141 **MERGED**                   | Strip `*.demo.*` keys from production locale (demo app opt-in) | locale/ 278.7KB/66.6KB gzip → 87.4KB/22.3KB gzip          | **~3.2x smaller** locale source (gzip ~3.0x)     |
 | P9    | https://github.com/seeyouui/see-u-ui/pull/143 **MERGED**                   | Move page-only locale keys into locale-demo                    | locale/ 87.4KB/22.3KB → 52.4KB/11.3KB gzip                | **~1.7x / ~2.0x** vs P8; **~5.3x / ~5.9x** vs P1 |
-| P10   | pending                                                                    | Drop empty locale modules from zh-CN/en aggregators            | locale/ 52.4KB/11.3KB → 41.5KB/9.6KB gzip                 | **~1.3x / ~1.2x** vs P9; **~6.7x / ~6.9x** vs P1 |
+| P10   | https://github.com/seeyouui/see-u-ui/pull/144 **MERGED**                   | Drop empty locale modules from zh-CN/en aggregators            | locale/ 52.4KB/11.3KB → 41.5KB/9.6KB gzip                 | **~1.3x / ~1.2x** vs P9; **~6.7x / ~6.9x** vs P1 |
+| P11   | pending                                                                    | Picker window large column option DOM                          | open 3x100 ~31.4ms → ~4.6ms; nodes 300 → 54               | **~6.8x** open render (jsdom)                    |
 
 ## P2 detail — Table auto-virtual with height (2026-12-12 ~10:35 Asia/Shanghai)
 
@@ -212,3 +213,15 @@ After P8/P9, 103 message modules are empty stubs. `zh-CN.ts` / `en.ts` no longer
 | locale/ gzip | 11.3 KB |  **9.6 KB** | **~6.9x** |
 
 Honest: bytes + fewer modules evaluated at i18n init; not mount-time 100x.
+
+## P11 detail — Picker large-column option window (2026-12-12 ~12:17 Asia/Shanghai)
+
+Change: when a column has more than 30 options, render only a window around the wheel center (`visibleItemCount + 12` half-width) with top/bottom spacers so total height and `translateY` snap math stay identical. Columns with ≤30 options still full-render.
+
+| Scenario                |   Before |                  After |
+| ----------------------- | -------: | ---------------------: |
+| Open 3×100              | ~31.4 ms |    **~4.6 ms (~6.8x)** |
+| DOM option nodes 3×100  |      300 |                 **54** |
+| Open 3×20 (≤ threshold) |    ~4 ms | ~4 ms (unchanged path) |
+
+Honest: large-column open-panel render win; not mount-time library 100x. Compat-preserving defaults.
