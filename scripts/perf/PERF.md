@@ -73,15 +73,16 @@ pnpm perf:bench
 
 ## Results log
 
-| Round | PR                                                                         | Change                                        | Before → After                                       | Speedup                                      |
-| ----- | -------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------- | -------------------------------------------- |
-| P1    | https://github.com/seeyouui/see-u-ui/pull/133 **MERGED**                   | Harness + baseline only                       | n/a                                                  | n/a (instrumentation)                        |
-| P2    | https://github.com/seeyouui/see-u-ui/pull/134 **MERGED**                   | Table auto-virtual when height + large data   | Table1000+height ~1249ms → ~7.2ms                    | **~173x** (jsdom)                            |
-| P3    | https://github.com/seeyouui/see-u-ui/pull/135 **MERGED** then **REVERTED** | no-height auto-virtual (forced 400px)         | measured ~113x but **layout-breaking**               | **not counted** toward 100x                  |
-| P3b   | https://github.com/seeyouui/see-u-ui/pull/136 **MERGED**                   | Restore height-gated auto-virtual (P2 compat) | n/a (compat fix)                                     | n/a                                          |
-| P4    | https://github.com/seeyouui/see-u-ui/pull/137 **MERGED**                   | PullRefresh rAF-coalesce touchmove updates    | 46 touchmoves onChange ~46 → <20                     | **~10–46x fewer** reactive updates (gesture) |
-| P5    | https://github.com/seeyouui/see-u-ui/pull/138 **MERGED**                   | Drag + SwipeAction rAF-coalesce touchmove     | Drag 30 moves onDrag ~30 → <15; swipe offset 1/frame | **~2–30x fewer** reactive updates (gesture)  |
-| P6    | pending                                                                    | Fab drag touchmove rAF coalesce               | 30 move position writes → 1/frame                    | **~10–30x fewer** reactive updates (gesture) |
+| Round | PR                                                                         | Change                                                     | Before → After                                            | Speedup                                      |
+| ----- | -------------------------------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------- |
+| P1    | https://github.com/seeyouui/see-u-ui/pull/133 **MERGED**                   | Harness + baseline only                                    | n/a                                                       | n/a (instrumentation)                        |
+| P2    | https://github.com/seeyouui/see-u-ui/pull/134 **MERGED**                   | Table auto-virtual when height + large data                | Table1000+height ~1249ms → ~7.2ms                         | **~173x** (jsdom)                            |
+| P3    | https://github.com/seeyouui/see-u-ui/pull/135 **MERGED** then **REVERTED** | no-height auto-virtual (forced 400px)                      | measured ~113x but **layout-breaking**                    | **not counted** toward 100x                  |
+| P3b   | https://github.com/seeyouui/see-u-ui/pull/136 **MERGED**                   | Restore height-gated auto-virtual (P2 compat)              | n/a (compat fix)                                          | n/a                                          |
+| P4    | https://github.com/seeyouui/see-u-ui/pull/137 **MERGED**                   | PullRefresh rAF-coalesce touchmove updates                 | 46 touchmoves onChange ~46 → <20                          | **~10–46x fewer** reactive updates (gesture) |
+| P5    | https://github.com/seeyouui/see-u-ui/pull/138 **MERGED**                   | Drag + SwipeAction rAF-coalesce touchmove                  | Drag 30 moves onDrag ~30 → <15; swipe offset 1/frame      | **~2–30x fewer** reactive updates (gesture)  |
+| P6    | https://github.com/seeyouui/see-u-ui/pull/139 **MERGED**                   | Fab drag touchmove rAF coalesce                            | 30 move position writes → 1/frame                         | **~10–30x fewer** reactive updates (gesture) |
+| P7    | pending                                                                    | Drop unnecessary deep watchers (Calendar/Table pagination) | 50 Calendar setProps ~75–85ms both ways (≈no jsdom delta) | **hygiene** (not counted as speedup)         |
 
 ## P2 detail — Table auto-virtual with height (2026-12-12 ~10:35 Asia/Shanghai)
 
@@ -155,3 +156,16 @@ Same pattern as P4/P5: buffer `dragLeft`/`dragTop` during move; flush once per f
 | Speedup       | **~10–30x fewer** updates per gesture |
 
 Honest: gesture churn, not mount-time 100x. Compat-preserving.
+
+## P7 detail — drop unnecessary deep watchers (2026-12-12 ~11:30 Asia/Shanghai)
+
+- Calendar `modelValue`: deep → identity string (Date timestamps / array join).
+- Table pagination: deep object watch → `[current, pageSize]` tuple.
+
+| Scenario                                                | Result                                      |
+| ------------------------------------------------------- | ------------------------------------------- |
+| Calendar 50× setProps (multi Date array) with deep:true | ~77ms                                       |
+| Same after identity watch                               | ~75–85ms (noise)                            |
+| Claimed speedup                                         | **none in jsdom** — not counted toward 100x |
+
+Why still ship: avoids pointless deep observation; same public behavior (148 related tests green).

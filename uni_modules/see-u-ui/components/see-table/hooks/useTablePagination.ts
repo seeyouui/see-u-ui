@@ -64,15 +64,20 @@ export function useTablePagination<T = unknown>(options: UseTablePaginationOptio
   })
 
   // 监听外部 pagination prop 变化，同步初始值到内部状态
+  // Track top-level pagination fields only (avoid deep watch on the config object).
   watch(
-    () => options.pagination.value,
-    (val) => {
-      if (val) {
-        if (val.current !== undefined) innerCurrent.value = val.current
-        if (val.pageSize !== undefined) innerPageSize.value = val.pageSize
-      }
+    () => {
+      const val = options.pagination.value
+      if (!val) return null
+      return [val.current, val.pageSize] as const
     },
-    { immediate: true, deep: true }
+    (tuple) => {
+      if (!tuple) return
+      const [current, pageSize] = tuple
+      if (current !== undefined) innerCurrent.value = current
+      if (pageSize !== undefined) innerPageSize.value = pageSize
+    },
+    { immediate: true }
   )
 
   // 内部状态驱动，不受外部 prop 的 current/pageSize 控制

@@ -559,4 +559,20 @@ describe('SeeCalendar', () => {
     await nextTick()
     expect(wrapper.find('.see-calendar__subtitle').text()).toBe('自定义副标题')
   })
+  it('modelValue sync without deep watch stays fast under repeated setProps', async () => {
+    const wrapper = mount(SeeCalendar, {
+      props: { mode: 'multiple', defaultDate: ANCHOR, monthsCount: 1, modelValue: [buildDate(2026, 6, 10)] as any }
+    })
+    const t0 = performance.now()
+    for (let i = 0; i < 50; i++) {
+      await wrapper.setProps({
+        modelValue: [buildDate(2026, 6, 10 + (i % 5)), buildDate(2026, 6, 12 + (i % 3))] as any
+      })
+    }
+    const ms = performance.now() - t0
+    // Lab bound: 50 syncs should stay well under 500ms in jsdom
+    expect(ms).toBeLessThan(500)
+    expect(wrapper.findAll('.see-calendar__day--selected').length).toBeGreaterThan(0)
+    wrapper.unmount()
+  })
 })
