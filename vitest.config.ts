@@ -22,7 +22,16 @@ export function createVitestConfig(platform = process.env.UNI_PLATFORM || 'H5') 
       setupFiles: ['./tests/setup.ts'],
       env: { UNI_PLATFORM: platform },
       include: isH5 ? ['**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'] : ['tests/mp/**/*.{test,spec}.ts'],
-      exclude: ['node_modules', 'dist', '.idea', '.git', '.cache', 'unpackage', 'scripts/perf/**', ...(isH5 ? ['tests/mp/**'] : [])]
+      exclude: [
+        'node_modules',
+        'dist',
+        '.idea',
+        '.git',
+        '.cache',
+        'unpackage',
+        ...(process.env.SEE_PERF === '1' ? [] : ['scripts/perf/**']),
+        ...(isH5 ? ['tests/mp/**'] : [])
+      ]
     },
     resolve: {
       alias: {

@@ -272,4 +272,35 @@ describe('SeeTable regressions', () => {
     expect(wrapper.find('.see-table').classes()).not.toContain('see-table--virtual')
     wrapper.unmount()
   })
+
+  it('auto-enables virtual for large data even without height (default 400px viewport)', async () => {
+    const data = Array.from({ length: 120 }, (_, i) => ({ id: i, name: 'n' + i, age: 20 }))
+    const columns = [
+      { key: 'id', title: 'ID', width: 80 },
+      { key: 'name', title: 'Name', width: 120 }
+    ]
+    const wrapper = mount(SeeTable, {
+      props: { data, columns, rowKey: 'id', rowHeight: 40 }
+    })
+    await nextTick()
+    expect(wrapper.find('.see-table').classes()).toContain('see-table--virtual')
+    const rows = wrapper.findAll('.see-table__row')
+    expect(rows.length).toBeGreaterThan(0)
+    expect(rows.length).toBeLessThan(120)
+    // default viewport height applied when height omitted
+    const wrap = wrapper.find('.see-table__wrapper')
+    expect(wrap.attributes('style') || '').toMatch(/height:\s*400px/)
+    wrapper.unmount()
+  })
+
+  it('stays non-virtual below virtualThreshold without height', async () => {
+    const data = Array.from({ length: 50 }, (_, i) => ({ id: i, name: 'n' + i, age: 20 }))
+    const columns = [{ key: 'id', title: 'ID', width: 80 }]
+    const wrapper = mount(SeeTable, {
+      props: { data, columns, rowKey: 'id' }
+    })
+    await nextTick()
+    expect(wrapper.find('.see-table').classes()).not.toContain('see-table--virtual')
+    wrapper.unmount()
+  })
 })

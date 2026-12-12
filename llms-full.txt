@@ -2913,7 +2913,7 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 | indent | `number` | 否 | - | 树形缩进量（Phase 4） |
 | defaultExpandAll | `boolean` | 否 | - | 是否默认展开所有（Phase 4） |
 | pagination | `false \| SeeTablePagination` | 否 | - | 分页配置（Phase 4） |
-| virtual | `boolean` | 否 | - | 是否开启虚拟行（Phase 5）。 - true：强制开启 - false：强制关闭 - 未传：当设置了 height/maxHeight 且数据量 >= virtualThreshold 且非 tree 时自动开启 |
+| virtual | `boolean` | 否 | - | 是否开启虚拟行（Phase 5）。 - true：强制开启 - false：强制关闭 - 未传：当数据量 >= virtualThreshold 且非 tree 时自动开启；未设 height/maxHeight 时使用默认 400px 滚动视口 |
 | virtualThreshold | `number` | 否 | 100 | 自动开启虚拟行的数据量阈值（仅 virtual 未显式传入时生效） |
 | virtualX | `boolean` | 否 | - | 是否开启虚拟列（Phase 5） |
 | rowHeight | `number` | 否 | - | 行高，虚拟滚动时必填（Phase 5） |
