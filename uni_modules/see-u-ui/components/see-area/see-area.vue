@@ -78,12 +78,15 @@ const syncFromProps = () => {
   innerValue.value = normalizeSelection(treeOptions.value, props.modelValue || [], props.columnsNum)
 }
 
+/** Codes/show/columns only — skip sync when option labels mutate. */
+const modelValueIdentity = () => (props.modelValue || []).map(String).join('|')
+
 watch(
-  () => [props.show, props.modelValue, treeOptions.value, props.columnsNum] as const,
+  () => [props.show, modelValueIdentity(), treeOptions.value, props.columnsNum] as const,
   () => {
     if (props.show) syncFromProps()
   },
-  { immediate: true, deep: true }
+  { immediate: true }
 )
 
 const columns = computed(() => buildColumns(treeOptions.value, innerValue.value, props.columnsNum))
