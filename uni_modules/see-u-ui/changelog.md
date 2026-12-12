@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(index-list): optional isVirtual window for large lists (perf P13)
+
 - fix(select): drop boxSizing from virtual option styles so vue-tsc passes (P12b)
 
 - perf(select): virtualize flat option lists over 50 (perf P12)

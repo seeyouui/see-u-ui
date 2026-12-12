@@ -12,8 +12,8 @@
       />
     </view>
 
-    <!-- 列表内容 -->
-    <scroll-view class="see-index-list__scroll" scroll-y :scroll-into-view="scrollIntoView" scroll-with-animation>
+    <!-- 默认：全量分组渲染（保持 sticky + scroll-into-view） -->
+    <scroll-view v-if="!isVirtual" class="see-index-list__scroll" scroll-y :scroll-into-view="scrollIntoView" scroll-with-animation>
       <view
         v-for="group in filteredGroups"
         :id="'group-' + group[0]"
@@ -22,12 +22,9 @@
         role="group"
         :aria-label="String(group[0])"
       >
-        <!-- 分组标题 -->
         <view class="see-index-list__header" :class="{ 'see-index-list__header--sticky': isStickyHeader }" :style="stickyHeaderStyle">
           <text class="see-index-list__header-text">{{ group[0] }}</text>
         </view>
-
-        <!-- 分组项 -->
         <view
           v-for="(item, itemIdx) in group[1]"
           :key="item.name + itemIdx"
@@ -39,14 +36,45 @@
           <text class="see-index-list__item-name">{{ item.name }}</text>
         </view>
       </view>
-
-      <!-- 空数据 -->
       <view v-if="filteredGroups.length === 0" class="see-index-list__empty" role="status" aria-live="polite">
         <text class="see-index-list__empty-text">{{ t('noData') }}</text>
       </view>
     </scroll-view>
 
-    <!-- 右侧索引导航条（相对组件定位，避免多实例/内嵌时 fixed 错位） -->
+    <!-- 可选虚拟窗口：默认关闭；吸顶改为浮动标题，索引导航改 scrollTop -->
+    <view v-else class="see-index-list__scroll-wrap">
+      <view
+        v-if="isStickyHeader && stickyVirtualIndex"
+        class="see-index-list__header see-index-list__header--sticky see-index-list__header--virtual-float"
+        :style="stickyHeaderStyle"
+      >
+        <text class="see-index-list__header-text">{{ stickyVirtualIndex }}</text>
+      </view>
+      <scroll-view class="see-index-list__scroll" scroll-y :scroll-top="virtualScrollTop" scroll-with-animation @scroll="handleVirtualScroll">
+        <view v-if="filteredGroups.length === 0" class="see-index-list__empty" role="status" aria-live="polite">
+          <text class="see-index-list__empty-text">{{ t('noData') }}</text>
+        </view>
+        <view v-else class="see-index-list__virtual-track" :style="virtualTrackStyle">
+          <template v-for="row in visibleVirtualRows" :key="row.key">
+            <view v-if="row.kind === 'header'" class="see-index-list__header" role="group" :aria-label="row.index" :style="row.heightStyle">
+              <text class="see-index-list__header-text">{{ row.index }}</text>
+            </view>
+            <view
+              v-else
+              class="see-index-list__item"
+              role="button"
+              :aria-label="row.item.name"
+              :style="row.heightStyle"
+              @tap="handleSelect(row.item)"
+            >
+              <text class="see-index-list__item-name">{{ row.item.name }}</text>
+            </view>
+          </template>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 右侧索引导航条 -->
     <view
       class="see-index-list__nav"
       role="navigation"
@@ -69,7 +97,6 @@
       </view>
     </view>
 
-    <!-- 索引气泡 -->
     <view v-if="showBubble" class="see-index-list__bubble" aria-live="assertive" aria-atomic="true">
       <text class="see-index-list__bubble-text">{{ currentIndex }}</text>
     </view>
@@ -104,6 +131,22 @@ const props = withDefaults(defineProps<SeeIndexListProps>(), {
 /** ---------- emits ---------- */
 const emit = defineEmits<SeeIndexListEmits>()
 
+/** 约等于 56rpx / 88rpx @375 宽，仅虚拟路径用 */
+const VIRTUAL_HEADER_PX = 28
+const VIRTUAL_ITEM_PX = 44
+const VIRTUAL_BUFFER = 6
+const VIRTUAL_VIEWPORT_FALLBACK = 600
+
+type FlatHeaderRow = { kind: 'header'; key: string; index: string; height: number }
+type FlatItemRow = {
+  kind: 'item'
+  key: string
+  index: string
+  item: IndexListItem
+  height: number
+}
+type FlatRow = FlatHeaderRow | FlatItemRow
+
 /** ---------- state ---------- */
 const searchQuery = ref('')
 const currentIndex = ref('')
@@ -112,11 +155,12 @@ const showBubble = ref(false)
 let bubbleTimer: ReturnType<typeof setTimeout> | null = null
 const instance = getCurrentInstance()
 
-// nav 容器与各 nav-item 的位置快照（用于跨端的 touchmove 落点计算）
+const virtualScrollOffset = ref(0)
+const virtualScrollTop = ref(0)
+
 let navTop = 0
 let navItemHeight = 0
 let navItemList: string[] = []
-// setTimeout 节流：避免高频 touchmove 直接刷新 setData；rAF 在小程序端不存在，故统一用定时器分帧
 let throttleTimer: ReturnType<typeof setTimeout> | null = null
 let pendingClientY = 0
 
@@ -132,7 +176,15 @@ const stickyHeaderStyle = computed(() => {
   return { top: `${top}px` }
 })
 
-// 数据分组
+const viewportPx = computed(() => {
+  if (typeof props.height === 'number') return props.height
+  if (typeof props.height === 'string' && props.height.endsWith('px')) {
+    const n = parseFloat(props.height)
+    return Number.isFinite(n) && n > 0 ? n : VIRTUAL_VIEWPORT_FALLBACK
+  }
+  return VIRTUAL_VIEWPORT_FALLBACK
+})
+
 const groupedData = computed(() => {
   const groups: Record<string, IndexListItem[]> = {}
 
@@ -149,7 +201,6 @@ const groupedData = computed(() => {
   })
 })
 
-// 过滤后的分组
 const filteredGroups = computed(() => {
   if (!searchQuery.value) return groupedData.value
 
@@ -159,10 +210,113 @@ const filteredGroups = computed(() => {
     .filter(([_, items]) => (items as IndexListItem[]).length > 0) as [string, IndexListItem[]][]
 })
 
-// 导航索引列表
 const navIndexList = computed(() => {
   if (props.indexList.length > 0) return props.indexList
   return groupedData.value.map(([key]) => key)
+})
+
+/** 扁平行 + 前缀偏移；仅 isVirtual 路径消费 */
+const flatVirtual = computed(() => {
+  const rows: FlatRow[] = []
+  const offsets: number[] = []
+  const groupOffset = new Map<string, number>()
+  let offset = 0
+
+  for (const [index, items] of filteredGroups.value) {
+    groupOffset.set(index, offset)
+    offsets.push(offset)
+    rows.push({ kind: 'header', key: `h-${index}`, index, height: VIRTUAL_HEADER_PX })
+    offset += VIRTUAL_HEADER_PX
+    items.forEach((item, itemIdx) => {
+      offsets.push(offset)
+      rows.push({
+        kind: 'item',
+        key: `i-${index}-${itemIdx}-${item.name}`,
+        index,
+        item,
+        height: VIRTUAL_ITEM_PX
+      })
+      offset += VIRTUAL_ITEM_PX
+    })
+  }
+
+  return { rows, offsets, groupOffset, totalSize: offset }
+})
+
+const virtualWindow = computed(() => {
+  if (!props.isVirtual) {
+    return { start: 0, end: 0, paddingTop: 0 }
+  }
+  const { rows, offsets, totalSize } = flatVirtual.value
+  const n = rows.length
+  if (n === 0) return { start: 0, end: 0, paddingTop: 0 }
+
+  const scroll = virtualScrollOffset.value
+  let start = 0
+  let lo = 0
+  let hi = n - 1
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1
+    if (offsets[mid]! <= scroll) {
+      start = mid
+      lo = mid + 1
+    } else {
+      hi = mid - 1
+    }
+  }
+  start = Math.max(0, start - VIRTUAL_BUFFER)
+
+  const viewEnd = scroll + viewportPx.value
+  let end = start
+  while (end < n && offsets[end]! < viewEnd) end++
+  end = Math.min(n, end + VIRTUAL_BUFFER)
+
+  return {
+    start,
+    end,
+    paddingTop: offsets[start] ?? 0,
+    totalSize
+  }
+})
+
+const visibleVirtualRows = computed(() => {
+  if (!props.isVirtual) return [] as Array<FlatRow & { heightStyle: { height: string; minHeight: string } }>
+  const { rows } = flatVirtual.value
+  const { start, end } = virtualWindow.value
+  const out: Array<FlatRow & { heightStyle: { height: string; minHeight: string } }> = []
+  for (let i = start; i < end; i++) {
+    const row = rows[i]!
+    out.push({
+      ...row,
+      heightStyle: { height: `${row.height}px`, minHeight: `${row.height}px` }
+    })
+  }
+  return out
+})
+
+const virtualTrackStyle = computed(() => ({
+  paddingTop: `${virtualWindow.value.paddingTop}px`,
+  minHeight: `${flatVirtual.value.totalSize}px`
+}))
+
+const stickyVirtualIndex = computed(() => {
+  if (!props.isVirtual || !props.isStickyHeader) return ''
+  const { rows, offsets } = flatVirtual.value
+  if (rows.length === 0) return ''
+  const scroll = virtualScrollOffset.value
+  let idx = 0
+  let lo = 0
+  let hi = rows.length - 1
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1
+    if (offsets[mid]! <= scroll) {
+      idx = mid
+      lo = mid + 1
+    } else {
+      hi = mid - 1
+    }
+  }
+  return rows[idx]?.index ?? ''
 })
 
 /** ---------- methods ---------- */
@@ -174,7 +328,25 @@ const handleSelect = (item: IndexListItem) => {
   emit('onSelect', item)
 }
 
-// 测量 nav 容器位置和 item 高度，缓存供 touchmove 计算落点
+const handleVirtualScroll = (e: { detail?: { scrollTop?: number } }) => {
+  const top = e?.detail?.scrollTop
+  if (typeof top === 'number') virtualScrollOffset.value = top
+}
+
+const jumpToIndex = (index: string) => {
+  if (props.isVirtual) {
+    const offset = flatVirtual.value.groupOffset.get(index) ?? 0
+    // 同值不触发 scroll-top 时，微扰一次强制跳转
+    virtualScrollTop.value = offset === virtualScrollTop.value ? offset + 0.01 : offset
+    nextTick(() => {
+      virtualScrollTop.value = offset
+      virtualScrollOffset.value = offset
+    })
+    return
+  }
+  scrollIntoView.value = `group-${index}`
+}
+
 const measureNav = () => {
   if (!instance) return
   nextTick(() => {
@@ -193,7 +365,6 @@ const measureNav = () => {
   })
 }
 
-// 从触摸事件中提取 clientY（与 boundingClientRect().top 同为视口坐标系，避免页面滚动后落点错位）
 const getTouchClientY = (e: any): number | null => {
   const touch = e.touches?.[0] || e.changedTouches?.[0]
   if (!touch) return null
@@ -201,14 +372,12 @@ const getTouchClientY = (e: any): number | null => {
 }
 
 const handleNavTouchStart = (e: any) => {
-  // touchstart 时再测量一次，避免页面滚动或屏幕旋转后位置失效
   measureNav()
   const clientY = getTouchClientY(e)
   if (clientY !== null) updateIndexByClientY(clientY)
 }
 
 const handleNavTouchMove = (e: any) => {
-  // setTimeout 节流：同步取出坐标（事件对象在小程序端可能被回收），节流期间只保留最新坐标，每帧刷新一次
   const clientY = getTouchClientY(e)
   if (clientY === null) return
   pendingClientY = clientY
@@ -232,7 +401,6 @@ const handleNavTouchEnd = () => {
 
 const updateIndexByClientY = (clientY: number) => {
   if (!navItemHeight || navItemList.length === 0) return
-  // clientY 与 navTop 同为视口坐标系，直接相减得到落在 nav 容器内的相对偏移
   const offsetY = clientY - navTop
   let i = Math.floor(offsetY / navItemHeight)
   if (i < 0) i = 0
@@ -240,7 +408,7 @@ const updateIndexByClientY = (clientY: number) => {
   const index = navItemList[i]
   if (index && index !== currentIndex.value) {
     currentIndex.value = index
-    scrollIntoView.value = `group-${index}`
+    jumpToIndex(index)
     showBubble.value = true
     emit('onIndexChange', index)
   }
@@ -257,7 +425,6 @@ watch(
   { immediate: true }
 )
 
-// 数据变化时重新测量
 watch(navIndexList, () => measureNav())
 
 onMounted(() => {
@@ -288,10 +455,23 @@ onMounted(() => {
     color: var(--see-main-color);
   }
 
+  &__scroll-wrap {
+    position: relative;
+    flex: 1;
+    height: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
   &__scroll {
     flex: 1;
     height: 0;
     min-height: 0;
+  }
+
+  &__virtual-track {
+    box-sizing: border-box;
   }
 
   &__group {
@@ -312,8 +492,15 @@ onMounted(() => {
       position: sticky;
       top: 0;
       z-index: 2;
-      /* 避免列表内容透过吸顶标题 */
       background: var(--see-index-list-header-bg, var(--see-border-four-color));
+    }
+
+    &--virtual-float {
+      position: absolute;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      pointer-events: none;
     }
   }
 
@@ -398,9 +585,9 @@ onMounted(() => {
   }
 
   &__bubble-text {
-    font-size: 48rpx;
-    color: var(--see-dark-text, #ffffff);
-    font-weight: bold;
+    font-size: 40rpx;
+    color: #fff;
+    font-weight: 600;
   }
 }
 </style>
