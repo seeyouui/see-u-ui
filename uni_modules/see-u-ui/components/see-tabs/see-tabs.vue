@@ -302,6 +302,10 @@ onMounted(() => {
   measureTabs()
 })
 
+onBeforeUnmount(() => {
+  cancelScrollRaf()
+})
+
 /** ---------- expose ---------- */
 defineExpose<SeeTabsExpose>({
   switchTo,
