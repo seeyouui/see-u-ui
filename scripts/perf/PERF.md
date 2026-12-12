@@ -243,3 +243,20 @@ Honest: large flat dropdown open win; not library-wide 100x.
 ## P12b detail — Select virtual style typecheck fix (2026-12-12 ~12:30 Asia/Shanghai)
 
 P12 (#146) merged while typecheck failed: `boxSizing: 'border-box'` inferred as `string`, not assignable to `CSSProperties.boxSizing`. Removed the unnecessary `boxSizing` fields from virtual track/item styles. Behavior/metrics of P12 unchanged.
+
+## Remaining opportunities (measured 2026-12-12 ~12:38 Asia/Shanghai)
+
+After P11/P12/P12b, these were probed; **no further PR** until a compat-preserving design shows a clear before/after:
+
+| Surface                     |                Measurement | Note                                                                                    |
+| --------------------------- | -------------------------: | --------------------------------------------------------------------------------------- |
+| IndexList 26×10             |  ~16.8 ms mount, 260 nodes | scales ~linearly                                                                        |
+| IndexList 26×50             | ~54.7 ms mount, 1300 nodes | needs flat virtual list + scrollTop nav (scroll-into-view/sticky make this non-trivial) |
+| DatetimePicker open (ymdhm) |    ~8.2 ms, 148 item nodes | low ROI vs Picker/Select; same wheel-window pattern possible later                      |
+| Cascader open (8³)          |                    ~3–5 ms | panel-scoped; not a hotspot                                                             |
+| Calendar monthsCount=12     |                     ~21 ms | lazy months would change default paint                                                  |
+| createI18n / install(app)   |                ≪1 ms jsdom | import graph cost is bundler-time; easycom already on-demand                            |
+| Table@1000 no height        |                   ~1300 ms | **compat**: full render required; use height+virtual / auto-virtual                     |
+| CSS rule dedupe across SFCs |                      small | extracting shared utilities = large churn / low gzip win                                |
+
+**Cannot claim library-wide 100x.** Counted mount win remains P2 (~173x Table with height). Counted open-render wins: P11 Picker ~6.8x, P12 Select ~9.5x. Locale payload ~6.9x gzip (P8–P10).
