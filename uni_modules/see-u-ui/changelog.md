@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(slider): coalesce drag touchmove updates via rAF (perf P17)
+
 - perf(floating-panel): coalesce drag touchmove height updates via rAF (perf P16)
 
 - perf(floating-bubble): coalesce drag touchmove updates via rAF (perf P15)
