@@ -39,6 +39,8 @@ import SeeDrawer from '../../uni_modules/see-u-ui/components/see-drawer/see-draw
 import SeeDescriptions from '../../uni_modules/see-u-ui/components/see-descriptions/see-descriptions.vue'
 import SeeAffix from '../../uni_modules/see-u-ui/components/see-affix/see-affix.vue'
 import SeeCheckList from '../../uni_modules/see-u-ui/components/see-check-list/see-check-list.vue'
+import SeeFooter from '../../uni_modules/see-u-ui/components/see-footer/see-footer.vue'
+import SeeTimeSelect from '../../uni_modules/see-u-ui/components/see-time-select/see-time-select.vue'
 import SeeCell from '../../uni_modules/see-u-ui/components/see-cell/see-cell.vue'
 import type { SeeTourExpose } from '../../uni_modules/see-u-ui/components/see-tour/type'
 import type { SeeSignatureExpose } from '../../uni_modules/see-u-ui/components/see-signature/type'
@@ -973,6 +975,77 @@ describe('MP-WEIXIN 跨端分支', () => {
       expect(wrapper.find('.see-cell-group--inset').exists()).toBe(true)
       expect(wrapper.text()).toContain('分组')
       expect(wrapper.text()).toContain('一')
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeeFooter', () => {
+    it('MP: renders copyright with contentinfo role', async () => {
+      const wrapper = mount(SeeFooter, { props: { copyright: '© 2026' } })
+      await nextTick()
+      expect(wrapper.find('.see-footer').exists()).toBe(true)
+      expect(wrapper.find('.see-footer').attributes('role')).toBe('contentinfo')
+      expect(wrapper.text()).toContain('© 2026')
+      wrapper.unmount()
+    })
+
+    it('MP: fixed + safe-area classes and link emit', async () => {
+      // @ts-expect-error uni mock
+      globalThis.uni = { navigateTo: vi.fn(), setClipboardData: vi.fn() }
+      const wrapper = mount(SeeFooter, {
+        props: {
+          isFixed: true,
+          isSafeArea: true,
+          links: [{ text: '文档', url: '/pages/index/index' }]
+        }
+      })
+      await nextTick()
+      expect(wrapper.find('.see-footer').classes()).toContain('see-footer--fixed')
+      expect(wrapper.find('.see-footer').classes()).toContain('see-footer--safe-area')
+      await wrapper.find('.see-footer__link').trigger('tap')
+      expect(wrapper.emitted('onClickLink')?.[0]?.[0]).toMatchObject({ text: '文档' })
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeeTimeSelect', () => {
+    const PopupStub = defineComponent({
+      name: 'SeePopup',
+      props: {
+        show: { type: Boolean, default: false },
+        position: { type: String, default: 'bottom' },
+        isRound: { type: Boolean, default: true },
+        isSafeArea: { type: Boolean, default: true }
+      },
+      emits: ['update:show', 'onOpen', 'onClose'],
+      setup(props, { slots }) {
+        return () => (props.show ? h('div', { class: 'stub-popup' }, slots.default ? slots.default() : []) : null)
+      }
+    })
+
+    it('MP: trigger combobox opens step options', async () => {
+      const wrapper = mount(SeeTimeSelect, {
+        props: { start: '09:00', end: '10:00', step: 30 },
+        global: { stubs: { SeePopup: PopupStub } }
+      })
+      await nextTick()
+      expect(wrapper.find('.see-time-select__trigger').attributes('role')).toBe('combobox')
+      await wrapper.find('.see-time-select__trigger').trigger('tap')
+      await nextTick()
+      const texts = wrapper.findAll('.see-time-select__option-text').map((n) => n.text())
+      expect(texts).toEqual(['09:00', '09:30', '10:00'])
+      wrapper.unmount()
+    })
+
+    it('MP: select emits update:modelValue', async () => {
+      const wrapper = mount(SeeTimeSelect, {
+        props: { start: '09:00', end: '09:30', step: 30, modelValue: '' },
+        global: { stubs: { SeePopup: PopupStub } }
+      })
+      await wrapper.find('.see-time-select__trigger').trigger('tap')
+      await nextTick()
+      await wrapper.findAll('.see-time-select__option')[0].trigger('tap')
+      expect(wrapper.emitted('update:modelValue')?.[0]?.[0]).toBe('09:00')
       wrapper.unmount()
     })
   })

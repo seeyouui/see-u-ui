@@ -1,5 +1,7 @@
 ## 未发布
 
+- test(mp): Footer / TimeSelect MP suites; drop unused nextTick in Footer unit test (round 128)
+
 - feat(time-select): 新增 SeeTimeSelect 时间段选择（step/minTime/maxTime/popup） round 127
 
 - feat(footer): 新增 SeeFooter 页脚（links/copyright/extra/fixed/safe-area） round 126
