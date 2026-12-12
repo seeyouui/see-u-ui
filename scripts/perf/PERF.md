@@ -73,12 +73,13 @@ pnpm perf:bench
 
 ## Results log
 
-| Round | PR                                                                         | Change                                        | Before → After                         | Speedup                     |
-| ----- | -------------------------------------------------------------------------- | --------------------------------------------- | -------------------------------------- | --------------------------- |
-| P1    | https://github.com/seeyouui/see-u-ui/pull/133 **MERGED**                   | Harness + baseline only                       | n/a                                    | n/a (instrumentation)       |
-| P2    | https://github.com/seeyouui/see-u-ui/pull/134 **MERGED**                   | Table auto-virtual when height + large data   | Table1000+height ~1249ms → ~7.2ms      | **~173x** (jsdom)           |
-| P3    | https://github.com/seeyouui/see-u-ui/pull/135 **MERGED** then **REVERTED** | no-height auto-virtual (forced 400px)         | measured ~113x but **layout-breaking** | **not counted** toward 100x |
-| P3b   | pending                                                                    | Restore height-gated auto-virtual (P2 compat) | n/a (compat fix)                       | n/a                         |
+| Round | PR                                                                         | Change                                        | Before → After                         | Speedup                                      |
+| ----- | -------------------------------------------------------------------------- | --------------------------------------------- | -------------------------------------- | -------------------------------------------- |
+| P1    | https://github.com/seeyouui/see-u-ui/pull/133 **MERGED**                   | Harness + baseline only                       | n/a                                    | n/a (instrumentation)                        |
+| P2    | https://github.com/seeyouui/see-u-ui/pull/134 **MERGED**                   | Table auto-virtual when height + large data   | Table1000+height ~1249ms → ~7.2ms      | **~173x** (jsdom)                            |
+| P3    | https://github.com/seeyouui/see-u-ui/pull/135 **MERGED** then **REVERTED** | no-height auto-virtual (forced 400px)         | measured ~113x but **layout-breaking** | **not counted** toward 100x                  |
+| P3b   | https://github.com/seeyouui/see-u-ui/pull/136 **MERGED**                   | Restore height-gated auto-virtual (P2 compat) | n/a (compat fix)                       | n/a                                          |
+| P4    | pending                                                                    | PullRefresh rAF-coalesce touchmove updates    | 46 touchmoves onChange ~46 → <20       | **~10–46x fewer** reactive updates (gesture) |
 
 ## P2 detail — Table auto-virtual with height (2026-12-12 ~10:35 Asia/Shanghai)
 
@@ -108,6 +109,22 @@ Measured in that short-lived state (jsdom):
 
 **Decision:** not a valid backward-compatible speedup. **Do not count toward the 100x target.** Restored P2 rule: omit-`virtual` auto-enables only when `height`/`maxHeight` is set. Explicit `virtual: true` without height still uses the pre-existing 400px default.
 
-## P3b — compat restore (in progress)
+## P3b — compat restore MERGED (2026-12-12 ~10:58 Asia/Shanghai)
 
-Restore `return hasScrollContainer.value` for omit-`virtual`. Regression: >=100 rows, no height => not virtual, all rows, no forced 400px.
+Restored `return hasScrollContainer.value` for omit-`virtual`. Regression: >=100 rows, no height => not virtual, all rows, no forced 400px. Docs + changelog corrected.
+
+## P4 detail — PullRefresh touchmove rAF coalesce (2026-12-12 ~11:05 Asia/Shanghai)
+
+Change: buffer distance/status during touchmove; flush once per animation frame. touchend flushes sync. Default pull UX unchanged; `onChange` fires at most ~once per frame while dragging.
+
+| Scenario                            |                            onChange emissions |
+| ----------------------------------- | --------------------------------------------: |
+| Before: 46 touchmoves (damping=1)   |                            ~46 (one per move) |
+| After: same 46 touchmoves + 1 frame |       **< 20** (test bound; typically ~1–few) |
+| Speedup (update churn)              | **~10–46x fewer** reactive writes per gesture |
+
+Honest caveats:
+
+- Not a mount-time 100x; this is scroll/touch responsiveness (setData/re-render churn).
+- Sticky/Affix/IndexList already had rAF/timer throttling — left unchanged.
+- Layout/default rendering unchanged (compat-preserving).

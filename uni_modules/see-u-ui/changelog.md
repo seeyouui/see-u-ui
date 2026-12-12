@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(pull-refresh): coalesce touchmove distance updates via rAF (perf P4)
+
 - fix(table): restore height-gated auto-virtual (compat; revert no-height auto from P3)
 
 - perf(table): auto-enable row virtualization for large data when height/maxHeight set (perf P2)

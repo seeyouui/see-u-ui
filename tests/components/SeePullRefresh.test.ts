@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { nextTick } from 'vue'
+import { raf } from '../../uni_modules/see-u-ui/utils/shared/raf'
 import SeePullRefresh from '../../uni_modules/see-u-ui/components/see-pull-refresh/see-pull-refresh.vue'
 
 const mountPR = (props: Record<string, unknown> = {}, slots: Record<string, string> = {}) =>
@@ -16,6 +17,13 @@ const mountPR = (props: Record<string, unknown> = {}, slots: Record<string, stri
       }
     }
   })
+
+const flushFrame = async () => {
+  await new Promise<void>((resolve) => {
+    raf(() => resolve())
+  })
+  await nextTick()
+}
 
 const touch = async (wrapper: ReturnType<typeof mountPR>, type: 'touchstart' | 'touchmove' | 'touchend', clientY: number) => {
   if (type === 'touchend') {
@@ -44,10 +52,12 @@ describe('SeePullRefresh', () => {
     const wrapper = mountPR({ pullDistance: 50, damping: 1, scrollTop: 0 })
     await touch(wrapper, 'touchstart', 0)
     await touch(wrapper, 'touchmove', 40)
+    await flushFrame()
     expect(wrapper.text()).toContain('下拉即可刷新')
     expect(wrapper.emitted('onChange')).toBeTruthy()
 
     await touch(wrapper, 'touchmove', 80)
+    await flushFrame()
     expect(wrapper.text()).toContain('释放即可刷新')
   })
 
@@ -55,6 +65,7 @@ describe('SeePullRefresh', () => {
     const wrapper = mountPR({ pullDistance: 50, damping: 1, scrollTop: 0 })
     await touch(wrapper, 'touchstart', 0)
     await touch(wrapper, 'touchmove', 120)
+    await flushFrame()
     await touch(wrapper, 'touchend', 120)
     expect(wrapper.emitted('onRefresh')).toBeTruthy()
     expect(wrapper.emitted('onUpdate:refreshing')?.[0]).toEqual([true])
@@ -119,10 +130,27 @@ describe('SeePullRefresh', () => {
     )
     await touch(wrapper, 'touchstart', 0)
     await touch(wrapper, 'touchmove', 30)
+    await flushFrame()
     expect(wrapper.find('.custom-pulling').exists()).toBe(true)
     await touch(wrapper, 'touchmove', 100)
+    await flushFrame()
     expect(wrapper.text()).toContain('松手吧')
     await touch(wrapper, 'touchend', 100)
     expect(wrapper.text()).toContain('刷刷刷')
+  })
+  it('coalesces rapid touchmove onChange to roughly one update per frame', async () => {
+    const wrapper = mountPR({ pullDistance: 50, damping: 1, scrollTop: 0 })
+    await touch(wrapper, 'touchstart', 0)
+    for (let y = 10; y <= 100; y += 2) {
+      await touch(wrapper, 'touchmove', y)
+    }
+    const beforeFlush = wrapper.emitted('onChange')?.length ?? 0
+    await flushFrame()
+    const afterFlush = wrapper.emitted('onChange')?.length ?? 0
+    // 46 moves coalesced via rAF — expect far fewer onChange than move count
+    expect(afterFlush).toBeLessThan(20)
+    expect(afterFlush).toBeGreaterThanOrEqual(beforeFlush)
+    expect(afterFlush).toBeGreaterThan(0)
+    wrapper.unmount()
   })
 })
