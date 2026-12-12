@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
 import SeeFooter from '../../uni_modules/see-u-ui/components/see-footer/see-footer.vue'
 
 describe('SeeFooter', () => {
