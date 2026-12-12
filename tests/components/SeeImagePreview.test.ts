@@ -148,6 +148,7 @@ describe('SeeImagePreview', () => {
         { clientX: 200, clientY: 0 }
       ])
     )
+    vi.advanceTimersByTime(32)
     await nextTick()
     expect(zoom.getAttribute('style') || '').toMatch(/scale\(2/)
   })

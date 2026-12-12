@@ -125,6 +125,7 @@
  * @event {Function} onScale 缩放变化
  */
 import { computed, ref, watch, type Ref } from 'vue'
+import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import { useLockScroll } from '../../utils/hooks/useLockScroll'
 import type { SeeImagePreviewProps, SeeImagePreviewEmits } from './type'
 
@@ -323,6 +324,43 @@ const distanceBetween = (a: TouchLike, b: TouchLike) => {
   return Math.sqrt(dx * dx + dy * dy)
 }
 
+/** Coalesce preview pinch/pan writes to one frame. Snapshot values; touch lists may be recycled. */
+let moveRaf: RafHandle = 0
+let pendingKind: 'pinch' | 'pan' | null = null
+let pendingScale = 1
+let pendingX = 0
+let pendingY = 0
+
+const cancelMoveRaf = () => {
+  if (moveRaf) {
+    cancelRaf(moveRaf)
+    moveRaf = 0
+  }
+}
+
+const flushPendingMove = () => {
+  moveRaf = 0
+  const kind = pendingKind
+  pendingKind = null
+  if (kind === 'pinch') {
+    scale.value = pendingScale
+    if (pendingScale <= 1.01) {
+      translateX.value = 0
+      translateY.value = 0
+    }
+  } else if (kind === 'pan') {
+    translateX.value = pendingX
+    translateY.value = pendingY
+  }
+}
+
+const scheduleMoveFlush = () => {
+  if (moveRaf) return
+  moveRaf = raf(() => {
+    flushPendingMove()
+  })
+}
+
 const onTouchStart = (e: TouchEvent) => {
   if (!props.isZoomable) return
   const touches = listTouches(e.touches)
@@ -349,21 +387,23 @@ const onTouchMove = (e: TouchEvent) => {
   if (touches.length >= 2 && isPinching.value) {
     const dist = distanceBetween(touches[0], touches[1]) || 1
     const next = clampScale((dist / pinchStartDistance) * pinchStartScale)
-    scale.value = next
-    if (next <= 1.01) {
-      translateX.value = 0
-      translateY.value = 0
-    }
+    pendingKind = 'pinch'
+    pendingScale = next
+    scheduleMoveFlush()
     return
   }
   if (touches.length === 1 && scale.value > 1.01) {
     const p = getTouchPoint(touches[0])
-    translateX.value = panOriginX + (p.x - panStartX)
-    translateY.value = panOriginY + (p.y - panStartY)
+    pendingKind = 'pan'
+    pendingX = panOriginX + (p.x - panStartX)
+    pendingY = panOriginY + (p.y - panStartY)
+    scheduleMoveFlush()
   }
 }
 
 const onTouchEnd = (e: TouchEvent) => {
+  cancelMoveRaf()
+  flushPendingMove()
   if (!props.isZoomable) {
     if (props.isCloseOnClickImage) close()
     return
