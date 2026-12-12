@@ -89,4 +89,27 @@ describe('SeePicker', () => {
     })
     expect(wrapper.classes()).toContain('see-picker--large')
   })
+
+  it('windows large columns to fewer option nodes (compat for small columns)', async () => {
+    const makeCol = (n: number) => Array.from({ length: n }, (_, i) => ({ value: 'v' + i, text: 't' + i }))
+    const large = mount(SeePicker, {
+      props: { columns: [makeCol(100), makeCol(100), makeCol(100)], modelValue: ['v0', 'v0', 'v0'] }
+    })
+    await large.find('.see-picker__trigger').trigger('click')
+    await nextTick()
+    const largeNodes = large.findAll('.see-picker__option').length
+    large.unmount()
+
+    const small = mount(SeePicker, {
+      props: { columns: [makeCol(20), makeCol(20), makeCol(20)], modelValue: ['v0', 'v0', 'v0'] }
+    })
+    await small.find('.see-picker__trigger').trigger('click')
+    await nextTick()
+    const smallNodes = small.findAll('.see-picker__option').length
+    small.unmount()
+
+    expect(smallNodes).toBe(60)
+    expect(largeNodes).toBeLessThan(200)
+    expect(largeNodes).toBeGreaterThan(30)
+  })
 })

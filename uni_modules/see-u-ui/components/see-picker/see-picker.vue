@@ -40,20 +40,31 @@
               @touchend="(e) => handleTouchEnd(e, colIndex)"
             >
               <view class="see-picker__wheel-inner" :style="getWheelStyle(colIndex)">
+                <!-- 大列虚拟窗口：上下占位保持总高度，transform 吸附逻辑不变 -->
                 <view
-                  v-for="(option, optIndex) in column"
-                  :key="optIndex"
+                  v-if="columnWindows[colIndex]?.padTop"
+                  class="see-picker__option-spacer"
+                  :style="{ height: columnWindows[colIndex].padTop + 'rpx' }"
+                ></view>
+                <view
+                  v-for="entry in columnWindows[colIndex]?.entries || []"
+                  :key="entry.optIndex"
                   class="see-picker__option"
                   :class="{
-                    'see-picker__option--disabled': option.disabled,
-                    'see-picker__option--selected': isOptionSelected(colIndex, optIndex)
+                    'see-picker__option--disabled': entry.option.disabled,
+                    'see-picker__option--selected': isOptionSelected(colIndex, entry.optIndex)
                   }"
                   :style="optionStyle"
                 >
                   <text class="see-picker__option-text">
-                    {{ option[props.labelKey] }}
+                    {{ entry.option[props.labelKey] }}
                   </text>
                 </view>
+                <view
+                  v-if="columnWindows[colIndex]?.padBottom"
+                  class="see-picker__option-spacer"
+                  :style="{ height: columnWindows[colIndex].padBottom + 'rpx' }"
+                ></view>
               </view>
             </view>
 
@@ -193,6 +204,10 @@ const field = useField({
 
 /** ---------- 常量 ---------- */
 const ITEM_HEIGHT = 88 // 每个选项的高度 rpx
+/** 超过该长度时按窗口渲染选项节点（小列保持全量，兼容默认行为） */
+const COLUMN_VIRTUAL_THRESHOLD = 30
+/** 窗口半宽：visibleItemCount + 额外缓冲，滑动时仍覆盖可见区 */
+const COLUMN_WINDOW_EXTRA = 12
 const POPUP_OPEN_DELAY = 30 // 弹出层打开延迟 ms
 const POPUP_CLOSE_DURATION = 300 // 弹出层关闭过渡时长 ms（需与 CSS transition 保持一致）
 const ELASTICITY_FACTOR = 0.3 // 边界弹性阻尼系数
@@ -255,6 +270,44 @@ const displayColumns = computed<PickerColumn[]>(() => {
     return [props.columns as PickerColumn]
   }
   return props.columns as PickerColumn[]
+})
+
+type ColumnWindowEntry = { option: PickerOption; optIndex: number }
+type ColumnWindow = { entries: ColumnWindowEntry[]; padTop: number; padBottom: number }
+
+/**
+ * 每列可见选项窗口（大列虚拟化）。
+ * 依赖 wheelStates.offset：滑动时窗口跟随中心索引，吸附/确认逻辑仍用完整 columns。
+ */
+const columnWindows = computed<ColumnWindow[]>(() => {
+  const centerOffset = ((props.visibleItemCount - 1) / 2) * ITEM_HEIGHT
+  const half = props.visibleItemCount + COLUMN_WINDOW_EXTRA
+  return displayColumns.value.map((column, colIndex) => {
+    if (!column.length) {
+      return { entries: [], padTop: 0, padBottom: 0 }
+    }
+    if (column.length <= COLUMN_VIRTUAL_THRESHOLD) {
+      return {
+        entries: column.map((option, optIndex) => ({ option, optIndex })),
+        padTop: 0,
+        padBottom: 0
+      }
+    }
+    const state = wheelStates[colIndex]
+    const centerIdx = state ? Math.round((centerOffset - state.offset) / ITEM_HEIGHT) : (selectedIndices.value[colIndex] ?? 0)
+    const clampedCenter = Math.max(0, Math.min(column.length - 1, centerIdx))
+    const start = Math.max(0, clampedCenter - half)
+    const end = Math.min(column.length, clampedCenter + half + 1)
+    const entries: ColumnWindowEntry[] = []
+    for (let i = start; i < end; i++) {
+      entries.push({ option: column[i], optIndex: i })
+    }
+    return {
+      entries,
+      padTop: start * ITEM_HEIGHT,
+      padBottom: (column.length - end) * ITEM_HEIGHT
+    }
+  })
 })
 
 /** 显示文本 */

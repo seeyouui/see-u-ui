@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(picker): window large column option nodes on open (perf P11)
+
 - perf(locale): drop empty message modules from zh-CN/en aggregators (perf P10)
 
 - perf(locale): move page-only message keys into locale-demo (perf P9)
