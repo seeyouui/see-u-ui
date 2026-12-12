@@ -1,10 +1,18 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
+import { raf } from '../../uni_modules/see-u-ui/utils/shared/raf'
 import SeeFloatingPanel from '../../uni_modules/see-u-ui/components/see-floating-panel/see-floating-panel.vue'
 import type { SeeFloatingPanelExpose } from '../../uni_modules/see-u-ui/components/see-floating-panel/type'
 
 describe('SeeFloatingPanel', () => {
+  const flushFrame = async () => {
+    await new Promise<void>((resolve) => {
+      raf(() => resolve())
+    })
+    await nextTick()
+  }
+
   beforeEach(() => {
     vi.stubGlobal('uni', {
       getSystemInfoSync: () => ({ windowHeight: 800, screenHeight: 800 })
@@ -98,5 +106,24 @@ describe('SeeFloatingPanel', () => {
     expect(header.attributes('role')).toBe('slider')
     expect(header.attributes('aria-label')).toBe('拖动手柄')
     expect(header.attributes('aria-valuenow')).toBe('100')
+  })
+  it('coalesces rapid header touchmove update:height to roughly one update per frame', async () => {
+    const wrapper = mount(SeeFloatingPanel, {
+      props: { anchors: [100, 400], height: 100 }
+    })
+    await nextTick()
+    const header = wrapper.find('.see-floating-panel__header')
+    await header.trigger('touchstart', { touches: [{ clientY: 500 }] })
+    for (let i = 1; i <= 30; i++) {
+      await header.trigger('touchmove', { touches: [{ clientY: 500 - i * 4 }] })
+    }
+    const before = wrapper.emitted('update:height')?.length ?? 0
+    await flushFrame()
+    const after = wrapper.emitted('update:height')?.length ?? 0
+    expect(after).toBeLessThan(15)
+    expect(after).toBeGreaterThan(0)
+    expect(after).toBeGreaterThanOrEqual(before)
+    await header.trigger('touchend', { changedTouches: [{ clientY: 380 }] })
+    wrapper.unmount()
   })
 })

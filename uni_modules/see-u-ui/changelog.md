@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(floating-panel): coalesce drag touchmove height updates via rAF (perf P16)
+
 - perf(floating-bubble): coalesce drag touchmove updates via rAF (perf P15)
 
 - perf(tree): implement optional isVirtual window for large expanded trees (perf P14)

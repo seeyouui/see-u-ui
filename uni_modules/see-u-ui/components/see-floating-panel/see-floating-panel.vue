@@ -55,6 +55,7 @@
  * @event {Function} onHeightChange 拖拽结束高度变化
  */
 import { computed, onMounted, ref, watch } from 'vue'
+import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import type { SeeFloatingPanelEmits, SeeFloatingPanelProps } from './type'
 
 defineOptions({ name: 'SeeFloatingPanel' })
@@ -96,6 +97,9 @@ const currentHeight = ref(0)
 const dragging = ref(false)
 const startY = ref(0)
 const startHeight = ref(0)
+/** Coalesce panel height writes during drag to one frame. */
+let moveRaf: RafHandle = 0
+let pendingHeight: number | null = null
 const animating = ref(false)
 
 const clampToRange = (h: number) => {
@@ -144,6 +148,28 @@ const rootStyle = computed(() => {
   }
 })
 
+const cancelMoveRaf = () => {
+  if (moveRaf) {
+    cancelRaf(moveRaf)
+    moveRaf = 0
+  }
+}
+
+const flushPendingMove = () => {
+  moveRaf = 0
+  if (pendingHeight === null) return
+  const next = pendingHeight
+  pendingHeight = null
+  setHeight(next, false, false)
+}
+
+const scheduleMoveFlush = () => {
+  if (moveRaf) return
+  moveRaf = raf(() => {
+    flushPendingMove()
+  })
+}
+
 const beginDrag = (clientY: number) => {
   dragging.value = true
   animating.value = false
@@ -154,11 +180,14 @@ const beginDrag = (clientY: number) => {
 const moveDrag = (clientY: number) => {
   if (!dragging.value) return
   const delta = startY.value - clientY
-  setHeight(startHeight.value + delta, false, false)
+  pendingHeight = startHeight.value + delta
+  scheduleMoveFlush()
 }
 
 const endDrag = () => {
   if (!dragging.value) return
+  cancelMoveRaf()
+  flushPendingMove()
   dragging.value = false
   const snapped = nearestAnchor(currentHeight.value)
   setHeight(snapped, true, true)
