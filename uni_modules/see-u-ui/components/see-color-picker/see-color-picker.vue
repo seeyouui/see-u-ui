@@ -71,6 +71,7 @@
  * @tutorial https://www.seeuui.cn/components/color-picker/
  */
 import { computed, getCurrentInstance, ref, watch } from 'vue'
+import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import type { SeeColorPickerProps, SeeColorPickerEmits } from './type'
 import { clamp, hexFromHsv, hsvFromHex, type Hsv } from './color'
 
@@ -208,29 +209,75 @@ const updateAlpha = async (e: any) => {
   emitValue()
 }
 
+/** Coalesce color drag updates to one frame; snapshot coords (touch objects may be recycled). */
+let moveRaf: RafHandle = 0
+let pendingKind: 'panel' | 'hue' | 'alpha' | null = null
+let pendingX = 0
+let pendingY = 0
+let inflight: Promise<void> | null = null
+
+const cancelMoveRaf = () => {
+  if (moveRaf) {
+    cancelRaf(moveRaf)
+    moveRaf = 0
+  }
+}
+
+const flushPendingMove = async () => {
+  moveRaf = 0
+  const kind = pendingKind
+  pendingKind = null
+  if (!kind) {
+    if (inflight) await inflight
+    return
+  }
+  const point = { clientX: pendingX, clientY: pendingY }
+  const run = (async () => {
+    if (kind === 'panel') await updatePanel(point)
+    else if (kind === 'hue') await updateHue(point)
+    else await updateAlpha(point)
+  })()
+  inflight = run
+  await run
+  if (inflight === run) inflight = null
+}
+
+const scheduleMove = (kind: 'panel' | 'hue' | 'alpha', e: any) => {
+  const { x, y } = clientPoint(e)
+  pendingKind = kind
+  pendingX = x
+  pendingY = y
+  if (moveRaf) return
+  moveRaf = raf(() => {
+    flushPendingMove()
+  })
+}
+
 const onPanelStart = (e: any) => {
   dragging = 'panel'
   updatePanel(e)
 }
 const onPanelMove = (e: any) => {
-  if (dragging === 'panel') updatePanel(e)
+  if (dragging === 'panel') scheduleMove('panel', e)
 }
 const onHueStart = (e: any) => {
   dragging = 'hue'
   updateHue(e)
 }
 const onHueMove = (e: any) => {
-  if (dragging === 'hue') updateHue(e)
+  if (dragging === 'hue') scheduleMove('hue', e)
 }
 const onAlphaStart = (e: any) => {
   dragging = 'alpha'
   updateAlpha(e)
 }
 const onAlphaMove = (e: any) => {
-  if (dragging === 'alpha') updateAlpha(e)
+  if (dragging === 'alpha') scheduleMove('alpha', e)
 }
-const onTouchEnd = () => {
+const onTouchEnd = async () => {
   if (dragging) {
+    cancelMoveRaf()
+    await flushPendingMove()
     dragging = null
     emitValue(true)
   }
@@ -240,7 +287,7 @@ const bindMouse = (kind: 'panel' | 'hue' | 'alpha', move: (e: any) => void) => (
   if (props.isDisabled || typeof window === 'undefined') return
   dragging = kind
   move(e)
-  const onMove = (ev: MouseEvent) => move(ev)
+  const onMove = (ev: MouseEvent) => scheduleMove(kind, ev)
   const onUp = () => {
     window.removeEventListener('mousemove', onMove)
     window.removeEventListener('mouseup', onUp)

@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(color-picker): coalesce drag touchmove updates via rAF (perf P18)
+
 - perf(slider): coalesce drag touchmove updates via rAF (perf P17)
 
 - perf(floating-panel): coalesce drag touchmove height updates via rAF (perf P16)
