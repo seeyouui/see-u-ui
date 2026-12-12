@@ -698,6 +698,14 @@
       }
     },
     {
+      "path": "pages/seeTimeSelect/index",
+      "style": {
+        "navigationBarTitleText": "TimeSelect 时间选择",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeLoadMore/index",
       "style": {
         "navigationBarTitleText": "LoadMore 加载更多",

@@ -104,6 +104,7 @@ import { SeeCountTo } from './components/see-count-to/index'
 import { SeeStatistic } from './components/see-statistic/index'
 import { SeeList } from './components/see-list/index'
 import { SeeTimeline } from './components/see-timeline/index'
+import { SeeTimeSelect } from './components/see-time-select/index'
 import { SeeLoadMore } from './components/see-load-more/index'
 import { SeeVirtualList } from './components/see-virtual-list/index'
 import { SeeTable } from './components/see-table/index'
@@ -221,6 +222,7 @@ const components: Component[] = [
   SeeStatistic,
   SeeList,
   SeeTimeline,
+  SeeTimeSelect,
   SeeLoadMore,
   SeeVirtualList,
   SeeTable,

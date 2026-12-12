@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-12T01:44:13.827Z",
-  "total": 144,
-  "withMeta": 144,
+  "generatedAt": "2026-12-12T01:53:29.903Z",
+  "total": 145,
+  "withMeta": 145,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -13684,6 +13684,114 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeTimeSelect",
+      "tag": "see-time-select",
+      "title": "时间选择",
+      "titleEn": "TimeSelect",
+      "category": "表单组件",
+      "description": "按固定步长生成可选时间点（如 09:00 / 09:30），底部弹层点选；适合预约、排班与营业时段选择，区别于滚轮 DatetimePicker。",
+      "docUrl": "/components/time-select/",
+      "props": [
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "string",
+          "description": "当前选中时间（HH:mm），空字符串表示未选",
+          "default": "''"
+        },
+        {
+          "name": "start",
+          "required": false,
+          "type": "string",
+          "description": "起始时间（HH:mm）",
+          "default": "'09:00'"
+        },
+        {
+          "name": "end",
+          "required": false,
+          "type": "string",
+          "description": "结束时间（HH:mm）",
+          "default": "'18:00'"
+        },
+        {
+          "name": "step",
+          "required": false,
+          "type": "number",
+          "description": "步长（分钟）",
+          "default": "30"
+        },
+        {
+          "name": "minTime",
+          "required": false,
+          "type": "string",
+          "description": "可选的最小时间（HH:mm），早于此的选项禁用",
+          "default": "''"
+        },
+        {
+          "name": "maxTime",
+          "required": false,
+          "type": "string",
+          "description": "可选的最大时间（HH:mm），晚于此的选项禁用",
+          "default": "''"
+        },
+        {
+          "name": "placeholder",
+          "required": false,
+          "type": "string",
+          "description": "占位文案",
+          "default": "''"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "弹层标题",
+          "default": "''"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用",
+          "default": "false"
+        },
+        {
+          "name": "isClearable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否可清空",
+          "default": "false"
+        },
+        {
+          "name": "maxHeight",
+          "required": false,
+          "type": "string",
+          "description": "列表最大高度",
+          "default": "'50vh'"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-time-select v-model=\"time\" start=\"09:00\" end=\"18:00\" :step=\"30\" />"
+        },
+        {
+          "title": "限制可选范围",
+          "code": "<see-time-select v-model=\"time\" start=\"08:00\" end=\"22:00\" :step=\"15\" min-time=\"10:00\" max-time=\"20:00\" is-clearable />"
+        }
+      ],
+      "related": ["SeeDatetimePicker", "SeePicker", "SeeSelect", "SeeSubsection"]
     },
     {
       "name": "SeeTimeline",

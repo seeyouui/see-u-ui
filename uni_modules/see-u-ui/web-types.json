@@ -14979,6 +14979,123 @@
           "slots": []
         },
         {
+          "name": "see-time-select",
+          "description": "按固定步长生成可选时间点（如 09:00 / 09:30），底部弹层点选；适合预约、排班与营业时段选择，区别于滚轮 DatetimePicker。",
+          "doc-url": "https://www.seeuui.cn/components/time-select/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "当前选中时间（HH:mm），空字符串表示未选",
+              "default": "''"
+            },
+            {
+              "name": "start",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "起始时间（HH:mm）",
+              "default": "'09:00'"
+            },
+            {
+              "name": "end",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "结束时间（HH:mm）",
+              "default": "'18:00'"
+            },
+            {
+              "name": "step",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "步长（分钟）",
+              "default": "30"
+            },
+            {
+              "name": "minTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "可选的最小时间（HH:mm），早于此的选项禁用",
+              "default": "''"
+            },
+            {
+              "name": "maxTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "可选的最大时间（HH:mm），晚于此的选项禁用",
+              "default": "''"
+            },
+            {
+              "name": "placeholder",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "占位文案",
+              "default": "''"
+            },
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "弹层标题",
+              "default": "''"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用",
+              "default": "false"
+            },
+            {
+              "name": "isClearable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否可清空",
+              "default": "false"
+            },
+            {
+              "name": "maxHeight",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "列表最大高度",
+              "default": "'50vh'"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-timeline",
           "description": "垂直时间轴：展示事件节点、时间与内容，支持自定义节点色/图标、空心点与倒序，适合物流轨迹、审核记录与动态流。",
           "doc-url": "https://www.seeuui.cn/components/timeline/",

@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（144 个）
+## 组件清单（145 个）
 
 ### 基础组件
 - `<see-album>` — 图片宫格相册，支持单图/多图布局、最大展示数与 +N 角标，点击可联动 ImagePreview 全屏预览。  例：`<see-album :urls="urls" />`
@@ -69,6 +69,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-slider>` — 滑动选择器，拖动滑块选择数值，支持范围选择、垂直模式、步长刻度、值展示与自定义颜色  例：`<see-slider v-model="value" :min="0" :max="100" />`
 - `<see-switch>` — 开关选择器，在开/关两种对立状态间切换，支持自定义选中值、颜色、文字描述与 small/default/large 尺寸  例：`<see-switch v-model="value" />`
 - `<see-textarea>` — 多行文本域，支持字数统计、自动增高、指定行数、清除按钮及键盘确认类型，可接入表单校验  例：`<see-textarea v-model="value" placeholder="请输入内容" />`
+- `<see-time-select>` — 按固定步长生成可选时间点（如 09:00 / 09:30），底部弹层点选；适合预约、排班与营业时段选择，区别于滚轮 DatetimePicker。  例：`<see-time-select v-model="time" start="09:00" end="18:00" :step="30" />`
 - `<see-upload>` — 文件上传,v-model 绑定文件列表,支持图片/视频/文件类型、多选、数量与大小限制、预览、删除、压缩及自定义上传函数  例：`<see-upload v-model="fileList" accept="image" :max-count="9" @on-change="handleChange" />`
 
 ### 布局组件

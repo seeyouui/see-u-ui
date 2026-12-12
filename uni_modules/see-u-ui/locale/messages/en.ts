@@ -11,6 +11,7 @@ import upload from './upload'
 import imgCropper from './imgCropper'
 import result from './result'
 import timeline from './timeline'
+import timeSelect from './timeSelect'
 import qrcode from './qrcode'
 import safeArea from './safeArea'
 import colorPicker from './colorPicker'
@@ -230,6 +231,7 @@ const en = {
   ...imgCropper.en,
   ...result.en,
   ...timeline.en,
+  ...timeSelect.en,
   ...qrcode.en,
   ...safeArea.en,
   ...colorPicker.en,

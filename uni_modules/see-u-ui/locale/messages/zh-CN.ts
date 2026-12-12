@@ -11,6 +11,7 @@ import upload from './upload'
 import imgCropper from './imgCropper'
 import result from './result'
 import timeline from './timeline'
+import timeSelect from './timeSelect'
 import qrcode from './qrcode'
 import safeArea from './safeArea'
 import colorPicker from './colorPicker'
@@ -230,6 +231,7 @@ const zhCN = {
   ...imgCropper['zh-CN'],
   ...result['zh-CN'],
   ...timeline['zh-CN'],
+  ...timeSelect['zh-CN'],
   ...qrcode['zh-CN'],
   ...safeArea['zh-CN'],
   ...colorPicker['zh-CN'],
