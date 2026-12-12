@@ -42,6 +42,31 @@
       <see-pagination v-model="page6" :total="30" :page-size="10" />
     </view>
 
+    <!-- 7. 限制可见页码 -->
+    <view class="demo-section">
+      <text class="demo-section__title">{{ t('pagination.demo.maxPages') }}</text>
+      <see-pagination v-model="page7" :total="500" :page-size="10" :max-pages="5" />
+    </view>
+
+    <!-- 8. 禁用 -->
+    <view class="demo-section">
+      <text class="demo-section__title">{{ t('pagination.demo.disabled') }}</text>
+      <see-pagination v-model="page8" :total="100" :page-size="10" :is-disabled="true" />
+    </view>
+
+    <!-- 9. 每页条数 -->
+    <view class="demo-section">
+      <text class="demo-section__title">{{ t('pagination.demo.sizeChanger') }}</text>
+      <see-pagination
+        v-model="page9"
+        :total="200"
+        :page-size="pageSize"
+        :is-show-size-changer="true"
+        :page-size-options="[10, 20, 50]"
+        @on-change="onPageChange"
+      />
+    </view>
+
     <!-- 底部占位 -->
     <view style="height: 100rpx" />
   </view>
@@ -61,6 +86,15 @@ const page3 = ref(1)
 const page4 = ref(1)
 const page5 = ref(1)
 const page6 = ref(1)
+const page7 = ref(1)
+const page8 = ref(1)
+const page9 = ref(1)
+const pageSize = ref(10)
+
+const onPageChange = (page: number, size: number) => {
+  page9.value = page
+  pageSize.value = size
+}
 </script>
 
 <style lang="scss" scoped>
