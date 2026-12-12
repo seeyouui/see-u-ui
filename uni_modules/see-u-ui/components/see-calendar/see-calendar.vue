@@ -258,13 +258,25 @@ function normalizeModelToArray(v: CalendarValue): Date[] {
 /** ---------- 内部选择状态（数组形式） ---------- */
 const innerValue = ref<Date[]>(normalizeModelToArray(props.modelValue))
 
-watch(
-  () => props.modelValue,
-  (val) => {
-    innerValue.value = normalizeModelToArray(val)
-  },
-  { deep: true }
-)
+/** Sync from props without deep traversal of Date objects (compat: same normalize path). */
+const modelValueIdentity = () => {
+  const v = props.modelValue
+  if (v === null || v === undefined || v === '') return ''
+  if (Array.isArray(v)) {
+    return v
+      .map((item) => {
+        if (item instanceof Date) return String(item.getTime())
+        return String(item)
+      })
+      .join('|')
+  }
+  if (v instanceof Date) return String(v.getTime())
+  return String(v)
+}
+
+watch(modelValueIdentity, () => {
+  innerValue.value = normalizeModelToArray(props.modelValue)
+})
 
 /** ---------- 反标准化：根据 mode 返回对外形态 ---------- */
 const denormalizedValue = computed<Date | Date[]>(() => {

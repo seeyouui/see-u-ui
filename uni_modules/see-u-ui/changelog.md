@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(calendar/table): drop unnecessary deep watchers on modelValue/pagination (perf P7)
+
 - perf(fab): coalesce drag touchmove updates via rAF (perf P6)
 
 - perf(drag/swipe-action): coalesce touchmove updates via rAF (perf P5)
