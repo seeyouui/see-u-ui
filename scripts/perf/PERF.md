@@ -80,7 +80,8 @@ pnpm perf:bench
 | P3    | https://github.com/seeyouui/see-u-ui/pull/135 **MERGED** then **REVERTED** | no-height auto-virtual (forced 400px)         | measured ~113x but **layout-breaking**               | **not counted** toward 100x                  |
 | P3b   | https://github.com/seeyouui/see-u-ui/pull/136 **MERGED**                   | Restore height-gated auto-virtual (P2 compat) | n/a (compat fix)                                     | n/a                                          |
 | P4    | https://github.com/seeyouui/see-u-ui/pull/137 **MERGED**                   | PullRefresh rAF-coalesce touchmove updates    | 46 touchmoves onChange ~46 → <20                     | **~10–46x fewer** reactive updates (gesture) |
-| P5    | pending                                                                    | Drag + SwipeAction rAF-coalesce touchmove     | Drag 30 moves onDrag ~30 → <15; swipe offset 1/frame | **~2–30x fewer** reactive updates (gesture)  |
+| P5    | https://github.com/seeyouui/see-u-ui/pull/138 **MERGED**                   | Drag + SwipeAction rAF-coalesce touchmove     | Drag 30 moves onDrag ~30 → <15; swipe offset 1/frame | **~2–30x fewer** reactive updates (gesture)  |
+| P6    | pending                                                                    | Fab drag touchmove rAF coalesce               | 30 move position writes → 1/frame                    | **~10–30x fewer** reactive updates (gesture) |
 
 ## P2 detail — Table auto-virtual with height (2026-12-12 ~10:35 Asia/Shanghai)
 
@@ -142,3 +143,15 @@ Default drag/swipe UX unchanged (`moved` flag still set immediately on Drag).
 | SwipeAction                |      offset writes coalesced to 1/frame |
 
 Honest caveats: gesture update-churn win, not mount-time library 100x. Compat-preserving.
+
+## P6 detail — Fab drag touchmove rAF coalesce (2026-12-12 ~11:23 Asia/Shanghai)
+
+Same pattern as P4/P5: buffer `dragLeft`/`dragTop` during move; flush once per frame; touchend flushes sync.
+`moved` still set immediately so click suppression is unchanged.
+
+| Scenario      | Result                                |
+| ------------- | ------------------------------------- |
+| 30 touchmoves | position reactive writes **1/frame**  |
+| Speedup       | **~10–30x fewer** updates per gesture |
+
+Honest: gesture churn, not mount-time 100x. Compat-preserving.

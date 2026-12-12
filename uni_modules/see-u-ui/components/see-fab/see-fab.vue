@@ -49,6 +49,7 @@
  * @event {Function} onDragEnd 拖拽结束
  */
 import { computed, ref, watch } from 'vue'
+import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import type { SeeFabProps, SeeFabEmits, FabPosition, SeeFabDragOffset } from './type'
 
 defineOptions({ name: 'SeeFab' })
@@ -162,6 +163,10 @@ let startX = 0
 let startY = 0
 let originLeft = 0
 let originTop = 0
+/** Coalesce fab drag position writes to one frame. */
+let moveRaf: RafHandle = 0
+let pendingLeft: number | null = null
+let pendingTop: number | null = null
 
 const sizePx = computed(() => (SIZE_MAP[props.size] || SIZE_MAP.middle).px)
 
@@ -221,6 +226,29 @@ const handleClick = () => {
   emit('onClick')
 }
 
+const cancelMoveRaf = () => {
+  if (moveRaf) {
+    cancelRaf(moveRaf)
+    moveRaf = 0
+  }
+}
+
+const flushPendingMove = () => {
+  moveRaf = 0
+  if (pendingLeft === null || pendingTop === null) return
+  dragLeft.value = pendingLeft
+  dragTop.value = pendingTop
+  pendingLeft = null
+  pendingTop = null
+}
+
+const scheduleMoveFlush = () => {
+  if (moveRaf) return
+  moveRaf = raf(() => {
+    flushPendingMove()
+  })
+}
+
 const onTouchStart = (e: TouchEvent) => {
   if (!props.isDraggable || props.isDisabled) return
   const touches = listTouches(e.touches)
@@ -254,8 +282,9 @@ const onTouchMove = (e: TouchEvent) => {
   if (props.dragAxis === 'both' || props.dragAxis === 'x') nextLeft = originLeft + dx
   if (props.dragAxis === 'both' || props.dragAxis === 'y') nextTop = originTop + dy
 
-  dragLeft.value = Math.min(maxLeft, Math.max(0, nextLeft))
-  dragTop.value = Math.min(maxTop, Math.max(0, nextTop))
+  pendingLeft = Math.min(maxLeft, Math.max(0, nextLeft))
+  pendingTop = Math.min(maxTop, Math.max(0, nextTop))
+  scheduleMoveFlush()
 }
 
 const buildOffset = (left: number, top: number): SeeFabDragOffset => {
@@ -270,6 +299,8 @@ const buildOffset = (left: number, top: number): SeeFabDragOffset => {
 
 const onTouchEnd = () => {
   if (!dragging.value) return
+  cancelMoveRaf()
+  flushPendingMove()
   dragging.value = false
   if (!props.isDraggable) return
 
