@@ -111,7 +111,7 @@ export interface SeeTableProps<T = unknown> {
    * 是否开启虚拟行（Phase 5）。
    * - true：强制开启
    * - false：强制关闭
-   * - 未传：当数据量 >= virtualThreshold 且非 tree 时自动开启；未设 height/maxHeight 时使用默认 400px 滚动视口
+   * - 未传：当设置了 height/maxHeight 且数据量 >= virtualThreshold 且非 tree 时自动开启
    */
   virtual?: boolean
   /**

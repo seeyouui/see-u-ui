@@ -1,6 +1,10 @@
 ## 未发布
 
+- fix(table): restore height-gated auto-virtual (compat; revert no-height auto from P3)
+
 - perf(table): auto-enable row virtualization for large data when height/maxHeight set (perf P2)
+
+- note(table): P3 no-height auto-virtual was reverted for layout compatibility
 
 - chore(perf): add mount/size benchmark harness + baseline (perf P1)
 
