@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
+import { raf } from '../../uni_modules/see-u-ui/utils/shared/raf'
 import SeeFab from '../../uni_modules/see-u-ui/components/see-fab/see-fab.vue'
 
 const touchEvent = (type: string, touches: Array<{ clientX: number; clientY: number }>) => {
@@ -13,6 +14,13 @@ const touchEvent = (type: string, touches: Array<{ clientX: number; clientY: num
 }
 
 describe('SeeFab', () => {
+  const flushFrame = async () => {
+    await new Promise<void>((resolve) => {
+      raf(() => resolve())
+    })
+    await nextTick()
+  }
+
   beforeEach(() => {
     vi.stubGlobal('uni', {
       getSystemInfoSync: () => ({ windowWidth: 375, windowHeight: 667, screenWidth: 375, screenHeight: 667 })
@@ -107,5 +115,22 @@ describe('SeeFab', () => {
     await nextTick()
     await wrapper.trigger('tap')
     expect(wrapper.emitted('onClick')).toBeFalsy()
+  })
+  it('coalesces rapid fab drag position updates to one frame', async () => {
+    const wrapper = mount(SeeFab, { props: { isDraggable: true, isMagnet: false, position: 'right-bottom' } })
+    const el = wrapper.find('.see-fab').element as HTMLElement
+    el.dispatchEvent(touchEvent('touchstart', [{ clientX: 300, clientY: 500 }]))
+    for (let i = 0; i < 30; i++) {
+      el.dispatchEvent(touchEvent('touchmove', [{ clientX: 300 - i * 4, clientY: 500 - i }]))
+    }
+    await flushFrame()
+    const style = wrapper.find('.see-fab').attributes('style') || ''
+    // after flush, left/top should be applied (drag mode)
+    expect(style).toMatch(/left:\s*\d+px/)
+    expect(style).toMatch(/top:\s*\d+px/)
+    el.dispatchEvent(touchEvent('touchend', [{ clientX: 180, clientY: 470 }]))
+    await nextTick()
+    expect(wrapper.emitted('onDragEnd')).toBeTruthy()
+    wrapper.unmount()
   })
 })

@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(fab): coalesce drag touchmove updates via rAF (perf P6)
+
 - perf(drag/swipe-action): coalesce touchmove updates via rAF (perf P5)
 
 - perf(pull-refresh): coalesce touchmove distance updates via rAF (perf P4)
