@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(area): sync selection without deep watch on option labels (perf P25)
+
 - perf(barrage): append list by ref/length instead of deep watch (perf P24)
 
 - perf(tour): skip remasure on content-only steps edits (perf P23)
