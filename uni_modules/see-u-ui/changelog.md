@@ -1,5 +1,7 @@
 ## 未发布
 
+- test(mp): Popconfirm / Barcode MP suites (round 121)
+
 - feat(barcode): 新增 SeeBarcode Code128 条形码（SVG / 可读文字 / 静区） round 120
 
 - feat(popconfirm): 新增 SeePopconfirm 气泡确认框（Popover + 确认/取消 / beforeClose） round 119

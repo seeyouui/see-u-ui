@@ -33,6 +33,8 @@ import SeeTabs from '../../uni_modules/see-u-ui/components/see-tabs/see-tabs.vue
 import SeeTabPane from '../../uni_modules/see-u-ui/components/see-tab-pane/see-tab-pane.vue'
 import SeeNavbar from '../../uni_modules/see-u-ui/components/see-navbar/see-navbar.vue'
 import SeeCellGroup from '../../uni_modules/see-u-ui/components/see-cell-group/see-cell-group.vue'
+import SeePopconfirm from '../../uni_modules/see-u-ui/components/see-popconfirm/see-popconfirm.vue'
+import SeeBarcode from '../../uni_modules/see-u-ui/components/see-barcode/see-barcode.vue'
 import SeeCell from '../../uni_modules/see-u-ui/components/see-cell/see-cell.vue'
 import type { SeeTourExpose } from '../../uni_modules/see-u-ui/components/see-tour/type'
 import type { SeeSignatureExpose } from '../../uni_modules/see-u-ui/components/see-signature/type'
@@ -824,6 +826,51 @@ describe('MP-WEIXIN 跨端分支', () => {
       const wrapper = mount(SeeCellGroup, { props: { title: '账号', isInset: true } })
       await nextTick()
       expect(wrapper.classes()).toContain('see-cell-group--inset')
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeePopconfirm', () => {
+    it('MP: mounts trigger and toggles show on click', async () => {
+      const wrapper = mount(SeePopconfirm, {
+        props: { show: false, content: 'confirm?' },
+        slots: { default: () => 'delete' }
+      })
+      await nextTick()
+      expect(wrapper.text()).toContain('delete')
+      await wrapper.find('.see-popconfirm__trigger').trigger('click')
+      expect(wrapper.emitted('update:show')?.[0]).toEqual([true])
+      wrapper.unmount()
+    })
+
+    it('MP: confirm button emits onConfirm when shown', async () => {
+      const wrapper = mount(SeePopconfirm, {
+        props: { show: true, content: 'confirm?' },
+        slots: { default: () => 'trigger' }
+      })
+      await nextTick()
+      await wrapper.find('.see-popconfirm__btn--confirm').trigger('click')
+      expect(wrapper.emitted('onConfirm')).toBeTruthy()
+      expect(wrapper.emitted('update:show')?.some((a) => a[0] === false)).toBe(true)
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeeBarcode', () => {
+    it('MP: valid value renders SVG data-url image', async () => {
+      const wrapper = mount(SeeBarcode, { props: { value: 'MP-CODE-01' } })
+      await nextTick()
+      const img = wrapper.find('.see-barcode__image')
+      expect(img.exists()).toBe(true)
+      expect(String(img.attributes('src') || '')).toContain('data:image/svg+xml')
+      expect(wrapper.text()).toContain('MP-CODE-01')
+      wrapper.unmount()
+    })
+
+    it('MP: hides text when isShowText=false', async () => {
+      const wrapper = mount(SeeBarcode, { props: { value: 'HIDE', isShowText: false } })
+      await nextTick()
+      expect(wrapper.find('.see-barcode__text').exists()).toBe(false)
       wrapper.unmount()
     })
   })
