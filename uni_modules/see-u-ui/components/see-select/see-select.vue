@@ -59,39 +59,56 @@
         <text class="see-select__loading-text">{{ t('loading') }}</text>
       </view>
 
-      <!-- 选项列表 -->
-      <scroll-view v-else-if="displayOptions.length > 0" class="see-select__list" scroll-y :show-scrollbar="false">
-        <template v-for="item in displayOptions" :key="item.value">
-          <!-- 分组标题 -->
-          <view v-if="item.isGroup" class="see-select__group">
-            <text class="see-select__group-title">{{ item.label }}</text>
-          </view>
-
-          <!-- 选项 -->
+      <!-- 选项列表（扁平大列表启用虚拟窗口；分组/小列表保持全量） -->
+      <scroll-view v-else-if="displayOptions.length > 0" class="see-select__list" scroll-y :show-scrollbar="false" @scroll="handleOptionListScroll">
+        <view v-if="isOptionVirtual" class="see-select__virtual-track" :style="optionVirtualTrackStyle">
           <view
-            v-else
+            v-for="row in virtualOptionRows"
+            :key="row.item.value"
             class="see-select__option"
             :class="{
-              'is-selected': isSelected(item.value),
-              'is-disabled': item.isDisabled
+              'is-selected': isSelected(row.item.value),
+              'is-disabled': row.item.isDisabled
             }"
-            @click="handleSelect(item)"
+            :style="optionVirtualItemStyle"
+            @click="handleSelect(row.item)"
           >
-            <!-- 多选复选框 -->
             <view v-if="props.isMultiple" class="see-select__checkbox">
-              <text v-if="isSelected(item.value)" class="see-select__checkbox-icon see-select-icon-check"></text>
+              <text v-if="isSelected(row.item.value)" class="see-select__checkbox-icon see-select-icon-check"></text>
             </view>
-
-            <!-- 选项内容 -->
             <view class="see-select__option-content">
-              <slot :option="item">
-                <text class="see-select__option-text">{{ item.label }}</text>
+              <slot :option="row.item">
+                <text class="see-select__option-text">{{ row.item.label }}</text>
               </slot>
             </view>
-
-            <!-- 选中标记 -->
-            <text v-if="!props.isMultiple && isSelected(item.value)" class="see-select__option-check see-select-icon-check"></text>
+            <text v-if="!props.isMultiple && isSelected(row.item.value)" class="see-select__option-check see-select-icon-check"></text>
           </view>
+        </view>
+        <template v-else>
+          <template v-for="item in displayOptions" :key="item.value">
+            <view v-if="item.isGroup" class="see-select__group">
+              <text class="see-select__group-title">{{ item.label }}</text>
+            </view>
+            <view
+              v-else
+              class="see-select__option"
+              :class="{
+                'is-selected': isSelected(item.value),
+                'is-disabled': item.isDisabled
+              }"
+              @click="handleSelect(item)"
+            >
+              <view v-if="props.isMultiple" class="see-select__checkbox">
+                <text v-if="isSelected(item.value)" class="see-select__checkbox-icon see-select-icon-check"></text>
+              </view>
+              <view class="see-select__option-content">
+                <slot :option="item">
+                  <text class="see-select__option-text">{{ item.label }}</text>
+                </slot>
+              </view>
+              <text v-if="!props.isMultiple && isSelected(item.value)" class="see-select__option-check see-select-icon-check"></text>
+            </view>
+          </template>
         </template>
       </scroll-view>
 
@@ -132,6 +149,7 @@
  */
 import { ref, computed, inject, nextTick, onBeforeUnmount, watch } from 'vue'
 import { useField } from '../../utils/hooks/useField'
+import { useVirtualWindow } from '../../utils/hooks/useVirtualWindow'
 import { formKey } from '../../utils/shared/form-keys'
 import { useI18n } from '../../locale'
 import type { SelectOption, SelectSize, DisplayOption } from './type'
@@ -378,6 +396,57 @@ const displayOptions = computed<DisplayOption[]>(() => {
   return result
 })
 
+/** 扁平大列表才启用虚拟窗口（分组行高不一致，保持全量） */
+const SELECT_VIRTUAL_THRESHOLD = 50
+/** 约等于 80rpx @375 宽 */
+const SELECT_OPTION_HEIGHT_PX = 40
+/** 约等于 dropdown max-height 480rpx */
+const SELECT_VIEWPORT_PX = 240
+
+const optionListScrollTop = ref(0)
+
+const isOptionVirtual = computed(() => {
+  const opts = displayOptions.value
+  if (opts.length <= SELECT_VIRTUAL_THRESHOLD) return false
+  return !opts.some((o) => o.isGroup)
+})
+
+const optionVirtual = useVirtualWindow({
+  total: computed(() => (isOptionVirtual.value ? displayOptions.value.length : 0)),
+  itemSize: SELECT_OPTION_HEIGHT_PX,
+  viewportSize: SELECT_VIEWPORT_PX,
+  buffer: 6,
+  scrollOffset: optionListScrollTop
+})
+
+const virtualOptionRows = computed(() => {
+  if (!isOptionVirtual.value) return [] as Array<{ item: DisplayOption; index: number }>
+  const opts = displayOptions.value
+  const rows: Array<{ item: DisplayOption; index: number }> = []
+  for (let i = optionVirtual.startIndex.value; i < optionVirtual.endIndex.value; i++) {
+    rows.push({ item: opts[i], index: i })
+  }
+  return rows
+})
+
+const optionVirtualTrackStyle = computed(() => ({
+  paddingTop: optionVirtual.translateOffset.value + 'px',
+  minHeight: optionVirtual.totalSize.value + 'px',
+  boxSizing: 'border-box'
+}))
+
+const optionVirtualItemStyle = computed(() => ({
+  height: SELECT_OPTION_HEIGHT_PX + 'px',
+  minHeight: SELECT_OPTION_HEIGHT_PX + 'px',
+  boxSizing: 'border-box'
+}))
+
+function handleOptionListScroll(e: { detail?: { scrollTop?: number } }): void {
+  if (!isOptionVirtual.value) return
+  const top = e?.detail?.scrollTop
+  if (typeof top === 'number') optionListScrollTop.value = top
+}
+
 /** 已选中的标签（多选模式） */
 const selectedTags = computed(() => {
   if (!props.isMultiple) return []
@@ -459,6 +528,7 @@ function handleOpen(): void {
     clearTimeout(closeTimer)
     closeTimer = null
   }
+  optionListScrollTop.value = 0
   isVisible.value = true
   emit('onVisibleChange', true)
   nextTick(() => {
