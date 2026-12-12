@@ -424,13 +424,15 @@ watch(
   }
 )
 
-watch(
-  () => props.steps,
-  () => {
-    if (props.modelValue) refreshTarget()
-  },
-  { deep: true }
-)
+/** Layout-affecting step identity — skip remasure on content-only edits. */
+const stepsLayoutIdentity = () =>
+  (props.steps || [])
+    .map((s) => [s.element || '', s.padding ?? '', s.offset ?? '', s.placement || '', s.missingStrategy || '', s.isScrollIntoView ?? ''].join('\0'))
+    .join('|')
+
+watch(stepsLayoutIdentity, () => {
+  if (props.modelValue) refreshTarget()
+})
 
 defineExpose({ next, prev, finish, skip, refresh: refreshTarget })
 </script>
