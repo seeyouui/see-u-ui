@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 144 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 145 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -1599,6 +1599,37 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 ```
 ```html
 <see-textarea v-model="value" :maxlength="200" is-show-word-limit is-auto-height />
+```
+
+### TimeSelect 时间选择 `<see-time-select>`
+
+按固定步长生成可选时间点（如 09:00 / 09:30），底部弹层点选；适合预约、排班与营业时段选择，区别于滚轮 DatetimePicker。
+文档: https://www.seeuui.cn/components/time-select/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string` | 否 | '' | 当前选中时间（HH:mm），空字符串表示未选 |
+| start | `string` | 否 | '09:00' | 起始时间（HH:mm） |
+| end | `string` | 否 | '18:00' | 结束时间（HH:mm） |
+| step | `number` | 否 | 30 | 步长（分钟） |
+| minTime | `string` | 否 | '' | 可选的最小时间（HH:mm），早于此的选项禁用 |
+| maxTime | `string` | 否 | '' | 可选的最大时间（HH:mm），晚于此的选项禁用 |
+| placeholder | `string` | 否 | '' | 占位文案 |
+| title | `string` | 否 | '' | 弹层标题 |
+| isDisabled | `boolean` | 否 | false | 是否禁用 |
+| isClearable | `boolean` | 否 | false | 是否可清空 |
+| maxHeight | `string` | 否 | '50vh' | 列表最大高度 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-time-select v-model="time" start="09:00" end="18:00" :step="30" />
+```
+```html
+<see-time-select v-model="time" start="08:00" end="22:00" :step="15" min-time="10:00" max-time="20:00" is-clearable />
 ```
 
 ### Upload 上传 `<see-upload>`

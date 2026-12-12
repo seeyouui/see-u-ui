@@ -115,6 +115,7 @@ export { SeeCountTo } from './components/see-count-to/index'
 export { SeeStatistic } from './components/see-statistic/index'
 export { SeeList } from './components/see-list/index'
 export { SeeTimeline } from './components/see-timeline/index'
+export { SeeTimeSelect } from './components/see-time-select/index'
 export { SeeLoadMore } from './components/see-load-more/index'
 export { SeeVirtualList } from './components/see-virtual-list/index'
 export { SeeTable } from './components/see-table/index'
@@ -267,6 +268,7 @@ export type { SeeCountToProps } from './components/see-count-to/type'
 export type { SeeStatisticProps, SeeStatisticEmits, SeeStatisticExpose, StatisticSize, StatisticTrend } from './components/see-statistic/type'
 export type { SeeListProps, SeeListItemScope, SeeListGroupScope } from './components/see-list/type'
 export type { SeeTimelineProps, SeeTimelineEmits, TimelineItem } from './components/see-timeline/type'
+export type { SeeTimeSelectProps, SeeTimeSelectEmits, SeeTimeSelectExpose } from './components/see-time-select/type'
 export type {
   SeeVirtualListProps,
   SeeVirtualListItemScope,

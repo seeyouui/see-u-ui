@@ -78,6 +78,7 @@ const list = [
       { en: 'Picker', zh: '选择器', url: '/pages/seePicker/index' },
       { en: 'Cascader', zh: '级联选择器', url: '/pages/seeCascader/index' },
       { en: 'DatetimePicker', zh: '日期选择器', url: '/pages/seeDatetimePicker/index' },
+      { en: 'TimeSelect', zh: '时间选择', url: '/pages/seeTimeSelect/index' },
       { en: 'Calendar', zh: '日历', url: '/pages/seeCalendar/index' },
       { en: 'Upload', zh: '上传', url: '/pages/seeUpload/index' },
       { en: 'ImgCropper', zh: '图片裁剪', url: '/pages/seeImgCropper/index' },
