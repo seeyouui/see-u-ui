@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
+import { raf } from '../../uni_modules/see-u-ui/utils/shared/raf'
 import SeeFloatingBubble from '../../uni_modules/see-u-ui/components/see-floating-bubble/see-floating-bubble.vue'
 
 const touchEvent = (type: string, touches: Array<{ clientX: number; clientY: number }>) => {
@@ -13,6 +14,13 @@ const touchEvent = (type: string, touches: Array<{ clientX: number; clientY: num
 }
 
 describe('SeeFloatingBubble', () => {
+  const flushFrame = async () => {
+    await new Promise<void>((resolve) => {
+      raf(() => resolve())
+    })
+    await nextTick()
+  }
+
   beforeEach(() => {
     vi.stubGlobal('uni', {
       getSystemInfoSync: () => ({ windowWidth: 375, windowHeight: 667, screenWidth: 375, screenHeight: 667 })
@@ -107,5 +115,23 @@ describe('SeeFloatingBubble', () => {
     style = wrapper.find('.see-floating-bubble').attributes('style') || ''
     expect(style).toContain('left: 50px')
     expect(style).toContain('top: 60px')
+  })
+  it('coalesces rapid touchmove update:offset to roughly one update per frame', async () => {
+    const wrapper = mount(SeeFloatingBubble, { props: { left: 40, top: 80, magnetic: false } })
+    const el = wrapper.find('.see-floating-bubble').element as HTMLElement
+    el.dispatchEvent(touchEvent('touchstart', [{ clientX: 40, clientY: 80 }]))
+    for (let i = 1; i <= 30; i++) {
+      el.dispatchEvent(touchEvent('touchmove', [{ clientX: 40 + i * 2, clientY: 80 }]))
+    }
+    const before = wrapper.emitted('update:offset')?.length ?? 0
+    await flushFrame()
+    const after = wrapper.emitted('update:offset')?.length ?? 0
+    // 30 moves; coalesced via rAF
+    expect(after).toBeLessThan(15)
+    expect(after).toBeGreaterThan(0)
+    expect(after).toBeGreaterThanOrEqual(before)
+    el.dispatchEvent(touchEvent('touchend', [{ clientX: 100, clientY: 80 }]))
+    await nextTick()
+    wrapper.unmount()
   })
 })
