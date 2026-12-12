@@ -1,8 +1,17 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
+import { raf } from '../../uni_modules/see-u-ui/utils/shared/raf'
 import SeeDrag from '../../uni_modules/see-u-ui/components/see-drag/see-drag.vue'
 
 describe('SeeDrag', () => {
+  const flushFrame = async () => {
+    await new Promise<void>((resolve) => {
+      raf(() => resolve())
+    })
+    await nextTick()
+  }
+
   it('renders slot and default position style', () => {
     const wrapper = mount(SeeDrag, {
       props: { left: 10, top: 20 },
@@ -38,6 +47,7 @@ describe('SeeDrag', () => {
     await wrapper.trigger('touchmove', {
       touches: [{ clientX: 40, clientY: 50 }]
     })
+    await flushFrame()
     const dragged = wrapper.emitted('onDrag')?.at(-1)?.[0] as { x: number; y: number }
     expect(dragged.x).toBe(30)
     expect(dragged.y).toBe(40)
@@ -51,6 +61,7 @@ describe('SeeDrag', () => {
     const wrapper = mount(SeeDrag, { props: { direction: 'x', left: 0, top: 10, width: 20, height: 20 } })
     await wrapper.trigger('touchstart', { touches: [{ clientX: 0, clientY: 0 }] })
     await wrapper.trigger('touchmove', { touches: [{ clientX: 25, clientY: 40 }] })
+    await flushFrame()
     expect(wrapper.emitted('onDrag')?.at(-1)?.[0]).toEqual({ x: 25, y: 10 })
   })
 
@@ -80,5 +91,22 @@ describe('SeeDrag', () => {
     await wrapper.trigger('touchend')
     await wrapper.trigger('tap')
     expect(wrapper.emitted('onClick')).toBeUndefined()
+  })
+  it('coalesces rapid touchmove onDrag to roughly one update per frame', async () => {
+    const wrapper = mount(SeeDrag, {
+      props: { left: 0, top: 0, width: 40, height: 40, boundary: { top: 0, left: 0, right: 0, bottom: 0 } }
+    })
+    await wrapper.trigger('touchstart', { touches: [{ clientX: 0, clientY: 0 }] })
+    for (let x = 2; x <= 60; x += 2) {
+      await wrapper.trigger('touchmove', { touches: [{ clientX: x, clientY: 0 }] })
+    }
+    const before = wrapper.emitted('onDrag')?.length ?? 0
+    await flushFrame()
+    const after = wrapper.emitted('onDrag')?.length ?? 0
+    // 30 moves; coalesced via rAF
+    expect(after).toBeLessThan(15)
+    expect(after).toBeGreaterThan(0)
+    expect(after).toBeGreaterThanOrEqual(before)
+    wrapper.unmount()
   })
 })

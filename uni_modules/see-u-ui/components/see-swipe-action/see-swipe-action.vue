@@ -69,6 +69,7 @@
  * @event {Function} onClose 关闭时触发
  */
 import { ref, computed, onMounted, onUnmounted, type CSSProperties } from 'vue'
+import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import type { SeeSwipeActionProps, SeeSwipeActionEmits, SwipeActionItem } from './type'
 
 defineOptions({ name: 'SeeSwipeAction' })
@@ -109,6 +110,9 @@ const openSide = ref<'left' | 'right' | null>(null)
 let startX = 0
 let startY = 0
 let isDragging = false
+/** Coalesce swipe offset writes to one frame. */
+let moveRaf: RafHandle = 0
+let pendingOffsetX: number | null = null
 
 // ==================== 计算属性 ====================
 
@@ -146,6 +150,27 @@ const getActionStyle = (action: SwipeActionItem): CSSProperties => {
 }
 
 // ==================== 触摸事件 ====================
+
+const cancelMoveRaf = () => {
+  if (moveRaf) {
+    cancelRaf(moveRaf)
+    moveRaf = 0
+  }
+}
+
+const flushPendingMove = () => {
+  moveRaf = 0
+  if (pendingOffsetX === null) return
+  offsetX.value = pendingOffsetX
+  pendingOffsetX = null
+}
+
+const scheduleMoveFlush = () => {
+  if (moveRaf) return
+  moveRaf = raf(() => {
+    flushPendingMove()
+  })
+}
 
 const handleTouchStart = (e: TouchEvent) => {
   if (props.isDisabled) return
@@ -195,10 +220,13 @@ const handleTouchMove = (e: TouchEvent) => {
     }
   }
 
-  offsetX.value = newOffset
+  pendingOffsetX = newOffset
+  scheduleMoveFlush()
 }
 
 const handleTouchEnd = () => {
+  cancelMoveRaf()
+  flushPendingMove()
   if (props.isDisabled || !isSwiping.value) return
 
   isSwiping.value = false
@@ -278,6 +306,8 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  cancelMoveRaf()
+  pendingOffsetX = null
   uni.$off(CLOSE_OTHERS_EVENT, handleCloseOthers)
 })
 

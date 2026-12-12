@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(drag/swipe-action): coalesce touchmove updates via rAF (perf P5)
+
 - perf(pull-refresh): coalesce touchmove distance updates via rAF (perf P4)
 
 - fix(table): restore height-gated auto-virtual (compat; revert no-height auto from P3)
