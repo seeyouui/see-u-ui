@@ -1,5 +1,7 @@
 ## 未发布
 
+- chore(perf): add mount/size benchmark harness + baseline (perf P1)
+
 - feat(indicator): 新增 SeeIndicator 指示器（dots/line/number、可点击） round 129
 
 - test(mp): Footer / TimeSelect MP suites; drop unused nextTick in Footer unit test (round 128)

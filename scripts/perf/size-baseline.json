@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-12-12T02:26:33.043Z",
+  "library": {
+    "componentsVue": {
+      "files": 151,
+      "raw": 1236994,
+      "gzip": 283915
+    },
+    "componentsTs": {
+      "files": 436,
+      "raw": 409802,
+      "gzip": 97855
+    },
+    "scss": {
+      "files": 3,
+      "raw": 16906,
+      "gzip": 4221
+    },
+    "utils": {
+      "files": 38,
+      "raw": 180680,
+      "gzip": 50699
+    },
+    "locale": {
+      "files": 149,
+      "raw": 285378,
+      "gzip": 68166
+    },
+    "indexTs": {
+      "files": 1,
+      "raw": 24130,
+      "gzip": 4657
+    },
+    "installTs": {
+      "files": 1,
+      "raw": 12061,
+      "gzip": 2658
+    },
+    "webTypes": {
+      "files": 1,
+      "raw": 496675,
+      "gzip": 48855
+    }
+  },
+  "heavyComponents": {
+    "see-table": {
+      "files": 11,
+      "raw": 87236,
+      "gzip": 19141
+    },
+    "see-virtual-list": {
+      "files": 4,
+      "raw": 11324,
+      "gzip": 3781
+    },
+    "see-waterfall": {
+      "files": 4,
+      "raw": 7766,
+      "gzip": 3121
+    },
+    "see-index-list": {
+      "files": 4,
+      "raw": 13619,
+      "gzip": 4754
+    },
+    "see-picker": {
+      "files": 4,
+      "raw": 32341,
+      "gzip": 8664
+    },
+    "see-cascader": {
+      "files": 4,
+      "raw": 29582,
+      "gzip": 7900
+    },
+    "see-calendar": {
+      "files": 4,
+      "raw": 28707,
+      "gzip": 8089
+    },
+    "see-list": {
+      "files": 4,
+      "raw": 12240,
+      "gzip": 3715
+    },
+    "see-form": {
+      "files": 4,
+      "raw": 9008,
+      "gzip": 2909
+    },
+    "see-select": {
+      "files": 4,
+      "raw": 30281,
+      "gzip": 7790
+    },
+    "see-datetime-picker": {
+      "files": 4,
+      "raw": 36096,
+      "gzip": 9351
+    }
+  },
+  "summary": {
+    "fullAllVueRaw": 1236994,
+    "fullAllVueGzip": 283915,
+    "fullScssRaw": 16906,
+    "fullScssGzip": 4221,
+    "installTsRaw": 12061,
+    "note": "Proxy sizes from source (not webpack/vite output). On-demand ≈ one heavy component dir; full ≈ all SFCs."
+  }
+}
