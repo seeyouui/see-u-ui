@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 142 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 143 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -3144,6 +3144,45 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 ```
 ```html
 <see-curtain v-model:show="show" src="https://www.seeuui.cn/logo.png" to="https://www.seeuui.cn" @on-click="onClick" />
+```
+
+### Drawer 抽屉 `<see-drawer>`
+
+侧边抽屉面板：从左侧或右侧滑出，支持标题栏/关闭按钮、页脚插槽、自定义宽度与 beforeClose，适合导航菜单、筛选与详情侧栏。
+文档: https://www.seeuui.cn/components/drawer/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| show | `boolean` | 否 | false | 是否显示（v-model:show） |
+| placement | `'left' \| 'right'` | 否 | 'left' | 抽屉打开方向 |
+| size | `string \| number` | 否 | '70%' | 抽屉宽度（仅 left/right） |
+| title | `string` | 否 | '' | 标题文字（也可用 title / header 插槽） |
+| isShowHeader | `boolean` | 否 | false | 是否显示标题栏（有 title / header 插槽时也会显示） |
+| isShowCloseBtn | `boolean` | 否 | true | 是否显示关闭按钮 |
+| isOverlay | `boolean` | 否 | true | 是否显示遮罩 |
+| isCloseOnClickOverlay | `boolean` | 否 | true | 点击遮罩是否关闭 |
+| isLockScroll | `boolean` | 否 | true | 是否锁定背景滚动 |
+| isSafeArea | `boolean` | 否 | true | 是否适配安全区（底部） |
+| zIndex | `number` | 否 | 1000 | z-index |
+| duration | `number` | 否 | 300 | 动画时长(ms) |
+| beforeClose | `(() => boolean \| Promise<boolean>) \| null` | 否 | null | 关闭前钩子，返回 false 可阻止关闭 |
+| ariaLabel | `string` | 否 | '' | 对话框无障碍标签 |
+
+**Slots**: `header`, `close`, `default`, `footer`
+
+**示例**
+
+```html
+<see-drawer v-model:show="show" title="菜单">
+  <view style="padding: 24rpx;">抽屉内容</view>
+</see-drawer>
+```
+```html
+<see-drawer v-model:show="show" placement="right" size="60%" title="详情">
+  <view style="padding: 24rpx;">右侧抽屉</view>
+</see-drawer>
 ```
 
 ### FloatingBubble 浮动气泡 `<see-floating-bubble>`

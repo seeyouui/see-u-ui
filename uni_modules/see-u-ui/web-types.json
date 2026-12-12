@@ -4949,6 +4949,154 @@
           ]
         },
         {
+          "name": "see-drawer",
+          "description": "侧边抽屉面板：从左侧或右侧滑出，支持标题栏/关闭按钮、页脚插槽、自定义宽度与 beforeClose，适合导航菜单、筛选与详情侧栏。",
+          "doc-url": "https://www.seeuui.cn/components/drawer/",
+          "attributes": [
+            {
+              "name": "show",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示（v-model:show）",
+              "default": "false"
+            },
+            {
+              "name": "placement",
+              "value": {
+                "kind": "expression",
+                "type": "'left' | 'right'"
+              },
+              "description": "抽屉打开方向",
+              "default": "'left'"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "抽屉宽度（仅 left/right）",
+              "default": "'70%'"
+            },
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "标题文字（也可用 title / header 插槽）",
+              "default": "''"
+            },
+            {
+              "name": "isShowHeader",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示标题栏（有 title / header 插槽时也会显示）",
+              "default": "false"
+            },
+            {
+              "name": "isShowCloseBtn",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示关闭按钮",
+              "default": "true"
+            },
+            {
+              "name": "isOverlay",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示遮罩",
+              "default": "true"
+            },
+            {
+              "name": "isCloseOnClickOverlay",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "点击遮罩是否关闭",
+              "default": "true"
+            },
+            {
+              "name": "isLockScroll",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否锁定背景滚动",
+              "default": "true"
+            },
+            {
+              "name": "isSafeArea",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否适配安全区（底部）",
+              "default": "true"
+            },
+            {
+              "name": "zIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "z-index",
+              "default": "1000"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "动画时长(ms)",
+              "default": "300"
+            },
+            {
+              "name": "beforeClose",
+              "value": {
+                "kind": "expression",
+                "type": "(() => boolean | Promise<boolean>) | null"
+              },
+              "description": "关闭前钩子，返回 false 可阻止关闭",
+              "default": "null"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "对话框无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "header"
+            },
+            {
+              "name": "close"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "footer"
+            }
+          ]
+        },
+        {
           "name": "see-dropdown",
           "description": "下拉菜单容器，通过 #menu 插槽放置菜单项、#panels 插槽放置面板，管理面板展开/收起、遮罩与选项变更事件",
           "doc-url": "https://www.seeuui.cn/components/dropdown/",

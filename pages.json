@@ -722,6 +722,14 @@
       }
     },
     {
+      "path": "pages/seeDrawer/index",
+      "style": {
+        "navigationBarTitleText": "Drawer 抽屉",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeToast/index",
       "style": {
         "navigationBarTitleText": "Toast 消息提示",

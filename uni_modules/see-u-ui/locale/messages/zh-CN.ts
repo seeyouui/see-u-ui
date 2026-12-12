@@ -83,6 +83,7 @@ import textEllipsis from './textEllipsis'
 import avatar from './avatar'
 import album from './album'
 import divider from './divider'
+import drawer from './drawer'
 import descriptions from './descriptions'
 import sortButton from './sortButton'
 import curtain from './curtain'
@@ -220,6 +221,7 @@ const zhCN = {
   ...avatar['zh-CN'],
   ...album['zh-CN'],
   ...divider['zh-CN'],
+  ...drawer['zh-CN'],
   ...descriptions['zh-CN'],
   ...sortButton['zh-CN'],
   ...curtain['zh-CN'],

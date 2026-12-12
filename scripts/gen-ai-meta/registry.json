@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-12T01:20:54.647Z",
-  "total": 142,
-  "withMeta": 142,
+  "generatedAt": "2026-12-12T01:31:14.757Z",
+  "total": 143,
+  "withMeta": 143,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -4533,6 +4533,128 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeDrawer",
+      "tag": "see-drawer",
+      "title": "抽屉",
+      "titleEn": "Drawer",
+      "category": "反馈组件",
+      "description": "侧边抽屉面板：从左侧或右侧滑出，支持标题栏/关闭按钮、页脚插槽、自定义宽度与 beforeClose，适合导航菜单、筛选与详情侧栏。",
+      "docUrl": "/components/drawer/",
+      "props": [
+        {
+          "name": "show",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示（v-model:show）",
+          "default": "false"
+        },
+        {
+          "name": "placement",
+          "required": false,
+          "type": "'left' | 'right'",
+          "description": "抽屉打开方向",
+          "default": "'left'"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "string | number",
+          "description": "抽屉宽度（仅 left/right）",
+          "default": "'70%'"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "标题文字（也可用 title / header 插槽）",
+          "default": "''"
+        },
+        {
+          "name": "isShowHeader",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示标题栏（有 title / header 插槽时也会显示）",
+          "default": "false"
+        },
+        {
+          "name": "isShowCloseBtn",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示关闭按钮",
+          "default": "true"
+        },
+        {
+          "name": "isOverlay",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示遮罩",
+          "default": "true"
+        },
+        {
+          "name": "isCloseOnClickOverlay",
+          "required": false,
+          "type": "boolean",
+          "description": "点击遮罩是否关闭",
+          "default": "true"
+        },
+        {
+          "name": "isLockScroll",
+          "required": false,
+          "type": "boolean",
+          "description": "是否锁定背景滚动",
+          "default": "true"
+        },
+        {
+          "name": "isSafeArea",
+          "required": false,
+          "type": "boolean",
+          "description": "是否适配安全区（底部）",
+          "default": "true"
+        },
+        {
+          "name": "zIndex",
+          "required": false,
+          "type": "number",
+          "description": "z-index",
+          "default": "1000"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "type": "number",
+          "description": "动画时长(ms)",
+          "default": "300"
+        },
+        {
+          "name": "beforeClose",
+          "required": false,
+          "type": "(() => boolean | Promise<boolean>) | null",
+          "description": "关闭前钩子，返回 false 可阻止关闭",
+          "default": "null"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "对话框无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": ["header", "close", "default", "footer"],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-drawer v-model:show=\"show\" title=\"菜单\">\n  <view style=\"padding: 24rpx;\">抽屉内容</view>\n</see-drawer>"
+        },
+        {
+          "title": "右侧打开",
+          "code": "<see-drawer v-model:show=\"show\" placement=\"right\" size=\"60%\" title=\"详情\">\n  <view style=\"padding: 24rpx;\">右侧抽屉</view>\n</see-drawer>"
+        }
+      ],
+      "related": ["SeePopup", "SeeOverlay", "SeeActionSheet", "SeeFloatingPanel", "SeeSidebar"]
     },
     {
       "name": "SeeDropdown",
