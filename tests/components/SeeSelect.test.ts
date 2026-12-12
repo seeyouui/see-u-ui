@@ -79,4 +79,23 @@ describe('SeeSelect', () => {
     const wrapper = mount(SeeSelect, { props: { options, size: 'small' } })
     expect(wrapper.classes()).toContain('see-select--small')
   })
+
+  it('virtualizes flat option lists over 50 items', async () => {
+    const make = (n: number) => Array.from({ length: n }, (_, i) => ({ value: 'v' + i, label: 't' + i }))
+    const large = mount(SeeSelect, { props: { options: make(200), modelValue: 'v0' } })
+    await large.find('.see-select__trigger').trigger('click')
+    await nextTick()
+    const largeNodes = large.findAll('.see-select__option').length
+    large.unmount()
+
+    const small = mount(SeeSelect, { props: { options: make(30), modelValue: 'v0' } })
+    await small.find('.see-select__trigger').trigger('click')
+    await nextTick()
+    const smallNodes = small.findAll('.see-select__option').length
+    small.unmount()
+
+    expect(smallNodes).toBe(30)
+    expect(largeNodes).toBeLessThan(80)
+    expect(largeNodes).toBeGreaterThan(5)
+  })
 })

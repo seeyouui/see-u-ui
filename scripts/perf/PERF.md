@@ -86,7 +86,8 @@ pnpm perf:bench
 | P8    | https://github.com/seeyouui/see-u-ui/pull/141 **MERGED**                   | Strip `*.demo.*` keys from production locale (demo app opt-in) | locale/ 278.7KB/66.6KB gzip → 87.4KB/22.3KB gzip          | **~3.2x smaller** locale source (gzip ~3.0x)     |
 | P9    | https://github.com/seeyouui/see-u-ui/pull/143 **MERGED**                   | Move page-only locale keys into locale-demo                    | locale/ 87.4KB/22.3KB → 52.4KB/11.3KB gzip                | **~1.7x / ~2.0x** vs P8; **~5.3x / ~5.9x** vs P1 |
 | P10   | https://github.com/seeyouui/see-u-ui/pull/144 **MERGED**                   | Drop empty locale modules from zh-CN/en aggregators            | locale/ 52.4KB/11.3KB → 41.5KB/9.6KB gzip                 | **~1.3x / ~1.2x** vs P9; **~6.7x / ~6.9x** vs P1 |
-| P11   | pending                                                                    | Picker window large column option DOM                          | open 3x100 ~31.4ms → ~4.6ms; nodes 300 → 54               | **~6.8x** open render (jsdom)                    |
+| P11   | https://github.com/seeyouui/see-u-ui/pull/145 **MERGED**                   | Picker window large column option DOM                          | open 3x100 ~31.4ms → ~4.6ms; nodes 300 → 54               | **~6.8x** open render (jsdom)                    |
+| P12   | pending                                                                    | Select virtualize flat options >50                             | open 200 ~51ms → ~5.4ms; nodes 200 → 12                   | **~9.5x** open render (jsdom)                    |
 
 ## P2 detail — Table auto-virtual with height (2026-12-12 ~10:35 Asia/Shanghai)
 
@@ -225,3 +226,15 @@ Change: when a column has more than 30 options, render only a window around the 
 | Open 3×20 (≤ threshold) |    ~4 ms | ~4 ms (unchanged path) |
 
 Honest: large-column open-panel render win; not mount-time library 100x. Compat-preserving defaults.
+
+## P12 detail — Select flat option virtual window (2026-12-12 ~12:26 Asia/Shanghai)
+
+Change: flat dropdowns with more than 50 options use `useVirtualWindow` (item ~40px, viewport ~240px, buffer 6). Grouped option trees and lists ≤50 keep full DOM.
+
+| Scenario      | Before |               After |
+| ------------- | -----: | ------------------: |
+| Open 200 flat | ~51 ms | **~5.4 ms (~9.5x)** |
+| Nodes @200    |    200 |              **12** |
+| Open 30       |  ~4 ms |               ~4 ms |
+
+Honest: large flat dropdown open win; not library-wide 100x.
