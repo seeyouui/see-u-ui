@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(tabs): coalesce scrollable nav scrollLeft updates via rAF (perf P21)
+
 - perf(img-cropper): coalesce pinch/pan touchmove updates via rAF (perf P20)
 
 - perf(image-preview): coalesce pinch/pan touchmove updates via rAF (perf P19)

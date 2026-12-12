@@ -82,7 +82,8 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, provide, watch, onMounted, nextTick, getCurrentInstance } from 'vue'
+import { ref, computed, provide, watch, onMounted, onBeforeUnmount, nextTick, getCurrentInstance } from 'vue'
+import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import type { SeeTabsProps, SeeTabsEmits, SeeTabsExpose, SeeTabPaneProps, TabsContext } from './type'
 import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
 
@@ -118,6 +119,9 @@ const scrollIntoView = ref('')
 const tabRects = ref<Array<{ left: number; width: number }>>([])
 // 可滚动模式下 scroll-view 的横向滚动偏移，用于修正指示器位置
 const scrollLeft = ref(0)
+/** Coalesce scrollLeft indicator corrections to one frame. */
+let scrollRaf: RafHandle = 0
+let pendingScrollLeft: number | null = null
 const instance = getCurrentInstance()
 
 const measureTabs = () => {
@@ -233,8 +237,26 @@ const handleClose = (pane: SeeTabPaneProps) => {
 }
 
 // 记录 scroll-view 横向滚动偏移，供指示器修正 translateX
+const cancelScrollRaf = () => {
+  if (scrollRaf) {
+    cancelRaf(scrollRaf)
+    scrollRaf = 0
+  }
+}
+
+const flushPendingScroll = () => {
+  scrollRaf = 0
+  if (pendingScrollLeft === null) return
+  scrollLeft.value = pendingScrollLeft
+  pendingScrollLeft = null
+}
+
 const handleScroll = (e: { detail: { scrollLeft: number } }) => {
-  scrollLeft.value = e.detail?.scrollLeft || 0
+  pendingScrollLeft = e.detail?.scrollLeft || 0
+  if (scrollRaf) return
+  scrollRaf = raf(() => {
+    flushPendingScroll()
+  })
 }
 
 const switchTo = (name: string | number) => {
