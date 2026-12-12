@@ -92,6 +92,7 @@ const list = [
       { en: 'Layout', zh: '布局', url: '/pages/seeLayout/index' },
       { en: 'Cell', zh: '单元格', url: '/pages/seeCell/index' },
       { en: 'CellGroup', zh: '单元格分组', url: '/pages/seeCellGroup/index' },
+      { en: 'CheckList', zh: '可勾选列表', url: '/pages/seeCheckList/index' },
       { en: 'LoadingIcon', zh: '加载动画', url: '/pages/seeLoadingIcon/index' },
       { en: 'LoadingPage', zh: '加载页', url: '/pages/seeLoadingPage/index' },
       { en: 'ScrollList', zh: '横向滚动列表', url: '/pages/seeScrollList/index' },

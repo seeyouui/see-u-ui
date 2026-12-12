@@ -2371,6 +2371,86 @@
           ]
         },
         {
+          "name": "see-check-list",
+          "description": "基于单元格的可勾选列表：单选/多选、最大数量、禁用项、inset 分组；适合设置项与筛选条件。",
+          "doc-url": "https://www.seeuui.cn/components/check-list/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "Array<string | number> | string | number"
+              },
+              "description": "选中值（多选为数组；单选为单值）"
+            },
+            {
+              "name": "options",
+              "value": {
+                "kind": "expression",
+                "type": "CheckListOption[]"
+              },
+              "description": "选项列表",
+              "default": "[]"
+            },
+            {
+              "name": "multiple",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否多选",
+              "default": "true"
+            },
+            {
+              "name": "max",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "多选最大数量（0 表示不限制）",
+              "default": "0"
+            },
+            {
+              "name": "isInset",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否圆角卡片分组",
+              "default": "false"
+            },
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "分组标题",
+              "default": "''"
+            },
+            {
+              "name": "checkedColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "选中图标颜色",
+              "default": "'var(--see-primary)'"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-checkbox",
           "description": "复选框,可单独使用绑定布尔值,也可置于 see-checkbox-group 内多选,支持半选、边框、选中色与尺寸",
           "doc-url": "https://www.seeuui.cn/components/checkbox/",

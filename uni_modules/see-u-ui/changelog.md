@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(check-list): 新增 SeeCheckList 可勾选列表（单选/多选/max/inset） round 114
+
 - test(mp): Tabs / Navbar / CellGroup MP suites (round 113)
 
 - feat(cell-group): 新增 SeeCellGroup 单元格分组（title/inset/border） round 112

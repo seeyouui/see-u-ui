@@ -65,6 +65,7 @@ import passwordInput from './passwordInput'
 import layout from './layout'
 import cell from './cell'
 import cellGroup from './cellGroup'
+import checkList from './checkList'
 import loadingIcon from './loadingIcon'
 import scrollList from './scrollList'
 import line from './line'
@@ -197,6 +198,7 @@ const zhCN = {
   ...layout['zh-CN'],
   ...cell['zh-CN'],
   ...cellGroup['zh-CN'],
+  ...checkList['zh-CN'],
   ...loadingIcon['zh-CN'],
   ...scrollList['zh-CN'],
   ...line['zh-CN'],
