@@ -10,6 +10,7 @@ import { SeeAlbum } from './components/see-album/index'
 import { SeeAvatarGroup } from './components/see-avatar-group/index'
 import { SeeLink } from './components/see-link/index'
 import { SeeTag } from './components/see-tag/index'
+import { SeeBarcode } from './components/see-barcode/index'
 import { SeeBadge } from './components/see-badge/index'
 import { SeeIcon } from './components/see-icon/index'
 import { SeeImage } from './components/see-image/index'
@@ -283,6 +284,7 @@ const components: Component[] = [
   SeeFilter,
   // 入口补全（此前仅 easycom 可用）
   SeeBackTop,
+  SeeBarcode,
   SeeCityLocate,
   SeeDropdown,
   SeeDropdownItem,

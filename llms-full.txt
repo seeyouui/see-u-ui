@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 141 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 142 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -142,6 +142,35 @@
   <see-icon />
   <see-badge :isDot="true" type="success" :absolute="true" :offset="[0, 0]"></see-badge>
 </view>
+```
+
+### Barcode 条形码 `<see-barcode>`
+
+依赖无关的 Code128（子集 B）条形码：SVG 跨端渲染，支持尺寸/颜色/静区与可读文字，适合物流单号、商品编码与票务核销。
+文档: https://www.seeuui.cn/components/barcode/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| value | `string` | 否 | '' | 条码内容（Code128B：ASCII 32-126） |
+| format | `BarcodeFormat` | 否 | 'code128' | 编码格式 |
+| width | `number \| string` | 否 | 240 | 宽度（px 数字或带单位字符串） |
+| height | `number \| string` | 否 | 80 | 条码图形高度（不含文字） |
+| color | `string` | 否 | '#000000' | 前景色 |
+| backgroundColor | `string` | 否 | '#ffffff' | 背景色 |
+| quietZone | `number` | 否 | 10 | 两侧静区模块数 |
+| isShowText | `boolean` | 否 | true | 是否显示可读文字 |
+| isBordered | `boolean` | 否 | false | 是否显示边框 |
+| ariaLabel | `string` | 否 | '条形码' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-barcode value="SEE-U-UI-2026" />
+```
+```html
+<see-barcode value="ABC-12345" color="#3c9cff" :height="100" :width="280" />
 ```
 
 ### Button 按钮 `<see-button>`

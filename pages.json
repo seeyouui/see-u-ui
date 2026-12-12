@@ -92,6 +92,14 @@
       }
     },
     {
+      "path": "pages/seeBarcode/index",
+      "style": {
+        "navigationBarTitleText": "Barcode 条形码",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeBadge/index",
       "style": {
         "navigationBarTitleText": "Badge 徽标数"

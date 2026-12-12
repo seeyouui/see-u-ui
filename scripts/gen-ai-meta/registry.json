@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-12T00:39:09.171Z",
-  "total": 141,
-  "withMeta": 141,
+  "generatedAt": "2026-12-12T00:44:50.144Z",
+  "total": 142,
+  "withMeta": 142,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -1173,6 +1173,100 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeBarcode",
+      "tag": "see-barcode",
+      "title": "条形码",
+      "titleEn": "Barcode",
+      "category": "基础组件",
+      "description": "依赖无关的 Code128（子集 B）条形码：SVG 跨端渲染，支持尺寸/颜色/静区与可读文字，适合物流单号、商品编码与票务核销。",
+      "docUrl": "/components/barcode/",
+      "props": [
+        {
+          "name": "value",
+          "required": false,
+          "type": "string",
+          "description": "条码内容（Code128B：ASCII 32-126）",
+          "default": "''"
+        },
+        {
+          "name": "format",
+          "required": false,
+          "type": "BarcodeFormat",
+          "description": "编码格式",
+          "default": "'code128'"
+        },
+        {
+          "name": "width",
+          "required": false,
+          "type": "number | string",
+          "description": "宽度（px 数字或带单位字符串）",
+          "default": "240"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | string",
+          "description": "条码图形高度（不含文字）",
+          "default": "80"
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": "string",
+          "description": "前景色",
+          "default": "'#000000'"
+        },
+        {
+          "name": "backgroundColor",
+          "required": false,
+          "type": "string",
+          "description": "背景色",
+          "default": "'#ffffff'"
+        },
+        {
+          "name": "quietZone",
+          "required": false,
+          "type": "number",
+          "description": "两侧静区模块数",
+          "default": "10"
+        },
+        {
+          "name": "isShowText",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示可读文字",
+          "default": "true"
+        },
+        {
+          "name": "isBordered",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示边框",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "'条形码'"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基本使用",
+          "code": "<see-barcode value=\"SEE-U-UI-2026\" />"
+        },
+        {
+          "title": "颜色与高度",
+          "code": "<see-barcode value=\"ABC-12345\" color=\"#3c9cff\" :height=\"100\" :width=\"280\" />"
+        }
+      ],
+      "related": ["SeeQrcode", "SeeImage"]
     },
     {
       "name": "SeeBarrage",

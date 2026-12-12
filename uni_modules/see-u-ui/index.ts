@@ -21,6 +21,7 @@ export { SeeAlbum } from './components/see-album/index'
 export { SeeAvatarGroup } from './components/see-avatar-group/index'
 export { SeeLink } from './components/see-link/index'
 export { SeeTag } from './components/see-tag/index'
+export { SeeBarcode } from './components/see-barcode/index'
 export { SeeBadge } from './components/see-badge/index'
 export { SeeIcon } from './components/see-icon/index'
 export { SeeImage } from './components/see-image/index'
@@ -347,3 +348,5 @@ export type {
   DescriptionsSize,
   DescriptionsLayout
 } from './components/see-descriptions/type'
+
+export type { SeeBarcodeProps, SeeBarcodeEmits, BarcodeFormat } from './components/see-barcode/type'

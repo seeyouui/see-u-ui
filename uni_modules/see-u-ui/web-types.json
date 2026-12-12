@@ -1291,6 +1291,105 @@
           ]
         },
         {
+          "name": "see-barcode",
+          "description": "依赖无关的 Code128（子集 B）条形码：SVG 跨端渲染，支持尺寸/颜色/静区与可读文字，适合物流单号、商品编码与票务核销。",
+          "doc-url": "https://www.seeuui.cn/components/barcode/",
+          "attributes": [
+            {
+              "name": "value",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "条码内容（Code128B：ASCII 32-126）",
+              "default": "''"
+            },
+            {
+              "name": "format",
+              "value": {
+                "kind": "expression",
+                "type": "BarcodeFormat"
+              },
+              "description": "编码格式",
+              "default": "'code128'"
+            },
+            {
+              "name": "width",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "宽度（px 数字或带单位字符串）",
+              "default": "240"
+            },
+            {
+              "name": "height",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "条码图形高度（不含文字）",
+              "default": "80"
+            },
+            {
+              "name": "color",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "前景色",
+              "default": "'#000000'"
+            },
+            {
+              "name": "backgroundColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "背景色",
+              "default": "'#ffffff'"
+            },
+            {
+              "name": "quietZone",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "两侧静区模块数",
+              "default": "10"
+            },
+            {
+              "name": "isShowText",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示可读文字",
+              "default": "true"
+            },
+            {
+              "name": "isBordered",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示边框",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "'条形码'"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-barrage",
           "description": "轻量弹幕组件，支持多通道、自定义颜色/速度，可通过 list 或 add() 动态投放。",
           "doc-url": "https://www.seeuui.cn/components/barrage/",
