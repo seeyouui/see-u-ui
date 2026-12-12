@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（139 个）
+## 组件清单（140 个）
 
 ### 基础组件
 
@@ -103,6 +103,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-circle-progress>` — 环形进度展示：状态色、自定义直径/环宽、起始方位、填充色与中心文案插槽，CSS 半环跨端实现。 例：`<see-circle-progress :percentage="65" />`
 - `<see-count-down>` — 倒计时组件，用于验证码、活动、支付剩余时间与订单超时场景，支持自定义格式、毫秒级、服务端时间校准与作用域插槽 例：`<see-count-down :time="60000" @on-finish="onFinish" />`
 - `<see-count-to>` — 数字滚动组件，用于统计卡片、金额变化与数据大屏，支持起止值、缓动动画、小数位、千分位分隔与前后缀 例：`<see-count-to :startVal="0" :endVal="2024" />`
+- `<see-descriptions>` — 成组展示多个只读字段：支持多列、边框、水平/垂直排版与自定义插槽，适合详情页与订单信息。 例：`<see-descriptions title="用户信息" :items="[{ label: '姓名', value: '张三' }, { label: '手机', value: '138****0000' }]" />`
 - `<see-line-progress>` — 线形进度条组件，用于任务/上传/步骤进度展示，支持 normal/success/warning/error 状态、条纹动画、内外文本与圆角 例：`<see-line-progress :percentage="50" />`
 - `<see-list>` — 基础数据列表容器，统一处理加载/空/错误/完成状态、上拉加载更多、分组与分割线，列表项通过 item 插槽渲染 例：`<see-list :list="['苹果', '香蕉', '橙子']">`
 - `<see-load-more>` — 列表底部加载状态条，支持 more / loading / finished / error 四态、自定义文案与分割线，适合搭配自定义滚动列表使用。 例：`<see-load-more :status="status" @on-load="onLoad" />`

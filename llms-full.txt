@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 139 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 140 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -2514,6 +2514,38 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 ```
 ```html
 <see-count-to :startVal="0" :endVal="88888.88" :decimals="2" separator="," prefix="￥" :duration="3000" @on-finish="onFinish" />
+```
+
+### Descriptions 描述列表 `<see-descriptions>`
+
+成组展示多个只读字段：支持多列、边框、水平/垂直排版与自定义插槽，适合详情页与订单信息。
+文档: https://www.seeuui.cn/components/descriptions/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 标题 |
+| items | `DescriptionsItem[]` | 否 | [] | 描述项 |
+| column | `number` | 否 | 1 | 一行的描述项数量 |
+| bordered | `boolean` | 否 | false | 是否展示边框 |
+| size | `'small' \| 'default' \| 'large'` | 否 | 'default' | 尺寸 |
+| layout | `'horizontal' \| 'vertical'` | 否 | 'horizontal' | 排版方向：horizontal 标签与内容同行；vertical 标签在上 |
+| labelWidth | `string` | 否 | '160rpx' | 标签宽度（horizontal 时生效） |
+| colon | `boolean` | 否 | true | 是否在标签后显示冒号 |
+| labelColor | `string` | 否 | 'var(--see-tips-color, #909399)' | 标签文字颜色 |
+| contentColor | `string` | 否 | 'var(--see-text-color, #303133)' | 内容文字颜色 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**Slots**: `title`, `extra`, `label`, `item`
+
+**示例**
+
+```html
+<see-descriptions title="用户信息" :items="[{ label: '姓名', value: '张三' }, { label: '手机', value: '138****0000' }]" />
+```
+```html
+<see-descriptions bordered :column="2" :items="items" />
 ```
 
 ### LineProgress 线形进度条 `<see-line-progress>`

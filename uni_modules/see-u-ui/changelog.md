@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(descriptions): 新增 SeeDescriptions 描述列表（多列/边框/水平垂直） round 118
+
 - test(image/config): add dedicated unit suites for SeeImage and SeeConfig round 117
 
 - feat(affix): 新增 SeeAffix 固钉（offsetTop/offsetBottom/container/scroll-view） round 116

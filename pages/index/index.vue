@@ -127,6 +127,7 @@ const list = [
       { en: 'CountDown', zh: '倒计时', url: '/pages/seeCountDown/index' },
       { en: 'CountTo', zh: '数字滚动', url: '/pages/seeCountTo/index' },
       { en: 'Statistic', zh: '统计数值', url: '/pages/seeStatistic/index' },
+      { en: 'Descriptions', zh: '描述列表', url: '/pages/seeDescriptions/index' },
       { en: 'RollingText', zh: '翻滚文本', url: '/pages/seeRollingText/index' },
       { en: 'Barrage', zh: '弹幕', url: '/pages/seeBarrage/index' },
       { en: 'Marquee', zh: '跑马灯', url: '/pages/seeMarquee/index' }
