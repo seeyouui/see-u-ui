@@ -130,6 +130,7 @@ import notify from './notify'
 import tooltip from './tooltip'
 import popover from './popover'
 import alert from './alert'
+import affix from './affix'
 import collapse from './collapse'
 import copy from './copy'
 import parse from './parse'
@@ -269,6 +270,7 @@ const en = {
   ...tooltip.en,
   ...popover.en,
   ...alert.en,
+  ...affix.en,
   ...collapse.en,
   ...copy.en,
   ...parse.en,

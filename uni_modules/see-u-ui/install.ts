@@ -111,6 +111,7 @@ import { SeeActionSheet } from './components/see-action-sheet/index'
 import { SeeTooltip } from './components/see-tooltip/index'
 import { SeePopover } from './components/see-popover/index'
 import { SeeAlert } from './components/see-alert/index'
+import { SeeAffix } from './components/see-affix/index'
 import { SeeResult } from './components/see-result/index'
 import { SeeNoticeBar } from './components/see-notice-bar/index'
 import { SeeCollapse, SeeCollapseItem } from './components/see-collapse/index'
@@ -225,6 +226,7 @@ const components: Component[] = [
   SeeTooltip,
   SeePopover,
   SeeAlert,
+  SeeAffix,
   SeeNoticeBar,
   SeeCollapse,
   SeeCollapseItem,

@@ -104,6 +104,7 @@ const list = [
       { en: 'Grid', zh: '宫格布局', url: '/pages/seeGrid/index' },
       { en: 'Swiper', zh: '轮播图', url: '/pages/seeSwiper/index' },
       { en: 'Skeleton', zh: '骨架屏', url: '/pages/seeSkeleton/index' },
+      { en: 'Affix', zh: '固钉', url: '/pages/seeAffix/index' },
       { en: 'Sticky', zh: '吸顶', url: '/pages/seeSticky/index' },
       { en: 'Drag', zh: '拖拽', url: '/pages/seeDrag/index' },
       { en: 'Waterfall', zh: '瀑布流', url: '/pages/seeWaterfall/index' },

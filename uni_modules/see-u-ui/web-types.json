@@ -400,6 +400,70 @@
           ]
         },
         {
+          "name": "see-affix",
+          "description": "将元素固钉在视口顶部或底部：支持 offsetTop / offsetBottom、容器边界与 scroll-view 联动，适合导航条与底栏。",
+          "doc-url": "https://www.seeuui.cn/components/affix/",
+          "attributes": [
+            {
+              "name": "offsetTop",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "吸顶时距离顶部的距离（单位 px）；与 offsetBottom 互斥，优先 offsetBottom",
+              "default": "0"
+            },
+            {
+              "name": "offsetBottom",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "吸底时距离底部的距离（单位 px）。传入后（含 0）进入吸底模式"
+            },
+            {
+              "name": "zIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "z-index",
+              "default": "99"
+            },
+            {
+              "name": "isEnabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否开启固钉",
+              "default": "true"
+            },
+            {
+              "name": "container",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "容器选择器（页面内节点）。固钉内容不会滚出该容器边界"
+            },
+            {
+              "name": "scrollTop",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "受控滚动位置（px）。在 scroll-view 内使用时传入 @scroll 的 scrollTop，或调用 check()"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-album",
           "description": "图片宫格相册，支持单图/多图布局、最大展示数与 +N 角标，点击可联动 ImagePreview 全屏预览。",
           "doc-url": "https://www.seeuui.cn/components/album/",

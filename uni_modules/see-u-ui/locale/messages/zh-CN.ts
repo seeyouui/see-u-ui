@@ -130,6 +130,7 @@ import notify from './notify'
 import tooltip from './tooltip'
 import popover from './popover'
 import alert from './alert'
+import affix from './affix'
 import collapse from './collapse'
 import copy from './copy'
 import parse from './parse'
@@ -269,6 +270,7 @@ const zhCN = {
   ...tooltip['zh-CN'],
   ...popover['zh-CN'],
   ...alert['zh-CN'],
+  ...affix['zh-CN'],
   ...collapse['zh-CN'],
   ...copy['zh-CN'],
   ...parse['zh-CN'],
