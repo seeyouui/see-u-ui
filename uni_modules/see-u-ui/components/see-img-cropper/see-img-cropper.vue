@@ -135,6 +135,7 @@
  * @tutorial https://www.seeuui.cn/components/img-cropper/
  */
 import { computed, getCurrentInstance, nextTick, ref, watch, type Ref } from 'vue'
+import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import { useLockScroll } from '../../utils/hooks/useLockScroll'
 import type { SeeImgCropperProps, SeeImgCropperEmits, SeeImgCropperExpose, ImgCropperResult } from './type'
 
@@ -430,6 +431,41 @@ const touchPoint = (t: any) => ({
   y: t.clientY ?? t.y ?? 0
 })
 
+/** Coalesce cropper pinch/pan writes to one frame. */
+let moveRaf: RafHandle = 0
+let pendingKind: 'pinch' | 'pan' | null = null
+let pendingZoom = 1
+let pendingX = 0
+let pendingY = 0
+
+const cancelMoveRaf = () => {
+  if (moveRaf) {
+    cancelRaf(moveRaf)
+    moveRaf = 0
+  }
+}
+
+const flushPendingMove = () => {
+  moveRaf = 0
+  const kind = pendingKind
+  pendingKind = null
+  if (kind === 'pinch') {
+    zoom.value = pendingZoom
+    clampPan()
+  } else if (kind === 'pan') {
+    translateX.value = pendingX
+    translateY.value = pendingY
+    clampPan()
+  }
+}
+
+const scheduleMoveFlush = () => {
+  if (moveRaf) return
+  moveRaf = raf(() => {
+    flushPendingMove()
+  })
+}
+
 const onTouchStart = (e: any) => {
   const touches = e.touches || []
   if (touches.length >= 2) {
@@ -458,20 +494,24 @@ const onTouchMove = (e: any) => {
     if (pinchStartDistance > 0) {
       const next = pinchStartZoom * (dist / pinchStartDistance)
       const max = props.maxZoom > 1 ? props.maxZoom : 3
-      zoom.value = clamp(next, 1, max)
-      clampPan()
+      pendingKind = 'pinch'
+      pendingZoom = clamp(next, 1, max)
+      scheduleMoveFlush()
     }
     return
   }
   if (moving && touches.length === 1 && !isPinching) {
     const p = touchPoint(touches[0])
-    translateX.value = panOriginX + (p.x - panStartX)
-    translateY.value = panOriginY + (p.y - panStartY)
-    clampPan()
+    pendingKind = 'pan'
+    pendingX = panOriginX + (p.x - panStartX)
+    pendingY = panOriginY + (p.y - panStartY)
+    scheduleMoveFlush()
   }
 }
 
 const onTouchEnd = (e: any) => {
+  cancelMoveRaf()
+  flushPendingMove()
   const touches = e.touches || []
   if (touches.length < 2) {
     isPinching = false
