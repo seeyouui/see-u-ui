@@ -71,6 +71,23 @@ pnpm perf:bench
 
 ## Results log
 
-| Round | PR      | Change                  | Before to After | Speedup               |
-| ----- | ------- | ----------------------- | --------------- | --------------------- |
-| P1    | pending | Harness + baseline only | n/a             | n/a (instrumentation) |
+| Round | PR                                                   | Change                                      | Before to After                    | Speedup               |
+| ----- | ---------------------------------------------------- | ------------------------------------------- | ---------------------------------- | --------------------- |
+| P1    | https://github.com/seeyouui/see-u-ui/pull/133 MERGED | Harness + baseline only                     | n/a                                | n/a (instrumentation) |
+| P2    | pending                                              | Table auto-virtual when height + large data | Table1000+height ~1249ms -> ~7.2ms | **~173x** (jsdom)     |
+
+## P2 detail — Table auto-virtual (2026-12-12 ~10:35 Asia/Shanghai)
+
+Change: omit virtual + set height/maxHeight + data.length >= virtualThreshold (default 100) => auto isVirtual.
+
+| Scenario                                           |           ms |
+| -------------------------------------------------- | -----------: |
+| Auto virtual (height 400, rowHeight 48, 1000 rows) |    **7.236** |
+| Explicit virtual: false same props                 | **1248.949** |
+| Speedup                                            |   **172.6x** |
+
+Honest caveats:
+
+- Requires a scroll container height (same as manual virtual: true).
+- Without height, large tables still full-render (~1300ms @1000) — next target.
+- Lab jsdom mount times, not device FPS.

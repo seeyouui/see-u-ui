@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
+import { nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import SeeTable from '@/uni_modules/see-u-ui/components/see-table/see-table.vue'
 
@@ -241,6 +242,34 @@ describe('SeeTable regressions', () => {
     // No expand rows should be visible
     const expandRows = wrapper.findAll('.see-table__expand-row')
     expect(expandRows.length).toBe(0)
+    wrapper.unmount()
+  })
+
+  it('auto-enables virtual for large data when height is set and virtual is omitted', async () => {
+    const data = Array.from({ length: 120 }, (_, i) => ({ id: i, name: 'n' + i, age: 20 }))
+    const columns = [
+      { key: 'id', title: 'ID', width: 80 },
+      { key: 'name', title: 'Name', width: 120 }
+    ]
+    const wrapper = mount(SeeTable, {
+      props: { data, columns, rowKey: 'id', height: 400, rowHeight: 40 }
+    })
+    await nextTick()
+    expect(wrapper.find('.see-table').classes()).toContain('see-table--virtual')
+    const rows = wrapper.findAll('.see-table__row')
+    expect(rows.length).toBeGreaterThan(0)
+    expect(rows.length).toBeLessThan(120)
+    wrapper.unmount()
+  })
+
+  it('keeps virtual off when explicitly false even with height + large data', async () => {
+    const data = Array.from({ length: 120 }, (_, i) => ({ id: i, name: 'n' + i, age: 20 }))
+    const columns = [{ key: 'id', title: 'ID', width: 80 }]
+    const wrapper = mount(SeeTable, {
+      props: { data, columns, rowKey: 'id', height: 400, virtual: false }
+    })
+    await nextTick()
+    expect(wrapper.find('.see-table').classes()).not.toContain('see-table--virtual')
     wrapper.unmount()
   })
 })
