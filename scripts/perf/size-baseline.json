@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T04:00:01.328Z",
+  "generatedAt": "2026-12-12T04:07:25.261Z",
   "library": {
     "componentsVue": {
       "files": 151,
@@ -23,8 +23,8 @@
     },
     "locale": {
       "files": 149,
-      "raw": 53621,
-      "gzip": 11555
+      "raw": 42489,
+      "gzip": 9835
     },
     "indexTs": {
       "files": 1,
