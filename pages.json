@@ -290,6 +290,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeCheckList/index",
+      "style": {
+        "navigationBarTitleText": "CheckList 可勾选列表",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeLoadingIcon/index",
