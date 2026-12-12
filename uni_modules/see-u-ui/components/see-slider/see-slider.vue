@@ -102,6 +102,7 @@
  * @property {String}         name          表单字段名
  */
 import { computed, getCurrentInstance, inject, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import { formKey } from '../../utils/shared/form-keys'
 import type { FormContext, SliderSize, TrackRect } from './type'
 import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
@@ -398,6 +399,37 @@ function getClosestThumb(clientX: number, clientY: number): 'min' | 'max' {
   return distToMin <= distToMax ? 'min' : 'max'
 }
 
+/** Coalesce slider drag value writes to one frame. */
+let moveRaf: RafHandle = 0
+let pendingX: number | null = null
+let pendingY: number | null = null
+
+function cancelMoveRaf() {
+  if (moveRaf) {
+    cancelRaf(moveRaf)
+    moveRaf = 0
+  }
+}
+
+function flushPendingMove() {
+  moveRaf = 0
+  if (pendingX === null || pendingY === null) return
+  const x = pendingX
+  const y = pendingY
+  pendingX = null
+  pendingY = null
+  updateValue(x, y)
+}
+
+function scheduleMove(clientX: number, clientY: number) {
+  pendingX = clientX
+  pendingY = clientY
+  if (moveRaf) return
+  moveRaf = raf(() => {
+    flushPendingMove()
+  })
+}
+
 /** 根据坐标更新值 */
 function updateValue(clientX: number, clientY: number) {
   const percent = getPercentByPosition(clientX, clientY)
@@ -452,12 +484,14 @@ function onTouchMove(e: TouchEvent) {
   if (e.touches.length === 0) return
 
   const touch = e.touches[0]
-  updateValue(touch.clientX, touch.clientY)
+  scheduleMove(touch.clientX, touch.clientY)
 }
 
 function onTouchEnd() {
   if (!isDragging.value) return
 
+  cancelMoveRaf()
+  flushPendingMove()
   isDragging.value = false
   emit('onDragEnd')
 }
@@ -484,7 +518,7 @@ async function onMouseDown(e: MouseEvent) {
 function onDocumentMouseMove(e: MouseEvent) {
   // #ifdef H5
   if (!isDragging.value) return
-  updateValue(e.clientX, e.clientY)
+  scheduleMove(e.clientX, e.clientY)
   // #endif
 }
 
@@ -492,6 +526,8 @@ function onDocumentMouseUp() {
   // #ifdef H5
   if (!isDragging.value) return
 
+  cancelMoveRaf()
+  flushPendingMove()
   isDragging.value = false
   isMouseDown.value = false
   emit('onDragEnd')
@@ -531,6 +567,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  cancelMoveRaf()
   // #ifdef H5
   document.removeEventListener('mousemove', onDocumentMouseMove)
   document.removeEventListener('mouseup', onDocumentMouseUp)
