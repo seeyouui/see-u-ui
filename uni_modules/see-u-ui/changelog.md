@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(drawer): 新增 SeeDrawer 抽屉（left/right、title/footer、size、beforeClose） round 124
+
 - fix(waterfall): shortest distribute + global click index + resetLoading (round 123)
 
 - docs(demo): CityLocate mode toolbar + older EN docs parity (round 122)

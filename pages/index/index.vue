@@ -138,6 +138,7 @@ const list = [
     titleKey: 'home.section.feedback',
     componentsList: [
       { en: 'Popup', zh: '弹出层', url: '/pages/seePopup/index' },
+      { en: 'Drawer', zh: '抽屉', url: '/pages/seeDrawer/index' },
       { en: 'Toast', zh: '消息提示', url: '/pages/seeToast/index' },
       { en: 'Notify', zh: '顶部通知', url: '/pages/seeNotify/index' },
       { en: 'Modal', zh: '模态框', url: '/pages/seeModal/index' },
