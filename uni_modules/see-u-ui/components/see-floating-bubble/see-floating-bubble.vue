@@ -43,6 +43,7 @@
  * @event {Function} onOffsetChange 拖拽结束
  */
 import { computed, ref, watch } from 'vue'
+import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import type { FloatingBubbleGap, FloatingBubbleMagnetic, FloatingBubbleOffset, SeeFloatingBubbleEmits, SeeFloatingBubbleProps } from './type'
 
 defineOptions({ name: 'SeeFloatingBubble' })
@@ -141,6 +142,9 @@ let startX = 0
 let startY = 0
 let originX = 0
 let originY = 0
+/** Coalesce bubble drag offset writes to one frame (fewer re-renders / setData). */
+let moveRaf: RafHandle = 0
+let pendingOffset: FloatingBubbleOffset | null = null
 
 watch(
   () => props.offset,
@@ -223,6 +227,29 @@ const handleClick = () => {
   emit('onClick')
 }
 
+const cancelMoveRaf = () => {
+  if (moveRaf) {
+    cancelRaf(moveRaf)
+    moveRaf = 0
+  }
+}
+
+const flushPendingMove = () => {
+  moveRaf = 0
+  if (!pendingOffset) return
+  const next = pendingOffset
+  pendingOffset = null
+  innerOffset.value = next
+  emitOffset(next, false)
+}
+
+const scheduleMoveFlush = () => {
+  if (moveRaf) return
+  moveRaf = raf(() => {
+    flushPendingMove()
+  })
+}
+
 const onTouchStart = (e: TouchEvent) => {
   if (!canDrag.value) return
   const touches = listTouches(e.touches)
@@ -251,12 +278,14 @@ const onTouchMove = (e: TouchEvent) => {
   if (props.axis === 'both' || props.axis === 'y') nextY = originY + dy
 
   const next = clampOffset(nextX, nextY)
-  innerOffset.value = next
-  emitOffset(next, false)
+  pendingOffset = next
+  scheduleMoveFlush()
 }
 
 const onTouchEnd = () => {
   if (!dragging.value) return
+  cancelMoveRaf()
+  flushPendingMove()
   dragging.value = false
   if (!canDrag.value) return
 

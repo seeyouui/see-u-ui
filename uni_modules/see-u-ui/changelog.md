@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(floating-bubble): coalesce drag touchmove updates via rAF (perf P15)
+
 - perf(tree): implement optional isVirtual window for large expanded trees (perf P14)
 
 - perf(index-list): optional isVirtual window for large lists (perf P13)
