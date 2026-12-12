@@ -57,6 +57,7 @@
  * @event {Function} onUpdate:refreshing 刷新状态同步
  */
 import { computed, ref, watch, onUnmounted } from 'vue'
+import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import SeeLoadingIcon from '../see-loading-icon/see-loading-icon.vue'
 import type { SeePullRefreshProps, SeePullRefreshEmits, SeePullRefreshExpose, PullRefreshStatus } from './type'
 
@@ -84,6 +85,10 @@ const ceiling = ref(true)
 let startY = 0
 let touching = false
 let successTimer: ReturnType<typeof setTimeout> | null = null
+/** Coalesce touchmove distance/status writes to one frame (fewer setData / re-renders). */
+let moveRaf: RafHandle = 0
+let pendingDistance: number | null = null
+let pendingStatus: PullRefreshStatus | null = null
 
 const resolvedPullingText = computed(() => props.pullingText || '下拉即可刷新')
 const resolvedLoosingText = computed(() => props.loosingText || '释放即可刷新')
@@ -186,6 +191,37 @@ watch(
   }
 )
 
+const cancelMoveRaf = () => {
+  if (moveRaf) {
+    cancelRaf(moveRaf)
+    moveRaf = 0
+  }
+}
+
+const flushPendingMove = () => {
+  moveRaf = 0
+  const nextDistance = pendingDistance
+  const nextStatus = pendingStatus
+  pendingDistance = null
+  pendingStatus = null
+  if (nextDistance !== null && distance.value !== nextDistance) {
+    distance.value = nextDistance
+  }
+  if (nextStatus !== null) {
+    if (status.value !== nextStatus) setStatus(nextStatus)
+    else emitChange()
+  } else if (nextDistance !== null) {
+    emitChange()
+  }
+}
+
+const scheduleMoveFlush = () => {
+  if (moveRaf) return
+  moveRaf = raf(() => {
+    flushPendingMove()
+  })
+}
+
 const onTouchStart = (e: TouchEvent) => {
   if (props.isDisabled || status.value === 'loading' || status.value === 'success') return
   updateCeiling()
@@ -202,7 +238,10 @@ const onTouchMove = (e: TouchEvent) => {
 
   const delta = touch.clientY - startY
   if (delta <= 0 || !ceiling.value) {
-    if (distance.value !== 0 && delta <= 0) {
+    if ((distance.value !== 0 || pendingDistance !== null) && delta <= 0) {
+      cancelMoveRaf()
+      pendingDistance = null
+      pendingStatus = null
       distance.value = 0
       setStatus('normal')
     }
@@ -219,18 +258,17 @@ const onTouchMove = (e: TouchEvent) => {
   }
 
   const next = easeDistance(delta)
-  distance.value = next
   const nextStatus: PullRefreshStatus = next >= props.pullDistance ? 'loosing' : 'pulling'
-  if (status.value !== nextStatus) {
-    setStatus(nextStatus)
-  } else {
-    emitChange()
-  }
+  pendingDistance = next
+  pendingStatus = nextStatus
+  scheduleMoveFlush()
 }
 
 const onTouchEnd = () => {
   if (!touching) return
   touching = false
+  cancelMoveRaf()
+  flushPendingMove()
   if (props.isDisabled) {
     reset()
     return
@@ -244,6 +282,9 @@ const onTouchEnd = () => {
 
 onUnmounted(() => {
   clearSuccessTimer()
+  cancelMoveRaf()
+  pendingDistance = null
+  pendingStatus = null
 })
 
 defineExpose<SeePullRefreshExpose>({ finish })
