@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(image-preview): coalesce pinch/pan touchmove updates via rAF (perf P19)
+
 - perf(color-picker): coalesce drag touchmove updates via rAF (perf P18)
 
 - perf(slider): coalesce drag touchmove updates via rAF (perf P17)
