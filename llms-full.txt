@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 140 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 141 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -3344,6 +3344,49 @@ notify.show({ message: '自定义通知', type: 'warning', isClosable: true })
 ```
 ```html
 <see-notify v-model:show="show" message="这是一条通知消息" type="success" />
+```
+
+### Popconfirm 气泡确认框 `<see-popconfirm>`
+
+点击触发器后弹出附带确认/取消的气泡，适合删除、提交等高危轻量确认；基于 Popover，支持位置、警示图标与 beforeClose。
+文档: https://www.seeuui.cn/components/popconfirm/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| show | `boolean` | 否 | false | 是否显示（v-model） |
+| title | `string` | 否 | '' | 标题 |
+| content | `string` | 否 | '' | 确认文案 / 正文 |
+| position | `PopoverPosition` | 否 | 'top' | 弹出位置（同 Popover） |
+| confirmText | `string` | 否 | '' | 确认按钮文字 |
+| cancelText | `string` | 否 | '' | 取消按钮文字 |
+| isShowCancelBtn | `boolean` | 否 | true | 是否显示取消按钮 |
+| confirmType | `'primary' \| 'danger' \| 'warning'` | 否 | 'primary' | 确认按钮类型 |
+| isConfirmLoading | `boolean` | 否 | false | 确认按钮是否加载中 |
+| isConfirmDisabled | `boolean` | 否 | false | 确认按钮是否禁用 |
+| isShowIcon | `boolean` | 否 | true | 是否显示警示图标 |
+| isDisabled | `boolean` | 否 | false | 是否禁用（点击触发器不弹出） |
+| isShowArrow | `boolean` | 否 | true | 是否显示箭头 |
+| offset | `number` | 否 | 12 | 偏移距离(rpx) |
+| zIndex | `number` | 否 | 2000 | z-index |
+| width | `string` | 否 | 'auto' | 气泡宽度 |
+| maxWidth | `string` | 否 | '560rpx' | 最大宽度 |
+| beforeClose | `((action: 'confirm' \| 'cancel') => boolean \| Promise<boolean>) \| null` | 否 | null | 关闭前钩子，返回 false 阻止关闭 |
+
+**Slots**: `default`, `content`
+
+**示例**
+
+```html
+<see-popconfirm content="确定删除该项吗？" @on-confirm="onDelete">
+  <see-button title="删除" type="error" />
+</see-popconfirm>
+```
+```html
+<see-popconfirm title="危险操作" content="删除后不可恢复" confirm-type="danger" confirm-text="删除" @on-confirm="onDelete">
+  <see-button title="删除" type="error" size="small" />
+</see-popconfirm>
 ```
 
 ### Popover 弹窗提示 `<see-popover>`

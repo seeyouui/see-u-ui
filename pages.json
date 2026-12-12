@@ -756,6 +756,14 @@
       }
     },
     {
+      "path": "pages/seePopconfirm/index",
+      "style": {
+        "navigationBarTitleText": "Popconfirm 气泡确认框",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeAlert/index",
       "style": {
         "navigationBarTitleText": "Alert 警告提示",

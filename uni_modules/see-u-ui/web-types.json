@@ -9657,6 +9657,184 @@
           "slots": []
         },
         {
+          "name": "see-popconfirm",
+          "description": "点击触发器后弹出附带确认/取消的气泡，适合删除、提交等高危轻量确认；基于 Popover，支持位置、警示图标与 beforeClose。",
+          "doc-url": "https://www.seeuui.cn/components/popconfirm/",
+          "attributes": [
+            {
+              "name": "show",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示（v-model）",
+              "default": "false"
+            },
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "标题",
+              "default": "''"
+            },
+            {
+              "name": "content",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "确认文案 / 正文",
+              "default": "''"
+            },
+            {
+              "name": "position",
+              "value": {
+                "kind": "expression",
+                "type": "PopoverPosition"
+              },
+              "description": "弹出位置（同 Popover）",
+              "default": "'top'"
+            },
+            {
+              "name": "confirmText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "确认按钮文字",
+              "default": "''"
+            },
+            {
+              "name": "cancelText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "取消按钮文字",
+              "default": "''"
+            },
+            {
+              "name": "isShowCancelBtn",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示取消按钮",
+              "default": "true"
+            },
+            {
+              "name": "confirmType",
+              "value": {
+                "kind": "expression",
+                "type": "'primary' | 'danger' | 'warning'"
+              },
+              "description": "确认按钮类型",
+              "default": "'primary'"
+            },
+            {
+              "name": "isConfirmLoading",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "确认按钮是否加载中",
+              "default": "false"
+            },
+            {
+              "name": "isConfirmDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "确认按钮是否禁用",
+              "default": "false"
+            },
+            {
+              "name": "isShowIcon",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示警示图标",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用（点击触发器不弹出）",
+              "default": "false"
+            },
+            {
+              "name": "isShowArrow",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示箭头",
+              "default": "true"
+            },
+            {
+              "name": "offset",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "偏移距离(rpx)",
+              "default": "12"
+            },
+            {
+              "name": "zIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "z-index",
+              "default": "2000"
+            },
+            {
+              "name": "width",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "气泡宽度",
+              "default": "'auto'"
+            },
+            {
+              "name": "maxWidth",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "最大宽度",
+              "default": "'560rpx'"
+            },
+            {
+              "name": "beforeClose",
+              "value": {
+                "kind": "expression",
+                "type": "((action: 'confirm' | 'cancel') => boolean | Promise<boolean>) | null"
+              },
+              "description": "关闭前钩子，返回 false 阻止关闭",
+              "default": "null"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            },
+            {
+              "name": "content"
+            }
+          ]
+        },
+        {
           "name": "see-popover",
           "description": "依附于触发元素的气泡卡片，默认插槽为触发器、#content 插槽为气泡内容，支持 12 个弹出方位、click/hover/manual 触发方式与箭头、关闭按钮",
           "doc-url": "https://www.seeuui.cn/components/popover/",

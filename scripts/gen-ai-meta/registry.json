@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-12T00:26:37.449Z",
-  "total": 140,
-  "withMeta": 140,
+  "generatedAt": "2026-12-12T00:39:09.171Z",
+  "total": 141,
+  "withMeta": 141,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -8903,6 +8903,156 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeePopconfirm",
+      "tag": "see-popconfirm",
+      "title": "气泡确认框",
+      "titleEn": "Popconfirm",
+      "category": "反馈组件",
+      "description": "点击触发器后弹出附带确认/取消的气泡，适合删除、提交等高危轻量确认；基于 Popover，支持位置、警示图标与 beforeClose。",
+      "docUrl": "/components/popconfirm/",
+      "props": [
+        {
+          "name": "show",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示（v-model）",
+          "default": "false"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "标题",
+          "default": "''"
+        },
+        {
+          "name": "content",
+          "required": false,
+          "type": "string",
+          "description": "确认文案 / 正文",
+          "default": "''"
+        },
+        {
+          "name": "position",
+          "required": false,
+          "type": "PopoverPosition",
+          "description": "弹出位置（同 Popover）",
+          "default": "'top'"
+        },
+        {
+          "name": "confirmText",
+          "required": false,
+          "type": "string",
+          "description": "确认按钮文字",
+          "default": "''"
+        },
+        {
+          "name": "cancelText",
+          "required": false,
+          "type": "string",
+          "description": "取消按钮文字",
+          "default": "''"
+        },
+        {
+          "name": "isShowCancelBtn",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示取消按钮",
+          "default": "true"
+        },
+        {
+          "name": "confirmType",
+          "required": false,
+          "type": "'primary' | 'danger' | 'warning'",
+          "description": "确认按钮类型",
+          "default": "'primary'"
+        },
+        {
+          "name": "isConfirmLoading",
+          "required": false,
+          "type": "boolean",
+          "description": "确认按钮是否加载中",
+          "default": "false"
+        },
+        {
+          "name": "isConfirmDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "确认按钮是否禁用",
+          "default": "false"
+        },
+        {
+          "name": "isShowIcon",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示警示图标",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用（点击触发器不弹出）",
+          "default": "false"
+        },
+        {
+          "name": "isShowArrow",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示箭头",
+          "default": "true"
+        },
+        {
+          "name": "offset",
+          "required": false,
+          "type": "number",
+          "description": "偏移距离(rpx)",
+          "default": "12"
+        },
+        {
+          "name": "zIndex",
+          "required": false,
+          "type": "number",
+          "description": "z-index",
+          "default": "2000"
+        },
+        {
+          "name": "width",
+          "required": false,
+          "type": "string",
+          "description": "气泡宽度",
+          "default": "'auto'"
+        },
+        {
+          "name": "maxWidth",
+          "required": false,
+          "type": "string",
+          "description": "最大宽度",
+          "default": "'560rpx'"
+        },
+        {
+          "name": "beforeClose",
+          "required": false,
+          "type": "((action: 'confirm' | 'cancel') => boolean | Promise<boolean>) | null",
+          "description": "关闭前钩子，返回 false 阻止关闭",
+          "default": "null"
+        }
+      ],
+      "emits": [],
+      "slots": ["default", "content"],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-popconfirm content=\"确定删除该项吗？\" @on-confirm=\"onDelete\">\n  <see-button title=\"删除\" type=\"error\" />\n</see-popconfirm>"
+        },
+        {
+          "title": "危险确认",
+          "code": "<see-popconfirm title=\"危险操作\" content=\"删除后不可恢复\" confirm-type=\"danger\" confirm-text=\"删除\" @on-confirm=\"onDelete\">\n  <see-button title=\"删除\" type=\"error\" size=\"small\" />\n</see-popconfirm>"
+        }
+      ],
+      "related": ["SeePopover", "SeeModal", "SeeActionSheet", "SeeTooltip"]
     },
     {
       "name": "SeePopover",
