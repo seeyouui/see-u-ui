@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-12-12T02:27:24.047Z",
+  "env": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "vitest": true
+  },
+  "unit": "ms (median of N mounts; warmup discarded)",
+  "samples": [
+    {
+      "name": "SeeTable/200rows",
+      "n": 8,
+      "mountMs": 86.11,
+      "updateMs": 21.853,
+      "perMountMs": 86.11,
+      "perUpdateMs": 21.853,
+      "meanMountMs": 87.089,
+      "meanUpdateMs": 22.668
+    },
+    {
+      "name": "SeeTable/1000rows",
+      "n": 5,
+      "mountMs": 1300.057,
+      "updateMs": 109.258,
+      "perMountMs": 1300.057,
+      "perUpdateMs": 109.258,
+      "meanMountMs": 1301.091,
+      "meanUpdateMs": 109.005
+    },
+    {
+      "name": "SeeVirtualList/1000",
+      "n": 8,
+      "mountMs": 2.058,
+      "updateMs": 0.783,
+      "perMountMs": 2.058,
+      "perUpdateMs": 0.783,
+      "meanMountMs": 2.065,
+      "meanUpdateMs": 0.802
+    },
+    {
+      "name": "SeeList/200",
+      "n": 8,
+      "mountMs": 7.491,
+      "updateMs": 2.987,
+      "perMountMs": 7.491,
+      "perUpdateMs": 2.987,
+      "meanMountMs": 8.674,
+      "meanUpdateMs": 3.018
+    },
+    {
+      "name": "SeeWaterfall/100",
+      "n": 8,
+      "mountMs": 4.721,
+      "updateMs": 1.851,
+      "perMountMs": 4.721,
+      "perUpdateMs": 1.851,
+      "meanMountMs": 5.506,
+      "meanUpdateMs": 1.851
+    },
+    {
+      "name": "SeeCalendar/default",
+      "n": 8,
+      "mountMs": 9.856,
+      "updateMs": 2.549,
+      "perMountMs": 9.856,
+      "perUpdateMs": 2.549,
+      "meanMountMs": 12.649,
+      "meanUpdateMs": 2.864
+    },
+    {
+      "name": "SeeIndexList/26x10",
+      "n": 5,
+      "mountMs": 11.04,
+      "updateMs": 0,
+      "perMountMs": 11.04,
+      "perUpdateMs": 0,
+      "meanMountMs": 12.845,
+      "meanUpdateMs": 0
+    },
+    {
+      "name": "SeeForm/20inputs",
+      "n": 5,
+      "mountMs": 13.817,
+      "updateMs": 0,
+      "perMountMs": 13.817,
+      "perUpdateMs": 0,
+      "meanMountMs": 13.897,
+      "meanUpdateMs": 0
+    }
+  ]
+}

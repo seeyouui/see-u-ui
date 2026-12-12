@@ -55,7 +55,10 @@
     "ai:format": "prettier --write --log-level warn scripts/gen-ai-meta/registry.json scripts/gen-ai-meta/report.json uni_modules/see-u-ui/web-types.json AGENTS.md CLAUDE.md",
     "ai:check": "pnpm ai:gen && git diff --exit-code -- scripts/gen-ai-meta/registry.json scripts/gen-ai-meta/report.json uni_modules/see-u-ui/web-types.json AGENTS.md CLAUDE.md llms.txt llms-full.txt .cursorrules scripts/gen-ai-meta/_artifacts.txt scripts/gen-ai-meta/_web-types.txt scripts/gen-ai-meta/metrics.txt",
     "typecheck": "vue-tsc --noEmit -p tsconfig.typecheck.json",
-    "typecheck:all": "vue-tsc --noEmit -p tsconfig.pages-tests.json"
+    "typecheck:all": "vue-tsc --noEmit -p tsconfig.pages-tests.json",
+    "perf:size": "node scripts/perf/bench-size.mjs",
+    "perf:mount": "vitest run scripts/perf/bench-mount.test.ts",
+    "perf:bench": "pnpm perf:size && pnpm perf:mount"
   },
   "config": {
     "commitizen": {
