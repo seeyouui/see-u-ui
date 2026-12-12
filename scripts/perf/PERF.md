@@ -25,7 +25,7 @@ pnpm perf:bench
 | All component .vue (151 files) | 1.18 MB  | 277.3 KB |
 | Library .scss                  | 16.5 KB  | 4.1 KB   |
 | utils/                         | 176.4 KB | 49.5 KB  |
-| locale/                        | 87.4 KB  | 22.3 KB  |
+| locale/                        | 52.4 KB  | 11.3 KB  |
 | install.ts                     | 11.8 KB  | -        |
 
 ### Heavy component directories (on-demand proxy)
@@ -73,17 +73,18 @@ pnpm perf:bench
 
 ## Results log
 
-| Round | PR                                                                         | Change                                                         | Before → After                                            | Speedup                                      |
-| ----- | -------------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------- |
-| P1    | https://github.com/seeyouui/see-u-ui/pull/133 **MERGED**                   | Harness + baseline only                                        | n/a                                                       | n/a (instrumentation)                        |
-| P2    | https://github.com/seeyouui/see-u-ui/pull/134 **MERGED**                   | Table auto-virtual when height + large data                    | Table1000+height ~1249ms → ~7.2ms                         | **~173x** (jsdom)                            |
-| P3    | https://github.com/seeyouui/see-u-ui/pull/135 **MERGED** then **REVERTED** | no-height auto-virtual (forced 400px)                          | measured ~113x but **layout-breaking**                    | **not counted** toward 100x                  |
-| P3b   | https://github.com/seeyouui/see-u-ui/pull/136 **MERGED**                   | Restore height-gated auto-virtual (P2 compat)                  | n/a (compat fix)                                          | n/a                                          |
-| P4    | https://github.com/seeyouui/see-u-ui/pull/137 **MERGED**                   | PullRefresh rAF-coalesce touchmove updates                     | 46 touchmoves onChange ~46 → <20                          | **~10–46x fewer** reactive updates (gesture) |
-| P5    | https://github.com/seeyouui/see-u-ui/pull/138 **MERGED**                   | Drag + SwipeAction rAF-coalesce touchmove                      | Drag 30 moves onDrag ~30 → <15; swipe offset 1/frame      | **~2–30x fewer** reactive updates (gesture)  |
-| P6    | https://github.com/seeyouui/see-u-ui/pull/139 **MERGED**                   | Fab drag touchmove rAF coalesce                                | 30 move position writes → 1/frame                         | **~10–30x fewer** reactive updates (gesture) |
-| P7    | https://github.com/seeyouui/see-u-ui/pull/140 **MERGED**                   | Drop unnecessary deep watchers (Calendar/Table pagination)     | 50 Calendar setProps ~75–85ms both ways (≈no jsdom delta) | **hygiene** (not counted as speedup)         |
-| P8    | https://github.com/seeyouui/see-u-ui/pull/141 **MERGED**                   | Strip `*.demo.*` keys from production locale (demo app opt-in) | locale/ 278.7KB/66.6KB gzip → 87.4KB/22.3KB gzip          | **~3.2x smaller** locale source (gzip ~3.0x) |
+| Round | PR                                                                         | Change                                                         | Before → After                                            | Speedup                                          |
+| ----- | -------------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------ |
+| P1    | https://github.com/seeyouui/see-u-ui/pull/133 **MERGED**                   | Harness + baseline only                                        | n/a                                                       | n/a (instrumentation)                            |
+| P2    | https://github.com/seeyouui/see-u-ui/pull/134 **MERGED**                   | Table auto-virtual when height + large data                    | Table1000+height ~1249ms → ~7.2ms                         | **~173x** (jsdom)                                |
+| P3    | https://github.com/seeyouui/see-u-ui/pull/135 **MERGED** then **REVERTED** | no-height auto-virtual (forced 400px)                          | measured ~113x but **layout-breaking**                    | **not counted** toward 100x                      |
+| P3b   | https://github.com/seeyouui/see-u-ui/pull/136 **MERGED**                   | Restore height-gated auto-virtual (P2 compat)                  | n/a (compat fix)                                          | n/a                                              |
+| P4    | https://github.com/seeyouui/see-u-ui/pull/137 **MERGED**                   | PullRefresh rAF-coalesce touchmove updates                     | 46 touchmoves onChange ~46 → <20                          | **~10–46x fewer** reactive updates (gesture)     |
+| P5    | https://github.com/seeyouui/see-u-ui/pull/138 **MERGED**                   | Drag + SwipeAction rAF-coalesce touchmove                      | Drag 30 moves onDrag ~30 → <15; swipe offset 1/frame      | **~2–30x fewer** reactive updates (gesture)      |
+| P6    | https://github.com/seeyouui/see-u-ui/pull/139 **MERGED**                   | Fab drag touchmove rAF coalesce                                | 30 move position writes → 1/frame                         | **~10–30x fewer** reactive updates (gesture)     |
+| P7    | https://github.com/seeyouui/see-u-ui/pull/140 **MERGED**                   | Drop unnecessary deep watchers (Calendar/Table pagination)     | 50 Calendar setProps ~75–85ms both ways (≈no jsdom delta) | **hygiene** (not counted as speedup)             |
+| P8    | https://github.com/seeyouui/see-u-ui/pull/141 **MERGED**                   | Strip `*.demo.*` keys from production locale (demo app opt-in) | locale/ 278.7KB/66.6KB gzip → 87.4KB/22.3KB gzip          | **~3.2x smaller** locale source (gzip ~3.0x)     |
+| P9    | pending                                                                    | Move page-only locale keys into locale-demo                    | locale/ 87.4KB/22.3KB → 52.4KB/11.3KB gzip                | **~1.7x / ~2.0x** vs P8; **~5.3x / ~5.9x** vs P1 |
 
 ## P2 detail — Table auto-virtual with height (2026-12-12 ~10:35 Asia/Shanghai)
 
@@ -188,3 +189,14 @@ Honest caveats:
 - Whole `locale/` tree in the published uni_modules shrinks; demo keys live outside uni_modules.
 - Empty runtime stubs remain for demo-only modules (tiny); aggregators unchanged.
 - Not counted as the Table-style runtime 100x; counted as shipped-locale reduction.
+
+## P9 detail — page-only locale keys out of production (2026-12-12 ~12:00 Asia/Shanghai)
+
+Change: keys referenced only under `pages/` (not components/utils) moved into `locale-demo/`. Examples: navbar titles, `table.data.*` / `list.data.*` fixtures, markdown/parse samples, filter option copy, home/config demo strings. Public/runtime and unused-but-public API keys remain in production.
+
+| Surface      | Post-P8 |    After P9 |             vs P1 |
+| ------------ | ------: | ----------: | ----------------: |
+| locale/ raw  | 87.4 KB | **52.4 KB** | **~5.3x** smaller |
+| locale/ gzip | 22.3 KB | **11.3 KB** | **~5.9x** smaller |
+
+Honest: shipped-bytes win, not mount-time 100x. Compat-preserving for component runtime strings.

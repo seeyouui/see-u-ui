@@ -60,6 +60,7 @@ import form from './messages/form'
 import goodsAction from './messages/goodsAction'
 import grid from './messages/grid'
 import highlight from './messages/highlight'
+import home from './messages/home'
 import icon from './messages/icon'
 import image from './messages/image'
 import imagePreview from './messages/imagePreview'
@@ -81,6 +82,7 @@ import markdown from './messages/markdown'
 import marquee from './messages/marquee'
 import modal from './messages/modal'
 import navbarMini from './messages/navbarMini'
+import navbar from './messages/navbar'
 import noNetwork from './messages/noNetwork'
 import noticeBar from './messages/noticeBar'
 import notify from './messages/notify'
@@ -202,6 +204,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...goodsAction['zh-CN'],
     ...grid['zh-CN'],
     ...highlight['zh-CN'],
+    ...home['zh-CN'],
     ...icon['zh-CN'],
     ...image['zh-CN'],
     ...imagePreview['zh-CN'],
@@ -223,6 +226,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...marquee['zh-CN'],
     ...modal['zh-CN'],
     ...navbarMini['zh-CN'],
+    ...navbar['zh-CN'],
     ...noNetwork['zh-CN'],
     ...noticeBar['zh-CN'],
     ...notify['zh-CN'],
@@ -343,6 +347,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...goodsAction.en,
     ...grid.en,
     ...highlight.en,
+    ...home.en,
     ...icon.en,
     ...image.en,
     ...imagePreview.en,
@@ -364,6 +369,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...marquee.en,
     ...modal.en,
     ...navbarMini.en,
+    ...navbar.en,
     ...noNetwork.en,
     ...noticeBar.en,
     ...notify.en,
