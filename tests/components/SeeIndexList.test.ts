@@ -229,4 +229,41 @@ describe('SeeIndexList', () => {
     expect(empty.attributes('role')).toBe('status')
     expect(empty.attributes('aria-live')).toBe('polite')
   })
+
+  it('isVirtual 默认关闭时仍全量渲染', () => {
+    const big = Array.from({ length: 60 }, (_, i) => ({
+      index: String.fromCharCode(65 + (i % 3)),
+      name: 'N' + i
+    }))
+    const wrapper = mount(SeeIndexList, {
+      props: { data: big, height: 400 }
+    })
+    expect(wrapper.findAll('.see-index-list__item').length).toBe(60)
+    expect(wrapper.find('.see-index-list__virtual-track').exists()).toBe(false)
+  })
+
+  it('isVirtual 开启时窗口化节点', () => {
+    const big = Array.from({ length: 200 }, (_, i) => ({
+      index: String.fromCharCode(65 + (i % 26)),
+      name: 'N' + i
+    }))
+    const wrapper = mount(SeeIndexList, {
+      props: { data: big, height: 400, isVirtual: true }
+    })
+    const items = wrapper.findAll('.see-index-list__item').length
+    expect(items).toBeGreaterThan(0)
+    expect(items).toBeLessThan(200)
+    expect(wrapper.find('.see-index-list__virtual-track').exists()).toBe(true)
+  })
+
+  it('isVirtual 吸顶浮动标题存在', () => {
+    const big = Array.from({ length: 80 }, (_, i) => ({
+      index: String.fromCharCode(65 + (i % 4)),
+      name: 'N' + i
+    }))
+    const wrapper = mount(SeeIndexList, {
+      props: { data: big, height: 400, isVirtual: true, isStickyHeader: true }
+    })
+    expect(wrapper.find('.see-index-list__header--virtual-float').exists()).toBe(true)
+  })
 })

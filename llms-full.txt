@@ -4230,7 +4230,7 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 | isStickyHeader | `boolean` | 否 | - | 分组标题是否吸顶 |
 | stickyOffsetTop | `number` | 否 | 0 | 吸顶偏移（px），用于避开自定义导航栏等 |
 | height | `string \| number` | 否 | - | 列表高度 |
-| isVirtual | `boolean` | 否 | - | 是否启用虚拟滚动 |
+| isVirtual | `boolean` | 否 | - | 是否启用虚拟滚动（默认 false；开启后吸顶用浮动标题，索引导航用 scrollTop） |
 | ariaLabel | `string` | 否 | - | 根区域无障碍标签 |
 | ariaNavLabel | `string` | 否 | - | 右侧索引导航无障碍标签 |
 

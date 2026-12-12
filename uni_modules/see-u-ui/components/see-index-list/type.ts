@@ -36,7 +36,7 @@ export interface SeeIndexListProps {
   stickyOffsetTop?: number
   /** 列表高度 */
   height?: string | number
-  /** 是否启用虚拟滚动 */
+  /** 是否启用虚拟滚动（默认 false；开启后吸顶用浮动标题，索引导航用 scrollTop） */
   isVirtual?: boolean
   /** 根区域无障碍标签 */
   ariaLabel?: string

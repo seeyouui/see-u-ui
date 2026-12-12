@@ -7138,7 +7138,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
-              "description": "是否启用虚拟滚动"
+              "description": "是否启用虚拟滚动（默认 false；开启后吸顶用浮动标题，索引导航用 scrollTop）"
             },
             {
               "name": "ariaLabel",
