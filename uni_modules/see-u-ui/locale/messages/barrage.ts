@@ -1,9 +1,3 @@
-const zhCN = {
-  'barrage.demo.basic': '基础用法',
-  'barrage.demo.add': '发送一条弹幕'
-}
-const en = {
-  'barrage.demo.basic': 'Basic Usage',
-  'barrage.demo.add': 'Send barrage'
-}
+const zhCN = {}
+const en = {}
 export default { 'zh-CN': zhCN, en }

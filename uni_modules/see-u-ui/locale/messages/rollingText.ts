@@ -1,9 +1,3 @@
-const zhCN = {
-  'rollingText.demo.basic': '基础用法',
-  'rollingText.demo.replay': '切换数字重播'
-}
-const en = {
-  'rollingText.demo.basic': 'Basic Usage',
-  'rollingText.demo.replay': 'Replay with new value'
-}
+const zhCN = {}
+const en = {}
 export default { 'zh-CN': zhCN, en }

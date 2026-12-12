@@ -1,8 +1,5 @@
 const filter = {
   'zh-CN': {
-    'filter.demo.basic': '基础用法',
-    'filter.demo.values': '当前选中',
-    'filter.demo.open': '打开筛选',
     'filter.group.brand': '品牌',
     'filter.group.price': '价格',
     'filter.group.tag': '标签',
@@ -17,9 +14,6 @@ const filter = {
     'filter.opt.sale': '折扣'
   },
   en: {
-    'filter.demo.basic': 'Basic',
-    'filter.demo.values': 'Selected',
-    'filter.demo.open': 'Open filter',
     'filter.group.brand': 'Brand',
     'filter.group.price': 'Price',
     'filter.group.tag': 'Tags',

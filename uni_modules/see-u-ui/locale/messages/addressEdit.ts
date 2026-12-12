@@ -17,11 +17,7 @@ const zhCN = {
   'addressEdit.errorTel': '请填写手机号码',
   'addressEdit.errorTelFormat': '手机号码格式不正确',
   'addressEdit.errorArea': '请选择地区',
-  'addressEdit.errorDetail': '请填写详细地址',
-  'addressEdit.demo.basic': '基本用法',
-  'addressEdit.demo.withDelete': '显示删除',
-  'addressEdit.demo.withPostal': '显示邮编',
-  'addressEdit.demo.saved': '已保存：'
+  'addressEdit.errorDetail': '请填写详细地址'
 }
 
 const en = {
@@ -43,11 +39,7 @@ const en = {
   'addressEdit.errorTel': 'Please enter the phone number',
   'addressEdit.errorTelFormat': 'Invalid phone number',
   'addressEdit.errorArea': 'Please select an area',
-  'addressEdit.errorDetail': 'Please enter the detailed address',
-  'addressEdit.demo.basic': 'Basic',
-  'addressEdit.demo.withDelete': 'With delete',
-  'addressEdit.demo.withPostal': 'With postal code',
-  'addressEdit.demo.saved': 'Saved: '
+  'addressEdit.errorDetail': 'Please enter the detailed address'
 }
 
 export default { 'zh-CN': zhCN, en }
