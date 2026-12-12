@@ -3,16 +3,12 @@
  */
 const zhCN = {
   'countdown.day': '天',
-  'countdown.hour': '时',
-  'countdown.minute': '分',
-  'countdown.second': '秒'
+  'countdown.hour': '时'
 }
 
 const en = {
   'countdown.day': 'd',
-  'countdown.hour': 'h',
-  'countdown.minute': 'm',
-  'countdown.second': 's'
+  'countdown.hour': 'h'
 }
 
 export default { 'zh-CN': zhCN, en }

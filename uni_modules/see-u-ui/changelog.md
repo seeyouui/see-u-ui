@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(locale): move page-only message keys into locale-demo (perf P9)
+
 - perf(locale): strip `*.demo.*` keys from production messages; demo app loads locale-demo (perf P8)
 
 - perf(calendar/table): drop unnecessary deep watchers on modelValue/pagination (perf P7)
