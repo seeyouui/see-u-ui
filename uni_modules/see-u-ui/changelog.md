@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(table): auto-enable row virtualization for large data when height/maxHeight set (perf P2)
+
 - chore(perf): add mount/size benchmark harness + baseline (perf P1)
 
 - feat(indicator): 新增 SeeIndicator 指示器（dots/line/number、可点击） round 129

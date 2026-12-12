@@ -5,7 +5,7 @@
  * 行/单元格点击、排序、选择、展开行、树形数据、分页联动、吸顶表头、
  * 固定列、虚拟行、虚拟列及高级组合。
  */
-import { computed, toRef, getCurrentInstance } from 'vue'
+import { computed, toRef, getCurrentInstance, watchEffect } from 'vue'
 import { useI18n } from '../../locale'
 import type { SeeTableProps, SeeTableColumn } from './type'
 import { useTableColumns } from './hooks/useTableColumns'
@@ -46,7 +46,7 @@ const props = withDefaults(defineProps<SeeTableProps>(), {
   childrenField: 'children',
   indent: 24,
   defaultExpandAll: false,
-  virtual: false,
+  virtualThreshold: 100,
   virtualX: false,
   rowHeight: 0,
   estimatedRowHeight: 0,
@@ -66,6 +66,29 @@ const emit = defineEmits<{
 
 // ========== 列处理 ==========
 const columnsRef = toRef(props, 'columns')
+
+/** 有效虚拟行开关：显式 true/false 优先；未传则在有高度容器 + 大数据时自动开启 */
+const hasScrollContainer = computed(() => {
+  const h = props.height
+  const mh = props.maxHeight
+  const meaningful = (v: unknown) => v !== undefined && v !== null && v !== ''
+  return meaningful(h) || meaningful(mh)
+})
+
+/** Boolean props default to false when omitted in Vue — detect explicit virtual= */
+const virtualPropProvided = computed(() => {
+  const raw = getCurrentInstance()?.vnode.props
+  if (!raw) return false
+  return 'virtual' in raw
+})
+
+const isVirtual = computed(() => {
+  if (virtualPropProvided.value) return !!props.virtual
+  if (props.tree) return false
+  const len = (props.data ?? []).length
+  if (len < (props.virtualThreshold || 100)) return false
+  return hasScrollContainer.value
+})
 
 /** 递归收集叶子列（用于查找特殊列） */
 const flatLeafColumns = computed(() => {
@@ -233,7 +256,7 @@ const {
   onScroll: handleVirtualScroll,
   setViewportSize
 } = useTableVirtual({
-  virtual: toRef(props, 'virtual'),
+  virtual: isVirtual,
   virtualX: toRef(props, 'virtualX'),
   rowHeight: toRef(props, 'rowHeight'),
   estimatedRowHeight: toRef(props, 'estimatedRowHeight'),
@@ -245,7 +268,7 @@ const {
 
 /** 虚拟行渲染数据（普通/树形混合，模板里按场景选用） */
 const virtualRows = computed(() => {
-  if (!props.virtual) return renderSourceData.value
+  if (!isVirtual.value) return renderSourceData.value
   return renderSourceData.value.slice(rowStartIndex.value, rowEndIndex.value)
 })
 
@@ -256,7 +279,7 @@ const treeRenderRows = computed<TreeFlatRow[]>(() => {
     const start = (currentPage.value - 1) * pageSize.value
     rows = rows.slice(start, start + pageSize.value)
   }
-  if (!props.virtual) return rows
+  if (!isVirtual.value) return rows
   return rows.slice(rowStartIndex.value, rowEndIndex.value)
 })
 
@@ -282,7 +305,7 @@ const virtualHeaderRows = computed(() => {
 
 /** 统一滚动处理 */
 const onBodyScroll = (event: unknown) => {
-  if (props.virtual || props.virtualX) {
+  if (isVirtual.value || props.virtualX) {
     handleVirtualScroll(event)
     // 虚拟滚动范围变更后派发事件
     emit('onRangeChange', {
@@ -295,20 +318,18 @@ const onBodyScroll = (event: unknown) => {
   emit('onScroll', event)
 }
 
-/** 初始化视口尺寸（虚拟滚动依赖此值计算可见行数） */
-if (props.virtual || props.virtualX) {
+/** 同步视口尺寸（虚拟滚动依赖此值计算可见行数） */
+watchEffect(() => {
+  if (!(isVirtual.value || props.virtualX)) return
   let h = 0
-  if (props.height) {
-    h = typeof props.height === 'number' ? props.height : parseInt(String(props.height), 10) || 0
-  } else if (props.maxHeight) {
-    h = typeof props.maxHeight === 'number' ? props.maxHeight : parseInt(String(props.maxHeight), 10) || 0
-  } else {
-    h = 400
+  if (hasScrollContainer.value) {
+    const raw = props.height || props.maxHeight
+    h = typeof raw === 'number' ? raw : parseInt(String(raw), 10) || 0
   }
-  // 初始化宽度：使用系统屏幕宽度作为近似值
+  if (h <= 0) h = 400
   const w = typeof uni !== 'undefined' && uni.getSystemInfoSync ? uni.getSystemInfoSync().windowWidth : 375
   setViewportSize(w, h)
-}
+})
 
 // ========== 计算属性 ==========
 const safeData = computed(() => props.data ?? [])
@@ -362,7 +383,7 @@ const rootClasses = computed(() => [
     'see-table--loading': props.loading,
     'see-table--error': props.error,
     'see-table--sticky-header': props.stickyHeader,
-    'see-table--virtual': props.virtual,
+    'see-table--virtual': isVirtual.value,
     'see-table--virtual-x': props.virtualX
   }
 ])
@@ -389,7 +410,7 @@ const bodyStyle = computed(() => {
   const h = normalizeCssSize(props.height)
   const mh = normalizeCssSize(props.maxHeight)
   // 虚拟模式需要固定高度 + 纵向滚动
-  if (props.virtual) {
+  if (isVirtual.value) {
     if (h) {
       style.height = h
     } else if (mh) {
@@ -512,16 +533,16 @@ const pageNumbers = computed(() => {
     <template v-else>
       <scroll-view
         class="see-table__wrapper"
-        :class="{ 'see-table__wrapper--virtual': virtual }"
-        :scroll-x="!virtual || virtualX"
-        :scroll-y="!!virtual"
+        :class="{ 'see-table__wrapper--virtual': isVirtual }"
+        :scroll-x="!isVirtual || virtualX"
+        :scroll-y="!!isVirtual"
         :show-scrollbar="false"
         :style="bodyStyle"
         @scroll="handleScroll"
       >
         <view
           class="see-table__container"
-          :style="{ ...(tableWidth ? { width: tableWidth } : {}), ...(virtual ? { position: 'relative', minHeight: totalHeight + 'px' } : {}) }"
+          :style="{ ...(tableWidth ? { width: tableWidth } : {}), ...(isVirtual ? { position: 'relative', minHeight: totalHeight + 'px' } : {}) }"
         >
           <!-- 表头 -->
           <view v-if="showHeader" class="see-table__header" :class="{ 'see-table__header--sticky': stickyHeader }">
@@ -621,28 +642,31 @@ const pageNumbers = computed(() => {
           <!-- 表体 -->
           <view class="see-table__body">
             <!-- 虚拟滚动顶部占位 -->
-            <view v-if="virtual" class="see-table__virtual-spacer" :style="{ height: translateY + 'px' }" />
+            <view v-if="isVirtual" class="see-table__virtual-spacer" :style="{ height: translateY + 'px' }" />
 
             <!-- 树形数据渲染 -->
             <template v-if="tree">
               <template
                 v-for="(flatRow, localIndex) in treeRenderRows"
-                :key="getRowKey(flatRow.row, virtual ? rowStartIndex + localIndex : localIndex)"
+                :key="getRowKey(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)"
               >
                 <view
                   class="see-table__row"
-                  :class="{ 'see-table__row--even': stripe && (virtual ? rowStartIndex + localIndex : localIndex) % 2 === 1 }"
-                  @tap="handleRowClick(flatRow.row, virtual ? rowStartIndex + localIndex : localIndex)"
+                  :class="{ 'see-table__row--even': stripe && (isVirtual ? rowStartIndex + localIndex : localIndex) % 2 === 1 }"
+                  @tap="handleRowClick(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)"
                 >
                   <!-- 选择列（自动插入） -->
                   <view v-if="hasSelection && !selectionColumn" class="see-table__cell see-table__cell--selection">
                     <view
                       class="see-table__checkbox"
-                      :class="{ 'see-table__checkbox--checked': isRowSelected(flatRow.row, virtual ? rowStartIndex + localIndex : localIndex) }"
-                      @tap.stop="handleSelectRow(flatRow.row, virtual ? rowStartIndex + localIndex : localIndex)"
+                      :class="{ 'see-table__checkbox--checked': isRowSelected(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex) }"
+                      @tap.stop="handleSelectRow(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)"
                     >
                       <view class="see-table__checkbox-icon">
-                        <text v-if="isRowSelected(flatRow.row, virtual ? rowStartIndex + localIndex : localIndex)" class="see-table__checkbox-check">
+                        <text
+                          v-if="isRowSelected(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)"
+                          class="see-table__checkbox-check"
+                        >
                           ✓
                         </text>
                       </view>
@@ -658,11 +682,14 @@ const pageNumbers = computed(() => {
                   >
                     <view
                       class="see-table__checkbox"
-                      :class="{ 'see-table__checkbox--checked': isRowSelected(flatRow.row, virtual ? rowStartIndex + localIndex : localIndex) }"
-                      @tap.stop="handleSelectRow(flatRow.row, virtual ? rowStartIndex + localIndex : localIndex)"
+                      :class="{ 'see-table__checkbox--checked': isRowSelected(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex) }"
+                      @tap.stop="handleSelectRow(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)"
                     >
                       <view class="see-table__checkbox-icon">
-                        <text v-if="isRowSelected(flatRow.row, virtual ? rowStartIndex + localIndex : localIndex)" class="see-table__checkbox-check">
+                        <text
+                          v-if="isRowSelected(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)"
+                          class="see-table__checkbox-check"
+                        >
                           ✓
                         </text>
                       </view>
@@ -674,12 +701,12 @@ const pageNumbers = computed(() => {
                     <view
                       v-if="flatRow.hasChildren"
                       class="see-table__expand-icon"
-                      @tap.stop="handleToggleExpand(flatRow.row, virtual ? rowStartIndex + localIndex : localIndex)"
+                      @tap.stop="handleToggleExpand(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)"
                     >
                       <text
                         class="see-table__expand-arrow"
                         :class="{
-                          'see-table__expand-arrow--expanded': isNodeExpanded(flatRow.row, virtual ? rowStartIndex + localIndex : localIndex)
+                          'see-table__expand-arrow--expanded': isNodeExpanded(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)
                         }"
                       >
                         ▶
@@ -694,7 +721,7 @@ const pageNumbers = computed(() => {
                     :class="getColumnClass(indexColumn)"
                     :style="getColumnStyle(indexColumn)"
                   >
-                    <text class="see-table__cell-text">{{ getIndexValue(virtual ? rowStartIndex + localIndex : localIndex) }}</text>
+                    <text class="see-table__cell-text">{{ getIndexValue(isVirtual ? rowStartIndex + localIndex : localIndex) }}</text>
                   </view>
 
                   <!-- 虚拟列左侧占位 -->
@@ -707,18 +734,18 @@ const pageNumbers = computed(() => {
                     class="see-table__cell"
                     :class="getColumnClass(column)"
                     :style="[getColumnStyle(column), column.key === firstDataColumnKey ? { paddingLeft: flatRow.depth * indent + 24 + 'rpx' } : {}]"
-                    @tap.stop="handleCellClick(flatRow.row, column, virtual ? rowStartIndex + localIndex : localIndex)"
+                    @tap.stop="handleCellClick(flatRow.row, column, isVirtual ? rowStartIndex + localIndex : localIndex)"
                   >
                     <!-- 树形展开/收起图标（在第一数据列显示） -->
                     <view
                       v-if="column.key === firstDataColumnKey && flatRow.hasChildren"
                       class="see-table__tree-toggle"
-                      @tap.stop="handleToggleExpand(flatRow.row, virtual ? rowStartIndex + localIndex : localIndex)"
+                      @tap.stop="handleToggleExpand(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)"
                     >
                       <text
                         class="see-table__tree-arrow"
                         :class="{
-                          'see-table__tree-arrow--expanded': isNodeExpanded(flatRow.row, virtual ? rowStartIndex + localIndex : localIndex)
+                          'see-table__tree-arrow--expanded': isNodeExpanded(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)
                         }"
                       >
                         ▶
@@ -728,11 +755,11 @@ const pageNumbers = computed(() => {
                       :name="`cell-${column.key}`"
                       :row="flatRow.row"
                       :column="column"
-                      :row-index="virtual ? rowStartIndex + localIndex : localIndex"
+                      :row-index="isVirtual ? rowStartIndex + localIndex : localIndex"
                       :value="getCellValue(flatRow.row, column)"
                     >
                       <text class="see-table__cell-text">
-                        {{ getCellDisplayValue(flatRow.row, column, virtual ? rowStartIndex + localIndex : localIndex) }}
+                        {{ getCellDisplayValue(flatRow.row, column, isVirtual ? rowStartIndex + localIndex : localIndex) }}
                       </text>
                     </slot>
                   </view>
@@ -746,23 +773,25 @@ const pageNumbers = computed(() => {
             <!-- 普通数据渲染（非树形） -->
             <template v-else>
               <template
-                v-for="(row, localIndex) in virtual ? virtualRows : pagedData"
-                :key="getRowKey(row, virtual ? rowStartIndex + localIndex : localIndex)"
+                v-for="(row, localIndex) in isVirtual ? virtualRows : pagedData"
+                :key="getRowKey(row, isVirtual ? rowStartIndex + localIndex : localIndex)"
               >
                 <view
                   class="see-table__row"
-                  :class="{ 'see-table__row--even': stripe && (virtual ? rowStartIndex + localIndex : localIndex) % 2 === 1 }"
-                  @tap="handleRowClick(row, virtual ? rowStartIndex + localIndex : localIndex)"
+                  :class="{ 'see-table__row--even': stripe && (isVirtual ? rowStartIndex + localIndex : localIndex) % 2 === 1 }"
+                  @tap="handleRowClick(row, isVirtual ? rowStartIndex + localIndex : localIndex)"
                 >
                   <!-- 选择列（自动插入） -->
                   <view v-if="hasSelection && !selectionColumn" class="see-table__cell see-table__cell--selection">
                     <view
                       class="see-table__checkbox"
-                      :class="{ 'see-table__checkbox--checked': isRowSelected(row, virtual ? rowStartIndex + localIndex : localIndex) }"
-                      @tap.stop="handleSelectRow(row, virtual ? rowStartIndex + localIndex : localIndex)"
+                      :class="{ 'see-table__checkbox--checked': isRowSelected(row, isVirtual ? rowStartIndex + localIndex : localIndex) }"
+                      @tap.stop="handleSelectRow(row, isVirtual ? rowStartIndex + localIndex : localIndex)"
                     >
                       <view class="see-table__checkbox-icon">
-                        <text v-if="isRowSelected(row, virtual ? rowStartIndex + localIndex : localIndex)" class="see-table__checkbox-check">✓</text>
+                        <text v-if="isRowSelected(row, isVirtual ? rowStartIndex + localIndex : localIndex)" class="see-table__checkbox-check">
+                          ✓
+                        </text>
                       </view>
                     </view>
                   </view>
@@ -776,21 +805,23 @@ const pageNumbers = computed(() => {
                   >
                     <view
                       class="see-table__checkbox"
-                      :class="{ 'see-table__checkbox--checked': isRowSelected(row, virtual ? rowStartIndex + localIndex : localIndex) }"
-                      @tap.stop="handleSelectRow(row, virtual ? rowStartIndex + localIndex : localIndex)"
+                      :class="{ 'see-table__checkbox--checked': isRowSelected(row, isVirtual ? rowStartIndex + localIndex : localIndex) }"
+                      @tap.stop="handleSelectRow(row, isVirtual ? rowStartIndex + localIndex : localIndex)"
                     >
                       <view class="see-table__checkbox-icon">
-                        <text v-if="isRowSelected(row, virtual ? rowStartIndex + localIndex : localIndex)" class="see-table__checkbox-check">✓</text>
+                        <text v-if="isRowSelected(row, isVirtual ? rowStartIndex + localIndex : localIndex)" class="see-table__checkbox-check">
+                          ✓
+                        </text>
                       </view>
                     </view>
                   </view>
 
                   <!-- 展开列 -->
                   <view v-if="hasExpand" class="see-table__cell see-table__cell--expand">
-                    <view class="see-table__expand-icon" @tap.stop="handleToggleExpand(row, virtual ? rowStartIndex + localIndex : localIndex)">
+                    <view class="see-table__expand-icon" @tap.stop="handleToggleExpand(row, isVirtual ? rowStartIndex + localIndex : localIndex)">
                       <text
                         class="see-table__expand-arrow"
-                        :class="{ 'see-table__expand-arrow--expanded': isRowExpanded(row, virtual ? rowStartIndex + localIndex : localIndex) }"
+                        :class="{ 'see-table__expand-arrow--expanded': isRowExpanded(row, isVirtual ? rowStartIndex + localIndex : localIndex) }"
                       >
                         ▶
                       </text>
@@ -804,7 +835,7 @@ const pageNumbers = computed(() => {
                     :class="getColumnClass(indexColumn)"
                     :style="getColumnStyle(indexColumn)"
                   >
-                    <text class="see-table__cell-text">{{ getIndexValue(virtual ? rowStartIndex + localIndex : localIndex) }}</text>
+                    <text class="see-table__cell-text">{{ getIndexValue(isVirtual ? rowStartIndex + localIndex : localIndex) }}</text>
                   </view>
 
                   <!-- 虚拟列左侧占位 -->
@@ -817,17 +848,17 @@ const pageNumbers = computed(() => {
                     class="see-table__cell"
                     :class="getColumnClass(column)"
                     :style="getColumnStyle(column)"
-                    @tap.stop="handleCellClick(row, column, virtual ? rowStartIndex + localIndex : localIndex)"
+                    @tap.stop="handleCellClick(row, column, isVirtual ? rowStartIndex + localIndex : localIndex)"
                   >
                     <slot
                       :name="`cell-${column.key}`"
                       :row="row"
                       :column="column"
-                      :row-index="virtual ? rowStartIndex + localIndex : localIndex"
+                      :row-index="isVirtual ? rowStartIndex + localIndex : localIndex"
                       :value="getCellValue(row, column)"
                     >
                       <text class="see-table__cell-text">
-                        {{ getCellDisplayValue(row, column, virtual ? rowStartIndex + localIndex : localIndex) }}
+                        {{ getCellDisplayValue(row, column, isVirtual ? rowStartIndex + localIndex : localIndex) }}
                       </text>
                     </slot>
                   </view>
@@ -837,15 +868,15 @@ const pageNumbers = computed(() => {
                 </view>
 
                 <!-- 展开行内容 -->
-                <view v-if="expandable && isRowExpanded(row, virtual ? rowStartIndex + localIndex : localIndex)" class="see-table__expand-row">
-                  <slot name="expand" :row="row" :row-index="virtual ? rowStartIndex + localIndex : localIndex" />
+                <view v-if="expandable && isRowExpanded(row, isVirtual ? rowStartIndex + localIndex : localIndex)" class="see-table__expand-row">
+                  <slot name="expand" :row="row" :row-index="isVirtual ? rowStartIndex + localIndex : localIndex" />
                 </view>
               </template>
             </template>
 
             <!-- 虚拟滚动底部占位 -->
             <view
-              v-if="virtual"
+              v-if="isVirtual"
               class="see-table__virtual-spacer"
               :style="{ height: totalHeight - translateY - (rowEndIndex - rowStartIndex) * effectiveRowHeight + 'px' }"
             />

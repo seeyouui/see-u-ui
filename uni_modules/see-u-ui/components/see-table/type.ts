@@ -107,8 +107,18 @@ export interface SeeTableProps<T = unknown> {
   /** 分页配置（Phase 4） */
   pagination?: false | SeeTablePagination
 
-  /** 是否开启虚拟行（Phase 5） */
+  /**
+   * 是否开启虚拟行（Phase 5）。
+   * - true：强制开启
+   * - false：强制关闭
+   * - 未传：当设置了 height/maxHeight 且数据量 >= virtualThreshold 且非 tree 时自动开启
+   */
   virtual?: boolean
+  /**
+   * 自动开启虚拟行的数据量阈值（仅 virtual 未显式传入时生效）
+   * @default 100
+   */
+  virtualThreshold?: number
   /** 是否开启虚拟列（Phase 5） */
   virtualX?: boolean
   /** 行高，虚拟滚动时必填（Phase 5） */
