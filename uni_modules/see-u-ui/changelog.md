@@ -1,5 +1,7 @@
 ## 未发布
 
+- fix(waterfall): shortest distribute + global click index + resetLoading (round 123)
+
 - docs(demo): CityLocate mode toolbar + older EN docs parity (round 122)
 
 - test(mp): Popconfirm / Barcode MP suites (round 121)

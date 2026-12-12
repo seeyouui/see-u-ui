@@ -2,16 +2,15 @@
   <view class="see-waterfall">
     <view class="see-waterfall__columns" :style="columnsStyle">
       <view v-for="(column, colIndex) in columnData" :key="colIndex" class="see-waterfall__column" :style="columnStyle">
-        <view v-for="(item, itemIndex) in column" :key="item.id ?? itemIndex" class="see-waterfall__item" @click="emit('onClick', item, itemIndex)">
-          <slot name="item" :item="item" :index="itemIndex">
-            <image
-              v-if="item.image"
-              :src="item.image"
-              class="see-waterfall__image"
-              mode="widthFix"
-              :style="item.height ? { height: `${item.height}rpx` } : {}"
-            />
-            <text v-if="item.title" class="see-waterfall__title">{{ item.title }}</text>
+        <view
+          v-for="entry in column"
+          :key="entry.item.id ?? entry.index"
+          class="see-waterfall__item"
+          @click="emit('onClick', entry.item, entry.index)"
+        >
+          <slot name="item" :item="entry.item" :index="entry.index">
+            <image v-if="entry.item.image" :src="entry.item.image" class="see-waterfall__image" mode="widthFix" :style="imageStyle(entry.item)" />
+            <text v-if="entry.item.title" class="see-waterfall__title">{{ entry.item.title }}</text>
           </slot>
         </view>
       </view>
@@ -29,7 +28,7 @@
 <script lang="ts" setup>
 /**
  * SeeWaterfall 瀑布流
- * @description 瀑布流/砌体布局组件，多列不均匀排列。
+ * @description 瀑布流/砌体布局；支持 index 轮询与 shortest 最短列分列。
  * @tutorial https://www.seeuui.cn/components/waterfall/
  * @property {Array} list 瀑布流数据
  * @property {Number} columns 列数
@@ -48,7 +47,9 @@ const props = withDefaults(defineProps<SeeWaterfallProps>(), {
   list: () => [],
   columns: 2,
   gap: '16rpx',
-  hasMore: false
+  hasMore: false,
+  distribute: 'index',
+  estimateHeight: 200
 })
 
 const emit = defineEmits<SeeWaterfallEmits>()
@@ -58,12 +59,40 @@ const instance = getCurrentInstance()
 // 加载中标志，用于防抖，避免 footer 持续可见时重复触发 onLoadMore
 let loading = false
 
-// 将数据按列分配（按索引轮询分配）
+interface ColumnEntry {
+  item: WaterfallItem
+  index: number
+}
+
+const imageStyle = (item: WaterfallItem) => {
+  if (typeof item.height === 'number' && item.height > 0) {
+    return { height: item.height + 'rpx' }
+  }
+  return {}
+}
+
+// 将数据按列分配：index 轮询（默认）或 shortest 最短列
 const columnData = computed(() => {
-  const cols: WaterfallItem[][] = Array.from({ length: props.columns }, () => [])
-  props.list.forEach((item, index) => {
-    cols[index % props.columns].push(item)
-  })
+  const colCount = Math.max(1, props.columns || 1)
+  const cols: ColumnEntry[][] = Array.from({ length: colCount }, () => [])
+
+  if (props.distribute === 'shortest') {
+    const heights = Array.from({ length: colCount }, () => 0)
+    props.list.forEach((item, index) => {
+      let minCol = 0
+      for (let c = 1; c < colCount; c++) {
+        if (heights[c] < heights[minCol]) minCol = c
+      }
+      cols[minCol].push({ item, index })
+      const h = typeof item.height === 'number' && item.height > 0 ? item.height : props.estimateHeight
+      heights[minCol] += h
+    })
+  } else {
+    props.list.forEach((item, index) => {
+      cols[index % colCount].push({ item, index })
+    })
+  }
+
   return cols
 })
 
@@ -118,7 +147,7 @@ watch(
 
 // 数据或列变化视为本次加载完成：重置 loading 标志并重新观察，使持续下拉可连续加载
 watch(
-  () => [props.list.length, props.columns],
+  () => [props.list.length, props.columns, props.distribute],
   () => {
     loading = false
     if (props.hasMore) {
@@ -126,6 +155,15 @@ watch(
     }
   }
 )
+
+const resetLoading = () => {
+  loading = false
+  if (props.hasMore) {
+    setupIntersectionObserver()
+  }
+}
+
+defineExpose({ resetLoading })
 
 const cleanupIntersectionObserver = () => {
   if (observer) {

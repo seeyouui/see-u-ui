@@ -15903,7 +15903,7 @@
         },
         {
           "name": "see-waterfall",
-          "description": "瀑布流布局组件，将数据按索引轮询分配到多列不等高排列，支持自定义项内容、列数、间距及触底加载更多。",
+          "description": "瀑布流布局：index 轮询与 shortest 最短列；onClick 回传全局下标；支持触底加载。",
           "doc-url": "https://www.seeuui.cn/components/waterfall/",
           "attributes": [
             {
@@ -15940,6 +15940,24 @@
               },
               "description": "是否显示加载更多",
               "default": "false"
+            },
+            {
+              "name": "distribute",
+              "value": {
+                "kind": "expression",
+                "type": "'index' | 'shortest'"
+              },
+              "description": "分列策略",
+              "default": "'index'"
+            },
+            {
+              "name": "estimateHeight",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "shortest 模式下，item 未提供 height 时的估算高度（rpx）",
+              "default": "200"
             }
           ],
           "events": [],

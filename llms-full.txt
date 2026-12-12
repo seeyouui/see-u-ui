@@ -2353,7 +2353,7 @@ show()
 
 ### Waterfall 瀑布流 `<see-waterfall>`
 
-瀑布流布局组件，将数据按索引轮询分配到多列不等高排列，支持自定义项内容、列数、间距及触底加载更多。
+瀑布流布局：index 轮询与 shortest 最短列；onClick 回传全局下标；支持触底加载。
 文档: https://www.seeuui.cn/components/waterfall/
 
 **Props**
@@ -2364,21 +2364,18 @@ show()
 | columns | `number` | 否 | 2 | 列数 |
 | gap | `string` | 否 | '16rpx' | 列间距 |
 | hasMore | `boolean` | 否 | false | 是否显示加载更多 |
+| distribute | `'index' \| 'shortest'` | 否 | 'index' | 分列策略 |
+| estimateHeight | `number` | 否 | 200 | shortest 模式下，item 未提供 height 时的估算高度（rpx） |
 
 **Slots**: `item`, `footer`
 
 **示例**
 
 ```html
-<see-waterfall :list="list" :columns="2" gap="16rpx" @on-click="handleClick" />
+<see-waterfall :list="list" :columns="2" />
 ```
 ```html
-<see-waterfall :list="list" :columns="2" :has-more="hasMore" @on-load-more="loadMore">
-  <template #item="{ item, index }">
-    <image :src="item.image" mode="widthFix" />
-    <text>{{ item.title }}</text>
-  </template>
-</see-waterfall>
+<see-waterfall :list="list" distribute="shortest" />
 ```
 
 ## 数据组件

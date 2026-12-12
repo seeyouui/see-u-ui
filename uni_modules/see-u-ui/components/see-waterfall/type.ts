@@ -8,11 +8,20 @@ export interface WaterfallItem {
   image?: string
   /** 标题 */
   title?: string
-  /** 高度（用于预分配空间） */
+  /**
+   * 高度（用于预分配 / shortest 分列，单位 rpx）
+   */
   height?: number
   /** 自定义数据 */
   [key: string]: unknown
 }
+
+/**
+ * 分列策略
+ * - index: 按索引轮询（默认，稳定顺序）
+ * - shortest: 按当前列累计高度放入最短列（更接近真实瀑布流）
+ */
+export type WaterfallDistribute = 'index' | 'shortest'
 
 /**
  * SeeWaterfall 组件属性
@@ -37,6 +46,16 @@ export interface SeeWaterfallProps {
    * @default false
    */
   hasMore?: boolean
+  /**
+   * 分列策略
+   * @default 'index'
+   */
+  distribute?: WaterfallDistribute
+  /**
+   * shortest 模式下，item 未提供 height 时的估算高度（rpx）
+   * @default 200
+   */
+  estimateHeight?: number
 }
 
 /**
@@ -44,5 +63,6 @@ export interface SeeWaterfallProps {
  */
 export type SeeWaterfallEmits = {
   onLoadMore: []
+  /** 点击项；index 为 list 全局下标 */
   onClick: [item: WaterfallItem, index: number]
 }
