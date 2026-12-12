@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(locale): strip _.demo._ keys from production messages; demo app loads locale-demo (perf P8)
+
 - perf(calendar/table): drop unnecessary deep watchers on modelValue/pagination (perf P7)
 
 - perf(fab): coalesce drag touchmove updates via rAF (perf P6)

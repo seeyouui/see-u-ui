@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-12T02:26:33.043Z",
+  "generatedAt": "2026-12-12T03:45:16.510Z",
   "library": {
     "componentsVue": {
       "files": 151,
-      "raw": 1236994,
-      "gzip": 283915
+      "raw": 1241571,
+      "gzip": 285079
     },
     "componentsTs": {
       "files": 436,
-      "raw": 409802,
-      "gzip": 97855
+      "raw": 410319,
+      "gzip": 98070
     },
     "scss": {
       "files": 3,
@@ -23,8 +23,8 @@
     },
     "locale": {
       "files": 149,
-      "raw": 285378,
-      "gzip": 68166
+      "raw": 89471,
+      "gzip": 22856
     },
     "indexTs": {
       "files": 1,
@@ -38,15 +38,15 @@
     },
     "webTypes": {
       "files": 1,
-      "raw": 496675,
-      "gzip": 48855
+      "raw": 497154,
+      "gzip": 49006
     }
   },
   "heavyComponents": {
     "see-table": {
       "files": 11,
-      "raw": 87236,
-      "gzip": 19141
+      "raw": 88797,
+      "gzip": 19707
     },
     "see-virtual-list": {
       "files": 4,
@@ -75,8 +75,8 @@
     },
     "see-calendar": {
       "files": 4,
-      "raw": 28707,
-      "gzip": 8089
+      "raw": 29159,
+      "gzip": 8195
     },
     "see-list": {
       "files": 4,
@@ -100,8 +100,8 @@
     }
   },
   "summary": {
-    "fullAllVueRaw": 1236994,
-    "fullAllVueGzip": 283915,
+    "fullAllVueRaw": 1241571,
+    "fullAllVueGzip": 285079,
     "fullScssRaw": 16906,
     "fullScssGzip": 4221,
     "installTsRaw": 12061,

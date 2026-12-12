@@ -1,52 +1,6 @@
 const descriptions = {
-  'zh-CN': {
-    'descriptions.demo.basic': '基础用法',
-    'descriptions.demo.bordered': '边框双列',
-    'descriptions.demo.vertical': '垂直排版',
-    'descriptions.demo.slot': '插槽扩展',
-    'descriptions.demo.userTitle': '用户信息',
-    'descriptions.demo.slotTitle': '订单状态',
-    'descriptions.demo.edit': '编辑',
-    'descriptions.demo.name': '姓名',
-    'descriptions.demo.nameValue': '张三',
-    'descriptions.demo.phone': '手机',
-    'descriptions.demo.city': '城市',
-    'descriptions.demo.cityValue': '上海',
-    'descriptions.demo.orderId': '订单号',
-    'descriptions.demo.amount': '金额',
-    'descriptions.demo.express': '快递',
-    'descriptions.demo.expressValue': '顺丰速运',
-    'descriptions.demo.address': '地址',
-    'descriptions.demo.addressValue': '上海市浦东新区张江路 88 号',
-    'descriptions.demo.status': '状态',
-    'descriptions.demo.statusValue': '已发货',
-    'descriptions.demo.remark': '备注',
-    'descriptions.demo.remarkValue': '请工作日配送'
-  },
-  en: {
-    'descriptions.demo.basic': 'Basic Usage',
-    'descriptions.demo.bordered': 'Bordered Two Columns',
-    'descriptions.demo.vertical': 'Vertical Layout',
-    'descriptions.demo.slot': 'Slots',
-    'descriptions.demo.userTitle': 'User Info',
-    'descriptions.demo.slotTitle': 'Order Status',
-    'descriptions.demo.edit': 'Edit',
-    'descriptions.demo.name': 'Name',
-    'descriptions.demo.nameValue': 'Alice',
-    'descriptions.demo.phone': 'Phone',
-    'descriptions.demo.city': 'City',
-    'descriptions.demo.cityValue': 'Shanghai',
-    'descriptions.demo.orderId': 'Order ID',
-    'descriptions.demo.amount': 'Amount',
-    'descriptions.demo.express': 'Carrier',
-    'descriptions.demo.expressValue': 'SF Express',
-    'descriptions.demo.address': 'Address',
-    'descriptions.demo.addressValue': '88 Zhangjiang Rd, Pudong, Shanghai',
-    'descriptions.demo.status': 'Status',
-    'descriptions.demo.statusValue': 'Shipped',
-    'descriptions.demo.remark': 'Remark',
-    'descriptions.demo.remarkValue': 'Deliver on weekdays'
-  }
+  'zh-CN': {},
+  en: {}
 }
 
 export default descriptions

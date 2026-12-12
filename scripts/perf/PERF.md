@@ -1,7 +1,7 @@
 # SeeYouUI Performance Baseline
 
-Generated: 2026-12-12 ~10:27 Asia/Shanghai (UTC+8)
-Repo HEAD at measurement: after SeeIndicator merge (490995b, registry 146)
+Generated: 2026-12-12 ~10:27 Asia/Shanghai (UTC+8); locale row refreshed after P8 (~11:45)
+Repo HEAD at measurement: after SeeIndicator merge (490995b, registry 146); P8 locale strip applied
 Environment: Node v24.22.3, linux, Vitest 4 + jsdom (mount), source gzip (size)
 
 > Honest note: these are lab microbenchmarks (jsdom mount + source-byte proxies), not production device FPS.
@@ -25,7 +25,7 @@ pnpm perf:bench
 | All component .vue (151 files) | 1.18 MB  | 277.3 KB |
 | Library .scss                  | 16.5 KB  | 4.1 KB   |
 | utils/                         | 176.4 KB | 49.5 KB  |
-| locale/                        | 278.7 KB | 66.6 KB  |
+| locale/                        | 87.4 KB  | 22.3 KB  |
 | install.ts                     | 11.8 KB  | -        |
 
 ### Heavy component directories (on-demand proxy)
@@ -73,16 +73,17 @@ pnpm perf:bench
 
 ## Results log
 
-| Round | PR                                                                         | Change                                                     | Before → After                                            | Speedup                                      |
-| ----- | -------------------------------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------- |
-| P1    | https://github.com/seeyouui/see-u-ui/pull/133 **MERGED**                   | Harness + baseline only                                    | n/a                                                       | n/a (instrumentation)                        |
-| P2    | https://github.com/seeyouui/see-u-ui/pull/134 **MERGED**                   | Table auto-virtual when height + large data                | Table1000+height ~1249ms → ~7.2ms                         | **~173x** (jsdom)                            |
-| P3    | https://github.com/seeyouui/see-u-ui/pull/135 **MERGED** then **REVERTED** | no-height auto-virtual (forced 400px)                      | measured ~113x but **layout-breaking**                    | **not counted** toward 100x                  |
-| P3b   | https://github.com/seeyouui/see-u-ui/pull/136 **MERGED**                   | Restore height-gated auto-virtual (P2 compat)              | n/a (compat fix)                                          | n/a                                          |
-| P4    | https://github.com/seeyouui/see-u-ui/pull/137 **MERGED**                   | PullRefresh rAF-coalesce touchmove updates                 | 46 touchmoves onChange ~46 → <20                          | **~10–46x fewer** reactive updates (gesture) |
-| P5    | https://github.com/seeyouui/see-u-ui/pull/138 **MERGED**                   | Drag + SwipeAction rAF-coalesce touchmove                  | Drag 30 moves onDrag ~30 → <15; swipe offset 1/frame      | **~2–30x fewer** reactive updates (gesture)  |
-| P6    | https://github.com/seeyouui/see-u-ui/pull/139 **MERGED**                   | Fab drag touchmove rAF coalesce                            | 30 move position writes → 1/frame                         | **~10–30x fewer** reactive updates (gesture) |
-| P7    | pending                                                                    | Drop unnecessary deep watchers (Calendar/Table pagination) | 50 Calendar setProps ~75–85ms both ways (≈no jsdom delta) | **hygiene** (not counted as speedup)         |
+| Round | PR                                                                         | Change                                                       | Before → After                                            | Speedup                                      |
+| ----- | -------------------------------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------- | -------------------------------------------- |
+| P1    | https://github.com/seeyouui/see-u-ui/pull/133 **MERGED**                   | Harness + baseline only                                      | n/a                                                       | n/a (instrumentation)                        |
+| P2    | https://github.com/seeyouui/see-u-ui/pull/134 **MERGED**                   | Table auto-virtual when height + large data                  | Table1000+height ~1249ms → ~7.2ms                         | **~173x** (jsdom)                            |
+| P3    | https://github.com/seeyouui/see-u-ui/pull/135 **MERGED** then **REVERTED** | no-height auto-virtual (forced 400px)                        | measured ~113x but **layout-breaking**                    | **not counted** toward 100x                  |
+| P3b   | https://github.com/seeyouui/see-u-ui/pull/136 **MERGED**                   | Restore height-gated auto-virtual (P2 compat)                | n/a (compat fix)                                          | n/a                                          |
+| P4    | https://github.com/seeyouui/see-u-ui/pull/137 **MERGED**                   | PullRefresh rAF-coalesce touchmove updates                   | 46 touchmoves onChange ~46 → <20                          | **~10–46x fewer** reactive updates (gesture) |
+| P5    | https://github.com/seeyouui/see-u-ui/pull/138 **MERGED**                   | Drag + SwipeAction rAF-coalesce touchmove                    | Drag 30 moves onDrag ~30 → <15; swipe offset 1/frame      | **~2–30x fewer** reactive updates (gesture)  |
+| P6    | https://github.com/seeyouui/see-u-ui/pull/139 **MERGED**                   | Fab drag touchmove rAF coalesce                              | 30 move position writes → 1/frame                         | **~10–30x fewer** reactive updates (gesture) |
+| P7    | https://github.com/seeyouui/see-u-ui/pull/140 **MERGED**                   | Drop unnecessary deep watchers (Calendar/Table pagination)   | 50 Calendar setProps ~75–85ms both ways (≈no jsdom delta) | **hygiene** (not counted as speedup)         |
+| P8    | pending                                                                    | Strip _.demo._ keys from production locale (demo app opt-in) | locale/ 278.7KB/66.6KB gzip → 87.4KB/22.3KB gzip          | **~3.2x smaller** locale source (gzip ~3.0x) |
 
 ## P2 detail — Table auto-virtual with height (2026-12-12 ~10:35 Asia/Shanghai)
 
@@ -169,3 +170,21 @@ Honest: gesture churn, not mount-time 100x. Compat-preserving.
 | Claimed speedup                                         | **none in jsdom** — not counted toward 100x |
 
 Why still ship: avoids pointless deep observation; same public behavior (148 related tests green).
+
+## P8 detail — strip demo locale from production (2026-12-12 ~11:45 Asia/Shanghai)
+
+Change: move `*.demo.*` message keys out of `uni_modules/see-u-ui/locale/messages` into repo-root `locale-demo/` (demo app only). Production `createI18n` built-ins no longer ship demo copy. Allowlist kept in production: `cityLocate.demo.locateError`, `pagination.demo.perPage` (used outside pages demos). Demo app wires `createI18n({ messages: demoMessages })` from `@/locale-demo` (merged over built-ins).
+
+| Surface                     | Before (P1 baseline) | After P8 |              Delta |
+| --------------------------- | -------------------: | -------: | -----------------: |
+| locale/ raw (bench-size)    |             278.7 KB |  87.4 KB |          **~3.2x** |
+| locale/ gzip (bench-size)   |              66.6 KB |  22.3 KB |          **~3.0x** |
+| messages/\*.ts raw (concat) |              ~277 KB |   ~82 KB |      **~70% less** |
+| Demo keys removed from prod |                    — |     4164 | across 139 modules |
+
+Honest caveats:
+
+- Byte/payload win for production installs, **not** a mount-time 100x.
+- Whole `locale/` tree in the published uni_modules shrinks; demo keys live outside uni_modules.
+- Empty runtime stubs remain for demo-only modules (tiny); aggregators unchanged.
+- Not counted as the Table-style runtime 100x; counted as shipped-locale reduction.

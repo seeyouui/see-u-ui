@@ -24,8 +24,7 @@ const zhCN = {
   'config.customThemeClickToPick': '点击打开取色器',
   'config.customThemeInvalidHex': '请输入合法的十六进制颜色',
   'config.skeleton': '全局骨架屏',
-  'config.skeletonDesc': '统一的全局骨架屏方案，优化页面加载过程中的视觉反馈。',
-  'config.demo.chinese': '中文'
+  'config.skeletonDesc': '统一的全局骨架屏方案，优化页面加载过程中的视觉反馈。'
 }
 
 const en = {
@@ -51,8 +50,7 @@ const en = {
   'config.customThemeClickToPick': 'Click to open color picker',
   'config.customThemeInvalidHex': 'Please enter a valid hex color',
   'config.skeleton': 'Global Skeleton',
-  'config.skeletonDesc': 'A unified global skeleton screen solution for optimizing visual feedback during page loading.',
-  'config.demo.chinese': 'Chinese'
+  'config.skeletonDesc': 'A unified global skeleton screen solution for optimizing visual feedback during page loading.'
 }
 
 export default { 'zh-CN': zhCN, en }

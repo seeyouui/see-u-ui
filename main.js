@@ -1,5 +1,6 @@
 import App from './App'
-import SeeYouUI from '@/uni_modules/see-u-ui'
+import SeeYouUI, { createI18n } from '@/uni_modules/see-u-ui'
+import demoMessages from '@/locale-demo'
 
 // #ifndef VUE3
 import Vue from 'vue'
@@ -16,7 +17,9 @@ app.$mount()
 import { createSSRApp } from 'vue'
 export function createApp() {
   const app = createSSRApp(App)
-  app.use(SeeYouUI)
+  // Demo pages use *.demo.* copy; keep it out of production built-ins.
+  const i18n = createI18n({ messages: demoMessages })
+  app.use(SeeYouUI, { i18n })
   return {
     app
   }
