@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(locale): drop empty message modules from zh-CN/en aggregators (perf P10)
+
 - perf(locale): move page-only message keys into locale-demo (perf P9)
 
 - perf(locale): strip `*.demo.*` keys from production messages; demo app loads locale-demo (perf P8)

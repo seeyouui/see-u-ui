@@ -25,7 +25,7 @@ pnpm perf:bench
 | All component .vue (151 files) | 1.18 MB  | 277.3 KB |
 | Library .scss                  | 16.5 KB  | 4.1 KB   |
 | utils/                         | 176.4 KB | 49.5 KB  |
-| locale/                        | 52.4 KB  | 11.3 KB  |
+| locale/                        | 41.5 KB  | 9.6 KB   |
 | install.ts                     | 11.8 KB  | -        |
 
 ### Heavy component directories (on-demand proxy)
@@ -84,7 +84,8 @@ pnpm perf:bench
 | P6    | https://github.com/seeyouui/see-u-ui/pull/139 **MERGED**                   | Fab drag touchmove rAF coalesce                                | 30 move position writes → 1/frame                         | **~10–30x fewer** reactive updates (gesture)     |
 | P7    | https://github.com/seeyouui/see-u-ui/pull/140 **MERGED**                   | Drop unnecessary deep watchers (Calendar/Table pagination)     | 50 Calendar setProps ~75–85ms both ways (≈no jsdom delta) | **hygiene** (not counted as speedup)             |
 | P8    | https://github.com/seeyouui/see-u-ui/pull/141 **MERGED**                   | Strip `*.demo.*` keys from production locale (demo app opt-in) | locale/ 278.7KB/66.6KB gzip → 87.4KB/22.3KB gzip          | **~3.2x smaller** locale source (gzip ~3.0x)     |
-| P9    | pending                                                                    | Move page-only locale keys into locale-demo                    | locale/ 87.4KB/22.3KB → 52.4KB/11.3KB gzip                | **~1.7x / ~2.0x** vs P8; **~5.3x / ~5.9x** vs P1 |
+| P9    | https://github.com/seeyouui/see-u-ui/pull/143 **MERGED**                   | Move page-only locale keys into locale-demo                    | locale/ 87.4KB/22.3KB → 52.4KB/11.3KB gzip                | **~1.7x / ~2.0x** vs P8; **~5.3x / ~5.9x** vs P1 |
+| P10   | pending                                                                    | Drop empty locale modules from zh-CN/en aggregators            | locale/ 52.4KB/11.3KB → 41.5KB/9.6KB gzip                 | **~1.3x / ~1.2x** vs P9; **~6.7x / ~6.9x** vs P1 |
 
 ## P2 detail — Table auto-virtual with height (2026-12-12 ~10:35 Asia/Shanghai)
 
@@ -200,3 +201,14 @@ Change: keys referenced only under `pages/` (not components/utils) moved into `l
 | locale/ gzip | 22.3 KB | **11.3 KB** | **~5.9x** smaller |
 
 Honest: shipped-bytes win, not mount-time 100x. Compat-preserving for component runtime strings.
+
+## P10 detail — drop empty locale aggregator imports (2026-12-12 ~12:07 Asia/Shanghai)
+
+After P8/P9, 103 message modules are empty stubs. `zh-CN.ts` / `en.ts` no longer import them (42 modules remain). Stub files stay on disk for compatibility; `common` and keyed modules stay in built-ins.
+
+| Surface      | Post-P9 |   After P10 |     vs P1 |
+| ------------ | ------: | ----------: | --------: |
+| locale/ raw  | 52.4 KB | **41.5 KB** | **~6.7x** |
+| locale/ gzip | 11.3 KB |  **9.6 KB** | **~6.9x** |
+
+Honest: bytes + fewer modules evaluated at i18n init; not mount-time 100x.
