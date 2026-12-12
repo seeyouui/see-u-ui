@@ -23,6 +23,7 @@
  * @tutorial https://www.seeuui.cn/components/drag/
  */
 import { computed, ref, watch } from 'vue'
+import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import type { DragBoundary, DragOffset, SeeDragEmits, SeeDragProps } from './type'
 
 defineOptions({ name: 'SeeDrag' })
@@ -98,6 +99,9 @@ let startX = 0
 let startY = 0
 let originX = 0
 let originY = 0
+/** Coalesce drag move writes to one frame (fewer re-renders / setData). */
+let moveRaf: RafHandle = 0
+let pendingOffset: DragOffset | null = null
 
 watch(
   () => props.offset,
@@ -162,6 +166,30 @@ const handleClick = () => {
   emit('onClick')
 }
 
+const cancelMoveRaf = () => {
+  if (moveRaf) {
+    cancelRaf(moveRaf)
+    moveRaf = 0
+  }
+}
+
+const flushPendingMove = () => {
+  moveRaf = 0
+  if (!pendingOffset) return
+  const next = pendingOffset
+  pendingOffset = null
+  innerOffset.value = next
+  emit('update:offset', next)
+  emit('onDrag', next)
+}
+
+const scheduleMoveFlush = () => {
+  if (moveRaf) return
+  moveRaf = raf(() => {
+    flushPendingMove()
+  })
+}
+
 const onTouchStart = (e: TouchEvent) => {
   if (!canDrag.value) return
   const touches = listTouches(e.touches)
@@ -191,13 +219,14 @@ const onTouchMove = (e: TouchEvent) => {
   if (props.direction === 'both' || props.direction === 'y') nextY = originY + dy
 
   const next = clampOffset(nextX, nextY)
-  innerOffset.value = next
-  emit('update:offset', next)
-  emit('onDrag', next)
+  pendingOffset = next
+  scheduleMoveFlush()
 }
 
 const onTouchEnd = () => {
   if (!dragging.value) return
+  cancelMoveRaf()
+  flushPendingMove()
   dragging.value = false
   let next = clampOffset(innerOffset.value.x, innerOffset.value.y)
   next = applyAttract(next)

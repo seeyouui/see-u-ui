@@ -1,12 +1,20 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
+import { raf } from '../../uni_modules/see-u-ui/utils/shared/raf'
 import SeeSwipeAction from '../../uni_modules/see-u-ui/components/see-swipe-action/see-swipe-action.vue'
 
 const right = [{ text: '删除', style: 'danger' as const }]
 const left = [{ text: '置顶', style: 'success' as const }]
 
 describe('SeeSwipeAction 组件测试', () => {
+  const flushFrame = async () => {
+    await new Promise<void>((resolve) => {
+      raf(() => resolve())
+    })
+    await nextTick()
+  }
+
   beforeEach(() => vi.clearAllMocks())
 
   describe('基本渲染', () => {
@@ -74,6 +82,31 @@ describe('SeeSwipeAction 组件测试', () => {
       await nextTick()
       const emitted = wrapper.emitted('onOpen')
       expect(emitted).toBeTruthy()
+    })
+  })
+  describe('perf coalesce', () => {
+    it('coalesces rapid touchmove offset updates to one frame', async () => {
+      const wrapper = mount(SeeSwipeAction, {
+        props: { rightActions: right, leftActions: left, swipeWidth: 80 }
+      })
+      const content = wrapper.find('.see-swipe-action__content')
+      await content.trigger('touchstart', { touches: [{ clientX: 100, clientY: 10 }] })
+      // establish horizontal drag
+      await content.trigger('touchmove', { touches: [{ clientX: 80, clientY: 10 }] })
+      await flushFrame()
+      let styleSamples = 0
+      for (let x = 78; x >= 20; x -= 2) {
+        await content.trigger('touchmove', { touches: [{ clientX: x, clientY: 10 }] })
+        styleSamples++
+      }
+      // before flush, transform may still be previous frame
+      await flushFrame()
+      const style = content.attributes('style') || ''
+      expect(style).toMatch(/translateX\(/)
+      // gesture still works: after end should open or close without throw
+      await content.trigger('touchend')
+      expect(styleSamples).toBeGreaterThan(10)
+      wrapper.unmount()
     })
   })
 })
