@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（140 个）
+## 组件清单（141 个）
 
 ### 基础组件
 - `<see-album>` — 图片宫格相册，支持单图/多图布局、最大展示数与 +N 角标，点击可联动 ImagePreview 全屏预览。  例：`<see-album :urls="urls" />`
@@ -122,6 +122,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-modal>` — 居中弹出的模态对话框，v-model:show 控制显隐，支持标题/内容/确认取消按钮、确认按钮类型与加载态、beforeClose 钩子；同时提供命令式 API modal.confirm() / modal.alert() 返回 Promise  例：`<see-modal v-model:show="show" title="提示" content="确认删除该数据？" confirm-type="danger" @on-confirm="onConfirm" @on-cancel="onCancel" />`
 - `<see-notice-bar>` — 横向滚动的通知栏，内容超长时自动跑马灯滚动，支持 info/warning/error 类型、左右图标、可关闭，以及 vertical 多条消息垂直轮播  例：`<see-notice-bar text="这是一条通知消息，内容超出时会自动滚动" type="warning" :is-closable="true" @on-close="onClose" />`
 - `<see-notify>` — 从顶部滑入的全局消息通知条，支持 success/error/warning/info 四种类型、自定义颜色与时长；主要通过命令式 API notify.success() / notify.error() 等调用  例：`import { notify } from '@/uni_modules/see-u-ui'`
+- `<see-popconfirm>` — 点击触发器后弹出附带确认/取消的气泡，适合删除、提交等高危轻量确认；基于 Popover，支持位置、警示图标与 beforeClose。  例：`<see-popconfirm content="确定删除该项吗？" @on-confirm="onDelete">`
 - `<see-popover>` — 依附于触发元素的气泡卡片，默认插槽为触发器、#content 插槽为气泡内容，支持 12 个弹出方位、click/hover/manual 触发方式与箭头、关闭按钮  例：`<see-popover v-model:show="show" position="bottom" trigger="click">`
 - `<see-popup>` — 基础弹出层容器，v-model:show 控制显隐，支持 top/bottom/left/right/center 五个弹出方向、遮罩、圆角、关闭按钮与安全区适配，是多数弹层组件的底层实现  例：`<see-popup v-model:show="show" position="bottom">`
 - `<see-pull-refresh>` — 下拉刷新容器。支持自定义文案/插槽、阻尼与触发距离、成功态提示，以及 v-model:refreshing / finish() 控制刷新结束。跨端触摸实现，可配合 scrollTop 在 scroll-view 内使用。  例：`<see-pull-refresh v-model:refreshing="refreshing" @on-refresh="onRefresh">`

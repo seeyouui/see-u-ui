@@ -111,6 +111,7 @@ import { SeeModal } from './components/see-modal/index'
 import { SeeActionSheet } from './components/see-action-sheet/index'
 import { SeeTooltip } from './components/see-tooltip/index'
 import { SeePopover } from './components/see-popover/index'
+import { SeePopconfirm } from './components/see-popconfirm/index'
 import { SeeAlert } from './components/see-alert/index'
 import { SeeAffix } from './components/see-affix/index'
 import { SeeResult } from './components/see-result/index'
@@ -227,6 +228,7 @@ const components: Component[] = [
   SeeActionSheet,
   SeeTooltip,
   SeePopover,
+  SeePopconfirm,
   SeeAlert,
   SeeAffix,
   SeeNoticeBar,

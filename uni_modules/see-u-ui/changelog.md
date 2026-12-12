@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(popconfirm): 新增 SeePopconfirm 气泡确认框（Popover + 确认/取消 / beforeClose） round 119
+
 - feat(descriptions): 新增 SeeDescriptions 描述列表（多列/边框/水平垂直） round 118
 
 - test(image/config): add dedicated unit suites for SeeImage and SeeConfig round 117

@@ -130,6 +130,7 @@ import toast from './toast'
 import notify from './notify'
 import tooltip from './tooltip'
 import popover from './popover'
+import popconfirm from './popconfirm'
 import alert from './alert'
 import affix from './affix'
 import collapse from './collapse'
@@ -271,6 +272,7 @@ const en = {
   ...notify.en,
   ...tooltip.en,
   ...popover.en,
+  ...popconfirm.en,
   ...alert.en,
   ...affix.en,
   ...collapse.en,

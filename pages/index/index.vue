@@ -143,6 +143,7 @@ const list = [
       { en: 'ActionSheet', zh: '操作菜单', url: '/pages/seeActionSheet/index' },
       { en: 'Tooltip', zh: '长按提示', url: '/pages/seeTooltip/index' },
       { en: 'Popover', zh: '气泡提示', url: '/pages/seePopover/index' },
+      { en: 'Popconfirm', zh: '气泡确认框', url: '/pages/seePopconfirm/index' },
       { en: 'Alert', zh: '警告提示', url: '/pages/seeAlert/index' },
       { en: 'NoticeBar', zh: '滚动通知', url: '/pages/seeNoticeBar/index' },
       { en: 'Collapse', zh: '折叠面板', url: '/pages/seeCollapse/index' },
