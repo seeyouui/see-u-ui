@@ -1,5 +1,7 @@
 ## 未发布
 
+- perf(barrage): append list by ref/length instead of deep watch (perf P24)
+
 - perf(tour): skip remasure on content-only steps edits (perf P23)
 
 - perf(anchor): coalesce H5 scroll active picking via rAF (perf P22)
