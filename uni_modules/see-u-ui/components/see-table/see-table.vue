@@ -67,7 +67,7 @@ const emit = defineEmits<{
 // ========== 列处理 ==========
 const columnsRef = toRef(props, 'columns')
 
-/** 有效虚拟行开关：显式 true/false 优先；未传则在大数据时自动开启（无 height/maxHeight 时使用默认 400px 视口） */
+/** 有效虚拟行开关：显式 true/false 优先；未传则在有高度容器 + 大数据时自动开启 */
 const hasScrollContainer = computed(() => {
   const h = props.height
   const mh = props.maxHeight
@@ -87,8 +87,7 @@ const isVirtual = computed(() => {
   if (props.tree) return false
   const len = (props.data ?? []).length
   if (len < (props.virtualThreshold || 100)) return false
-  // Large datasets auto-virtualize. bodyStyle supplies height:400px when height/maxHeight omitted.
-  return true
+  return hasScrollContainer.value
 })
 
 /** 递归收集叶子列（用于查找特殊列） */

@@ -73,11 +73,12 @@ pnpm perf:bench
 
 ## Results log
 
-| Round | PR                                                       | Change                                                     | Before → After                                                                              | Speedup                                          |
-| ----- | -------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| P1    | https://github.com/seeyouui/see-u-ui/pull/133 **MERGED** | Harness + baseline only                                    | n/a                                                                                         | n/a (instrumentation)                            |
-| P2    | https://github.com/seeyouui/see-u-ui/pull/134 **MERGED** | Table auto-virtual when height + large data                | Table1000+height ~1249ms → ~7.2ms                                                           | **~173x** (jsdom)                                |
-| P3    | pending                                                  | Table auto-virtual without height (default 400px viewport) | Table1000 no-height: virtual:false **1177ms** → auto **10.4ms** (harness median **14.2ms**) | **~113x** vs control (~91x vs P1 harness median) |
+| Round | PR                                                                         | Change                                        | Before → After                         | Speedup                     |
+| ----- | -------------------------------------------------------------------------- | --------------------------------------------- | -------------------------------------- | --------------------------- |
+| P1    | https://github.com/seeyouui/see-u-ui/pull/133 **MERGED**                   | Harness + baseline only                       | n/a                                    | n/a (instrumentation)       |
+| P2    | https://github.com/seeyouui/see-u-ui/pull/134 **MERGED**                   | Table auto-virtual when height + large data   | Table1000+height ~1249ms → ~7.2ms      | **~173x** (jsdom)           |
+| P3    | https://github.com/seeyouui/see-u-ui/pull/135 **MERGED** then **REVERTED** | no-height auto-virtual (forced 400px)         | measured ~113x but **layout-breaking** | **not counted** toward 100x |
+| P3b   | pending                                                                    | Restore height-gated auto-virtual (P2 compat) | n/a (compat fix)                       | n/a                         |
 
 ## P2 detail — Table auto-virtual with height (2026-12-12 ~10:35 Asia/Shanghai)
 
@@ -94,23 +95,19 @@ Honest caveats:
 - Lab jsdom mount times, not device FPS.
 - Explicit `virtual: false` keeps full render (escape hatch).
 
-## P3 detail — Table auto-virtual without height (2026-12-12 ~10:49 Asia/Shanghai)
+## P3 detail — REVERTED for compatibility (2026-12-12 ~10:55 Asia/Shanghai)
 
-Change: omit virtual + data.length >= virtualThreshold + not tree => auto isVirtual even when height/maxHeight unset; bodyStyle applies default `height: 400px`.
+P3 auto-enabled virtualization when `height`/`maxHeight` were omitted, forcing a `400px` viewport. That changed natural-height full rendering for existing large tables.
 
-| Scenario                                         |                         median ms |
-| ------------------------------------------------ | --------------------------------: |
-| Auto, no height, 1000 rows                       |                        **10.431** |
-| Auto, no height + rowHeight 48                   |                        **12.971** |
-| Explicit `virtual: false`, no height, 1000       |                      **1177.461** |
-| Auto + height 400 + rowHeight 48                 |                         **5.636** |
-| Harness `SeeTable/1000rows` (no height) after P3 |                        **14.209** |
-| Harness `SeeTable/200rows` after P3              | **13.389** (was 86.1 → **~6.4x**) |
-| Speedup (auto vs virtual:false @1000 no height)  |                       **~112.9x** |
+Measured in that short-lived state (jsdom):
+| Scenario | median ms |
+|----------|----------:|
+| Auto, no height, 1000 rows | 10.431 |
+| Explicit `virtual: false`, no height, 1000 | 1177.461 |
+| Apparent speedup | ~112.9x |
 
-Honest caveats:
+**Decision:** not a valid backward-compatible speedup. **Do not count toward the 100x target.** Restored P2 rule: omit-`virtual` auto-enables only when `height`/`maxHeight` is set. Explicit `virtual: true` without height still uses the pre-existing 400px default.
 
-- Auto mode without height changes layout: large tables get a 400px scroll viewport instead of growing with content. Escape hatch: `virtual: false`.
-- Below `virtualThreshold` (default 100) behavior unchanged (full render, no forced height).
-- Still lab jsdom; not claiming device 100x FPS.
-- Remaining gaps: selector-query throttling, scroll/touch handlers, install/startup, CSS/bundle.
+## P3b — compat restore (in progress)
+
+Restore `return hasScrollContainer.value` for omit-`virtual`. Regression: >=100 rows, no height => not virtual, all rows, no forced 400px.
