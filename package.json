@@ -57,7 +57,7 @@
     "typecheck": "vue-tsc --noEmit -p tsconfig.typecheck.json",
     "typecheck:all": "vue-tsc --noEmit -p tsconfig.pages-tests.json",
     "perf:size": "node scripts/perf/bench-size.mjs",
-    "perf:mount": "vitest run scripts/perf/bench-mount.test.ts",
+    "perf:mount": "SEE_PERF=1 vitest run scripts/perf/bench-mount.test.ts",
     "perf:bench": "pnpm perf:size && pnpm perf:mount"
   },
   "config": {
