@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 145 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 146 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -2603,6 +2603,35 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 ```
 ```html
 <see-descriptions bordered :column="2" :items="items" />
+```
+
+### Indicator 指示器 `<see-indicator>`
+
+独立页码/轮播指示器：dots/line/number 三种形态，支持横向/纵向与点击切换，可搭配自定义轮播或分页内容使用。
+文档: https://www.seeuui.cn/components/indicator/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| count | `number` | 否 | 0 | 指示点总数 |
+| modelValue | `number` | 否 | 0 | 当前激活下标（从 0 开始，v-model） |
+| type | `'dots' \| 'line' \| 'number'` | 否 | 'dots' | 样式：圆点 / 短线 / 数字 |
+| direction | `'horizontal' \| 'vertical'` | 否 | 'horizontal' | 排列方向 |
+| isClickable | `boolean` | 否 | false | 是否可点击切换 |
+| activeColor | `string` | 否 | 'var(--see-primary)' | 激活色 |
+| inactiveColor | `string` | 否 | 'var(--see-border-color)' | 未激活色 |
+| size | `string` | 否 | '16rpx' | 点/线尺寸 |
+| gap | `string` | 否 | '12rpx' | 间距 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-indicator :count="5" v-model="current" />
+```
+```html
+<see-indicator :count="4" v-model="current" type="line" is-clickable />
 ```
 
 ### LineProgress 线形进度条 `<see-line-progress>`

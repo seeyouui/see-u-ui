@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(indicator): 新增 SeeIndicator 指示器（dots/line/number、可点击） round 129
+
 - test(mp): Footer / TimeSelect MP suites; drop unused nextTick in Footer unit test (round 128)
 
 - feat(time-select): 新增 SeeTimeSelect 时间段选择（step/minTime/maxTime/popup） round 127
