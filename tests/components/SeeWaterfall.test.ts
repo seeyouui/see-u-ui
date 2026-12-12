@@ -64,8 +64,6 @@ describe('SeeWaterfall 组件测试', () => {
         props: { list: mockList, columns: 2 }
       })
       const columns = wrapper.findAll('.see-waterfall__column')
-      // 列 0: item 0, 2 -> 2 个
-      // 列 1: item 1, 3 -> 2 个
       expect(columns[0].findAll('.see-waterfall__item')).toHaveLength(2)
       expect(columns[1].findAll('.see-waterfall__item')).toHaveLength(2)
     })
@@ -82,9 +80,6 @@ describe('SeeWaterfall 组件测试', () => {
         props: { list, columns: 3 }
       })
       const columns = wrapper.findAll('.see-waterfall__column')
-      // 列 0: item 0, 3 -> 2 个
-      // 列 1: item 1, 4 -> 2 个
-      // 列 2: item 2 -> 1 个
       expect(columns[0].findAll('.see-waterfall__item')).toHaveLength(2)
       expect(columns[1].findAll('.see-waterfall__item')).toHaveLength(2)
       expect(columns[2].findAll('.see-waterfall__item')).toHaveLength(1)
@@ -158,16 +153,41 @@ describe('SeeWaterfall 组件测试', () => {
       expect(wrapper.emitted('onClick')![0][0]).toEqual(mockList[0])
     })
 
-    it('onClick 回调应包含正确的 item 和 index', async () => {
+    it('onClick 回调应包含正确的 item 和全局 index', async () => {
       const wrapper = mount(SeeWaterfall, {
         props: { list: mockList, columns: 2 }
       })
-      // 第二列的第一个 item (index=1 in column)
       const columns = wrapper.findAll('.see-waterfall__column')
       const secondColFirstItem = columns[1].find('.see-waterfall__item')
       await secondColFirstItem.trigger('click')
       expect(wrapper.emitted('onClick')).toBeTruthy()
       expect(wrapper.emitted('onClick')![0][0]).toEqual(mockList[1])
+      expect(wrapper.emitted('onClick')![0][1]).toBe(1)
+    })
+  })
+
+  describe('shortest 分列', () => {
+    it('distribute=shortest 应按高度放入最短列', () => {
+      const list = [
+        { id: 1, title: 'A', height: 300 },
+        { id: 2, title: 'B', height: 100 },
+        { id: 3, title: 'C', height: 100 },
+        { id: 4, title: 'D', height: 100 }
+      ]
+      const wrapper = mount(SeeWaterfall, {
+        props: { list, columns: 2, distribute: 'shortest' }
+      })
+      const columns = wrapper.findAll('.see-waterfall__column')
+      expect(columns[0].findAll('.see-waterfall__item')).toHaveLength(1)
+      expect(columns[1].findAll('.see-waterfall__item')).toHaveLength(3)
+      expect(columns[0].find('.see-waterfall__title').text()).toBe('A')
+    })
+
+    it('应暴露 resetLoading', () => {
+      const wrapper = mount(SeeWaterfall, {
+        props: { list: mockList, hasMore: true }
+      })
+      expect(typeof (wrapper.vm as any).resetLoading).toBe('function')
     })
   })
 

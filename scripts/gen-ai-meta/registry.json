@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-12T00:44:50.144Z",
+  "generatedAt": "2026-12-12T01:20:54.647Z",
   "total": 142,
   "withMeta": 142,
   "components": [
@@ -14532,7 +14532,7 @@
       "title": "瀑布流",
       "titleEn": "Waterfall",
       "category": "布局组件",
-      "description": "瀑布流布局组件，将数据按索引轮询分配到多列不等高排列，支持自定义项内容、列数、间距及触底加载更多。",
+      "description": "瀑布流布局：index 轮询与 shortest 最短列；onClick 回传全局下标；支持触底加载。",
       "docUrl": "/components/waterfall/",
       "props": [
         {
@@ -14561,6 +14561,20 @@
           "type": "boolean",
           "description": "是否显示加载更多",
           "default": "false"
+        },
+        {
+          "name": "distribute",
+          "required": false,
+          "type": "'index' | 'shortest'",
+          "description": "分列策略",
+          "default": "'index'"
+        },
+        {
+          "name": "estimateHeight",
+          "required": false,
+          "type": "number",
+          "description": "shortest 模式下，item 未提供 height 时的估算高度（rpx）",
+          "default": "200"
         }
       ],
       "emits": [],
@@ -14568,11 +14582,11 @@
       "examples": [
         {
           "title": "基本使用",
-          "code": "<see-waterfall :list=\"list\" :columns=\"2\" gap=\"16rpx\" @on-click=\"handleClick\" />"
+          "code": "<see-waterfall :list=\"list\" :columns=\"2\" />"
         },
         {
-          "title": "自定义项与加载更多",
-          "code": "<see-waterfall :list=\"list\" :columns=\"2\" :has-more=\"hasMore\" @on-load-more=\"loadMore\">\n  <template #item=\"{ item, index }\">\n    <image :src=\"item.image\" mode=\"widthFix\" />\n    <text>{{ item.title }}</text>\n  </template>\n</see-waterfall>"
+          "title": "最短列分列",
+          "code": "<see-waterfall :list=\"list\" distribute=\"shortest\" />"
         }
       ],
       "related": []
