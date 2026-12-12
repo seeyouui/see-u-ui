@@ -28,11 +28,11 @@ export interface SeeTreeProps {
   isFilterable?: boolean
   /** 是否启用懒加载 */
   isLazy?: boolean
-  /** 是否启用虚拟滚动 */
+  /** 是否启用虚拟滚动（默认 false；开启后仅渲染可视窗口内的可见节点） */
   isVirtual?: boolean
-  /** 虚拟滚动可视区域高度 */
+  /** 虚拟滚动可视区域高度（px，仅 isVirtual 时生效） */
   virtualHeight?: number
-  /** 节点高度（虚拟滚动用） */
+  /** 节点高度 px（虚拟滚动行高；仅 isVirtual 时用于窗口计算） */
   nodeHeight?: number
   /** 缩进量（px） */
   indent?: number
