@@ -1,5 +1,7 @@
 ## 未发布
 
+- docs(demo): CityLocate mode toolbar + older EN docs parity (round 122)
+
 - test(mp): Popconfirm / Barcode MP suites (round 121)
 
 - feat(barcode): 新增 SeeBarcode Code128 条形码（SVG / 可读文字 / 静区） round 120
