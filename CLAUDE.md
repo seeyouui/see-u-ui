@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（138 个）
+## 组件清单（139 个）
 
 ### 基础组件
 
@@ -137,6 +137,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 ### 导航组件
 
+- `<see-affix>` — 将元素固钉在视口顶部或底部：支持 offsetTop / offsetBottom、容器边界与 scroll-view 联动，适合导航条与底栏。 例：`<see-affix :offset-top="0">`
 - `<see-anchor>` — 页面章节锚点导航：点击滚动定位、滚动高亮当前节，支持垂直/水平布局与受控 modelValue / scrollTop，适合长文与文档页。 例：`<see-anchor :items="[{ href: '#intro', title: '简介' }, { href: '#api', title: 'API' }]" />`
 - `<see-backtop>` — 返回顶部按钮，页面滚动超过阈值时浮现，点击平滑滚动回顶部，支持自定义位置、层级与图标插槽 例：`<template>`
 - `<see-breadcrumb>` — 页面路径面包屑：支持站内 to / 外链 href、自定义分隔符、中间折叠与禁用项，适合多级详情与后台层级导航。 例：`<see-breadcrumb :items="[{ text: '首页', to: '/pages/index/index' }, { text: '分类' }, { text: '详情' }]" />`

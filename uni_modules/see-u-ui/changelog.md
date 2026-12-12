@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(affix): 新增 SeeAffix 固钉（offsetTop/offsetBottom/container/scroll-view） round 116
+
 - docs(demo): Cell demo wraps sections in SeeCellGroup (round 115)
 
 - feat(check-list): 新增 SeeCheckList 可勾选列表（单选/多选/max/inset） round 114
