@@ -83,7 +83,7 @@ pnpm perf:bench
 | P5    | https://github.com/seeyouui/see-u-ui/pull/138 **MERGED**                   | Drag + SwipeAction rAF-coalesce touchmove                    | Drag 30 moves onDrag ~30 → <15; swipe offset 1/frame      | **~2–30x fewer** reactive updates (gesture)  |
 | P6    | https://github.com/seeyouui/see-u-ui/pull/139 **MERGED**                   | Fab drag touchmove rAF coalesce                              | 30 move position writes → 1/frame                         | **~10–30x fewer** reactive updates (gesture) |
 | P7    | https://github.com/seeyouui/see-u-ui/pull/140 **MERGED**                   | Drop unnecessary deep watchers (Calendar/Table pagination)   | 50 Calendar setProps ~75–85ms both ways (≈no jsdom delta) | **hygiene** (not counted as speedup)         |
-| P8    | pending                                                                    | Strip _.demo._ keys from production locale (demo app opt-in) | locale/ 278.7KB/66.6KB gzip → 87.4KB/22.3KB gzip          | **~3.2x smaller** locale source (gzip ~3.0x) |
+| P8    | https://github.com/seeyouui/see-u-ui/pull/141 **MERGED**                   | Strip _.demo._ keys from production locale (demo app opt-in) | locale/ 278.7KB/66.6KB gzip → 87.4KB/22.3KB gzip          | **~3.2x smaller** locale source (gzip ~3.0x) |
 
 ## P2 detail — Table auto-virtual with height (2026-12-12 ~10:35 Asia/Shanghai)
 
