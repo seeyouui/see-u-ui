@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（141 个）
+## 组件清单（142 个）
 
 ### 基础组件
 
@@ -31,6 +31,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-avatar>` — 用户头像：支持图片、文字首字母与图标占位，可配置尺寸与圆形/方形形状，适合列表与个人中心。 例：`<see-avatar src="https://www.seeuui.cn/logo.png" />`
 - `<see-avatar-group>` — 叠放展示多个头像，超出 max 显示 +N 溢出徽标，适合协作成员与评论列表。 例：`<see-avatar-group :avatars="[{ text: 'A' }, { text: 'B' }, { src: 'https://www.seeuui.cn/logo.png' }]" />`
 - `<see-badge>` — 徽标数组件，用于显示未读消息数量、状态提示等，支持圆点/数字两种形式、主题色、最大值溢出、绝对定位与显隐动画 例：`<see-badge :value="5" type="error"></see-badge>`
+- `<see-barcode>` — 依赖无关的 Code128（子集 B）条形码：SVG 跨端渲染，支持尺寸/颜色/静区与可读文字，适合物流单号、商品编码与票务核销。 例：`<see-barcode value="SEE-U-UI-2026" />`
 - `<see-button>` — 基于 uni-app button 二次封装，支持 5 种预置类型、4 种尺寸、镂空、水波纹与自定义颜色。 例：`<see-button title="默认按钮" />`
 - `<see-config>` — 全局配置注入组件，作为应用根容器提供主题（明暗）、主题色 CSS 变量与全局骨架屏能力，内容通过默认插槽渲染 例：`<see-config>`
 - `<see-highlight>` — 按关键词高亮文本片段，支持多关键词、大小写、自动转义与自定义高亮样式，适合搜索结果与关键词标注。 例：`<see-highlight source-string="欢迎使用 SeeYouUI 组件库" keywords="SeeYouUI" />`

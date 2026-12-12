@@ -56,6 +56,7 @@ const list = [
       { en: 'Icon', zh: '图标', url: '/pages/seeIcon/index' },
       { en: 'Image', zh: '图片', url: '/pages/seeImage/index' },
       { en: 'Qrcode', zh: '二维码', url: '/pages/seeQrcode/index' },
+      { en: 'Barcode', zh: '条形码', url: '/pages/seeBarcode/index' },
       { en: 'Badge', zh: '徽标数', url: '/pages/seeBadge/index' },
       { en: 'Tag', zh: '标签', url: '/pages/seeTag/index' }
     ]
