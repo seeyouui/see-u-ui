@@ -25,6 +25,7 @@
  * @tutorial https://www.seeuui.cn/components/anchor/
  */
 import { computed, ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
+import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import type { AnchorItem, SeeAnchorProps, SeeAnchorEmits, SeeAnchorExpose } from './type'
 
 defineOptions({ name: 'SeeAnchor' })
@@ -133,10 +134,37 @@ const pickActiveByScroll = (scrollTop: number) => {
   void scrollTop
 }
 
+/** Coalesce scroll-driven active picking to one frame (H5 window scroll + scrollTop). */
+let scrollRaf: RafHandle = 0
+let pendingScrollTop: number | null = null
+
+const cancelScrollRaf = () => {
+  if (scrollRaf) {
+    cancelRaf(scrollRaf)
+    scrollRaf = 0
+  }
+}
+
+const flushPendingScroll = () => {
+  scrollRaf = 0
+  if (pendingScrollTop === null) return
+  const top = pendingScrollTop
+  pendingScrollTop = null
+  pickActiveByScroll(top)
+}
+
+const schedulePickByScroll = (scrollTop: number) => {
+  pendingScrollTop = scrollTop
+  if (scrollRaf) return
+  scrollRaf = raf(() => {
+    flushPendingScroll()
+  })
+}
+
 watch(
   () => props.scrollTop,
   (v) => {
-    if (typeof v === 'number') pickActiveByScroll(v)
+    if (typeof v === 'number') schedulePickByScroll(v)
   }
 )
 
@@ -147,7 +175,7 @@ onMounted(() => {
   }
   // #ifdef H5
   if (typeof window !== 'undefined') {
-    onScroll = () => pickActiveByScroll(window.pageYOffset || 0)
+    onScroll = () => schedulePickByScroll(window.pageYOffset || 0)
     window.addEventListener('scroll', onScroll, { passive: true })
     nextTick(() => onScroll && onScroll())
   }
@@ -155,6 +183,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  cancelScrollRaf()
   // #ifdef H5
   if (onScroll && typeof window !== 'undefined') {
     window.removeEventListener('scroll', onScroll)
