@@ -17,6 +17,7 @@ import { SeeImage } from './components/see-image/index'
 import { SeeQrcode } from './components/see-qrcode/index'
 import { SeeConfig } from './components/see-config/index'
 import { SeeForm } from './components/see-form/index'
+import { SeeFooter } from './components/see-footer/index'
 import { SeeFormItem } from './components/see-form-item/index'
 import { SeeInput } from './components/see-input/index'
 import { SeeTextarea } from './components/see-textarea/index'
@@ -161,6 +162,7 @@ const components: Component[] = [
   SeeConfig,
   // 表单体系
   SeeForm,
+  SeeFooter,
   SeeFormItem,
   SeeInput,
   SeeTextarea,

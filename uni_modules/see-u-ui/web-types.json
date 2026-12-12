@@ -6013,6 +6013,112 @@
           ]
         },
         {
+          "name": "see-footer",
+          "description": "页面底部页脚：支持链接列表、版权文案、补充说明、固定底部与安全区，适合官网、个人中心与设置页。",
+          "doc-url": "https://www.seeuui.cn/components/footer/",
+          "attributes": [
+            {
+              "name": "links",
+              "value": {
+                "kind": "expression",
+                "type": "FooterLink[]"
+              },
+              "description": "链接列表",
+              "default": "[]"
+            },
+            {
+              "name": "copyright",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "版权文案",
+              "default": "''"
+            },
+            {
+              "name": "extra",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "补充说明（如备案号）",
+              "default": "''"
+            },
+            {
+              "name": "separator",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "链接分隔符",
+              "default": "'|'"
+            },
+            {
+              "name": "isFixed",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否固定在底部",
+              "default": "false"
+            },
+            {
+              "name": "isSafeArea",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否适配底部安全区",
+              "default": "true"
+            },
+            {
+              "name": "background",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "背景色",
+              "default": "'transparent'"
+            },
+            {
+              "name": "textColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "文字颜色",
+              "default": "'var(--see-tips-color)'"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "top"
+            },
+            {
+              "name": "links"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "extra"
+            },
+            {
+              "name": "bottom"
+            }
+          ]
+        },
+        {
           "name": "see-form",
           "description": "表单容器,通过 model 绑定数据、rules 定义校验规则,统一管理内部 see-form-item 的标签位置、尺寸、禁用与整体校验/重置",
           "doc-url": "https://www.seeuui.cn/components/form/",

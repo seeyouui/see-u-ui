@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（143 个）
+## 组件清单（144 个）
 
 ### 基础组件
 - `<see-album>` — 图片宫格相册，支持单图/多图布局、最大展示数与 +N 角标，点击可联动 ImagePreview 全屏预览。  例：`<see-album :urls="urls" />`
@@ -146,6 +146,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-empty>` — 空状态占位，内置默认/搜索/网络/错误/404 多种预设图标与文案，支持自定义图片、标题、描述及操作按钮  例：`<template>`
 - `<see-fab>` — 页面级悬浮按钮：贴边位置、可拖拽吸边、主题色、尺寸/形状、图标文字与自定义插槽。  例：`<see-fab icon="+" @on-click="onAdd" />`
 - `<see-fixed-nav>` — 贴边悬浮导航：展开收起导航项列表，支持左右贴边、遮罩、自定义按钮/列表插槽，适合商品详情快捷入口与运营悬浮菜单。  例：`<see-fixed-nav v-model:show="show" :list="list" @on-select="onSelect" />`
+- `<see-footer>` — 页面底部页脚：支持链接列表、版权文案、补充说明、固定底部与安全区，适合官网、个人中心与设置页。  例：`<see-footer copyright="© 2026 SeeYouUI" :links="[{ text: '文档', url: 'https://www.seeuui.cn' }]" />`
 - `<see-index-list>` — 索引列表，将数据按索引字段分组展示，支持吸顶分组标题、右侧字母导航、搜索与拼音索引  例：`<template>`
 - `<see-navbar>` — 自定义导航栏，支持标题、左右按钮、返回箭头、搜索模式、毛玻璃、安全区适配与 fixed 固定占位  例：`<template>`
 - `<see-navbar-mini>` — 迷你导航栏，轻量版标题栏，支持返回按钮、自定义高度与背景色,适用于子页面顶部导航  例：`<template>`
