@@ -1,5 +1,7 @@
 ## 未发布
 
+- test(image/config): add dedicated unit suites for SeeImage and SeeConfig round 117
+
 - feat(affix): 新增 SeeAffix 固钉（offsetTop/offsetBottom/container/scroll-view） round 116
 
 - docs(demo): Cell demo wraps sections in SeeCellGroup (round 115)
