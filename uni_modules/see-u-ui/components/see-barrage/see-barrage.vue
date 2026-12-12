@@ -90,13 +90,22 @@ const add = (item: BarrageItem | string) => {
   else pushItem(item)
 }
 
+/** Append new list items without deep-watching item fields (avoids re-push on text edits). */
+let lastListRef: typeof props.list | null = null
+let listConsumed = 0
 watch(
-  () => props.list,
-  (list) => {
-    if (!props.autoPlay) return
-    for (const item of list || []) pushItem(item)
+  () => [props.list, props.list?.length ?? 0] as const,
+  ([list, len]) => {
+    if (!props.autoPlay || !list) return
+    if (list !== lastListRef) {
+      lastListRef = list
+      listConsumed = 0
+    }
+    for (; listConsumed < len; listConsumed++) {
+      pushItem(list[listConsumed] as any)
+    }
   },
-  { immediate: true, deep: true }
+  { immediate: true }
 )
 
 onMounted(() => {
