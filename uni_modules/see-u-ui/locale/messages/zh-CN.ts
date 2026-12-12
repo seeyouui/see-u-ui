@@ -52,6 +52,7 @@ import barcode from './barcode'
 import badge from './badge'
 import tag from './tag'
 import form from './form'
+import footer from './footer'
 import input from './input'
 import textarea from './textarea'
 import checkbox from './checkbox'
@@ -190,6 +191,7 @@ const zhCN = {
   ...badge['zh-CN'],
   ...tag['zh-CN'],
   ...form['zh-CN'],
+  ...footer['zh-CN'],
   ...input['zh-CN'],
   ...textarea['zh-CN'],
   ...checkbox['zh-CN'],

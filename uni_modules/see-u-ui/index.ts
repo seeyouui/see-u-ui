@@ -28,6 +28,7 @@ export { SeeImage } from './components/see-image/index'
 export { SeeQrcode } from './components/see-qrcode/index'
 export { SeeConfig } from './components/see-config/index'
 export { SeeForm } from './components/see-form/index'
+export { SeeFooter } from './components/see-footer/index'
 export { SeeFormItem } from './components/see-form-item/index'
 export { SeeInput } from './components/see-input/index'
 export { SeeTextarea } from './components/see-textarea/index'
@@ -352,3 +353,5 @@ export type {
 } from './components/see-descriptions/type'
 
 export type { SeeBarcodeProps, SeeBarcodeEmits, BarcodeFormat } from './components/see-barcode/type'
+
+export type { SeeFooterProps, SeeFooterEmits, FooterLink } from './components/see-footer/type'

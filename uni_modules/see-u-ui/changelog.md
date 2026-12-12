@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(footer): 新增 SeeFooter 页脚（links/copyright/extra/fixed/safe-area） round 126
+
 - feat(pagination): interactive page-size options; docs/demo Pagination+CountDown; MP suites Drawer/Descriptions/Affix/CheckList (round 125)
 
 - feat(drawer): 新增 SeeDrawer 抽屉（left/right、title/footer、size、beforeClose） round 124

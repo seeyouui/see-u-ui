@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-12T01:31:14.757Z",
-  "total": 143,
-  "withMeta": 143,
+  "generatedAt": "2026-12-12T01:44:13.827Z",
+  "total": 144,
+  "withMeta": 144,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -5479,6 +5479,89 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeFooter",
+      "tag": "see-footer",
+      "title": "页脚",
+      "titleEn": "Footer",
+      "category": "导航组件",
+      "description": "页面底部页脚：支持链接列表、版权文案、补充说明、固定底部与安全区，适合官网、个人中心与设置页。",
+      "docUrl": "/components/footer/",
+      "props": [
+        {
+          "name": "links",
+          "required": false,
+          "type": "FooterLink[]",
+          "description": "链接列表",
+          "default": "[]"
+        },
+        {
+          "name": "copyright",
+          "required": false,
+          "type": "string",
+          "description": "版权文案",
+          "default": "''"
+        },
+        {
+          "name": "extra",
+          "required": false,
+          "type": "string",
+          "description": "补充说明（如备案号）",
+          "default": "''"
+        },
+        {
+          "name": "separator",
+          "required": false,
+          "type": "string",
+          "description": "链接分隔符",
+          "default": "'|'"
+        },
+        {
+          "name": "isFixed",
+          "required": false,
+          "type": "boolean",
+          "description": "是否固定在底部",
+          "default": "false"
+        },
+        {
+          "name": "isSafeArea",
+          "required": false,
+          "type": "boolean",
+          "description": "是否适配底部安全区",
+          "default": "true"
+        },
+        {
+          "name": "background",
+          "required": false,
+          "type": "string",
+          "description": "背景色",
+          "default": "'transparent'"
+        },
+        {
+          "name": "textColor",
+          "required": false,
+          "type": "string",
+          "description": "文字颜色",
+          "default": "'var(--see-tips-color)'"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": ["top", "links", "default", "extra", "bottom"],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-footer copyright=\"© 2026 SeeYouUI\" :links=\"[{ text: '文档', url: 'https://www.seeuui.cn' }]\" />"
+        }
+      ],
+      "related": ["SeeLink", "SeeDivider", "SeeSafeArea", "SeeNavbar"]
     },
     {
       "name": "SeeForm",

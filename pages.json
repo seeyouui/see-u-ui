@@ -438,6 +438,14 @@
       }
     },
     {
+      "path": "pages/seeFooter/index",
+      "style": {
+        "navigationBarTitleText": "Footer 页脚",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeFixedNav/index",
       "style": {
         "navigationBarTitleText": "FixedNav 悬浮导航",
