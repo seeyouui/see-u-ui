@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-12T00:15:09.414Z",
-  "total": 139,
-  "withMeta": 139,
+  "generatedAt": "2026-12-12T00:26:37.449Z",
+  "total": 140,
+  "withMeta": 140,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -4131,6 +4131,107 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeDescriptions",
+      "tag": "see-descriptions",
+      "title": "描述列表",
+      "titleEn": "Descriptions",
+      "category": "数据组件",
+      "description": "成组展示多个只读字段：支持多列、边框、水平/垂直排版与自定义插槽，适合详情页与订单信息。",
+      "docUrl": "/components/descriptions/",
+      "props": [
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "标题",
+          "default": "''"
+        },
+        {
+          "name": "items",
+          "required": false,
+          "type": "DescriptionsItem[]",
+          "description": "描述项",
+          "default": "[]"
+        },
+        {
+          "name": "column",
+          "required": false,
+          "type": "number",
+          "description": "一行的描述项数量",
+          "default": "1"
+        },
+        {
+          "name": "bordered",
+          "required": false,
+          "type": "boolean",
+          "description": "是否展示边框",
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "'small' | 'default' | 'large'",
+          "description": "尺寸",
+          "default": "'default'"
+        },
+        {
+          "name": "layout",
+          "required": false,
+          "type": "'horizontal' | 'vertical'",
+          "description": "排版方向：horizontal 标签与内容同行；vertical 标签在上",
+          "default": "'horizontal'"
+        },
+        {
+          "name": "labelWidth",
+          "required": false,
+          "type": "string",
+          "description": "标签宽度（horizontal 时生效）",
+          "default": "'160rpx'"
+        },
+        {
+          "name": "colon",
+          "required": false,
+          "type": "boolean",
+          "description": "是否在标签后显示冒号",
+          "default": "true"
+        },
+        {
+          "name": "labelColor",
+          "required": false,
+          "type": "string",
+          "description": "标签文字颜色",
+          "default": "'var(--see-tips-color, #909399)'"
+        },
+        {
+          "name": "contentColor",
+          "required": false,
+          "type": "string",
+          "description": "内容文字颜色",
+          "default": "'var(--see-text-color, #303133)'"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": ["title", "extra", "label", "item"],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-descriptions title=\"用户信息\" :items=\"[{ label: '姓名', value: '张三' }, { label: '手机', value: '138****0000' }]\" />"
+        },
+        {
+          "title": "边框双列",
+          "code": "<see-descriptions bordered :column=\"2\" :items=\"items\" />"
+        }
+      ],
+      "related": ["SeeCell", "SeeCellGroup", "SeeStatistic", "SeeList"]
     },
     {
       "name": "SeeDivider",

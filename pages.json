@@ -655,6 +655,13 @@
       }
     },
     {
+      "path": "pages/seeDescriptions/index",
+      "style": {
+        "navigationBarTitleText": "Descriptions 描述列表",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seeStatistic/index",
       "style": {
         "navigationBarTitleText": "Statistic 统计数值",

@@ -42,6 +42,7 @@ import { SeeSpace } from './components/see-space/index'
 import { SeeSafeArea } from './components/see-safe-area/index'
 import { SeeLazyload } from './components/see-lazyload/index'
 import { SeeDivider } from './components/see-divider/index'
+import { SeeDescriptions } from './components/see-descriptions/index'
 import { SeeLine } from './components/see-line/index'
 import { SeeOverlay } from './components/see-overlay/index'
 import { SeeNoNetwork } from './components/see-no-network/index'
@@ -173,6 +174,7 @@ const components: Component[] = [
   SeePicker,
   SeeCascader,
   SeeDatetimePicker,
+  SeeDescriptions,
   SeeCalendar,
   SeeUpload,
   SeeImgCropper,

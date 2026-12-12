@@ -53,6 +53,7 @@ export { SeeSpace } from './components/see-space/index'
 export { SeeSafeArea } from './components/see-safe-area/index'
 export { SeeLazyload } from './components/see-lazyload/index'
 export { SeeDivider } from './components/see-divider/index'
+export { SeeDescriptions } from './components/see-descriptions/index'
 export { SeeLine } from './components/see-line/index'
 export { SeeOverlay } from './components/see-overlay/index'
 export { SeeNoNetwork } from './components/see-no-network/index'
@@ -336,3 +337,11 @@ export type { SeeTabsProps, SeeTabsEmits, SeeTabsExpose } from './components/see
 export type { SeeTabPaneProps } from './components/see-tab-pane/index'
 export type { SeeTabbarProps, SeeTabbarEmits, SeeTabbarExpose, TabbarItem } from './components/see-tabbar/index'
 export type { SeeTreeProps, SeeTreeEmits, SeeTreeExpose } from './components/see-tree/index'
+
+export type {
+  SeeDescriptionsProps,
+  SeeDescriptionsEmits,
+  DescriptionsItem,
+  DescriptionsSize,
+  DescriptionsLayout
+} from './components/see-descriptions/type'
