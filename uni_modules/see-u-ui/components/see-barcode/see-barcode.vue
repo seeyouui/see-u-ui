@@ -66,7 +66,7 @@ const dataUrl = computed(() => {
       quietZone: props.quietZone
     })
     return svgToDataUrl(svg)
-  } catch (e) {
+  } catch {
     return ''
   }
 })
