@@ -43,6 +43,16 @@ const reset = () => countDownRef.value?.reset(60 * 1000)
         </see-count-down>
       </view>
 
+      <text class="title">{{ t('countdown.demo.format') }}</text>
+      <view class="demo-card">
+        <see-count-down :time="3723000" format="HH 时 mm 分 ss 秒" :auto-start="false" />
+      </view>
+
+      <text class="title">{{ t('countdown.demo.millisecond') }}</text>
+      <view class="demo-card">
+        <see-count-down :time="12 * 1000" millisecond format="ss.SSS" :auto-start="false" />
+      </view>
+
       <text class="title">{{ t('countdown.demo.methods') }}</text>
       <view class="demo-card">
         <see-count-down ref="countDownRef" :time="60 * 1000" :auto-start="false" />

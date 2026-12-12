@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(pagination): interactive page-size options; docs/demo Pagination+CountDown; MP suites Drawer/Descriptions/Affix/CheckList (round 125)
+
 - feat(drawer): 新增 SeeDrawer 抽屉（left/right、title/footer、size、beforeClose） round 124
 
 - fix(waterfall): shortest distribute + global click index + resetLoading (round 123)

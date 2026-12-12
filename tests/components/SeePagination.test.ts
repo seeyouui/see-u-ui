@@ -198,4 +198,38 @@ describe('SeePagination', () => {
     const pages = wrapper.findAll('.see-pagination__page')
     expect(pages[pages.length - 1].text()).toBe('20')
   })
+
+  it('renders size changer options and emits onChange with new size', async () => {
+    const wrapper = mount(SeePagination, {
+      props: {
+        modelValue: 2,
+        total: 200,
+        pageSize: 10,
+        isShowSizeChanger: true,
+        pageSizeOptions: [10, 20, 50]
+      }
+    })
+    const opts = wrapper.findAll('.see-pagination__size-option')
+    expect(opts).toHaveLength(3)
+    expect(opts[0].classes()).toContain('see-pagination__size-option--active')
+    await opts[1].trigger('tap')
+    expect(wrapper.emitted('onChange')?.[0]).toEqual([1, 20])
+  })
+
+  it('respects maxPages when rendering page buttons', () => {
+    const wrapper = mount(SeePagination, {
+      props: { modelValue: 1, total: 500, pageSize: 10, maxPages: 5, mode: 'number' }
+    })
+    // first page: 1..5 + ellipsis + last => numeric buttons <= maxPages+1 (last)
+    const nums = wrapper.findAll('.see-pagination__page').filter((n) => !n.classes().includes('see-pagination__page--ellipsis'))
+    expect(nums.length).toBeLessThanOrEqual(6)
+    expect(wrapper.find('.see-pagination__page--ellipsis').exists()).toBe(true)
+  })
+
+  it('disables interaction when isDisabled', async () => {
+    const wrapper = mount(SeePagination, {
+      props: { modelValue: 2, total: 100, pageSize: 10, isDisabled: true }
+    })
+    expect(wrapper.find('.see-pagination').classes()).toContain('see-pagination--disabled')
+  })
 })

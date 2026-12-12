@@ -35,6 +35,10 @@ import SeeNavbar from '../../uni_modules/see-u-ui/components/see-navbar/see-navb
 import SeeCellGroup from '../../uni_modules/see-u-ui/components/see-cell-group/see-cell-group.vue'
 import SeePopconfirm from '../../uni_modules/see-u-ui/components/see-popconfirm/see-popconfirm.vue'
 import SeeBarcode from '../../uni_modules/see-u-ui/components/see-barcode/see-barcode.vue'
+import SeeDrawer from '../../uni_modules/see-u-ui/components/see-drawer/see-drawer.vue'
+import SeeDescriptions from '../../uni_modules/see-u-ui/components/see-descriptions/see-descriptions.vue'
+import SeeAffix from '../../uni_modules/see-u-ui/components/see-affix/see-affix.vue'
+import SeeCheckList from '../../uni_modules/see-u-ui/components/see-check-list/see-check-list.vue'
 import SeeCell from '../../uni_modules/see-u-ui/components/see-cell/see-cell.vue'
 import type { SeeTourExpose } from '../../uni_modules/see-u-ui/components/see-tour/type'
 import type { SeeSignatureExpose } from '../../uni_modules/see-u-ui/components/see-signature/type'
@@ -871,6 +875,104 @@ describe('MP-WEIXIN 跨端分支', () => {
       const wrapper = mount(SeeBarcode, { props: { value: 'HIDE', isShowText: false } })
       await nextTick()
       expect(wrapper.find('.see-barcode__text').exists()).toBe(false)
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeeDrawer', () => {
+    it('MP: left drawer renders title and body', async () => {
+      const wrapper = mount(SeeDrawer, {
+        props: { show: true, title: '菜单' },
+        slots: { default: () => '抽屉内容' }
+      })
+      await nextTick()
+      expect(wrapper.find('.see-drawer').exists()).toBe(true)
+      expect(wrapper.find('.see-drawer').classes()).toContain('see-drawer--left')
+      expect(wrapper.text()).toContain('菜单')
+      expect(wrapper.text()).toContain('抽屉内容')
+      wrapper.unmount()
+    })
+
+    it('MP: close button emits update:show false', async () => {
+      const wrapper = mount(SeeDrawer, { props: { show: true, title: '菜单' } })
+      await nextTick()
+      await wrapper.find('.see-drawer__close').trigger('tap')
+      expect(wrapper.emitted('update:show')?.some((a) => a[0] === false)).toBe(true)
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeeDescriptions', () => {
+    it('MP: renders title and items', async () => {
+      const wrapper = mount(SeeDescriptions, {
+        props: { title: '用户', items: [{ label: '姓名', value: '张三' }] }
+      })
+      await nextTick()
+      expect(wrapper.find('.see-descriptions').exists()).toBe(true)
+      expect(wrapper.text()).toContain('用户')
+      expect(wrapper.text()).toContain('姓名')
+      expect(wrapper.text()).toContain('张三')
+      wrapper.unmount()
+    })
+
+    it('MP: bordered vertical classes', async () => {
+      const wrapper = mount(SeeDescriptions, {
+        props: { items: [{ label: 'A', value: '1' }], bordered: true, layout: 'vertical' }
+      })
+      await nextTick()
+      const cls = wrapper.find('.see-descriptions').classes().join(' ')
+      expect(cls).toContain('see-descriptions--bordered')
+      expect(cls).toContain('see-descriptions--vertical')
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeeAffix', () => {
+    it('MP: renders placeholder and content', async () => {
+      const wrapper = mount(SeeAffix, { slots: { default: () => '固钉' } })
+      await nextTick()
+      expect(wrapper.find('.see-affix__placeholder').exists()).toBe(true)
+      expect(wrapper.text()).toContain('固钉')
+      wrapper.unmount()
+    })
+
+    it('MP: exposes check()', async () => {
+      const wrapper = mount(SeeAffix)
+      const vm = wrapper.vm as unknown as { check: (n?: number) => void }
+      expect(typeof vm.check).toBe('function')
+      wrapper.unmount()
+    })
+  })
+
+  describe('SeeCheckList', () => {
+    it('MP: renders options listbox', async () => {
+      const wrapper = mount(SeeCheckList, {
+        props: {
+          modelValue: ['a'],
+          multiple: true,
+          options: [
+            { value: 'a', title: '选项A' },
+            { value: 'b', title: '选项B' }
+          ]
+        }
+      })
+      await nextTick()
+      expect(wrapper.find('.see-check-list').exists()).toBe(true)
+      expect(wrapper.find('.see-check-list').attributes('role')).toBe('listbox')
+      expect(wrapper.text()).toContain('选项A')
+      expect(wrapper.text()).toContain('选项B')
+      expect(wrapper.find('.see-check-list__check').exists()).toBe(true)
+      wrapper.unmount()
+    })
+
+    it('MP: inset passes to cell-group', async () => {
+      const wrapper = mount(SeeCheckList, {
+        props: { isInset: true, title: '分组', options: [{ value: 1, title: '一' }] }
+      })
+      await nextTick()
+      expect(wrapper.find('.see-cell-group--inset').exists()).toBe(true)
+      expect(wrapper.text()).toContain('分组')
+      expect(wrapper.text()).toContain('一')
       wrapper.unmount()
     })
   })

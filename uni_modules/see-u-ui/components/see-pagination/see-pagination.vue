@@ -54,8 +54,18 @@
     </template>
 
     <!-- 每页条数选择器 -->
-    <view v-if="isShowSizeChanger" class="see-pagination__size-changer">
-      <text class="see-pagination__size-text">{{ t('pagination.demo.perPage', { pageSize }) }}</text>
+    <view v-if="isShowSizeChanger" class="see-pagination__size-changer" role="group" :aria-label="t('pagination.demo.perPage', { pageSize })">
+      <view
+        v-for="size in pageSizeOptions"
+        :key="size"
+        class="see-pagination__size-option"
+        :class="{ 'see-pagination__size-option--active': size === pageSize }"
+        role="button"
+        :aria-pressed="size === pageSize ? 'true' : 'false'"
+        @tap="handleSizeChange(size)"
+      >
+        <text class="see-pagination__size-text">{{ size }}</text>
+      </view>
     </view>
   </view>
 </template>
@@ -155,6 +165,14 @@ const goToPage = (page: number) => {
   if (page < 1 || page > totalPages.value) return
   emit('update:modelValue', page)
   emit('onChange', page, props.pageSize)
+}
+
+const handleSizeChange = (size: number) => {
+  if (props.isDisabled || size === props.pageSize) return
+  const firstIndex = (props.modelValue - 1) * props.pageSize
+  const nextPage = Math.max(1, Math.floor(firstIndex / size) + 1)
+  emit('onChange', nextPage, size)
+  if (nextPage !== props.modelValue) emit('update:modelValue', nextPage)
 }
 </script>
 
@@ -260,10 +278,29 @@ const goToPage = (page: number) => {
   }
 
   &__size-changer {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
     margin-left: 16rpx;
-    padding: 8rpx 16rpx;
-    background: var(--see-info-light, #f2f3f5);
+  }
+
+  &__size-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 56rpx;
+    height: 56rpx;
+    padding: 0 12rpx;
     border-radius: 8rpx;
+    background: var(--see-bg-color-secondary, #f7f8fa);
+
+    &--active {
+      background: var(--see-primary);
+
+      .see-pagination__size-text {
+        color: var(--see-dark-text, #fff);
+      }
+    }
   }
 
   &__size-text {
