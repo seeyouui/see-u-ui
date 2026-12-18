@@ -124,7 +124,7 @@
  * @event {Function} onOpen 打开
  * @event {Function} onScale 缩放变化
  */
-import { computed, ref, watch, type Ref } from 'vue'
+import { computed, onBeforeUnmount, ref, watch, type Ref } from 'vue'
 import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import { useLockScroll } from '../../utils/hooks/useLockScroll'
 import type { SeeImagePreviewProps, SeeImagePreviewEmits } from './type'
@@ -157,6 +157,9 @@ const visible = ref(false)
 const isShow = ref(false)
 const current = ref(0)
 let closeTimer: ReturnType<typeof setTimeout> | null = null
+let enterTimer: ReturnType<typeof setTimeout> | null = null
+let tapTimer: ReturnType<typeof setTimeout> | null = null
+let isUnmounted = false
 
 const scale = ref(1)
 const translateX = ref(0)
@@ -220,15 +223,37 @@ const setScale = (next: number, keepCenter = true) => {
   emit('onScale', clamped)
 }
 
-const open = () => {
+const clearCloseTimer = () => {
   if (closeTimer) {
     clearTimeout(closeTimer)
     closeTimer = null
   }
+}
+
+const clearEnterTimer = () => {
+  if (enterTimer) {
+    clearTimeout(enterTimer)
+    enterTimer = null
+  }
+}
+
+const clearTapTimer = () => {
+  if (tapTimer) {
+    clearTimeout(tapTimer)
+    tapTimer = null
+  }
+}
+
+const open = () => {
+  clearCloseTimer()
+  clearEnterTimer()
+  clearTapTimer()
   current.value = clampIndex(props.startPosition)
   resetZoom()
   visible.value = true
-  setTimeout(() => {
+  enterTimer = setTimeout(() => {
+    enterTimer = null
+    if (isUnmounted) return
     isShow.value = true
   }, 16)
   emit('onOpen')
@@ -236,13 +261,17 @@ const open = () => {
 
 const close = () => {
   if (!props.show && !isShow.value) return
+  clearEnterTimer()
+  clearTapTimer()
   isShow.value = false
   emit('update:show', false)
   emit('onClose')
+  clearCloseTimer()
   closeTimer = setTimeout(() => {
+    closeTimer = null
+    if (isUnmounted) return
     visible.value = false
     resetZoom()
-    closeTimer = null
   }, props.duration)
 }
 
@@ -251,11 +280,15 @@ watch(
   (val) => {
     if (val) open()
     else if (visible.value) {
+      clearEnterTimer()
+      clearTapTimer()
       isShow.value = false
+      clearCloseTimer()
       closeTimer = setTimeout(() => {
+        closeTimer = null
+        if (isUnmounted) return
         visible.value = false
         resetZoom()
-        closeTimer = null
       }, props.duration)
       emit('onClose')
     }
@@ -337,6 +370,14 @@ const cancelMoveRaf = () => {
     moveRaf = 0
   }
 }
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  clearCloseTimer()
+  clearEnterTimer()
+  clearTapTimer()
+  cancelMoveRaf()
+})
 
 const flushPendingMove = () => {
   moveRaf = 0
@@ -438,7 +479,10 @@ const onTouchEnd = (e: TouchEvent) => {
     lastTapAt = now
 
     // delayed single-tap close when not zoomed
-    setTimeout(() => {
+    clearTapTimer()
+    tapTimer = setTimeout(() => {
+      tapTimer = null
+      if (isUnmounted) return
       if (lastTapAt && Date.now() - lastTapAt >= 280 && scale.value <= 1.01 && props.isCloseOnClickImage) {
         lastTapAt = 0
         close()
