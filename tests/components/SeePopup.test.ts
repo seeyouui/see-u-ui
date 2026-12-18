@@ -185,5 +185,28 @@ describe('SeePopup 组件测试', () => {
       expect(document.body.style.overflow).toBe('')
       expect(document.body.style.position).toBe('')
     })
+
+    it('未曾打开的弹窗卸载时，不应误解锁另一个已打开弹窗的全局滚动锁', async () => {
+      document.body.removeAttribute('style')
+      const openPopup = trackedMount(SeePopup, { props: { show: true, isLockScroll: true }, attachTo: document.body })
+      await nextTick()
+      expect(document.body.style.overflow).toBe('hidden')
+
+      // 挂载并卸载一个从未打开过的弹窗
+      const closedPopup = mount(SeePopup, { props: { show: false, isLockScroll: true } })
+      await nextTick()
+      closedPopup.unmount()
+
+      // 已打开的弹窗仍应持有滚动锁
+      expect(document.body.style.overflow).toBe('hidden')
+      expect(document.body.style.position).toBe('fixed')
+
+      // 关闭原弹窗后应正常解锁
+      await openPopup.setProps({ show: false })
+      await new Promise((r) => setTimeout(r, 400))
+      await nextTick()
+      expect(document.body.style.overflow).toBe('')
+      expect(document.body.style.position).toBe('')
+    })
   })
 })

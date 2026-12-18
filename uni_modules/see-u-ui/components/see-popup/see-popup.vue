@@ -167,12 +167,17 @@ const emit = defineEmits<SeePopupEmits>()
 const visible = ref(false)
 /** 是否正在显示（用于动画 class） */
 const isShow = ref(false)
-/** 是否已解锁滚动（防止双重解锁） */
-let hasUnlocked = false
-/** 关闭序列号，用于防止旧 close timer 在新 open 之后错误 unlock */
-let closeSequence = 0
+/** 当前实例是否持有全局滚动锁（防止未打开实例卸载时错误解锁） */
+let isScrollLocked = false
+/** 打开/关闭序列号，用于防止旧 timer/rAF 回调干扰新状态 */
+let transitionSequence = 0
+/** 组件是否已卸载 */
+let isUnmounted = false
 
 let animationTimer: ReturnType<typeof setTimeout> | null = null
+let enterTimer: ReturnType<typeof setTimeout> | null = null
+let rafId1: number | null = null
+let rafId2: number | null = null
 
 // ==================== 层级管理 ====================
 
@@ -186,12 +191,14 @@ const getNextZIndex = () => {
 // ==================== 滚动锁定 ====================
 
 const lockScroll = () => {
-  if (!props.isLockScroll) return
+  if (!props.isLockScroll || isScrollLocked) return
+  isScrollLocked = true
   globalLockScroll()
 }
 
 const unlockScroll = () => {
-  if (!props.isLockScroll) return
+  if (!isScrollLocked) return
+  isScrollLocked = false
   globalUnlockScroll()
 }
 
@@ -253,18 +260,27 @@ const cleanupTimer = () => {
     clearTimeout(animationTimer)
     animationTimer = null
   }
+  if (enterTimer) {
+    clearTimeout(enterTimer)
+    enterTimer = null
+  }
+  if (typeof cancelAnimationFrame === 'function') {
+    if (rafId1 !== null) {
+      cancelAnimationFrame(rafId1)
+      rafId1 = null
+    }
+    if (rafId2 !== null) {
+      cancelAnimationFrame(rafId2)
+      rafId2 = null
+    }
+  }
 }
 
 const open = () => {
+  if (isUnmounted) return
   cleanupTimer()
-  // 递增序列号使旧 close timer 失效
-  closeSequence++
-  // If already visible, unlock the previous lock first to prevent count leak
-  if (visible.value && !hasUnlocked) {
-    hasUnlocked = true
-    unlockScroll()
-  }
-  hasUnlocked = false
+  // 递增序列号使旧 open/close 回调失效
+  const thisOpen = ++transitionSequence
   currentZIndex = getNextZIndex()
   visible.value = true
   lockScroll()
@@ -275,24 +291,37 @@ const open = () => {
   // 使用双层 requestAnimationFrame 确保浏览器先渲染隐藏状态，再触发动画
   // 第一帧：DOM 已更新，元素处于隐藏位置（translateY(100%) 等）
   // 第二帧：浏览器已绘制隐藏状态，现在添加 show 类触发过渡动画
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      isShow.value = true
+  if (typeof requestAnimationFrame === 'function') {
+    rafId1 = requestAnimationFrame(() => {
+      rafId1 = null
+      if (isUnmounted || transitionSequence !== thisOpen) return
+      rafId2 = requestAnimationFrame(() => {
+        rafId2 = null
+        if (isUnmounted || transitionSequence !== thisOpen) return
+        isShow.value = true
+      })
     })
-  })
+  } else {
+    isShow.value = true
+  }
   // #endif
 
   // #ifndef H5
   // 非 H5（小程序/App）逻辑层无 requestAnimationFrame，
   // 改用 nextTick 等待 DOM 渲染隐藏状态后，再用短延时触发 show 类以播放过渡动画
   nextTick(() => {
-    setTimeout(() => {
+    if (isUnmounted || transitionSequence !== thisOpen) return
+    enterTimer = setTimeout(() => {
+      enterTimer = null
+      if (isUnmounted || transitionSequence !== thisOpen) return
       isShow.value = true
     }, 20)
   })
   // #endif
 
   animationTimer = setTimeout(() => {
+    animationTimer = null
+    if (isUnmounted || transitionSequence !== thisOpen) return
     emit('onOpened')
   }, props.duration)
 }
@@ -303,17 +332,14 @@ const close = () => {
   emit('onClose')
 
   // 记录本次关闭的序列号
-  const thisClose = ++closeSequence
+  const thisClose = ++transitionSequence
 
   // 等待动画结束后隐藏 DOM
   animationTimer = setTimeout(() => {
     animationTimer = null
+    if (isUnmounted || transitionSequence !== thisClose) return
     visible.value = false
-    // 仅当没有新的 open/close 发生时才 unlock（防止旧 timer 干扰新 lock）
-    if (!hasUnlocked && closeSequence === thisClose) {
-      hasUnlocked = true
-      unlockScroll()
-    }
+    unlockScroll()
     emit('onClosed')
     emit('update:show', false)
   }, props.duration)
@@ -328,9 +354,13 @@ const handleOverlayClick = () => {
     if (props.beforeClose) {
       const result = props.beforeClose()
       if (result instanceof Promise) {
-        result.then((canClose) => {
-          if (canClose !== false) close()
-        })
+        result
+          .then((canClose) => {
+            if (!isUnmounted && canClose !== false) close()
+          })
+          .catch(() => {
+            // beforeClose 拒绝时保持弹层打开，避免未捕获 Promise 拒绝
+          })
       } else if (result !== false) {
         close()
       }
@@ -381,11 +411,10 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  isUnmounted = true
+  transitionSequence++
   cleanupTimer()
-  if (!hasUnlocked) {
-    hasUnlocked = true
-    unlockScroll()
-  }
+  unlockScroll()
 
   // #ifdef H5
   document.removeEventListener('keydown', handleKeydown)
