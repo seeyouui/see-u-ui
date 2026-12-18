@@ -1,11 +1,7 @@
 ## 未发布
 
-<<<<<<< Updated upstream
-
-- # feat(agreement): add SeeAgreement consent checkbox row with clickable agreement links
+- feat(agreement): add SeeAgreement consent checkbox row with clickable agreement links
 - fix(virtual-list): clear scroll edge debounce timers on unmount
-
-  > > > > > > > Stashed changes
 
 - fix(count-to): sync live duration via syncOptions and ignore raf ticks after unmount
 - feat(logistics): add SeeLogistics order tracking status card with copy tracking number
