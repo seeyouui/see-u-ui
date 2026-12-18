@@ -104,7 +104,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, watch, getCurrentInstance, onMounted, nextTick } from 'vue'
+import { ref, computed, watch, getCurrentInstance, onMounted, nextTick, onBeforeUnmount } from 'vue'
 import { useI18n } from '../../locale'
 import type { IndexListItem, SeeIndexListProps, SeeIndexListEmits } from './type'
 import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
@@ -388,6 +388,17 @@ const handleNavTouchMove = (e: any) => {
   }, 16)
 }
 
+const clearNavTimers = () => {
+  if (throttleTimer) {
+    clearTimeout(throttleTimer)
+    throttleTimer = null
+  }
+  if (bubbleTimer) {
+    clearTimeout(bubbleTimer)
+    bubbleTimer = null
+  }
+}
+
 const handleNavTouchEnd = () => {
   if (throttleTimer) {
     clearTimeout(throttleTimer)
@@ -395,6 +406,7 @@ const handleNavTouchEnd = () => {
   }
   if (bubbleTimer) clearTimeout(bubbleTimer)
   bubbleTimer = setTimeout(() => {
+    bubbleTimer = null
     showBubble.value = false
   }, 500)
 }
@@ -429,6 +441,10 @@ watch(navIndexList, () => measureNav())
 
 onMounted(() => {
   measureNav()
+})
+
+onBeforeUnmount(() => {
+  clearNavTimers()
 })
 </script>
 
