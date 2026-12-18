@@ -42,6 +42,7 @@ import passwordStrength from './passwordStrength'
 import amountInput from './amountInput'
 import bankCard from './bankCard'
 import payButton from './payButton'
+import invoice from './invoice'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -96,6 +97,7 @@ const en = {
   ...amountInput.en,
   ...bankCard.en,
   ...payButton.en,
+  ...invoice.en,
   ...textarea.en,
   ...select.en,
   ...list.en,
