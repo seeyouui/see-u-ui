@@ -1,6 +1,7 @@
 ## 未发布
 
 - fix(select): cancel open anim timer on close/unmount to prevent dropdown bounce
+- feat(refund): add SeeRefund refund progress card with amount, reason and steps
 - feat(review): add SeeReview product review card with stars, images, reply and like
 
 - fix(notice-bar): prevent stacked vertical intervals and clear timers on unmount

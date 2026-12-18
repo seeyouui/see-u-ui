@@ -48,6 +48,7 @@ import agreement from './agreement'
 import licensePlate from './licensePlate'
 import orderCard from './orderCard'
 import review from './review'
+import refund from './refund'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -108,6 +109,7 @@ const zhCN = {
   ...licensePlate['zh-CN'],
   ...orderCard['zh-CN'],
   ...review['zh-CN'],
+  ...refund['zh-CN'],
   ...textarea['zh-CN'],
   ...select['zh-CN'],
   ...list['zh-CN'],

@@ -31,6 +31,7 @@ import { SeeAgreement } from './components/see-agreement/index'
 import { SeeLicensePlate } from './components/see-license-plate/index'
 import { SeeOrderCard } from './components/see-order-card/index'
 import { SeeReview } from './components/see-review/index'
+import { SeeRefund } from './components/see-refund/index'
 import { SeeQrcode } from './components/see-qrcode/index'
 import { SeeConfig } from './components/see-config/index'
 import { SeeForm } from './components/see-form/index'
@@ -193,6 +194,7 @@ const components: Component[] = [
   SeeLicensePlate,
   SeeOrderCard,
   SeeReview,
+  SeeRefund,
   SeeQrcode,
   SeeConfig,
   // 表单体系

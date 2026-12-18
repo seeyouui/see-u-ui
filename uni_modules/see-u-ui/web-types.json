@@ -12778,6 +12778,114 @@
           "slots": []
         },
         {
+          "name": "see-refund",
+          "description": "退款/售后进度卡片：退款状态与说明、退款金额、退款原因、退款单号（可复制）以及退款进度节点。",
+          "doc-url": "https://www.seeuui.cn/components/refund/",
+          "attributes": [
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'applied' | 'processing' | 'returning' | 'refunded' | 'rejected'"
+              },
+              "description": "退款状态",
+              "default": "'applied'"
+            },
+            {
+              "name": "statusText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义状态文案（空则按 status 使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "description",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "状态说明",
+              "default": "''"
+            },
+            {
+              "name": "amount",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "退款金额",
+              "default": "''"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "reason",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "退款原因",
+              "default": "''"
+            },
+            {
+              "name": "refundNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "退款单号",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制退款单号",
+              "default": "true"
+            },
+            {
+              "name": "steps",
+              "value": {
+                "kind": "expression",
+                "type": "RefundStep[]"
+              },
+              "description": "退款进度节点（按时间顺序）",
+              "default": "[]"
+            },
+            {
+              "name": "current",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "当前进度节点下标（0 起，-1 表示最后一个节点）",
+              "default": "-1"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-result",
           "description": "操作结果反馈页：success / error / info / warning / waiting 状态图标与文案，支持主/次操作按钮与自定义插槽，适合支付、提交、审核结果等场景。",
           "doc-url": "https://www.seeuui.cn/components/result/",

@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 162 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 163 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5678,6 +5678,36 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 
 ```html
 <see-product-card title="SeeYouUI 周边 T 恤" desc="纯棉 / 多色可选" thumb="https://www.seeuui.cn/logo.png" :price="89" :origin-price="129" :num="1" :tags="['包邮', '热销']" />
+```
+
+### Refund 退款进度 `<see-refund>`
+
+退款/售后进度卡片：退款状态与说明、退款金额、退款原因、退款单号（可复制）以及退款进度节点。
+文档: https://www.seeuui.cn/components/refund/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| status | `'applied' \| 'processing' \| 'returning' \| 'refunded' \| 'rejected'` | 否 | 'applied' | 退款状态 |
+| statusText | `string` | 否 | '' | 自定义状态文案（空则按 status 使用内置文案） |
+| description | `string` | 否 | '' | 状态说明 |
+| amount | `number \| string` | 否 | '' | 退款金额 |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| reason | `string` | 否 | '' | 退款原因 |
+| refundNo | `string` | 否 | '' | 退款单号 |
+| isCopyable | `boolean` | 否 | true | 是否显示复制退款单号 |
+| steps | `RefundStep[]` | 否 | [] | 退款进度节点（按时间顺序） |
+| current | `number` | 否 | -1 | 当前进度节点下标（0 起，-1 表示最后一个节点） |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-refund status="processing" :amount="99" reason="不想要了" refund-no="R20261218001" />
+```
+```html
+<see-refund status="refunded" :amount="49.5" :steps="steps" />
 ```
 
 ### Review 商品评价 `<see-review>`
