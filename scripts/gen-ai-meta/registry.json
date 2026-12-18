@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-18T11:19:12.999Z",
-  "total": 154,
-  "withMeta": 154,
+  "generatedAt": "2026-12-18T11:46:48.284Z",
+  "total": 155,
+  "withMeta": 155,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -1430,6 +1430,93 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeBankCard",
+      "tag": "see-bank-card",
+      "title": "银行卡",
+      "titleEn": "BankCard",
+      "category": "业务组件",
+      "description": "银行卡展示卡片：银行名、卡类型、掩码/完整卡号与持卡人，适用于支付方式选择与账户列表。",
+      "docUrl": "/components/bank-card/",
+      "props": [
+        {
+          "name": "bankName",
+          "required": false,
+          "type": "string",
+          "description": "银行名称",
+          "default": "''"
+        },
+        {
+          "name": "cardNumber",
+          "required": false,
+          "type": "string",
+          "description": "卡号（数字，可含空格；展示时自动分组）",
+          "default": "''"
+        },
+        {
+          "name": "cardType",
+          "required": false,
+          "type": "'debit' | 'credit' | 'savings' | ''",
+          "description": "卡类型：借记卡 / 信用卡 / 储蓄卡",
+          "default": "''"
+        },
+        {
+          "name": "holderName",
+          "required": false,
+          "type": "string",
+          "description": "持卡人姓名",
+          "default": "''"
+        },
+        {
+          "name": "isMasked",
+          "required": false,
+          "type": "boolean",
+          "description": "是否掩码中间卡号（保留前 4 后 4）",
+          "default": "true"
+        },
+        {
+          "name": "isSelected",
+          "required": false,
+          "type": "boolean",
+          "description": "是否选中（支付方式列表）",
+          "default": "false"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击",
+          "default": "false"
+        },
+        {
+          "name": "background",
+          "required": false,
+          "type": "string",
+          "description": "卡片背景（CSS 颜色或渐变）",
+          "default": "''"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "掩码卡号",
+          "code": "<see-bank-card bank-name=\"SeeYou Bank\" card-number=\"6222021234567890\" card-type=\"debit\" />"
+        },
+        {
+          "title": "选中态",
+          "code": "<see-bank-card bank-name=\"SeeYou Bank\" card-number=\"6222021234567890\" is-selected @onClick=\"onPick\" />"
+        }
+      ],
+      "related": ["SeeAmountInput", "SeePrice", "SeeContactCard", "SeeCard"]
     },
     {
       "name": "SeeBarcode",

@@ -40,6 +40,7 @@ import sendCode from './sendCode'
 import checkButton from './checkButton'
 import passwordStrength from './passwordStrength'
 import amountInput from './amountInput'
+import bankCard from './bankCard'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -92,6 +93,7 @@ const en = {
   ...checkButton.en,
   ...passwordStrength.en,
   ...amountInput.en,
+  ...bankCard.en,
   ...textarea.en,
   ...select.en,
   ...list.en,

@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(bank-card): add SeeBankCard display card with mask, card type and selected state
+
 - fix(overlay): clear close timer on unmount and cancel pending close when reopened
 - feat(amount-input): add SeeAmountInput with decimal NumberKeyboard, currency and min/max
 - fix(keyboard): allow open/close to interrupt animation and split long-press delete timers
