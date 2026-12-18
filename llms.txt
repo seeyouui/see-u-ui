@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 156
+版本: 1.3.3 | 组件数: 157
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -173,6 +173,7 @@
 - `<see-coupon-list>` CouponList 优惠券列表：优惠券列表。可用/不可用分组切换、选中、空状态，内嵌 SeeCoupon 卡片，适用于结算页选券。 [文档](https://www.seeuui.cn/components/coupon-list/)
 - `<see-filter>` Filter 筛选：底部弹出的多分组筛选面板：支持单选/多选、重置与确认，受控 modelValue，适合商品列表与搜索结果过滤。 [文档](https://www.seeuui.cn/components/filter/)
 - `<see-goods-action>` GoodsAction 商品导航：用于商品详情页底部的操作栏。左侧放置图标按钮（客服/购物车等），右侧放置主操作按钮（加入购物车/立即购买），支持徽标、安全区与固定底部。 [文档](https://www.seeuui.cn/components/goods-action/)
+- `<see-invoice>` Invoice 发票信息：订单页发票信息卡片：未填写态与展示态，支持个人/企业抬头、税号、默认标记与缺税号提示。 [文档](https://www.seeuui.cn/components/invoice/)
 - `<see-pay-button>` PayButton 支付栏：底部支付栏：展示应付金额与支付按钮，支持加载/禁用、固定底栏与安全区，适用于结算与收银台。 [文档](https://www.seeuui.cn/components/pay-button/)
 - `<see-price>` Price 价格：电商价格展示：货币符号、千分位、小数位、划线原价，支持尺寸与拆分样式，适合商品卡、提交栏与订单金额。 [文档](https://www.seeuui.cn/components/price/)
 - `<see-product-card>` ProductCard 商品卡片：商品信息卡片：缩略图、标题、描述、标签、价格/原价与数量，适合订单与商品列表。 [文档](https://www.seeuui.cn/components/product-card/)

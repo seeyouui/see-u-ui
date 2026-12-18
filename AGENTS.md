@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（156 个）
+## 组件清单（157 个）
 
 ### 基础组件
 
@@ -197,6 +197,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-coupon-list>` — 优惠券列表。可用/不可用分组切换、选中、空状态，内嵌 SeeCoupon 卡片，适用于结算页选券。 例：`<see-coupon-list v-model="chosenId" :coupons="coupons" :disabled-coupons="disabledCoupons" @on-change="onChange" />`
 - `<see-filter>` — 底部弹出的多分组筛选面板：支持单选/多选、重置与确认，受控 modelValue，适合商品列表与搜索结果过滤。 例：`<see-filter v-model:show="show" :groups="groups" v-model="values" @on-confirm="onConfirm" />`
 - `<see-goods-action>` — 用于商品详情页底部的操作栏。左侧放置图标按钮（客服/购物车等），右侧放置主操作按钮（加入购物车/立即购买），支持徽标、安全区与固定底部。 例：`<see-goods-action>`
+- `<see-invoice>` — 订单页发票信息卡片：未填写态与展示态，支持个人/企业抬头、税号、默认标记与缺税号提示。 例：`<see-invoice @onClick="onEdit" />`
 - `<see-pay-button>` — 底部支付栏：展示应付金额与支付按钮，支持加载/禁用、固定底栏与安全区，适用于结算与收银台。 例：`<see-pay-button :amount="128.5" @onSubmit="onPay" />`
 - `<see-price>` — 电商价格展示：货币符号、千分位、小数位、划线原价，支持尺寸与拆分样式，适合商品卡、提交栏与订单金额。 例：`<see-price :price="12800" />`
 - `<see-product-card>` — 商品信息卡片：缩略图、标题、描述、标签、价格/原价与数量，适合订单与商品列表。 例：`<see-product-card title="SeeYouUI 周边 T 恤" desc="纯棉 / 多色可选" thumb="https://www.seeuui.cn/logo.png" :price="89" :origin-price="129" :num="1" :tags="['包邮', '热销']" />`

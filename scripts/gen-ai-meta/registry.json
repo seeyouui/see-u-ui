@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-18T11:58:00.176Z",
-  "total": 156,
-  "withMeta": 156,
+  "generatedAt": "2026-12-18T12:07:25.560Z",
+  "total": 157,
+  "withMeta": 157,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -7383,6 +7383,86 @@
         }
       ],
       "related": ["SeeInput", "SeeTag", "SeeSelect", "SeeForm"]
+    },
+    {
+      "name": "SeeInvoice",
+      "tag": "see-invoice",
+      "title": "发票信息",
+      "titleEn": "Invoice",
+      "category": "业务组件",
+      "description": "订单页发票信息卡片：未填写态与展示态，支持个人/企业抬头、税号、默认标记与缺税号提示。",
+      "docUrl": "/components/invoice/",
+      "props": [
+        {
+          "name": "invoiceType",
+          "required": false,
+          "type": "'personal' | 'company'",
+          "description": "抬头类型：personal 个人 / company 企业",
+          "default": "'personal'"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "发票抬头（为空时展示未填写态）",
+          "default": "''"
+        },
+        {
+          "name": "taxNo",
+          "required": false,
+          "type": "string",
+          "description": "税号（企业抬头）",
+          "default": "''"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string",
+          "description": "未填写态文案",
+          "default": "''"
+        },
+        {
+          "name": "isDefault",
+          "required": false,
+          "type": "boolean",
+          "description": "是否默认发票",
+          "default": "false"
+        },
+        {
+          "name": "editable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否可点击（显示右侧箭头）",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": ["default"],
+      "examples": [
+        {
+          "title": "未填写发票",
+          "code": "<see-invoice @onClick=\"onEdit\" />"
+        },
+        {
+          "title": "企业抬头",
+          "code": "<see-invoice invoice-type=\"company\" title=\"示例科技有限公司\" tax-no=\"91310000MA1XXXXX0X\" is-default />"
+        }
+      ],
+      "related": ["SeeContactCard", "SeeAddressList", "SeePayButton", "SeeSubmitBar"]
     },
     {
       "name": "SeeKeyboard",

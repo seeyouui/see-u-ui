@@ -8095,6 +8095,91 @@
           ]
         },
         {
+          "name": "see-invoice",
+          "description": "订单页发票信息卡片：未填写态与展示态，支持个人/企业抬头、税号、默认标记与缺税号提示。",
+          "doc-url": "https://www.seeuui.cn/components/invoice/",
+          "attributes": [
+            {
+              "name": "invoiceType",
+              "value": {
+                "kind": "expression",
+                "type": "'personal' | 'company'"
+              },
+              "description": "抬头类型：personal 个人 / company 企业",
+              "default": "'personal'"
+            },
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "发票抬头（为空时展示未填写态）",
+              "default": "''"
+            },
+            {
+              "name": "taxNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "税号（企业抬头）",
+              "default": "''"
+            },
+            {
+              "name": "emptyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "未填写态文案",
+              "default": "''"
+            },
+            {
+              "name": "isDefault",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否默认发票",
+              "default": "false"
+            },
+            {
+              "name": "editable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否可点击（显示右侧箭头）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-keyboard",
           "description": "自定义弹出键盘,支持 number/card/idcard/text 类型、安全随机排列、toolbar、确认删除按钮及遮罩安全区适配",
           "doc-url": "https://www.seeuui.cn/components/keyboard/",

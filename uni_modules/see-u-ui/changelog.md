@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(invoice): add SeeInvoice order invoice card with personal/company title and tax number check
+
 - fix(transition): clear animation timer in onBeforeUnmount and ignore finishes after unmount
 - feat(pay-button): add SeePayButton bottom pay bar with amount and loading/disabled
 

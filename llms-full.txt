@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 156 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 157 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5445,6 +5445,35 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
   <see-goods-action-icon icon="⭐" text="收藏" is-dot @on-click="onFav" />
   <see-goods-action-button text="立即购买" @on-click="onBuy" />
 </see-goods-action>
+```
+
+### Invoice 发票信息 `<see-invoice>`
+
+订单页发票信息卡片：未填写态与展示态，支持个人/企业抬头、税号、默认标记与缺税号提示。
+文档: https://www.seeuui.cn/components/invoice/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| invoiceType | `'personal' \| 'company'` | 否 | 'personal' | 抬头类型：personal 个人 / company 企业 |
+| title | `string` | 否 | '' | 发票抬头（为空时展示未填写态） |
+| taxNo | `string` | 否 | '' | 税号（企业抬头） |
+| emptyText | `string` | 否 | '' | 未填写态文案 |
+| isDefault | `boolean` | 否 | false | 是否默认发票 |
+| editable | `boolean` | 否 | true | 是否可点击（显示右侧箭头） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**Slots**: `default`
+
+**示例**
+
+```html
+<see-invoice @onClick="onEdit" />
+```
+```html
+<see-invoice invoice-type="company" title="示例科技有限公司" tax-no="91310000MA1XXXXX0X" is-default />
 ```
 
 ### PayButton 支付栏 `<see-pay-button>`

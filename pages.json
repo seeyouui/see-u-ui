@@ -165,6 +165,14 @@
     },
 
     {
+      "path": "pages/seeInvoice/index",
+      "style": {
+        "navigationBarTitleText": "Invoice 发票信息",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeQrcode/index",
       "style": {
         "navigationBarTitleText": "Qrcode 二维码",
