@@ -90,4 +90,32 @@ describe('SeeTransition', () => {
     await flushPromises()
     expect(wrapper.find('.see-transition').exists()).toBe(false)
   })
+
+  describe('卸载清理', () => {
+    it('进入动画中卸载会清理定时器，推进时间不抛错', async () => {
+      const wrapper = mount(SeeTransition, {
+        props: { show: true, duration: 300, isAppear: true }
+      })
+      await nextTick()
+      expect(wrapper.emitted('onBeforeEnter')).toBeTruthy()
+      wrapper.unmount()
+      expect(() => {
+        vi.advanceTimersByTime(500)
+      }).not.toThrow()
+    })
+
+    it('离开动画中卸载会清理定时器，推进时间不抛错', async () => {
+      const wrapper = mount(SeeTransition, {
+        props: { show: true, duration: 200 }
+      })
+      await nextTick()
+      await wrapper.setProps({ show: false })
+      await nextTick()
+      expect(wrapper.emitted('onBeforeLeave')).toBeTruthy()
+      wrapper.unmount()
+      expect(() => {
+        vi.advanceTimersByTime(500)
+      }).not.toThrow()
+    })
+  })
 })

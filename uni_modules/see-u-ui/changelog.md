@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(transition): clear animation timer in onBeforeUnmount and ignore finishes after unmount
 - feat(pay-button): add SeePayButton bottom pay bar with amount and loading/disabled
 
 - fix(image-preview): cancel enter/tap timers on close/unmount and guard close timer
