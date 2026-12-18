@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(input-tag): add SeeInputTag multi-tag input component with delimiter, max, deduplication and suggestions
+
 - perf(area): sync selection without deep watch on option labels (perf P25)
 
 - perf(barrage): append list by ref/length instead of deep watch (perf P24)

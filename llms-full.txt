@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 146 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 147 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -1077,6 +1077,43 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 ```
 ```html
 <see-input v-model="pwd" type="password" is-show-password is-clearable placeholder="请输入密码" />
+```
+
+### InputTag 标签输入框 `<see-input-tag>`
+
+多标签输入框：支持回车/分隔符/失焦生成标签、退格移除、去重、数量上限与快捷推荐标签。
+文档: https://www.seeuui.cn/components/input-tag/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string[]` | 否 | [] | 标签数组（v-model） |
+| placeholder | `string` | 否 | '' | 占位文字 |
+| size | `'small' \| 'default' \| 'large'` | 否 | 'default' | 尺寸 |
+| tagType | `'primary' \| 'success' \| 'warning' \| 'error' \| 'info'` | 否 | 'primary' | 标签样式类型 |
+| max | `number` | 否 | 0 | 最大标签数量（<=0 表示不限制） |
+| maxLength | `number` | 否 | 0 | 单个标签最大字符数（<=0 表示不限制） |
+| delimiter | `string` | 否 | ',' | 触发生成标签的分隔符（如 ',' 或 ' '，为空时不按分隔符拆分） |
+| isSaveOnBlur | `boolean` | 否 | true | 失焦时是否自动提交当前输入 |
+| isAllowDuplicate | `boolean` | 否 | false | 是否允许重复标签 |
+| isTrim | `boolean` | 否 | true | 是否自动去除首尾空白 |
+| isClearable | `boolean` | 否 | false | 是否显示一键清空按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用 |
+| isReadonly | `boolean` | 否 | false | 是否只读 |
+| suggestions | `string[]` | 否 | [] | 可选的快捷推荐标签 |
+| validate | `(value: string) => boolean` | 否 | - | 自定义校验函数，返回 false 时阻止添加 |
+| ariaLabel | `string` | 否 | '' | 容器无障碍标签 |
+
+**Slots**: `tag`
+
+**示例**
+
+```html
+<see-input-tag v-model="tags" placeholder="输入后回车或逗号添加" is-clearable />
+```
+```html
+<see-input-tag v-model="tags" :max="5" :suggestions="['Vue', 'TypeScript', 'uni-app']" />
 ```
 
 ### Keyboard 键盘 `<see-keyboard>`

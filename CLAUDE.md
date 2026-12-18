@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（146 个）
+## 组件清单（147 个）
 
 ### 基础组件
 
@@ -58,6 +58,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-form-item>` — 表单项,配合 see-form 使用,通过 field 关联字段,提供标签、必填星号、校验错误提示,支持覆盖标签宽度/位置与自定义规则 例：`<see-form-item label="用户名" field="username">`
 - `<see-img-cropper>` — 图片裁剪弹层：固定裁剪框内拖动/捏合缩放图片，支持旋转与导出，适合头像、封面等上传前二次裁切场景。 例：`<see-img-cropper v-model:show="show" :src="src" @on-confirm="onConfirm" />`
 - `<see-input>` — 文本输入框，支持 text/number/password 等类型、清除按钮、字数统计、前后缀图标、密码切换及格式化，可接入表单校验 例：`<see-input v-model="value" placeholder="请输入内容" />`
+- `<see-input-tag>` — 多标签输入框：支持回车/分隔符/失焦生成标签、退格移除、去重、数量上限与快捷推荐标签。 例：`<see-input-tag v-model="tags" placeholder="输入后回车或逗号添加" is-clearable />`
 - `<see-keyboard>` — 自定义弹出键盘,支持 number/card/idcard/text 类型、安全随机排列、toolbar、确认删除按钮及遮罩安全区适配 例：`<see-keyboard v-model="show" type="number" @on-input="handleInput" @on-delete="handleDelete" />`
 - `<see-number-box>` — 数字步进器，通过加减按钮或输入调整数值，支持最小/最大值、步长、小数位数、异步模式与尺寸 例：`<see-number-box v-model="value" />`
 - `<see-password-input>` — 密码输入框。基于 SeeCode 的薄封装，默认遮罩与数字键盘，适用于支付密码与验证码场景。 例：`<see-password-input v-model="value" @on-complete="onComplete" />`

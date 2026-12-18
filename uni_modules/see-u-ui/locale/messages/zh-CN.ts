@@ -32,6 +32,7 @@ import link from './link'
 import icon from './icon'
 import image from './image'
 import input from './input'
+import inputTag from './inputTag'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -76,6 +77,7 @@ const zhCN = {
   ...icon['zh-CN'],
   ...image['zh-CN'],
   ...input['zh-CN'],
+  ...inputTag['zh-CN'],
   ...textarea['zh-CN'],
   ...select['zh-CN'],
   ...list['zh-CN'],
