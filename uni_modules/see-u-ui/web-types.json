@@ -12986,6 +12986,148 @@
           ]
         },
         {
+          "name": "see-slide-verify",
+          "description": "滑块人机验证组件：支持触摸与鼠标拖动、自定义通过阈值与配色、验证耗时回调与编程式重置。",
+          "doc-url": "https://www.seeuui.cn/components/slide-verify/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否已通过验证（v-model）",
+              "default": "false"
+            },
+            {
+              "name": "text",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "默认提示文案",
+              "default": "''"
+            },
+            {
+              "name": "successText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "验证通过后的提示文案",
+              "default": "''"
+            },
+            {
+              "name": "height",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "轨道高度（px）",
+              "default": "44"
+            },
+            {
+              "name": "sliderWidth",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "滑块宽度（px）",
+              "default": "48"
+            },
+            {
+              "name": "trackWidth",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "轨道回退宽度（px），当环境无法测量 DOM 宽度时生效",
+              "default": "300"
+            },
+            {
+              "name": "radius",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "圆角大小（px）",
+              "default": "8"
+            },
+            {
+              "name": "threshold",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "触发通过的滑动比例阈值（0-1）",
+              "default": "0.95"
+            },
+            {
+              "name": "trackBg",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "轨道背景色",
+              "default": "''"
+            },
+            {
+              "name": "activeBg",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "滑动进度背景色",
+              "default": "''"
+            },
+            {
+              "name": "successBg",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "验证成功后的进度背景色",
+              "default": "''"
+            },
+            {
+              "name": "sliderBg",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "滑块背景色",
+              "default": "''"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "text"
+            },
+            {
+              "name": "slider"
+            }
+          ]
+        },
+        {
           "name": "see-slider",
           "description": "滑动选择器，拖动滑块选择数值，支持范围选择、垂直模式、步长刻度、值展示与自定义颜色",
           "doc-url": "https://www.seeuui.cn/components/slider/",
