@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import SeeCurtain from '../../uni_modules/see-u-ui/components/see-curtain/see-curtain.vue'
@@ -73,5 +73,38 @@ describe('SeeCurtain', () => {
     await nextTick()
     await new Promise((r) => setTimeout(r, 20))
     expect(wrapper.find('.see-curtain__close').exists()).toBe(false)
+  })
+
+  describe('入场定时器与卸载清理回归', () => {
+    it('快速 open→close 后 panel show 类不回弹', async () => {
+      vi.useFakeTimers()
+      try {
+        const wrapper = mount(SeeCurtain, { props: { show: false, duration: 200 } })
+        await wrapper.setProps({ show: true })
+        await nextTick()
+        await wrapper.setProps({ show: false })
+        await nextTick()
+        vi.advanceTimersByTime(50)
+        await nextTick()
+        expect(wrapper.find('.see-curtain__panel--show').exists()).toBe(false)
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it('卸载后不再触发 onClose', async () => {
+      vi.useFakeTimers()
+      try {
+        const wrapper = mount(SeeCurtain, { props: { show: true, duration: 200 } })
+        await nextTick()
+        await wrapper.setProps({ show: false })
+        await nextTick()
+        wrapper.unmount()
+        vi.advanceTimersByTime(500)
+        expect(wrapper.emitted('onClose')).toBeUndefined()
+      } finally {
+        vi.useRealTimers()
+      }
+    })
   })
 })
