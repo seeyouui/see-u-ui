@@ -9164,6 +9164,96 @@
           ]
         },
         {
+          "name": "see-logistics",
+          "description": "订单物流状态卡片：展示物流状态、最新轨迹与时间、承运商与运单号，支持复制运单号与点击查看详情。",
+          "doc-url": "https://www.seeuui.cn/components/logistics/",
+          "attributes": [
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'pending' | 'transit' | 'delivering' | 'signed' | 'exception'"
+              },
+              "description": "物流状态",
+              "default": "'transit'"
+            },
+            {
+              "name": "statusText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义状态文案（空则按 status 使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "latestText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "最新轨迹描述",
+              "default": "''"
+            },
+            {
+              "name": "latestTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "最新轨迹时间",
+              "default": "''"
+            },
+            {
+              "name": "company",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "承运商名称",
+              "default": "''"
+            },
+            {
+              "name": "trackingNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "运单号",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制运单号",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击查看详情",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-markdown",
           "description": "Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表格/删除线/任务列表、代码高亮、图片预览与链接点击",
           "doc-url": "https://www.seeuui.cn/components/markdown/",

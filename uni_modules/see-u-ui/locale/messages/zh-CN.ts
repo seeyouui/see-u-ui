@@ -43,6 +43,7 @@ import amountInput from './amountInput'
 import bankCard from './bankCard'
 import payButton from './payButton'
 import invoice from './invoice'
+import logistics from './logistics'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -98,6 +99,7 @@ const zhCN = {
   ...bankCard['zh-CN'],
   ...payButton['zh-CN'],
   ...invoice['zh-CN'],
+  ...logistics['zh-CN'],
   ...textarea['zh-CN'],
   ...select['zh-CN'],
   ...list['zh-CN'],

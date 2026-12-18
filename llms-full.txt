@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 157 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 158 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5474,6 +5474,34 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-invoice invoice-type="company" title="示例科技有限公司" tax-no="91310000MA1XXXXX0X" is-default />
+```
+
+### Logistics 物流信息 `<see-logistics>`
+
+订单物流状态卡片：展示物流状态、最新轨迹与时间、承运商与运单号，支持复制运单号与点击查看详情。
+文档: https://www.seeuui.cn/components/logistics/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| status | `'pending' \| 'transit' \| 'delivering' \| 'signed' \| 'exception'` | 否 | 'transit' | 物流状态 |
+| statusText | `string` | 否 | '' | 自定义状态文案（空则按 status 使用内置文案） |
+| latestText | `string` | 否 | '' | 最新轨迹描述 |
+| latestTime | `string` | 否 | '' | 最新轨迹时间 |
+| company | `string` | 否 | '' | 承运商名称 |
+| trackingNo | `string` | 否 | '' | 运单号 |
+| isCopyable | `boolean` | 否 | true | 是否显示复制运单号 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击查看详情 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-logistics status="transit" latest-text="包裹已到达上海转运中心" latest-time="12-18 10:20" company="顺丰速运" tracking-no="SF1234567890" />
+```
+```html
+<see-logistics status="signed" latest-text="已签收，感谢使用" @onClick="onDetail" />
 ```
 
 ### PayButton 支付栏 `<see-pay-button>`

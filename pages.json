@@ -173,6 +173,14 @@
     },
 
     {
+      "path": "pages/seeLogistics/index",
+      "style": {
+        "navigationBarTitleText": "Logistics 物流信息",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeQrcode/index",
       "style": {
         "navigationBarTitleText": "Qrcode 二维码",
