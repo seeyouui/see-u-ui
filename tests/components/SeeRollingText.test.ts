@@ -36,4 +36,25 @@ describe('SeeRollingText', () => {
     await vi.advanceTimersByTimeAsync(200)
     expect(wrapper.emitted('onFinish')).toBeTruthy()
   })
+
+  it('重启会取消上一轮 onFinish 定时器', async () => {
+    const wrapper = mount(SeeRollingText, {
+      props: { text: '1', startText: '0', duration: 100, autoStart: true }
+    })
+    await vi.advanceTimersByTimeAsync(30)
+    await wrapper.setProps({ text: '5' })
+    await vi.advanceTimersByTimeAsync(30 + 100 + 100)
+    expect((wrapper.emitted('onFinish') || []).length).toBe(1)
+  })
+
+  it('卸载后清理定时器，推进时间不抛错', async () => {
+    const wrapper = mount(SeeRollingText, {
+      props: { text: '3', startText: '0', duration: 200, autoStart: true }
+    })
+    await vi.advanceTimersByTimeAsync(30)
+    wrapper.unmount()
+    expect(() => {
+      vi.advanceTimersByTime(1000)
+    }).not.toThrow()
+  })
 })
