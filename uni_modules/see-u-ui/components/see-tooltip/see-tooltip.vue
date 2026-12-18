@@ -13,7 +13,15 @@
     <slot />
 
     <!-- 提示内容 -->
-    <view v-show="isVisible" ref="popoverRef" class="see-tooltip__content" :class="contentClasses" :style="contentStyle">
+    <view
+      v-show="isVisible"
+      ref="popoverRef"
+      class="see-tooltip__content"
+      :class="contentClasses"
+      :style="contentStyle"
+      role="tooltip"
+      :aria-hidden="isVisible ? 'false' : 'true'"
+    >
       <!-- 箭头 -->
       <view v-if="isShowArrow" class="see-tooltip__arrow" :class="arrowClasses" :style="arrowStyle" />
       <!-- 内容 -->
@@ -48,7 +56,7 @@
  * @event {Function} onOpen 显示时触发
  * @event {Function} onClose 隐藏时触发
  */
-import { ref, computed, watch, onUnmounted, nextTick, getCurrentInstance, type CSSProperties } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted, nextTick, getCurrentInstance, type CSSProperties } from 'vue'
 import type { SeeTooltipProps, SeeTooltipEmits, TooltipPosition } from './type'
 import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
 
@@ -86,6 +94,7 @@ const tooltipLeft = ref<number | null>(null)
 
 let showTimer: ReturnType<typeof setTimeout> | null = null
 let hideTimer: ReturnType<typeof setTimeout> | null = null
+let isUnmounted = false
 
 // ==================== 计算属性 ====================
 
@@ -134,6 +143,7 @@ const clearTimers = () => {
 const updatePosition = () => {
   // #ifdef H5
   nextTick(() => {
+    if (isUnmounted || !isVisible.value) return
     const trigger = triggerRef.value
     const popover = popoverRef.value
     if (!trigger || !popover) return
@@ -196,16 +206,16 @@ const updatePosition = () => {
         break
     }
 
-    // 边界检测
+    // 边界检测（先校正下/右越界，再保底不小于 padding，避免超宽/超高内容算出负坐标）
     const padding = 16
-    if (top < padding) top = padding
-    if (left < padding) left = padding
     if (top + popoverRect.height > window.innerHeight - padding) {
       top = window.innerHeight - popoverRect.height - padding
     }
     if (left + popoverRect.width > window.innerWidth - padding) {
       left = window.innerWidth - popoverRect.width - padding
     }
+    if (top < padding) top = padding
+    if (left < padding) left = padding
 
     popover.style.top = `${top}px`
     popover.style.left = `${left}px`
@@ -217,6 +227,7 @@ const updatePosition = () => {
   // #ifndef H5
   // 小程序/App 使用 uni.createSelectorQuery 获取位置
   nextTick(() => {
+    if (isUnmounted || !isVisible.value) return
     const query = createScopedSelectorQuery(instance)
     query
       .select('.see-tooltip')
@@ -224,6 +235,7 @@ const updatePosition = () => {
       .select('.see-tooltip__content')
       .boundingClientRect()
       .exec((rects) => {
+        if (isUnmounted || !isVisible.value) return
         const triggerRect = rects?.[0]
         const popoverRect = rects?.[1]
         if (!triggerRect) return
@@ -291,16 +303,16 @@ const updatePosition = () => {
             left = triggerRect.left
         }
 
-        // 边界检测
+        // 边界检测（先校正下/右越界，再保底不小于 padding，避免超宽/超高内容算出负坐标）
         const padding = 16
-        if (top < padding) top = padding
-        if (left < padding) left = padding
         if (top + popoverH > screenHeight - padding) {
           top = screenHeight - popoverH - padding
         }
         if (left + popoverW > screenWidth - padding) {
           left = screenWidth - popoverW - padding
         }
+        if (top < padding) top = padding
+        if (left < padding) left = padding
 
         computedPosition.value = props.position
 
@@ -315,9 +327,11 @@ const updatePosition = () => {
 // ==================== 显示/隐藏 ====================
 
 const show = () => {
-  if (props.isDisabled) return
+  if (props.isDisabled || isUnmounted) return
   clearTimers()
   showTimer = setTimeout(() => {
+    showTimer = null
+    if (isUnmounted) return
     isVisible.value = true
     emit('onOpen')
     emit('update:show', true)
@@ -328,6 +342,8 @@ const show = () => {
 const hide = () => {
   clearTimers()
   hideTimer = setTimeout(() => {
+    hideTimer = null
+    if (isUnmounted) return
     isVisible.value = false
     emit('onClose')
     emit('update:show', false)
@@ -357,8 +373,13 @@ const handleTouchStart = () => {
 }
 
 const handleTouchEnd = () => {
-  if (props.trigger === 'longpress' && isVisible.value) {
-    hide()
+  if (props.trigger === 'longpress') {
+    if (isVisible.value) {
+      hide()
+    } else {
+      // 尚未达到 delay 即松手时取消待执行的 showTimer，防止松手后气泡滞留显示
+      clearTimers()
+    }
   }
 }
 
@@ -395,7 +416,14 @@ watch(
 
 // ==================== 生命周期 ====================
 
+onMounted(() => {
+  if (props.trigger === 'manual' && props.show) {
+    updatePosition()
+  }
+})
+
 onUnmounted(() => {
+  isUnmounted = true
   clearTimers()
 })
 

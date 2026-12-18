@@ -85,4 +85,34 @@ describe('SeeTooltip 组件测试', () => {
       expect(w2.html()).not.toContain('A') // regression: P0-7
     })
   })
+
+  describe('无障碍与边界竞态修复', () => {
+    it('内容节点包含 role="tooltip" 与 aria-hidden 属性', () => {
+      const wrapper = mount(SeeTooltip, {
+        props: { content: 'a11y', trigger: 'manual', show: false },
+        slots: { default: 'trigger' }
+      })
+      const content = wrapper.find('.see-tooltip__content')
+      expect(content.attributes('role')).toBe('tooltip')
+      expect(content.attributes('aria-hidden')).toBe('true')
+    })
+
+    it('longpress 在 delay 结束前松手应取消显示定时器', async () => {
+      vi.useFakeTimers()
+      try {
+        const wrapper = mount(SeeTooltip, {
+          props: { content: '长按', trigger: 'longpress', delay: 200 },
+          slots: { default: 'btn' }
+        })
+        await wrapper.find('.see-tooltip').trigger('longpress')
+        vi.advanceTimersByTime(80)
+        await wrapper.find('.see-tooltip').trigger('touchend')
+        vi.advanceTimersByTime(300)
+        await nextTick()
+        expect(wrapper.emitted('onOpen')).toBeUndefined()
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+  })
 })
