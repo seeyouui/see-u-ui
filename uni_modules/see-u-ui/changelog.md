@@ -1,5 +1,7 @@
 ## 未发布
 
+- fix(number-box): stop long-press at bounds, clamp NaN values, add a11y and MP-WEIXIN tests
+
 - fix(upload): settle H5 file-picker cancel, revoke blobs on clearFiles, clamp progress, add a11y and MP-WEIXIN tests
 
 - feat(number-keyboard): add SeeNumberKeyboard with number/decimal/idcard/custom modes and random layout
