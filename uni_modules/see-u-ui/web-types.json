@@ -7461,6 +7461,162 @@
           ]
         },
         {
+          "name": "see-input-tag",
+          "description": "多标签输入框：支持回车/分隔符/失焦生成标签、退格移除、去重、数量上限与快捷推荐标签。",
+          "doc-url": "https://www.seeuui.cn/components/input-tag/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "string[]"
+              },
+              "description": "标签数组（v-model）",
+              "default": "[]"
+            },
+            {
+              "name": "placeholder",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "占位文字",
+              "default": "''"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "'small' | 'default' | 'large'"
+              },
+              "description": "尺寸",
+              "default": "'default'"
+            },
+            {
+              "name": "tagType",
+              "value": {
+                "kind": "expression",
+                "type": "'primary' | 'success' | 'warning' | 'error' | 'info'"
+              },
+              "description": "标签样式类型",
+              "default": "'primary'"
+            },
+            {
+              "name": "max",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "最大标签数量（<=0 表示不限制）",
+              "default": "0"
+            },
+            {
+              "name": "maxLength",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "单个标签最大字符数（<=0 表示不限制）",
+              "default": "0"
+            },
+            {
+              "name": "delimiter",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "触发生成标签的分隔符（如 ',' 或 ' '，为空时不按分隔符拆分）",
+              "default": "','"
+            },
+            {
+              "name": "isSaveOnBlur",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "失焦时是否自动提交当前输入",
+              "default": "true"
+            },
+            {
+              "name": "isAllowDuplicate",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否允许重复标签",
+              "default": "false"
+            },
+            {
+              "name": "isTrim",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否自动去除首尾空白",
+              "default": "true"
+            },
+            {
+              "name": "isClearable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示一键清空按钮",
+              "default": "false"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用",
+              "default": "false"
+            },
+            {
+              "name": "isReadonly",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否只读",
+              "default": "false"
+            },
+            {
+              "name": "suggestions",
+              "value": {
+                "kind": "expression",
+                "type": "string[]"
+              },
+              "description": "可选的快捷推荐标签",
+              "default": "[]"
+            },
+            {
+              "name": "validate",
+              "value": {
+                "kind": "expression",
+                "type": "(value: string) => boolean"
+              },
+              "description": "自定义校验函数，返回 false 时阻止添加"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "容器无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "tag"
+            }
+          ]
+        },
+        {
           "name": "see-keyboard",
           "description": "自定义弹出键盘,支持 number/card/idcard/text 类型、安全随机排列、toolbar、确认删除按钮及遮罩安全区适配",
           "doc-url": "https://www.seeuui.cn/components/keyboard/",

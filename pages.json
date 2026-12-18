@@ -91,6 +91,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeInputTag/index",
+      "style": {
+        "navigationBarTitleText": "InputTag 标签输入框",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeQrcode/index",
