@@ -13,7 +13,7 @@
               <text class="see-upload__loading-icon">&#8635;</text>
             </view>
             <view v-if="file.progress !== undefined" class="see-upload__progress">
-              <view class="see-upload__progress-bar" :style="{ width: file.progress + '%' }" />
+              <view class="see-upload__progress-bar" :style="{ width: clampedProgress(file.progress) + '%' }" />
             </view>
             <text v-if="file.message" class="see-upload__mask-text">{{ file.message }}</text>
           </view>
@@ -39,7 +39,7 @@
               <text class="see-upload__loading-icon">&#8635;</text>
             </view>
             <view v-if="file.progress !== undefined" class="see-upload__progress">
-              <view class="see-upload__progress-bar" :style="{ width: file.progress + '%' }" />
+              <view class="see-upload__progress-bar" :style="{ width: clampedProgress(file.progress) + '%' }" />
             </view>
           </view>
           <view v-if="file.status === 'error'" class="see-upload__mask see-upload__mask--error">
@@ -60,7 +60,7 @@
               <text class="see-upload__loading-icon">&#8635;</text>
             </view>
             <view v-if="file.progress !== undefined" class="see-upload__progress">
-              <view class="see-upload__progress-bar" :style="{ width: file.progress + '%' }" />
+              <view class="see-upload__progress-bar" :style="{ width: clampedProgress(file.progress) + '%' }" />
             </view>
           </view>
           <view v-if="file.status === 'error'" class="see-upload__mask see-upload__mask--error">
@@ -71,7 +71,13 @@
       </slot>
 
       <!-- 删除按钮 -->
-      <view v-if="isShowDelete && file.status !== 'uploading'" class="see-upload__delete" @click.stop="handleDelete(file, index)">
+      <view
+        v-if="isShowDelete && file.status !== 'uploading'"
+        class="see-upload__delete"
+        role="button"
+        :aria-label="t('upload.delete')"
+        @click.stop="handleDelete(file, index)"
+      >
         <slot name="preview-delete">
           <view class="see-upload__delete-icon">
             <text class="see-upload__delete-icon-text">&#10005;</text>
@@ -81,7 +87,16 @@
     </view>
 
     <!-- 上传按钮 -->
-    <view v-if="isShowUpload" class="see-upload__add" :class="itemClasses" :style="itemStyle" @click="handleClickUpload">
+    <view
+      v-if="isShowUpload"
+      class="see-upload__add"
+      :class="itemClasses"
+      :style="itemStyle"
+      role="button"
+      :aria-label="props.uploadText || t('upload.selectFile')"
+      :aria-disabled="mergedDisabled || mergedReadonly ? 'true' : 'false'"
+      @click="handleClickUpload"
+    >
       <slot>
         <text class="see-upload__add-icon" :class="safeUploadIcon">
           {{ props.uploadIcon ? '' : '+' }}
@@ -357,6 +372,12 @@ function checkFileSize(file: UploadFileItem): boolean {
   return file.size <= maxSizeBytes
 }
 
+/** 将上传进度钳制到 0-100，避免 NaN/越界撑破进度条 */
+function clampedProgress(progress?: number): number {
+  if (typeof progress !== 'number' || Number.isNaN(progress)) return 0
+  return Math.min(100, Math.max(0, progress))
+}
+
 /** 检查文件类型是否符合 accept 要求 */
 function matchesAccept(file: UploadFileItem): boolean {
   if (!props.accept || props.accept === 'file') return true
@@ -624,10 +645,27 @@ function chooseFileByInput(): Promise<UploadFileItem[]> {
     input.style.display = 'none'
     document.body.appendChild(input)
 
+    let settled = false
+
     const cleanup = () => {
       if (input.parentNode) {
         document.body.removeChild(input)
       }
+      window.removeEventListener('focus', onWindowFocus)
+    }
+
+    const finish = (result: UploadFileItem[]) => {
+      if (settled) return
+      settled = true
+      cleanup()
+      resolve(result)
+    }
+
+    // 用户关闭文件选择器但未选文件时，Promise 需 settle，避免悬挂；并移除残留 input
+    const onWindowFocus = () => {
+      setTimeout(() => {
+        if (!settled) finish([])
+      }, 300)
     }
 
     input.onchange = () => {
@@ -641,9 +679,15 @@ function chooseFileByInput(): Promise<UploadFileItem[]> {
         file,
         status: 'done' as const
       }))
-      cleanup()
-      resolve(result)
+      finish(result)
     }
+
+    // Chromium 原生 cancel 事件
+    input.addEventListener('cancel', () => finish([]))
+    // 兼容无 cancel 事件的浏览器：对话框关闭后窗口重新获得焦点
+    setTimeout(() => {
+      if (!settled) window.addEventListener('focus', onWindowFocus)
+    }, 0)
 
     input.click()
   })
@@ -698,6 +742,7 @@ async function performUpload(file: UploadFileItem): Promise<void> {
     const error = err instanceof Error ? err : new Error(String(err))
     updateFileStatusById(id, {
       status: 'error',
+      progress: clampedProgress(file.progress),
       message: error.message || t('upload.fail')
     })
     emit('onError', error)
@@ -854,8 +899,11 @@ defineExpose({
       emit('onError', error)
     }
   },
-  /** 清空文件列表 */
+  /** 清空文件列表（同步释放 H5 blob URL，避免内存泄漏） */
   clearFiles: () => {
+    for (const file of fileList.value) {
+      revokeObjectUrl(file)
+    }
     updateFileList([])
   },
   /** 删除指定文件 */

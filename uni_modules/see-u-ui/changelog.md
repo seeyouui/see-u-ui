@@ -1,5 +1,7 @@
 ## 未发布
 
+- fix(upload): settle H5 file-picker cancel, revoke blobs on clearFiles, clamp progress, add a11y and MP-WEIXIN tests
+
 - fix(popover): stop MP mask click bubbling, guard click-outside when closed, clamp bounds, add a11y and MP-WEIXIN tests
 
 - feat(auto-complete): add SeeAutoComplete input with local filter, async debounce, highlight and keyboard navigation
