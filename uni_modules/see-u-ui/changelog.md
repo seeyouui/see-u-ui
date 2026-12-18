@@ -1,5 +1,7 @@
 ## 未发布
 
+- fix(tooltip): cancel pending show timer on longpress release, clamp oversized bounds, add a11y and MP-WEIXIN tests
+
 - fix(popup): cancel enter timer/rAF on close/unmount, guard scroll-lock per instance, and add MP-WEIXIN tests
 
 - feat(input-tag): add SeeInputTag multi-tag input component with delimiter, max, deduplication and suggestions
