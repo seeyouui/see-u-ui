@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(check-button): add SeeCheckButton single/multiple option chip group
+
 - fix(button): null-safe MP touch points for ripple, skip ripple when disabled/loading, guard unmount
 
 - feat(send-code): add SeeSendCode countdown send button with beforeSend and manual start

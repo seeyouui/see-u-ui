@@ -31,6 +31,7 @@ export { SeeSlideVerify } from './components/see-slide-verify/index'
 export { SeeAutoComplete } from './components/see-auto-complete/index'
 export { SeeNumberKeyboard } from './components/see-number-keyboard/index'
 export { SeeSendCode } from './components/see-send-code/index'
+export { SeeCheckButton } from './components/see-check-button/index'
 export { SeeQrcode } from './components/see-qrcode/index'
 export { SeeConfig } from './components/see-config/index'
 export { SeeForm } from './components/see-form/index'
@@ -362,6 +363,13 @@ export type {
   NumberKeyboardMode
 } from './components/see-number-keyboard/type'
 export type { SeeSendCodeProps, SeeSendCodeEmits, SeeSendCodeExpose, SendCodeSize, SendCodeVariant } from './components/see-send-code/type'
+export type {
+  SeeCheckButtonProps,
+  SeeCheckButtonEmits,
+  SeeCheckButtonExpose,
+  CheckButtonOption,
+  CheckButtonSize
+} from './components/see-check-button/type'
 export type { SeeNavbarProps, SeeNavbarEmits, SeeNavbarExpose } from './components/see-navbar/index'
 export type { SeeNavbarMiniProps, SeeNavbarMiniEmits } from './components/see-navbar-mini/index'
 export type { SeePaginationProps, SeePaginationEmits } from './components/see-pagination/index'

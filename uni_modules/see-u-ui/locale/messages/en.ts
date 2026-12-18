@@ -37,6 +37,7 @@ import slideVerify from './slideVerify'
 import autoComplete from './autoComplete'
 import numberKeyboard from './numberKeyboard'
 import sendCode from './sendCode'
+import checkButton from './checkButton'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -86,6 +87,7 @@ const en = {
   ...autoComplete.en,
   ...numberKeyboard.en,
   ...sendCode.en,
+  ...checkButton.en,
   ...textarea.en,
   ...select.en,
   ...list.en,
