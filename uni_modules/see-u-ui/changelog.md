@@ -1,6 +1,7 @@
 ## 未发布
 
 - fix(marquee): guard measure/play after unmount and clear delay timers
+- feat(cart-bar): add SeeCartBar cart bottom bar with select all, total and edit mode
 
 - fix(picker): cancel peer open/close timers to prevent popup bounce
 
