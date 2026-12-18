@@ -70,6 +70,7 @@ import indicator from './messages/indicator'
 import input from './messages/input'
 import inputTag from './messages/inputTag'
 import slideVerify from './messages/slideVerify'
+import autoComplete from './messages/autoComplete'
 import keyboard from './messages/keyboard'
 import layout from './messages/layout'
 import lazyload from './messages/lazyload'
@@ -216,6 +217,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...input['zh-CN'],
     ...inputTag['zh-CN'],
     ...slideVerify['zh-CN'],
+    ...autoComplete['zh-CN'],
     ...keyboard['zh-CN'],
     ...layout['zh-CN'],
     ...lazyload['zh-CN'],
@@ -361,6 +363,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...input.en,
     ...inputTag.en,
     ...slideVerify.en,
+    ...autoComplete.en,
     ...keyboard.en,
     ...layout.en,
     ...lazyload.en,

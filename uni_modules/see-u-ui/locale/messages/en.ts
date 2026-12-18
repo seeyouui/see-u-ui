@@ -34,6 +34,7 @@ import image from './image'
 import input from './input'
 import inputTag from './inputTag'
 import slideVerify from './slideVerify'
+import autoComplete from './autoComplete'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -80,6 +81,7 @@ const en = {
   ...input.en,
   ...inputTag.en,
   ...slideVerify.en,
+  ...autoComplete.en,
   ...textarea.en,
   ...select.en,
   ...list.en,

@@ -28,6 +28,7 @@ export { SeeImage } from './components/see-image/index'
 export { SeeIndicator } from './components/see-indicator/index'
 export { SeeInputTag } from './components/see-input-tag/index'
 export { SeeSlideVerify } from './components/see-slide-verify/index'
+export { SeeAutoComplete } from './components/see-auto-complete/index'
 export { SeeQrcode } from './components/see-qrcode/index'
 export { SeeConfig } from './components/see-config/index'
 export { SeeForm } from './components/see-form/index'
@@ -342,6 +343,16 @@ export type { SeeIndexListProps, SeeIndexListEmits, IndexListItem } from './comp
 export type { SeeIndicatorProps, SeeIndicatorEmits, IndicatorType, IndicatorDirection } from './components/see-indicator/type'
 export type { SeeInputTagProps, SeeInputTagEmits, SeeInputTagExpose, InputTagSize, InputTagType } from './components/see-input-tag/type'
 export type { SeeSlideVerifyProps, SeeSlideVerifyEmits, SeeSlideVerifyExpose } from './components/see-slide-verify/type'
+export type {
+  SeeAutoCompleteProps,
+  SeeAutoCompleteEmits,
+  SeeAutoCompleteExpose,
+  AutoCompleteOption,
+  AutoCompleteOptionInput,
+  AutoCompleteSize,
+  AutoCompletePlacement,
+  FetchSuggestionsFn
+} from './components/see-auto-complete/type'
 export type { SeeNavbarProps, SeeNavbarEmits, SeeNavbarExpose } from './components/see-navbar/index'
 export type { SeeNavbarMiniProps, SeeNavbarMiniEmits } from './components/see-navbar-mini/index'
 export type { SeePaginationProps, SeePaginationEmits } from './components/see-pagination/index'

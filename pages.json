@@ -105,6 +105,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeAutoComplete/index",
+      "style": {
+        "navigationBarTitleText": "AutoComplete 自动补全",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeQrcode/index",
