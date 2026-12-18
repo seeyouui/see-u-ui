@@ -20,6 +20,7 @@ import { SeeSlideVerify } from './components/see-slide-verify/index'
 import { SeeAutoComplete } from './components/see-auto-complete/index'
 import { SeeNumberKeyboard } from './components/see-number-keyboard/index'
 import { SeeSendCode } from './components/see-send-code/index'
+import { SeeCheckButton } from './components/see-check-button/index'
 import { SeeQrcode } from './components/see-qrcode/index'
 import { SeeConfig } from './components/see-config/index'
 import { SeeForm } from './components/see-form/index'
@@ -171,6 +172,7 @@ const components: Component[] = [
   SeeAutoComplete,
   SeeNumberKeyboard,
   SeeSendCode,
+  SeeCheckButton,
   SeeQrcode,
   SeeConfig,
   // 表单体系

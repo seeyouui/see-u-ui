@@ -2702,6 +2702,100 @@
           ]
         },
         {
+          "name": "see-check-button",
+          "description": "单选/多选标签按钮组：适合筛选、快捷选项与表单标签选择，支持 max、block、round 与自定义选项插槽。",
+          "doc-url": "https://www.seeuui.cn/components/check-button/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "string | number | Array<string | number>"
+              },
+              "description": "选中值；多选时为数组（v-model）",
+              "default": "undefined"
+            },
+            {
+              "name": "options",
+              "value": {
+                "kind": "expression",
+                "type": "CheckButtonOption[]"
+              },
+              "description": "选项列表",
+              "default": "[]"
+            },
+            {
+              "name": "isMultiple",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否多选",
+              "default": "false"
+            },
+            {
+              "name": "max",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "多选时最多可选数量（<=0 表示不限制）",
+              "default": "0"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "'small' | 'default' | 'large'"
+              },
+              "description": "尺寸",
+              "default": "'default'"
+            },
+            {
+              "name": "isBlock",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否占满整行并均分",
+              "default": "false"
+            },
+            {
+              "name": "isRound",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否圆角胶囊样式",
+              "default": "false"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用整组",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "option"
+            }
+          ]
+        },
+        {
           "name": "see-check-list",
           "description": "基于单元格的可勾选列表：单选/多选、最大数量、禁用项、inset 分组；适合设置项与筛选条件。",
           "doc-url": "https://www.seeuui.cn/components/check-list/",

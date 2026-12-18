@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-18T10:44:41.299Z",
-  "total": 151,
-  "withMeta": 151,
+  "generatedAt": "2026-12-18T10:56:06.470Z",
+  "total": 152,
+  "withMeta": 152,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -2450,6 +2450,93 @@
         }
       ],
       "related": ["SeeCell", "SeeCard", "SeeDivider"]
+    },
+    {
+      "name": "SeeCheckButton",
+      "tag": "see-check-button",
+      "title": "可选按钮组",
+      "titleEn": "CheckButton",
+      "category": "表单组件",
+      "description": "单选/多选标签按钮组：适合筛选、快捷选项与表单标签选择，支持 max、block、round 与自定义选项插槽。",
+      "docUrl": "/components/check-button/",
+      "props": [
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "string | number | Array<string | number>",
+          "description": "选中值；多选时为数组（v-model）",
+          "default": "undefined"
+        },
+        {
+          "name": "options",
+          "required": false,
+          "type": "CheckButtonOption[]",
+          "description": "选项列表",
+          "default": "[]"
+        },
+        {
+          "name": "isMultiple",
+          "required": false,
+          "type": "boolean",
+          "description": "是否多选",
+          "default": "false"
+        },
+        {
+          "name": "max",
+          "required": false,
+          "type": "number",
+          "description": "多选时最多可选数量（<=0 表示不限制）",
+          "default": "0"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "'small' | 'default' | 'large'",
+          "description": "尺寸",
+          "default": "'default'"
+        },
+        {
+          "name": "isBlock",
+          "required": false,
+          "type": "boolean",
+          "description": "是否占满整行并均分",
+          "default": "false"
+        },
+        {
+          "name": "isRound",
+          "required": false,
+          "type": "boolean",
+          "description": "是否圆角胶囊样式",
+          "default": "false"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用整组",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": ["option"],
+      "examples": [
+        {
+          "title": "单选按钮组",
+          "code": "<see-check-button v-model=\"value\" :options=\"options\" />"
+        },
+        {
+          "title": "多选上限",
+          "code": "<see-check-button v-model=\"values\" :options=\"options\" is-multiple :max=\"3\" is-round />"
+        }
+      ],
+      "related": ["SeeCheckbox", "SeeRadio", "SeeTag", "SeeSubsection"]
     },
     {
       "name": "SeeCheckList",

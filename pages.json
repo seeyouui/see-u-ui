@@ -126,6 +126,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeCheckButton/index",
+      "style": {
+        "navigationBarTitleText": "CheckButton 可选按钮组",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeQrcode/index",
