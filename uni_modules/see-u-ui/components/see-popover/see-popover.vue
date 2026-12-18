@@ -5,7 +5,7 @@
 
     <!-- 小程序点击外部关闭的透明遮罩 -->
     <!-- #ifndef H5 -->
-    <view v-if="isVisible && isCloseOnClickOutside" class="see-popover__mask" @click="handleClose" />
+    <view v-if="isVisible && isCloseOnClickOutside" class="see-popover__mask" @click.stop="handleClose" />
     <!-- #endif -->
 
     <!-- 弹出内容 -->
@@ -15,13 +15,16 @@
       class="see-popover__content"
       :class="contentClasses"
       :style="contentStyle"
+      role="dialog"
+      :aria-hidden="isVisible ? 'false' : 'true'"
+      :aria-label="title || undefined"
       @click.stop="handleContentClick"
     >
       <!-- 箭头 -->
       <view v-if="isShowArrow" class="see-popover__arrow" :class="arrowClasses" />
 
       <!-- 关闭按钮 -->
-      <view v-if="isShowCloseBtn" class="see-popover__close" @click="handleClose">
+      <view v-if="isShowCloseBtn" class="see-popover__close" role="button" aria-label="Close" @click.stop="handleClose">
         <text class="see-popover__close-icon">×</text>
       </view>
 
@@ -104,6 +107,7 @@ const isVisible = ref(props.trigger === 'manual' ? props.show : false)
 const computedPosition = ref<PopoverPosition>(props.position)
 const popoverTop = ref<number | null>(null)
 const popoverLeft = ref<number | null>(null)
+let isUnmounted = false
 
 // ==================== 计算属性 ====================
 
@@ -137,6 +141,7 @@ const arrowClasses = computed(() => [`see-popover__arrow--${computedPosition.val
 const updatePosition = () => {
   // #ifdef H5
   nextTick(() => {
+    if (isUnmounted || !isVisible.value) return
     const trigger = triggerRef.value
     const popover = popoverRef.value
     if (!trigger || !popover) return
@@ -199,16 +204,16 @@ const updatePosition = () => {
         break
     }
 
-    // 边界检测
+    // 边界检测（先校正下/右越界，再保底不小于 padding，避免超宽/超高内容算出负坐标）
     const padding = 16
-    if (top < padding) top = padding
-    if (left < padding) left = padding
     if (top + popoverRect.height > window.innerHeight - padding) {
       top = window.innerHeight - popoverRect.height - padding
     }
     if (left + popoverRect.width > window.innerWidth - padding) {
       left = window.innerWidth - popoverRect.width - padding
     }
+    if (top < padding) top = padding
+    if (left < padding) left = padding
 
     popover.style.top = `${top}px`
     popover.style.left = `${left}px`
@@ -220,6 +225,7 @@ const updatePosition = () => {
   // #ifndef H5
   // 小程序/App 使用 uni.createSelectorQuery 获取位置
   nextTick(() => {
+    if (isUnmounted || !isVisible.value) return
     const query = createScopedSelectorQuery(instance)
     query
       .select('.see-popover')
@@ -227,6 +233,7 @@ const updatePosition = () => {
       .select('.see-popover__content')
       .boundingClientRect()
       .exec((rects) => {
+        if (isUnmounted || !isVisible.value) return
         const triggerRect = rects?.[0]
         const contentRect = rects?.[1]
         if (!triggerRect) return
@@ -294,16 +301,16 @@ const updatePosition = () => {
             left = triggerRect.left
         }
 
-        // 边界检测
+        // 边界检测（先校正下/右越界，再保底不小于 padding，避免超宽/超高内容算出负坐标）
         const padding = 16
-        if (top < padding) top = padding
-        if (left < padding) left = padding
         if (top + contentH > screenHeight - padding) {
           top = screenHeight - contentH - padding
         }
         if (left + contentW > screenWidth - padding) {
           left = screenWidth - contentW - padding
         }
+        if (top < padding) top = padding
+        if (left < padding) left = padding
 
         computedPosition.value = props.position
         popoverTop.value = top
@@ -369,7 +376,7 @@ const handleClose = () => {
 
 // 点击外部关闭
 const handleClickOutside = (e: Event) => {
-  if (!props.isCloseOnClickOutside) return
+  if (!isVisible.value || !props.isCloseOnClickOutside) return
   const trigger = triggerRef.value
   const popover = popoverRef.value
   if (!trigger || !popover) return
@@ -396,12 +403,16 @@ watch(
 // ==================== 生命周期 ====================
 
 onMounted(() => {
+  if (props.trigger === 'manual' && props.show) {
+    updatePosition()
+  }
   // #ifdef H5
   document.addEventListener('click', handleClickOutside)
   // #endif
 })
 
 onUnmounted(() => {
+  isUnmounted = true
   // #ifdef H5
   document.removeEventListener('click', handleClickOutside)
   // #endif

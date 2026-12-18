@@ -1,5 +1,7 @@
 ## 未发布
 
+- fix(popover): stop MP mask click bubbling, guard click-outside when closed, clamp bounds, add a11y and MP-WEIXIN tests
+
 - fix(tooltip): cancel pending show timer on longpress release, clamp oversized bounds, add a11y and MP-WEIXIN tests
 
 - fix(popup): cancel enter timer/rAF on close/unmount, guard scroll-lock per instance, and add MP-WEIXIN tests
