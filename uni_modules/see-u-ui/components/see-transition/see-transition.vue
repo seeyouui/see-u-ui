@@ -20,7 +20,7 @@
  * @event {Function} onBeforeLeave 离开前
  * @event {Function} onAfterLeave 离开后
  */
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { SeeTransitionEmits, SeeTransitionExpose, SeeTransitionProps, TransitionName } from './type'
 
 defineOptions({ name: 'SeeTransition' })
@@ -41,6 +41,7 @@ const mounted = ref(false)
 const phase = ref<Phase>('idle')
 const isVisible = ref(false)
 let timer: ReturnType<typeof setTimeout> | null = null
+let isUnmounted = false
 
 const resolveDuration = (kind: 'enter' | 'leave') => {
   const d = props.duration
@@ -58,17 +59,20 @@ const clearTimer = () => {
 }
 
 const finishEnter = () => {
+  if (isUnmounted) return
   phase.value = 'idle'
   emit('onAfterEnter')
 }
 
 const finishLeave = () => {
+  if (isUnmounted) return
   phase.value = 'idle'
   isVisible.value = false
   emit('onAfterLeave')
 }
 
 const runEnter = () => {
+  if (isUnmounted) return
   clearTimer()
   isVisible.value = true
   phase.value = 'enter'
@@ -82,6 +86,7 @@ const runEnter = () => {
 }
 
 const runLeave = () => {
+  if (isUnmounted) return
   clearTimer()
   if (!isVisible.value) {
     emit('onBeforeLeave')
@@ -118,7 +123,10 @@ onMounted(() => {
   }
 })
 
-onUnmounted(() => clearTimer())
+onBeforeUnmount(() => {
+  isUnmounted = true
+  clearTimer()
+})
 
 const animName = computed(() => (props.name || 'fade') as TransitionName)
 
