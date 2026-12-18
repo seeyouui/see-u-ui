@@ -51,6 +51,9 @@ export function useCountTo(options: UseCountToOptions = {}) {
   const startTime = ref(0)
   const animationStartValue = ref(startVal)
   const animationEndValue = ref(endVal)
+  /** Live duration so prop updates (via syncOptions) take effect on next start/update. */
+  const durationMs = ref(Math.max(0, duration))
+  let isUnmounted = false
 
   const formatOptions = computed<CountToFormatOptions>(() => ({
     decimals: options.decimals ?? 0,
@@ -74,12 +77,14 @@ export function useCountTo(options: UseCountToOptions = {}) {
   }
 
   const tick = () => {
+    if (isUnmounted) return
+    const d = Math.max(1, durationMs.value || 1)
     const elapsed = Date.now() - startTime.value
-    const progress = Math.min(elapsed / duration, 1)
+    const progress = Math.min(elapsed / d, 1)
     const range = animationEndValue.value - animationStartValue.value
 
     if (useEasing) {
-      currentValue.value = easingFn(elapsed, animationStartValue.value, range, duration)
+      currentValue.value = easingFn(elapsed, animationStartValue.value, range, d)
     } else {
       currentValue.value = animationStartValue.value + range * progress
     }
@@ -89,7 +94,7 @@ export function useCountTo(options: UseCountToOptions = {}) {
     if (progress >= 1) {
       currentValue.value = animationEndValue.value
       cleanup()
-      options.onFinish?.()
+      if (!isUnmounted) options.onFinish?.()
       return
     }
 
@@ -97,8 +102,9 @@ export function useCountTo(options: UseCountToOptions = {}) {
   }
 
   const start = () => {
-    if (isRunning.value) return
+    if (isUnmounted || isRunning.value) return
     cleanup()
+    durationMs.value = Math.max(0, options.duration ?? durationMs.value)
     animationStartValue.value = currentValue.value
     animationEndValue.value = options.endVal ?? endVal
     startTime.value = Date.now()
@@ -113,7 +119,7 @@ export function useCountTo(options: UseCountToOptions = {}) {
   }
 
   const resume = () => {
-    if (isRunning.value) return
+    if (isUnmounted || isRunning.value) return
     const range = animationEndValue.value - animationStartValue.value
     const done = currentValue.value - animationStartValue.value
     // 如果已完成比例 >= 1，说明动画已结束（支持递增和递减）
@@ -133,7 +139,9 @@ export function useCountTo(options: UseCountToOptions = {}) {
   }
 
   const update = (value: number) => {
+    if (isUnmounted) return
     cleanup()
+    durationMs.value = Math.max(0, options.duration ?? durationMs.value)
     animationStartValue.value = currentValue.value
     animationEndValue.value = value
     startTime.value = Date.now()
@@ -141,8 +149,21 @@ export function useCountTo(options: UseCountToOptions = {}) {
     rafId.value = raf(tick)
   }
 
+  /** Keep live options in sync when the host component's props change. */
+  const syncOptions = (partial: Partial<Pick<UseCountToOptions, 'duration' | 'endVal' | 'startVal'>>) => {
+    if (partial.duration != null) {
+      durationMs.value = Math.max(0, partial.duration)
+      options.duration = partial.duration
+    }
+    if (partial.endVal != null) options.endVal = partial.endVal
+    if (partial.startVal != null) options.startVal = partial.startVal
+  }
+
   if (getCurrentInstance()) {
-    onBeforeUnmount(cleanup)
+    onBeforeUnmount(() => {
+      isUnmounted = true
+      cleanup()
+    })
   }
 
   return {
@@ -154,6 +175,7 @@ export function useCountTo(options: UseCountToOptions = {}) {
     resume,
     reset,
     update,
-    cleanup
+    cleanup,
+    syncOptions
   }
 }
