@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import SeeSelect from '../../uni_modules/see-u-ui/components/see-select/see-select.vue'
@@ -10,6 +10,13 @@ const options = [
 ]
 
 describe('SeeSelect', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   it('renders trigger with placeholder', () => {
     const wrapper = mount(SeeSelect, {
       props: { options, placeholder: '请选择城市' }
@@ -97,5 +104,33 @@ describe('SeeSelect', () => {
     expect(smallNodes).toBe(30)
     expect(largeNodes).toBeLessThan(80)
     expect(largeNodes).toBeGreaterThan(5)
+  })
+
+  it('open then close before anim delay does not bounce dropdown visible', async () => {
+    const wrapper = mount(SeeSelect, { props: { options } })
+    await wrapper.find('.see-select__trigger').trigger('click')
+    await nextTick()
+    expect(wrapper.find('.see-select__dropdown').exists()).toBe(true)
+    // close before DROPDOWN_ANIM_DELAY (30ms)
+    await wrapper.find('.see-select__overlay').trigger('click')
+    await nextTick()
+    expect(wrapper.find('.see-select__dropdown').classes()).not.toContain('is-visible')
+    await vi.advanceTimersByTimeAsync(50)
+    await nextTick()
+    // must stay non-visible; open timer must not re-apply is-visible
+    const dropdown = wrapper.find('.see-select__dropdown')
+    if (dropdown.exists()) {
+      expect(dropdown.classes()).not.toContain('is-visible')
+    }
+  })
+
+  it('clears open timer on unmount without throwing', async () => {
+    const wrapper = mount(SeeSelect, { props: { options, isFilterable: true } })
+    await wrapper.find('.see-select__trigger').trigger('click')
+    await nextTick()
+    wrapper.unmount()
+    expect(() => {
+      vi.advanceTimersByTime(500)
+    }).not.toThrow()
   })
 })

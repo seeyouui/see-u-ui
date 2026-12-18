@@ -275,7 +275,10 @@ const searchQuery = ref('')
 /** 搜索防抖定时器 */
 let searchTimer: ReturnType<typeof setTimeout> | null = null
 /** 关闭动画定时器 */
+let openTimer: ReturnType<typeof setTimeout> | null = null
 let closeTimer: ReturnType<typeof setTimeout> | null = null
+/** 打开世代：关闭/重开时递增，用于作废 nextTick+延迟中的打开回调 */
+let openGeneration = 0
 
 /** ---------- computed ---------- */
 
@@ -526,11 +529,20 @@ function handleOpen(): void {
     clearTimeout(closeTimer)
     closeTimer = null
   }
+  if (openTimer) {
+    clearTimeout(openTimer)
+    openTimer = null
+  }
+  const generation = ++openGeneration
   optionListScrollTop.value = 0
   isVisible.value = true
   emit('onVisibleChange', true)
   nextTick(() => {
-    setTimeout(() => {
+    // 关闭或再次打开会递增 generation，作废本轮 nextTick
+    if (generation !== openGeneration) return
+    openTimer = setTimeout(() => {
+      openTimer = null
+      if (generation !== openGeneration) return
       isDropdownVisible.value = true
       // 自动聚焦搜索框
       if (props.isFilterable) {
@@ -544,6 +556,12 @@ function handleOpen(): void {
  * @title 关闭下拉框
  */
 function handleClose(): void {
+  // 作废进行中的打开延迟，避免关闭后 dropdown 回弹显示
+  openGeneration++
+  if (openTimer) {
+    clearTimeout(openTimer)
+    openTimer = null
+  }
   if (closeTimer) clearTimeout(closeTimer)
   isDropdownVisible.value = false
   emit('onVisibleChange', false)
@@ -656,9 +674,14 @@ function isSelected(value: string | number): boolean {
 
 /** ---------- 生命周期 ---------- */
 onBeforeUnmount(() => {
+  openGeneration++
   if (searchTimer) {
     clearTimeout(searchTimer)
     searchTimer = null
+  }
+  if (openTimer) {
+    clearTimeout(openTimer)
+    openTimer = null
   }
   if (closeTimer) {
     clearTimeout(closeTimer)
