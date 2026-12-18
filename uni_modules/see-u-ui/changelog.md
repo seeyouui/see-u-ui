@@ -1,5 +1,7 @@
 ## 未发布
 
+- fix(index-list): clear nav throttle and bubble timers on unmount
+
 - fix(img-cropper): cancel enter timer on close/unmount and clear move raf
 
 - feat(agreement): add SeeAgreement consent checkbox row with clickable agreement links

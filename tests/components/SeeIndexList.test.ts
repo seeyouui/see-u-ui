@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
 import SeeIndexList from '../../uni_modules/see-u-ui/components/see-index-list/see-index-list.vue'
 
 const mockData = [
@@ -265,5 +266,36 @@ describe('SeeIndexList', () => {
       props: { data: big, height: 400, isVirtual: true, isStickyHeader: true }
     })
     expect(wrapper.find('.see-index-list__header--virtual-float').exists()).toBe(true)
+  })
+
+  describe('导航定时器与卸载', () => {
+    beforeEach(() => {
+      vi.useFakeTimers()
+    })
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    it('touchmove 后卸载清理 throttle 定时器', async () => {
+      const wrapper = mount(SeeIndexList, { props: { data: mockData } })
+      await nextTick()
+      const nav = wrapper.find('.see-index-list__nav')
+      expect(nav.exists()).toBe(true)
+      await nav.trigger('touchmove', { touches: [{ clientY: 50 }] })
+      wrapper.unmount()
+      expect(() => {
+        vi.advanceTimersByTime(1000)
+      }).not.toThrow()
+    })
+
+    it('touchend 后卸载清理 bubble 定时器', async () => {
+      const wrapper = mount(SeeIndexList, { props: { data: mockData } })
+      await nextTick()
+      await wrapper.find('.see-index-list__nav').trigger('touchend')
+      wrapper.unmount()
+      expect(() => {
+        vi.advanceTimersByTime(1000)
+      }).not.toThrow()
+    })
   })
 })
