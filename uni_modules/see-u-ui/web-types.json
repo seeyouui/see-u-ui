@@ -10650,6 +10650,109 @@
           "slots": []
         },
         {
+          "name": "see-order-card",
+          "description": "订单列表卡片：店铺名、订单状态、订单号、商品行（图片/标题/规格/单价/数量）、件数与合计金额，底部操作区默认按状态给出按钮并支持插槽自定义。",
+          "doc-url": "https://www.seeuui.cn/components/order-card/",
+          "attributes": [
+            {
+              "name": "shopName",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "店铺名称",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'pending' | 'paid' | 'shipped' | 'completed' | 'cancelled'"
+              },
+              "description": "订单状态",
+              "default": "'pending'"
+            },
+            {
+              "name": "statusText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义状态文案（空则按 status 使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "orderNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "订单号",
+              "default": "''"
+            },
+            {
+              "name": "items",
+              "value": {
+                "kind": "expression",
+                "type": "OrderCardItem[]"
+              },
+              "description": "商品列表",
+              "default": "[]"
+            },
+            {
+              "name": "totalPrice",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "合计金额（不传则按商品单价 × 数量计算）",
+              "default": "''"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "isActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示底部操作区",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "actions"
+            }
+          ]
+        },
+        {
           "name": "see-overlay",
           "description": "全屏半透明遮罩层，常用于弹窗、抽屉的背景，支持点击关闭、渐显动画、自定义背景色、透明度与层级。",
           "doc-url": "https://www.seeuui.cn/components/overlay/",

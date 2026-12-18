@@ -46,6 +46,7 @@ import invoice from './invoice'
 import logistics from './logistics'
 import agreement from './agreement'
 import licensePlate from './licensePlate'
+import orderCard from './orderCard'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -104,6 +105,7 @@ const zhCN = {
   ...logistics['zh-CN'],
   ...agreement['zh-CN'],
   ...licensePlate['zh-CN'],
+  ...orderCard['zh-CN'],
   ...textarea['zh-CN'],
   ...select['zh-CN'],
   ...list['zh-CN'],
