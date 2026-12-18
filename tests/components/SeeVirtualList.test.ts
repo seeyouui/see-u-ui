@@ -1,5 +1,6 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
 import SeeVirtualList from '@/uni_modules/see-u-ui/components/see-virtual-list/see-virtual-list.vue'
 
 const generateItems = (count: number) => Array.from({ length: count }, (_, i) => `Item #${i + 1}`)
@@ -113,5 +114,41 @@ describe('SeeVirtualList', () => {
       props: { list: items, itemHeight: 44, height: 400, horizontal: true }
     })
     expect(wrapper.find('.see-virtual-list--horizontal').exists()).toBe(true)
+  })
+
+  describe('触边防抖定时器与卸载', () => {
+    beforeEach(() => {
+      vi.useFakeTimers()
+    })
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    it('scrolltolower 防抖 300ms 内只触发一次 onScrollToLower', async () => {
+      const wrapper = mount(SeeVirtualList, {
+        props: { list: generateItems(40), itemHeight: 44, height: 200 }
+      })
+      await nextTick()
+      const scroller = wrapper.find('.see-virtual-list__scroll')
+      await scroller.trigger('scrolltolower')
+      await scroller.trigger('scrolltolower')
+      expect((wrapper.emitted('onScrollToLower') || []).length).toBe(1)
+      vi.advanceTimersByTime(300)
+      await nextTick()
+      await scroller.trigger('scrolltolower')
+      expect((wrapper.emitted('onScrollToLower') || []).length).toBe(2)
+    })
+
+    it('触边后卸载清理定时器，推进时间不抛错', async () => {
+      const wrapper = mount(SeeVirtualList, {
+        props: { list: generateItems(40), itemHeight: 44, height: 200 }
+      })
+      await nextTick()
+      await wrapper.find('.see-virtual-list__scroll').trigger('scrolltolower')
+      wrapper.unmount()
+      expect(() => {
+        vi.advanceTimersByTime(1000)
+      }).not.toThrow()
+    })
   })
 })

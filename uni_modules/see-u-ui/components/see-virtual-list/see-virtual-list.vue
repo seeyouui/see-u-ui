@@ -3,7 +3,7 @@
  * SeeVirtualList 虚拟列表
  * @description 用于大数据列表渲染，解决节点过多、滚动卡顿问题。固定高度是主路径，动态高度是增强模式。
  */
-import { computed, ref, watch, nextTick } from 'vue'
+import { computed, onBeforeUnmount, ref, watch, nextTick } from 'vue'
 import { useI18n } from '../../locale'
 import { useVirtualWindow } from '../../utils/hooks/useVirtualWindow'
 import type { SeeVirtualListProps, SeeVirtualListRangeChange, SeeVirtualListScrollEvent } from './type'
@@ -42,6 +42,9 @@ const containerRef = ref<unknown>(null)
 const currentScrollTop = ref(0)
 const isScrollToUpperReady = ref(true)
 const isScrollToLowerReady = ref(true)
+let lowerReadyTimer: ReturnType<typeof setTimeout> | null = null
+let upperReadyTimer: ReturnType<typeof setTimeout> | null = null
+let isUnmounted = false
 
 // ========== 计算属性 ==========
 
@@ -140,20 +143,37 @@ const handleScroll = (e: CustomEvent) => {
   emit('onScroll', scrollEvent)
 }
 
+const clearEdgeTimers = () => {
+  if (lowerReadyTimer) {
+    clearTimeout(lowerReadyTimer)
+    lowerReadyTimer = null
+  }
+  if (upperReadyTimer) {
+    clearTimeout(upperReadyTimer)
+    upperReadyTimer = null
+  }
+}
+
 const handleScrollToLower = () => {
-  if (!isScrollToLowerReady.value) return
+  if (isUnmounted || !isScrollToLowerReady.value) return
   isScrollToLowerReady.value = false
   emit('onScrollToLower')
-  setTimeout(() => {
+  if (lowerReadyTimer) clearTimeout(lowerReadyTimer)
+  lowerReadyTimer = setTimeout(() => {
+    lowerReadyTimer = null
+    if (isUnmounted) return
     isScrollToLowerReady.value = true
   }, 300)
 }
 
 const handleScrollToUpper = () => {
-  if (!isScrollToUpperReady.value) return
+  if (isUnmounted || !isScrollToUpperReady.value) return
   isScrollToUpperReady.value = false
   emit('onScrollToUpper')
-  setTimeout(() => {
+  if (upperReadyTimer) clearTimeout(upperReadyTimer)
+  upperReadyTimer = setTimeout(() => {
+    upperReadyTimer = null
+    if (isUnmounted) return
     isScrollToUpperReady.value = true
   }, 300)
 }
@@ -220,6 +240,11 @@ watch(
     }
   }
 )
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  clearEdgeTimers()
+})
 
 defineExpose({
   scrollToIndex,
