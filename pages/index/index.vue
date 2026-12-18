@@ -71,6 +71,7 @@ const list = [
       { en: 'SlideVerify', zh: '滑动验证', url: '/pages/seeSlideVerify/index' },
       { en: 'AutoComplete', zh: '自动补全', url: '/pages/seeAutoComplete/index' },
       { en: 'NumberKeyboard', zh: '数字键盘', url: '/pages/seeNumberKeyboard/index' },
+      { en: 'SendCode', zh: '发送验证码', url: '/pages/seeSendCode/index' },
       { en: 'Textarea', zh: '文本域', url: '/pages/seeTextarea/index' },
       { en: 'Checkbox', zh: '复选框', url: '/pages/seeCheckbox/index' },
       { en: 'Radio', zh: '单选框', url: '/pages/seeRadio/index' },

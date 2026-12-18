@@ -12668,6 +12668,99 @@
           ]
         },
         {
+          "name": "see-send-code",
+          "description": "发送验证码按钮：支持倒计时、beforeSend 异步校验、手动 start/reset，以及文字/按钮两种外观。",
+          "doc-url": "https://www.seeuui.cn/components/send-code/",
+          "attributes": [
+            {
+              "name": "seconds",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "倒计时秒数",
+              "default": "60"
+            },
+            {
+              "name": "text",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "默认按钮文案",
+              "default": "''"
+            },
+            {
+              "name": "countingText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "倒计时中文案模板，使用 `{s}` 作为剩余秒数占位",
+              "default": "''"
+            },
+            {
+              "name": "variant",
+              "value": {
+                "kind": "expression",
+                "type": "'text' | 'button'"
+              },
+              "description": "外观：文字链接 / 按钮",
+              "default": "'text'"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "'small' | 'default' | 'large'"
+              },
+              "description": "尺寸",
+              "default": "'default'"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用（外部禁用，不含倒计时禁用）",
+              "default": "false"
+            },
+            {
+              "name": "isAutoStart",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否自动开始倒计时（点击后立刻开始；设为 false 时可在 onSend 成功后手动 start）",
+              "default": "true"
+            },
+            {
+              "name": "beforeSend",
+              "value": {
+                "kind": "expression",
+                "type": "() => boolean | Promise<boolean>"
+              },
+              "description": "发送前校验，返回 false 或 rejected Promise 时不开始倒计时"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "see-share-sheet",
           "description": "底部弹出的分享面板，以宫格展示分享渠道。支持一维/多行选项、取消按钮；选项可开启 isNativeShare 走 H5 Web Share / App uni.share。",
           "doc-url": "https://www.seeuui.cn/components/share-sheet/",
