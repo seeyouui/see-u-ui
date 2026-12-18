@@ -1,5 +1,6 @@
 ## 未发布
 
+- feat(logistics): add SeeLogistics order tracking status card with copy tracking number
 - fix(rolling-text): clear start/finish timers on unmount and cancel prior run on restart
 
 - feat(invoice): add SeeInvoice order invoice card with personal/company title and tax number check

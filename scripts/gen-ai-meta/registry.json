@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-18T12:07:25.560Z",
-  "total": 157,
-  "withMeta": 157,
+  "generatedAt": "2026-12-18T12:18:35.847Z",
+  "total": 158,
+  "withMeta": 158,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -8394,6 +8394,93 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeLogistics",
+      "tag": "see-logistics",
+      "title": "物流信息",
+      "titleEn": "Logistics",
+      "category": "业务组件",
+      "description": "订单物流状态卡片：展示物流状态、最新轨迹与时间、承运商与运单号，支持复制运单号与点击查看详情。",
+      "docUrl": "/components/logistics/",
+      "props": [
+        {
+          "name": "status",
+          "required": false,
+          "type": "'pending' | 'transit' | 'delivering' | 'signed' | 'exception'",
+          "description": "物流状态",
+          "default": "'transit'"
+        },
+        {
+          "name": "statusText",
+          "required": false,
+          "type": "string",
+          "description": "自定义状态文案（空则按 status 使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "latestText",
+          "required": false,
+          "type": "string",
+          "description": "最新轨迹描述",
+          "default": "''"
+        },
+        {
+          "name": "latestTime",
+          "required": false,
+          "type": "string",
+          "description": "最新轨迹时间",
+          "default": "''"
+        },
+        {
+          "name": "company",
+          "required": false,
+          "type": "string",
+          "description": "承运商名称",
+          "default": "''"
+        },
+        {
+          "name": "trackingNo",
+          "required": false,
+          "type": "string",
+          "description": "运单号",
+          "default": "''"
+        },
+        {
+          "name": "isCopyable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示复制运单号",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击查看详情",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "运输中",
+          "code": "<see-logistics status=\"transit\" latest-text=\"包裹已到达上海转运中心\" latest-time=\"12-18 10:20\" company=\"顺丰速运\" tracking-no=\"SF1234567890\" />"
+        },
+        {
+          "title": "已签收",
+          "code": "<see-logistics status=\"signed\" latest-text=\"已签收，感谢使用\" @onClick=\"onDetail\" />"
+        }
+      ],
+      "related": ["SeeTimeline", "SeeSteps", "SeeOrderCard", "SeeCopy"]
     },
     {
       "name": "SeeMarkdown",

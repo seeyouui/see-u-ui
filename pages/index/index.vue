@@ -78,6 +78,7 @@ const list = [
       { en: 'BankCard', zh: '银行卡', url: '/pages/seeBankCard/index' },
       { en: 'PayButton', zh: '支付栏', url: '/pages/seePayButton/index' },
       { en: 'Invoice', zh: '发票信息', url: '/pages/seeInvoice/index' },
+      { en: 'Logistics', zh: '物流信息', url: '/pages/seeLogistics/index' },
       { en: 'Textarea', zh: '文本域', url: '/pages/seeTextarea/index' },
       { en: 'Checkbox', zh: '复选框', url: '/pages/seeCheckbox/index' },
       { en: 'Radio', zh: '单选框', url: '/pages/seeRadio/index' },
