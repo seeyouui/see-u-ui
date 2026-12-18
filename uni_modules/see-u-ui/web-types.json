@@ -8523,6 +8523,87 @@
           ]
         },
         {
+          "name": "see-license-plate",
+          "description": "车牌号分格展示与输入：省份 + 字母 + 分隔点 + 序号，支持新能源 8 位、当前格高亮与格子点击，配合键盘使用。",
+          "doc-url": "https://www.seeuui.cn/components/license-plate/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "车牌号（v-model，自动转大写，忽略空格与分隔点）",
+              "default": "''"
+            },
+            {
+              "name": "isNewEnergy",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否新能源车牌（8 位）",
+              "default": "false"
+            },
+            {
+              "name": "isNewEnergyToggle",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示新能源切换按钮",
+              "default": "false"
+            },
+            {
+              "name": "activeIndex",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "当前高亮的字符下标（0 起，-1 表示无）",
+              "default": "-1"
+            },
+            {
+              "name": "isActive",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示当前格高亮",
+              "default": "false"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "'small' | 'default' | 'large'"
+              },
+              "description": "尺寸",
+              "default": "'default'"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-line",
           "description": "水平或垂直分割线，支持实线/虚线、自定义颜色、粗细、长度和外边距。",
           "doc-url": "https://www.seeuui.cn/components/line/",

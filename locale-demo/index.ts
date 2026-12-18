@@ -81,6 +81,7 @@ import payButton from './messages/payButton'
 import invoice from './messages/invoice'
 import logistics from './messages/logistics'
 import agreement from './messages/agreement'
+import licensePlate from './messages/licensePlate'
 import keyboard from './messages/keyboard'
 import layout from './messages/layout'
 import lazyload from './messages/lazyload'
@@ -238,6 +239,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...invoice['zh-CN'],
     ...logistics['zh-CN'],
     ...agreement['zh-CN'],
+    ...licensePlate['zh-CN'],
     ...keyboard['zh-CN'],
     ...layout['zh-CN'],
     ...lazyload['zh-CN'],
@@ -394,6 +396,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...invoice.en,
     ...logistics.en,
     ...agreement.en,
+    ...licensePlate.en,
     ...keyboard.en,
     ...layout.en,
     ...lazyload.en,
