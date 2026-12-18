@@ -47,6 +47,7 @@ import logistics from './logistics'
 import agreement from './agreement'
 import licensePlate from './licensePlate'
 import orderCard from './orderCard'
+import review from './review'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -106,6 +107,7 @@ const en = {
   ...agreement.en,
   ...licensePlate.en,
   ...orderCard.en,
+  ...review.en,
   ...textarea.en,
   ...select.en,
   ...list.en,

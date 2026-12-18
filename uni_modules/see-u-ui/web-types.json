@@ -12878,6 +12878,141 @@
           ]
         },
         {
+          "name": "see-review",
+          "description": "商品评价卡片：头像、昵称（支持匿名）、星级、时间、已购规格、评价内容、图片列表、商家回复与点赞。",
+          "doc-url": "https://www.seeuui.cn/components/review/",
+          "attributes": [
+            {
+              "name": "nickname",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "用户昵称",
+              "default": "''"
+            },
+            {
+              "name": "avatar",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "用户头像地址",
+              "default": "''"
+            },
+            {
+              "name": "isAnonymous",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否匿名评价（显示匿名昵称与默认头像）",
+              "default": "false"
+            },
+            {
+              "name": "rate",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "评分（0-5，支持小数，四舍五入到整星展示）",
+              "default": "5"
+            },
+            {
+              "name": "isRate",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示评分星级",
+              "default": "true"
+            },
+            {
+              "name": "time",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "评价时间",
+              "default": "''"
+            },
+            {
+              "name": "spec",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "已购规格描述",
+              "default": "''"
+            },
+            {
+              "name": "content",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "评价内容",
+              "default": "''"
+            },
+            {
+              "name": "images",
+              "value": {
+                "kind": "expression",
+                "type": "string[]"
+              },
+              "description": "评价图片列表",
+              "default": "[]"
+            },
+            {
+              "name": "reply",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "商家回复",
+              "default": "''"
+            },
+            {
+              "name": "isLikeable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示点赞",
+              "default": "true"
+            },
+            {
+              "name": "isLiked",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否已点赞",
+              "default": "false"
+            },
+            {
+              "name": "likeCount",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "点赞数",
+              "default": "0"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-rolling-text",
           "description": "数字/字符翻滚动画组件，适合金额跳动、统计展示与抽奖结果等场景，支持方向、停止顺序与手动 start()。",
           "doc-url": "https://www.seeuui.cn/components/rolling-text/",

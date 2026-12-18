@@ -205,6 +205,14 @@
     },
 
     {
+      "path": "pages/seeReview/index",
+      "style": {
+        "navigationBarTitleText": "Review 商品评价",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeQrcode/index",
       "style": {
         "navigationBarTitleText": "Qrcode 二维码",

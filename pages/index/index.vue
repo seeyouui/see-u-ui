@@ -82,6 +82,7 @@ const list = [
       { en: 'Agreement', zh: '协议勾选', url: '/pages/seeAgreement/index' },
       { en: 'LicensePlate', zh: '车牌号输入', url: '/pages/seeLicensePlate/index' },
       { en: 'OrderCard', zh: '订单卡片', url: '/pages/seeOrderCard/index' },
+      { en: 'Review', zh: '商品评价', url: '/pages/seeReview/index' },
       { en: 'Textarea', zh: '文本域', url: '/pages/seeTextarea/index' },
       { en: 'Checkbox', zh: '复选框', url: '/pages/seeCheckbox/index' },
       { en: 'Radio', zh: '单选框', url: '/pages/seeRadio/index' },

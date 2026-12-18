@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(review): add SeeReview product review card with stars, images, reply and like
+
 - fix(notice-bar): prevent stacked vertical intervals and clear timers on unmount
 
 - fix(index-list): clear nav throttle and bubble timers on unmount
