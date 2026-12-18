@@ -33,6 +33,7 @@ import icon from './icon'
 import image from './image'
 import input from './input'
 import inputTag from './inputTag'
+import slideVerify from './slideVerify'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -78,6 +79,7 @@ const en = {
   ...image.en,
   ...input.en,
   ...inputTag.en,
+  ...slideVerify.en,
   ...textarea.en,
   ...select.en,
   ...list.en,

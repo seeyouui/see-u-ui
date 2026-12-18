@@ -68,6 +68,7 @@ const list = [
       { en: 'Form', zh: '表单', url: '/pages/seeForm/index' },
       { en: 'Input', zh: '输入框', url: '/pages/seeInput/index' },
       { en: 'InputTag', zh: '标签输入框', url: '/pages/seeInputTag/index' },
+      { en: 'SlideVerify', zh: '滑动验证', url: '/pages/seeSlideVerify/index' },
       { en: 'Textarea', zh: '文本域', url: '/pages/seeTextarea/index' },
       { en: 'Checkbox', zh: '复选框', url: '/pages/seeCheckbox/index' },
       { en: 'Radio', zh: '单选框', url: '/pages/seeRadio/index' },

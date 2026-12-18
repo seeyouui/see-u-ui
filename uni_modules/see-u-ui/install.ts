@@ -16,6 +16,7 @@ import { SeeIcon } from './components/see-icon/index'
 import { SeeImage } from './components/see-image/index'
 import { SeeIndicator } from './components/see-indicator/index'
 import { SeeInputTag } from './components/see-input-tag/index'
+import { SeeSlideVerify } from './components/see-slide-verify/index'
 import { SeeQrcode } from './components/see-qrcode/index'
 import { SeeConfig } from './components/see-config/index'
 import { SeeForm } from './components/see-form/index'
@@ -163,6 +164,7 @@ const components: Component[] = [
   SeeImage,
   SeeIndicator,
   SeeInputTag,
+  SeeSlideVerify,
   SeeQrcode,
   SeeConfig,
   // 表单体系

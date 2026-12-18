@@ -33,6 +33,7 @@ import icon from './icon'
 import image from './image'
 import input from './input'
 import inputTag from './inputTag'
+import slideVerify from './slideVerify'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -78,6 +79,7 @@ const zhCN = {
   ...image['zh-CN'],
   ...input['zh-CN'],
   ...inputTag['zh-CN'],
+  ...slideVerify['zh-CN'],
   ...textarea['zh-CN'],
   ...select['zh-CN'],
   ...list['zh-CN'],

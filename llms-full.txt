@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 147 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 148 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -1505,6 +1505,41 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 ```html
 <see-signature ref="signRef" placeholder="请在此签名" @on-change="onChange" />
 <see-button title="清空" @click="signRef?.clear()" />
+```
+
+### SlideVerify 滑动验证 `<see-slide-verify>`
+
+滑块人机验证组件：支持触摸与鼠标拖动、自定义通过阈值与配色、验证耗时回调与编程式重置。
+文档: https://www.seeuui.cn/components/slide-verify/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `boolean` | 否 | false | 是否已通过验证（v-model） |
+| text | `string` | 否 | '' | 默认提示文案 |
+| successText | `string` | 否 | '' | 验证通过后的提示文案 |
+| height | `number` | 否 | 44 | 轨道高度（px） |
+| sliderWidth | `number` | 否 | 48 | 滑块宽度（px） |
+| trackWidth | `number` | 否 | 300 | 轨道回退宽度（px），当环境无法测量 DOM 宽度时生效 |
+| radius | `number` | 否 | 8 | 圆角大小（px） |
+| threshold | `number` | 否 | 0.95 | 触发通过的滑动比例阈值（0-1） |
+| trackBg | `string` | 否 | '' | 轨道背景色 |
+| activeBg | `string` | 否 | '' | 滑动进度背景色 |
+| successBg | `string` | 否 | '' | 验证成功后的进度背景色 |
+| sliderBg | `string` | 否 | '' | 滑块背景色 |
+| isDisabled | `boolean` | 否 | false | 是否禁用 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**Slots**: `text`, `slider`
+
+**示例**
+
+```html
+<see-slide-verify v-model="verified" @onSuccess="onPass" />
+```
+```html
+<see-slide-verify v-model="verified" text="拖动滑块解锁" success-text="已解锁" active-bg="#7232dd" />
 ```
 
 ### Slider 滑动选择器 `<see-slider>`

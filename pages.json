@@ -98,6 +98,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeSlideVerify/index",
+      "style": {
+        "navigationBarTitleText": "SlideVerify 滑动验证",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeQrcode/index",
