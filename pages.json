@@ -133,6 +133,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seePasswordStrength/index",
+      "style": {
+        "navigationBarTitleText": "PasswordStrength 密码强度",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeQrcode/index",

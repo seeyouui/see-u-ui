@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 152 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 153 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -1335,6 +1335,29 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 ```
 ```html
 <see-password-input v-model="value" :is-mask="false" />
+```
+
+### PasswordStrength 密码强度 `<see-password-strength>`
+
+密码强度指示器：根据长度与字符种类评估弱/中/强/很强，展示分段进度与等级文案。
+文档: https://www.seeuui.cn/components/password-strength/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| password | `string` | 否 | '' | 待评估的密码字符串 |
+| labels | `string[]` | 否 | [] | 自定义等级文案（从弱到很强，长度 4；空等级不展示） |
+| isShowLabel | `boolean` | 否 | true | 是否显示等级文字 |
+| isShowBar | `boolean` | 否 | true | 是否显示进度条 |
+| barHeight | `number` | 否 | 4 | 进度条高度（px） |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-input v-model="pwd" type="password" />
+<see-password-strength :password="pwd" />
 ```
 
 ### Picker 选择器 `<see-picker>`
