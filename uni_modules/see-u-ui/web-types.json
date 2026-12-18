@@ -1585,6 +1585,96 @@
           ]
         },
         {
+          "name": "see-bank-card",
+          "description": "银行卡展示卡片：银行名、卡类型、掩码/完整卡号与持卡人，适用于支付方式选择与账户列表。",
+          "doc-url": "https://www.seeuui.cn/components/bank-card/",
+          "attributes": [
+            {
+              "name": "bankName",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "银行名称",
+              "default": "''"
+            },
+            {
+              "name": "cardNumber",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "卡号（数字，可含空格；展示时自动分组）",
+              "default": "''"
+            },
+            {
+              "name": "cardType",
+              "value": {
+                "kind": "expression",
+                "type": "'debit' | 'credit' | 'savings' | ''"
+              },
+              "description": "卡类型：借记卡 / 信用卡 / 储蓄卡",
+              "default": "''"
+            },
+            {
+              "name": "holderName",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "持卡人姓名",
+              "default": "''"
+            },
+            {
+              "name": "isMasked",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否掩码中间卡号（保留前 4 后 4）",
+              "default": "true"
+            },
+            {
+              "name": "isSelected",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否选中（支付方式列表）",
+              "default": "false"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击",
+              "default": "false"
+            },
+            {
+              "name": "background",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "卡片背景（CSS 颜色或渐变）",
+              "default": "''"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-barcode",
           "description": "依赖无关的 Code128（子集 B）条形码：SVG 跨端渲染，支持尺寸/颜色/静区与可读文字，适合物流单号、商品编码与票务核销。",
           "doc-url": "https://www.seeuui.cn/components/barcode/",

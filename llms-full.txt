@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 154 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 155 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5173,6 +5173,34 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-area v-model:show="show" :area-list="areaList" :columns-num="3" />
+```
+
+### BankCard 银行卡 `<see-bank-card>`
+
+银行卡展示卡片：银行名、卡类型、掩码/完整卡号与持卡人，适用于支付方式选择与账户列表。
+文档: https://www.seeuui.cn/components/bank-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| bankName | `string` | 否 | '' | 银行名称 |
+| cardNumber | `string` | 否 | '' | 卡号（数字，可含空格；展示时自动分组） |
+| cardType | `'debit' \| 'credit' \| 'savings' \| ''` | 否 | '' | 卡类型：借记卡 / 信用卡 / 储蓄卡 |
+| holderName | `string` | 否 | '' | 持卡人姓名 |
+| isMasked | `boolean` | 否 | true | 是否掩码中间卡号（保留前 4 后 4） |
+| isSelected | `boolean` | 否 | false | 是否选中（支付方式列表） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击 |
+| background | `string` | 否 | '' | 卡片背景（CSS 颜色或渐变） |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-bank-card bank-name="SeeYou Bank" card-number="6222021234567890" card-type="debit" />
+```
+```html
+<see-bank-card bank-name="SeeYou Bank" card-number="6222021234567890" is-selected @onClick="onPick" />
 ```
 
 ### ContactCard 联系人卡片 `<see-contact-card>`
