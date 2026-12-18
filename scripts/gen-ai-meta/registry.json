@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-18T10:15:24.768Z",
-  "total": 149,
-  "withMeta": 149,
+  "generatedAt": "2026-12-18T10:24:14.549Z",
+  "total": 150,
+  "withMeta": 150,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -9018,6 +9018,135 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeNumberKeyboard",
+      "tag": "see-number-keyboard",
+      "title": "数字键盘",
+      "titleEn": "NumberKeyboard",
+      "category": "表单组件",
+      "description": "底部弹出数字键盘：支持 number/decimal/idcard/custom 模式、随机排序、安全区适配与遮罩关闭。",
+      "docUrl": "/components/number-keyboard/",
+      "props": [
+        {
+          "name": "show",
+          "required": false,
+          "type": "boolean",
+          "description": "是否展示键盘（v-model:show）",
+          "default": "false"
+        },
+        {
+          "name": "mode",
+          "required": false,
+          "type": "'number' | 'decimal' | 'idcard' | 'custom'",
+          "description": "键盘模式：数字 / 小数 / 身份证 / 自定义",
+          "default": "'number'"
+        },
+        {
+          "name": "extraKey",
+          "required": false,
+          "type": "string",
+          "description": "自定义右下角额外按键文案（mode=custom 时生效）",
+          "default": "''"
+        },
+        {
+          "name": "extraKeyValue",
+          "required": false,
+          "type": "string",
+          "description": "自定义右下角额外按键取值（默认等于 extraKey）",
+          "default": "''"
+        },
+        {
+          "name": "isShowClose",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示关闭按钮",
+          "default": "true"
+        },
+        {
+          "name": "isShowDelete",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示删除键",
+          "default": "true"
+        },
+        {
+          "name": "isRandom",
+          "required": false,
+          "type": "boolean",
+          "description": "是否随机打乱数字键顺序",
+          "default": "false"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "标题文案",
+          "default": "''"
+        },
+        {
+          "name": "deleteText",
+          "required": false,
+          "type": "string",
+          "description": "删除键文案",
+          "default": "''"
+        },
+        {
+          "name": "closeText",
+          "required": false,
+          "type": "string",
+          "description": "关闭键文案",
+          "default": "''"
+        },
+        {
+          "name": "isCloseOnClickOverlay",
+          "required": false,
+          "type": "boolean",
+          "description": "点击遮罩是否关闭",
+          "default": "true"
+        },
+        {
+          "name": "isSafeArea",
+          "required": false,
+          "type": "boolean",
+          "description": "是否适配底部安全区",
+          "default": "true"
+        },
+        {
+          "name": "maxLength",
+          "required": false,
+          "type": "number",
+          "description": "最大输入长度（<=0 表示不限制）",
+          "default": "0"
+        },
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "string",
+          "description": "受控输入值（可选，用于 maxLength 限制）",
+          "default": "''"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础数字键盘",
+          "code": "<see-number-keyboard v-model:show=\"show\" @onInput=\"onInput\" @onDelete=\"onDelete\" />"
+        },
+        {
+          "title": "小数与随机顺序",
+          "code": "<see-number-keyboard v-model:show=\"show\" mode=\"decimal\" is-random />"
+        }
+      ],
+      "related": ["SeeKeyboard", "SeePasswordInput", "SeeCode", "SeeInput"]
     },
     {
       "name": "SeeOverlay",

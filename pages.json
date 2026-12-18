@@ -112,6 +112,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeNumberKeyboard/index",
+      "style": {
+        "navigationBarTitleText": "NumberKeyboard 数字键盘",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeQrcode/index",

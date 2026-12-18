@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 149
+版本: 1.3.3 | 组件数: 150
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -44,6 +44,7 @@
 - `<see-input-tag>` InputTag 标签输入框：多标签输入框：支持回车/分隔符/失焦生成标签、退格移除、去重、数量上限与快捷推荐标签。 [文档](https://www.seeuui.cn/components/input-tag/)
 - `<see-keyboard>` Keyboard 键盘：自定义弹出键盘,支持 number/card/idcard/text 类型、安全随机排列、toolbar、确认删除按钮及遮罩安全区适配 [文档](https://www.seeuui.cn/components/keyboard/)
 - `<see-number-box>` NumberBox 步进器：数字步进器，通过加减按钮或输入调整数值，支持最小/最大值、步长、小数位数、异步模式与尺寸 [文档](https://www.seeuui.cn/components/number-box/)
+- `<see-number-keyboard>` NumberKeyboard 数字键盘：底部弹出数字键盘：支持 number/decimal/idcard/custom 模式、随机排序、安全区适配与遮罩关闭。 [文档](https://www.seeuui.cn/components/number-keyboard/)
 - `<see-password-input>` PasswordInput 密码输入框：密码输入框。基于 SeeCode 的薄封装，默认遮罩与数字键盘，适用于支付密码与验证码场景。 [文档](https://www.seeuui.cn/components/password-input/)
 - `<see-picker>` Picker 选择器：滚轮选择器,支持单列、多列及联动三种模式,通过 columns 传选项,可自定义键名、toolbar 与可见项数 [文档](https://www.seeuui.cn/components/picker/)
 - `<see-radio>` Radio 单选框：单选框,通过 label 指定选项值,通常置于 see-radio-group 内实现单选,支持边框、选中色与尺寸 [文档](https://www.seeuui.cn/components/radio/)

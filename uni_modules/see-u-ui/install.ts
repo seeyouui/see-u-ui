@@ -18,6 +18,7 @@ import { SeeIndicator } from './components/see-indicator/index'
 import { SeeInputTag } from './components/see-input-tag/index'
 import { SeeSlideVerify } from './components/see-slide-verify/index'
 import { SeeAutoComplete } from './components/see-auto-complete/index'
+import { SeeNumberKeyboard } from './components/see-number-keyboard/index'
 import { SeeQrcode } from './components/see-qrcode/index'
 import { SeeConfig } from './components/see-config/index'
 import { SeeForm } from './components/see-form/index'
@@ -167,6 +168,7 @@ const components: Component[] = [
   SeeInputTag,
   SeeSlideVerify,
   SeeAutoComplete,
+  SeeNumberKeyboard,
   SeeQrcode,
   SeeConfig,
   // 表单体系

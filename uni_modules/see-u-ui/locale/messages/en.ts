@@ -35,6 +35,7 @@ import input from './input'
 import inputTag from './inputTag'
 import slideVerify from './slideVerify'
 import autoComplete from './autoComplete'
+import numberKeyboard from './numberKeyboard'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -82,6 +83,7 @@ const en = {
   ...inputTag.en,
   ...slideVerify.en,
   ...autoComplete.en,
+  ...numberKeyboard.en,
   ...textarea.en,
   ...select.en,
   ...list.en,

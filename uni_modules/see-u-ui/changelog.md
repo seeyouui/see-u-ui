@@ -2,6 +2,8 @@
 
 - fix(upload): settle H5 file-picker cancel, revoke blobs on clearFiles, clamp progress, add a11y and MP-WEIXIN tests
 
+- feat(number-keyboard): add SeeNumberKeyboard with number/decimal/idcard/custom modes and random layout
+
 - fix(popover): stop MP mask click bubbling, guard click-outside when closed, clamp bounds, add a11y and MP-WEIXIN tests
 
 - feat(auto-complete): add SeeAutoComplete input with local filter, async debounce, highlight and keyboard navigation
@@ -33,7 +35,3 @@
 - perf(slider): coalesce drag touchmove updates via rAF (perf P17)
 
 - perf(floating-panel): coalesce drag touchmove height updates via rAF (perf P16)
-
-- perf(floating-bubble): coalesce drag touchmove updates via rAF (perf P15)
-
-- perf(tree): implement optional isVirtual window for large expanded trees (perf P14)
