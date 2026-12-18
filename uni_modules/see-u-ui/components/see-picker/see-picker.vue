@@ -226,9 +226,11 @@ try {
 /** ---------- refs ---------- */
 const isVisible = ref(false)
 const isPopupVisible = ref(false)
-/** 活跃的 setTimeout ID 列表，用于 onBeforeUnmount 清理 */
+/** 活跃的 setTimeout ID，用于 open/close 互斥与 onBeforeUnmount 清理 */
 let openTimer: ReturnType<typeof setTimeout> | null = null
 let closeTimer: ReturnType<typeof setTimeout> | null = null
+/** 打开世代：关闭/重开时递增，作废 nextTick+延迟中的打开回调 */
+let openGeneration = 0
 /** 每列选中的索引 */
 const selectedIndices = ref<number[]>([])
 /** 每列滚轮状态 */
@@ -726,9 +728,22 @@ function getCurrentValue(): string | number | (string | number)[] {
  */
 function handleOpen(): void {
   if (mergedDisabled.value || mergedReadonly.value) return
+  // 取消进行中的关闭，避免重开后被 closeTimer 隐藏
+  if (closeTimer !== null) {
+    clearTimeout(closeTimer)
+    closeTimer = null
+  }
+  if (openTimer !== null) {
+    clearTimeout(openTimer)
+    openTimer = null
+  }
+  const generation = ++openGeneration
   isVisible.value = true
   nextTick(() => {
+    if (generation !== openGeneration) return
     openTimer = setTimeout(() => {
+      openTimer = null
+      if (generation !== openGeneration) return
       isPopupVisible.value = true
     }, POPUP_OPEN_DELAY)
   })
@@ -738,8 +753,19 @@ function handleOpen(): void {
  * @title 关闭选择器
  */
 function handleClose(): void {
+  // 作废打开延迟，避免关闭后 popup 回弹 visible
+  openGeneration++
+  if (openTimer !== null) {
+    clearTimeout(openTimer)
+    openTimer = null
+  }
+  if (closeTimer !== null) {
+    clearTimeout(closeTimer)
+    closeTimer = null
+  }
   isPopupVisible.value = false
   closeTimer = setTimeout(() => {
+    closeTimer = null
     isVisible.value = false
   }, POPUP_CLOSE_DURATION)
 }
@@ -767,6 +793,7 @@ function handleCancel(): void {
 
 /** ---------- lifecycle ---------- */
 onBeforeUnmount(() => {
+  openGeneration++
   if (openTimer !== null) {
     clearTimeout(openTimer)
     openTimer = null

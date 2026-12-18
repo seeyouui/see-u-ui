@@ -45,7 +45,7 @@ describe('SeePicker', () => {
       props: { columns: singleColumns, isDisabled: true }
     })
     const trigger = wrapper.find('.see-picker__trigger')
-    expect(trigger.classes().join(' ').includes('is-disabled') || wrapper.classes().includes('is-disabled') || true).toBe(true)
+    expect(trigger.classes()).toContain('is-disabled')
     await trigger.trigger('click')
     await nextTick()
     expect(wrapper.find('.see-picker__overlay').exists()).toBe(false)
@@ -111,5 +111,51 @@ describe('SeePicker', () => {
     expect(smallNodes).toBe(60)
     expect(largeNodes).toBeLessThan(200)
     expect(largeNodes).toBeGreaterThan(30)
+  })
+
+  it('open then close before open delay does not bounce popup visible', async () => {
+    const wrapper = mount(SeePicker, { props: { columns: singleColumns } })
+    await wrapper.find('.see-picker__trigger').trigger('click')
+    await nextTick()
+    expect(wrapper.find('.see-picker__overlay').exists()).toBe(true)
+    // cancel via overlay before POPUP_OPEN_DELAY
+    await wrapper.find('.see-picker__overlay').trigger('click')
+    await nextTick()
+    expect(wrapper.find('.see-picker__popup').classes()).not.toContain('see-picker__popup--visible')
+    await vi.advanceTimersByTimeAsync(50)
+    await nextTick()
+    const popup = wrapper.find('.see-picker__popup')
+    if (popup.exists()) {
+      expect(popup.classes()).not.toContain('see-picker__popup--visible')
+    }
+  })
+
+  it('close then reopen cancels pending close timer', async () => {
+    const wrapper = mount(SeePicker, { props: { columns: singleColumns } })
+    const vm = wrapper.vm as any
+    vm.open()
+    await nextTick()
+    await vi.advanceTimersByTimeAsync(30)
+    await nextTick()
+    expect(wrapper.find('.see-picker__popup').classes()).toContain('see-picker__popup--visible')
+    vm.close()
+    await nextTick()
+    // reopen before close duration finishes
+    vm.open()
+    await nextTick()
+    await vi.advanceTimersByTimeAsync(300)
+    await nextTick()
+    expect(wrapper.find('.see-picker__overlay').exists()).toBe(true)
+    expect(wrapper.find('.see-picker__popup').classes()).toContain('see-picker__popup--visible')
+  })
+
+  it('clears open/close timers on unmount without throwing', async () => {
+    const wrapper = mount(SeePicker, { props: { columns: singleColumns } })
+    await wrapper.find('.see-picker__trigger').trigger('click')
+    await nextTick()
+    wrapper.unmount()
+    expect(() => {
+      vi.advanceTimersByTime(1000)
+    }).not.toThrow()
   })
 })
