@@ -4,6 +4,9 @@
     <view
       class="see-number-box__minus"
       :class="minusClasses"
+      role="button"
+      aria-label="Decrease"
+      :aria-disabled="isMinusDisabled ? 'true' : 'false'"
       @click="handleMinus"
       @touchstart.passive="onMinusTouchStart"
       @touchend.passive="onTouchEnd"
@@ -21,6 +24,11 @@
         :value="displayValue"
         :disabled="inputDisabled"
         :readonly="inputReadonly"
+        role="spinbutton"
+        :aria-valuenow="Number.isFinite(modelValue) ? modelValue : undefined"
+        :aria-valuemin="Number.isFinite(min) ? min : undefined"
+        :aria-valuemax="Number.isFinite(max) ? max : undefined"
+        :aria-disabled="inputDisabled ? 'true' : 'false'"
         @input="onInput"
         @focus="onFocus"
         @blur="onBlur"
@@ -31,6 +39,9 @@
     <view
       class="see-number-box__plus"
       :class="plusClasses"
+      role="button"
+      aria-label="Increase"
+      :aria-disabled="isPlusDisabled ? 'true' : 'false'"
       @click="handlePlus"
       @touchstart.passive="onPlusTouchStart"
       @touchend.passive="onTouchEnd"
@@ -223,6 +234,7 @@ const displayValue = computed(() => {
 
 /** 格式化数值为字符串 */
 function formatValue(val: number): string {
+  if (!Number.isFinite(val)) return ''
   if (props.decimalLength !== undefined && props.decimalLength >= 0) {
     return val.toFixed(props.decimalLength)
   }
@@ -255,6 +267,7 @@ const plusClasses = computed(() => ({
  * @description 处理浮点数精度问题，并根据 decimalLength 限制小数位数
  */
 function correctPrecision(value: number): number {
+  if (!Number.isFinite(value)) return Number.isFinite(props.min) ? props.min : 0
   // 处理浮点精度问题：1.005.toFixed(2) => "1.00"
   const factor = Math.pow(10, props.decimalLength ?? 10)
   const result = Math.round(value * factor) / factor
@@ -269,7 +282,10 @@ function correctPrecision(value: number): number {
  * @title 将值限制在合法范围内
  */
 function clampValue(value: number): number {
-  return Math.max(props.min, Math.min(props.max, value))
+  if (!Number.isFinite(value)) return Number.isFinite(props.min) ? props.min : 0
+  const min = Number.isFinite(props.min) ? props.min : Number.NEGATIVE_INFINITY
+  const max = Number.isFinite(props.max) ? props.max : Number.POSITIVE_INFINITY
+  return Math.max(min, Math.min(max, value))
 }
 
 /**
@@ -367,20 +383,58 @@ function clearLongPressTimers(): void {
  * @title 开始长按重复执行（使用递归 setTimeout 替代 setInterval 实现加速）
  */
 function startLongPressRepeat(direction: 'plus' | 'minus'): void {
-  const action = direction === 'plus' ? doPlus : doMinus
-
-  // 重置间隔
+  // 长按期间用本地游标累加，避免父组件尚未回写 v-model 时无法感知已到边界而空转
+  let cursor = Number.isFinite(props.modelValue) ? props.modelValue : Number.isFinite(props.min) ? props.min : 0
   currentLongPressInterval = LONG_PRESS_INITIAL_INTERVAL
 
-  // 立即执行一次
-  action()
+  const tick = (): boolean => {
+    if (longPressDirection !== direction) return false
+    if (mergedDisabled.value || mergedReadonly.value) return false
 
-  // 使用递归 setTimeout 实现加速
+    if (direction === 'plus') {
+      if (props.isDisabledPlus || cursor >= props.max) {
+        emit('onOverlimit')
+        return false
+      }
+      let next = correctPrecision(cursor + props.step)
+      if (next > props.max) {
+        next = props.max
+        updateValue(next, 'plus')
+        cursor = next
+        return false
+      }
+      cursor = next
+      updateValue(next, 'plus')
+      return cursor < props.max
+    }
+
+    if (props.isDisabledMinus || cursor <= props.min) {
+      emit('onOverlimit')
+      return false
+    }
+    let next = correctPrecision(cursor - props.step)
+    if (next < props.min) {
+      next = props.min
+      updateValue(next, 'minus')
+      cursor = next
+      return false
+    }
+    cursor = next
+    updateValue(next, 'minus')
+    return cursor > props.min
+  }
+
+  // 立即执行一次
+  if (!tick()) return
+
+  // 使用递归 setTimeout 实现加速；到达边界后停止，避免无效定时器空转
   function scheduleNext(): void {
     longPressRepeatTimer = setTimeout(() => {
-      if (longPressDirection !== direction) return
-      action()
-      // 加速：逐步缩短间隔
+      longPressRepeatTimer = null
+      if (!tick()) {
+        clearLongPressTimers()
+        return
+      }
       if (currentLongPressInterval > LONG_PRESS_MIN_INTERVAL) {
         currentLongPressInterval = Math.max(LONG_PRESS_MIN_INTERVAL, currentLongPressInterval - LONG_PRESS_INTERVAL_STEP)
       }
