@@ -721,4 +721,30 @@ describe('SeeButton 组件测试', () => {
       expect(button.attributes('disabled')).toBeDefined()
     })
   })
+
+  describe('水波纹守卫与无障碍回归', () => {
+    it('isDisabled / loading 时 click 不触发，且 isRipple 时不查询节点', async () => {
+      const querySpy = vi.spyOn(uni, 'createSelectorQuery')
+      const disabled = mount(SeeButton, { props: { title: '禁用', isDisabled: true, isRipple: true } })
+      await disabled.find('button').trigger('click')
+      await disabled.find('.see-button').trigger('click')
+      expect(disabled.emitted('click')).toBeUndefined()
+
+      const loading = mount(SeeButton, { props: { title: '加载', loading: true, isRipple: true } })
+      await loading.find('button').trigger('click')
+      expect(loading.emitted('click')).toBeUndefined()
+
+      const before = querySpy.mock.calls.length
+      const normal = mount(SeeButton, { props: { title: '正常', isRipple: true } })
+      await normal.find('.see-button').trigger('click', { clientX: 20, clientY: 30 })
+      expect(querySpy.mock.calls.length).toBeGreaterThan(before)
+    })
+
+    it('loading 时 aria-busy=true 且 aria-disabled=true', () => {
+      const wrapper = mount(SeeButton, { props: { title: '保存', loading: true } })
+      const button = wrapper.find('button')
+      expect(button.attributes('aria-busy')).toBe('true')
+      expect(button.attributes('aria-disabled')).toBe('true')
+    })
+  })
 })

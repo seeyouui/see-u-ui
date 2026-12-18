@@ -91,7 +91,7 @@
  *
  * @example <see-button title="主要按钮" type="primary" @click="onClick" />
  */
-import { ref, computed, nextTick, getCurrentInstance } from 'vue'
+import { ref, computed, nextTick, getCurrentInstance, onBeforeUnmount } from 'vue'
 import { useI18n } from '../../locale'
 import type { TouchEvent, ClientRectData, SeeButtonProps } from './type'
 import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
@@ -137,6 +137,7 @@ const rippleLeft = ref(0)
 const active = ref(false)
 const field = ref<any>({})
 const seeButtonId = 'seeButton_' + globalId
+let isUnmounted = false
 
 /** i18n */
 const { t } = useI18n()
@@ -174,6 +175,8 @@ const getHoverClass = computed(() => {
  * @param {Event} e 触摸或点击事件对象
  */
 const onTouchstart = (e: TouchEvent | PointerEvent | MouseEvent | Event) => {
+  // 禁用/loading 时不启动水波纹，避免无意义的 selectorQuery
+  if (props.isDisabled || props.loading || !props.isRipple) return
   active.value = false
   nextTick(() => activeWaves(e))
 }
@@ -190,66 +193,85 @@ const onClick = (e: unknown) => {
 }
 
 /**
+ * @title 从触摸事件中安全读取触点坐标
+ * @description 空 touches / changedTouches / detail 时回退为 0，避免 MP-WEIXIN 空数组解包抛错
+ */
+const readTouchPoint = (te: TouchEvent & { clientX?: number; clientY?: number; detail?: { clientX?: number; clientY?: number } }) => {
+  // #ifdef H5
+  if (typeof te.clientX === 'number') {
+    return { x: te.clientX, y: (te.clientY as number) || 0 }
+  }
+  if (te.changedTouches && te.changedTouches[0]) {
+    return { x: te.changedTouches[0].clientX, y: te.changedTouches[0].clientY }
+  }
+  if (te.touches && te.touches[0]) {
+    return { x: te.touches[0].clientX, y: te.touches[0].clientY }
+  }
+  return { x: 0, y: 0 }
+  // #endif
+
+  /* eslint-disable no-unreachable */
+  // #ifndef H5
+  // #ifdef MP-BAIDU
+  if (te.changedTouches && te.changedTouches[0]) {
+    return { x: te.changedTouches[0].clientX, y: te.changedTouches[0].clientY }
+  }
+  // #endif
+
+  // #ifdef MP-ALIPAY
+  if (te.detail && typeof te.detail.clientX === 'number') {
+    return { x: te.detail.clientX, y: te.detail.clientY || 0 }
+  }
+  // #endif
+
+  // #ifndef MP-BAIDU
+  // #ifndef MP-ALIPAY
+  // 微信等：优先 touches，其次 changedTouches，再 detail，全部缺失则 0
+  if (te.touches && te.touches[0]) {
+    return { x: te.touches[0].clientX, y: te.touches[0].clientY }
+  }
+  if (te.changedTouches && te.changedTouches[0]) {
+    return { x: te.changedTouches[0].clientX, y: te.changedTouches[0].clientY }
+  }
+  if (te.detail && typeof te.detail.clientX === 'number') {
+    return { x: te.detail.clientX, y: te.detail.clientY || 0 }
+  }
+  // #endif
+  // #endif
+  return { x: 0, y: 0 }
+  // #endif
+  /* eslint-enable no-unreachable */
+}
+
+/**
  * @title 启动水波纹效果
  * @description 根据触点坐标与按钮尺寸计算水波纹的位置与直径，然后启动动画。
  *
  * 平台兼容：
  * - 百度小程序：使用 changedTouches
  * - 支付宝小程序：使用 detail
- * - 其他平台：使用 touches
+ * - 其他平台：使用 touches，并在空触点时安全回退
  *
  * @param {TouchEvent} e 触摸事件
  */
 const activeWaves = (e: TouchEvent | PointerEvent | MouseEvent | Event) => {
-  const te = e as TouchEvent
+  const te = e as TouchEvent & { clientX?: number; clientY?: number; detail?: { clientX?: number; clientY?: number } }
   getClientRect().then((data: ClientRectData) => {
-    if (!data?.height) return
+    if (isUnmounted || !data?.height) return
 
     data.finalWidth = data.height > data.width ? data.height : data.width
     if (!data.finalWidth) return
 
     field.value = data
 
-    let touchesX = 0
-    let touchesY = 0
-
-    // #ifdef H5
-    // H5 走 click，无 touches，取 clientX/clientY，changedTouches 兜底
-    if (typeof te.clientX === 'number') {
-      touchesX = te.clientX
-      touchesY = te.clientY as number
-    } else if (te.changedTouches && te.changedTouches[0]) {
-      touchesX = te.changedTouches[0].clientX
-      touchesY = te.changedTouches[0].clientY
-    } else if (te.touches && te.touches[0]) {
-      touchesX = te.touches[0].clientX
-      touchesY = te.touches[0].clientY
-    }
-    // #endif
-
-    // #ifndef H5
-    // #ifdef MP-BAIDU
-    touchesX = te.changedTouches[0].clientX
-    touchesY = te.changedTouches[0].clientY
-    // #endif
-
-    // #ifdef MP-ALIPAY
-    touchesX = te.detail.clientX
-    touchesY = te.detail.clientY
-    // #endif
-
-    // #ifndef MP-BAIDU
-    // #ifndef MP-ALIPAY
-    touchesX = te.touches[0].clientX
-    touchesY = te.touches[0].clientY
-    // #endif
-    // #endif
-    // #endif
+    const { x: touchesX, y: touchesY } = readTouchPoint(te)
 
     rippleTop.value = touchesY - data.top - data.finalWidth / 2
     rippleLeft.value = touchesX - data.left - data.finalWidth / 2
 
-    nextTick(() => (active.value = true))
+    nextTick(() => {
+      if (!isUnmounted) active.value = true
+    })
   })
 }
 
@@ -261,6 +283,10 @@ const activeWaves = (e: TouchEvent | PointerEvent | MouseEvent | Event) => {
  */
 const getClientRect = () => {
   return new Promise((resolve) => {
+    if (isUnmounted) {
+      resolve(null as unknown as ClientRectData)
+      return
+    }
     const query = createScopedSelectorQuery(instance)
     const id = '#' + seeButtonId
 
@@ -272,6 +298,11 @@ const getClientRect = () => {
       .exec()
   })
 }
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  active.value = false
+})
 </script>
 
 <style lang="scss" scoped>
