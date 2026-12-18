@@ -76,4 +76,28 @@ describe('SeeToast 组件测试', () => {
       expect(typeof vm.close).toBe('function')
     })
   })
+
+  describe('入场 raf 与卸载清理回归', () => {
+    it('快速 open→close 后不应保持可见动画类', async () => {
+      vi.useFakeTimers()
+      try {
+        const wrapper = mount(SeeToast, { props: { show: false, message: 'x', duration: 0 } })
+        await wrapper.setProps({ show: true })
+        await nextTick()
+        await wrapper.setProps({ show: false })
+        await nextTick()
+        vi.runAllTimers()
+        await nextTick()
+        expect(wrapper.find('.see-toast--visible').exists()).toBe(false)
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it('根节点包含 role="status" 与 aria-live', () => {
+      const wrapper = mount(SeeToast, { props: { show: true, message: 'a11y' } })
+      expect(wrapper.find('.see-toast').attributes('role')).toBe('status')
+      expect(wrapper.find('.see-toast').attributes('aria-live')).toBe('polite')
+    })
+  })
 })

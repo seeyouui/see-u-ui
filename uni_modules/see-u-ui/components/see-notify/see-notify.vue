@@ -1,5 +1,14 @@
 <template>
-  <view v-show="visible" class="see-notify" :class="notifyClasses" :style="notifyStyle" @click="handleClick">
+  <view
+    v-show="visible"
+    class="see-notify"
+    :class="notifyClasses"
+    :style="notifyStyle"
+    role="status"
+    aria-live="polite"
+    :aria-hidden="visible ? 'false' : 'true'"
+    @click="handleClick"
+  >
     <!-- 左侧彩色条 -->
     <view class="see-notify__bar" :style="barStyle" />
 
@@ -16,7 +25,7 @@
     </view>
 
     <!-- 关闭按钮 -->
-    <view v-if="currentIsClosable" class="see-notify__close" @click.stop="handleClose">
+    <view v-if="currentIsClosable" class="see-notify__close" role="button" aria-label="Close" @click.stop="handleClose">
       <text class="see-notify__close-icon">×</text>
     </view>
   </view>
@@ -41,7 +50,7 @@
  * @event {Function} onClose 关闭时触发
  */
 import { computed, ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
-import { raf } from '../../utils/shared/raf'
+import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import type { SeeNotifyProps, SeeNotifyEmits, NotifyType } from './type'
 import { notifyManager } from './notify-manager'
 
@@ -68,6 +77,8 @@ const visible = ref(props.show)
 const showAnimation = ref(false)
 let closeTimer: ReturnType<typeof setTimeout> | null = null
 let exitTimer: ReturnType<typeof setTimeout> | null = null
+let enterRaf: RafHandle | null = null
+let isUnmounted = false
 /** 标记当前是否为命令式（manager）模式 */
 let isManagerMode = false
 /** 当前实例在 manager 中的注册 id */
@@ -160,6 +171,10 @@ const cleanupTimer = () => {
     clearTimeout(exitTimer)
     exitTimer = null
   }
+  if (enterRaf !== null) {
+    cancelRaf(enterRaf)
+    enterRaf = null
+  }
 }
 
 const open = (imperative = false) => {
@@ -172,7 +187,10 @@ const open = (imperative = false) => {
 
   // 延迟添加动画类，让浏览器先绘制初始状态（translateY(-100%)），再过渡到可见
   nextTick(() => {
-    raf(() => {
+    if (isUnmounted) return
+    enterRaf = raf(() => {
+      enterRaf = null
+      if (isUnmounted || !visible.value) return
       showAnimation.value = true
     })
   })
@@ -182,6 +200,8 @@ const open = (imperative = false) => {
     const duration = props.duration
     if (duration > 0) {
       closeTimer = setTimeout(() => {
+        closeTimer = null
+        if (isUnmounted) return
         close()
       }, duration)
     }
@@ -195,6 +215,8 @@ const close = () => {
   showAnimation.value = false
   // 等待退出动画完成后再隐藏元素
   exitTimer = setTimeout(() => {
+    exitTimer = null
+    if (isUnmounted) return
     visible.value = false
     isImperative.value = false
     emit('onClose')
@@ -250,10 +272,16 @@ watch(
 
 onMounted(() => {
   instanceId = notifyManager.register()
+  // 初始 show=true 时同步走 open，确保入场动画与 duration 自动关闭定时器生效
+  if (props.show) {
+    open()
+  }
 })
 
 onUnmounted(() => {
+  isUnmounted = true
   cleanupTimer()
+  showAnimation.value = false
   notifyManager.unregister(instanceId)
 })
 
