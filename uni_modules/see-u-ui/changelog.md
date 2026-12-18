@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(send-code): add SeeSendCode countdown send button with beforeSend and manual start
+
 - fix(number-box): stop long-press at bounds, clamp NaN values, add a11y and MP-WEIXIN tests
 
 - fix(upload): settle H5 file-picker cancel, revoke blobs on clearFiles, clamp progress, add a11y and MP-WEIXIN tests

@@ -36,6 +36,7 @@ import inputTag from './inputTag'
 import slideVerify from './slideVerify'
 import autoComplete from './autoComplete'
 import numberKeyboard from './numberKeyboard'
+import sendCode from './sendCode'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -84,6 +85,7 @@ const zhCN = {
   ...slideVerify['zh-CN'],
   ...autoComplete['zh-CN'],
   ...numberKeyboard['zh-CN'],
+  ...sendCode['zh-CN'],
   ...textarea['zh-CN'],
   ...select['zh-CN'],
   ...list['zh-CN'],

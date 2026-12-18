@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-18T10:24:14.549Z",
-  "total": 150,
-  "withMeta": 150,
+  "generatedAt": "2026-12-18T10:44:41.299Z",
+  "total": 151,
+  "withMeta": 151,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -11543,6 +11543,92 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeSendCode",
+      "tag": "see-send-code",
+      "title": "发送验证码",
+      "titleEn": "SendCode",
+      "category": "表单组件",
+      "description": "发送验证码按钮：支持倒计时、beforeSend 异步校验、手动 start/reset，以及文字/按钮两种外观。",
+      "docUrl": "/components/send-code/",
+      "props": [
+        {
+          "name": "seconds",
+          "required": false,
+          "type": "number",
+          "description": "倒计时秒数",
+          "default": "60"
+        },
+        {
+          "name": "text",
+          "required": false,
+          "type": "string",
+          "description": "默认按钮文案",
+          "default": "''"
+        },
+        {
+          "name": "countingText",
+          "required": false,
+          "type": "string",
+          "description": "倒计时中文案模板，使用 `{s}` 作为剩余秒数占位",
+          "default": "''"
+        },
+        {
+          "name": "variant",
+          "required": false,
+          "type": "'text' | 'button'",
+          "description": "外观：文字链接 / 按钮",
+          "default": "'text'"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "'small' | 'default' | 'large'",
+          "description": "尺寸",
+          "default": "'default'"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用（外部禁用，不含倒计时禁用）",
+          "default": "false"
+        },
+        {
+          "name": "isAutoStart",
+          "required": false,
+          "type": "boolean",
+          "description": "是否自动开始倒计时（点击后立刻开始；设为 false 时可在 onSend 成功后手动 start）",
+          "default": "true"
+        },
+        {
+          "name": "beforeSend",
+          "required": false,
+          "type": "() => boolean | Promise<boolean>",
+          "description": "发送前校验，返回 false 或 rejected Promise 时不开始倒计时"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": ["default"],
+      "examples": [
+        {
+          "title": "基础发送验证码",
+          "code": "<see-send-code @onSend=\"sendSms\" />"
+        },
+        {
+          "title": "手动开始倒计时",
+          "code": "<see-send-code ref=\"btn\" :is-auto-start=\"false\" @onSend=\"sendThenStart\" />"
+        }
+      ],
+      "related": ["SeeCode", "SeeNumberKeyboard", "SeeButton", "SeeCountDown"]
     },
     {
       "name": "SeeShareSheet",

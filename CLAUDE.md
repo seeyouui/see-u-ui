@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（150 个）
+## 组件清单（151 个）
 
 ### 基础组件
 
@@ -70,6 +70,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-rate>` — 星级评分，支持自定义星星数量、半星、颜色、图标、间距，可只读展示或点击清除 例：`<see-rate v-model="value" />`
 - `<see-search>` — 搜索框，支持占位提示、清除按钮、右侧操作按钮、round/square 形状及尺寸，键盘确认触发搜索 例：`<see-search v-model="value" placeholder="请输入搜索内容" @on-search="handleSearch" />`
 - `<see-select>` — 下拉选择器,支持单选/多选、搜索过滤、远程搜索、分组、清除及标签数限制,options 用 label/value 结构 例：`<see-select v-model="value" :options="options" placeholder="请选择" @on-change="handleChange" />`
+- `<see-send-code>` — 发送验证码按钮：支持倒计时、beforeSend 异步校验、手动 start/reset，以及文字/按钮两种外观。 例：`<see-send-code @onSend="sendSms" />`
 - `<see-signature>` — 手写签名板。支持笔触颜色/宽度、清空与导出图片，适用于合同签署、确认回执等场景。 例：`<see-signature ref="signRef" placeholder="请在此签名" @on-change="onChange" />`
 - `<see-slide-verify>` — 滑块人机验证组件：支持触摸与鼠标拖动、自定义通过阈值与配色、验证耗时回调与编程式重置。 例：`<see-slide-verify v-model="verified" @onSuccess="onPass" />`
 - `<see-slider>` — 滑动选择器，拖动滑块选择数值，支持范围选择、垂直模式、步长刻度、值展示与自定义颜色 例：`<see-slider v-model="value" :min="0" :max="100" />`

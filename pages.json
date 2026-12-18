@@ -119,6 +119,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeSendCode/index",
+      "style": {
+        "navigationBarTitleText": "SendCode 发送验证码",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeQrcode/index",
