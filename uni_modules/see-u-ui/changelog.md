@@ -1,5 +1,7 @@
 ## 未发布
 
+- fix(marquee): guard measure/play after unmount and clear delay timers
+
 - fix(picker): cancel peer open/close timers to prevent popup bounce
 
 - fix(select): cancel open anim timer on close/unmount to prevent dropdown bounce

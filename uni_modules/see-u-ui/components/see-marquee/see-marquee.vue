@@ -46,7 +46,7 @@
  * @property {String} ariaLabel 无障碍标签
  * @event {Function} onClick 点击
  */
-import { computed, getCurrentInstance, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, getCurrentInstance, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
 import type { MarqueeDirection, SeeMarqueeEmits, SeeMarqueeExpose, SeeMarqueeProps } from './type'
 
@@ -75,6 +75,8 @@ const contentSize = ref(0)
 const viewportSize = ref(0)
 let startTimer: ReturnType<typeof setTimeout> | null = null
 let measureTimer: ReturnType<typeof setTimeout> | null = null
+/** 卸载标记：阻止 measure/remountPlay/play 在卸载后写状态或再开定时器 */
+let isUnmounted = false
 
 const isHorizontal = computed(() => props.direction === 'left' || props.direction === 'right')
 
@@ -170,10 +172,20 @@ function clearStartTimer() {
   }
 }
 
+function clearMeasureTimer() {
+  if (measureTimer) {
+    clearTimeout(measureTimer)
+    measureTimer = null
+  }
+}
+
 function play() {
+  if (isUnmounted) return
   clearStartTimer()
   if (props.delay > 0) {
     startTimer = setTimeout(() => {
+      startTimer = null
+      if (isUnmounted) return
       isPlaying.value = true
     }, props.delay)
   } else {
@@ -206,10 +218,18 @@ function onTouchEnd() {
 function measure() {
   return new Promise<void>((resolve) => {
     nextTick(() => {
+      if (isUnmounted) {
+        resolve()
+        return
+      }
       const query = createScopedSelectorQuery(instance)
       query.select('.see-marquee__viewport').boundingClientRect()
       query.select('.see-marquee__item').boundingClientRect()
       query.exec((res: Array<{ width?: number; height?: number } | null> | null) => {
+        if (isUnmounted) {
+          resolve()
+          return
+        }
         const viewport = res?.[0]
         const item = res?.[1]
         if (viewport && item) {
@@ -229,14 +249,18 @@ function measure() {
 
 async function remountPlay() {
   await measure()
+  if (isUnmounted) return
   if (!props.isPaused) play()
 }
 
 watch(
   () => [props.text, props.direction, props.gap, props.height, props.isForceScroll, props.speed],
   () => {
-    if (measureTimer) clearTimeout(measureTimer)
+    if (isUnmounted) return
+    clearMeasureTimer()
     measureTimer = setTimeout(() => {
+      measureTimer = null
+      if (isUnmounted) return
       remountPlay()
     }, 50)
   }
@@ -245,6 +269,7 @@ watch(
 watch(
   () => props.isPaused,
   (paused) => {
+    if (isUnmounted) return
     if (paused) pause()
     else play()
   }
@@ -254,9 +279,10 @@ onMounted(() => {
   remountPlay()
 })
 
-onUnmounted(() => {
+onBeforeUnmount(() => {
+  isUnmounted = true
   clearStartTimer()
-  if (measureTimer) clearTimeout(measureTimer)
+  clearMeasureTimer()
 })
 
 defineExpose<SeeMarqueeExpose>({ play, pause, reset })
