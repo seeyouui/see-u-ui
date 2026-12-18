@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(agreement): add SeeAgreement consent checkbox row with clickable agreement links
+
 - fix(count-to): sync live duration via syncOptions and ignore raf ticks after unmount
 - feat(logistics): add SeeLogistics order tracking status card with copy tracking number
 - fix(rolling-text): clear start/finish timers on unmount and cancel prior run on restart

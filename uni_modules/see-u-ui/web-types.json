@@ -464,6 +464,87 @@
           ]
         },
         {
+          "name": "see-agreement",
+          "description": "协议勾选行：复选框 + 前缀文案 + 可点击的协议链接，支持 shake 提示未勾选，常用于登录、注册与下单确认。",
+          "doc-url": "https://www.seeuui.cn/components/agreement/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否已勾选（v-model）",
+              "default": "false"
+            },
+            {
+              "name": "prefix",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "前缀文案（空则使用内置「我已阅读并同意」）",
+              "default": "''"
+            },
+            {
+              "name": "links",
+              "value": {
+                "kind": "expression",
+                "type": "AgreementLink[]"
+              },
+              "description": "协议链接列表",
+              "default": "[]"
+            },
+            {
+              "name": "separator",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "链接之间的分隔符（空则使用内置「、」）",
+              "default": "''"
+            },
+            {
+              "name": "suffix",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "后缀文案",
+              "default": "''"
+            },
+            {
+              "name": "checkedColor",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "勾选颜色",
+              "default": "''"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-album",
           "description": "图片宫格相册，支持单图/多图布局、最大展示数与 +N 角标，点击可联动 ImagePreview 全屏预览。",
           "doc-url": "https://www.seeuui.cn/components/album/",
