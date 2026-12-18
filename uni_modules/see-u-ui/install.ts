@@ -24,6 +24,7 @@ import { SeeCheckButton } from './components/see-check-button/index'
 import { SeePasswordStrength } from './components/see-password-strength/index'
 import { SeeAmountInput } from './components/see-amount-input/index'
 import { SeeBankCard } from './components/see-bank-card/index'
+import { SeePayButton } from './components/see-pay-button/index'
 import { SeeQrcode } from './components/see-qrcode/index'
 import { SeeConfig } from './components/see-config/index'
 import { SeeForm } from './components/see-form/index'
@@ -179,6 +180,7 @@ const components: Component[] = [
   SeePasswordStrength,
   SeeAmountInput,
   SeeBankCard,
+  SeePayButton,
   SeeQrcode,
   SeeConfig,
   // 表单体系

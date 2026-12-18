@@ -77,6 +77,7 @@ import checkButton from './messages/checkButton'
 import passwordStrength from './messages/passwordStrength'
 import amountInput from './messages/amountInput'
 import bankCard from './messages/bankCard'
+import payButton from './messages/payButton'
 import keyboard from './messages/keyboard'
 import layout from './messages/layout'
 import lazyload from './messages/lazyload'
@@ -230,6 +231,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...passwordStrength['zh-CN'],
     ...amountInput['zh-CN'],
     ...bankCard['zh-CN'],
+    ...payButton['zh-CN'],
     ...keyboard['zh-CN'],
     ...layout['zh-CN'],
     ...lazyload['zh-CN'],
@@ -382,6 +384,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...passwordStrength.en,
     ...amountInput.en,
     ...bankCard.en,
+    ...payButton.en,
     ...keyboard.en,
     ...layout.en,
     ...lazyload.en,

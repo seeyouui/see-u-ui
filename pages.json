@@ -157,6 +157,14 @@
     },
 
     {
+      "path": "pages/seePayButton/index",
+      "style": {
+        "navigationBarTitleText": "PayButton 支付栏",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeQrcode/index",
       "style": {
         "navigationBarTitleText": "Qrcode 二维码",

@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 155 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 156 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5445,6 +5445,35 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
   <see-goods-action-icon icon="⭐" text="收藏" is-dot @on-click="onFav" />
   <see-goods-action-button text="立即购买" @on-click="onBuy" />
 </see-goods-action>
+```
+
+### PayButton 支付栏 `<see-pay-button>`
+
+底部支付栏：展示应付金额与支付按钮，支持加载/禁用、固定底栏与安全区，适用于结算与收银台。
+文档: https://www.seeuui.cn/components/pay-button/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| amount | `string \| number` | 否 | '' | 应付金额（数字或金额字符串） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| decimals | `number` | 否 | 2 | 小数位数 |
+| buttonText | `string` | 否 | '' | 按钮文案（空则用 i18n 默认「立即支付」） |
+| tipText | `string` | 否 | '' | 左侧提示文案 |
+| isLoading | `boolean` | 否 | false | 是否加载中 |
+| isDisabled | `boolean` | 否 | false | 是否禁用 |
+| isFixed | `boolean` | 否 | true | 是否固定在底部（含安全区） |
+| size | `'small' \| 'default' \| 'large'` | 否 | 'default' | 尺寸 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-pay-button :amount="128.5" @onSubmit="onPay" />
+```
+```html
+<see-pay-button :amount="99" button-text="确认付款" tip-text="含运费" />
 ```
 
 ### Price 价格 `<see-price>`

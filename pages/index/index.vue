@@ -76,6 +76,7 @@ const list = [
       { en: 'PasswordStrength', zh: '密码强度', url: '/pages/seePasswordStrength/index' },
       { en: 'AmountInput', zh: '金额输入', url: '/pages/seeAmountInput/index' },
       { en: 'BankCard', zh: '银行卡', url: '/pages/seeBankCard/index' },
+      { en: 'PayButton', zh: '支付栏', url: '/pages/seePayButton/index' },
       { en: 'Textarea', zh: '文本域', url: '/pages/seeTextarea/index' },
       { en: 'Checkbox', zh: '复选框', url: '/pages/seeCheckbox/index' },
       { en: 'Radio', zh: '单选框', url: '/pages/seeRadio/index' },
