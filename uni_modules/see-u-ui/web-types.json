@@ -699,6 +699,132 @@
           ]
         },
         {
+          "name": "see-amount-input",
+          "description": "金额输入框：默认联动 SeeNumberKeyboard（decimal），支持货币符号、小数位、最大/最小值与清空。",
+          "doc-url": "https://www.seeuui.cn/components/amount-input/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "金额字符串（v-model，仅数字与一个小数点）",
+              "default": "''"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "小数位数上限",
+              "default": "2"
+            },
+            {
+              "name": "max",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "最大值（空字符串表示不限制）",
+              "default": "''"
+            },
+            {
+              "name": "min",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "最小值（空字符串表示不限制）",
+              "default": "''"
+            },
+            {
+              "name": "placeholder",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "占位文字",
+              "default": "''"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "'small' | 'default' | 'large'"
+              },
+              "description": "尺寸",
+              "default": "'default'"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用",
+              "default": "false"
+            },
+            {
+              "name": "isReadonly",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否只读（仍可点开数字键盘，除非同时禁用）",
+              "default": "false"
+            },
+            {
+              "name": "isClearable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示清空",
+              "default": "false"
+            },
+            {
+              "name": "isKeyboard",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否内置底部数字键盘（decimal 模式）",
+              "default": "true"
+            },
+            {
+              "name": "keyboardTitle",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "键盘标题",
+              "default": "''"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-anchor",
           "description": "页面章节锚点导航：点击滚动定位、滚动高亮当前节，支持垂直/水平布局与受控 modelValue / scrollTop，适合长文与文档页。",
           "doc-url": "https://www.seeuui.cn/components/anchor/",
