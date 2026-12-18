@@ -14,7 +14,7 @@
  * @description 数字/字符翻滚动画，适合金额、统计、抽奖等场景
  * @tutorial https://www.seeuui.cn/components/rolling-text/
  */
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { SeeRollingTextProps, SeeRollingTextEmits } from './type'
 
 defineOptions({ name: 'SeeRollingText' })
@@ -37,6 +37,9 @@ const emit = defineEmits<SeeRollingTextEmits>()
 const DIGITS = '0123456789'
 const playing = ref(false)
 const offsets = ref<number[]>([])
+let startTimer: ReturnType<typeof setTimeout> | null = null
+let finishTimer: ReturnType<typeof setTimeout> | null = null
+let isUnmounted = false
 
 const pad = (value: string | number, len: number) => {
   const s = String(value ?? '')
@@ -110,15 +113,34 @@ const resetOffsets = () => {
   offsets.value = columns.value.map(() => 0)
 }
 
+const clearTimers = () => {
+  if (startTimer) {
+    clearTimeout(startTimer)
+    startTimer = null
+  }
+  if (finishTimer) {
+    clearTimeout(finishTimer)
+    finishTimer = null
+  }
+}
+
 const startAnimation = () => {
+  if (isUnmounted) return
+  clearTimers()
   resetOffsets()
   playing.value = false
   // next frame start
-  setTimeout(() => {
+  startTimer = setTimeout(() => {
+    startTimer = null
+    if (isUnmounted) return
     playing.value = true
     offsets.value = columns.value.map((col) => -((col.chars.length - 1) * props.height))
     const totalDelay = props.duration + props.duration
-    setTimeout(() => emit('onFinish'), totalDelay)
+    finishTimer = setTimeout(() => {
+      finishTimer = null
+      if (isUnmounted) return
+      emit('onFinish')
+    }, totalDelay)
   }, 30)
 }
 
@@ -126,13 +148,21 @@ watch(
   () => [props.text, props.startText, props.direction],
   () => {
     if (props.autoStart) startAnimation()
-    else resetOffsets()
+    else {
+      clearTimers()
+      resetOffsets()
+    }
   }
 )
 
 onMounted(() => {
   if (props.autoStart) startAnimation()
   else resetOffsets()
+})
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  clearTimers()
 })
 
 defineExpose({ start: startAnimation })

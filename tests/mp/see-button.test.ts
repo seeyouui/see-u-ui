@@ -100,9 +100,11 @@ describe('SeeButton (MP-WEIXIN)', () => {
       touches: [{ clientX: 5, clientY: 5 }]
     })
     wrapper.unmount()
-    rectCb?.({ width: 100, height: 40, top: 0, left: 0, right: 100, bottom: 40 })
+    expect(() => {
+      rectCb?.({ width: 100, height: 40, top: 0, left: 0, right: 100, bottom: 40 })
+    }).not.toThrow()
     await nextTick()
-    // 卸载后不应再激活；组件已卸载，仅确保回调不抛错
-    expect(true).toBe(true)
+    // 卸载后 isUnmounted 守卫应吞掉回调，页面上不应出现 active 水波纹
+    expect(document.querySelector('.see-button-ripple.active')).toBeNull()
   })
 })
