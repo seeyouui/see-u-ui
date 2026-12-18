@@ -98,17 +98,15 @@ describe('SeePopup 组件测试', () => {
         props: { show: true, isOverlay: true, isCloseOnClickOverlay: true }
       })
       await nextTick()
-      // 找到遮罩
-      const overlay = wrapper.find('.see-popup__overlay')
-      if (overlay.exists()) {
-        await overlay.trigger('click')
-        // emit 链路：update:show false（可能延迟）
-        await new Promise((r) => setTimeout(r, 350))
-        const emitted = wrapper.emitted('update:show')
-        expect(emitted).toBeTruthy()
-      } else {
-        expect(true).toBe(true) // 没有遮罩节点也算 pass（兼容样式拆分）
-      }
+      // Teleport 到 body，需从 document 查找遮罩
+      const overlay = document.body.querySelector('.see-popup__overlay') as HTMLElement | null
+      expect(overlay).not.toBeNull()
+      overlay!.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+      // emit 链路：update:show false（可能延迟）
+      await new Promise((r) => setTimeout(r, 350))
+      const emitted = wrapper.emitted('update:show')
+      expect(emitted).toBeTruthy()
+      expect(emitted![emitted!.length - 1]).toEqual([false])
     })
 
     it('isCloseOnClickOverlay=false 时点击遮罩不应关闭', async () => {

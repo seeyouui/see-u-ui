@@ -134,7 +134,7 @@
  * @description 固定裁剪框内拖动/捏合缩放图片，支持旋转与导出，适合头像、封面等上传前二次裁切
  * @tutorial https://www.seeuui.cn/components/img-cropper/
  */
-import { computed, getCurrentInstance, nextTick, ref, watch, type Ref } from 'vue'
+import { computed, getCurrentInstance, nextTick, onBeforeUnmount, ref, watch, type Ref } from 'vue'
 import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import { useLockScroll } from '../../utils/hooks/useLockScroll'
 import type { SeeImgCropperProps, SeeImgCropperEmits, SeeImgCropperExpose, ImgCropperResult } from './type'
@@ -168,6 +168,8 @@ const canvasId = 'see-img-cropper-' + Math.random().toString(36).slice(2, 9)
 const visible = ref(false)
 const isShow = ref(false)
 let closeTimer: ReturnType<typeof setTimeout> | null = null
+let enterTimer: ReturnType<typeof setTimeout> | null = null
+let isUnmounted = false
 
 const naturalW = ref(0)
 const naturalH = ref(0)
@@ -365,27 +367,47 @@ const onImageLoad = () => {
   }
 }
 
-const open = async () => {
+const clearCloseTimer = () => {
   if (closeTimer) {
     clearTimeout(closeTimer)
     closeTimer = null
   }
+}
+
+const clearEnterTimer = () => {
+  if (enterTimer) {
+    clearTimeout(enterTimer)
+    enterTimer = null
+  }
+}
+
+const open = async () => {
+  if (isUnmounted) return
+  clearCloseTimer()
+  clearEnterTimer()
   visible.value = true
   await nextTick()
+  // show 可能在 await 期间被关掉；勿再调度入场定时器
+  if (isUnmounted || !props.show) return
   await measureStage()
+  if (isUnmounted || !props.show) return
   loadImageInfo()
-  setTimeout(() => {
+  enterTimer = setTimeout(() => {
+    enterTimer = null
+    if (isUnmounted || !props.show) return
     isShow.value = true
     emit('onOpen')
   }, 16)
 }
 
 const close = (emitClose = true) => {
+  clearEnterTimer()
   isShow.value = false
-  if (closeTimer) clearTimeout(closeTimer)
+  clearCloseTimer()
   closeTimer = setTimeout(() => {
-    visible.value = false
     closeTimer = null
+    if (isUnmounted) return
+    visible.value = false
     if (emitClose) emit('onClose')
   }, props.duration)
 }
@@ -773,6 +795,13 @@ const handleConfirm = async () => {
   emit('update:show', false)
   close(true)
 }
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  clearCloseTimer()
+  clearEnterTimer()
+  cancelMoveRaf()
+})
 
 defineExpose<SeeImgCropperExpose>({ crop })
 </script>

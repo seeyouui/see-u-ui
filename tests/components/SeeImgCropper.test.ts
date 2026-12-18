@@ -232,4 +232,36 @@ describe('SeeImgCropper', () => {
       proto.toDataURL = prevTo
     }
   })
+
+  describe('入场/关闭定时器与卸载', () => {
+    it('open 后立即 close 取消入场定时器，show 类不回弹', async () => {
+      const wrapper = mount(SeeImgCropper, {
+        props: { show: false, src: 'https://example.com/a.png', duration: 200 },
+        attachTo: document.body
+      })
+      await wrapper.setProps({ show: true })
+      await nextTick()
+      await wrapper.setProps({ show: false })
+      await nextTick()
+      await vi.advanceTimersByTimeAsync(50)
+      await nextTick()
+      expect(document.body.querySelector('.see-img-cropper--show')).toBeNull()
+    })
+
+    it('关闭过程中卸载清理定时器，推进时间不抛错', async () => {
+      const wrapper = mount(SeeImgCropper, {
+        props: { show: true, src: 'https://example.com/a.png', duration: 200 },
+        attachTo: document.body
+      })
+      await nextTick()
+      await vi.advanceTimersByTimeAsync(16)
+      await nextTick()
+      await wrapper.setProps({ show: false })
+      await nextTick()
+      wrapper.unmount()
+      expect(() => {
+        vi.advanceTimersByTime(500)
+      }).not.toThrow()
+    })
+  })
 })
