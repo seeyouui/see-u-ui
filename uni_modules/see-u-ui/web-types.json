@@ -9859,6 +9859,150 @@
           "slots": []
         },
         {
+          "name": "see-number-keyboard",
+          "description": "底部弹出数字键盘：支持 number/decimal/idcard/custom 模式、随机排序、安全区适配与遮罩关闭。",
+          "doc-url": "https://www.seeuui.cn/components/number-keyboard/",
+          "attributes": [
+            {
+              "name": "show",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否展示键盘（v-model:show）",
+              "default": "false"
+            },
+            {
+              "name": "mode",
+              "value": {
+                "kind": "expression",
+                "type": "'number' | 'decimal' | 'idcard' | 'custom'"
+              },
+              "description": "键盘模式：数字 / 小数 / 身份证 / 自定义",
+              "default": "'number'"
+            },
+            {
+              "name": "extraKey",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义右下角额外按键文案（mode=custom 时生效）",
+              "default": "''"
+            },
+            {
+              "name": "extraKeyValue",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义右下角额外按键取值（默认等于 extraKey）",
+              "default": "''"
+            },
+            {
+              "name": "isShowClose",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示关闭按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowDelete",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示删除键",
+              "default": "true"
+            },
+            {
+              "name": "isRandom",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否随机打乱数字键顺序",
+              "default": "false"
+            },
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "标题文案",
+              "default": "''"
+            },
+            {
+              "name": "deleteText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "删除键文案",
+              "default": "''"
+            },
+            {
+              "name": "closeText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "关闭键文案",
+              "default": "''"
+            },
+            {
+              "name": "isCloseOnClickOverlay",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "点击遮罩是否关闭",
+              "default": "true"
+            },
+            {
+              "name": "isSafeArea",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否适配底部安全区",
+              "default": "true"
+            },
+            {
+              "name": "maxLength",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "最大输入长度（<=0 表示不限制）",
+              "default": "0"
+            },
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "受控输入值（可选，用于 maxLength 限制）",
+              "default": "''"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-overlay",
           "description": "全屏半透明遮罩层，常用于弹窗、抽屉的背景，支持点击关闭、渐显动画、自定义背景色、透明度与层级。",
           "doc-url": "https://www.seeuui.cn/components/overlay/",
