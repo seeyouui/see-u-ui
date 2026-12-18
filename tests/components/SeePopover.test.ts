@@ -96,4 +96,32 @@ describe('SeePopover 组件测试', () => {
       expect(w2.html()).not.toContain('AAA') // regression: P0-7
     })
   })
+
+  describe('外部点击与无障碍回归', () => {
+    it('关闭状态下点击文档外部不应重复触发 onClose / update:show', async () => {
+      const wrapper = mount(SeePopover, {
+        props: { trigger: 'click', title: '测试', isCloseOnClickOutside: true },
+        slots: { default: 'trigger', content: 'body' },
+        attachTo: document.body
+      })
+      await nextTick()
+
+      document.body.click()
+      await nextTick()
+      expect(wrapper.emitted('onClose')).toBeUndefined()
+      expect(wrapper.emitted('update:show')).toBeUndefined()
+      wrapper.unmount()
+    })
+
+    it('弹出内容包含 role="dialog"、aria-label 与 aria-hidden 属性', () => {
+      const wrapper = mount(SeePopover, {
+        props: { trigger: 'manual', show: false, title: '提示卡片' },
+        slots: { default: 'trigger' }
+      })
+      const content = wrapper.find('.see-popover__content')
+      expect(content.attributes('role')).toBe('dialog')
+      expect(content.attributes('aria-label')).toBe('提示卡片')
+      expect(content.attributes('aria-hidden')).toBe('true')
+    })
+  })
 })
