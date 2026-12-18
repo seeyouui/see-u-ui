@@ -44,6 +44,7 @@ import bankCard from './bankCard'
 import payButton from './payButton'
 import invoice from './invoice'
 import logistics from './logistics'
+import agreement from './agreement'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -100,6 +101,7 @@ const en = {
   ...payButton.en,
   ...invoice.en,
   ...logistics.en,
+  ...agreement.en,
   ...textarea.en,
   ...select.en,
   ...list.en,

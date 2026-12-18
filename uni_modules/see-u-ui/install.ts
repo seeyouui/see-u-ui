@@ -27,6 +27,7 @@ import { SeeBankCard } from './components/see-bank-card/index'
 import { SeePayButton } from './components/see-pay-button/index'
 import { SeeInvoice } from './components/see-invoice/index'
 import { SeeLogistics } from './components/see-logistics/index'
+import { SeeAgreement } from './components/see-agreement/index'
 import { SeeQrcode } from './components/see-qrcode/index'
 import { SeeConfig } from './components/see-config/index'
 import { SeeForm } from './components/see-form/index'
@@ -185,6 +186,7 @@ const components: Component[] = [
   SeePayButton,
   SeeInvoice,
   SeeLogistics,
+  SeeAgreement,
   SeeQrcode,
   SeeConfig,
   // 表单体系

@@ -181,6 +181,14 @@
     },
 
     {
+      "path": "pages/seeAgreement/index",
+      "style": {
+        "navigationBarTitleText": "Agreement 协议勾选",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeQrcode/index",
       "style": {
         "navigationBarTitleText": "Qrcode 二维码",
