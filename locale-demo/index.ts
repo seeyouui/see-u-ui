@@ -85,6 +85,7 @@ import licensePlate from './messages/licensePlate'
 import orderCard from './messages/orderCard'
 import review from './messages/review'
 import refund from './messages/refund'
+import cartBar from './messages/cartBar'
 import keyboard from './messages/keyboard'
 import layout from './messages/layout'
 import lazyload from './messages/lazyload'
@@ -246,6 +247,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...orderCard['zh-CN'],
     ...review['zh-CN'],
     ...refund['zh-CN'],
+    ...cartBar['zh-CN'],
     ...keyboard['zh-CN'],
     ...layout['zh-CN'],
     ...lazyload['zh-CN'],
@@ -406,6 +408,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...orderCard.en,
     ...review.en,
     ...refund.en,
+    ...cartBar.en,
     ...keyboard.en,
     ...layout.en,
     ...lazyload.en,

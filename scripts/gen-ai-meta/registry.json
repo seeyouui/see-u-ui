@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-18T13:33:25.141Z",
-  "total": 163,
-  "withMeta": 163,
+  "generatedAt": "2026-12-18T13:53:57.491Z",
+  "total": 164,
+  "withMeta": 164,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -2382,6 +2382,114 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeCartBar",
+      "tag": "see-cart-bar",
+      "title": "购物车栏",
+      "titleEn": "CartBar",
+      "category": "业务组件",
+      "description": "购物车底部栏：全选、合计金额、已选件数与结算按钮，编辑模式下切换为删除按钮，支持固定底部与安全区适配。",
+      "docUrl": "/components/cart-bar/",
+      "props": [
+        {
+          "name": "isCheckedAll",
+          "required": false,
+          "type": "boolean",
+          "description": "是否全选（v-model:is-checked-all）",
+          "default": "false"
+        },
+        {
+          "name": "checkedCount",
+          "required": false,
+          "type": "number",
+          "description": "已选商品件数",
+          "default": "0"
+        },
+        {
+          "name": "totalPrice",
+          "required": false,
+          "type": "number | string",
+          "description": "合计金额",
+          "default": "0"
+        },
+        {
+          "name": "currency",
+          "required": false,
+          "type": "string",
+          "description": "货币符号",
+          "default": "'¥'"
+        },
+        {
+          "name": "isEdit",
+          "required": false,
+          "type": "boolean",
+          "description": "是否编辑（管理）模式：右侧显示删除按钮",
+          "default": "false"
+        },
+        {
+          "name": "checkoutText",
+          "required": false,
+          "type": "string",
+          "description": "结算按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "deleteText",
+          "required": false,
+          "type": "string",
+          "description": "删除按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用结算/删除",
+          "default": "false"
+        },
+        {
+          "name": "isFixed",
+          "required": false,
+          "type": "boolean",
+          "description": "是否固定在底部",
+          "default": "true"
+        },
+        {
+          "name": "isSafeArea",
+          "required": false,
+          "type": "boolean",
+          "description": "是否适配底部安全区",
+          "default": "true"
+        },
+        {
+          "name": "zIndex",
+          "required": false,
+          "type": "number",
+          "description": "固定定位的层级",
+          "default": "100"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-cart-bar v-model:is-checked-all=\"all\" :checked-count=\"2\" :total-price=\"148.5\" @onCheckout=\"onCheckout\" />"
+        },
+        {
+          "title": "编辑模式",
+          "code": "<see-cart-bar is-edit :checked-count=\"1\" @onDelete=\"onDelete\" />"
+        }
+      ],
+      "related": ["SeeSubmitBar", "SeePayButton", "SeeCheckbox", "SeeNumberBox"]
     },
     {
       "name": "SeeCascader",

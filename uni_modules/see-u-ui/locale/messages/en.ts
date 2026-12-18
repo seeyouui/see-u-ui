@@ -49,6 +49,7 @@ import licensePlate from './licensePlate'
 import orderCard from './orderCard'
 import review from './review'
 import refund from './refund'
+import cartBar from './cartBar'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -110,6 +111,7 @@ const en = {
   ...orderCard.en,
   ...review.en,
   ...refund.en,
+  ...cartBar.en,
   ...textarea.en,
   ...select.en,
   ...list.en,

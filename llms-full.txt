@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 163 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 164 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5252,6 +5252,37 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-bank-card bank-name="SeeYou Bank" card-number="6222021234567890" is-selected @onClick="onPick" />
+```
+
+### CartBar 购物车栏 `<see-cart-bar>`
+
+购物车底部栏：全选、合计金额、已选件数与结算按钮，编辑模式下切换为删除按钮，支持固定底部与安全区适配。
+文档: https://www.seeuui.cn/components/cart-bar/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| isCheckedAll | `boolean` | 否 | false | 是否全选（v-model:is-checked-all） |
+| checkedCount | `number` | 否 | 0 | 已选商品件数 |
+| totalPrice | `number \| string` | 否 | 0 | 合计金额 |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| isEdit | `boolean` | 否 | false | 是否编辑（管理）模式：右侧显示删除按钮 |
+| checkoutText | `string` | 否 | '' | 结算按钮文案（空则使用内置文案） |
+| deleteText | `string` | 否 | '' | 删除按钮文案（空则使用内置文案） |
+| isDisabled | `boolean` | 否 | false | 是否禁用结算/删除 |
+| isFixed | `boolean` | 否 | true | 是否固定在底部 |
+| isSafeArea | `boolean` | 否 | true | 是否适配底部安全区 |
+| zIndex | `number` | 否 | 100 | 固定定位的层级 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-cart-bar v-model:is-checked-all="all" :checked-count="2" :total-price="148.5" @onCheckout="onCheckout" />
+```
+```html
+<see-cart-bar is-edit :checked-count="1" @onDelete="onDelete" />
 ```
 
 ### ContactCard 联系人卡片 `<see-contact-card>`
