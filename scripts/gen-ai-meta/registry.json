@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-18T12:32:39.049Z",
-  "total": 159,
-  "withMeta": 159,
+  "generatedAt": "2026-12-18T12:50:48.621Z",
+  "total": 160,
+  "withMeta": 160,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -7795,6 +7795,86 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeLicensePlate",
+      "tag": "see-license-plate",
+      "title": "车牌号输入",
+      "titleEn": "LicensePlate",
+      "category": "表单组件",
+      "description": "车牌号分格展示与输入：省份 + 字母 + 分隔点 + 序号，支持新能源 8 位、当前格高亮与格子点击，配合键盘使用。",
+      "docUrl": "/components/license-plate/",
+      "props": [
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "string",
+          "description": "车牌号（v-model，自动转大写，忽略空格与分隔点）",
+          "default": "''"
+        },
+        {
+          "name": "isNewEnergy",
+          "required": false,
+          "type": "boolean",
+          "description": "是否新能源车牌（8 位）",
+          "default": "false"
+        },
+        {
+          "name": "isNewEnergyToggle",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示新能源切换按钮",
+          "default": "false"
+        },
+        {
+          "name": "activeIndex",
+          "required": false,
+          "type": "number",
+          "description": "当前高亮的字符下标（0 起，-1 表示无）",
+          "default": "-1"
+        },
+        {
+          "name": "isActive",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示当前格高亮",
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "'small' | 'default' | 'large'",
+          "description": "尺寸",
+          "default": "'default'"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-license-plate v-model=\"plate\" is-active :active-index=\"2\" />"
+        },
+        {
+          "title": "新能源车牌",
+          "code": "<see-license-plate v-model=\"plate\" is-new-energy is-new-energy-toggle />"
+        }
+      ],
+      "related": ["SeeKeyboard", "SeeNumberKeyboard", "SeePasswordInput", "SeeInput"]
     },
     {
       "name": "SeeLine",

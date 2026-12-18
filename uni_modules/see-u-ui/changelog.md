@@ -3,6 +3,7 @@
 - fix(img-cropper): cancel enter timer on close/unmount and clear move raf
 
 - feat(agreement): add SeeAgreement consent checkbox row with clickable agreement links
+- feat(license-plate): add SeeLicensePlate plate input with new-energy 8-char mode
 
 - fix(virtual-list): clear scroll edge debounce timers on unmount
 
