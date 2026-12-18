@@ -37,7 +37,7 @@
  * @event {Function} onRetry 点击/轻触重试时触发（模板同时绑定 @tap 与 @click，跨端一致）
  * @event {Function} onNetworkChange 网络状态变化时触发
  */
-import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import type { SeeNoNetworkProps, SeeNoNetworkEmits } from './type'
 import { useI18n } from '../../locale'
 
@@ -61,9 +61,11 @@ const emit = defineEmits<SeeNoNetworkEmits>()
 
 const showState = ref(props.show)
 const isOnline = ref(true)
+/** 卸载标记：忽略卸载后异步返回的网络检测结果与状态回调 */
+let isUnmounted = false
 let retryTimer: ReturnType<typeof setInterval> | null = null
 
-// 保存 onNetworkStatusChange 回调引用，用于在 onUnmounted 中取消监听
+// 保存 onNetworkStatusChange 回调引用，用于在 onBeforeUnmount 中取消监听
 const networkStatusChangeCallback = (res: { isConnected: boolean }) => {
   updateNetworkState(res.isConnected)
 }
@@ -78,6 +80,8 @@ watch(
 
 // 统一的网络状态更新函数
 const updateNetworkState = (connected: boolean) => {
+  // 卸载后不再改状态、不 emit、不再启动重试定时器
+  if (isUnmounted) return
   isOnline.value = connected
   showState.value = !connected
   emit('update:show', !connected)
@@ -107,6 +111,8 @@ const checkNetwork = () => {
   // #ifndef H5
   uni.getNetworkType({
     success: (res) => {
+      // 异步回调可能在组件卸载后才返回
+      if (isUnmounted) return
       updateNetworkState(res.networkType !== 'none')
     }
   })
@@ -116,11 +122,12 @@ const checkNetwork = () => {
 // 部分端同一手势会同时触发 tap 与 click；同步锁 + 微任务释放，避免连发又不挡住有意的多次重试
 let retryLock = false
 const handleRetry = () => {
-  if (retryLock) return
+  if (retryLock || isUnmounted) return
   retryLock = true
   emit('onRetry')
   checkNetwork()
   Promise.resolve().then(() => {
+    if (isUnmounted) return
     retryLock = false
   })
 }
@@ -145,7 +152,8 @@ onMounted(() => {
   }
 })
 
-onUnmounted(() => {
+onBeforeUnmount(() => {
+  isUnmounted = true
   // #ifdef H5
   if (typeof window !== 'undefined') {
     window.removeEventListener('online', checkNetwork)
