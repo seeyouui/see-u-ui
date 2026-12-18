@@ -1,5 +1,13 @@
 <template>
-  <view v-show="visible" class="see-toast" :class="toastClasses" :style="toastStyle">
+  <view
+    v-show="visible"
+    class="see-toast"
+    :class="toastClasses"
+    :style="toastStyle"
+    role="status"
+    aria-live="polite"
+    :aria-hidden="visible ? 'false' : 'true'"
+  >
     <!-- 遮罩层 -->
     <view v-if="currentIsOverlay" class="see-toast__overlay" @click="handleOverlayClick" />
 
@@ -43,7 +51,7 @@
  * @event {Function} onClose Toast 关闭时触发
  */
 import { computed, ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
-import { raf } from '../../utils/shared/raf'
+import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import type { SeeToastProps, SeeToastEmits, ToastType } from './type'
 import { toastManager } from './toast-manager'
 
@@ -69,6 +77,8 @@ const visible = ref(props.show)
 const showAnimation = ref(false)
 let closeTimer: ReturnType<typeof setTimeout> | null = null
 let exitTimer: ReturnType<typeof setTimeout> | null = null
+let enterRaf: RafHandle | null = null
+let isUnmounted = false
 /** 标记当前是否为命令式（manager）模式 */
 let isManagerMode = false
 /** 当前实例在 manager 中的注册 id */
@@ -136,6 +146,10 @@ const cleanupTimer = () => {
     clearTimeout(exitTimer)
     exitTimer = null
   }
+  if (enterRaf !== null) {
+    cancelRaf(enterRaf)
+    enterRaf = null
+  }
 }
 
 const open = (imperative = false) => {
@@ -148,7 +162,10 @@ const open = (imperative = false) => {
 
   // 延迟添加动画类，让浏览器先绘制初始状态（opacity: 0），再过渡到可见
   nextTick(() => {
-    raf(() => {
+    if (isUnmounted) return
+    enterRaf = raf(() => {
+      enterRaf = null
+      if (isUnmounted || !visible.value) return
       showAnimation.value = true
     })
   })
@@ -159,6 +176,8 @@ const open = (imperative = false) => {
     const duration = props.duration
     if (duration > 0) {
       closeTimer = setTimeout(() => {
+        closeTimer = null
+        if (isUnmounted) return
         close()
       }, duration)
     }
@@ -172,6 +191,8 @@ const close = () => {
   showAnimation.value = false
   // 等待退出动画完成后再隐藏元素
   exitTimer = setTimeout(() => {
+    exitTimer = null
+    if (isUnmounted) return
     visible.value = false
     isImperative.value = false
     emit('onClose')
@@ -224,10 +245,16 @@ watch(
 
 onMounted(() => {
   instanceId = toastManager.register()
+  // 初始 show=true 时同步走 open，确保入场动画与 duration 自动关闭定时器生效
+  if (props.show) {
+    open()
+  }
 })
 
 onUnmounted(() => {
+  isUnmounted = true
   cleanupTimer()
+  showAnimation.value = false
   toastManager.unregister(instanceId)
 })
 

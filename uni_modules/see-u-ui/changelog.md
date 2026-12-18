@@ -1,5 +1,7 @@
 ## 未发布
 
+- fix(notify): cancel enter raf on close/unmount and align toast timer guards with a11y
+
 - feat(check-button): add SeeCheckButton single/multiple option chip group
 
 - fix(button): null-safe MP touch points for ripple, skip ripple when disabled/loading, guard unmount
