@@ -88,7 +88,7 @@
  * @description 活动/公告幕帘弹窗：居中展示图片或自定义内容，可配置关闭按钮位置与点击跳转
  * @tutorial https://www.seeuui.cn/components/curtain/
  */
-import { computed, ref, watch, type Ref } from 'vue'
+import { computed, ref, watch, onBeforeUnmount, type Ref } from 'vue'
 import { useLockScroll } from '../../utils/hooks/useLockScroll'
 import type { SeeCurtainProps, SeeCurtainEmits } from './type'
 
@@ -118,6 +118,19 @@ const emit = defineEmits<SeeCurtainEmits>()
 const visible = ref(false)
 const isShow = ref(false)
 let closeTimer: ReturnType<typeof setTimeout> | null = null
+let enterTimer: ReturnType<typeof setTimeout> | null = null
+let isUnmounted = false
+
+const cleanupTimers = () => {
+  if (closeTimer) {
+    clearTimeout(closeTimer)
+    closeTimer = null
+  }
+  if (enterTimer) {
+    clearTimeout(enterTimer)
+    enterTimer = null
+  }
+}
 
 const isCloseInset = computed(() => props.closePosition === 'inset')
 
@@ -131,27 +144,33 @@ useLockScroll(lockFlag)
 watch(
   () => props.show,
   (val) => {
-    if (closeTimer) {
-      clearTimeout(closeTimer)
-      closeTimer = null
-    }
+    cleanupTimers()
     if (val) {
       visible.value = true
-      setTimeout(() => {
+      enterTimer = setTimeout(() => {
+        enterTimer = null
+        if (isUnmounted || !props.show) return
         isShow.value = true
       }, 16)
       emit('onOpen')
     } else {
       isShow.value = false
       closeTimer = setTimeout(() => {
-        visible.value = false
         closeTimer = null
+        if (isUnmounted) return
+        visible.value = false
         emit('onClose')
       }, props.duration)
     }
   },
   { immediate: true }
 )
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  cleanupTimers()
+  isShow.value = false
+})
 
 const rootStyle = computed(() => ({
   zIndex: props.zIndex,

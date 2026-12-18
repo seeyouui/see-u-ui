@@ -1,5 +1,7 @@
 ## 未发布
 
+- fix(curtain): cancel enter timer on close/unmount and add MP-WEIXIN tests
+
 - fix(notify): cancel enter raf on close/unmount and align toast timer guards with a11y
 
 - feat(check-button): add SeeCheckButton single/multiple option chip group
