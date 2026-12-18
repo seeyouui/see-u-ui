@@ -9,7 +9,15 @@
   ></view>
 
   <!-- 键盘弹出层 -->
-  <view v-if="isVisible" class="see-keyboard" :class="keyboardClasses" @touchmove.stop.prevent>
+  <view
+    v-if="isVisible"
+    class="see-keyboard"
+    :class="keyboardClasses"
+    role="dialog"
+    aria-modal="true"
+    :aria-label="props.title || 'Keyboard'"
+    @touchmove.stop.prevent
+  >
     <!-- Toolbar -->
     <view v-if="props.isShowToolbar" class="see-keyboard__toolbar">
       <slot name="toolbar">
@@ -201,7 +209,8 @@ const isVisible = ref(false)
 /** 是否正在动画中 */
 const isAnimating = ref(false)
 /** 长按删除定时器 */
-let deleteTimer: ReturnType<typeof setInterval> | null = null
+let deleteDelayTimer: ReturnType<typeof setTimeout> | null = null
+let deleteIntervalTimer: ReturnType<typeof setInterval> | null = null
 /** 动画完成定时器 */
 let animationTimer: ReturnType<typeof setTimeout> | null = null
 /** 文本键盘当前模式 */
@@ -489,9 +498,12 @@ function handleOverlayClick() {
 
 /**
  * @title 打开键盘
+ * @description 允许打断进行中的关闭动画（取消 isAnimating 锁），避免快速开关被吞掉
  */
 function open() {
-  if (isAnimating.value) return
+  if (isVisible.value && !isAnimating.value) return
+  clearDeleteTimer()
+  clearAnimationTimer()
   isAnimating.value = true
   isVisible.value = true
   emit('update:modelValue', true)
@@ -499,27 +511,27 @@ function open() {
   // 重置文本键盘状态
   textMode.value = 'letter'
   isUppercase.value = false
-  clearAnimationTimer()
   animationTimer = setTimeout(() => {
-    isAnimating.value = false
     animationTimer = null
+    isAnimating.value = false
   }, KEYBOARD_ANIMATION_DURATION)
 }
 
 /**
  * @title 关闭键盘
+ * @description 允许打断进行中的打开动画，并同步清理长按删除定时器
  */
 function close() {
-  if (isAnimating.value) return
+  if (!isVisible.value && !isAnimating.value) return
+  clearDeleteTimer()
+  clearAnimationTimer()
   isAnimating.value = true
   isVisible.value = false
   emit('update:modelValue', false)
   emit('onClose')
-  clearDeleteTimer()
-  clearAnimationTimer()
   animationTimer = setTimeout(() => {
-    isAnimating.value = false
     animationTimer = null
+    isAnimating.value = false
   }, KEYBOARD_ANIMATION_DURATION)
 }
 
@@ -529,9 +541,10 @@ function close() {
 function handleDeleteTouchStart(_event: TouchEvent, key: KeyboardKey) {
   if (key.type !== 'delete') return
   clearDeleteTimer()
-  // 延迟后开始连续删除
-  deleteTimer = setTimeout(() => {
-    deleteTimer = setInterval(() => {
+  // 延迟后开始连续删除（delay 与 interval 分句柄，避免 clearTimeout/clearInterval 混用）
+  deleteDelayTimer = setTimeout(() => {
+    deleteDelayTimer = null
+    deleteIntervalTimer = setInterval(() => {
       emit('onDelete')
     }, KEYBOARD_LONG_PRESS_INTERVAL)
   }, KEYBOARD_LONG_PRESS_DELAY)
@@ -548,10 +561,13 @@ function handleDeleteTouchEnd() {
  * @title 清除长按删除定时器
  */
 function clearDeleteTimer() {
-  if (deleteTimer !== null) {
-    clearTimeout(deleteTimer)
-    clearInterval(deleteTimer)
-    deleteTimer = null
+  if (deleteDelayTimer !== null) {
+    clearTimeout(deleteDelayTimer)
+    deleteDelayTimer = null
+  }
+  if (deleteIntervalTimer !== null) {
+    clearInterval(deleteIntervalTimer)
+    deleteIntervalTimer = null
   }
 }
 

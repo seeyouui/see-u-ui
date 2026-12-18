@@ -1,5 +1,7 @@
 ## 未发布
 
+- fix(keyboard): allow open/close to interrupt animation and split long-press delete timers
+
 - fix(curtain): cancel enter timer on close/unmount and add MP-WEIXIN tests
 
 - fix(notify): cancel enter raf on close/unmount and align toast timer guards with a11y

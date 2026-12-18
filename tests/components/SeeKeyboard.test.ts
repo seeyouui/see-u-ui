@@ -66,4 +66,27 @@ describe('SeeKeyboard', () => {
     const wrapper = await mountOpen({ isShowToolbar: true, title: '安全键盘' })
     expect(wrapper.text()).toContain('安全键盘')
   })
+
+  describe('动画打断与长按删除回归', () => {
+    it('打开动画中可立即关闭', async () => {
+      vi.useFakeTimers()
+      try {
+        const wrapper = mount(SeeKeyboard, { props: { modelValue: false } })
+        await wrapper.setProps({ modelValue: true })
+        await nextTick()
+        expect(wrapper.find('.see-keyboard').exists()).toBe(true)
+        await wrapper.setProps({ modelValue: false })
+        await nextTick()
+        expect(wrapper.find('.see-keyboard').exists()).toBe(false)
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it('根节点包含 role="dialog"', async () => {
+      const wrapper = mount(SeeKeyboard, { props: { modelValue: true, title: '键盘' } })
+      await nextTick()
+      expect(wrapper.find('.see-keyboard').attributes('role')).toBe('dialog')
+    })
+  })
 })
