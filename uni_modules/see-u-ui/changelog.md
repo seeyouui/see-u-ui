@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(amount-input): add SeeAmountInput with decimal NumberKeyboard, currency and min/max
+
 - fix(keyboard): allow open/close to interrupt animation and split long-press delete timers
 
 - fix(curtain): cancel enter timer on close/unmount and add MP-WEIXIN tests

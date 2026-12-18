@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 153 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 154 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -575,6 +575,38 @@
 ```
 
 ## 表单组件
+
+### AmountInput 金额输入 `<see-amount-input>`
+
+金额输入框：默认联动 SeeNumberKeyboard（decimal），支持货币符号、小数位、最大/最小值与清空。
+文档: https://www.seeuui.cn/components/amount-input/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string` | 否 | '' | 金额字符串（v-model，仅数字与一个小数点） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| decimals | `number` | 否 | 2 | 小数位数上限 |
+| max | `string \| number` | 否 | '' | 最大值（空字符串表示不限制） |
+| min | `string \| number` | 否 | '' | 最小值（空字符串表示不限制） |
+| placeholder | `string` | 否 | '' | 占位文字 |
+| size | `'small' \| 'default' \| 'large'` | 否 | 'default' | 尺寸 |
+| isDisabled | `boolean` | 否 | false | 是否禁用 |
+| isReadonly | `boolean` | 否 | false | 是否只读（仍可点开数字键盘，除非同时禁用） |
+| isClearable | `boolean` | 否 | false | 是否显示清空 |
+| isKeyboard | `boolean` | 否 | true | 是否内置底部数字键盘（decimal 模式） |
+| keyboardTitle | `string` | 否 | '' | 键盘标题 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-amount-input v-model="amount" is-clearable />
+```
+```html
+<see-amount-input v-model="amount" :max="9999.99" currency="$" />
+```
 
 ### AutoComplete 自动补全 `<see-auto-complete>`
 

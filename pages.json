@@ -140,6 +140,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeAmountInput/index",
+      "style": {
+        "navigationBarTitleText": "AmountInput 金额输入",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeQrcode/index",

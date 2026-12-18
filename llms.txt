@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 153
+版本: 1.3.3 | 组件数: 154
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -28,6 +28,7 @@
 - `<see-transition>` Transition 过渡动画：声明式进入/离开过渡，内置 fade / slide / zoom 等动画，基于 useTransition，适合包裹任意内容做显隐动效。 [文档](https://www.seeuui.cn/components/transition/)
 
 ## 表单组件
+- `<see-amount-input>` AmountInput 金额输入：金额输入框：默认联动 SeeNumberKeyboard（decimal），支持货币符号、小数位、最大/最小值与清空。 [文档](https://www.seeuui.cn/components/amount-input/)
 - `<see-auto-complete>` AutoComplete 自动补全：自动补全输入框：支持静态过滤与异步防抖联想、匹配片段高亮、H5 键盘导航、自定义选项插槽与全端兼容。 [文档](https://www.seeuui.cn/components/auto-complete/)
 - `<see-calendar>` Calendar 日历：日历,支持单选/多选/范围三种选择模式,可设最小最大日期、自定义格子文案、月份水印及底部确认按钮 [文档](https://www.seeuui.cn/components/calendar/)
 - `<see-cascader>` Cascader 级联选择器：级联选择器,逐级选择有层级关系的选项,v-model 绑定值路径数组,支持懒加载、可清空、自定义分隔符、叶子自动确认开关、自定义键名、toolbar 与标签页切换 [文档](https://www.seeuui.cn/components/cascader/)

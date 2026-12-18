@@ -39,6 +39,7 @@ import numberKeyboard from './numberKeyboard'
 import sendCode from './sendCode'
 import checkButton from './checkButton'
 import passwordStrength from './passwordStrength'
+import amountInput from './amountInput'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -90,6 +91,7 @@ const zhCN = {
   ...sendCode['zh-CN'],
   ...checkButton['zh-CN'],
   ...passwordStrength['zh-CN'],
+  ...amountInput['zh-CN'],
   ...textarea['zh-CN'],
   ...select['zh-CN'],
   ...list['zh-CN'],
