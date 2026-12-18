@@ -77,7 +77,7 @@
  * @event {Function} onClose 关闭时触发
  * @event {Function} onRightClick 点击右侧图标
  */
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import type { SeeNoticeBarProps, SeeNoticeBarEmits } from './type'
 
 defineOptions({ name: 'SeeNoticeBar' })
@@ -110,6 +110,7 @@ const contentRef = ref<HTMLElement | null>(null)
 
 let verticalTimer: ReturnType<typeof setInterval> | null = null
 let startTimer: ReturnType<typeof setTimeout> | null = null
+let isUnmounted = false
 
 // ==================== 计算属性 ====================
 
@@ -156,10 +157,19 @@ const verticalStyle = computed(() => ({
 
 // ==================== 滚动控制 ====================
 
-const startVerticalScroll = () => {
-  if (!props.vertical || props.messages.length <= 1) return
+const clearStartTimer = () => {
+  if (startTimer) {
+    clearTimeout(startTimer)
+    startTimer = null
+  }
+}
 
+const startVerticalScroll = () => {
+  if (isUnmounted || !props.vertical || props.messages.length <= 1) return
+  // 避免 pause/resume 或 watch 重复启动导致 interval 叠加
+  stopVerticalScroll()
   verticalTimer = setInterval(() => {
+    if (isUnmounted) return
     currentIndex.value = (currentIndex.value + 1) % props.messages.length
   }, props.verticalInterval)
 }
@@ -172,9 +182,11 @@ const stopVerticalScroll = () => {
 }
 
 const startScroll = () => {
-  if (!props.isScrollable || props.vertical) return
-
+  if (isUnmounted || !props.isScrollable || props.vertical) return
+  clearStartTimer()
   startTimer = setTimeout(() => {
+    startTimer = null
+    if (isUnmounted) return
     isPlaying.value = true
   }, props.delay)
 }
@@ -240,11 +252,10 @@ onMounted(() => {
   startVerticalScroll()
 })
 
-onUnmounted(() => {
+onBeforeUnmount(() => {
+  isUnmounted = true
   stopVerticalScroll()
-  if (startTimer) {
-    clearTimeout(startTimer)
-  }
+  clearStartTimer()
 })
 
 // ==================== Expose ====================

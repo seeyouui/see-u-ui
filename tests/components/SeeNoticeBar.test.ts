@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import SeeNoticeBar from '../../uni_modules/see-u-ui/components/see-notice-bar/see-notice-bar.vue'
@@ -102,6 +102,55 @@ describe('SeeNoticeBar 组件测试', () => {
       const vm = wrapper.vm as any
       expect(typeof vm.start).toBe('function')
       expect(typeof vm.pause).toBe('function')
+    })
+  })
+
+  describe('定时器清理与卸载', () => {
+    beforeEach(() => {
+      vi.useFakeTimers()
+    })
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    it('纵向 pause/resume 不叠加 interval', async () => {
+      const wrapper = mount(SeeNoticeBar, {
+        props: {
+          vertical: true,
+          messages: ['A', 'B', 'C'],
+          verticalInterval: 100,
+          isPauseOnTouch: true,
+          isScrollable: false
+        }
+      })
+      await nextTick()
+      const root = wrapper.find('.see-notice-bar')
+      await root.trigger('touchstart')
+      await root.trigger('touchend')
+      await root.trigger('touchstart')
+      await root.trigger('touchend')
+      vi.advanceTimersByTime(100)
+      await nextTick()
+      expect(wrapper.text()).toContain('B')
+      vi.advanceTimersByTime(100)
+      await nextTick()
+      expect(wrapper.text()).toContain('C')
+    })
+
+    it('卸载后清理 vertical/start 定时器，推进时间不抛错', async () => {
+      const wrapper = mount(SeeNoticeBar, {
+        props: {
+          vertical: true,
+          messages: ['x', 'y'],
+          verticalInterval: 50,
+          isScrollable: false
+        }
+      })
+      await nextTick()
+      wrapper.unmount()
+      expect(() => {
+        vi.advanceTimersByTime(500)
+      }).not.toThrow()
     })
   })
 })
