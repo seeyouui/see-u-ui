@@ -1,5 +1,7 @@
 ## 未发布
 
+- fix(notice-bar): prevent stacked vertical intervals and clear timers on unmount
+
 - fix(index-list): clear nav throttle and bubble timers on unmount
 - feat(order-card): add SeeOrderCard order list card with status, items and actions
 
