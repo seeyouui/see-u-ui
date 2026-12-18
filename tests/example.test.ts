@@ -183,12 +183,12 @@ describe('测试配置验证', () => {
     })
 
     it('getImageInfo 失败时应该调用 fail 回调', () => {
+      const fail = vi.fn()
       uni.getImageInfo({
         src: '',
-        fail() {
-          expect(true).toBe(true)
-        }
+        fail
       })
+      expect(fail).toHaveBeenCalled()
     })
   })
 
