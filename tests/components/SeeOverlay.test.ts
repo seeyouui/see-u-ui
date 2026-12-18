@@ -1,10 +1,15 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import SeeOverlay from '../../uni_modules/see-u-ui/components/see-overlay/see-overlay.vue'
 
 describe('SeeOverlay 组件测试', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.useFakeTimers()
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
   })
 
   describe('基本渲染', () => {
@@ -114,6 +119,29 @@ describe('SeeOverlay 组件测试', () => {
         props: { show: true }
       })
       expect(wrapper.find('.see-overlay--active').exists()).toBe(true)
+    })
+  })
+
+  describe('关闭定时器与卸载', () => {
+    it('动画关闭过程中卸载不再 emit onClose', async () => {
+      const wrapper = mount(SeeOverlay, {
+        props: { show: true, duration: 200 }
+      })
+      await wrapper.setProps({ show: false })
+      wrapper.unmount()
+      vi.advanceTimersByTime(500)
+      expect(wrapper.emitted('onClose')).toBeFalsy()
+    })
+
+    it('关闭动画中再次打开不会误触发 onClose', async () => {
+      const wrapper = mount(SeeOverlay, {
+        props: { show: true, duration: 300 }
+      })
+      await wrapper.setProps({ show: false })
+      await wrapper.setProps({ show: true })
+      vi.advanceTimersByTime(300)
+      expect(wrapper.find('.see-overlay').exists()).toBe(true)
+      expect(wrapper.emitted('onClose')).toBeFalsy()
     })
   })
 })

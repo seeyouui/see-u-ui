@@ -32,7 +32,7 @@
  * @event {Function} onClose 遮罩层关闭时触发
  * @event {Function} onOpen 遮罩层打开时触发
  */
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import type { SeeOverlayProps, SeeOverlayEmits } from './type'
 
 defineOptions({ name: 'SeeOverlay' })
@@ -51,15 +51,20 @@ const emit = defineEmits<SeeOverlayEmits>()
 
 const visible = ref(props.show)
 let closeTimer: ReturnType<typeof setTimeout> | null = null
+let isUnmounted = false
+
+const clearCloseTimer = () => {
+  if (closeTimer) {
+    clearTimeout(closeTimer)
+    closeTimer = null
+  }
+}
 
 watch(
   () => props.show,
   (val) => {
     // 清除之前的关闭定时器，防止定时器泄漏
-    if (closeTimer) {
-      clearTimeout(closeTimer)
-      closeTimer = null
-    }
+    clearCloseTimer()
 
     if (val) {
       visible.value = true
@@ -67,8 +72,9 @@ watch(
     } else {
       if (props.isAnimated) {
         closeTimer = setTimeout(() => {
-          visible.value = false
           closeTimer = null
+          if (isUnmounted) return
+          visible.value = false
           emit('onClose')
         }, props.duration)
       } else {
@@ -78,6 +84,11 @@ watch(
     }
   }
 )
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  clearCloseTimer()
+})
 
 const overlayStyle = computed(() => ({
   zIndex: props.zIndex,

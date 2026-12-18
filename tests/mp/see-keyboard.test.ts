@@ -76,9 +76,12 @@ describe('SeeKeyboard (MP-WEIXIN)', () => {
     await nextTick()
     const keys = wrapper.findAll('.see-keyboard__key')
     await keys[keys.length - 1].trigger('touchstart')
+    const deletesBefore = (wrapper.emitted('onDelete') || []).length
+    const closesBefore = (wrapper.emitted('onClose') || []).length
     wrapper.unmount()
     vi.advanceTimersByTime(ANIM + LONG_PRESS_DELAY + LONG_PRESS_INTERVAL * 5)
-    // 仅确保不抛错；卸载后不应再有新 emit
-    expect(true).toBe(true)
+    // 卸载后长按删除/关闭定时器不得再触发 emit
+    expect((wrapper.emitted('onDelete') || []).length).toBe(deletesBefore)
+    expect((wrapper.emitted('onClose') || []).length).toBe(closesBefore)
   })
 })
