@@ -887,6 +887,174 @@
           "slots": []
         },
         {
+          "name": "see-auto-complete",
+          "description": "自动补全输入框：支持静态过滤与异步防抖联想、匹配片段高亮、H5 键盘导航、自定义选项插槽与全端兼容。",
+          "doc-url": "https://www.seeuui.cn/components/auto-complete/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "输入值（v-model）",
+              "default": "''"
+            },
+            {
+              "name": "options",
+              "value": {
+                "kind": "expression",
+                "type": "AutoCompleteOptionInput[]"
+              },
+              "description": "静态候选项列表",
+              "default": "[]"
+            },
+            {
+              "name": "fetchSuggestions",
+              "value": {
+                "kind": "expression",
+                "type": "FetchSuggestionsFn"
+              },
+              "description": "同步或异步候选查询函数（传入后优先于静态 options）"
+            },
+            {
+              "name": "debounce",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "输入防抖间隔（ms，仅 fetchSuggestions 生效）",
+              "default": "150"
+            },
+            {
+              "name": "isFilterLocal",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否对静态 options 执行本地忽略大小写筛选",
+              "default": "true"
+            },
+            {
+              "name": "isHighlight",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否高亮候选文案中匹配输入的片段",
+              "default": "true"
+            },
+            {
+              "name": "isTriggerOnFocus",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "聚焦时是否立即展开候选面板",
+              "default": "true"
+            },
+            {
+              "name": "maxSuggestions",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "最大展示候选条数（<=0 表示不限制）",
+              "default": "0"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "'small' | 'default' | 'large'"
+              },
+              "description": "尺寸",
+              "default": "'default'"
+            },
+            {
+              "name": "placement",
+              "value": {
+                "kind": "expression",
+                "type": "'bottom' | 'top'"
+              },
+              "description": "候选面板展开方向",
+              "default": "'bottom'"
+            },
+            {
+              "name": "placeholder",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "占位文字",
+              "default": "''"
+            },
+            {
+              "name": "emptyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无匹配结果提示文字",
+              "default": "''"
+            },
+            {
+              "name": "loadingText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "异步加载提示文字",
+              "default": "''"
+            },
+            {
+              "name": "isClearable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示清空按钮",
+              "default": "false"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用",
+              "default": "false"
+            },
+            {
+              "name": "isReadonly",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否只读",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "option"
+            },
+            {
+              "name": "empty"
+            }
+          ]
+        },
+        {
           "name": "see-avatar",
           "description": "用户头像：支持图片、文字首字母与图标占位，可配置尺寸与圆形/方形形状，适合列表与个人中心。",
           "doc-url": "https://www.seeuui.cn/components/avatar/",

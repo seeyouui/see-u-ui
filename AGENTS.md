@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（148 个）
+## 组件清单（149 个）
 
 ### 基础组件
 
@@ -46,6 +46,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 ### 表单组件
 
+- `<see-auto-complete>` — 自动补全输入框：支持静态过滤与异步防抖联想、匹配片段高亮、H5 键盘导航、自定义选项插槽与全端兼容。 例：`<see-auto-complete v-model="keyword" :options="options" is-clearable />`
 - `<see-calendar>` — 日历,支持单选/多选/范围三种选择模式,可设最小最大日期、自定义格子文案、月份水印及底部确认按钮 例：`<see-calendar v-model="date" mode="single" @on-confirm="handleConfirm" />`
 - `<see-cascader>` — 级联选择器,逐级选择有层级关系的选项,v-model 绑定值路径数组,支持懒加载、可清空、自定义分隔符、叶子自动确认开关、自定义键名、toolbar 与标签页切换 例：`<see-cascader v-model="value" :options="options" @on-confirm="handleConfirm" />`
 - `<see-check-list>` — 基于单元格的可勾选列表：单选/多选、最大数量、禁用项、inset 分组；适合设置项与筛选条件。 例：`<see-check-list v-model="checked" :options="options" />`

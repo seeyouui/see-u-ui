@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 148 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 149 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -575,6 +575,44 @@
 ```
 
 ## 表单组件
+
+### AutoComplete 自动补全 `<see-auto-complete>`
+
+自动补全输入框：支持静态过滤与异步防抖联想、匹配片段高亮、H5 键盘导航、自定义选项插槽与全端兼容。
+文档: https://www.seeuui.cn/components/auto-complete/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string` | 否 | '' | 输入值（v-model） |
+| options | `AutoCompleteOptionInput[]` | 否 | [] | 静态候选项列表 |
+| fetchSuggestions | `FetchSuggestionsFn` | 否 | - | 同步或异步候选查询函数（传入后优先于静态 options） |
+| debounce | `number` | 否 | 150 | 输入防抖间隔（ms，仅 fetchSuggestions 生效） |
+| isFilterLocal | `boolean` | 否 | true | 是否对静态 options 执行本地忽略大小写筛选 |
+| isHighlight | `boolean` | 否 | true | 是否高亮候选文案中匹配输入的片段 |
+| isTriggerOnFocus | `boolean` | 否 | true | 聚焦时是否立即展开候选面板 |
+| maxSuggestions | `number` | 否 | 0 | 最大展示候选条数（<=0 表示不限制） |
+| size | `'small' \| 'default' \| 'large'` | 否 | 'default' | 尺寸 |
+| placement | `'bottom' \| 'top'` | 否 | 'bottom' | 候选面板展开方向 |
+| placeholder | `string` | 否 | '' | 占位文字 |
+| emptyText | `string` | 否 | '' | 无匹配结果提示文字 |
+| loadingText | `string` | 否 | '' | 异步加载提示文字 |
+| isClearable | `boolean` | 否 | false | 是否显示清空按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用 |
+| isReadonly | `boolean` | 否 | false | 是否只读 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**Slots**: `option`, `empty`
+
+**示例**
+
+```html
+<see-auto-complete v-model="keyword" :options="options" is-clearable />
+```
+```html
+<see-auto-complete v-model="keyword" :fetch-suggestions="fetchRemote" :debounce="200" />
+```
 
 ### Calendar 日历 `<see-calendar>`
 

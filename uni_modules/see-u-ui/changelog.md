@@ -2,6 +2,8 @@
 
 - fix(popover): stop MP mask click bubbling, guard click-outside when closed, clamp bounds, add a11y and MP-WEIXIN tests
 
+- feat(auto-complete): add SeeAutoComplete input with local filter, async debounce, highlight and keyboard navigation
+
 - fix(tooltip): cancel pending show timer on longpress release, clamp oversized bounds, add a11y and MP-WEIXIN tests
 
 - fix(popup): cancel enter timer/rAF on close/unmount, guard scroll-lock per instance, and add MP-WEIXIN tests
@@ -33,5 +35,3 @@
 - perf(floating-bubble): coalesce drag touchmove updates via rAF (perf P15)
 
 - perf(tree): implement optional isVirtual window for large expanded trees (perf P14)
-
-- perf(index-list): optional isVirtual window for large lists (perf P13)
