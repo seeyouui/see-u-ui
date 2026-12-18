@@ -10776,6 +10776,105 @@
           "slots": []
         },
         {
+          "name": "see-pay-button",
+          "description": "底部支付栏：展示应付金额与支付按钮，支持加载/禁用、固定底栏与安全区，适用于结算与收银台。",
+          "doc-url": "https://www.seeuui.cn/components/pay-button/",
+          "attributes": [
+            {
+              "name": "amount",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "应付金额（数字或金额字符串）",
+              "default": "''"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "小数位数",
+              "default": "2"
+            },
+            {
+              "name": "buttonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "按钮文案（空则用 i18n 默认「立即支付」）",
+              "default": "''"
+            },
+            {
+              "name": "tipText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "左侧提示文案",
+              "default": "''"
+            },
+            {
+              "name": "isLoading",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否加载中",
+              "default": "false"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用",
+              "default": "false"
+            },
+            {
+              "name": "isFixed",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否固定在底部（含安全区）",
+              "default": "true"
+            },
+            {
+              "name": "size",
+              "value": {
+                "kind": "expression",
+                "type": "'small' | 'default' | 'large'"
+              },
+              "description": "尺寸",
+              "default": "'default'"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-picker",
           "description": "滚轮选择器,支持单列、多列及联动三种模式,通过 columns 传选项,可自定义键名、toolbar 与可见项数",
           "doc-url": "https://www.seeuui.cn/components/picker/",

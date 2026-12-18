@@ -1,6 +1,9 @@
 ## 未发布
 
+- feat(pay-button): add SeePayButton bottom pay bar with amount and loading/disabled
+
 - fix(image-preview): cancel enter/tap timers on close/unmount and guard close timer
+
 - feat(bank-card): add SeeBankCard display card with mask, card type and selected state
 
 - fix(overlay): clear close timer on unmount and cancel pending close when reopened
