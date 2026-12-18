@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-18T10:56:06.470Z",
-  "total": 152,
-  "withMeta": 152,
+  "generatedAt": "2026-12-18T11:06:58.539Z",
+  "total": 153,
+  "withMeta": 153,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -9631,6 +9631,68 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeePasswordStrength",
+      "tag": "see-password-strength",
+      "title": "密码强度",
+      "titleEn": "PasswordStrength",
+      "category": "表单组件",
+      "description": "密码强度指示器：根据长度与字符种类评估弱/中/强/很强，展示分段进度与等级文案。",
+      "docUrl": "/components/password-strength/",
+      "props": [
+        {
+          "name": "password",
+          "required": false,
+          "type": "string",
+          "description": "待评估的密码字符串",
+          "default": "''"
+        },
+        {
+          "name": "labels",
+          "required": false,
+          "type": "string[]",
+          "description": "自定义等级文案（从弱到很强，长度 4；空等级不展示）",
+          "default": "[]"
+        },
+        {
+          "name": "isShowLabel",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示等级文字",
+          "default": "true"
+        },
+        {
+          "name": "isShowBar",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示进度条",
+          "default": "true"
+        },
+        {
+          "name": "barHeight",
+          "required": false,
+          "type": "number",
+          "description": "进度条高度（px）",
+          "default": "4"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "配合密码输入",
+          "code": "<see-input v-model=\"pwd\" type=\"password\" />\n<see-password-strength :password=\"pwd\" />"
+        }
+      ],
+      "related": ["SeePasswordInput", "SeeInput", "SeeForm", "SeeSlideVerify"]
     },
     {
       "name": "SeePicker",

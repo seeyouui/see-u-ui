@@ -73,6 +73,7 @@ const list = [
       { en: 'NumberKeyboard', zh: '数字键盘', url: '/pages/seeNumberKeyboard/index' },
       { en: 'SendCode', zh: '发送验证码', url: '/pages/seeSendCode/index' },
       { en: 'CheckButton', zh: '可选按钮组', url: '/pages/seeCheckButton/index' },
+      { en: 'PasswordStrength', zh: '密码强度', url: '/pages/seePasswordStrength/index' },
       { en: 'Textarea', zh: '文本域', url: '/pages/seeTextarea/index' },
       { en: 'Checkbox', zh: '复选框', url: '/pages/seeCheckbox/index' },
       { en: 'Radio', zh: '单选框', url: '/pages/seeRadio/index' },

@@ -2,6 +2,8 @@
 
 - fix(notify): cancel enter raf on close/unmount and align toast timer guards with a11y
 
+- feat(password-strength): add SeePasswordStrength meter with weak/medium/strong/very-strong levels
+
 - feat(check-button): add SeeCheckButton single/multiple option chip group
 
 - fix(button): null-safe MP touch points for ripple, skip ripple when disabled/loading, guard unmount
@@ -23,5 +25,3 @@
 - fix(popup): cancel enter timer/rAF on close/unmount, guard scroll-lock per instance, and add MP-WEIXIN tests
 
 - feat(slide-verify): add SeeSlideVerify human verification slider component
-
-- feat(input-tag): add SeeInputTag multi-tag input component with delimiter, max, deduplication and suggestions

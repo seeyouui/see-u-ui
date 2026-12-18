@@ -10497,6 +10497,69 @@
           "slots": []
         },
         {
+          "name": "see-password-strength",
+          "description": "密码强度指示器：根据长度与字符种类评估弱/中/强/很强，展示分段进度与等级文案。",
+          "doc-url": "https://www.seeuui.cn/components/password-strength/",
+          "attributes": [
+            {
+              "name": "password",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "待评估的密码字符串",
+              "default": "''"
+            },
+            {
+              "name": "labels",
+              "value": {
+                "kind": "expression",
+                "type": "string[]"
+              },
+              "description": "自定义等级文案（从弱到很强，长度 4；空等级不展示）",
+              "default": "[]"
+            },
+            {
+              "name": "isShowLabel",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示等级文字",
+              "default": "true"
+            },
+            {
+              "name": "isShowBar",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示进度条",
+              "default": "true"
+            },
+            {
+              "name": "barHeight",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "进度条高度（px）",
+              "default": "4"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-picker",
           "description": "滚轮选择器,支持单列、多列及联动三种模式,通过 columns 传选项,可自定义键名、toolbar 与可见项数",
           "doc-url": "https://www.seeuui.cn/components/picker/",

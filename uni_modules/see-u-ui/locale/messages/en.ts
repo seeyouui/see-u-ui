@@ -38,6 +38,7 @@ import autoComplete from './autoComplete'
 import numberKeyboard from './numberKeyboard'
 import sendCode from './sendCode'
 import checkButton from './checkButton'
+import passwordStrength from './passwordStrength'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -88,6 +89,7 @@ const en = {
   ...numberKeyboard.en,
   ...sendCode.en,
   ...checkButton.en,
+  ...passwordStrength.en,
   ...textarea.en,
   ...select.en,
   ...list.en,

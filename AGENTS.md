@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（152 个）
+## 组件清单（153 个）
 
 ### 基础组件
 
@@ -65,6 +65,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-number-box>` — 数字步进器，通过加减按钮或输入调整数值，支持最小/最大值、步长、小数位数、异步模式与尺寸 例：`<see-number-box v-model="value" />`
 - `<see-number-keyboard>` — 底部弹出数字键盘：支持 number/decimal/idcard/custom 模式、随机排序、安全区适配与遮罩关闭。 例：`<see-number-keyboard v-model:show="show" @onInput="onInput" @onDelete="onDelete" />`
 - `<see-password-input>` — 密码输入框。基于 SeeCode 的薄封装，默认遮罩与数字键盘，适用于支付密码与验证码场景。 例：`<see-password-input v-model="value" @on-complete="onComplete" />`
+- `<see-password-strength>` — 密码强度指示器：根据长度与字符种类评估弱/中/强/很强，展示分段进度与等级文案。 例：`<see-input v-model="pwd" type="password" />`
 - `<see-picker>` — 滚轮选择器,支持单列、多列及联动三种模式,通过 columns 传选项,可自定义键名、toolbar 与可见项数 例：`<see-picker v-model="value" :columns="columns" @on-confirm="handleConfirm" />`
 - `<see-radio>` — 单选框,通过 label 指定选项值,通常置于 see-radio-group 内实现单选,支持边框、选中色与尺寸 例：`<see-radio-group v-model="selected">`
 - `<see-radio-group>` — 单选框组容器,统一管理内部 see-radio 的单选状态,v-model 绑定选中值,支持整组禁用/只读、行内排列与选中色 例：`<see-radio-group v-model="selected" @on-change="handleChange">`

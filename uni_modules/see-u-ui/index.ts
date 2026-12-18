@@ -32,6 +32,7 @@ export { SeeAutoComplete } from './components/see-auto-complete/index'
 export { SeeNumberKeyboard } from './components/see-number-keyboard/index'
 export { SeeSendCode } from './components/see-send-code/index'
 export { SeeCheckButton } from './components/see-check-button/index'
+export { SeePasswordStrength } from './components/see-password-strength/index'
 export { SeeQrcode } from './components/see-qrcode/index'
 export { SeeConfig } from './components/see-config/index'
 export { SeeForm } from './components/see-form/index'
@@ -370,6 +371,12 @@ export type {
   CheckButtonOption,
   CheckButtonSize
 } from './components/see-check-button/type'
+export type {
+  SeePasswordStrengthProps,
+  SeePasswordStrengthEmits,
+  SeePasswordStrengthExpose,
+  PasswordStrengthLevel
+} from './components/see-password-strength/type'
 export type { SeeNavbarProps, SeeNavbarEmits, SeeNavbarExpose } from './components/see-navbar/index'
 export type { SeeNavbarMiniProps, SeeNavbarMiniEmits } from './components/see-navbar-mini/index'
 export type { SeePaginationProps, SeePaginationEmits } from './components/see-pagination/index'
