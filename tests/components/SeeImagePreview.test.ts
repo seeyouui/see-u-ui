@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import SeeImagePreview from '../../uni_modules/see-u-ui/components/see-image-preview/see-image-preview.vue'
@@ -19,6 +19,10 @@ describe('SeeImagePreview', () => {
   beforeEach(() => {
     document.body.innerHTML = ''
     vi.useFakeTimers()
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
   })
 
   it('renders dialog with index and close when shown', async () => {
@@ -178,5 +182,36 @@ describe('SeeImagePreview', () => {
       (node.getAttribute('style') || '').includes('scale(')
     ) as HTMLElement | undefined
     expect(activeZoom?.getAttribute('style') || '').toContain('scale(1)')
+  })
+
+  describe('入场/关闭定时器与卸载', () => {
+    it('open 后立即 close 取消入场定时器，active 类不回弹', async () => {
+      const wrapper = mount(SeeImagePreview, {
+        props: { show: false, images, duration: 200 }
+      })
+      await wrapper.setProps({ show: true })
+      await nextTick()
+      await wrapper.setProps({ show: false })
+      await nextTick()
+      vi.advanceTimersByTime(50)
+      await nextTick()
+      expect(wrapper.find('.see-image-preview--active').exists()).toBe(false)
+    })
+
+    it('关闭动画中卸载会清理 closeTimer，推进时间不抛错', async () => {
+      const wrapper = mount(SeeImagePreview, {
+        props: { show: true, images, duration: 200 }
+      })
+      await nextTick()
+      vi.advanceTimersByTime(16)
+      await nextTick()
+      await wrapper.setProps({ show: false })
+      await nextTick()
+      expect(wrapper.emitted('onClose')).toBeTruthy()
+      wrapper.unmount()
+      expect(() => {
+        vi.advanceTimersByTime(500)
+      }).not.toThrow()
+    })
   })
 })
