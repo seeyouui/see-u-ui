@@ -73,4 +73,17 @@ describe('useCountTo', () => {
     const result2 = formatCountToValue(101, { decimals: 0, prefix: '', suffix: '1' })
     expect(result2).toBe('1011')
   })
+
+  it('syncOptions updates duration for the next animation', () => {
+    const onFinish = vi.fn()
+    const counter = useCountTo({ startVal: 0, endVal: 100, duration: 200, useEasing: false, onFinish })
+    counter.start()
+    vi.advanceTimersByTime(16)
+    counter.syncOptions({ duration: 40 })
+    counter.reset()
+    counter.start()
+    vi.advanceTimersByTime(80)
+    expect(counter.currentValue.value).toBe(100)
+    expect(onFinish).toHaveBeenCalled()
+  })
 })

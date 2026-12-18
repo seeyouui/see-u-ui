@@ -49,4 +49,30 @@ describe('SeeCountTo', () => {
     vm.reset()
     expect(wrapper.emitted('onReset')).toBeTruthy()
   })
+
+  it('运行中修改 duration 会按新时长完成', async () => {
+    const wrapper = mount(SeeCountTo, {
+      props: { startVal: 0, endVal: 100, duration: 200, autoplay: true, useEasing: false }
+    })
+    await nextTick()
+    vi.advanceTimersByTime(16)
+    await wrapper.setProps({ duration: 40 })
+    await nextTick()
+    vi.advanceTimersByTime(80)
+    await nextTick()
+    expect(wrapper.emitted('onFinish')).toBeTruthy()
+    expect(wrapper.text()).toContain('100')
+  })
+
+  it('卸载后清理 raf，推进时间不抛错', async () => {
+    const wrapper = mount(SeeCountTo, {
+      props: { startVal: 0, endVal: 100, duration: 200, autoplay: true }
+    })
+    await nextTick()
+    vi.advanceTimersByTime(16)
+    wrapper.unmount()
+    expect(() => {
+      vi.advanceTimersByTime(500)
+    }).not.toThrow()
+  })
 })

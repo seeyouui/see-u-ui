@@ -80,19 +80,29 @@ onMounted(() => {
 watch(
   () => props.endVal,
   (value, oldValue) => {
-    if (value !== oldValue) update(value)
+    if (value !== oldValue) {
+      counter.syncOptions({ endVal: value })
+      update(value)
+    }
   }
 )
 
-// 响应 duration 变更：重启动画以使用新 duration
+// 响应 duration 变更：同步到 hook 并在运行中重启动画
 watch(
   () => props.duration,
-  () => {
-    // duration 变化时，如果正在运行则重启动画
+  (value) => {
+    counter.syncOptions({ duration: value })
     if (counter.isRunning.value) {
       counter.reset()
       counter.start()
     }
+  }
+)
+
+watch(
+  () => props.startVal,
+  (value) => {
+    counter.syncOptions({ startVal: value })
   }
 )
 
