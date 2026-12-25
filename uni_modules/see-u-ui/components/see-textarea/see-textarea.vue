@@ -8,7 +8,7 @@
         :value="innerValue"
         :placeholder="resolvedPlaceholder"
         :disabled="mergedDisabled || mergedReadonly"
-        :maxlength="maxlength"
+        :maxlength="normalizedMaxlength"
         :auto-height="isAutoHeight"
         :focus="isFocus"
         :confirm-type="confirmType"
@@ -24,14 +24,23 @@
       />
 
       <!-- 清除按钮 -->
-      <view v-if="isShowClear" class="see-textarea__clear" @click.stop="handleClear">
+      <view
+        v-if="isShowClear"
+        class="see-textarea__clear"
+        role="button"
+        :aria-label="t('textarea.clear')"
+        tabindex="0"
+        @mousedown.prevent
+        @click.stop="handleClear"
+        @keydown="handleClearKeydown"
+      >
         <text class="see-textarea__clear-icon">&times;</text>
       </view>
     </view>
 
     <!-- 底部栏：字数统计 -->
     <view v-if="isShowWordLimit" class="see-textarea__footer">
-      <text class="see-textarea__word-count" :class="{ 'is-over': isOverLimit }">{{ currentLength }}/{{ maxlength }}</text>
+      <text class="see-textarea__word-count" :class="{ 'is-over': isOverLimit }">{{ currentLength }}/{{ normalizedMaxlength }}</text>
     </view>
   </view>
 </template>
@@ -166,7 +175,14 @@ const fieldReadonly = field?.isReadonly ?? computed(() => false)
 const ROW_LINE_HEIGHT = 24
 
 /** 内部维护的值，用于处理 v-model */
-const innerValue = ref(props.modelValue)
+/** 规范化绑定值：null / undefined / NaN 视为空串，其他非字符串转为字符串 */
+const normalizeValue = (v: unknown): string => {
+  if (v == null) return ''
+  if (typeof v === 'number' && Number.isNaN(v)) return ''
+  return typeof v === 'string' ? v : String(v)
+}
+
+const innerValue = ref(normalizeValue(props.modelValue))
 /** 是否聚焦 */
 const isFocused = ref(false)
 
@@ -194,9 +210,26 @@ const currentLength = computed(() => {
   return innerValue.value.length
 })
 
+/**
+ * 规范化后的最大长度
+ * @description 非有限数（NaN / Infinity）、非正数（含 -1）视为不限制（-1），小数向下取整
+ */
+const normalizedMaxlength = computed(() => {
+  const n = Number(props.maxlength)
+  if (!Number.isFinite(n) || n <= 0) return -1
+  return Math.floor(n)
+})
+
+/** 规范化后的行数（非有限数或小于 1 时回退为 3，小数向下取整） */
+const normalizedRows = computed(() => {
+  const n = Number(props.rows)
+  if (!Number.isFinite(n) || n < 1) return 3
+  return Math.floor(n)
+})
+
 /** 是否超出字数限制 */
 const isOverLimit = computed(() => {
-  return props.maxlength > 0 && currentLength.value > props.maxlength
+  return normalizedMaxlength.value > 0 && currentLength.value > normalizedMaxlength.value
 })
 
 /** 是否显示清除按钮 */
@@ -206,7 +239,7 @@ const isShowClear = computed(() => {
 
 /** 是否显示字数统计（组件级别） */
 const isShowWordLimit = computed(() => {
-  return props.isShowWordLimit && props.maxlength > 0
+  return props.isShowWordLimit && normalizedMaxlength.value > 0
 })
 
 /** 是否处于校验错误状态 */
@@ -233,8 +266,8 @@ const textareaClasses = computed(() => {
 /** 容器样式 */
 const wrapperStyle = computed(() => {
   const style: Record<string, string> = {}
-  if (!props.isAutoHeight && props.rows > 0) {
-    style.minHeight = `${props.rows * ROW_LINE_HEIGHT}px`
+  if (!props.isAutoHeight) {
+    style.minHeight = `${normalizedRows.value * ROW_LINE_HEIGHT}px`
   }
   return style
 })
@@ -244,8 +277,8 @@ const innerStyle = computed<Record<string, string | number>>(() => {
   const style: Record<string, string | number> = {
     ...props.inputStyle
   }
-  if (!props.isAutoHeight && props.rows > 0) {
-    style.height = `${props.rows * ROW_LINE_HEIGHT}px`
+  if (!props.isAutoHeight) {
+    style.height = `${normalizedRows.value * ROW_LINE_HEIGHT}px`
   }
   return style
 })
@@ -255,8 +288,9 @@ const innerStyle = computed<Record<string, string | number>>(() => {
 watch(
   () => props.modelValue,
   (newVal) => {
-    if (newVal !== innerValue.value) {
-      innerValue.value = newVal
+    const next = normalizeValue(newVal)
+    if (next !== innerValue.value) {
+      innerValue.value = next
     }
   },
   { immediate: true }
@@ -268,7 +302,9 @@ watch(
  * @description 处理 textarea 的输入事件，同步更新 v-model 并触发 onInput
  */
 const handleInput = (e: any) => {
-  const value = e.detail?.value ?? ''
+  let value = normalizeValue(e.detail?.value)
+  const max = normalizedMaxlength.value
+  if (max > 0 && value.length > max) value = value.slice(0, max)
   innerValue.value = value
   emit('update:modelValue', value)
   emit('onInput', value)
@@ -333,14 +369,26 @@ const handleClear = () => {
   emit('onChange', '')
 }
 
+/** 清除按钮键盘激活（H5）：Enter / Space */
+const handleClearKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return
+  e.preventDefault?.()
+  e.stopPropagation?.()
+  if (e.repeat) return
+  handleClear()
+  // #endif
+}
+
 /** ---------- expose ---------- */
 defineExpose({
   /** 获取当前值 */
   getValue: () => innerValue.value,
   /** 设置值 */
   setValue: (value: string) => {
-    innerValue.value = value
-    emit('update:modelValue', value)
+    const next = normalizeValue(value)
+    innerValue.value = next
+    emit('update:modelValue', next)
   },
   /** 清空值 */
   clear: handleClear,
