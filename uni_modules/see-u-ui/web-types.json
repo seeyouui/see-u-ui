@@ -7008,6 +7008,195 @@
           "slots": []
         },
         {
+          "name": "see-flight-card",
+          "description": "航班卡片：展示航司、航班号、出发/到达机场与时间、飞行时长、经停、跨天标记、舱位、登机口与座位，支持计划/登机中/已起飞/已到达/延误/已取消状态与操作按钮，常用于机票订单、行程列表与航班动态。",
+          "doc-url": "https://www.seeuui.cn/components/flight-card/",
+          "attributes": [
+            {
+              "name": "airline",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "航空公司名称",
+              "default": "''"
+            },
+            {
+              "name": "flightNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "航班号",
+              "default": "''"
+            },
+            {
+              "name": "dateText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "出发日期文案",
+              "default": "''"
+            },
+            {
+              "name": "fromCode",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "出发机场代码",
+              "default": "''"
+            },
+            {
+              "name": "fromCity",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "出发城市",
+              "default": "''"
+            },
+            {
+              "name": "toCode",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "到达机场代码",
+              "default": "''"
+            },
+            {
+              "name": "toCity",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "到达城市",
+              "default": "''"
+            },
+            {
+              "name": "departTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "出发时间",
+              "default": "''"
+            },
+            {
+              "name": "arriveTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "到达时间",
+              "default": "''"
+            },
+            {
+              "name": "durationText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "飞行时长文案",
+              "default": "''"
+            },
+            {
+              "name": "stops",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "经停次数（向下取整且不小于 0，非有限数字按 0 处理；为 0 时显示直飞）",
+              "default": "0"
+            },
+            {
+              "name": "dayOffset",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "到达跨天天数（向下取整且不小于 0，非有限数字按 0 处理；大于 0 时显示 +N）",
+              "default": "0"
+            },
+            {
+              "name": "cabin",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "舱位",
+              "default": "''"
+            },
+            {
+              "name": "gate",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "登机口",
+              "default": "''"
+            },
+            {
+              "name": "seat",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "座位号",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'scheduled' | 'boarding' | 'departed' | 'arrived' | 'delayed' | 'cancelled'"
+              },
+              "description": "状态",
+              "default": "'scheduled'"
+            },
+            {
+              "name": "buttonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义按钮文案（空则按状态使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isShowButton",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-floating-bubble",
           "description": "可拖拽浮动气泡：支持轴向限制、松手吸边、受控 offset，适合客服入口、活动入口等页面级悬浮交互。与 Fab 相比更偏自由拖拽与受控位置。",
           "doc-url": "https://www.seeuui.cn/components/floating-bubble/",

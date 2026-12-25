@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（185 个）
+## 组件清单（186 个）
 
 ### 基础组件
 
@@ -204,6 +204,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-delivery>` — 配送方式选择：以单选列表展示快递、同城配送、到店自提等方式，显示说明与运费（0 显示免运费），支持禁用单项或整体禁用。 例：`<see-delivery v-model="delivery" :options="options" @onChange="onChange" />`
 - `<see-filter>` — 底部弹出的多分组筛选面板：支持单选/多选、重置与确认，受控 modelValue，适合商品列表与搜索结果过滤。 例：`<see-filter v-model:show="show" :groups="groups" v-model="values" @on-confirm="onConfirm" />`
 - `<see-flash-sale>` — 秒杀商品卡片：展示商品图片、标题、秒杀价、原价、已抢进度、时间提示与抢购按钮，支持即将开始/进行中/已抢光/已结束状态，常用于秒杀会场与限时抢购列表。 例：`<see-flash-sale title="无线蓝牙耳机" :price="99" :origin-price="299" :sold="68" :total="100" time-text="距结束 01:23:45" @onBuy="onBuy" />`
+- `<see-flight-card>` — 航班卡片：展示航司、航班号、出发/到达机场与时间、飞行时长、经停、跨天标记、舱位、登机口与座位，支持计划/登机中/已起飞/已到达/延误/已取消状态与操作按钮，常用于机票订单、行程列表与航班动态。 例：`<see-flight-card airline="东方航空" flight-no="MU5101" date-text="2026-12-25 周五" from-code="SHA" from-city="上海虹桥" to-code="PEK" to-city="北京首都" depart-time="08:30" arrive-time="10:45" duration-text="2h15m" cabin="经济舱" @onAction="onAction" />`
 - `<see-gift-card>` — 礼品卡：展示礼品卡名称、卡号（可隐藏中间部分）、余额、面值、有效期与状态（可用/已用完/已过期），支持使用按钮与 red/blue/dark 三种主题，常用于礼品卡包与储值卡列表。 例：`<see-gift-card title="See 礼品卡" card-no="6228000012345678" :balance="200" :face-value="500" expire-text="有效期至 2027-12-31" @onUse="onUse" />`
 - `<see-goods-action>` — 用于商品详情页底部的操作栏。左侧放置图标按钮（客服/购物车等），右侧放置主操作按钮（加入购物车/立即购买），支持徽标、安全区与固定底部。 例：`<see-goods-action>`
 - `<see-group-buy>` — 拼团商品卡片：展示商品图片、标题、拼团价、原价、成团人数、成员头像、还差人数、时间提示与参团按钮，支持进行中/已成团/已失败/已结束状态，常用于拼团活动与社交电商列表。 例：`<see-group-buy title="坚果礼盒" :price="59" :origin-price="99" :group-size="3" :joined="2" time-text="剩余 02:10:00" @onJoin="onJoin" />`

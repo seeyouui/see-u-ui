@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(flight-card): add SeeFlightCard flight card with airline, flight no, route, times, stops, day offset, cabin, gate, seat, status and action button
+
 - feat(points-card): add SeePointsCard points card with balance, level, expiring points, upgrade progress, status, detail and redeem buttons
 
 - fix(waterfall): skip observer creation scheduled before unmount or superseded by a newer setup, ignore callbacks from replaced observers, tolerate observer creation failure, and normalize invalid column counts and non-array lists

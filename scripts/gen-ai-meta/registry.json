@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T06:58:03.813Z",
-  "total": 185,
-  "withMeta": 185,
+  "generatedAt": "2026-12-25T07:12:44.778Z",
+  "total": 186,
+  "withMeta": 186,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -6391,6 +6391,170 @@
         }
       ],
       "related": ["SeeProductCard", "SeePrice", "SeeCountDown", "SeeGoodsAction"]
+    },
+    {
+      "name": "SeeFlightCard",
+      "tag": "see-flight-card",
+      "title": "航班卡片",
+      "titleEn": "FlightCard",
+      "category": "业务组件",
+      "description": "航班卡片：展示航司、航班号、出发/到达机场与时间、飞行时长、经停、跨天标记、舱位、登机口与座位，支持计划/登机中/已起飞/已到达/延误/已取消状态与操作按钮，常用于机票订单、行程列表与航班动态。",
+      "docUrl": "/components/flight-card/",
+      "props": [
+        {
+          "name": "airline",
+          "required": false,
+          "type": "string",
+          "description": "航空公司名称",
+          "default": "''"
+        },
+        {
+          "name": "flightNo",
+          "required": false,
+          "type": "string",
+          "description": "航班号",
+          "default": "''"
+        },
+        {
+          "name": "dateText",
+          "required": false,
+          "type": "string",
+          "description": "出发日期文案",
+          "default": "''"
+        },
+        {
+          "name": "fromCode",
+          "required": false,
+          "type": "string",
+          "description": "出发机场代码",
+          "default": "''"
+        },
+        {
+          "name": "fromCity",
+          "required": false,
+          "type": "string",
+          "description": "出发城市",
+          "default": "''"
+        },
+        {
+          "name": "toCode",
+          "required": false,
+          "type": "string",
+          "description": "到达机场代码",
+          "default": "''"
+        },
+        {
+          "name": "toCity",
+          "required": false,
+          "type": "string",
+          "description": "到达城市",
+          "default": "''"
+        },
+        {
+          "name": "departTime",
+          "required": false,
+          "type": "string",
+          "description": "出发时间",
+          "default": "''"
+        },
+        {
+          "name": "arriveTime",
+          "required": false,
+          "type": "string",
+          "description": "到达时间",
+          "default": "''"
+        },
+        {
+          "name": "durationText",
+          "required": false,
+          "type": "string",
+          "description": "飞行时长文案",
+          "default": "''"
+        },
+        {
+          "name": "stops",
+          "required": false,
+          "type": "number | string",
+          "description": "经停次数（向下取整且不小于 0，非有限数字按 0 处理；为 0 时显示直飞）",
+          "default": "0"
+        },
+        {
+          "name": "dayOffset",
+          "required": false,
+          "type": "number | string",
+          "description": "到达跨天天数（向下取整且不小于 0，非有限数字按 0 处理；大于 0 时显示 +N）",
+          "default": "0"
+        },
+        {
+          "name": "cabin",
+          "required": false,
+          "type": "string",
+          "description": "舱位",
+          "default": "''"
+        },
+        {
+          "name": "gate",
+          "required": false,
+          "type": "string",
+          "description": "登机口",
+          "default": "''"
+        },
+        {
+          "name": "seat",
+          "required": false,
+          "type": "string",
+          "description": "座位号",
+          "default": "''"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'scheduled' | 'boarding' | 'departed' | 'arrived' | 'delayed' | 'cancelled'",
+          "description": "状态",
+          "default": "'scheduled'"
+        },
+        {
+          "name": "buttonText",
+          "required": false,
+          "type": "string",
+          "description": "自定义按钮文案（空则按状态使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isShowButton",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示操作按钮",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击与操作按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-flight-card airline=\"东方航空\" flight-no=\"MU5101\" date-text=\"2026-12-25 周五\" from-code=\"SHA\" from-city=\"上海虹桥\" to-code=\"PEK\" to-city=\"北京首都\" depart-time=\"08:30\" arrive-time=\"10:45\" duration-text=\"2h15m\" cabin=\"经济舱\" @onAction=\"onAction\" />"
+        },
+        {
+          "title": "登机中",
+          "code": "<see-flight-card flight-no=\"CA1831\" from-code=\"PEK\" to-code=\"CAN\" depart-time=\"21:10\" arrive-time=\"00:25\" :day-offset=\"1\" gate=\"C12\" seat=\"32A\" status=\"boarding\" />"
+        }
+      ],
+      "related": ["SeeTicketCard", "SeeBookingCard", "SeeOrderCard", "SeeSteps"]
     },
     {
       "name": "SeeFloatingBubble",
