@@ -92,6 +92,7 @@ import overtimeCard from './overtimeCard'
 import deviceCard from './deviceCard'
 import courseCard from './courseCard'
 import chargingCard from './chargingCard'
+import clinicCard from './clinicCard'
 import installment from './installment'
 import inviteCard from './inviteCard'
 import textarea from './textarea'
@@ -198,6 +199,7 @@ const zhCN = {
   ...deviceCard['zh-CN'],
   ...courseCard['zh-CN'],
   ...chargingCard['zh-CN'],
+  ...clinicCard['zh-CN'],
   ...installment['zh-CN'],
   ...inviteCard['zh-CN'],
   ...textarea['zh-CN'],

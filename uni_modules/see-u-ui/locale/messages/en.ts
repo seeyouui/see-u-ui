@@ -92,6 +92,7 @@ import overtimeCard from './overtimeCard'
 import deviceCard from './deviceCard'
 import courseCard from './courseCard'
 import chargingCard from './chargingCard'
+import clinicCard from './clinicCard'
 import installment from './installment'
 import inviteCard from './inviteCard'
 import textarea from './textarea'
@@ -198,6 +199,7 @@ const en = {
   ...deviceCard.en,
   ...courseCard.en,
   ...chargingCard.en,
+  ...clinicCard.en,
   ...installment.en,
   ...inviteCard.en,
   ...textarea.en,
