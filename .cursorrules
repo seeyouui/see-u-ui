@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（210 个）
+## 组件清单（211 个）
 
 ### 基础组件
 - `<see-album>` — 图片宫格相册，支持单图/多图布局、最大展示数与 +N 角标，点击可联动 ImagePreview 全屏预览。  例：`<see-album :urls="urls" />`
@@ -203,6 +203,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-course-card>` — 课程卡片：展示课程标题、课程编号（可复制）、讲师、分类/标签、课程安排/下次上课时间、已完成/总课时与学习进度百分比条，支持未开始/学习中/已完成/已过期状态；未开始显示开始学习按钮，学习中显示继续学习按钮，已完成显示复习与查看证书按钮，已过期显示查看详情与续费按钮，常用于在线教育、企业培训与学习中心的我的课程列表。  例：`<see-course-card title="Vue 3 从入门到实战" course-code="CRS-2026-001" instructor="张老师" category="前端开发" schedule="下次上课 12-28 19:30" :completed-lessons="6" :total-lessons="24" status="learning" @onContinue="onContinue" />`
 - `<see-delivery>` — 配送方式选择：以单选列表展示快递、同城配送、到店自提等方式，显示说明与运费（0 显示免运费），支持禁用单项或整体禁用。  例：`<see-delivery v-model="delivery" :options="options" @onChange="onChange" />`
 - `<see-device-card>` — 设备卡片：展示设备名称、设备 ID / SN（可复制）、房间/位置、型号与固件版本、电量与信号强度（进度条）、最近活跃时间，支持在线/离线/故障/升级中/待机状态；在线与待机显示开关与控制按钮，离线与故障显示重新连接与诊断按钮，升级中显示查看详情按钮，常用于智能家居、IoT 设备管理与设备运维列表。  例：`<see-device-card name="客厅空调" device-id="AC-20261225001" location="客厅" model="KFR-35GW" firmware="v2.3.1" :battery="86" :signal="72" last-active="2026-12-25 20:30" status="online" @onToggle="onToggle" @onControl="onControl" />`
+- `<see-exam-card>` — 考试卡片：展示考试标题、考试编号（可复制）、科目/分类、开始/结束时间与时长、题目数量、得分与及格分，支持未开始/进行中/阅卷中/已通过/未通过/缺考状态；进行中显示进入考试按钮，未开始显示查看详情与提醒按钮，已通过显示查看报告按钮，未通过显示查看报告与重新考试按钮，缺考显示查看详情与重新考试按钮，阅卷中显示查看详情按钮，常用于在线考试、职业资格认证与课程测评列表。  例：`<see-exam-card title="前端开发工程师认证" subject="前端开发" exam-code="EX20261226001" start-time="2026-12-26 09:00" end-time="2026-12-26 11:00" :duration="120" :question-count="100" :pass-score="60" status="upcoming" @onRemind="onRemind" @onDetail="onDetail" />`
 - `<see-expense-card>` — 报销卡片：展示报销标题、报销单号（可复制）、申请人、费用类别、费用日期、报销金额（货币符号与格式化金额）、明细条数与备注，支持草稿/审批中/已通过/已驳回/已打款状态；草稿时显示编辑与提交按钮，已驳回时显示查看详情与编辑按钮，其他状态显示查看详情按钮，常用于企业 OA 报销、费用申请与财务审核列表。  例：`<see-expense-card title="上海出差报销" expense-no="BX202612250001" applicant="张三" category="差旅费" date="2026-12-25" :amount="3280.5" :item-count="4" note="往返高铁与两晚住宿" status="draft" @onSubmit="onSubmit" @onEdit="onEdit" />`
 - `<see-filter>` — 底部弹出的多分组筛选面板：支持单选/多选、重置与确认，受控 modelValue，适合商品列表与搜索结果过滤。  例：`<see-filter v-model:show="show" :groups="groups" v-model="values" @on-confirm="onConfirm" />`
 - `<see-flash-sale>` — 秒杀商品卡片：展示商品图片、标题、秒杀价、原价、已抢进度、时间提示与抢购按钮，支持即将开始/进行中/已抢光/已结束状态，常用于秒杀会场与限时抢购列表。  例：`<see-flash-sale title="无线蓝牙耳机" :price="99" :origin-price="299" :sold="68" :total="100" time-text="距结束 01:23:45" @onBuy="onBuy" />`

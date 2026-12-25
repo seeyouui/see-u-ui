@@ -222,3 +222,5 @@
 - feat(clinic-card): add SeeClinicCard clinic card with hospital and department, doctor and title, queue number and copy, patient, appointment time, room, fee, status, cancel, check-in, view queue, detail, report and rebook buttons
 
 - feat(prescription-card): add SeePrescriptionCard prescription card with title, prescription number and copy, patient, doctor, department, issue and expiry dates, medication summary, item count, amount, status, dispense, reorder and detail buttons
+
+- feat(exam-card): add SeeExamCard exam card with title, exam code and copy, subject, start and end time, duration, question count, score, pass score, status, enter, remind, report, retake and detail buttons

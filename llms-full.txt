@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 210 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 211 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5920,6 +5920,45 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-device-card name="卧室门锁" device-id="LK-20261225002" location="卧室" :battery="12" signal="弱" last-active="2026-12-24 08:10" status="offline" @onReconnect="onReconnect" @onDiagnose="onDiagnose" />
+```
+
+### ExamCard 考试卡片 `<see-exam-card>`
+
+考试卡片：展示考试标题、考试编号（可复制）、科目/分类、开始/结束时间与时长、题目数量、得分与及格分，支持未开始/进行中/阅卷中/已通过/未通过/缺考状态；进行中显示进入考试按钮，未开始显示查看详情与提醒按钮，已通过显示查看报告按钮，未通过显示查看报告与重新考试按钮，缺考显示查看详情与重新考试按钮，阅卷中显示查看详情按钮，常用于在线考试、职业资格认证与课程测评列表。
+文档: https://www.seeuui.cn/components/exam-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 考试标题 |
+| subject | `string` | 否 | '' | 科目 / 分类（为空时不显示） |
+| examCode | `string` | 否 | '' | 考试编号（为空时不显示） |
+| startTime | `string` | 否 | '' | 开始时间文案（与结束时间为空时不显示该行） |
+| endTime | `string` | 否 | '' | 结束时间文案（与开始时间为空时不显示该行） |
+| duration | `number \| string` | 否 | '' | 考试时长（非负有限数字或数字字符串向下取整并显示为“N 分钟”，非数字字符串原样显示，为空、负数或非有限数字不显示） |
+| questionCount | `number \| string` | 否 | '' | 题目数量（非负有限数字或数字字符串向下取整并显示为“N 题”，非数字字符串原样显示，为空、负数或非有限数字不显示） |
+| score | `number \| string` | 否 | '' | 得分（非负有限数字或数字字符串原样显示数值，非数字字符串原样显示，为空、负数或非有限数字不显示） |
+| passScore | `number \| string` | 否 | '' | 及格分（非负有限数字或数字字符串原样显示数值，非数字字符串原样显示，为空、负数或非有限数字不显示） |
+| status | `'upcoming' \| 'ongoing' \| 'grading' \| 'passed' \| 'failed' \| 'missed'` | 否 | 'upcoming' | 状态（非法值回退为 upcoming） |
+| enterText | `string` | 否 | '' | 自定义进入考试按钮文案（空则使用内置文案） |
+| remindText | `string` | 否 | '' | 自定义提醒按钮文案（空则使用内置文案） |
+| reportText | `string` | 否 | '' | 自定义查看报告按钮文案（空则使用内置文案） |
+| retakeText | `string` | 否 | '' | 自定义重新考试按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制考试编号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（进行中为进入考试，未开始为查看详情与提醒，已通过为查看报告，未通过为查看报告与重新考试，缺考为查看详情与重新考试，阅卷中为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“考试”、标题、考试编号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-exam-card title="前端开发工程师认证" subject="前端开发" exam-code="EX20261226001" start-time="2026-12-26 09:00" end-time="2026-12-26 11:00" :duration="120" :question-count="100" :pass-score="60" status="upcoming" @onRemind="onRemind" @onDetail="onDetail" />
+```
+```html
+<see-exam-card title="Java 程序设计期末考试" subject="计算机" exam-code="EX20261225003" start-time="2026-12-25 14:00" end-time="2026-12-25 16:00" :duration="120" :question-count="50" status="ongoing" @onEnter="onEnter" />
 ```
 
 ### ExpenseCard 报销卡片 `<see-expense-card>`

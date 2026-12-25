@@ -8024,6 +8024,195 @@
           ]
         },
         {
+          "name": "see-exam-card",
+          "description": "考试卡片：展示考试标题、考试编号（可复制）、科目/分类、开始/结束时间与时长、题目数量、得分与及格分，支持未开始/进行中/阅卷中/已通过/未通过/缺考状态；进行中显示进入考试按钮，未开始显示查看详情与提醒按钮，已通过显示查看报告按钮，未通过显示查看报告与重新考试按钮，缺考显示查看详情与重新考试按钮，阅卷中显示查看详情按钮，常用于在线考试、职业资格认证与课程测评列表。",
+          "doc-url": "https://www.seeuui.cn/components/exam-card/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "考试标题",
+              "default": "''"
+            },
+            {
+              "name": "subject",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "科目 / 分类（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "examCode",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "考试编号（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "startTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "开始时间文案（与结束时间为空时不显示该行）",
+              "default": "''"
+            },
+            {
+              "name": "endTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "结束时间文案（与开始时间为空时不显示该行）",
+              "default": "''"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "考试时长（非负有限数字或数字字符串向下取整并显示为“N 分钟”，非数字字符串原样显示，为空、负数或非有限数字不显示）",
+              "default": "''"
+            },
+            {
+              "name": "questionCount",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "题目数量（非负有限数字或数字字符串向下取整并显示为“N 题”，非数字字符串原样显示，为空、负数或非有限数字不显示）",
+              "default": "''"
+            },
+            {
+              "name": "score",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "得分（非负有限数字或数字字符串原样显示数值，非数字字符串原样显示，为空、负数或非有限数字不显示）",
+              "default": "''"
+            },
+            {
+              "name": "passScore",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "及格分（非负有限数字或数字字符串原样显示数值，非数字字符串原样显示，为空、负数或非有限数字不显示）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'upcoming' | 'ongoing' | 'grading' | 'passed' | 'failed' | 'missed'"
+              },
+              "description": "状态（非法值回退为 upcoming）",
+              "default": "'upcoming'"
+            },
+            {
+              "name": "enterText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义进入考试按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "remindText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义提醒按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "reportText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看报告按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "retakeText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义重新考试按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制考试编号按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（进行中为进入考试，未开始为查看详情与提醒，已通过为查看报告，未通过为查看报告与重新考试，缺考为查看详情与重新考试，阅卷中为查看详情）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“考试”、标题、考试编号与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-expense-card",
           "description": "报销卡片：展示报销标题、报销单号（可复制）、申请人、费用类别、费用日期、报销金额（货币符号与格式化金额）、明细条数与备注，支持草稿/审批中/已通过/已驳回/已打款状态；草稿时显示编辑与提交按钮，已驳回时显示查看详情与编辑按钮，其他状态显示查看详情按钮，常用于企业 OA 报销、费用申请与财务审核列表。",
           "doc-url": "https://www.seeuui.cn/components/expense-card/",

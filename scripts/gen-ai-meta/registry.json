@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T14:35:59.669Z",
-  "total": 210,
-  "withMeta": 210,
+  "generatedAt": "2026-12-25T14:58:56.492Z",
+  "total": 211,
+  "withMeta": 211,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -7274,6 +7274,170 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeExamCard",
+      "tag": "see-exam-card",
+      "title": "考试卡片",
+      "titleEn": "ExamCard",
+      "category": "业务组件",
+      "description": "考试卡片：展示考试标题、考试编号（可复制）、科目/分类、开始/结束时间与时长、题目数量、得分与及格分，支持未开始/进行中/阅卷中/已通过/未通过/缺考状态；进行中显示进入考试按钮，未开始显示查看详情与提醒按钮，已通过显示查看报告按钮，未通过显示查看报告与重新考试按钮，缺考显示查看详情与重新考试按钮，阅卷中显示查看详情按钮，常用于在线考试、职业资格认证与课程测评列表。",
+      "docUrl": "/components/exam-card/",
+      "props": [
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "考试标题",
+          "default": "''"
+        },
+        {
+          "name": "subject",
+          "required": false,
+          "type": "string",
+          "description": "科目 / 分类（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "examCode",
+          "required": false,
+          "type": "string",
+          "description": "考试编号（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "startTime",
+          "required": false,
+          "type": "string",
+          "description": "开始时间文案（与结束时间为空时不显示该行）",
+          "default": "''"
+        },
+        {
+          "name": "endTime",
+          "required": false,
+          "type": "string",
+          "description": "结束时间文案（与开始时间为空时不显示该行）",
+          "default": "''"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "type": "number | string",
+          "description": "考试时长（非负有限数字或数字字符串向下取整并显示为“N 分钟”，非数字字符串原样显示，为空、负数或非有限数字不显示）",
+          "default": "''"
+        },
+        {
+          "name": "questionCount",
+          "required": false,
+          "type": "number | string",
+          "description": "题目数量（非负有限数字或数字字符串向下取整并显示为“N 题”，非数字字符串原样显示，为空、负数或非有限数字不显示）",
+          "default": "''"
+        },
+        {
+          "name": "score",
+          "required": false,
+          "type": "number | string",
+          "description": "得分（非负有限数字或数字字符串原样显示数值，非数字字符串原样显示，为空、负数或非有限数字不显示）",
+          "default": "''"
+        },
+        {
+          "name": "passScore",
+          "required": false,
+          "type": "number | string",
+          "description": "及格分（非负有限数字或数字字符串原样显示数值，非数字字符串原样显示，为空、负数或非有限数字不显示）",
+          "default": "''"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'upcoming' | 'ongoing' | 'grading' | 'passed' | 'failed' | 'missed'",
+          "description": "状态（非法值回退为 upcoming）",
+          "default": "'upcoming'"
+        },
+        {
+          "name": "enterText",
+          "required": false,
+          "type": "string",
+          "description": "自定义进入考试按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "remindText",
+          "required": false,
+          "type": "string",
+          "description": "自定义提醒按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "reportText",
+          "required": false,
+          "type": "string",
+          "description": "自定义查看报告按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "retakeText",
+          "required": false,
+          "type": "string",
+          "description": "自定义重新考试按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "detailText",
+          "required": false,
+          "type": "string",
+          "description": "自定义查看详情按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "copyText",
+          "required": false,
+          "type": "string",
+          "description": "自定义复制按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isCopyable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示复制考试编号按钮",
+          "default": "true"
+        },
+        {
+          "name": "isShowActions",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示操作按钮（进行中为进入考试，未开始为查看详情与提醒，已通过为查看报告，未通过为查看报告与重新考试，缺考为查看详情与重新考试，阅卷中为查看详情）",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击、复制与操作按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签（为空时由“考试”、标题、考试编号与状态文案以空格拼接）",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-exam-card title=\"前端开发工程师认证\" subject=\"前端开发\" exam-code=\"EX20261226001\" start-time=\"2026-12-26 09:00\" end-time=\"2026-12-26 11:00\" :duration=\"120\" :question-count=\"100\" :pass-score=\"60\" status=\"upcoming\" @onRemind=\"onRemind\" @onDetail=\"onDetail\" />"
+        },
+        {
+          "title": "进行中",
+          "code": "<see-exam-card title=\"Java 程序设计期末考试\" subject=\"计算机\" exam-code=\"EX20261225003\" start-time=\"2026-12-25 14:00\" end-time=\"2026-12-25 16:00\" :duration=\"120\" :question-count=\"50\" status=\"ongoing\" @onEnter=\"onEnter\" />"
+        }
+      ],
+      "related": ["SeeCourseCard", "SeePrescriptionCard", "SeeClinicCard"]
     },
     {
       "name": "SeeExpenseCard",

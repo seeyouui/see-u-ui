@@ -129,6 +129,7 @@ import deviceCard from './messages/deviceCard'
 import courseCard from './messages/courseCard'
 import chargingCard from './messages/chargingCard'
 import clinicCard from './messages/clinicCard'
+import examCard from './messages/examCard'
 import prescriptionCard from './messages/prescriptionCard'
 import installment from './messages/installment'
 import inviteCard from './messages/inviteCard'
@@ -337,6 +338,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...courseCard['zh-CN'],
     ...chargingCard['zh-CN'],
     ...clinicCard['zh-CN'],
+    ...examCard['zh-CN'],
     ...prescriptionCard['zh-CN'],
     ...installment['zh-CN'],
     ...inviteCard['zh-CN'],
@@ -544,6 +546,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...courseCard.en,
     ...chargingCard.en,
     ...clinicCard.en,
+    ...examCard.en,
     ...prescriptionCard.en,
     ...installment.en,
     ...inviteCard.en,
