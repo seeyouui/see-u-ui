@@ -64,6 +64,7 @@ import redPacket from './redPacket'
 import flashSale from './flashSale'
 import groupBuy from './groupBuy'
 import bookingCard from './bookingCard'
+import queueCard from './queueCard'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -140,6 +141,7 @@ const en = {
   ...flashSale.en,
   ...groupBuy.en,
   ...bookingCard.en,
+  ...queueCard.en,
   ...textarea.en,
   ...select.en,
   ...list.en,

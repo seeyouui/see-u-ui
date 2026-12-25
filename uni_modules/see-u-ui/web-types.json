@@ -13763,6 +13763,150 @@
           "slots": []
         },
         {
+          "name": "see-queue-card",
+          "description": "排队取号卡片：展示门店、我的号码、桌型、前方等待数、预计等待分钟、当前叫号与提示，支持排队中/已叫号/已过号/已完成状态，以及取消排队与刷新按钮，常用于餐厅取号、医院叫号与政务大厅排队。",
+          "doc-url": "https://www.seeuui.cn/components/queue-card/",
+          "attributes": [
+            {
+              "name": "storeName",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "门店名称",
+              "default": "''"
+            },
+            {
+              "name": "queueNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "我的排队号码",
+              "default": "''"
+            },
+            {
+              "name": "typeText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "桌型或队列说明（如 小桌 1-2 人）",
+              "default": "''"
+            },
+            {
+              "name": "currentNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "当前叫号",
+              "default": "''"
+            },
+            {
+              "name": "ahead",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "前方等待数",
+              "default": "0"
+            },
+            {
+              "name": "waitMinutes",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "预计等待分钟数",
+              "default": "0"
+            },
+            {
+              "name": "tipText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "提示文案",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'waiting' | 'called' | 'passed' | 'done'"
+              },
+              "description": "状态",
+              "default": "'waiting'"
+            },
+            {
+              "name": "statusText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义状态文案（空则按状态使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "cancelText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "取消按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "refreshText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "刷新按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isShowCancel",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示取消按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowRefresh",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示刷新按钮",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击并隐藏操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-radio",
           "description": "单选框,通过 label 指定选项值,通常置于 see-radio-group 内实现单选,支持边框、选中色与尺寸",
           "doc-url": "https://www.seeuui.cn/components/radio/",

@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T04:58:55.457Z",
-  "total": 178,
-  "withMeta": 178,
+  "generatedAt": "2026-12-25T05:13:22.607Z",
+  "total": 179,
+  "withMeta": 179,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -12575,6 +12575,135 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeQueueCard",
+      "tag": "see-queue-card",
+      "title": "排队卡片",
+      "titleEn": "QueueCard",
+      "category": "业务组件",
+      "description": "排队取号卡片：展示门店、我的号码、桌型、前方等待数、预计等待分钟、当前叫号与提示，支持排队中/已叫号/已过号/已完成状态，以及取消排队与刷新按钮，常用于餐厅取号、医院叫号与政务大厅排队。",
+      "docUrl": "/components/queue-card/",
+      "props": [
+        {
+          "name": "storeName",
+          "required": false,
+          "type": "string",
+          "description": "门店名称",
+          "default": "''"
+        },
+        {
+          "name": "queueNo",
+          "required": false,
+          "type": "string",
+          "description": "我的排队号码",
+          "default": "''"
+        },
+        {
+          "name": "typeText",
+          "required": false,
+          "type": "string",
+          "description": "桌型或队列说明（如 小桌 1-2 人）",
+          "default": "''"
+        },
+        {
+          "name": "currentNo",
+          "required": false,
+          "type": "string",
+          "description": "当前叫号",
+          "default": "''"
+        },
+        {
+          "name": "ahead",
+          "required": false,
+          "type": "number",
+          "description": "前方等待数",
+          "default": "0"
+        },
+        {
+          "name": "waitMinutes",
+          "required": false,
+          "type": "number",
+          "description": "预计等待分钟数",
+          "default": "0"
+        },
+        {
+          "name": "tipText",
+          "required": false,
+          "type": "string",
+          "description": "提示文案",
+          "default": "''"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'waiting' | 'called' | 'passed' | 'done'",
+          "description": "状态",
+          "default": "'waiting'"
+        },
+        {
+          "name": "statusText",
+          "required": false,
+          "type": "string",
+          "description": "自定义状态文案（空则按状态使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "cancelText",
+          "required": false,
+          "type": "string",
+          "description": "取消按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "refreshText",
+          "required": false,
+          "type": "string",
+          "description": "刷新按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isShowCancel",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示取消按钮",
+          "default": "true"
+        },
+        {
+          "name": "isShowRefresh",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示刷新按钮",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击并隐藏操作按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-queue-card store-name=\"海底捞 静安店\" queue-no=\"A128\" type-text=\"小桌 1-2 人\" current-no=\"A120\" :ahead=\"8\" :wait-minutes=\"25\" @onCancel=\"onCancel\" @onRefresh=\"onRefresh\" />"
+        },
+        {
+          "title": "已叫号",
+          "code": "<see-queue-card store-name=\"市民服务中心\" queue-no=\"B036\" status=\"called\" tip-text=\"请前往 3 号窗口\" />"
+        }
+      ],
+      "related": ["SeeStoreCard", "SeePickupCode", "SeeBookingCard", "SeeTicketCard"]
     },
     {
       "name": "SeeRadio",

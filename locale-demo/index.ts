@@ -100,6 +100,7 @@ import redPacket from './messages/redPacket'
 import flashSale from './messages/flashSale'
 import groupBuy from './messages/groupBuy'
 import bookingCard from './messages/bookingCard'
+import queueCard from './messages/queueCard'
 import keyboard from './messages/keyboard'
 import layout from './messages/layout'
 import lazyload from './messages/lazyload'
@@ -276,6 +277,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...flashSale['zh-CN'],
     ...groupBuy['zh-CN'],
     ...bookingCard['zh-CN'],
+    ...queueCard['zh-CN'],
     ...keyboard['zh-CN'],
     ...layout['zh-CN'],
     ...lazyload['zh-CN'],
@@ -451,6 +453,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...flashSale.en,
     ...groupBuy.en,
     ...bookingCard.en,
+    ...queueCard.en,
     ...keyboard.en,
     ...layout.en,
     ...lazyload.en,
