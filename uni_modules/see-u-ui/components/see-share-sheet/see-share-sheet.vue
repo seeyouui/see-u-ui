@@ -20,26 +20,37 @@
 
       <view class="see-share-sheet__body">
         <view v-for="(row, rowIndex) in normalizedRows" :key="rowIndex" class="see-share-sheet__row">
-          <view
-            v-for="(option, index) in row"
-            :key="option.value ?? option.name + '-' + index"
-            class="see-share-sheet__option"
-            :class="{ 'see-share-sheet__option--disabled': option.isDisabled }"
-            role="button"
-            :aria-label="option.name"
-            :aria-disabled="option.isDisabled ? 'true' : 'false'"
-            @tap="handleSelect(option, flatIndex(rowIndex, index))"
-          >
-            <view class="see-share-sheet__icon-wrap">
-              <text class="see-share-sheet__icon">{{ option.icon || '🔗' }}</text>
+          <template v-for="cell in row" :key="cell.index">
+            <view
+              v-if="cell.option"
+              class="see-share-sheet__option"
+              :class="{ 'see-share-sheet__option--disabled': cell.option.isDisabled }"
+              role="button"
+              :aria-label="cell.option.name"
+              :aria-disabled="cell.option.isDisabled ? 'true' : 'false'"
+              :tabindex="cell.option.isDisabled ? -1 : 0"
+              @tap="handleSelect(cell.option, cell.index)"
+              @keydown="handleOptionKeydown($event, cell.option, cell.index)"
+            >
+              <view class="see-share-sheet__icon-wrap">
+                <text class="see-share-sheet__icon">{{ cell.option.icon || '🔗' }}</text>
+              </view>
+              <text class="see-share-sheet__name">{{ cell.option.name }}</text>
+              <text v-if="cell.option.description" class="see-share-sheet__option-desc">{{ cell.option.description }}</text>
             </view>
-            <text class="see-share-sheet__name">{{ option.name }}</text>
-            <text v-if="option.description" class="see-share-sheet__option-desc">{{ option.description }}</text>
-          </view>
+          </template>
         </view>
       </view>
 
-      <view v-if="isShowCancelBtn" class="see-share-sheet__cancel" role="button" :aria-label="cancelText" @tap="handleCancel">
+      <view
+        v-if="isShowCancelBtn"
+        class="see-share-sheet__cancel"
+        role="button"
+        :aria-label="cancelText"
+        tabindex="0"
+        @tap="handleCancel"
+        @keydown="handleCancelKeydown"
+      >
         <text class="see-share-sheet__cancel-text">{{ cancelText }}</text>
       </view>
     </view>
@@ -64,7 +75,7 @@
  * @event {Function} onShareFail 原生分享失败
  * @event {Function} onCancel 取消
  */
-import { computed } from 'vue'
+import { computed, onBeforeUnmount } from 'vue'
 import SeePopup from '../see-popup/see-popup.vue'
 import type { SeeShareSheetProps, SeeShareSheetEmits, ShareSheetOption } from './type'
 
@@ -88,30 +99,50 @@ const props = withDefaults(defineProps<SeeShareSheetProps>(), {
 
 const emit = defineEmits<SeeShareSheetEmits>()
 
-const isMatrix = (opts: ShareSheetOption[] | ShareSheetOption[][]): opts is ShareSheetOption[][] => Array.isArray(opts[0])
-
-const chunk = (list: ShareSheetOption[], size: number) => {
-  const rows: ShareSheetOption[][] = []
-  const n = Math.max(1, size)
-  for (let i = 0; i < list.length; i += n) rows.push(list.slice(i, i + n))
-  return rows
-}
-
-const normalizedRows = computed(() => {
-  const opts = props.options || []
-  if (!opts.length) return [] as ShareSheetOption[][]
-  if (isMatrix(opts)) return opts
-  return chunk(opts, props.columnNum)
+let isUnmounted = false
+onBeforeUnmount(() => {
+  isUnmounted = true
 })
 
-const flatIndex = (rowIndex: number, index: number) => {
-  if (isMatrix(props.options || [])) {
-    let n = 0
-    for (let r = 0; r < rowIndex; r++) n += (props.options as ShareSheetOption[][])[r].length
-    return n + index
-  }
-  return rowIndex * props.columnNum + index
+interface ShareSheetCell {
+  option: ShareSheetOption | null
+  index: number
 }
+
+const isOptionObject = (v: unknown): v is ShareSheetOption => !!v && typeof v === 'object' && !Array.isArray(v)
+
+// columnNum 为 NaN、无穷大、小于 1 或非数字时回退为默认 4；小数向下取整
+const safeColumnNum = computed(() => {
+  const n = Number(props.columnNum)
+  if (!Number.isFinite(n) || n < 1) return 4
+  return Math.floor(n)
+})
+
+// options 非数组时按空列表处理；null / 非对象的选项保留原索引但隐藏，
+// 多行模式下 null / 非数组的行被忽略，保证 onSelect 的 index 与传入数据一致
+const normalizedRows = computed<ShareSheetCell[][]>(() => {
+  const raw = props.options as unknown
+  if (!Array.isArray(raw) || !raw.length) return []
+  if (raw.some((item) => Array.isArray(item))) {
+    const rows: ShareSheetCell[][] = []
+    let flat = 0
+    for (const row of raw) {
+      if (!Array.isArray(row)) continue
+      const cells: ShareSheetCell[] = []
+      for (const item of row) {
+        cells.push({ option: isOptionObject(item) ? item : null, index: flat })
+        flat += 1
+      }
+      rows.push(cells)
+    }
+    return rows
+  }
+  const cells: ShareSheetCell[] = raw.map((item, index) => ({ option: isOptionObject(item) ? item : null, index }))
+  const rows: ShareSheetCell[][] = []
+  const n = safeColumnNum.value
+  for (let i = 0; i < cells.length; i += n) rows.push(cells.slice(i, i + n))
+  return rows
+})
 
 const resolveSharePayload = (option: ShareSheetOption) => {
   const base = props.share || {}
@@ -173,24 +204,50 @@ const tryNativeShare = async (option: ShareSheetOption): Promise<boolean> => {
   return false
 }
 
-const handleSelect = async (option: ShareSheetOption, index: number) => {
-  if (option.isDisabled) return
+const handleSelect = async (option: ShareSheetOption | null, index: number) => {
+  if (isUnmounted || !option || option.isDisabled) return
   if (option.isNativeShare) {
     try {
       const ok = await tryNativeShare(option)
+      if (isUnmounted) return
       if (ok) emit('onShareSuccess', option, index)
       else emit('onShareFail', option, index)
     } catch (error) {
+      if (isUnmounted) return
       emit('onShareFail', option, index, error)
     }
   }
+  if (isUnmounted) return
   emit('onSelect', option, index)
   emit('update:show', false)
 }
 
 const handleCancel = () => {
+  if (isUnmounted) return
   emit('onCancel')
   emit('update:show', false)
+}
+
+// ==================== 键盘操作（H5） ====================
+
+const isActivationKey = (e: KeyboardEvent) => e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'
+
+const handleOptionKeydown = (e: KeyboardEvent, option: ShareSheetOption | null, index: number) => {
+  // #ifdef H5
+  if (!isActivationKey(e)) return
+  e.preventDefault?.()
+  if (e.repeat) return
+  handleSelect(option, index)
+  // #endif
+}
+
+const handleCancelKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (!isActivationKey(e)) return
+  e.preventDefault?.()
+  if (e.repeat) return
+  handleCancel()
+  // #endif
 }
 
 const handleClose = () => {
