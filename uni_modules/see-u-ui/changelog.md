@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(points-card): add SeePointsCard points card with balance, level, expiring points, upgrade progress, status, detail and redeem buttons
+
 - fix(waterfall): skip observer creation scheduled before unmount or superseded by a newer setup, ignore callbacks from replaced observers, tolerate observer creation failure, and normalize invalid column counts and non-array lists
 - feat(receipt-card): add SeeReceiptCard receipt card with merchant, receipt no, time, items, amount, status and action button
 

@@ -13127,6 +13127,132 @@
           "slots": []
         },
         {
+          "name": "see-points-card",
+          "description": "积分卡片：展示可用积分、会员等级、即将过期积分与到期提示，支持升级进度、正常/已冻结/已过期状态，以及积分明细与兑换按钮，常用于会员中心、积分商城与积分账户页。",
+          "doc-url": "https://www.seeuui.cn/components/points-card/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "标题（空则使用内置“我的积分”）",
+              "default": "''"
+            },
+            {
+              "name": "points",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "可用积分（向下取整且不小于 0，非有限数字按 0 处理）",
+              "default": "0"
+            },
+            {
+              "name": "levelText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "会员等级文案",
+              "default": "''"
+            },
+            {
+              "name": "expiringPoints",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "即将过期积分（向下取整且不小于 0，非有限数字按 0 处理；为 0 时不显示）",
+              "default": "0"
+            },
+            {
+              "name": "expireText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "到期提示文案",
+              "default": "''"
+            },
+            {
+              "name": "nextLevelPoints",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "下一等级所需积分（大于 0 时显示升级进度）",
+              "default": "0"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'active' | 'frozen' | 'expired'"
+              },
+              "description": "状态",
+              "default": "'active'"
+            },
+            {
+              "name": "redeemText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义兑换按钮文案",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义明细按钮文案",
+              "default": "''"
+            },
+            {
+              "name": "isShowRedeem",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示兑换按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowDetail",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示明细按钮",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击与按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-popconfirm",
           "description": "点击触发器后弹出附带确认/取消的气泡，适合删除、提交等高危轻量确认；基于 Popover，支持位置、警示图标与 beforeClose。",
           "doc-url": "https://www.seeuui.cn/components/popconfirm/",

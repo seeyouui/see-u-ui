@@ -62,6 +62,7 @@ export { SeeQueueCard } from './components/see-queue-card/index'
 export { SeeTaskCard } from './components/see-task-card/index'
 export { SeeParkingCard } from './components/see-parking-card/index'
 export { SeeReceiptCard } from './components/see-receipt-card/index'
+export { SeePointsCard } from './components/see-points-card/index'
 export { SeeInstallment } from './components/see-installment/index'
 export { SeeInviteCard } from './components/see-invite-card/index'
 export { SeeQrcode } from './components/see-qrcode/index'
@@ -449,6 +450,7 @@ export type {
   ReceiptCardStatus,
   ReceiptCardItem
 } from './components/see-receipt-card/type'
+export type { SeePointsCardProps, SeePointsCardEmits, SeePointsCardExpose, PointsCardStatus } from './components/see-points-card/type'
 export type {
   SeeInstallmentProps,
   SeeInstallmentEmits,

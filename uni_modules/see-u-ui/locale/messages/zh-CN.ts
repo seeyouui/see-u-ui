@@ -68,6 +68,7 @@ import queueCard from './queueCard'
 import taskCard from './taskCard'
 import parkingCard from './parkingCard'
 import receiptCard from './receiptCard'
+import pointsCard from './pointsCard'
 import installment from './installment'
 import inviteCard from './inviteCard'
 import textarea from './textarea'
@@ -150,6 +151,7 @@ const zhCN = {
   ...taskCard['zh-CN'],
   ...parkingCard['zh-CN'],
   ...receiptCard['zh-CN'],
+  ...pointsCard['zh-CN'],
   ...installment['zh-CN'],
   ...inviteCard['zh-CN'],
   ...textarea['zh-CN'],
