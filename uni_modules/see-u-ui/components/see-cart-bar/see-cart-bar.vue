@@ -11,7 +11,10 @@
       role="checkbox"
       :aria-checked="isCheckedAll ? 'true' : 'false'"
       :aria-label="t('cartBar.selectAll')"
+      :aria-disabled="isDisabled ? 'true' : 'false'"
+      :tabindex="isDisabled ? -1 : 0"
       @tap.stop="toggleAll"
+      @keydown="onKeyActivate($event, toggleAll)"
     >
       <view class="see-cart-bar__box" :class="{ 'see-cart-bar__box--on': isCheckedAll }" aria-hidden="true">
         <text v-if="isCheckedAll" class="see-cart-bar__tick">&#10003;</text>
@@ -24,10 +27,10 @@
     <view v-if="!isEdit" class="see-cart-bar__total">
       <view class="see-cart-bar__total-row">
         <text class="see-cart-bar__total-label">{{ t('cartBar.total') }}</text>
-        <text class="see-cart-bar__currency">{{ currency }}</text>
+        <text class="see-cart-bar__currency">{{ displayCurrency }}</text>
         <text class="see-cart-bar__price">{{ totalText }}</text>
       </view>
-      <text class="see-cart-bar__count">{{ t('cartBar.checked', { count: checkedCount }) }}</text>
+      <text class="see-cart-bar__count">{{ t('cartBar.checked', { count: normalizedCount }) }}</text>
     </view>
 
     <view
@@ -37,7 +40,9 @@
       role="button"
       :aria-disabled="checkoutDisabled ? 'true' : 'false'"
       :aria-label="checkoutLabel"
+      :tabindex="checkoutDisabled ? -1 : 0"
       @tap.stop="handleCheckout"
+      @keydown="onKeyActivate($event, handleCheckout)"
     >
       <text class="see-cart-bar__btn-text">{{ checkoutLabel }}</text>
     </view>
@@ -48,7 +53,9 @@
       role="button"
       :aria-disabled="deleteDisabled ? 'true' : 'false'"
       :aria-label="deleteLabel"
+      :tabindex="deleteDisabled ? -1 : 0"
       @tap.stop="handleDelete"
+      @keydown="onKeyActivate($event, handleDelete)"
     >
       <text class="see-cart-bar__btn-text see-cart-bar__btn-text--delete">{{ deleteLabel }}</text>
     </view>
@@ -86,25 +93,43 @@ const emit = defineEmits<SeeCartBarEmits>()
 const { t } = useI18n()
 
 const totalText = computed(() => {
-  const n = typeof props.totalPrice === 'number' ? props.totalPrice : parseFloat(props.totalPrice || '0')
-  return (Number.isFinite(n) ? n : 0).toFixed(2)
+  const raw = props.totalPrice as unknown
+  const n = typeof raw === 'number' ? raw : parseFloat(typeof raw === 'string' ? raw || '0' : '0')
+  // 非有限数或负数按 0 处理
+  return (Number.isFinite(n) && n > 0 ? n : 0).toFixed(2)
+})
+
+/** 已选件数：非有限数或负数按 0 处理，小数向下取整，数字字符串转为数字 */
+const normalizedCount = computed(() => {
+  const raw = props.checkedCount as unknown
+  const n = typeof raw === 'number' ? raw : typeof raw === 'string' && raw.trim() !== '' ? Number(raw) : 0
+  if (!Number.isFinite(n) || n < 0) return 0
+  return Math.floor(n)
+})
+
+/** 货币符号展示值：null / undefined 视为空串 */
+const displayCurrency = computed(() => {
+  const c = props.currency as unknown
+  if (c === null || c === undefined) return ''
+  return typeof c === 'string' ? c : String(c)
 })
 
 const checkoutLabel = computed(() => {
   const base = props.checkoutText || t('cartBar.checkout')
-  return props.checkedCount > 0 ? base + '(' + props.checkedCount + ')' : base
+  return normalizedCount.value > 0 ? base + '(' + normalizedCount.value + ')' : base
 })
 
 const deleteLabel = computed(() => props.deleteText || t('cartBar.delete'))
 
-const checkoutDisabled = computed(() => props.isDisabled || props.checkedCount <= 0)
-const deleteDisabled = computed(() => props.isDisabled || props.checkedCount <= 0)
+const checkoutDisabled = computed(() => props.isDisabled || normalizedCount.value <= 0)
+const deleteDisabled = computed(() => props.isDisabled || normalizedCount.value <= 0)
 
 const rootStyle = computed(() => (props.isFixed ? { zIndex: props.zIndex } : {}))
 
 const resolvedAria = computed(() => props.ariaLabel || t('cartBar.label'))
 
 const toggleAll = () => {
+  if (props.isDisabled) return
   const next = !props.isCheckedAll
   emit('update:isCheckedAll', next)
   emit('onCheckAll', next)
@@ -118,6 +143,17 @@ const handleCheckout = () => {
 const handleDelete = () => {
   if (deleteDisabled.value) return
   emit('onDelete')
+}
+
+/** 键盘激活（H5）：Enter / Space，阻止 Space 滚动页面，忽略长按重复 */
+const onKeyActivate = (e: KeyboardEvent, handler: () => void) => {
+  // #ifdef H5
+  if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return
+  e.preventDefault?.()
+  e.stopPropagation?.()
+  if (e.repeat) return
+  handler()
+  // #endif
 }
 
 defineExpose<SeeCartBarExpose>({
