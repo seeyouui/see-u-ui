@@ -1,5 +1,7 @@
 ## 未发布
 
+- fix(auto-complete): cancel pending blur close on expose open and ignore async results after unmount
+
 - fix(no-network): ignore network callbacks after unmount and clean up in onBeforeUnmount
 - feat(delivery): add SeeDelivery delivery method selector with fee and disabled options
 
