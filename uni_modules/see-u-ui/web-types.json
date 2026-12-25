@@ -4285,6 +4285,24 @@
               "default": "'var(--see-primary)'"
             },
             {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用（父级 Form 禁用时同样生效）",
+              "default": "false"
+            },
+            {
+              "name": "isReadonly",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否只读（父级 Form 只读时同样生效）",
+              "default": "false"
+            },
+            {
               "name": "ariaLabel",
               "value": {
                 "kind": "expression",
