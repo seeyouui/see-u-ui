@@ -345,6 +345,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seePointsCard/index",
+      "style": {
+        "navigationBarTitleText": "PointsCard 积分卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",

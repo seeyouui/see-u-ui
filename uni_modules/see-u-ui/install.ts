@@ -51,6 +51,7 @@ import { SeeQueueCard } from './components/see-queue-card/index'
 import { SeeTaskCard } from './components/see-task-card/index'
 import { SeeParkingCard } from './components/see-parking-card/index'
 import { SeeReceiptCard } from './components/see-receipt-card/index'
+import { SeePointsCard } from './components/see-points-card/index'
 import { SeeInstallment } from './components/see-installment/index'
 import { SeeInviteCard } from './components/see-invite-card/index'
 import { SeeQrcode } from './components/see-qrcode/index'
@@ -235,6 +236,7 @@ const components: Component[] = [
   SeeTaskCard,
   SeeParkingCard,
   SeeReceiptCard,
+  SeePointsCard,
   SeeInstallment,
   SeeInviteCard,
   SeeQrcode,
