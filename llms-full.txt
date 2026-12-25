@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 206 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 207 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5737,6 +5737,45 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 
 ```html
 <see-coupon-list v-model="chosenId" :coupons="coupons" :disabled-coupons="disabledCoupons" @on-change="onChange" />
+```
+
+### CourseCard 课程卡片 `<see-course-card>`
+
+课程卡片：展示课程标题、课程编号（可复制）、讲师、分类/标签、课程安排/下次上课时间、已完成/总课时与学习进度百分比条，支持未开始/学习中/已完成/已过期状态；未开始显示开始学习按钮，学习中显示继续学习按钮，已完成显示复习与查看证书按钮，已过期显示查看详情与续费按钮，常用于在线教育、企业培训与学习中心的我的课程列表。
+文档: https://www.seeuui.cn/components/course-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 课程标题 |
+| courseCode | `string` | 否 | '' | 课程编号（为空时不显示） |
+| instructor | `string` | 否 | '' | 讲师（为空时不显示） |
+| category | `string` | 否 | '' | 分类 / 标签（为空时不显示） |
+| schedule | `string` | 否 | '' | 课程安排 / 下次上课时间文案（为空时不显示） |
+| completedLessons | `number \| string` | 否 | 0 | 已完成课时数（非负有限数字；非法或为空时按 0 显示） |
+| totalLessons | `number \| string` | 否 | '' | 总课时数（正有限数字；非法、为空或不大于 0 时不显示课时与进度） |
+| status | `'notStarted' \| 'learning' \| 'completed' \| 'expired'` | 否 | 'notStarted' | 状态（非法值回退为 notStarted） |
+| startText | `string` | 否 | '' | 自定义开始学习按钮文案（空则使用内置文案） |
+| continueText | `string` | 否 | '' | 自定义继续学习按钮文案（空则使用内置文案） |
+| reviewText | `string` | 否 | '' | 自定义复习按钮文案（空则使用内置文案） |
+| certificateText | `string` | 否 | '' | 自定义查看证书按钮文案（空则使用内置文案） |
+| renewText | `string` | 否 | '' | 自定义续费按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制课程编号按钮 |
+| isShowProgress | `boolean` | 否 | true | 是否显示学习进度（已完成/总课时与进度百分比条） |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（未开始为开始学习，学习中为继续学习，已完成为复习与查看证书，已过期为查看详情与续费） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“课程”、课程标题、课程编号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-course-card title="Vue 3 从入门到实战" course-code="CRS-2026-001" instructor="张老师" category="前端开发" schedule="下次上课 12-28 19:30" :completed-lessons="6" :total-lessons="24" status="learning" @onContinue="onContinue" />
+```
+```html
+<see-course-card title="TypeScript 进阶" course-code="CRS-2026-002" instructor="李老师" category="前端开发" :completed-lessons="18" :total-lessons="18" status="completed" @onReview="onReview" @onCertificate="onCertificate" />
 ```
 
 ### Delivery 配送方式 `<see-delivery>`

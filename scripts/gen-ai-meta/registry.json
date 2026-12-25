@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T13:13:28.980Z",
-  "total": 206,
-  "withMeta": 206,
+  "generatedAt": "2026-12-25T13:30:39.887Z",
+  "total": 207,
+  "withMeta": 207,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -5582,6 +5582,170 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeCourseCard",
+      "tag": "see-course-card",
+      "title": "课程卡片",
+      "titleEn": "CourseCard",
+      "category": "业务组件",
+      "description": "课程卡片：展示课程标题、课程编号（可复制）、讲师、分类/标签、课程安排/下次上课时间、已完成/总课时与学习进度百分比条，支持未开始/学习中/已完成/已过期状态；未开始显示开始学习按钮，学习中显示继续学习按钮，已完成显示复习与查看证书按钮，已过期显示查看详情与续费按钮，常用于在线教育、企业培训与学习中心的我的课程列表。",
+      "docUrl": "/components/course-card/",
+      "props": [
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "课程标题",
+          "default": "''"
+        },
+        {
+          "name": "courseCode",
+          "required": false,
+          "type": "string",
+          "description": "课程编号（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "instructor",
+          "required": false,
+          "type": "string",
+          "description": "讲师（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "category",
+          "required": false,
+          "type": "string",
+          "description": "分类 / 标签（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "schedule",
+          "required": false,
+          "type": "string",
+          "description": "课程安排 / 下次上课时间文案（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "completedLessons",
+          "required": false,
+          "type": "number | string",
+          "description": "已完成课时数（非负有限数字；非法或为空时按 0 显示）",
+          "default": "0"
+        },
+        {
+          "name": "totalLessons",
+          "required": false,
+          "type": "number | string",
+          "description": "总课时数（正有限数字；非法、为空或不大于 0 时不显示课时与进度）",
+          "default": "''"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'notStarted' | 'learning' | 'completed' | 'expired'",
+          "description": "状态（非法值回退为 notStarted）",
+          "default": "'notStarted'"
+        },
+        {
+          "name": "startText",
+          "required": false,
+          "type": "string",
+          "description": "自定义开始学习按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "continueText",
+          "required": false,
+          "type": "string",
+          "description": "自定义继续学习按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "reviewText",
+          "required": false,
+          "type": "string",
+          "description": "自定义复习按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "certificateText",
+          "required": false,
+          "type": "string",
+          "description": "自定义查看证书按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "renewText",
+          "required": false,
+          "type": "string",
+          "description": "自定义续费按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "detailText",
+          "required": false,
+          "type": "string",
+          "description": "自定义查看详情按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "copyText",
+          "required": false,
+          "type": "string",
+          "description": "自定义复制按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isCopyable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示复制课程编号按钮",
+          "default": "true"
+        },
+        {
+          "name": "isShowProgress",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示学习进度（已完成/总课时与进度百分比条）",
+          "default": "true"
+        },
+        {
+          "name": "isShowActions",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示操作按钮（未开始为开始学习，学习中为继续学习，已完成为复习与查看证书，已过期为查看详情与续费）",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击、复制与操作按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签（为空时由“课程”、课程标题、课程编号与状态文案以空格拼接）",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-course-card title=\"Vue 3 从入门到实战\" course-code=\"CRS-2026-001\" instructor=\"张老师\" category=\"前端开发\" schedule=\"下次上课 12-28 19:30\" :completed-lessons=\"6\" :total-lessons=\"24\" status=\"learning\" @onContinue=\"onContinue\" />"
+        },
+        {
+          "title": "已完成课程",
+          "code": "<see-course-card title=\"TypeScript 进阶\" course-code=\"CRS-2026-002\" instructor=\"李老师\" category=\"前端开发\" :completed-lessons=\"18\" :total-lessons=\"18\" status=\"completed\" @onReview=\"onReview\" @onCertificate=\"onCertificate\" />"
+        }
+      ],
+      "related": ["SeeTrainCard", "SeeCertificate", "SeeCheckIn"]
     },
     {
       "name": "SeeCurtain",

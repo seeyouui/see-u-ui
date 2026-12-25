@@ -205,3 +205,5 @@
 - feat(overtime-card): add SeeOvertimeCard overtime card with title, overtime number and copy, applicant, start/end time and hours, compensation type, reason, status, withdraw, approve and reject buttons and detail button
 
 - feat(device-card): add SeeDeviceCard device card with name, device ID and copy, location, model and firmware, battery and signal levels, last active time, status, toggle, control, reconnect and diagnose buttons and detail button
+
+- feat(course-card): add SeeCourseCard course card with title, course code and copy, instructor, category, schedule, completed and total lessons, progress bar, status, start, continue, review, certificate, renew and detail buttons

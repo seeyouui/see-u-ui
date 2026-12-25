@@ -505,6 +505,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeCourseCard/index",
+      "style": {
+        "navigationBarTitleText": "CourseCard 课程卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",
