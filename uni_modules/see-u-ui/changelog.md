@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(radio): make radios focusable with a roving tabindex inside a group, select and move between radios with Enter, Space and arrow keys on H5 while skipping disabled items, propagate readonly from a parent form, expose aria-readonly, and stop re-emitting the group value when the selected radio is chosen again from the keyboard
 - feat(train-card): add SeeTrainCard train ticket card with train no, type, date, times, stations, duration, day offset, gate, carriage, seat, class, passenger, price, status and action button
 
 - fix(checkbox): make checkboxes focusable and toggle them with Enter or Space on H5, expose aria-readonly, tolerate a non-array group value, let checkAll and uncheckAll respect max and min, count only registered items for all-checked and indeterminate state, and re-register a child whose label changes
