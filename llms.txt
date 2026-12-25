@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 174
+版本: 1.3.3 | 组件数: 175
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -189,6 +189,7 @@
 - `<see-pickup-code>` PickupCode 取货码：到店自提取货码卡片：分组展示取货码并支持复制，显示状态（待取货/已取货/已失效）、自提点名称、地址、有效期与提示文案。 [文档](https://www.seeuui.cn/components/pickup-code/)
 - `<see-price>` Price 价格：电商价格展示：货币符号、千分位、小数位、划线原价，支持尺寸与拆分样式，适合商品卡、提交栏与订单金额。 [文档](https://www.seeuui.cn/components/price/)
 - `<see-product-card>` ProductCard 商品卡片：商品信息卡片：缩略图、标题、描述、标签、价格/原价与数量，适合订单与商品列表。 [文档](https://www.seeuui.cn/components/product-card/)
+- `<see-red-packet>` RedPacket 红包：红包卡片：展示发送者、祝福语与领取金额，支持未拆/已领取/已过期/已抢完状态、开红包按钮及 red/gold 两种主题，常用于营销活动、节日红包与群红包。 [文档](https://www.seeuui.cn/components/red-packet/)
 - `<see-refund>` Refund 退款进度：退款/售后进度卡片：退款状态与说明、退款金额、退款原因、退款单号（可复制）以及退款进度节点。 [文档](https://www.seeuui.cn/components/refund/)
 - `<see-review>` Review 商品评价：商品评价卡片：头像、昵称（支持匿名）、星级、时间、已购规格、评价内容、图片列表、商家回复与点赞。 [文档](https://www.seeuui.cn/components/review/)
 - `<see-scratch-card>` ScratchCard 刮刮卡：基于 Canvas 的刮刮卡组件，覆盖层可用纯色/图片/文字，可配笔刷大小与揭晓阈值，达到阈值自动揭晓奖品插槽内容 [文档](https://www.seeuui.cn/components/scratch-card/)

@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 174 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 175 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5908,6 +5908,36 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 
 ```html
 <see-product-card title="SeeYouUI 周边 T 恤" desc="纯棉 / 多色可选" thumb="https://www.seeuui.cn/logo.png" :price="89" :origin-price="129" :num="1" :tags="['包邮', '热销']" />
+```
+
+### RedPacket 红包 `<see-red-packet>`
+
+红包卡片：展示发送者、祝福语与领取金额，支持未拆/已领取/已过期/已抢完状态、开红包按钮及 red/gold 两种主题，常用于营销活动、节日红包与群红包。
+文档: https://www.seeuui.cn/components/red-packet/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| sender | `string` | 否 | '' | 发送者名称 |
+| blessing | `string` | 否 | '' | 祝福语（空则使用内置文案） |
+| amount | `number` | 否 | 0 | 红包金额（已领取时显示） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| decimals | `number` | 否 | 2 | 小数位数 |
+| status | `'unopened' \| 'opened' \| 'expired' \| 'empty'` | 否 | 'unopened' | 状态 |
+| openText | `string` | 否 | '' | 开红包按钮文案（空则使用内置文案） |
+| expireText | `string` | 否 | '' | 过期时间提示 |
+| theme | `'red' \| 'gold'` | 否 | 'red' | 主题 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击与开红包 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-red-packet sender="SeeYouUI" blessing="恭喜发财，大吉大利" expire-text="2026-12-31 前有效" @onOpen="onOpen" />
+```
+```html
+<see-red-packet status="opened" :amount="8.88" theme="gold" />
 ```
 
 ### Refund 退款进度 `<see-refund>`

@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(red-packet): add SeeRedPacket red packet card with open button, claimed amount and status
+
 - feat(ticket-card): add SeeTicketCard ticket card with status, grouped code, copy and use button
 
 - fix(sticky): cancel pending scroll frame on unmount, ignore stale measure callbacks, re-measure the latest scroll during a pending measure, and re-measure when offsetTop or container changes

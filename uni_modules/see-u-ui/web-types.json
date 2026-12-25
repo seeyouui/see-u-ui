@@ -13606,6 +13606,114 @@
           "slots": []
         },
         {
+          "name": "see-red-packet",
+          "description": "红包卡片：展示发送者、祝福语与领取金额，支持未拆/已领取/已过期/已抢完状态、开红包按钮及 red/gold 两种主题，常用于营销活动、节日红包与群红包。",
+          "doc-url": "https://www.seeuui.cn/components/red-packet/",
+          "attributes": [
+            {
+              "name": "sender",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "发送者名称",
+              "default": "''"
+            },
+            {
+              "name": "blessing",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "祝福语（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "amount",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "红包金额（已领取时显示）",
+              "default": "0"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "小数位数",
+              "default": "2"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'unopened' | 'opened' | 'expired' | 'empty'"
+              },
+              "description": "状态",
+              "default": "'unopened'"
+            },
+            {
+              "name": "openText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "开红包按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "expireText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "过期时间提示",
+              "default": "''"
+            },
+            {
+              "name": "theme",
+              "value": {
+                "kind": "expression",
+                "type": "'red' | 'gold'"
+              },
+              "description": "主题",
+              "default": "'red'"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击与开红包",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-refund",
           "description": "退款/售后进度卡片：退款状态与说明、退款金额、退款原因、退款单号（可复制）以及退款进度节点。",
           "doc-url": "https://www.seeuui.cn/components/refund/",
