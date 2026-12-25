@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 169 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 170 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5991,6 +5991,38 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 
 ```html
 <see-sku v-model:show="show" :goods="goods" :sku-tree="skuTree" :sku-list="skuList" @on-buy="onBuy" />
+```
+
+### StoreCard 门店卡片 `<see-store-card>`
+
+门店卡片：展示门店图片、名称、营业状态、地址、距离、营业时间与标签，支持一键拨打电话与导航按钮，常用于门店列表、自提点选择与附近门店。
+文档: https://www.seeuui.cn/components/store-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| name | `string` | 否 | '' | 门店名称 |
+| image | `string` | 否 | '' | 门店图片地址（为空时显示占位图标） |
+| address | `string` | 否 | '' | 门店地址 |
+| distance | `string` | 否 | '' | 距离文案（如 1.2km） |
+| hours | `string` | 否 | '' | 营业时间 |
+| phone | `string` | 否 | '' | 联系电话（为空时不显示电话按钮） |
+| status | `'open' \| 'closed' \| 'rest'` | 否 | 'open' | 营业状态 |
+| statusText | `string` | 否 | '' | 自定义状态文案（空则按 status 使用内置文案） |
+| tags | `string[]` | 否 | [] | 标签列表 |
+| isCallable | `boolean` | 否 | true | 是否显示电话按钮 |
+| isNavigable | `boolean` | 否 | true | 是否显示导航按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-store-card name="See 门店（人民广场店）" address="上海市黄浦区人民大道 1 号" distance="1.2km" hours="10:00-22:00" phone="021-12345678" @onNavigate="onNavigate" />
+```
+```html
+<see-store-card name="See 门店（静安店）" status="rest" address="上海市静安区南京西路 1 号" :tags="['可自提']" />
 ```
 
 ### SubmitBar 提交订单栏 `<see-submit-bar>`

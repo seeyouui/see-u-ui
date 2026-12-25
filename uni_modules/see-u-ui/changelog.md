@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(store-card): add SeeStoreCard store card with status, distance, call and navigate
+
 - fix(drag): cancel drag rAF on unmount/disable, reset moved flag after trailing tap, and add keyboard activation
 
 - fix(floating-bubble): cancel drag rAF on unmount/disable, reset moved flag after trailing tap, and add keyboard activation
