@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 165
+版本: 1.3.3 | 组件数: 166
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -181,6 +181,7 @@
 - `<see-logistics>` Logistics 物流信息：订单物流状态卡片：展示物流状态、最新轨迹与时间、承运商与运单号，支持复制运单号与点击查看详情。 [文档](https://www.seeuui.cn/components/logistics/)
 - `<see-order-card>` OrderCard 订单卡片：订单列表卡片：店铺名、订单状态、订单号、商品行（图片/标题/规格/单价/数量）、件数与合计金额，底部操作区默认按状态给出按钮并支持插槽自定义。 [文档](https://www.seeuui.cn/components/order-card/)
 - `<see-pay-button>` PayButton 支付栏：底部支付栏：展示应付金额与支付按钮，支持加载/禁用、固定底栏与安全区，适用于结算与收银台。 [文档](https://www.seeuui.cn/components/pay-button/)
+- `<see-pay-method>` PayMethod 支付方式：支付方式选择：以单选列表展示各支付方式的图标、名称、说明与标签，支持禁用单项或整体禁用，常用于收银台与订单确认页。 [文档](https://www.seeuui.cn/components/pay-method/)
 - `<see-price>` Price 价格：电商价格展示：货币符号、千分位、小数位、划线原价，支持尺寸与拆分样式，适合商品卡、提交栏与订单金额。 [文档](https://www.seeuui.cn/components/price/)
 - `<see-product-card>` ProductCard 商品卡片：商品信息卡片：缩略图、标题、描述、标签、价格/原价与数量，适合订单与商品列表。 [文档](https://www.seeuui.cn/components/product-card/)
 - `<see-refund>` Refund 退款进度：退款/售后进度卡片：退款状态与说明、退款金额、退款原因、退款单号（可复制）以及退款进度节点。 [文档](https://www.seeuui.cn/components/refund/)

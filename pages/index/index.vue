@@ -86,6 +86,7 @@ const list = [
       { en: 'Refund', zh: '退款进度', url: '/pages/seeRefund/index' },
       { en: 'CartBar', zh: '购物车栏', url: '/pages/seeCartBar/index' },
       { en: 'Delivery', zh: '配送方式', url: '/pages/seeDelivery/index' },
+      { en: 'PayMethod', zh: '支付方式', url: '/pages/seePayMethod/index' },
       { en: 'Textarea', zh: '文本域', url: '/pages/seeTextarea/index' },
       { en: 'Checkbox', zh: '复选框', url: '/pages/seeCheckbox/index' },
       { en: 'Radio', zh: '单选框', url: '/pages/seeRadio/index' },
