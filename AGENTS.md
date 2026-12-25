@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（192 个）
+## 组件清单（193 个）
 
 ### 基础组件
 
@@ -190,6 +190,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-address-card>` — 收货地址卡片：展示收货人、手机号、详细地址、默认标签与自定义标签，支持右侧箭头、编辑按钮与未选择地址的空状态，常用于订单确认页。 例：`<see-address-card name="张三" phone="138****0000" address="上海市黄浦区人民大道 1 号" is-default @onClick="onSelect" />`
 - `<see-address-edit>` — 地址编辑表单,编辑收货人/电话/地区/详细地址/邮编与默认地址,支持保存删除与地区行点击回调,对齐 AddressList 数据结构 例：`<see-address-edit v-model="address" is-show-delete @on-save="onSave" @on-delete="onDelete" @on-click-area="openArea" />`
 - `<see-address-list>` — 收货地址列表。支持选中、默认标签、不可配送分组、编辑与底部新增按钮，适用于订单确认与地址管理页。 例：`<see-address-list v-model="chosenId" :list="list" @on-add="onAdd" @on-edit="onEdit" @on-select="onSelect" />`
+- `<see-approval-card>` — 审批卡片：展示审批标题、审批单号（可复制）、申请人、申请时间、金额与申请事由，支持待审批/已通过/已驳回/已撤回状态；待审批时显示驳回与同意按钮，其他状态显示查看详情按钮，常用于 OA 审批、费用报销与 SaaS 工作流。 例：`<see-approval-card title="差旅费报销" approval-no="SP202612250001" applicant="张三" apply-time="2026-12-25 10:00" :amount="1280.5" reason="上海出差交通与住宿费用" status="pending" @onApprove="onApprove" @onReject="onReject" />`
 - `<see-area>` — 底部弹出的省市区选择器。支持 Vant 风格 areaList 或树形 options，可选 2/3 列，确认后返回码路径与文案。 例：`<see-area v-model:show="show" v-model="codes" :options="options" @on-confirm="onConfirm" />`
 - `<see-bank-card>` — 银行卡展示卡片：银行名、卡类型、掩码/完整卡号与持卡人，适用于支付方式选择与账户列表。 例：`<see-bank-card bank-name="SeeYou Bank" card-number="6222021234567890" card-type="debit" />`
 - `<see-bill-card>` — 账单卡片：展示账单标题、账单号（可复制）、账期、应缴金额、缴费截止日期与逾期天数，支持待缴费/已缴费/已逾期/已退款状态与操作按钮，常用于水电燃气账单、信用卡账单与缴费记录列表。 例：`<see-bill-card title="12 月电费账单" bill-no="BILL202612250001" period="2026-12-01 至 2026-12-31" :amount="236.5" due-date="2027-01-10" @onAction="onAction" @onCopy="onCopy" />`

@@ -158,3 +158,5 @@
 - feat(contract-card): add SeeContractCard contract card with name, contract no and copy, party, term, amount, sign progress, status and action button
 
 - feat(insurance-card): add SeeInsuranceCard insurance policy card with policy name, policy no and copy, insured, coverage period, coverage, premium, days left, status and action button
+
+- feat(approval-card): add SeeApprovalCard approval card with title, approval no and copy, applicant, apply time, amount, reason, status, approve and reject buttons and detail button

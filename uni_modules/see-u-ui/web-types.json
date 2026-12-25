@@ -1086,6 +1086,168 @@
           "slots": []
         },
         {
+          "name": "see-approval-card",
+          "description": "审批卡片：展示审批标题、审批单号（可复制）、申请人、申请时间、金额与申请事由，支持待审批/已通过/已驳回/已撤回状态；待审批时显示驳回与同意按钮，其他状态显示查看详情按钮，常用于 OA 审批、费用报销与 SaaS 工作流。",
+          "doc-url": "https://www.seeuui.cn/components/approval-card/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "审批标题",
+              "default": "''"
+            },
+            {
+              "name": "approvalNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "审批单号（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "applicant",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "申请人（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "applyTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "申请时间文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "amount",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "金额（保留 decimals 位小数；负数按 0 处理，非有限数字按 0 处理；为 0 时不显示金额）",
+              "default": "0"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理）",
+              "default": "2"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "reason",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "申请事由（为空时不显示；最多显示 2 行，超出省略）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'pending' | 'approved' | 'rejected' | 'withdrawn'"
+              },
+              "description": "状态（非法值回退为 pending）",
+              "default": "'pending'"
+            },
+            {
+              "name": "approveText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义同意按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "rejectText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义驳回按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制审批单号按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（待审批时为驳回与同意，其他状态为查看详情）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“审批”、审批标题、审批单号与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-area",
           "description": "底部弹出的省市区选择器。支持 Vant 风格 areaList 或树形 options，可选 2/3 列，确认后返回码路径与文案。",
           "doc-url": "https://www.seeuui.cn/components/area/",
