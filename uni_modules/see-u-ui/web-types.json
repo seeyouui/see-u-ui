@@ -19193,6 +19193,148 @@
           ]
         },
         {
+          "name": "see-wallet",
+          "description": "钱包卡片：展示余额、冻结金额与积分，支持隐藏/显示金额、充值与提现按钮及 primary/dark 两种主题，常用于个人中心与资产页。",
+          "doc-url": "https://www.seeuui.cn/components/wallet/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "标题（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "balance",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "余额",
+              "default": "0"
+            },
+            {
+              "name": "frozen",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "冻结金额（不传则不显示）"
+            },
+            {
+              "name": "points",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "积分（不传则不显示）"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "小数位数",
+              "default": "2"
+            },
+            {
+              "name": "isHidden",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否隐藏金额（初始值）",
+              "default": "false"
+            },
+            {
+              "name": "isHideable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示隐藏/显示金额按钮",
+              "default": "true"
+            },
+            {
+              "name": "isRechargeable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示充值按钮",
+              "default": "true"
+            },
+            {
+              "name": "isWithdrawable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示提现按钮",
+              "default": "true"
+            },
+            {
+              "name": "rechargeText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "充值按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "withdrawText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "提现按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "theme",
+              "value": {
+                "kind": "expression",
+                "type": "'primary' | 'dark'"
+              },
+              "description": "主题",
+              "default": "'primary'"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击与按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-waterfall",
           "description": "瀑布流布局：index 轮询与 shortest 最短列；onClick 回传全局下标；支持触底加载。",
           "doc-url": "https://www.seeuui.cn/components/waterfall/",

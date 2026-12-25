@@ -293,6 +293,14 @@
     },
 
     {
+      "path": "pages/seeWallet/index",
+      "style": {
+        "navigationBarTitleText": "Wallet 钱包",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeQrcode/index",
       "style": {
         "navigationBarTitleText": "Qrcode 二维码",
