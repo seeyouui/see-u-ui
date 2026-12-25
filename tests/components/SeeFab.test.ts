@@ -134,3 +134,109 @@ describe('SeeFab', () => {
     wrapper.unmount()
   })
 })
+
+describe('SeeFab drag lock, cleanup and keyboard', () => {
+  const frame = async () => {
+    await new Promise<void>((resolve) => {
+      raf(() => resolve())
+    })
+    await nextTick()
+  }
+  beforeEach(() => {
+    vi.stubGlobal('uni', {
+      getSystemInfoSync: () => ({ windowWidth: 375, windowHeight: 667, screenWidth: 375, screenHeight: 667 })
+    })
+  })
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  const drag = async (w: ReturnType<typeof mount>) => {
+    const el = w.find('.see-fab').element as HTMLElement
+    el.dispatchEvent(touchEvent('touchstart', [{ clientX: 200, clientY: 400 }]))
+    el.dispatchEvent(touchEvent('touchmove', [{ clientX: 150, clientY: 380 }]))
+    el.dispatchEvent(touchEvent('touchend', [{ clientX: 150, clientY: 380 }]))
+    await nextTick()
+  }
+
+  it('only suppresses the trailing tap after a drag, then clicks work again', async () => {
+    const w = mount(SeeFab, { props: { isDraggable: true } })
+    await drag(w)
+    await w.trigger('tap')
+    expect(w.emitted('onClick')).toBeUndefined()
+    await w.trigger('tap')
+    expect(w.emitted('onClick')).toHaveLength(1)
+    w.unmount()
+  })
+
+  it('is focusable and activates with Enter or Space on H5', async () => {
+    const w = mount(SeeFab)
+    const root = w.find('.see-fab')
+    expect(root.attributes('tabindex')).toBe('0')
+    await root.trigger('keydown', { key: 'Enter' })
+    await root.trigger('keydown', { key: ' ' })
+    expect(w.emitted('onClick')).toHaveLength(2)
+    await root.trigger('keydown', { key: 'a' })
+    expect(w.emitted('onClick')).toHaveLength(2)
+    w.unmount()
+
+    const d = mount(SeeFab, { props: { isDisabled: true } })
+    expect(d.find('.see-fab').attributes('tabindex')).toBe('-1')
+    await d.find('.see-fab').trigger('keydown', { key: 'Enter' })
+    expect(d.emitted('onClick')).toBeUndefined()
+    d.unmount()
+  })
+
+  it('activates with keyboard even when a drag left no trailing tap', async () => {
+    const w = mount(SeeFab, { props: { isDraggable: true } })
+    await drag(w)
+    await w.find('.see-fab').trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('onClick')).toHaveLength(1)
+    w.unmount()
+  })
+
+  it('cancels a pending drag frame on unmount', async () => {
+    const w = mount(SeeFab, { props: { isDraggable: true, isMagnet: false } })
+    const el = w.find('.see-fab').element as HTMLElement
+    el.dispatchEvent(touchEvent('touchstart', [{ clientX: 300, clientY: 500 }]))
+    el.dispatchEvent(touchEvent('touchmove', [{ clientX: 200, clientY: 450 }]))
+    const cancel = vi.spyOn(globalThis, 'cancelAnimationFrame')
+    w.unmount()
+    expect(cancel).toHaveBeenCalled()
+    cancel.mockRestore()
+  })
+
+  it('cancels a pending drag frame and ignores later moves when disabled mid-drag', async () => {
+    const w = mount(SeeFab, { props: { isDraggable: true, isMagnet: false } })
+    const el = w.find('.see-fab').element as HTMLElement
+    el.dispatchEvent(touchEvent('touchstart', [{ clientX: 300, clientY: 500 }]))
+    el.dispatchEvent(touchEvent('touchmove', [{ clientX: 200, clientY: 450 }]))
+    const cancel = vi.spyOn(globalThis, 'cancelAnimationFrame')
+    await w.setProps({ isDisabled: true })
+    expect(cancel).toHaveBeenCalled()
+    cancel.mockRestore()
+    await frame()
+    const style = w.find('.see-fab').attributes('style') || ''
+    expect(style).not.toMatch(/left:\s*\d/)
+    el.dispatchEvent(touchEvent('touchend', [{ clientX: 200, clientY: 450 }]))
+    await nextTick()
+    expect(w.emitted('onDragEnd')).toBeUndefined()
+    w.unmount()
+  })
+
+  it('ignores empty touch lists on start and move', async () => {
+    const w = mount(SeeFab, { props: { isDraggable: true, isMagnet: false } })
+    const el = w.find('.see-fab').element as HTMLElement
+    el.dispatchEvent(touchEvent('touchstart', []))
+    el.dispatchEvent(touchEvent('touchmove', []))
+    await frame()
+    expect(w.find('.see-fab').attributes('style') || '').not.toMatch(/left:\s*\d/)
+    el.dispatchEvent(touchEvent('touchstart', [{ clientX: 300, clientY: 500 }]))
+    el.dispatchEvent(touchEvent('touchmove', []))
+    await frame()
+    el.dispatchEvent(touchEvent('touchend', []))
+    await nextTick()
+    expect(w.emitted('onDragEnd')).toBeUndefined()
+    w.unmount()
+  })
+})
