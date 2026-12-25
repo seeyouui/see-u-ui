@@ -352,6 +352,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeFlightCard/index",
+      "style": {
+        "navigationBarTitleText": "FlightCard 航班卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",

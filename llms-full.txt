@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 185 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 186 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5644,6 +5644,45 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-flash-sale title="保温杯" status="soldout" :price="19.9" :origin-price="59" :sold="100" :total="100" />
+```
+
+### FlightCard 航班卡片 `<see-flight-card>`
+
+航班卡片：展示航司、航班号、出发/到达机场与时间、飞行时长、经停、跨天标记、舱位、登机口与座位，支持计划/登机中/已起飞/已到达/延误/已取消状态与操作按钮，常用于机票订单、行程列表与航班动态。
+文档: https://www.seeuui.cn/components/flight-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| airline | `string` | 否 | '' | 航空公司名称 |
+| flightNo | `string` | 否 | '' | 航班号 |
+| dateText | `string` | 否 | '' | 出发日期文案 |
+| fromCode | `string` | 否 | '' | 出发机场代码 |
+| fromCity | `string` | 否 | '' | 出发城市 |
+| toCode | `string` | 否 | '' | 到达机场代码 |
+| toCity | `string` | 否 | '' | 到达城市 |
+| departTime | `string` | 否 | '' | 出发时间 |
+| arriveTime | `string` | 否 | '' | 到达时间 |
+| durationText | `string` | 否 | '' | 飞行时长文案 |
+| stops | `number \| string` | 否 | 0 | 经停次数（向下取整且不小于 0，非有限数字按 0 处理；为 0 时显示直飞） |
+| dayOffset | `number \| string` | 否 | 0 | 到达跨天天数（向下取整且不小于 0，非有限数字按 0 处理；大于 0 时显示 +N） |
+| cabin | `string` | 否 | '' | 舱位 |
+| gate | `string` | 否 | '' | 登机口 |
+| seat | `string` | 否 | '' | 座位号 |
+| status | `'scheduled' \| 'boarding' \| 'departed' \| 'arrived' \| 'delayed' \| 'cancelled'` | 否 | 'scheduled' | 状态 |
+| buttonText | `string` | 否 | '' | 自定义按钮文案（空则按状态使用内置文案） |
+| isShowButton | `boolean` | 否 | true | 是否显示操作按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-flight-card airline="东方航空" flight-no="MU5101" date-text="2026-12-25 周五" from-code="SHA" from-city="上海虹桥" to-code="PEK" to-city="北京首都" depart-time="08:30" arrive-time="10:45" duration-text="2h15m" cabin="经济舱" @onAction="onAction" />
+```
+```html
+<see-flight-card flight-no="CA1831" from-code="PEK" to-code="CAN" depart-time="21:10" arrive-time="00:25" :day-offset="1" gate="C12" seat="32A" status="boarding" />
 ```
 
 ### GiftCard 礼品卡 `<see-gift-card>`
