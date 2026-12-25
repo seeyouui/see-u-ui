@@ -2,6 +2,7 @@
 
 - feat(ticket-card): add SeeTicketCard ticket card with status, grouped code, copy and use button
 
+- fix(sticky): cancel pending scroll frame on unmount, ignore stale measure callbacks, re-measure the latest scroll during a pending measure, and re-measure when offsetTop or container changes
 - feat(wallet): add SeeWallet wallet card with balance, frozen amount, points, hide toggle and actions
 
 - fix(color-picker): remove window mouse listeners on unmount/disable, cancel pending move frames, ignore empty touches, keep hue for black/gray values, and add keyboard support for panel, hue, alpha and swatches
