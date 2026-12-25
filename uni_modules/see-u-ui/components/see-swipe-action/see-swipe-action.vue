@@ -10,8 +10,10 @@
         :style="getActionStyle(action)"
         role="button"
         :aria-label="action.text || action.icon || '操作'"
-        :aria-disabled="action.isDisabled ? 'true' : 'false'"
+        :aria-disabled="action.isDisabled || isDisabled ? 'true' : 'false'"
+        :tabindex="action.isDisabled || isDisabled ? -1 : 0"
         @click.stop="handleActionClick(action, index, 'left')"
+        @keydown="handleActionKeydown($event, action, index, 'left')"
       >
         <text v-if="action.icon" class="see-swipe-action__btn-icon">{{ action.icon }}</text>
         <text class="see-swipe-action__btn-text">{{ action.text }}</text>
@@ -25,6 +27,7 @@
       @touchstart="handleTouchStart"
       @touchmove="handleTouchMove"
       @touchend="handleTouchEnd"
+      @touchcancel="handleTouchCancel"
       @click="handleContentClick"
     >
       <slot />
@@ -40,8 +43,10 @@
         :style="getActionStyle(action)"
         role="button"
         :aria-label="action.text || action.icon || '操作'"
-        :aria-disabled="action.isDisabled ? 'true' : 'false'"
+        :aria-disabled="action.isDisabled || isDisabled ? 'true' : 'false'"
+        :tabindex="action.isDisabled || isDisabled ? -1 : 0"
         @click.stop="handleActionClick(action, index, 'right')"
+        @keydown="handleActionKeydown($event, action, index, 'right')"
       >
         <text v-if="action.icon" class="see-swipe-action__btn-icon">{{ action.icon }}</text>
         <text class="see-swipe-action__btn-text">{{ action.text }}</text>
@@ -68,7 +73,7 @@
  * @event {Function} onOpen 滑动打开时触发
  * @event {Function} onClose 关闭时触发
  */
-import { ref, computed, onMounted, onUnmounted, type CSSProperties } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount, type CSSProperties } from 'vue'
 import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import type { SeeSwipeActionProps, SeeSwipeActionEmits, SwipeActionItem } from './type'
 
@@ -110,6 +115,10 @@ const openSide = ref<'left' | 'right' | null>(null)
 let startX = 0
 let startY = 0
 let isDragging = false
+/** 手势开始时的偏移，保证已打开状态下继续拖拽不会跳回 0 */
+let startOffsetX = 0
+/** 卸载标记：防止卸载后继续写状态或 emit */
+let isUnmounted = false
 /** Coalesce swipe offset writes to one frame. */
 let moveRaf: RafHandle = 0
 let pendingOffsetX: number | null = null
@@ -160,7 +169,10 @@ const cancelMoveRaf = () => {
 
 const flushPendingMove = () => {
   moveRaf = 0
-  if (pendingOffsetX === null) return
+  if (isUnmounted || pendingOffsetX === null) {
+    pendingOffsetX = null
+    return
+  }
   offsetX.value = pendingOffsetX
   pendingOffsetX = null
 }
@@ -172,21 +184,35 @@ const scheduleMoveFlush = () => {
   })
 }
 
+type TouchLike = { clientX?: number; pageX?: number; clientY?: number; pageY?: number }
+
+const firstTouch = (e: TouchEvent): TouchLike | null => {
+  const list = e?.touches as unknown as ArrayLike<TouchLike> | undefined
+  if (!list || !list.length) return null
+  return list[0] ?? null
+}
+
+const touchX = (t: TouchLike) => t.clientX ?? t.pageX ?? 0
+const touchY = (t: TouchLike) => t.clientY ?? t.pageY ?? 0
+
 const handleTouchStart = (e: TouchEvent) => {
-  if (props.isDisabled) return
-  const touch = e.touches[0]
-  startX = touch.clientX
-  startY = touch.clientY
+  if (isUnmounted || props.isDisabled) return
+  const touch = firstTouch(e)
+  if (!touch) return
+  startX = touchX(touch)
+  startY = touchY(touch)
+  startOffsetX = offsetX.value
   isDragging = false
   isSwiping.value = true
 }
 
 const handleTouchMove = (e: TouchEvent) => {
-  if (props.isDisabled || !isSwiping.value) return
+  if (isUnmounted || props.isDisabled || !isSwiping.value) return
 
-  const touch = e.touches[0]
-  const deltaX = touch.clientX - startX
-  const deltaY = touch.clientY - startY
+  const touch = firstTouch(e)
+  if (!touch) return
+  const deltaX = touchX(touch) - startX
+  const deltaY = touchY(touch) - startY
 
   // 判断是否为水平滑动
   if (!isDragging) {
@@ -200,36 +226,27 @@ const handleTouchMove = (e: TouchEvent) => {
 
   if (!isDragging) return
 
-  // 计算偏移量
-  let newOffset = deltaX
+  // 计算偏移量（基于手势开始时的位置）
+  let newOffset = startOffsetX + deltaX
 
-  // 限制滑动范围
-  if (deltaX > 0) {
-    // 向右滑动
-    newOffset = Math.min(leftWidth.value, deltaX)
-    // 弹性效果
-    if (deltaX > leftWidth.value) {
-      newOffset = leftWidth.value + (deltaX - leftWidth.value) * 0.3
-    }
-  } else {
-    // 向左滑动
-    newOffset = Math.max(-rightWidth.value, deltaX)
-    // 弹性效果
-    if (deltaX < -rightWidth.value) {
-      newOffset = -rightWidth.value + (deltaX + rightWidth.value) * 0.3
-    }
+  // 限制滑动范围并附加弹性效果
+  if (newOffset > leftWidth.value) {
+    newOffset = leftWidth.value + (newOffset - leftWidth.value) * 0.3
+  } else if (newOffset < -rightWidth.value) {
+    newOffset = -rightWidth.value + (newOffset + rightWidth.value) * 0.3
   }
 
   pendingOffsetX = newOffset
   scheduleMoveFlush()
 }
 
-const handleTouchEnd = () => {
-  cancelMoveRaf()
-  flushPendingMove()
-  if (props.isDisabled || !isSwiping.value) return
-
-  isSwiping.value = false
+/** 结束手势后归位到打开或关闭状态 */
+const settle = () => {
+  if (!isDragging) {
+    // 未形成水平拖拽（如纵向滚动）：保持原有打开/关闭状态
+    restoreSide()
+    return
+  }
 
   const thresholdLeft = leftWidth.value * props.threshold
   const thresholdRight = rightWidth.value * props.threshold
@@ -241,14 +258,64 @@ const handleTouchEnd = () => {
     // 打开右侧
     open('right')
   } else {
-    // 关闭
-    close()
+    // 关闭（未打开时也要回弹到 0，避免停在中间位置）
+    if (openSide.value) {
+      close()
+    } else {
+      offsetX.value = 0
+    }
   }
 }
+
+const restoreSide = () => {
+  if (openSide.value === 'left') offsetX.value = leftWidth.value
+  else if (openSide.value === 'right') offsetX.value = -rightWidth.value
+  else offsetX.value = 0
+}
+
+const handleTouchEnd = () => {
+  if (isUnmounted) return
+  cancelMoveRaf()
+  flushPendingMove()
+  if (!isSwiping.value) return
+
+  isSwiping.value = false
+  if (props.isDisabled) {
+    restoreSide()
+    isDragging = false
+    return
+  }
+  settle()
+  isDragging = false
+}
+
+const handleTouchCancel = () => {
+  if (isUnmounted) return
+  cancelMoveRaf()
+  pendingOffsetX = null
+  if (!isSwiping.value) return
+  isSwiping.value = false
+  isDragging = false
+  // 手势被系统打断：回到手势前的打开/关闭状态
+  restoreSide()
+}
+
+watch(
+  () => props.isDisabled,
+  (disabled) => {
+    if (!disabled) return
+    cancelMoveRaf()
+    pendingOffsetX = null
+    isSwiping.value = false
+    isDragging = false
+    restoreSide()
+  }
+)
 
 // ==================== 操作方法 ====================
 
 const open = (side: 'left' | 'right') => {
+  if (isUnmounted || props.isDisabled) return
   // 通知其他 SwipeAction 关闭
   uni.$emit(CLOSE_OTHERS_EVENT, effectiveName.value)
   if (side === 'left') {
@@ -286,7 +353,7 @@ const toggle = (side: 'left' | 'right') => {
 // ==================== 事件处理 ====================
 
 const handleActionClick = (action: SwipeActionItem, index: number, side: 'left' | 'right') => {
-  if (action.isDisabled) return
+  if (isUnmounted || props.isDisabled || action.isDisabled) return
   emit('onClick', action, index, side)
   if (props.isCloseOnClick) {
     close()
@@ -299,13 +366,23 @@ const handleContentClick = () => {
   }
 }
 
+const handleActionKeydown = (e: KeyboardEvent, action: SwipeActionItem, index: number, side: 'left' | 'right') => {
+  // #ifdef H5
+  if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+    e.preventDefault?.()
+    handleActionClick(action, index, side)
+  }
+  // #endif
+}
+
 // ==================== 生命周期 ====================
 
 onMounted(() => {
   uni.$on(CLOSE_OTHERS_EVENT, handleCloseOthers)
 })
 
-onUnmounted(() => {
+onBeforeUnmount(() => {
+  isUnmounted = true
   cancelMoveRaf()
   pendingOffsetX = null
   uni.$off(CLOSE_OTHERS_EVENT, handleCloseOthers)
