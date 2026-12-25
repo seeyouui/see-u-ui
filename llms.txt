@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 201
+版本: 1.3.3 | 组件数: 202
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -220,6 +220,7 @@
 - `<see-ticket-card>` TicketCard 票券卡片：票券卡片：展示标题、场次、时间、地点、座位与分组票券码，支持未使用/已使用/已过期/已退款状态、复制票券码、使用按钮及 primary/orange/dark 三种主题，常用于电影票、演出票与门票订单。 [文档](https://www.seeuui.cn/components/ticket-card/)
 - `<see-train-card>` TrainCard 火车票卡片：火车票卡片：展示车次号、车次类型、出发日期、出发/到达时间与车站、历时、跨天标记、检票口、车厢、座位、席别、乘车人与票价，支持待支付/已出票/已发车/已到达/已退票状态与操作按钮，常用于火车票订单、行程列表与出行提醒。 [文档](https://www.seeuui.cn/components/train-card/)
 - `<see-trip-card>` TripCard 出差卡片：出差卡片：展示出差标题、出差单号（可复制）、申请人、出发/目的城市、开始/结束日期与出差天数、交通方式、预算与出差事由，支持待审批/已通过/已驳回/出差中/已完成/已撤销状态；待审批时申请人视角显示撤销按钮，审批人视角显示驳回与同意按钮，其他状态显示查看详情按钮，常用于企业 OA 出差申请、差旅审批与行程列表。 [文档](https://www.seeuui.cn/components/trip-card/)
+- `<see-vehicle-card>` VehicleCard 车辆卡片：车辆卡片：展示车辆品牌/型号、车牌号（可复制）、驾驶员/车主、行驶里程、油量/电量、年检与保险到期日，支持可预约/使用中/已预约/维修中/离线状态；可预约时显示预约用车按钮，使用中显示上报异常与还车按钮，已预约显示取消预约按钮，维修中/离线显示查看详情按钮，常用于企业车队管理、公务用车预约与车辆调度。 [文档](https://www.seeuui.cn/components/vehicle-card/)
 - `<see-visitor-card>` VisitorCard 访客卡片：访客卡片：展示访客姓名、单位、电话、访客单号/通行码（可复制）、被访人、来访时间、地点/门岗与来访事由，支持待审批/已通过/已签到/已完成/已驳回/已过期状态；待审批时访客视角显示取消预约按钮，审批人视角显示驳回与同意按钮，已通过时显示出示通行证与签到按钮，其他状态显示查看详情按钮，常用于企业/园区访客预约、访客审批与门岗通行记录。 [文档](https://www.seeuui.cn/components/visitor-card/)
 - `<see-wallet>` Wallet 钱包：钱包卡片：展示余额、冻结金额与积分，支持隐藏/显示金额、充值与提现按钮及 primary/dark 两种主题，常用于个人中心与资产页。 [文档](https://www.seeuui.cn/components/wallet/)
 - `<see-warranty-card>` WarrantyCard 保修卡：保修卡：展示商品图片、名称、保修单号（可复制）、保修起止日期、剩余天数、保修进度与保障范围，支持保障中/即将到期/已过期/售后中状态与操作按钮，常用于售后服务、电子保修卡与延保服务列表。 [文档](https://www.seeuui.cn/components/warranty-card/)

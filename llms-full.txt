@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 201 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 202 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -6994,6 +6994,44 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-trip-card title="深圳技术交流" trip-no="CC202612250002" applicant="李四" departure="广州" destination="深圳" start-date="2026-12-26" end-date="2026-12-26" duration="1 天" status="pending" is-approver @onApprove="onApprove" @onReject="onReject" />
+```
+
+### VehicleCard 车辆卡片 `<see-vehicle-card>`
+
+车辆卡片：展示车辆品牌/型号、车牌号（可复制）、驾驶员/车主、行驶里程、油量/电量、年检与保险到期日，支持可预约/使用中/已预约/维修中/离线状态；可预约时显示预约用车按钮，使用中显示上报异常与还车按钮，已预约显示取消预约按钮，维修中/离线显示查看详情按钮，常用于企业车队管理、公务用车预约与车辆调度。
+文档: https://www.seeuui.cn/components/vehicle-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| name | `string` | 否 | '' | 车辆品牌/型号 |
+| plateNo | `string` | 否 | '' | 车牌号（为空时不显示） |
+| driver | `string` | 否 | '' | 驾驶员/车主（为空时不显示） |
+| mileage | `string \| number` | 否 | '' | 里程（数字或数字字符串按千分位格式化并加 km；其他字符串原样显示；为空时不显示） |
+| energyLevel | `string \| number` | 否 | '' | 油量/电量（数字或数字字符串限制在 0-100 并显示为百分比；其他字符串原样显示；为空时不显示） |
+| energyType | `'fuel' \| 'battery'` | 否 | 'fuel' | 能源类型（fuel 显示油量，battery 显示电量；非法值回退为 fuel） |
+| inspectionExpiry | `string` | 否 | '' | 年检到期日文案（为空时不显示） |
+| insuranceExpiry | `string` | 否 | '' | 保险到期日文案（为空时不显示） |
+| status | `'available' \| 'inUse' \| 'reserved' \| 'maintenance' \| 'offline'` | 否 | 'available' | 状态（非法值回退为 available） |
+| reserveText | `string` | 否 | '' | 自定义预约按钮文案（空则使用内置文案） |
+| returnText | `string` | 否 | '' | 自定义还车按钮文案（空则使用内置文案） |
+| reportText | `string` | 否 | '' | 自定义上报按钮文案（空则使用内置文案） |
+| cancelText | `string` | 否 | '' | 自定义取消预约按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制车牌号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（可预约为预约，使用中为上报与还车，已预约为取消预约，维修中/离线为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“车辆”、品牌/型号、车牌号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-vehicle-card name="丰田 凯美瑞 2.5G" plate-no="沪A·D12345" driver="张三" :mileage="32580" :energy-level="68" inspection-expiry="2027-03-18" insurance-expiry="2027-01-05" status="available" @onReserve="onReserve" />
+```
+```html
+<see-vehicle-card name="比亚迪 汉 EV" plate-no="沪A·E67890" driver="李四" :mileage="18200" :energy-level="42" energy-type="battery" status="inUse" @onReport="onReport" @onReturn="onReturn" />
 ```
 
 ### VisitorCard 访客卡片 `<see-visitor-card>`
