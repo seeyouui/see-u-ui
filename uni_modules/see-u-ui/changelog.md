@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(tour): guard stale refresh/scroll callbacks, clear scroll timers on close/unmount, and allow upward pageScrollTo
 - feat(pickup-code): add SeePickupCode pickup code card with copy and status
 
 - fix(agreement): allow keyboard toggle on the checkbox and ignore shake after unmount
