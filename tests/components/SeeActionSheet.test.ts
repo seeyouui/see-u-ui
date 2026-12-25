@@ -116,3 +116,84 @@ describe('SeeActionSheet 组件测试', () => {
     })
   })
 })
+
+describe('SeeActionSheet keyboard, a11y and edge cases', () => {
+  const list: ActionSheetAction[] = [{ name: 'A' }, { name: 'B', isDisabled: true }, { name: 'C', loading: true }, { name: 'D' }]
+  const open = async (props: Record<string, unknown>) => {
+    document.body.innerHTML = ''
+    const w = mount(SeeActionSheet, { props: { show: true, ...props }, attachTo: document.body })
+    await nextTick()
+    await nextTick()
+    return w
+  }
+  const items = () => Array.from(document.body.querySelectorAll('.see-action-sheet__item')) as HTMLElement[]
+  const fire = async (el: HTMLElement, key: string, repeat = false) => {
+    el.dispatchEvent(new KeyboardEvent('keydown', { key, repeat, bubbles: true, cancelable: true }))
+    await nextTick()
+  }
+
+  it('gives action items and the cancel button button semantics', async () => {
+    const w = await open({ actions: list })
+    expect(items().map((i) => i.getAttribute('role'))).toEqual(['button', 'button', 'button', 'button'])
+    expect(items().map((i) => i.getAttribute('aria-disabled'))).toEqual(['false', 'true', 'true', 'false'])
+    expect(items().map((i) => i.getAttribute('tabindex'))).toEqual(['0', '-1', '-1', '0'])
+    expect(items()[2].getAttribute('aria-busy')).toBe('true')
+    const cancel = document.body.querySelector('.see-action-sheet__cancel') as HTMLElement
+    expect(cancel.getAttribute('role')).toBe('button')
+    expect(cancel.getAttribute('tabindex')).toBe('0')
+    w.unmount()
+  })
+
+  it('selects an enabled item with Enter or Space and ignores repeated keydown', async () => {
+    const w = await open({ actions: list })
+    await fire(items()[3], ' ', true)
+    expect(w.emitted('onSelect')).toBeUndefined()
+    await fire(items()[3], 'Enter')
+    expect(w.emitted('onSelect')?.[0]?.[1]).toBe(3)
+    expect(w.emitted('update:show')?.some((e) => e[0] === false)).toBe(true)
+    w.unmount()
+  })
+
+  it('ignores keyboard activation of disabled and loading items', async () => {
+    const w = await open({ actions: list })
+    await fire(items()[1], 'Enter')
+    await fire(items()[2], ' ')
+    expect(w.emitted('onSelect')).toBeUndefined()
+    w.unmount()
+  })
+
+  it('cancels with Enter or Space on the cancel button', async () => {
+    const w = await open({ actions: list })
+    const cancel = document.body.querySelector('.see-action-sheet__cancel') as HTMLElement
+    await fire(cancel, ' ')
+    expect(w.emitted('onCancel')).toBeTruthy()
+    expect(w.emitted('update:show')?.some((e) => e[0] === false)).toBe(true)
+    w.unmount()
+  })
+
+  it('closes on Escape through the popup', async () => {
+    const w = await open({ actions: list })
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await nextTick()
+    expect(w.emitted('onClose')).toBeTruthy()
+    w.unmount()
+  })
+
+  it('renders no items when actions is not an array', async () => {
+    for (const bad of [null, 'abc', { a: 1 }]) {
+      const w = await open({ actions: bad })
+      expect(items()).toHaveLength(0)
+      w.unmount()
+    }
+  })
+
+  it('hides null and non-object entries while keeping later indexes', async () => {
+    const w = await open({ actions: [null, { name: 'ok' }, 'str'] })
+    expect(items()).toHaveLength(1)
+    expect(items()[0].textContent).toContain('ok')
+    items()[0].click()
+    await nextTick()
+    expect(w.emitted('onSelect')?.[0]?.[1]).toBe(1)
+    w.unmount()
+  })
+})

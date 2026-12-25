@@ -25,35 +25,41 @@
       <!-- 选项列表 -->
       <view class="see-action-sheet__content">
         <slot>
-          <view
-            v-for="(action, index) in actions"
-            :key="index"
-            class="see-action-sheet__item"
-            :class="{
-              'see-action-sheet__item--disabled': action.isDisabled,
-              'see-action-sheet__item--loading': action.loading
-            }"
-            @click="handleSelect(action, index)"
-          >
-            <!-- 自定义选项插槽 -->
-            <slot name="action" :action="action" :index="index">
-              <!-- 图标 -->
-              <view v-if="action.icon" class="see-action-sheet__item-icon">
-                <text class="see-action-sheet__item-icon-text">{{ action.icon }}</text>
-              </view>
+          <template v-for="(action, index) in normalizedActions" :key="index">
+            <view
+              v-if="action"
+              class="see-action-sheet__item"
+              :class="{
+                'see-action-sheet__item--disabled': action.isDisabled,
+                'see-action-sheet__item--loading': action.loading
+              }"
+              role="button"
+              :aria-disabled="isActionUnavailable(action) ? 'true' : 'false'"
+              :aria-busy="action.loading ? 'true' : undefined"
+              :tabindex="isActionUnavailable(action) ? -1 : 0"
+              @click="handleSelect(action, index)"
+              @keydown="handleItemKeydown($event, action, index)"
+            >
+              <!-- 自定义选项插槽 -->
+              <slot name="action" :action="action" :index="index">
+                <!-- 图标 -->
+                <view v-if="action.icon" class="see-action-sheet__item-icon">
+                  <text class="see-action-sheet__item-icon-text">{{ action.icon }}</text>
+                </view>
 
-              <!-- 文字内容 -->
-              <view class="see-action-sheet__item-content">
-                <text class="see-action-sheet__item-name" :style="{ color: action.color }">{{ action.name }}</text>
-                <text v-if="action.description" class="see-action-sheet__item-desc">{{ action.description }}</text>
-              </view>
+                <!-- 文字内容 -->
+                <view class="see-action-sheet__item-content">
+                  <text class="see-action-sheet__item-name" :style="{ color: action.color }">{{ action.name }}</text>
+                  <text v-if="action.description" class="see-action-sheet__item-desc">{{ action.description }}</text>
+                </view>
 
-              <!-- 加载状态 -->
-              <view v-if="action.loading" class="see-action-sheet__item-loading">
-                <view class="see-action-sheet__loading-ring" />
-              </view>
-            </slot>
-          </view>
+                <!-- 加载状态 -->
+                <view v-if="action.loading" class="see-action-sheet__item-loading">
+                  <view class="see-action-sheet__loading-ring" />
+                </view>
+              </slot>
+            </view>
+          </template>
         </slot>
       </view>
 
@@ -61,7 +67,7 @@
       <view v-if="isShowCancelBtn" class="see-action-sheet__gap" />
 
       <!-- 取消按钮 -->
-      <view v-if="isShowCancelBtn" class="see-action-sheet__cancel" @click="handleCancel">
+      <view v-if="isShowCancelBtn" class="see-action-sheet__cancel" role="button" tabindex="0" @click="handleCancel" @keydown="handleCancelKeydown">
         <text class="see-action-sheet__cancel-text">{{ resolvedCancelText }}</text>
       </view>
     </view>
@@ -90,7 +96,7 @@
  * @event {Function} onOpen 打开时触发
  * @event {Function} onClose 关闭时触发
  */
-import { computed } from 'vue'
+import { computed, onBeforeUnmount } from 'vue'
 import { useI18n } from '../../locale'
 import type { SeeActionSheetProps, SeeActionSheetEmits, ActionSheetAction } from './type'
 import { SeePopup } from '../see-popup'
@@ -120,6 +126,21 @@ const emit = defineEmits<SeeActionSheetEmits>()
 
 const resolvedCancelText = computed(() => props.cancelText || t('actionSheet.cancel'))
 
+let isUnmounted = false
+onBeforeUnmount(() => {
+  isUnmounted = true
+})
+
+// actions 非数组（null / 字符串 / 对象等）时按空列表处理，避免字符串按字符渲染；
+// null / 非对象的选项保留原索引但隐藏，保证 onSelect 的 index 与传入数组一致
+const normalizedActions = computed<(ActionSheetAction | null)[]>(() => {
+  const list = props.actions as unknown
+  if (!Array.isArray(list)) return []
+  return list.map((item) => (item && typeof item === 'object' ? (item as ActionSheetAction) : null))
+})
+
+const isActionUnavailable = (action: ActionSheetAction | null) => !action || !!action.isDisabled || !!action.loading
+
 // ==================== 事件处理 ====================
 
 const handleOpen = () => {
@@ -134,15 +155,39 @@ const handleUpdateShow = (value: boolean) => {
   emit('update:show', value)
 }
 
-const handleSelect = (action: ActionSheetAction, index: number) => {
-  if (action.isDisabled || action.loading) return
+const handleSelect = (action: ActionSheetAction | null, index: number) => {
+  if (isUnmounted || isActionUnavailable(action)) return
+  action = action as ActionSheetAction
   emit('onSelect', action, index)
   emit('update:show', false)
 }
 
 const handleCancel = () => {
+  if (isUnmounted) return
   emit('onCancel')
   emit('update:show', false)
+}
+
+// ==================== 键盘操作（H5） ====================
+
+const isActivationKey = (e: KeyboardEvent) => e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'
+
+const handleItemKeydown = (e: KeyboardEvent, action: ActionSheetAction | null, index: number) => {
+  // #ifdef H5
+  if (!isActivationKey(e)) return
+  e.preventDefault?.()
+  if (e.repeat) return
+  handleSelect(action, index)
+  // #endif
+}
+
+const handleCancelKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (!isActivationKey(e)) return
+  e.preventDefault?.()
+  if (e.repeat) return
+  handleCancel()
+  // #endif
 }
 
 // ==================== Expose ====================
