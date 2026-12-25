@@ -4,8 +4,11 @@
     :class="switchClasses"
     role="switch"
     :aria-checked="isActive ? 'true' : 'false'"
-    :aria-disabled="mergedDisabled || isReadonly ? 'true' : 'false'"
+    :aria-disabled="mergedDisabled || mergedReadonly ? 'true' : 'false'"
+    :aria-readonly="mergedReadonly ? 'true' : undefined"
+    :tabindex="mergedDisabled || mergedReadonly ? -1 : 0"
     @click="handleClick"
+    @keydown="handleKeydown"
   >
     <!-- 文字描述 - 未选中 -->
     <text v-if="inactiveText && !isRightText" class="see-switch__text" :class="{ 'see-switch__text--active': !isActive }">
@@ -56,7 +59,7 @@
  * @property {String}                      inactiveText    未选中时的文字描述
  * @property {String}                      name            表单字段名
  */
-import { computed, inject } from 'vue'
+import { computed, inject, onBeforeUnmount } from 'vue'
 import { formKey } from '../../utils/shared/form-keys'
 import type { SeeSwitchInstance } from './type'
 
@@ -164,19 +167,38 @@ const coreStyle = computed(() => {
   return style
 })
 
+let isUnmounted = false
+onBeforeUnmount(() => {
+  isUnmounted = true
+})
+
 /** ---------- methods ---------- */
 /**
  * @title 处理点击事件
  * @description 切换开关状态，触发相应事件
  */
 const handleClick = () => {
-  if (mergedDisabled.value || mergedReadonly.value) return
+  if (isUnmounted || mergedDisabled.value || mergedReadonly.value) return
 
   emit('onClick')
 
   const newValue = isActive.value ? props.inactiveValue : props.activeValue
   emit('update:modelValue', newValue)
   emit('onChange', newValue)
+}
+
+/**
+ * @title 键盘切换（H5）
+ * @description Enter / 空格键切换开关状态；禁用 / 只读时不响应。空格键阻止默认滚动
+ */
+const handleKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return
+  e.preventDefault?.()
+  // 长按产生的重复 keydown 不应反复切换
+  if (e.repeat) return
+  handleClick()
+  // #endif
 }
 
 /** ---------- expose ---------- */
