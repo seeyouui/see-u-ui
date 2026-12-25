@@ -15886,6 +15886,132 @@
           ]
         },
         {
+          "name": "see-store-card",
+          "description": "门店卡片：展示门店图片、名称、营业状态、地址、距离、营业时间与标签，支持一键拨打电话与导航按钮，常用于门店列表、自提点选择与附近门店。",
+          "doc-url": "https://www.seeuui.cn/components/store-card/",
+          "attributes": [
+            {
+              "name": "name",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "门店名称",
+              "default": "''"
+            },
+            {
+              "name": "image",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "门店图片地址（为空时显示占位图标）",
+              "default": "''"
+            },
+            {
+              "name": "address",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "门店地址",
+              "default": "''"
+            },
+            {
+              "name": "distance",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "距离文案（如 1.2km）",
+              "default": "''"
+            },
+            {
+              "name": "hours",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "营业时间",
+              "default": "''"
+            },
+            {
+              "name": "phone",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "联系电话（为空时不显示电话按钮）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'open' | 'closed' | 'rest'"
+              },
+              "description": "营业状态",
+              "default": "'open'"
+            },
+            {
+              "name": "statusText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义状态文案（空则按 status 使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "tags",
+              "value": {
+                "kind": "expression",
+                "type": "string[]"
+              },
+              "description": "标签列表",
+              "default": "[]"
+            },
+            {
+              "name": "isCallable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示电话按钮",
+              "default": "true"
+            },
+            {
+              "name": "isNavigable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示导航按钮",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-submit-bar",
           "description": "用于订单结算页底部的提交栏。展示合计金额、提示文案与提交按钮，支持禁用/加载、安全区与固定底部，可插槽扩展左侧内容。",
           "doc-url": "https://www.seeuui.cn/components/submit-bar/",

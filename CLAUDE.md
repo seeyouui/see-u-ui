@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（169 个）
+## 组件清单（170 个）
 
 ### 基础组件
 
@@ -215,6 +215,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-review>` — 商品评价卡片：头像、昵称（支持匿名）、星级、时间、已购规格、评价内容、图片列表、商家回复与点赞。 例：`<see-review nickname="小明" :rate="4" time="2026-12-18" spec="白色 / 标准版" content="音质不错，佩戴舒适。" :like-count="12" />`
 - `<see-scratch-card>` — 基于 Canvas 的刮刮卡组件，覆盖层可用纯色/图片/文字，可配笔刷大小与揭晓阈值，达到阈值自动揭晓奖品插槽内容 例：`<see-scratch-card :width="300" :height="160" coverText="刮一刮">`
 - `<see-sku>` — 商品 SKU 选择弹层：规格树、库存联动、数量步进、加入购物车/立即购买。 例：`<see-sku v-model:show="show" :goods="goods" :sku-tree="skuTree" :sku-list="skuList" @on-buy="onBuy" />`
+- `<see-store-card>` — 门店卡片：展示门店图片、名称、营业状态、地址、距离、营业时间与标签，支持一键拨打电话与导航按钮，常用于门店列表、自提点选择与附近门店。 例：`<see-store-card name="See 门店（人民广场店）" address="上海市黄浦区人民大道 1 号" distance="1.2km" hours="10:00-22:00" phone="021-12345678" @onNavigate="onNavigate" />`
 - `<see-submit-bar>` — 用于订单结算页底部的提交栏。展示合计金额、提示文案与提交按钮，支持禁用/加载、安全区与固定底部，可插槽扩展左侧内容。 例：`<see-submit-bar :price="30.5" button-text="提交订单" @on-submit="onSubmit" />`
 - `<see-watermark>` — 水印组件，在内容区平铺文字水印，支持单行/多行内容、间距、旋转角度、字体样式、层级与全屏 fixed 覆盖 例：`<see-watermark content="SeeYouUI">`
 

@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T02:45:02.835Z",
-  "total": 169,
-  "withMeta": 169,
+  "generatedAt": "2026-12-25T02:56:22.472Z",
+  "total": 170,
+  "withMeta": 170,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -14526,6 +14526,121 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeStoreCard",
+      "tag": "see-store-card",
+      "title": "门店卡片",
+      "titleEn": "StoreCard",
+      "category": "业务组件",
+      "description": "门店卡片：展示门店图片、名称、营业状态、地址、距离、营业时间与标签，支持一键拨打电话与导航按钮，常用于门店列表、自提点选择与附近门店。",
+      "docUrl": "/components/store-card/",
+      "props": [
+        {
+          "name": "name",
+          "required": false,
+          "type": "string",
+          "description": "门店名称",
+          "default": "''"
+        },
+        {
+          "name": "image",
+          "required": false,
+          "type": "string",
+          "description": "门店图片地址（为空时显示占位图标）",
+          "default": "''"
+        },
+        {
+          "name": "address",
+          "required": false,
+          "type": "string",
+          "description": "门店地址",
+          "default": "''"
+        },
+        {
+          "name": "distance",
+          "required": false,
+          "type": "string",
+          "description": "距离文案（如 1.2km）",
+          "default": "''"
+        },
+        {
+          "name": "hours",
+          "required": false,
+          "type": "string",
+          "description": "营业时间",
+          "default": "''"
+        },
+        {
+          "name": "phone",
+          "required": false,
+          "type": "string",
+          "description": "联系电话（为空时不显示电话按钮）",
+          "default": "''"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'open' | 'closed' | 'rest'",
+          "description": "营业状态",
+          "default": "'open'"
+        },
+        {
+          "name": "statusText",
+          "required": false,
+          "type": "string",
+          "description": "自定义状态文案（空则按 status 使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "tags",
+          "required": false,
+          "type": "string[]",
+          "description": "标签列表",
+          "default": "[]"
+        },
+        {
+          "name": "isCallable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示电话按钮",
+          "default": "true"
+        },
+        {
+          "name": "isNavigable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示导航按钮",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-store-card name=\"See 门店（人民广场店）\" address=\"上海市黄浦区人民大道 1 号\" distance=\"1.2km\" hours=\"10:00-22:00\" phone=\"021-12345678\" @onNavigate=\"onNavigate\" />"
+        },
+        {
+          "title": "休息中",
+          "code": "<see-store-card name=\"See 门店（静安店）\" status=\"rest\" address=\"上海市静安区南京西路 1 号\" :tags=\"['可自提']\" />"
+        }
+      ],
+      "related": ["SeeAddressCard", "SeePickupCode", "SeeDelivery", "SeeContactCard"]
     },
     {
       "name": "SeeSubmitBar",

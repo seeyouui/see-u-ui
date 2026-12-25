@@ -269,6 +269,14 @@
     },
 
     {
+      "path": "pages/seeStoreCard/index",
+      "style": {
+        "navigationBarTitleText": "StoreCard 门店卡片",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeQrcode/index",
       "style": {
         "navigationBarTitleText": "Qrcode 二维码",
