@@ -58,6 +58,7 @@ import memberCard from './memberCard'
 import storeCard from './storeCard'
 import giftCard from './giftCard'
 import checkIn from './checkIn'
+import wallet from './wallet'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -128,6 +129,7 @@ const zhCN = {
   ...storeCard['zh-CN'],
   ...giftCard['zh-CN'],
   ...checkIn['zh-CN'],
+  ...wallet['zh-CN'],
   ...textarea['zh-CN'],
   ...select['zh-CN'],
   ...list['zh-CN'],

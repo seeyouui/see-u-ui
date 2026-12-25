@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 172 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 173 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -6120,6 +6120,40 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-submit-bar :price="128" tip="你的收货地址不在配送范围内" button-text="结算" />
+```
+
+### Wallet 钱包 `<see-wallet>`
+
+钱包卡片：展示余额、冻结金额与积分，支持隐藏/显示金额、充值与提现按钮及 primary/dark 两种主题，常用于个人中心与资产页。
+文档: https://www.seeuui.cn/components/wallet/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 标题（空则使用内置文案） |
+| balance | `number` | 否 | 0 | 余额 |
+| frozen | `number` | 否 | - | 冻结金额（不传则不显示） |
+| points | `number` | 否 | - | 积分（不传则不显示） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| decimals | `number` | 否 | 2 | 小数位数 |
+| isHidden | `boolean` | 否 | false | 是否隐藏金额（初始值） |
+| isHideable | `boolean` | 否 | true | 是否显示隐藏/显示金额按钮 |
+| isRechargeable | `boolean` | 否 | true | 是否显示充值按钮 |
+| isWithdrawable | `boolean` | 否 | true | 是否显示提现按钮 |
+| rechargeText | `string` | 否 | '' | 充值按钮文案（空则使用内置文案） |
+| withdrawText | `string` | 否 | '' | 提现按钮文案（空则使用内置文案） |
+| theme | `'primary' \| 'dark'` | 否 | 'primary' | 主题 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击与按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-wallet :balance="12345.6" :frozen="200" :points="8600" @onRecharge="onRecharge" @onWithdraw="onWithdraw" />
+```
+```html
+<see-wallet theme="dark" :balance="520" is-hidden />
 ```
 
 ### Watermark 水印 `<see-watermark>`

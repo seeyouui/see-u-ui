@@ -58,6 +58,7 @@ import memberCard from './memberCard'
 import storeCard from './storeCard'
 import giftCard from './giftCard'
 import checkIn from './checkIn'
+import wallet from './wallet'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -128,6 +129,7 @@ const en = {
   ...storeCard.en,
   ...giftCard.en,
   ...checkIn.en,
+  ...wallet.en,
   ...textarea.en,
   ...select.en,
   ...list.en,

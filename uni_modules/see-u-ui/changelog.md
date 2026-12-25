@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(wallet): add SeeWallet wallet card with balance, frozen amount, points, hide toggle and actions
+
 - feat(check-in): add SeeCheckIn daily check-in card with streak, day rewards and checked state
 - fix(tabs): keep tab order when pane props change, skip disabled tabs after removal, and add tablist keyboard navigation
 
