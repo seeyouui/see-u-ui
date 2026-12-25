@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T14:11:57.191Z",
-  "total": 209,
-  "withMeta": 209,
+  "generatedAt": "2026-12-25T14:35:59.669Z",
+  "total": 210,
+  "withMeta": 210,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -15239,6 +15239,170 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeePrescriptionCard",
+      "tag": "see-prescription-card",
+      "title": "处方卡片",
+      "titleEn": "PrescriptionCard",
+      "category": "业务组件",
+      "description": "处方卡片：展示处方标题/诊断、处方编号（可复制）、患者姓名、医生与科室、开具/有效期日期、用药摘要与药品数量、费用金额，支持待审核/已审核/已配药/已过期/已驳回状态；已审核显示购药/配药按钮，已配药与已过期显示查看详情与再次开方按钮，待审核与已驳回显示查看详情按钮，常用于互联网医院、电子处方与在线购药列表。",
+      "docUrl": "/components/prescription-card/",
+      "props": [
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "处方标题 / 诊断",
+          "default": "''"
+        },
+        {
+          "name": "department",
+          "required": false,
+          "type": "string",
+          "description": "科室（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "prescriptionNo",
+          "required": false,
+          "type": "string",
+          "description": "处方编号（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "patientName",
+          "required": false,
+          "type": "string",
+          "description": "患者姓名（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "doctorName",
+          "required": false,
+          "type": "string",
+          "description": "医生姓名（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "issueDate",
+          "required": false,
+          "type": "string",
+          "description": "开具日期文案（与有效期为空时不显示该行）",
+          "default": "''"
+        },
+        {
+          "name": "expiryDate",
+          "required": false,
+          "type": "string",
+          "description": "有效期日期文案（与开具日期为空时不显示该行）",
+          "default": "''"
+        },
+        {
+          "name": "medicationSummary",
+          "required": false,
+          "type": "string",
+          "description": "用药摘要（与药品数量为空时不显示用药行）",
+          "default": "''"
+        },
+        {
+          "name": "itemCount",
+          "required": false,
+          "type": "number | string",
+          "description": "药品数量（非负有限数字或数字字符串向下取整并显示为“共 N 种”，非数字字符串原样显示，为空、负数或非有限数字不显示）",
+          "default": "''"
+        },
+        {
+          "name": "amount",
+          "required": false,
+          "type": "number | string",
+          "description": "费用金额（非负有限数字或数字字符串保留两位小数并加货币符号，非数字字符串原样显示，为空、负数或非有限数字不显示）",
+          "default": "''"
+        },
+        {
+          "name": "currency",
+          "required": false,
+          "type": "string",
+          "description": "货币符号（费用金额为数字时使用）",
+          "default": "'¥'"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'pending' | 'approved' | 'dispensed' | 'expired' | 'rejected'",
+          "description": "状态（非法值回退为 pending）",
+          "default": "'pending'"
+        },
+        {
+          "name": "dispenseText",
+          "required": false,
+          "type": "string",
+          "description": "自定义购药/配药按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "reorderText",
+          "required": false,
+          "type": "string",
+          "description": "自定义再次开方按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "detailText",
+          "required": false,
+          "type": "string",
+          "description": "自定义查看详情按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "copyText",
+          "required": false,
+          "type": "string",
+          "description": "自定义复制按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isCopyable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示复制处方编号按钮",
+          "default": "true"
+        },
+        {
+          "name": "isShowActions",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示操作按钮（已审核为购药/配药，已配药与已过期为查看详情与再次开方，待审核与已驳回为查看详情）",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击、复制与操作按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签（为空时由“处方”、标题、处方编号与状态文案以空格拼接）",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-prescription-card title=\"上呼吸道感染\" department=\"呼吸内科\" prescription-no=\"RX20261225001\" patient-name=\"张三\" doctor-name=\"李医生\" issue-date=\"2026-12-25\" expiry-date=\"2026-12-28\" medication-summary=\"阿莫西林胶囊 等\" :item-count=\"3\" :amount=\"86.5\" status=\"approved\" @onDispense=\"onDispense\" />"
+        },
+        {
+          "title": "已配药",
+          "code": "<see-prescription-card title=\"高血压复诊\" department=\"心血管内科\" prescription-no=\"RX20261220008\" patient-name=\"张三\" doctor-name=\"王医生\" medication-summary=\"硝苯地平缓释片\" :item-count=\"1\" :amount=\"32\" status=\"dispensed\" @onReorder=\"onReorder\" @onDetail=\"onDetail\" />"
+        }
+      ],
+      "related": ["SeeClinicCard", "SeeInsuranceCard", "SeeBillCard"]
     },
     {
       "name": "SeePrice",

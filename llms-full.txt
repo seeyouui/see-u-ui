@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 209 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 210 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -6713,6 +6713,45 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-points-card :points="5600" status="frozen" @onDetail="onDetail" />
+```
+
+### PrescriptionCard 处方卡片 `<see-prescription-card>`
+
+处方卡片：展示处方标题/诊断、处方编号（可复制）、患者姓名、医生与科室、开具/有效期日期、用药摘要与药品数量、费用金额，支持待审核/已审核/已配药/已过期/已驳回状态；已审核显示购药/配药按钮，已配药与已过期显示查看详情与再次开方按钮，待审核与已驳回显示查看详情按钮，常用于互联网医院、电子处方与在线购药列表。
+文档: https://www.seeuui.cn/components/prescription-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 处方标题 / 诊断 |
+| department | `string` | 否 | '' | 科室（为空时不显示） |
+| prescriptionNo | `string` | 否 | '' | 处方编号（为空时不显示） |
+| patientName | `string` | 否 | '' | 患者姓名（为空时不显示） |
+| doctorName | `string` | 否 | '' | 医生姓名（为空时不显示） |
+| issueDate | `string` | 否 | '' | 开具日期文案（与有效期为空时不显示该行） |
+| expiryDate | `string` | 否 | '' | 有效期日期文案（与开具日期为空时不显示该行） |
+| medicationSummary | `string` | 否 | '' | 用药摘要（与药品数量为空时不显示用药行） |
+| itemCount | `number \| string` | 否 | '' | 药品数量（非负有限数字或数字字符串向下取整并显示为“共 N 种”，非数字字符串原样显示，为空、负数或非有限数字不显示） |
+| amount | `number \| string` | 否 | '' | 费用金额（非负有限数字或数字字符串保留两位小数并加货币符号，非数字字符串原样显示，为空、负数或非有限数字不显示） |
+| currency | `string` | 否 | '¥' | 货币符号（费用金额为数字时使用） |
+| status | `'pending' \| 'approved' \| 'dispensed' \| 'expired' \| 'rejected'` | 否 | 'pending' | 状态（非法值回退为 pending） |
+| dispenseText | `string` | 否 | '' | 自定义购药/配药按钮文案（空则使用内置文案） |
+| reorderText | `string` | 否 | '' | 自定义再次开方按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制处方编号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（已审核为购药/配药，已配药与已过期为查看详情与再次开方，待审核与已驳回为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“处方”、标题、处方编号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-prescription-card title="上呼吸道感染" department="呼吸内科" prescription-no="RX20261225001" patient-name="张三" doctor-name="李医生" issue-date="2026-12-25" expiry-date="2026-12-28" medication-summary="阿莫西林胶囊 等" :item-count="3" :amount="86.5" status="approved" @onDispense="onDispense" />
+```
+```html
+<see-prescription-card title="高血压复诊" department="心血管内科" prescription-no="RX20261220008" patient-name="张三" doctor-name="王医生" medication-summary="硝苯地平缓释片" :item-count="1" :amount="32" status="dispensed" @onReorder="onReorder" @onDetail="onDetail" />
 ```
 
 ### Price 价格 `<see-price>`

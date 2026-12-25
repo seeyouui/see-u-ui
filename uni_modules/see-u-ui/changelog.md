@@ -216,3 +216,5 @@
 - feat(charging-card): add SeeChargingCard charging card with station name, charger code and copy, connector type, power, battery SOC bar, energy, duration, fee, status, reserve, start, stop, pay, detail, report and cancel buttons
 
 - feat(clinic-card): add SeeClinicCard clinic card with hospital and department, doctor and title, queue number and copy, patient, appointment time, room, fee, status, cancel, check-in, view queue, detail, report and rebook buttons
+
+- feat(prescription-card): add SeePrescriptionCard prescription card with title, prescription number and copy, patient, doctor, department, issue and expiry dates, medication summary, item count, amount, status, dispense, reorder and detail buttons
