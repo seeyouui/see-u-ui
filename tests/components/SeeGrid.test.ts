@@ -1,3 +1,4 @@
+import { h, nextTick } from 'vue'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import SeeGrid from '../../uni_modules/see-u-ui/components/see-grid/see-grid.vue'
@@ -136,5 +137,67 @@ describe('SeeGridItem 组件测试', () => {
       })
       expect(wrapper.html()).toContain('自定义文字')
     })
+  })
+})
+
+describe('SeeGrid keyboard, a11y and columns edge cases', () => {
+  const mountGrid = (gridProps: Record<string, unknown>) =>
+    mount(SeeGrid, {
+      props: gridProps,
+      slots: { default: () => [h(SeeGridItem, { text: 'a', index: 0 }), h(SeeGridItem, { text: 'b', index: 1 })] }
+    })
+  const widths = (w: ReturnType<typeof mount>) => w.findAll('.see-grid-item').map((i) => /width:\s*([^;]+)/.exec(i.attributes('style') || '')?.[1])
+  const fire = async (w: ReturnType<typeof mount>, key: string, repeat = false) => {
+    const ev = new KeyboardEvent('keydown', { key, repeat, bubbles: true, cancelable: true })
+    w.findAll('.see-grid-item')[1].element.dispatchEvent(ev)
+    await nextTick()
+    return ev
+  }
+
+  it('gives clickable items button semantics and a tabindex', () => {
+    const w = mountGrid({ isClickable: true })
+    const items = w.findAll('.see-grid-item')
+    expect(items.map((i) => i.attributes('role'))).toEqual(['button', 'button'])
+    expect(items.map((i) => i.attributes('tabindex'))).toEqual(['0', '0'])
+  })
+
+  it('does not make non-clickable items buttons', () => {
+    const w = mountGrid({})
+    expect(w.find('.see-grid-item').attributes('role')).toBeUndefined()
+    expect(w.find('.see-grid-item').attributes('tabindex')).toBeUndefined()
+  })
+
+  it('activates a clickable item with Enter or Space, prevents the default action and ignores repeated keydown', async () => {
+    const w = mountGrid({ isClickable: true })
+    await fire(w, ' ', true)
+    expect(w.findAllComponents(SeeGridItem)[1].emitted('onClick')).toBeUndefined()
+    const ev = await fire(w, ' ')
+    expect(ev.defaultPrevented).toBe(true)
+    expect(w.findAllComponents(SeeGridItem)[1].emitted('onClick')?.[0]).toEqual([1])
+    await fire(w, 'Enter')
+    expect(w.findAllComponents(SeeGridItem)[1].emitted('onClick')).toHaveLength(2)
+  })
+
+  it('ignores keyboard activation when the grid is not clickable', async () => {
+    const w = mountGrid({})
+    await fire(w, 'Enter')
+    expect(w.findAllComponents(SeeGridItem)[1].emitted('onClick')).toBeUndefined()
+  })
+
+  it('falls back to 4 columns when columns is invalid', () => {
+    for (const bad of [0, -2, NaN, Infinity, 'abc']) {
+      const w = mountGrid({ columns: bad })
+      expect(widths(w)).toEqual(['25%', '25%'])
+    }
+  })
+
+  it('floors a fractional columns value', () => {
+    const w = mountGrid({ columns: 2.5 })
+    expect(widths(w)).toEqual(['50%', '50%'])
+  })
+
+  it('falls back to 4 columns for a standalone item with invalid columns', () => {
+    const w = mount(SeeGridItem, { props: { text: 'a' } })
+    expect(/width:\s*([^;]+)/.exec(w.attributes('style') || '')?.[1]).toBe('25%')
   })
 })
