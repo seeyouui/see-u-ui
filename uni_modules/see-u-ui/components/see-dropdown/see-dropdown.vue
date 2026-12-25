@@ -1,7 +1,7 @@
 <template>
   <view class="see-dropdown">
     <!-- 菜单栏 -->
-    <view class="see-dropdown__menu">
+    <view class="see-dropdown__menu" :style="menuStyle">
       <slot name="menu" />
     </view>
 
@@ -16,7 +16,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, provide, computed } from 'vue'
+import { ref, provide, computed, onMounted, onBeforeUnmount } from 'vue'
 import type { SeeDropdownProps, SeeDropdownItemProps, SeeDropdownEmits, SeeDropdownExpose, DropdownContext } from './type'
 
 defineOptions({ name: 'SeeDropdown' })
@@ -47,6 +47,11 @@ const panelsStyle = computed(() => ({
   zIndex: String(props.zIndex + 1)
 }))
 
+// 菜单栏需要位于遮罩之上，否则展开后点击其它菜单项会先命中遮罩而被关闭，无法直接切换
+const menuStyle = computed(() => ({
+  zIndex: String(props.zIndex + 2)
+}))
+
 /** ---------- provide/inject ---------- */
 const registerItem = (item: SeeDropdownItemProps) => {
   if (!items.value.find((i) => i.name === item.name)) {
@@ -56,6 +61,24 @@ const registerItem = (item: SeeDropdownItemProps) => {
 
 const unregisterItem = (name: string) => {
   items.value = items.value.filter((i) => i.name !== name)
+  // 展开中的菜单项被移除时关闭面板，避免留下没有对应菜单项的面板和遮罩
+  if (activeItem.value === name) {
+    activeItem.value = null
+    emit('onClose', name)
+  }
+}
+
+const isItemDisabled = (name: string) => {
+  return items.value.find((i) => i.name === name)?.isDisabled === true
+}
+
+const setItemDisabled = (name: string, disabled: boolean) => {
+  const item = items.value.find((i) => i.name === name)
+  if (item) item.isDisabled = disabled
+  if (disabled && activeItem.value === name) {
+    activeItem.value = null
+    emit('onClose', name)
+  }
 }
 
 const openItem = (name: string) => {
@@ -97,7 +120,8 @@ provide<DropdownContext>('see-dropdown', {
   openItem,
   closeItem,
   closeAll,
-  emitChange
+  emitChange,
+  setItemDisabled
 })
 
 /** ---------- methods ---------- */
@@ -107,9 +131,35 @@ const handleOverlayClick = () => {
   }
 }
 
+// open 只负责打开：已展开时保持不变，目标菜单项被禁用时不打开
 const open = (name: string) => {
-  openItem(name)
+  if (activeItem.value === name || isItemDisabled(name)) return
+  if (activeItem.value) {
+    emit('onClose', activeItem.value)
+  }
+  activeItem.value = name
+  emit('onOpen', name)
 }
+
+// #ifdef H5
+const handleDocumentKeydown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && activeItem.value) {
+    closeAll()
+  }
+}
+// #endif
+
+onMounted(() => {
+  // #ifdef H5
+  document.addEventListener('keydown', handleDocumentKeydown)
+  // #endif
+})
+
+onBeforeUnmount(() => {
+  // #ifdef H5
+  document.removeEventListener('keydown', handleDocumentKeydown)
+  // #endif
+})
 
 const close = (name: string) => {
   closeItem(name)
@@ -135,6 +185,7 @@ defineExpose<SeeDropdownExpose>({
   width: 100%;
 
   &__menu {
+    position: relative;
     display: flex;
     align-items: center;
     height: var(--see-dropdown-menu-height, 88rpx);

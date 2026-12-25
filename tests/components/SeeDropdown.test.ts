@@ -223,3 +223,177 @@ describe('SeeDropdown', () => {
     expect(isPanelsVisible(wrapper)).toBe(true)
   })
 })
+
+describe('SeeDropdown open state, Escape and a11y', () => {
+  const pressEscape = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+  const zOf = (w: ReturnType<typeof mount>, sel: string) => Number(/z-index:\s*(\d+)/.exec(w.find(sel).attributes('style') || '')?.[1])
+
+  it('expose.open keeps an already open panel open', async () => {
+    const wrapper = mount(TestWrapper)
+    ;(wrapper.vm as any).open('sort')
+    await wrapper.vm.$nextTick()
+    ;(wrapper.vm as any).open('sort')
+    await wrapper.vm.$nextTick()
+    expect(isPanelsVisible(wrapper)).toBe(true)
+    const dd = wrapper.findComponent(SeeDropdown)
+    expect(dd.emitted('onOpen')).toHaveLength(1)
+    expect(dd.emitted('onClose')).toBeUndefined()
+  })
+
+  it('expose.open switches from another open panel', async () => {
+    const wrapper = mount(TestWrapper)
+    ;(wrapper.vm as any).open('sort')
+    await wrapper.vm.$nextTick()
+    ;(wrapper.vm as any).open('filter')
+    await wrapper.vm.$nextTick()
+    const dd = wrapper.findComponent(SeeDropdown)
+    expect(dd.emitted('onClose')?.[0]?.[0]).toBe('sort')
+    expect(dd.emitted('onOpen')?.at(-1)?.[0]).toBe('filter')
+    expect(wrapper.findAll('.see-dropdown-item')[1].classes()).toContain('see-dropdown-item--active')
+  })
+
+  it('expose.open does not open a disabled item', async () => {
+    const wrapper = mount(TestWrapper, {
+      props: {
+        itemConfigs: [
+          { name: 'sort', title: '排序' },
+          { name: 'disabled', title: '禁用', isDisabled: true }
+        ]
+      }
+    })
+    ;(wrapper.vm as any).open('disabled')
+    await wrapper.vm.$nextTick()
+    expect(isPanelsVisible(wrapper)).toBe(false)
+    expect(wrapper.findComponent(SeeDropdown).emitted('onOpen')).toBeUndefined()
+  })
+
+  it('keeps the menu bar above the overlay so another item can be clicked', async () => {
+    const wrapper = mount(TestWrapper)
+    await wrapper.findAll('.see-dropdown-item')[0].trigger('tap')
+    await wrapper.vm.$nextTick()
+    expect(zOf(wrapper, '.see-dropdown__menu')).toBeGreaterThan(zOf(wrapper, '.see-dropdown__overlay'))
+    expect(zOf(wrapper, '.see-dropdown__panels')).toBeGreaterThan(zOf(wrapper, '.see-dropdown__overlay'))
+  })
+
+  it('closes the open panel on Escape and removes the listener on unmount', async () => {
+    const wrapper = mount(TestWrapper)
+    await wrapper.findAll('.see-dropdown-item')[0].trigger('tap')
+    await wrapper.vm.$nextTick()
+    pressEscape()
+    await wrapper.vm.$nextTick()
+    expect(isPanelsVisible(wrapper)).toBe(false)
+    expect(wrapper.findComponent(SeeDropdown).emitted('onClose')?.[0]?.[0]).toBe('sort')
+
+    await wrapper.findAll('.see-dropdown-item')[0].trigger('tap')
+    await wrapper.vm.$nextTick()
+    const dd = wrapper.findComponent(SeeDropdown)
+    wrapper.unmount()
+    // 卸载时展开中的菜单项被移除，会触发一次 onClose；之后的 Escape 不应再触发
+    const closedAfterUnmount = dd.emitted('onClose')?.length ?? 0
+    pressEscape()
+    expect(dd.emitted('onClose')?.length ?? 0).toBe(closedAfterUnmount)
+  })
+
+  it('Escape does nothing when no panel is open', async () => {
+    const wrapper = mount(TestWrapper)
+    pressEscape()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.findComponent(SeeDropdown).emitted('onClose')).toBeUndefined()
+  })
+
+  it('menu items expose button role, expanded state and tab order', async () => {
+    const wrapper = mount(TestWrapper, {
+      props: {
+        itemConfigs: [
+          { name: 'sort', title: '排序' },
+          { name: 'disabled', title: '禁用', isDisabled: true }
+        ]
+      }
+    })
+    const items = wrapper.findAll('.see-dropdown-item')
+    expect(items[0].attributes('role')).toBe('button')
+    expect(items[0].attributes('aria-expanded')).toBe('false')
+    expect(items[0].attributes('tabindex')).toBe('0')
+    expect(items[1].attributes('aria-disabled')).toBe('true')
+    expect(items[1].attributes('tabindex')).toBe('-1')
+    await items[0].trigger('tap')
+    await wrapper.vm.$nextTick()
+    expect(items[0].attributes('aria-expanded')).toBe('true')
+  })
+
+  it('toggles a menu item with Enter and Space', async () => {
+    const wrapper = mount(TestWrapper)
+    const item = wrapper.findAll('.see-dropdown-item')[0]
+    await item.trigger('keydown', { key: 'Enter' })
+    await wrapper.vm.$nextTick()
+    expect(isPanelsVisible(wrapper)).toBe(true)
+    await item.trigger('keydown', { key: ' ' })
+    await wrapper.vm.$nextTick()
+    expect(isPanelsVisible(wrapper)).toBe(false)
+    await item.trigger('keydown', { key: 'a' })
+    await wrapper.vm.$nextTick()
+    expect(isPanelsVisible(wrapper)).toBe(false)
+  })
+
+  it('disabled menu item ignores keyboard activation', async () => {
+    const wrapper = mount(TestWrapper, {
+      props: { itemConfigs: [{ name: 'disabled', title: '禁用', isDisabled: true }] }
+    })
+    await wrapper.find('.see-dropdown-item').trigger('keydown', { key: 'Enter' })
+    await wrapper.vm.$nextTick()
+    expect(isPanelsVisible(wrapper)).toBe(false)
+  })
+})
+
+describe('SeeDropdown dynamic items', () => {
+  const Dynamic = defineComponent({
+    props: {
+      showSort: { type: Boolean, default: true },
+      sortDisabled: { type: Boolean, default: false }
+    },
+    setup(props) {
+      return () =>
+        h(SeeDropdown, null, {
+          menu: () => [
+            props.showSort ? h(SeeDropdownItem, { name: 'sort', title: '排序', isDisabled: props.sortDisabled }) : null,
+            h(SeeDropdownItem, { name: 'filter', title: '筛选' })
+          ],
+          panels: () => [h('view', { class: 'panel-sort' }, 'sort'), h('view', { class: 'panel-filter' }, 'filter')]
+        })
+    }
+  })
+
+  it('closes the panel and overlay when the open item is removed', async () => {
+    const wrapper = mount(Dynamic)
+    await wrapper.findAll('.see-dropdown-item')[0].trigger('tap')
+    await wrapper.vm.$nextTick()
+    expect(isPanelsVisible(wrapper)).toBe(true)
+    await wrapper.setProps({ showSort: false })
+    await wrapper.vm.$nextTick()
+    expect(isPanelsVisible(wrapper)).toBe(false)
+    expect(wrapper.find('.see-dropdown__overlay').exists()).toBe(false)
+    expect(wrapper.findComponent(SeeDropdown).emitted('onClose')?.[0]?.[0]).toBe('sort')
+  })
+
+  it('keeps another open panel when a closed item is removed', async () => {
+    const wrapper = mount(Dynamic)
+    await wrapper.findAll('.see-dropdown-item')[1].trigger('tap')
+    await wrapper.vm.$nextTick()
+    await wrapper.setProps({ showSort: false })
+    await wrapper.vm.$nextTick()
+    expect(isPanelsVisible(wrapper)).toBe(true)
+  })
+
+  it('closes the panel when the open item becomes disabled', async () => {
+    const wrapper = mount(Dynamic)
+    await wrapper.findAll('.see-dropdown-item')[0].trigger('tap')
+    await wrapper.vm.$nextTick()
+    expect(isPanelsVisible(wrapper)).toBe(true)
+    await wrapper.setProps({ sortDisabled: true })
+    await wrapper.vm.$nextTick()
+    expect(isPanelsVisible(wrapper)).toBe(false)
+    ;(wrapper.findComponent(SeeDropdown).vm as any).open('sort')
+    await wrapper.vm.$nextTick()
+    expect(isPanelsVisible(wrapper)).toBe(false)
+  })
+})

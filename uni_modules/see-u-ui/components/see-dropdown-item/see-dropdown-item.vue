@@ -5,7 +5,12 @@
       'see-dropdown-item--active': isActive,
       'see-dropdown-item--disabled': isDisabled
     }"
+    role="button"
+    :aria-expanded="isActive ? 'true' : 'false'"
+    :aria-disabled="isDisabled ? 'true' : 'false'"
+    :tabindex="isDisabled ? -1 : 0"
     @tap="handleClick"
+    @keydown="handleKeydown"
   >
     <text class="see-dropdown-item__title" :class="{ 'see-dropdown-item__title--active': isActive }">
       {{ displayTitle }}
@@ -15,7 +20,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, inject, onMounted, onUnmounted } from 'vue'
+import { computed, inject, onMounted, onUnmounted, watch } from 'vue'
 import { useI18n } from '../../locale'
 import type { SeeDropdownItemProps, DropdownContext } from '../see-dropdown/type'
 
@@ -50,6 +55,16 @@ const handleClick = () => {
   dropdownCtx?.openItem(props.name)
 }
 
+const handleKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (props.isDisabled) return
+  if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+    e.preventDefault?.()
+    handleClick()
+  }
+  // #endif
+}
+
 /** ---------- lifecycle ---------- */
 onMounted(() => {
   dropdownCtx?.registerItem({
@@ -61,6 +76,13 @@ onMounted(() => {
     placeholder: props.placeholder
   })
 })
+
+watch(
+  () => props.isDisabled,
+  (disabled) => {
+    dropdownCtx?.setItemDisabled?.(props.name, disabled)
+  }
+)
 
 onUnmounted(() => {
   dropdownCtx?.unregisterItem(props.name)
