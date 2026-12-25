@@ -34,11 +34,20 @@
         :class="{ 'is-disabled': props.isDisableSave }"
         role="button"
         :aria-disabled="props.isDisableSave ? 'true' : undefined"
+        :tabindex="props.isDisableSave ? -1 : 0"
         @tap="handleSave"
+        @keydown="onButtonKeydown($event, handleSave)"
       >
         <text class="see-contact-edit__btn-text">{{ resolvedSaveText }}</text>
       </view>
-      <view v-if="props.isShowDelete" class="see-contact-edit__btn see-contact-edit__btn--delete" role="button" @tap="handleDelete">
+      <view
+        v-if="props.isShowDelete"
+        class="see-contact-edit__btn see-contact-edit__btn--delete"
+        role="button"
+        tabindex="0"
+        @tap="handleDelete"
+        @keydown="onButtonKeydown($event, handleDelete)"
+      >
         <text class="see-contact-edit__btn-text see-contact-edit__btn-text--delete">{{ resolvedDeleteText }}</text>
       </view>
     </view>
@@ -83,12 +92,22 @@ const emptyInfo = (): ContactEditInfo => ({
 
 const inner = reactive<ContactEditInfo>(emptyInfo())
 
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
+
+/** 文本字段统一转为字符串；数字（如数字类型的电话）会被转换，null / 对象转为空串 */
+function toText(v: unknown): string {
+  if (typeof v === 'string') return v
+  if (typeof v === 'number') return Number.isFinite(v) ? String(v) : ''
+  return ''
+}
+
 function syncFromModel(val?: ContactEditInfo) {
-  const src = val || {}
+  // modelValue 为 null 或非对象时按空联系人处理
+  const src: Record<string, unknown> = isRecord(val) ? val : {}
   Object.assign(inner, emptyInfo(), {
-    id: src.id,
-    name: src.name ?? '',
-    tel: src.tel ?? '',
+    id: typeof src.id === 'string' || typeof src.id === 'number' ? src.id : undefined,
+    name: toText(src.name),
+    tel: toText(src.tel),
     isDefault: !!src.isDefault
   })
 }
@@ -140,8 +159,9 @@ function onDefaultChange(checked: boolean) {
 }
 
 function validate(): string | null {
-  const name = (inner.name || '').trim()
-  const tel = (inner.tel || '').trim()
+  const name = toText(inner.name).trim()
+  // 电话中的空格（如 138 0013 8000）在校验时忽略
+  const tel = toText(inner.tel).replace(/\s+/g, '')
   if (!name) return t('contactEdit.errorName')
   if (!tel) return t('contactEdit.errorTel')
   if (!/^1\d{10}$/.test(tel) && !/^\+?\d{6,20}$/.test(tel)) {
@@ -164,6 +184,19 @@ function handleSave() {
 
 function handleDelete() {
   emit('onDelete', snapshot())
+}
+
+// ==================== 键盘操作（H5） ====================
+
+/** 保存 / 删除：Enter / Space 激活，阻止 Space 滚动页面，忽略长按重复 */
+function onButtonKeydown(e: KeyboardEvent, handler: () => void) {
+  // #ifdef H5
+  if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return
+  e.preventDefault?.()
+  e.stopPropagation?.()
+  if (e.repeat) return
+  handler()
+  // #endif
 }
 
 defineExpose({
