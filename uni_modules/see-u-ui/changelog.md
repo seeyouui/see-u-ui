@@ -165,3 +165,5 @@
 - feat(approval-card): add SeeApprovalCard approval card with title, approval no and copy, applicant, apply time, amount, reason, status, approve and reject buttons and detail button
 
 - feat(expense-card): add SeeExpenseCard expense card with title, expense no and copy, applicant, category, date, amount, item count, note, status, submit and edit buttons and detail button
+
+- feat(leave-card): add SeeLeaveCard leave card with title, leave no and copy, applicant, start and end time, duration, reason, status, withdraw, approve and reject buttons and detail button
