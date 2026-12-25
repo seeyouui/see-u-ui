@@ -12276,6 +12276,123 @@
           "slots": []
         },
         {
+          "name": "see-parking-card",
+          "description": "停车卡片：展示车牌号、停车场名称、入场时间、停车时长与费用，支持停车中/待缴费/已缴费/已离场状态与操作按钮，常用于停车缴费、停车记录与离场凭证。",
+          "doc-url": "https://www.seeuui.cn/components/parking-card/",
+          "attributes": [
+            {
+              "name": "plate",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "车牌号",
+              "default": "''"
+            },
+            {
+              "name": "lotName",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "停车场名称",
+              "default": "''"
+            },
+            {
+              "name": "entryTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "入场时间文案",
+              "default": "''"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "停车时长（分钟）",
+              "default": "0"
+            },
+            {
+              "name": "fee",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "停车费用",
+              "default": "0"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "费用小数位数（0-4）",
+              "default": "2"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'parking' | 'unpaid' | 'paid' | 'finished'"
+              },
+              "description": "状态",
+              "default": "'parking'"
+            },
+            {
+              "name": "buttonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义按钮文案（空则按状态使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isShowButton",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-parse",
           "description": "富文本解析组件，将 HTML 字符串安全渲染为原生节点，支持标签样式注入、标签/属性白名单、图片点击预览与链接拦截",
           "doc-url": "https://www.seeuui.cn/components/parse/",

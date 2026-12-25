@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 182
+版本: 1.3.3 | 组件数: 183
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -189,6 +189,7 @@
 - `<see-logistics>` Logistics 物流信息：订单物流状态卡片：展示物流状态、最新轨迹与时间、承运商与运单号，支持复制运单号与点击查看详情。 [文档](https://www.seeuui.cn/components/logistics/)
 - `<see-member-card>` MemberCard 会员卡：会员卡：展示会员等级、昵称或卡号、积分、成长值升级进度与有效期，支持操作按钮与 gold/dark/primary 三种主题，常用于会员中心与个人中心。 [文档](https://www.seeuui.cn/components/member-card/)
 - `<see-order-card>` OrderCard 订单卡片：订单列表卡片：店铺名、订单状态、订单号、商品行（图片/标题/规格/单价/数量）、件数与合计金额，底部操作区默认按状态给出按钮并支持插槽自定义。 [文档](https://www.seeuui.cn/components/order-card/)
+- `<see-parking-card>` ParkingCard 停车卡片：停车卡片：展示车牌号、停车场名称、入场时间、停车时长与费用，支持停车中/待缴费/已缴费/已离场状态与操作按钮，常用于停车缴费、停车记录与离场凭证。 [文档](https://www.seeuui.cn/components/parking-card/)
 - `<see-pay-button>` PayButton 支付栏：底部支付栏：展示应付金额与支付按钮，支持加载/禁用、固定底栏与安全区，适用于结算与收银台。 [文档](https://www.seeuui.cn/components/pay-button/)
 - `<see-pay-method>` PayMethod 支付方式：支付方式选择：以单选列表展示各支付方式的图标、名称、说明与标签，支持禁用单项或整体禁用，常用于收银台与订单确认页。 [文档](https://www.seeuui.cn/components/pay-method/)
 - `<see-pickup-code>` PickupCode 取货码：到店自提取货码卡片：分组展示取货码并支持复制，显示状态（待取货/已取货/已失效）、自提点名称、地址、有效期与提示文案。 [文档](https://www.seeuui.cn/components/pickup-code/)

@@ -98,6 +98,7 @@ const list = [
       { en: 'RedPacket', zh: '红包', url: '/pages/seeRedPacket/index' },
       { en: 'QueueCard', zh: '排队卡片', url: '/pages/seeQueueCard/index' },
       { en: 'TaskCard', zh: '任务卡片', url: '/pages/seeTaskCard/index' },
+      { en: 'ParkingCard', zh: '停车卡片', url: '/pages/seeParkingCard/index' },
       { en: 'Installment', zh: '分期付款', url: '/pages/seeInstallment/index' },
       { en: 'InviteCard', zh: '邀请卡片', url: '/pages/seeInviteCard/index' },
       { en: 'BookingCard', zh: '预约卡片', url: '/pages/seeBookingCard/index' },

@@ -331,6 +331,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeParkingCard/index",
+      "style": {
+        "navigationBarTitleText": "ParkingCard 停车卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",

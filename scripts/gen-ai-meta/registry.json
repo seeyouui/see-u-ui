@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T06:08:41.910Z",
-  "total": 182,
-  "withMeta": 182,
+  "generatedAt": "2026-12-25T06:25:11.969Z",
+  "total": 183,
+  "withMeta": 183,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -11249,6 +11249,114 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeParkingCard",
+      "tag": "see-parking-card",
+      "title": "停车卡片",
+      "titleEn": "ParkingCard",
+      "category": "业务组件",
+      "description": "停车卡片：展示车牌号、停车场名称、入场时间、停车时长与费用，支持停车中/待缴费/已缴费/已离场状态与操作按钮，常用于停车缴费、停车记录与离场凭证。",
+      "docUrl": "/components/parking-card/",
+      "props": [
+        {
+          "name": "plate",
+          "required": false,
+          "type": "string",
+          "description": "车牌号",
+          "default": "''"
+        },
+        {
+          "name": "lotName",
+          "required": false,
+          "type": "string",
+          "description": "停车场名称",
+          "default": "''"
+        },
+        {
+          "name": "entryTime",
+          "required": false,
+          "type": "string",
+          "description": "入场时间文案",
+          "default": "''"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "type": "number",
+          "description": "停车时长（分钟）",
+          "default": "0"
+        },
+        {
+          "name": "fee",
+          "required": false,
+          "type": "number | string",
+          "description": "停车费用",
+          "default": "0"
+        },
+        {
+          "name": "decimals",
+          "required": false,
+          "type": "number",
+          "description": "费用小数位数（0-4）",
+          "default": "2"
+        },
+        {
+          "name": "currency",
+          "required": false,
+          "type": "string",
+          "description": "货币符号",
+          "default": "'¥'"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'parking' | 'unpaid' | 'paid' | 'finished'",
+          "description": "状态",
+          "default": "'parking'"
+        },
+        {
+          "name": "buttonText",
+          "required": false,
+          "type": "string",
+          "description": "自定义按钮文案（空则按状态使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isShowButton",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示操作按钮",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击与操作按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-parking-card plate=\"粤B·12345\" lot-name=\"万象城停车场\" entry-time=\"2026-12-25 10:30\" :duration=\"95\" :fee=\"12\" status=\"unpaid\" @onAction=\"onAction\" />"
+        },
+        {
+          "title": "已缴费",
+          "code": "<see-parking-card plate=\"粤B·12345\" lot-name=\"万象城停车场\" :duration=\"95\" :fee=\"12\" status=\"paid\" />"
+        }
+      ],
+      "related": ["SeeOrderCard", "SeePayButton", "SeePrice", "SeeLicensePlate"]
     },
     {
       "name": "SeeParse",
