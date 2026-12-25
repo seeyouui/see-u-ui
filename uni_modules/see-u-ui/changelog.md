@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(floating-bubble): cancel drag rAF on unmount/disable, reset moved flag after trailing tap, and add keyboard activation
 - feat(member-card): add SeeMemberCard membership card with points, growth progress and themes
 
 - fix(floating-panel): cancel pending drag rAF on unmount/snapTo, ignore empty touch events, and add keyboard stepping on the slider header

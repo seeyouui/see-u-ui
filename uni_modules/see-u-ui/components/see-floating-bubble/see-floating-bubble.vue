@@ -6,7 +6,9 @@
     role="button"
     :aria-label="resolvedAriaLabel"
     :aria-disabled="isDisabled ? 'true' : 'false'"
+    :tabindex="isDisabled ? -1 : 0"
     @tap="handleClick"
+    @keydown="handleKeydown"
     @touchstart="onTouchStart"
     @touchmove.stop.prevent="onTouchMove"
     @touchend="onTouchEnd"
@@ -42,7 +44,7 @@
  * @event {Function} update:offset 偏移变化
  * @event {Function} onOffsetChange 拖拽结束
  */
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import type { FloatingBubbleGap, FloatingBubbleMagnetic, FloatingBubbleOffset, SeeFloatingBubbleEmits, SeeFloatingBubbleProps } from './type'
 
@@ -92,9 +94,11 @@ const getWindowSize = () => {
   } catch {
     // ignore
   }
+  // #ifdef H5
   if (typeof window !== 'undefined') {
     return { width: window.innerWidth || 375, height: window.innerHeight || 667 }
   }
+  // #endif
   return { width: 375, height: 667 }
 }
 
@@ -145,6 +149,8 @@ let originY = 0
 /** Coalesce bubble drag offset writes to one frame (fewer re-renders / setData). */
 let moveRaf: RafHandle = 0
 let pendingOffset: FloatingBubbleOffset | null = null
+/** 卸载标记：防止卸载后 rAF 回调继续写状态/emit */
+let isUnmounted = false
 
 watch(
   () => props.offset,
@@ -217,14 +223,30 @@ const applyMagnet = (offset: FloatingBubbleOffset): FloatingBubbleOffset => {
 }
 
 const emitOffset = (offset: FloatingBubbleOffset, ended = false) => {
+  if (isUnmounted) return
   emit('update:offset', offset)
   if (ended) emit('onOffsetChange', offset)
 }
 
 const handleClick = () => {
-  if (props.isDisabled) return
-  if (moved.value) return
+  if (isUnmounted || props.isDisabled) return
+  if (moved.value) {
+    // 消费拖拽结束后的尾随 tap，避免后续鼠标点击/键盘激活被永久屏蔽
+    moved.value = false
+    return
+  }
   emit('onClick')
+}
+
+const handleKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (isUnmounted || props.isDisabled) return
+  if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+    e.preventDefault?.()
+    moved.value = false
+    emit('onClick')
+  }
+  // #endif
 }
 
 const cancelMoveRaf = () => {
@@ -236,12 +258,24 @@ const cancelMoveRaf = () => {
 
 const flushPendingMove = () => {
   moveRaf = 0
-  if (!pendingOffset) return
+  if (isUnmounted || !pendingOffset) {
+    pendingOffset = null
+    return
+  }
   const next = pendingOffset
   pendingOffset = null
   innerOffset.value = next
   emitOffset(next, false)
 }
+
+watch(canDrag, (allowed) => {
+  if (!allowed) {
+    cancelMoveRaf()
+    pendingOffset = null
+    dragging.value = false
+    moved.value = false
+  }
+})
 
 const scheduleMoveFlush = () => {
   if (moveRaf) return
@@ -283,7 +317,7 @@ const onTouchMove = (e: TouchEvent) => {
 }
 
 const onTouchEnd = () => {
-  if (!dragging.value) return
+  if (isUnmounted || !dragging.value) return
   cancelMoveRaf()
   flushPendingMove()
   dragging.value = false
@@ -293,6 +327,13 @@ const onTouchEnd = () => {
   innerOffset.value = next
   emitOffset(next, true)
 }
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  dragging.value = false
+  cancelMoveRaf()
+  pendingOffset = null
+})
 </script>
 
 <style lang="scss" scoped>
