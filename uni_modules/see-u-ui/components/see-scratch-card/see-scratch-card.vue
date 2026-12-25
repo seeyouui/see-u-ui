@@ -18,6 +18,7 @@
       @touchstart="onTouchStart"
       @touchmove="onTouchMove"
       @touchend="onTouchEnd"
+      @touchcancel="onTouchEnd"
     />
     <!-- #endif -->
   </view>
@@ -119,6 +120,10 @@ let isTouchActive = false
 let coverImageEl: HTMLImageElement | null = null
 /** coverImage 是否已加载完毕 */
 let coverImageLoaded = false
+/** 组件已卸载：异步初始化结束后不再绑定事件或写入状态 */
+let disposed = false
+/** onComplete 是否已触发（autoReveal=false 时避免重复触发） */
+let hasCompleted = false
 
 const instance = getCurrentInstance()
 
@@ -165,6 +170,7 @@ function refreshCanvasRect() {
 async function initCanvas() {
   refreshRpxRatio()
   await nextTick()
+  if (disposed) return
 
   // 从 props 计算 CSS 像素尺寸（不依赖 DOM 测量，避免布局未完成时拿到 0）
   const cssW = typeof props.width === 'number' ? rpx2px(props.width) : parseFloat(String(props.width)) || 300
@@ -243,6 +249,7 @@ async function initCanvas() {
     wrapperEl.addEventListener('touchstart', onTouchStart, { passive: false })
     wrapperEl.addEventListener('touchmove', onTouchMove, { passive: false })
     wrapperEl.addEventListener('touchend', onTouchEnd)
+    wrapperEl.addEventListener('touchcancel', onTouchEnd)
     wrapperEl.addEventListener('mousedown', onMouseDown)
     wrapperEl.addEventListener('mousemove', onMouseMove)
     window.addEventListener('mouseup', onMouseUp)
@@ -250,6 +257,10 @@ async function initCanvas() {
     // 预加载 coverImage
     if (props.coverImage) {
       await loadCoverImage()
+    }
+    if (disposed) {
+      removeH5Listeners()
+      return
     }
 
     drawCover()
@@ -271,6 +282,7 @@ async function initCanvas() {
     query
       .select('.see-scratch-card__canvas')
       .boundingClientRect((res: any) => {
+        if (disposed) return
         if (res) {
           canvasRect = { top: res.top || 0, left: res.left || 0, width: res.width || canvasPxWidth, height: res.height || canvasPxHeight }
         }
@@ -278,6 +290,23 @@ async function initCanvas() {
       .exec()
   } catch (err) {
     console.error('[SeeScratchCard] 小程序 canvas 初始化失败:', err)
+  }
+  // #endif
+}
+
+/** ---------- 移除 H5 事件监听 ---------- */
+function removeH5Listeners() {
+  // #ifdef H5
+  if (wrapperEl) {
+    wrapperEl.removeEventListener('touchstart', onTouchStart)
+    wrapperEl.removeEventListener('touchmove', onTouchMove)
+    wrapperEl.removeEventListener('touchend', onTouchEnd)
+    wrapperEl.removeEventListener('touchcancel', onTouchEnd)
+    wrapperEl.removeEventListener('mousedown', onMouseDown)
+    wrapperEl.removeEventListener('mousemove', onMouseMove)
+  }
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('mouseup', onMouseUp)
   }
   // #endif
 }
@@ -495,14 +524,25 @@ function setFillStyle(color: string) {
 }
 
 /** ---------- 通用坐标获取（兼容 touch 和 mouse）---------- */
+const isTouchEvent = (e: any) => typeof e?.type === 'string' && e.type.indexOf('touch') === 0
+
 function getTouchPoint(e: any): { x: number; y: number } | null {
-  // Touch 事件
-  const t = e.touches && e.touches[0]
+  if (!e) return null
+  // Touch 事件：touches 为空时尝试 changedTouches；仍无触点则忽略，避免退回到 (0, 0)
+  const t = (e.touches && e.touches[0]) || (isTouchEvent(e) && e.changedTouches && e.changedTouches[0])
   if (t) {
+    // #ifndef H5
+    // 小程序 canvas 触摸点的 x / y 相对 canvas 自身，页面滚动后依然准确
+    if (t.clientX === undefined && t.pageX === undefined && (t.x !== undefined || t.y !== undefined)) {
+      return { x: t.x ?? 0, y: t.y ?? 0 }
+    }
+    // #endif
     const x = (t.clientX ?? t.pageX ?? 0) - canvasRect.left
     const y = (t.clientY ?? t.pageY ?? 0) - canvasRect.top
     return { x, y }
   }
+
+  if (isTouchEvent(e)) return null
 
   // Mouse 事件
   if (e.clientX !== undefined) {
@@ -547,7 +587,8 @@ function eraseAt(cssX: number, cssY: number) {
 /** ---------- 触摸事件处理 ---------- */
 let __debugTouchCount = 0
 function startErase(e: any) {
-  if (props.isDisabled || isRevealed.value) return
+  if (disposed || props.isDisabled || isRevealed.value) return
+  if (isTouchEvent(e) && !getTouchPoint(e)) return
   isPressing = true
 
   // 刷新 canvas 位置（防止布局变化）
@@ -604,9 +645,10 @@ function moveErase(e: any) {
 }
 
 function endErase() {
-  if (props.isDisabled) return
+  const wasPressing = isPressing
   isPressing = false
   isTouchActive = false
+  if (props.isDisabled || !wasPressing) return
   void checkProgress()
 }
 
@@ -654,8 +696,15 @@ function scheduleProgressCheck() {
   void checkProgress()
 }
 
+/** 揭晓阈值限制在 0-100，非法值回退默认 60 */
+function resolveThreshold(): number {
+  const t = Number(props.threshold)
+  if (!Number.isFinite(t)) return 60
+  return Math.min(100, Math.max(0, t))
+}
+
 async function checkProgress() {
-  if (!ctx || isRevealed.value) return
+  if (disposed || !ctx || isRevealed.value) return
   let percent = 0
 
   // #ifdef H5
@@ -686,7 +735,8 @@ async function checkProgress() {
     progress.value = percent
     emit('onProgress', percent)
   }
-  if (percent >= props.threshold && !isRevealed.value) {
+  if (percent >= resolveThreshold() && !isRevealed.value && !hasCompleted) {
+    hasCompleted = true
     emit('onComplete', percent)
     if (props.autoReveal) {
       doClearAll()
@@ -719,6 +769,7 @@ function doClearAll() {
 function reveal() {
   if (isRevealed.value) return
   if (ctx) doClearAll()
+  hasCompleted = true
   isRevealed.value = true
   progress.value = 100
   emit('onProgress', 100)
@@ -727,6 +778,7 @@ function reveal() {
 
 function reset() {
   isRevealed.value = false
+  hasCompleted = false
   hasStarted.value = false
   progress.value = 0
   isPressing = false
@@ -752,16 +804,10 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-  // #ifdef H5
-  if (wrapperEl) {
-    wrapperEl.removeEventListener('touchstart', onTouchStart)
-    wrapperEl.removeEventListener('touchmove', onTouchMove)
-    wrapperEl.removeEventListener('touchend', onTouchEnd)
-    wrapperEl.removeEventListener('mousedown', onMouseDown)
-    wrapperEl.removeEventListener('mousemove', onMouseMove)
-    window.removeEventListener('mouseup', onMouseUp)
-  }
-  // #endif
+  disposed = true
+  isPressing = false
+  isTouchActive = false
+  removeH5Listeners()
   ctx = null
   canvasEl = null
   wrapperEl = null
