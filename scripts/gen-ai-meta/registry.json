@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T12:30:30.918Z",
-  "total": 203,
-  "withMeta": 203,
+  "generatedAt": "2026-12-25T12:46:16.178Z",
+  "total": 204,
+  "withMeta": 204,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -16564,6 +16564,177 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeShiftCard",
+      "tag": "see-shift-card",
+      "title": "排班卡片",
+      "titleEn": "ShiftCard",
+      "category": "业务组件",
+      "description": "排班卡片：展示班次名称、班次编号（可复制）、日期与星期、开始/结束时间与时长、地点/岗位、值班人与交接备注，支持待上班/值班中/已完成/已换班/休息状态；待上班显示申请调整与换班按钮，值班中显示交接与签到按钮，已完成/已换班/休息显示查看详情按钮，常用于企业排班、门店与酒店班表、医院护士排班与值班交接。",
+      "docUrl": "/components/shift-card/",
+      "props": [
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "班次名称/标题",
+          "default": "''"
+        },
+        {
+          "name": "shiftCode",
+          "required": false,
+          "type": "string",
+          "description": "班次编号（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "date",
+          "required": false,
+          "type": "string",
+          "description": "日期文案（与 weekday 都为空时不显示日期行）",
+          "default": "''"
+        },
+        {
+          "name": "weekday",
+          "required": false,
+          "type": "string",
+          "description": "星期文案（与 date 以空格拼接显示）",
+          "default": "''"
+        },
+        {
+          "name": "startTime",
+          "required": false,
+          "type": "string",
+          "description": "开始时间文案（为空时显示 -）",
+          "default": "''"
+        },
+        {
+          "name": "endTime",
+          "required": false,
+          "type": "string",
+          "description": "结束时间文案（为空时显示 -）",
+          "default": "''"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "type": "string",
+          "description": "班次时长文案（如 8 小时）",
+          "default": "''"
+        },
+        {
+          "name": "location",
+          "required": false,
+          "type": "string",
+          "description": "地点/岗位（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "assignee",
+          "required": false,
+          "type": "string",
+          "description": "值班人（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "note",
+          "required": false,
+          "type": "string",
+          "description": "交接备注（为空时不显示；最多显示 2 行，超出省略）",
+          "default": "''"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'upcoming' | 'onDuty' | 'completed' | 'swapped' | 'off'",
+          "description": "状态（非法值回退为 upcoming）",
+          "default": "'upcoming'"
+        },
+        {
+          "name": "swapText",
+          "required": false,
+          "type": "string",
+          "description": "自定义换班按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "requestChangeText",
+          "required": false,
+          "type": "string",
+          "description": "自定义申请调整按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "checkInText",
+          "required": false,
+          "type": "string",
+          "description": "自定义签到按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "handoffText",
+          "required": false,
+          "type": "string",
+          "description": "自定义交接按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "detailText",
+          "required": false,
+          "type": "string",
+          "description": "自定义查看详情按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "copyText",
+          "required": false,
+          "type": "string",
+          "description": "自定义复制按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isCopyable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示复制班次编号按钮",
+          "default": "true"
+        },
+        {
+          "name": "isShowActions",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示操作按钮（待上班为申请调整与换班，值班中为交接与签到，已完成/已换班/休息为查看详情）",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击、复制与操作按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签（为空时由“排班”、班次名称、班次编号、日期与星期、状态文案以空格拼接）",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-shift-card title=\"早班\" shift-code=\"SH20261228001\" date=\"2026-12-28\" weekday=\"周一\" start-time=\"08:00\" end-time=\"16:00\" duration=\"8 小时\" location=\"1F 前台\" assignee=\"张三\" status=\"upcoming\" @onSwap=\"onSwap\" @onRequestChange=\"onRequestChange\" />"
+        },
+        {
+          "title": "值班中（交接 / 签到）",
+          "code": "<see-shift-card title=\"夜班\" shift-code=\"SH20261225003\" date=\"2026-12-25\" weekday=\"周五\" start-time=\"22:00\" end-time=\"06:00\" duration=\"8 小时\" location=\"急诊科 护士站\" assignee=\"李四\" note=\"交接：3 床患者需每小时巡视\" status=\"onDuty\" @onCheckIn=\"onCheckIn\" @onHandoff=\"onHandoff\" />"
+        }
+      ],
+      "related": ["SeeAttendanceCard", "SeeLeaveCard", "SeeMeetingCard"]
     },
     {
       "name": "SeeSidebar",

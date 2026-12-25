@@ -18199,6 +18199,204 @@
           "slots": []
         },
         {
+          "name": "see-shift-card",
+          "description": "排班卡片：展示班次名称、班次编号（可复制）、日期与星期、开始/结束时间与时长、地点/岗位、值班人与交接备注，支持待上班/值班中/已完成/已换班/休息状态；待上班显示申请调整与换班按钮，值班中显示交接与签到按钮，已完成/已换班/休息显示查看详情按钮，常用于企业排班、门店与酒店班表、医院护士排班与值班交接。",
+          "doc-url": "https://www.seeuui.cn/components/shift-card/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "班次名称/标题",
+              "default": "''"
+            },
+            {
+              "name": "shiftCode",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "班次编号（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "date",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "日期文案（与 weekday 都为空时不显示日期行）",
+              "default": "''"
+            },
+            {
+              "name": "weekday",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "星期文案（与 date 以空格拼接显示）",
+              "default": "''"
+            },
+            {
+              "name": "startTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "开始时间文案（为空时显示 -）",
+              "default": "''"
+            },
+            {
+              "name": "endTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "结束时间文案（为空时显示 -）",
+              "default": "''"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "班次时长文案（如 8 小时）",
+              "default": "''"
+            },
+            {
+              "name": "location",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "地点/岗位（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "assignee",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "值班人（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "note",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "交接备注（为空时不显示；最多显示 2 行，超出省略）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'upcoming' | 'onDuty' | 'completed' | 'swapped' | 'off'"
+              },
+              "description": "状态（非法值回退为 upcoming）",
+              "default": "'upcoming'"
+            },
+            {
+              "name": "swapText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义换班按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "requestChangeText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义申请调整按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "checkInText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义签到按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "handoffText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义交接按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制班次编号按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（待上班为申请调整与换班，值班中为交接与签到，已完成/已换班/休息为查看详情）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“排班”、班次名称、班次编号、日期与星期、状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-sidebar",
           "description": "垂直侧边导航，用于分类切换。支持徽标/红点、禁用项、选中指示条与自定义宽度/颜色。",
           "doc-url": "https://www.seeuui.cn/components/sidebar/",

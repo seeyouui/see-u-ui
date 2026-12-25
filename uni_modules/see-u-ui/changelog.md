@@ -196,3 +196,5 @@
 - feat(vehicle-card): add SeeVehicleCard vehicle card with brand/model, plate number and copy, driver, mileage, fuel/battery level, inspection and insurance expiry, status, reserve, report, return and cancel buttons and detail button
 
 - feat(parcel-card): add SeeParcelCard parcel card with courier, tracking number and copy, pickup code, location, recipient, arrival and overdue time, status, track, show code and pickup buttons and detail button
+
+- feat(shift-card): add SeeShiftCard shift card with title, shift code and copy, date and weekday, start/end time and duration, location/post, assignee, handoff note, status, swap, request change, check-in and handoff buttons and detail button
