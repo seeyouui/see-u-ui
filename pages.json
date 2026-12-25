@@ -325,6 +325,14 @@
     },
 
     {
+      "path": "pages/seeInstallment/index",
+      "style": {
+        "navigationBarTitleText": "Installment 分期付款",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeInviteCard/index",
       "style": {
         "navigationBarTitleText": "InviteCard 邀请卡片",

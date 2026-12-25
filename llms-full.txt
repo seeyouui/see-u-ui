@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 180 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 181 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5745,6 +5745,36 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-group-buy title="保温杯" status="success" :price="19.9" :group-size="2" :joined="2" />
+```
+
+### Installment 分期付款 `<see-installment>`
+
+分期付款选择：展示分期金额与多个分期方案，自动计算每期应还金额与手续费，支持免息标记、选中状态（v-model）与确认按钮，常用于收银台、商品详情与账单分期。
+文档: https://www.seeuui.cn/components/installment/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| amount | `number` | 否 | 0 | 分期金额 |
+| plans | `InstallmentPlan[]` | 否 | [{ | 分期方案列表 periods: 3 }, { periods: 6 }, { periods: 12 }] |
+| feeRate | `number` | 否 | 0 | 默认手续费率（方案未单独设置 feeRate 时使用） |
+| modelValue | `number` | 否 | 0 | 当前选中的期数（v-model） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| decimals | `number` | 否 | 2 | 金额小数位数 |
+| title | `string` | 否 | '' | 标题（空则使用内置文案） |
+| confirmText | `string` | 否 | '' | 确认按钮文案（空则使用内置文案） |
+| isShowConfirm | `boolean` | 否 | true | 是否显示确认按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用选择与确认 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-installment v-model="periods" :amount="1200" :plans="[{ periods: 3 }, { periods: 6, feeRate: 0.045 }, { periods: 12, feeRate: 0.075 }]" @onConfirm="onConfirm" />
+```
+```html
+<see-installment :amount="999" :fee-rate="0.02" :decimals="2" />
 ```
 
 ### InviteCard 邀请卡片 `<see-invite-card>`
