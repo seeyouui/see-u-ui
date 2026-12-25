@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 211 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 212 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -6203,6 +6203,46 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-group-buy title="保温杯" status="success" :price="19.9" :group-size="2" :joined="2" />
+```
+
+### GymCard 健身卡 `<see-gym-card>`
+
+健身卡：展示场馆名称、卡号/预约码（可复制）、课程/套餐名称、教练、时间/有效期、剩余次数/天数与位置，支持生效中/已预约/已签到/已完成/已过期/已冻结状态；已预约显示取消预约与签到按钮，生效中显示查看详情与预约按钮，已过期显示查看详情与续费按钮，已冻结显示查看详情与解冻按钮，已签到与已完成显示查看详情与评价按钮，常用于健身房、运动场馆预约与会员卡列表。
+文档: https://www.seeuui.cn/components/gym-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| venue | `string` | 否 | '' | 场馆名称 |
+| plan | `string` | 否 | '' | 课程 / 套餐名称（为空时不显示） |
+| cardCode | `string` | 否 | '' | 卡号 / 预约码（为空时不显示） |
+| coach | `string` | 否 | '' | 教练（为空时不显示） |
+| period | `string` | 否 | '' | 时间 / 有效期文案（为空时不显示） |
+| remaining | `number \| string` | 否 | '' | 剩余次数 / 天数（非负有限数字或数字字符串向下取整并按 remainingUnit 显示为“N 次”或“N 天”，非数字字符串原样显示，为空、负数或非有限数字不显示） |
+| remainingUnit | `'sessions' \| 'days'` | 否 | 'sessions' | 剩余量单位（sessions 为次数，days 为天数；非法值按 sessions 处理） |
+| location | `string` | 否 | '' | 位置（为空时不显示） |
+| status | `'active' \| 'booked' \| 'checkedIn' \| 'completed' \| 'expired' \| 'frozen'` | 否 | 'active' | 状态（非法值回退为 active） |
+| bookText | `string` | 否 | '' | 自定义预约按钮文案（空则使用内置文案） |
+| cancelText | `string` | 否 | '' | 自定义取消预约按钮文案（空则使用内置文案） |
+| checkInText | `string` | 否 | '' | 自定义签到按钮文案（空则使用内置文案） |
+| renewText | `string` | 否 | '' | 自定义续费按钮文案（空则使用内置文案） |
+| unfreezeText | `string` | 否 | '' | 自定义解冻按钮文案（空则使用内置文案） |
+| reviewText | `string` | 否 | '' | 自定义评价按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制卡号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（已预约为取消预约与签到，生效中为查看详情与预约，已过期为查看详情与续费，已冻结为查看详情与解冻，已签到与已完成为查看详情与评价） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“健身卡”、场馆名称、卡号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-gym-card venue="星动健身（科技园店）" plan="年卡会员" card-code="GYM2026120001" coach="李教练" period="2026-01-01 至 2026-12-31" :remaining="365" remaining-unit="days" location="3F 力量区" status="active" @onBook="onBook" @onDetail="onDetail" />
+```
+```html
+<see-gym-card venue="星动健身（科技园店）" plan="动感单车课" card-code="BK20261226008" coach="王教练" period="2026-12-26 19:00-20:00" :remaining="8" location="2F 单车房" status="booked" @onCancel="onCancel" @onCheckIn="onCheckIn" />
 ```
 
 ### HotelCard 酒店卡片 `<see-hotel-card>`

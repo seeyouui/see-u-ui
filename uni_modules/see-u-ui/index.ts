@@ -89,6 +89,7 @@ export { SeeChargingCard } from './components/see-charging-card/index'
 export { SeeClinicCard } from './components/see-clinic-card/index'
 export { SeePrescriptionCard } from './components/see-prescription-card/index'
 export { SeeExamCard } from './components/see-exam-card/index'
+export { SeeGymCard } from './components/see-gym-card/index'
 export { SeeInstallment } from './components/see-installment/index'
 export { SeeInviteCard } from './components/see-invite-card/index'
 export { SeeQrcode } from './components/see-qrcode/index'
@@ -531,6 +532,7 @@ export type {
   PrescriptionCardStatus
 } from './components/see-prescription-card/type'
 export type { SeeExamCardProps, SeeExamCardEmits, SeeExamCardExpose, ExamCardStatus } from './components/see-exam-card/type'
+export type { SeeGymCardProps, SeeGymCardEmits, SeeGymCardExpose, GymCardStatus, GymCardRemainingUnit } from './components/see-gym-card/type'
 export type {
   SeeInstallmentProps,
   SeeInstallmentEmits,

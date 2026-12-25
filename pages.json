@@ -534,6 +534,13 @@
       }
     },
     {
+      "path": "pages/seeGymCard/index",
+      "style": {
+        "navigationBarTitleText": "GymCard 健身卡",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seePrescriptionCard/index",
       "style": {
         "navigationBarTitleText": "PrescriptionCard 处方卡片",
