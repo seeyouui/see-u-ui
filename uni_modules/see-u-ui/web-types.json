@@ -17899,6 +17899,132 @@
           "slots": []
         },
         {
+          "name": "see-ticket-card",
+          "description": "票券卡片：展示标题、场次、时间、地点、座位与分组票券码，支持未使用/已使用/已过期/已退款状态、复制票券码、使用按钮及 primary/orange/dark 三种主题，常用于电影票、演出票与门票订单。",
+          "doc-url": "https://www.seeuui.cn/components/ticket-card/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "票券标题",
+              "default": "''"
+            },
+            {
+              "name": "subtitle",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "副标题（如场次、票种）",
+              "default": "''"
+            },
+            {
+              "name": "time",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "使用时间",
+              "default": "''"
+            },
+            {
+              "name": "venue",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "地点",
+              "default": "''"
+            },
+            {
+              "name": "seat",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "座位",
+              "default": "''"
+            },
+            {
+              "name": "code",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "票券码（按 4 位分组展示）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'unused' | 'used' | 'expired' | 'refunded'"
+              },
+              "description": "状态",
+              "default": "'unused'"
+            },
+            {
+              "name": "isActionable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（仅未使用状态显示）",
+              "default": "true"
+            },
+            {
+              "name": "actionText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "操作按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制票券码按钮",
+              "default": "true"
+            },
+            {
+              "name": "theme",
+              "value": {
+                "kind": "expression",
+                "type": "'primary' | 'orange' | 'dark'"
+              },
+              "description": "主题",
+              "default": "'primary'"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击与按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-time-select",
           "description": "按固定步长生成可选时间点（如 09:00 / 09:30），底部弹层点选；适合预约、排班与营业时段选择，区别于滚轮 DatetimePicker。",
           "doc-url": "https://www.seeuui.cn/components/time-select/",

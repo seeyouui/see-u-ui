@@ -94,6 +94,7 @@ const list = [
       { en: 'GiftCard', zh: '礼品卡', url: '/pages/seeGiftCard/index' },
       { en: 'CheckIn', zh: '签到', url: '/pages/seeCheckIn/index' },
       { en: 'Wallet', zh: '钱包', url: '/pages/seeWallet/index' },
+      { en: 'TicketCard', zh: '票券卡片', url: '/pages/seeTicketCard/index' },
       { en: 'Textarea', zh: '文本域', url: '/pages/seeTextarea/index' },
       { en: 'Checkbox', zh: '复选框', url: '/pages/seeCheckbox/index' },
       { en: 'Radio', zh: '单选框', url: '/pages/seeRadio/index' },
