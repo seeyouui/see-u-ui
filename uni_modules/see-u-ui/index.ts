@@ -83,6 +83,7 @@ export { SeeVehicleCard } from './components/see-vehicle-card/index'
 export { SeeParcelCard } from './components/see-parcel-card/index'
 export { SeeShiftCard } from './components/see-shift-card/index'
 export { SeeOvertimeCard } from './components/see-overtime-card/index'
+export { SeeDeviceCard } from './components/see-device-card/index'
 export { SeeInstallment } from './components/see-installment/index'
 export { SeeInviteCard } from './components/see-invite-card/index'
 export { SeeQrcode } from './components/see-qrcode/index'
@@ -514,6 +515,7 @@ export type {
   OvertimeCardStatus,
   OvertimeCardCompensation
 } from './components/see-overtime-card/type'
+export type { SeeDeviceCardProps, SeeDeviceCardEmits, SeeDeviceCardExpose, DeviceCardStatus } from './components/see-device-card/type'
 export type {
   SeeInstallmentProps,
   SeeInstallmentEmits,
