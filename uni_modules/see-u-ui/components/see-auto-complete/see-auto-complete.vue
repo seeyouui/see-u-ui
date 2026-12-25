@@ -119,6 +119,15 @@ const remoteOptions = ref<AutoCompleteOption[]>([])
 let debounceTimer: ReturnType<typeof setTimeout> | null = null
 let blurTimer: ReturnType<typeof setTimeout> | null = null
 let requestSeq = 0
+/** 卸载标记：忽略卸载后才返回的异步联想结果 */
+let isUnmounted = false
+
+const clearBlurTimer = () => {
+  if (blurTimer) {
+    clearTimeout(blurTimer)
+    blurTimer = null
+  }
+}
 
 const normalizeOption = (item: AutoCompleteOptionInput): AutoCompleteOption =>
   typeof item === 'string' ? { value: item, label: item } : { ...item, label: item.label ?? item.value }
@@ -176,13 +185,14 @@ const runFetch = (query: string) => {
     isLoading.value = true
     try {
       const res = await props.fetchSuggestions!(query)
-      if (seq !== requestSeq) return
+      // 异步结果可能在组件卸载后才返回
+      if (isUnmounted || seq !== requestSeq) return
       remoteOptions.value = Array.isArray(res) ? res.map(normalizeOption) : []
     } catch {
-      if (seq !== requestSeq) return
+      if (isUnmounted || seq !== requestSeq) return
       remoteOptions.value = []
     } finally {
-      if (seq === requestSeq) {
+      if (!isUnmounted && seq === requestSeq) {
         isLoading.value = false
       }
     }
@@ -208,6 +218,8 @@ watch(
 
 const open = () => {
   if (props.isDisabled || props.isReadonly) return
+  // 失焦后 150ms 内通过 expose 重新打开时，取消待执行的关闭，避免面板被回弹关闭
+  clearBlurTimer()
   isOpen.value = true
   if (typeof props.fetchSuggestions === 'function') {
     runFetch(props.modelValue || '')
@@ -231,10 +243,7 @@ const clear = () => {
 
 const selectOption = (option: AutoCompleteOption) => {
   if (option.isDisabled) return
-  if (blurTimer) {
-    clearTimeout(blurTimer)
-    blurTimer = null
-  }
+  clearBlurTimer()
   emit('update:modelValue', option.value)
   emit('onChange', option.value)
   emit('onSelect', option)
@@ -254,10 +263,7 @@ const handleInput = (e: Event | { detail?: { value?: string }; target?: { value?
 }
 
 const handleFocus = () => {
-  if (blurTimer) {
-    clearTimeout(blurTimer)
-    blurTimer = null
-  }
+  clearBlurTimer()
   isFocused.value = true
   emit('onFocus')
   if (props.isTriggerOnFocus) {
@@ -318,8 +324,14 @@ const handleKeydown = (e: KeyboardEvent) => {
 }
 
 onBeforeUnmount(() => {
-  if (debounceTimer) clearTimeout(debounceTimer)
-  if (blurTimer) clearTimeout(blurTimer)
+  isUnmounted = true
+  // 使在途的异步联想结果失效
+  requestSeq++
+  if (debounceTimer) {
+    clearTimeout(debounceTimer)
+    debounceTimer = null
+  }
+  clearBlurTimer()
 })
 
 defineExpose<SeeAutoCompleteExpose>({
