@@ -14,7 +14,9 @@
         role="button"
         :aria-label="buttonLabel"
         :aria-disabled="isDisabled || isCheckedToday ? 'true' : undefined"
+        :tabindex="isDisabled || isCheckedToday ? -1 : 0"
         @tap.stop="handleCheckIn"
+        @keydown="onButtonKeydown"
       >
         <text class="see-check-in__button-text">{{ buttonLabel }}</text>
       </view>
@@ -29,7 +31,12 @@
           'see-check-in__day--checked': day.isChecked,
           'see-check-in__day--today': day.isToday
         }"
+        role="button"
+        :aria-label="day.label"
+        :aria-disabled="isDisabled ? 'true' : undefined"
+        :tabindex="isDisabled ? -1 : 0"
         @tap.stop="handleDayClick(index)"
+        @keydown="onDayKeydown($event, index)"
       >
         <view class="see-check-in__dot">
           <text class="see-check-in__dot-text">{{ day.isChecked ? '✓' : day.reward || '' }}</text>
@@ -83,13 +90,18 @@ const buttonLabel = computed(() => {
   return props.buttonText || t('checkIn.action')
 })
 
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object'
+
+/** days 非数组时按空列表处理；null / 非对象的条目会被忽略 */
 const normalizedDays = computed(() =>
-  (Array.isArray(props.days) ? props.days : []).map((day: CheckInDay, index: number) => ({
-    label: day?.label || t('checkIn.day', { n: index + 1 }),
-    isChecked: !!day?.isChecked,
-    isToday: !!day?.isToday,
-    reward: day?.reward || ''
-  }))
+  (Array.isArray(props.days) ? props.days : [])
+    .filter((day: unknown): day is CheckInDay => isRecord(day))
+    .map((day: CheckInDay, index: number) => ({
+      label: day.label || t('checkIn.day', { n: index + 1 }),
+      isChecked: !!day.isChecked,
+      isToday: !!day.isToday,
+      reward: day.reward || ''
+    }))
 )
 
 const checkedCount = computed(() => normalizedDays.value.filter((day) => day.isChecked).length)
@@ -107,6 +119,32 @@ const handleCheckIn = () => {
 const handleDayClick = (index: number) => {
   if (props.isDisabled) return
   emit('onDayClick', index)
+}
+
+// ==================== 键盘操作（H5） ====================
+
+const isActivateKey = (e: KeyboardEvent) => e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'
+
+/** 签到按钮：Enter / Space 激活，阻止 Space 滚动页面，忽略长按重复 */
+const onButtonKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (!isActivateKey(e)) return
+  e.preventDefault?.()
+  e.stopPropagation?.()
+  if (e.repeat) return
+  handleCheckIn()
+  // #endif
+}
+
+/** 日期项：Enter / Space 触发 onDayClick */
+const onDayKeydown = (e: KeyboardEvent, index: number) => {
+  // #ifdef H5
+  if (!isActivateKey(e)) return
+  e.preventDefault?.()
+  e.stopPropagation?.()
+  if (e.repeat) return
+  handleDayClick(index)
+  // #endif
 }
 
 defineExpose<SeeCheckInExpose>({
