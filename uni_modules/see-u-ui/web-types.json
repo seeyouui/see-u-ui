@@ -23453,6 +23453,204 @@
               "name": "default"
             }
           ]
+        },
+        {
+          "name": "see-work-order-card",
+          "description": "工单卡片：展示工单标题、工单编号（可复制）、优先级（低/中/高/紧急）、分类、报修人、处理人、创建时间、截止时间与问题描述，支持待受理/处理中/已解决/已关闭/已取消状态；待受理时显示接单与开始处理按钮，处理中显示解决与完成按钮，已解决/已关闭/已取消显示查看详情与重新打开按钮，常用于客服工单、IT 服务台、物业报修与 OA 工单列表。",
+          "doc-url": "https://www.seeuui.cn/components/work-order-card/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "工单标题",
+              "default": "''"
+            },
+            {
+              "name": "orderNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "工单编号（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "priority",
+              "value": {
+                "kind": "expression",
+                "type": "'low' | 'medium' | 'high' | 'urgent'"
+              },
+              "description": "优先级（非法值回退为 medium）",
+              "default": "'medium'"
+            },
+            {
+              "name": "category",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "工单分类（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "reporter",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "报修人/提交人（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "assignee",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "处理人（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "createdTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "创建时间文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "dueTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "截止时间文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "description",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "问题描述（为空时不显示；最多显示 2 行，超出省略）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'open' | 'processing' | 'resolved' | 'closed' | 'canceled'"
+              },
+              "description": "状态（非法值回退为 open）",
+              "default": "'open'"
+            },
+            {
+              "name": "acceptText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义接单按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "startText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义开始处理按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "resolveText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义解决按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "completeText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义完成按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "reopenText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义重新打开按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制工单编号按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（待受理为接单与开始处理，处理中为解决与完成，已解决/已关闭/已取消为查看详情与重新打开）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“工单”、工单标题、工单编号、优先级文案与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
         }
       ]
     }

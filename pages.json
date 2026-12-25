@@ -456,6 +456,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeWorkOrderCard/index",
+      "style": {
+        "navigationBarTitleText": "WorkOrderCard 工单卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",
