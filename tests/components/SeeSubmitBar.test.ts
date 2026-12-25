@@ -58,3 +58,54 @@ describe('SeeSubmitBar', () => {
     expect(wrapper.find('.custom-btn').exists()).toBe(true)
   })
 })
+
+describe('SeeSubmitBar regressions', () => {
+  it('shows 0.00 for a negative, NaN, infinite or non-numeric price', () => {
+    for (const price of [-3, NaN, Infinity, -Infinity, 'abc', null]) {
+      const w = mountBar({ price })
+      expect(w.find('.see-submit-bar__price').text(), String(price)).toBe('0')
+      expect(w.find('.see-submit-bar__decimal').text(), String(price)).toBe('.00')
+    }
+    const s = mountBar({ price: '12.5' })
+    expect(s.find('.see-submit-bar__price').text()).toBe('12')
+    expect(s.find('.see-submit-bar__decimal').text()).toBe('.50')
+  })
+
+  it('falls back to 2 decimals for an invalid decimalLength and never throws for out-of-range values', () => {
+    for (const decimalLength of [NaN, Infinity, 'abc', null]) {
+      const w = mountBar({ price: 3, decimalLength })
+      expect(w.find('.see-submit-bar__decimal').exists(), String(decimalLength)).toBe(true)
+      expect(w.find('.see-submit-bar__decimal').text(), String(decimalLength)).toBe('.00')
+    }
+    for (const decimalLength of [200, -Infinity]) {
+      expect(() => mountBar({ price: 3, decimalLength }), String(decimalLength)).not.toThrow()
+    }
+    const big = mountBar({ price: 3, decimalLength: 200 })
+    expect(big.find('.see-submit-bar__decimal').text()).toHaveLength(101)
+    const f = mountBar({ price: 3.14159, decimalLength: 2.9 })
+    expect(f.find('.see-submit-bar__decimal').text()).toBe('.14')
+    const neg = mountBar({ price: 3.5, decimalLength: -1 })
+    expect(neg.find('.see-submit-bar__decimal').exists()).toBe(false)
+    expect(neg.find('.see-submit-bar__price').text()).toBe('4')
+  })
+
+  it('falls back to the default label, currency and button text when they are null', () => {
+    const w = mountBar({ label: null, currency: null, buttonText: null })
+    expect(w.find('.see-submit-bar__label').text()).toBe('合计：')
+    expect(w.find('.see-submit-bar__currency').text()).toBe('¥')
+    expect(w.find('.stub-btn').text()).toBe('提交订单')
+    const e = mountBar({ label: '', currency: '' })
+    expect(e.find('.see-submit-bar__label').text()).toBe('')
+    expect(e.find('.see-submit-bar__currency').text()).toBe('')
+  })
+
+  it('exposes disabled state on the submit button and ignores clicks when disabled or loading', async () => {
+    const d = mountBar({ isDisabled: true })
+    expect(d.find('.stub-btn').attributes('disabled')).toBeDefined()
+    await d.find('.stub-btn').trigger('click')
+    expect(d.emitted('onSubmit')).toBeUndefined()
+    const l = mountBar({ isLoading: true })
+    await l.find('.stub-btn').trigger('click')
+    expect(l.emitted('onSubmit')).toBeUndefined()
+  })
+})
