@@ -45,6 +45,9 @@
         :aria-valuenow="currentMin"
         :aria-disabled="mergedDisabled || mergedReadonly ? 'true' : 'false'"
         aria-label="最小值"
+        :aria-orientation="isVertical ? 'vertical' : 'horizontal'"
+        :tabindex="mergedDisabled || mergedReadonly ? -1 : 0"
+        @keydown="onThumbKeydown($event, 'min')"
       >
         <view v-if="isShowValue && activeThumb === 'min'" class="see-slider__tooltip">
           {{ displayMinValue }}
@@ -65,6 +68,9 @@
         :aria-valuenow="currentMax"
         :aria-disabled="mergedDisabled || mergedReadonly ? 'true' : 'false'"
         :aria-label="isRange ? '最大值' : undefined"
+        :aria-orientation="isVertical ? 'vertical' : 'horizontal'"
+        :tabindex="mergedDisabled || mergedReadonly ? -1 : 0"
+        @keydown="onThumbKeydown($event, 'max')"
       >
         <view v-if="isShowValue && !isRange && isDragging" class="see-slider__tooltip">
           {{ displayMaxValue }}
@@ -243,6 +249,13 @@ const displayEndValue = computed(() => formatValue(currentMax.value))
 const displayMinValue = computed(() => formatValue(currentMin.value))
 const displayMaxValue = computed(() => formatValue(currentMax.value))
 
+/** 步长的小数位数（用于消除浮点误差） */
+const stepDecimals = computed(() => {
+  const stepStr = String(props.step)
+  const decimalIndex = stepStr.indexOf('.')
+  return decimalIndex === -1 ? 0 : stepStr.length - decimalIndex - 1
+})
+
 /** 步长刻度数量 */
 const stepCount = computed(() => {
   if (props.step <= 0 || valueRange.value <= 0) return 0
@@ -346,7 +359,8 @@ function percentToValue(percent: number): number {
   const rawValue = props.min + (percent / 100) * valueRange.value
   if (props.step > 0) {
     const stepped = Math.round((rawValue - props.min) / props.step) * props.step + props.min
-    return clampNumber(stepped)
+    const decimals = stepDecimals.value
+    return clampNumber(decimals > 0 ? Number(stepped.toFixed(decimals)) : stepped)
   }
   return clampNumber(rawValue)
 }
@@ -403,6 +417,14 @@ function getClosestThumb(clientX: number, clientY: number): 'min' | 'max' {
 let moveRaf: RafHandle = 0
 let pendingX: number | null = null
 let pendingY: number | null = null
+/** 卸载标记：防止异步测量轨道后继续写状态、emit 或挂载 document 监听 */
+let isUnmounted = false
+/** 手势序号：touchstart/mousedown 等待轨道测量期间若已结束/取消，则不再进入拖拽 */
+let gestureSeq = 0
+/** 测量期间手势是否已经结束（快速点击），测量完成后补一次落点并结束 */
+let endedWhileMeasuring = false
+/** 是否已在 document 上挂载鼠标监听 */
+let mouseListenersAttached = false
 
 function cancelMoveRaf() {
   if (moveRaf) {
@@ -413,7 +435,11 @@ function cancelMoveRaf() {
 
 function flushPendingMove() {
   moveRaf = 0
-  if (pendingX === null || pendingY === null) return
+  if (isUnmounted || pendingX === null || pendingY === null) {
+    pendingX = null
+    pendingY = null
+    return
+  }
   const x = pendingX
   const y = pendingY
   pendingX = null
@@ -431,7 +457,26 @@ function scheduleMove(clientX: number, clientY: number) {
 }
 
 /** 根据坐标更新值 */
+type PointLike = { clientX?: number; pageX?: number; clientY?: number; pageY?: number }
+
+function readPoint(e: { touches?: ArrayLike<PointLike>; changedTouches?: ArrayLike<PointLike> }): { x: number; y: number } | null {
+  const list = e?.touches && e.touches.length ? e.touches : e?.changedTouches
+  const t = list && list.length ? list[0] : null
+  if (!t) return null
+  const x = t.clientX ?? t.pageX
+  const y = t.clientY ?? t.pageY
+  if (typeof x !== 'number' || typeof y !== 'number' || !Number.isFinite(x) || !Number.isFinite(y)) return null
+  return { x, y }
+}
+
+/** 轨道尚未测量成功时不写入，避免把值错误地置为 min */
+function hasTrackSize(): boolean {
+  const { width, height } = trackRect.value
+  return props.isVertical ? height > 0 : width > 0
+}
+
 function updateValue(clientX: number, clientY: number) {
+  if (isUnmounted || !hasTrackSize()) return
   const percent = getPercentByPosition(clientX, clientY)
   const newValue = percentToValue(percent)
 
@@ -460,35 +505,55 @@ async function syncTrackRect(): Promise<boolean> {
 }
 
 /** ---- Touch 事件处理 ---- */
-async function onTouchStart(e: TouchEvent) {
-  if (mergedDisabled.value || mergedReadonly.value) return
-  if (e.touches.length === 0) return
+/** 开始一次异步测量，返回本次手势序号 */
+function beginMeasure(): number {
+  gestureSeq++
+  endedWhileMeasuring = false
+  return gestureSeq
+}
 
-  const touch = e.touches[0]
+async function onTouchStart(e: TouchEvent) {
+  if (isUnmounted || mergedDisabled.value || mergedReadonly.value) return
+  const point = readPoint(e)
+  if (!point) return
 
   // 先刷新轨道位置，确保坐标计算准确
-  await syncTrackRect()
+  const seq = beginMeasure()
+  const measured = await syncTrackRect()
+  if (isUnmounted || seq !== gestureSeq || mergedDisabled.value || mergedReadonly.value) return
+  if (!measured && !hasTrackSize()) return
 
   isDragging.value = true
 
   // 判断最接近的滑块
-  activeThumb.value = getClosestThumb(touch.clientX, touch.clientY)
+  activeThumb.value = getClosestThumb(point.x, point.y)
 
-  updateValue(touch.clientX, touch.clientY)
+  updateValue(point.x, point.y)
 
   emit('onDragStart')
+
+  // 测量期间手指已抬起（快速点击）：补发结束，避免一直停留在拖拽状态
+  if (endedWhileMeasuring) {
+    endedWhileMeasuring = false
+    isDragging.value = false
+    emit('onDragEnd')
+  }
 }
 
 function onTouchMove(e: TouchEvent) {
-  if (!isDragging.value) return
-  if (e.touches.length === 0) return
-
-  const touch = e.touches[0]
-  scheduleMove(touch.clientX, touch.clientY)
+  if (isUnmounted || !isDragging.value || mergedDisabled.value || mergedReadonly.value) return
+  const point = readPoint(e)
+  if (!point) return
+  scheduleMove(point.x, point.y)
 }
 
 function onTouchEnd() {
-  if (!isDragging.value) return
+  if (isUnmounted) return
+  if (!isDragging.value) {
+    // 仍在等待轨道测量：记录结束，待测量完成后收尾
+    endedWhileMeasuring = true
+    return
+  }
 
   cancelMoveRaf()
   flushPendingMove()
@@ -496,35 +561,141 @@ function onTouchEnd() {
   emit('onDragEnd')
 }
 
+/** ---------- 键盘操作（H5） ---------- */
+function emitKeyboardValue(thumb: 'min' | 'max', next: number) {
+  if (props.isRange && Array.isArray(props.modelValue)) {
+    const arr = [...props.modelValue] as [number, number]
+    if (thumb === 'min') {
+      arr[0] = Math.min(next, currentMax.value)
+    } else {
+      arr[1] = Math.max(next, currentMin.value)
+    }
+    if (arr[0] === props.modelValue[0] && arr[1] === props.modelValue[1]) return
+    emit('update:modelValue', arr)
+    emit('onChange', arr)
+    return
+  }
+  if (next === currentMax.value) return
+  emit('update:modelValue', next)
+  emit('onChange', next)
+}
+
+function onThumbKeydown(e: KeyboardEvent, thumb: 'min' | 'max') {
+  // #ifdef H5
+  if (isUnmounted || mergedDisabled.value || mergedReadonly.value) return
+  const step = props.step > 0 ? props.step : 1
+  const current = thumb === 'min' && props.isRange ? currentMin.value : currentMax.value
+  const lower = thumb === 'max' && props.isRange ? currentMin.value : props.min
+  const upper = thumb === 'min' && props.isRange ? currentMax.value : props.max
+  const decimals = stepDecimals.value
+  const fix = (v: number) => (decimals > 0 ? Number(v.toFixed(decimals)) : v)
+  let next: number
+  switch (e.key) {
+    case 'ArrowRight':
+    case 'ArrowUp':
+      next = current + step
+      break
+    case 'ArrowLeft':
+    case 'ArrowDown':
+      next = current - step
+      break
+    case 'PageUp':
+      next = current + step * 10
+      break
+    case 'PageDown':
+      next = current - step * 10
+      break
+    case 'Home':
+      next = lower
+      break
+    case 'End':
+      next = upper
+      break
+    default:
+      return
+  }
+  e.preventDefault?.()
+  next = fix(Math.max(lower, Math.min(upper, next)))
+  emitKeyboardValue(thumb, next)
+  // #endif
+}
+
+function removeMouseListeners() {
+  // #ifdef H5
+  if (!mouseListenersAttached) return
+  mouseListenersAttached = false
+  document.removeEventListener('mousemove', onDocumentMouseMove)
+  document.removeEventListener('mouseup', onDocumentMouseUp)
+  // #endif
+}
+
+/** 禁用/只读时终止进行中的拖拽并移除 document 监听 */
+function abortDrag() {
+  gestureSeq++
+  endedWhileMeasuring = false
+  cancelMoveRaf()
+  pendingX = null
+  pendingY = null
+  removeMouseListeners()
+  isMouseDown.value = false
+  if (isDragging.value) {
+    isDragging.value = false
+    emit('onDragEnd')
+  }
+}
+
+watch(
+  () => mergedDisabled.value || mergedReadonly.value,
+  (blocked) => {
+    if (blocked) abortDrag()
+  }
+)
+
 /** ---- Mouse 事件处理（H5 端） ---- */
 async function onMouseDown(e: MouseEvent) {
   // #ifdef H5
-  if (mergedDisabled.value || mergedReadonly.value) return
+  if (isUnmounted || mergedDisabled.value || mergedReadonly.value) return
+  const x = e.clientX
+  const y = e.clientY
 
-  await syncTrackRect()
+  const seq = beginMeasure()
+  const measured = await syncTrackRect()
+  // 测量期间组件被卸载或禁用：不要再挂载 document 监听
+  if (isUnmounted || seq !== gestureSeq || mergedDisabled.value || mergedReadonly.value) return
+  if (!measured && !hasTrackSize()) return
 
-  activeThumb.value = getClosestThumb(e.clientX, e.clientY)
+  activeThumb.value = getClosestThumb(x, y)
   isDragging.value = true
   isMouseDown.value = true
 
-  updateValue(e.clientX, e.clientY)
+  updateValue(x, y)
   emit('onDragStart')
 
+  removeMouseListeners()
   document.addEventListener('mousemove', onDocumentMouseMove)
   document.addEventListener('mouseup', onDocumentMouseUp)
+  mouseListenersAttached = true
+
+  if (endedWhileMeasuring) {
+    endedWhileMeasuring = false
+    onDocumentMouseUp()
+  }
   // #endif
 }
 
 function onDocumentMouseMove(e: MouseEvent) {
   // #ifdef H5
-  if (!isDragging.value) return
+  if (isUnmounted || !isDragging.value || mergedDisabled.value || mergedReadonly.value) return
   scheduleMove(e.clientX, e.clientY)
   // #endif
 }
 
 function onDocumentMouseUp() {
   // #ifdef H5
-  if (!isDragging.value) return
+  if (!isDragging.value) {
+    endedWhileMeasuring = true
+    return
+  }
 
   cancelMoveRaf()
   flushPendingMove()
@@ -532,8 +703,7 @@ function onDocumentMouseUp() {
   isMouseDown.value = false
   emit('onDragEnd')
 
-  document.removeEventListener('mousemove', onDocumentMouseMove)
-  document.removeEventListener('mouseup', onDocumentMouseUp)
+  removeMouseListeners()
   // #endif
 }
 
@@ -567,11 +737,12 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  isUnmounted = true
+  gestureSeq++
   cancelMoveRaf()
-  // #ifdef H5
-  document.removeEventListener('mousemove', onDocumentMouseMove)
-  document.removeEventListener('mouseup', onDocumentMouseUp)
-  // #endif
+  pendingX = null
+  pendingY = null
+  removeMouseListeners()
 })
 
 /** ---------- expose ---------- */
