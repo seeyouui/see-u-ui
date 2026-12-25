@@ -118,6 +118,7 @@ import leaveCard from './messages/leaveCard'
 import meetingCard from './messages/meetingCard'
 import attendanceCard from './messages/attendanceCard'
 import tripCard from './messages/tripCard'
+import visitorCard from './messages/visitorCard'
 import installment from './messages/installment'
 import inviteCard from './messages/inviteCard'
 import keyboard from './messages/keyboard'
@@ -314,6 +315,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...meetingCard['zh-CN'],
     ...attendanceCard['zh-CN'],
     ...tripCard['zh-CN'],
+    ...visitorCard['zh-CN'],
     ...installment['zh-CN'],
     ...inviteCard['zh-CN'],
     ...keyboard['zh-CN'],
@@ -509,6 +511,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...meetingCard.en,
     ...attendanceCard.en,
     ...tripCard.en,
+    ...visitorCard.en,
     ...installment.en,
     ...inviteCard.en,
     ...keyboard.en,

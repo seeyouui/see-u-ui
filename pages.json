@@ -450,6 +450,14 @@
     },
 
     {
+      "path": "pages/seeVisitorCard/index",
+      "style": {
+        "navigationBarTitleText": "VisitorCard 访客卡片",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeInstallment/index",
       "style": {
         "navigationBarTitleText": "Installment 分期付款",

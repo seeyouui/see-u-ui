@@ -179,3 +179,5 @@
 - feat(attendance-card): add SeeAttendanceCard attendance card with date or shift title, location or Wi-Fi label, clock-in and clock-out times, work duration, note, status, clock-in, clock-out, supplement and appeal buttons and detail button
 
 - feat(trip-card): add SeeTripCard trip card with title, trip no and copy, applicant, departure and destination cities, start and end date, duration, transport, budget, reason, status, withdraw, approve and reject buttons and detail button
+
+- feat(visitor-card): add SeeVisitorCard visitor card with visitor name, company, phone, visit no and copy, host, visit time, location, purpose, status, cancel, approve, reject, show pass and check-in buttons and detail button

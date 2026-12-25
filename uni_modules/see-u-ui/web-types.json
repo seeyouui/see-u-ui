@@ -22784,6 +22784,204 @@
           ]
         },
         {
+          "name": "see-visitor-card",
+          "description": "访客卡片：展示访客姓名、单位、电话、访客单号/通行码（可复制）、被访人、来访时间、地点/门岗与来访事由，支持待审批/已通过/已签到/已完成/已驳回/已过期状态；待审批时访客视角显示取消预约按钮，审批人视角显示驳回与同意按钮，已通过时显示出示通行证与签到按钮，其他状态显示查看详情按钮，常用于企业/园区访客预约、访客审批与门岗通行记录。",
+          "doc-url": "https://www.seeuui.cn/components/visitor-card/",
+          "attributes": [
+            {
+              "name": "visitorName",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "访客姓名",
+              "default": "''"
+            },
+            {
+              "name": "company",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "访客单位（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "phone",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "访客电话（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "visitNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "访客单号/通行码（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "host",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "被访人（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "visitTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "来访时间文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "location",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "来访地点/门岗（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "purpose",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "来访事由（为空时不显示；最多显示 2 行，超出省略）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'pending' | 'approved' | 'checkedIn' | 'completed' | 'rejected' | 'expired'"
+              },
+              "description": "状态（非法值回退为 pending）",
+              "default": "'pending'"
+            },
+            {
+              "name": "isApprover",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否为审批人视角（待审批时显示驳回与同意按钮；否则显示取消预约按钮）",
+              "default": "false"
+            },
+            {
+              "name": "cancelText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义取消预约按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "approveText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义同意按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "rejectText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义驳回按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "passText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义出示通行证按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "checkInText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义签到按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制访客单号按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（待审批时访客为取消预约、审批人为驳回与同意，已通过为出示通行证与签到，其他状态为查看详情）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“访客”、访客姓名、访客单号与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-wallet",
           "description": "钱包卡片：展示余额、冻结金额与积分，支持隐藏/显示金额、充值与提现按钮及 primary/dark 两种主题，常用于个人中心与资产页。",
           "doc-url": "https://www.seeuui.cn/components/wallet/",
