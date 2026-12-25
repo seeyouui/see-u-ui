@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T04:30:16.852Z",
-  "total": 176,
-  "withMeta": 176,
+  "generatedAt": "2026-12-25T04:42:48.193Z",
+  "total": 177,
+  "withMeta": 177,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -6967,6 +6967,135 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeGroupBuy",
+      "tag": "see-group-buy",
+      "title": "拼团",
+      "titleEn": "GroupBuy",
+      "category": "业务组件",
+      "description": "拼团商品卡片：展示商品图片、标题、拼团价、原价、成团人数、成员头像、还差人数、时间提示与参团按钮，支持进行中/已成团/已失败/已结束状态，常用于拼团活动与社交电商列表。",
+      "docUrl": "/components/group-buy/",
+      "props": [
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "商品标题",
+          "default": "''"
+        },
+        {
+          "name": "image",
+          "required": false,
+          "type": "string",
+          "description": "商品图片地址",
+          "default": "''"
+        },
+        {
+          "name": "price",
+          "required": false,
+          "type": "number",
+          "description": "拼团价",
+          "default": "0"
+        },
+        {
+          "name": "originPrice",
+          "required": false,
+          "type": "number",
+          "description": "原价（不传或为 0 则不显示）",
+          "default": "0"
+        },
+        {
+          "name": "currency",
+          "required": false,
+          "type": "string",
+          "description": "货币符号",
+          "default": "'¥'"
+        },
+        {
+          "name": "decimals",
+          "required": false,
+          "type": "number",
+          "description": "小数位数",
+          "default": "2"
+        },
+        {
+          "name": "groupSize",
+          "required": false,
+          "type": "number",
+          "description": "成团所需人数",
+          "default": "2"
+        },
+        {
+          "name": "joined",
+          "required": false,
+          "type": "number",
+          "description": "已参团人数",
+          "default": "0"
+        },
+        {
+          "name": "avatars",
+          "required": false,
+          "type": "string[]",
+          "description": "已参团成员头像地址列表",
+          "default": "[]"
+        },
+        {
+          "name": "timeText",
+          "required": false,
+          "type": "string",
+          "description": "倒计时或时间提示文案（如 剩余 02:10:00）",
+          "default": "''"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'ongoing' | 'success' | 'failed' | 'ended'",
+          "description": "状态",
+          "default": "'ongoing'"
+        },
+        {
+          "name": "buttonText",
+          "required": false,
+          "type": "string",
+          "description": "按钮文案（空则按状态使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isShowAvatars",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示成员头像",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击与按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-group-buy title=\"坚果礼盒\" :price=\"59\" :origin-price=\"99\" :group-size=\"3\" :joined=\"2\" time-text=\"剩余 02:10:00\" @onJoin=\"onJoin\" />"
+        },
+        {
+          "title": "已成团",
+          "code": "<see-group-buy title=\"保温杯\" status=\"success\" :price=\"19.9\" :group-size=\"2\" :joined=\"2\" />"
+        }
+      ],
+      "related": ["SeeProductCard", "SeeFlashSale", "SeeAvatar", "SeePrice"]
     },
     {
       "name": "SeeHighlight",

@@ -317,6 +317,14 @@
     },
 
     {
+      "path": "pages/seeGroupBuy/index",
+      "style": {
+        "navigationBarTitleText": "GroupBuy 拼团",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeFlashSale/index",
       "style": {
         "navigationBarTitleText": "FlashSale 秒杀",

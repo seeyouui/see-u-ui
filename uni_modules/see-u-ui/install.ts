@@ -45,6 +45,7 @@ import { SeeWallet } from './components/see-wallet/index'
 import { SeeTicketCard } from './components/see-ticket-card/index'
 import { SeeRedPacket } from './components/see-red-packet/index'
 import { SeeFlashSale } from './components/see-flash-sale/index'
+import { SeeGroupBuy } from './components/see-group-buy/index'
 import { SeeQrcode } from './components/see-qrcode/index'
 import { SeeConfig } from './components/see-config/index'
 import { SeeForm } from './components/see-form/index'
@@ -221,6 +222,7 @@ const components: Component[] = [
   SeeTicketCard,
   SeeRedPacket,
   SeeFlashSale,
+  SeeGroupBuy,
   SeeQrcode,
   SeeConfig,
   // 表单体系

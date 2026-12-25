@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 176 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 177 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5675,6 +5675,40 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
   <see-goods-action-icon icon="⭐" text="收藏" is-dot @on-click="onFav" />
   <see-goods-action-button text="立即购买" @on-click="onBuy" />
 </see-goods-action>
+```
+
+### GroupBuy 拼团 `<see-group-buy>`
+
+拼团商品卡片：展示商品图片、标题、拼团价、原价、成团人数、成员头像、还差人数、时间提示与参团按钮，支持进行中/已成团/已失败/已结束状态，常用于拼团活动与社交电商列表。
+文档: https://www.seeuui.cn/components/group-buy/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 商品标题 |
+| image | `string` | 否 | '' | 商品图片地址 |
+| price | `number` | 否 | 0 | 拼团价 |
+| originPrice | `number` | 否 | 0 | 原价（不传或为 0 则不显示） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| decimals | `number` | 否 | 2 | 小数位数 |
+| groupSize | `number` | 否 | 2 | 成团所需人数 |
+| joined | `number` | 否 | 0 | 已参团人数 |
+| avatars | `string[]` | 否 | [] | 已参团成员头像地址列表 |
+| timeText | `string` | 否 | '' | 倒计时或时间提示文案（如 剩余 02:10:00） |
+| status | `'ongoing' \| 'success' \| 'failed' \| 'ended'` | 否 | 'ongoing' | 状态 |
+| buttonText | `string` | 否 | '' | 按钮文案（空则按状态使用内置文案） |
+| isShowAvatars | `boolean` | 否 | true | 是否显示成员头像 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击与按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-group-buy title="坚果礼盒" :price="59" :origin-price="99" :group-size="3" :joined="2" time-text="剩余 02:10:00" @onJoin="onJoin" />
+```
+```html
+<see-group-buy title="保温杯" status="success" :price="19.9" :group-size="2" :joined="2" />
 ```
 
 ### Invoice 发票信息 `<see-invoice>`
