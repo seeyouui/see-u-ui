@@ -35,17 +35,36 @@
       <view v-if="isShowWordLimit" class="see-input__word-limit">
         <text class="see-input__word-num">{{ currentLength }}</text>
         <text class="see-input__word-sep">/</text>
-        <text class="see-input__word-max">{{ props.maxlength }}</text>
+        <text class="see-input__word-max">{{ normalizedMaxlength }}</text>
       </view>
     </view>
 
     <!-- 清除按钮 -->
-    <view v-if="isShowClear" class="see-input__action" @click.stop="handleClear">
+    <view
+      v-if="isShowClear"
+      class="see-input__action see-input__clear"
+      role="button"
+      :aria-label="t('input.clear')"
+      tabindex="0"
+      @mousedown.prevent
+      @click.stop="handleClear"
+      @keydown="handleClearKeydown"
+    >
       <text class="see-input__action-icon see-input-icon-close-circle"></text>
     </view>
 
     <!-- 密码切换按钮 -->
-    <view v-if="isShowPasswordToggle" class="see-input__action" @click.stop="togglePasswordVisible">
+    <view
+      v-if="isShowPasswordToggle"
+      class="see-input__action see-input__password-toggle"
+      role="button"
+      :aria-label="t(passwordVisible ? 'input.hidePassword' : 'input.showPassword')"
+      :aria-pressed="passwordVisible ? 'true' : 'false'"
+      tabindex="0"
+      @mousedown.prevent
+      @click.stop="togglePasswordVisible"
+      @keydown="handlePasswordKeydown"
+    >
       <text class="see-input__action-icon" :class="passwordVisible ? 'see-input-icon-eye' : 'see-input-icon-eye-off'"></text>
     </view>
 
@@ -249,12 +268,19 @@ const displayValue = computed(() => {
       return raw
     }
   }
-  return props.modelValue != null ? String(props.modelValue) : ''
+  return hasModelValue.value ? String(props.modelValue) : ''
+})
+
+/** modelValue 是否有可显示的值（null / undefined / NaN 视为空） */
+const hasModelValue = computed(() => {
+  const v = props.modelValue as unknown
+  if (v == null) return false
+  return !(typeof v === 'number' && Number.isNaN(v))
 })
 
 /** 当前字符长度 */
 const currentLength = computed(() => {
-  return String(props.modelValue ?? '').length
+  return hasModelValue.value ? String(props.modelValue).length : 0
 })
 
 /** uni-app input 的 type 属性 */
@@ -273,20 +299,28 @@ const isActualPassword = computed(() => {
   return !passwordVisible.value
 })
 
-/** uni-app input 的 maxlength（-1 表示不限制） */
-const computedMaxlength = computed(() => {
-  return props.maxlength > 0 ? props.maxlength : -1
+/**
+ * 规范化后的最大长度
+ * @description 非有限数（NaN / Infinity）、非正数视为不限制（-1），小数向下取整
+ */
+const normalizedMaxlength = computed(() => {
+  const n = Number(props.maxlength)
+  if (!Number.isFinite(n) || n <= 0) return -1
+  return Math.floor(n)
 })
+
+/** uni-app input 的 maxlength（-1 表示不限制） */
+const computedMaxlength = computed(() => normalizedMaxlength.value)
 
 /** 是否显示字数统计 */
 const isShowWordLimit = computed(() => {
-  return props.isShowWordLimit && props.maxlength > 0
+  return props.isShowWordLimit && normalizedMaxlength.value > 0
 })
 
 /** 是否显示清除按钮 */
 const isShowClear = computed(() => {
   if (!props.isClearable || mergedDisabled.value || mergedReadonly.value) return false
-  return String(props.modelValue ?? '').length > 0 && focused.value
+  return hasModelValue.value && String(props.modelValue).length > 0 && focused.value
 })
 
 /** 是否显示密码切换按钮 */
@@ -352,9 +386,11 @@ const handleInput = (event: any) => {
     }
   }
 
-  // 非格式化模式下限制长度
-  if (!props.formatter && props.maxlength > 0 && typeof value === 'string') {
-    value = value.slice(0, props.maxlength)
+  // 限制长度（字符串与数值化后的数字都按字符数截断）
+  const max = normalizedMaxlength.value
+  if (max > 0 && String(value).length > max) {
+    const sliced = String(value).slice(0, max)
+    value = typeof value === 'number' && sliced !== '' && !/\.$/.test(sliced) && Number.isFinite(Number(sliced)) ? Number(sliced) : sliced
   }
 
   // 更新 v-model
@@ -363,7 +399,7 @@ const handleInput = (event: any) => {
 
   // formatter: 格式化显示值
   if (props.formatter) {
-    formattedValue.value = props.formatter(String(value))
+    formattedValue.value = safeFormat(value)
   }
 }
 
@@ -408,6 +444,7 @@ const handleKeyboardHeightChange = (event: { detail: { height: number } }) => {
  * @title 清除输入内容
  */
 const handleClear = () => {
+  if (mergedDisabled.value || mergedReadonly.value) return
   emit('update:modelValue', '')
   emit('onInput', '')
   emit('onClear')
@@ -429,7 +466,33 @@ const handleClear = () => {
  * @title 切换密码可见性
  */
 const togglePasswordVisible = () => {
+  if (mergedDisabled.value || mergedReadonly.value) return
   passwordVisible.value = !passwordVisible.value
+}
+
+/** H5 下 Enter / Space 是否为激活键 */
+const isActivationKey = (e: KeyboardEvent) => e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'
+
+/** 清除按钮键盘激活（H5） */
+const handleClearKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (!isActivationKey(e)) return
+  e.preventDefault?.()
+  e.stopPropagation?.()
+  if (e.repeat) return
+  handleClear()
+  // #endif
+}
+
+/** 密码切换按钮键盘激活（H5） */
+const handlePasswordKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (!isActivationKey(e)) return
+  e.preventDefault?.()
+  e.stopPropagation?.()
+  if (e.repeat) return
+  togglePasswordVisible()
+  // #endif
 }
 
 /** 聚焦重置定时器 ID（用于组件卸载时清理） */
@@ -477,9 +540,21 @@ const doBlur = () => {
 
 /** ---------- watch ---------- */
 
+/** 安全调用 formatter：抛错时回退为原值，非字符串结果转为字符串 */
+const safeFormat = (value: unknown): string => {
+  const raw = value == null || (typeof value === 'number' && Number.isNaN(value)) ? '' : String(value)
+  if (!props.formatter) return raw
+  try {
+    const out = props.formatter(raw) as unknown
+    return out == null ? '' : String(out)
+  } catch {
+    return raw
+  }
+}
+
 /** 初始化 formatter */
 if (props.formatter && props.modelValue != null && props.modelValue !== '') {
-  formattedValue.value = props.formatter(String(props.modelValue))
+  formattedValue.value = safeFormat(props.modelValue)
 }
 
 /** 监听 modelValue 变化，同步 formatter 显示值 */
@@ -487,7 +562,7 @@ watch(
   () => props.modelValue,
   (newVal) => {
     if (props.formatter) {
-      formattedValue.value = props.formatter(String(newVal ?? ''))
+      formattedValue.value = safeFormat(newVal)
     }
   }
 )
