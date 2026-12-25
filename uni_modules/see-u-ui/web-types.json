@@ -21432,6 +21432,150 @@
           "slots": []
         },
         {
+          "name": "see-warranty-card",
+          "description": "保修卡：展示商品图片、名称、保修单号（可复制）、保修起止日期、剩余天数、保修进度与保障范围，支持保障中/即将到期/已过期/售后中状态与操作按钮，常用于售后服务、电子保修卡与延保服务列表。",
+          "doc-url": "https://www.seeuui.cn/components/warranty-card/",
+          "attributes": [
+            {
+              "name": "name",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "商品名称",
+              "default": "''"
+            },
+            {
+              "name": "image",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "商品图片地址（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "warrantyNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "保修单号（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "startDate",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "保修开始日期文案",
+              "default": "''"
+            },
+            {
+              "name": "endDate",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "保修结束日期文案",
+              "default": "''"
+            },
+            {
+              "name": "remainingDays",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "剩余天数（向下取整且不小于 0，非有限数字按 0 处理；大于总天数时按总天数处理）",
+              "default": "0"
+            },
+            {
+              "name": "totalDays",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "保修总天数（向下取整且不小于 0，非有限数字按 0 处理；为 0 时不显示进度条）",
+              "default": "0"
+            },
+            {
+              "name": "coverage",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "保障范围说明（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'active' | 'expiring' | 'expired' | 'claimed'"
+              },
+              "description": "状态（非法值回退为 active）",
+              "default": "'active'"
+            },
+            {
+              "name": "buttonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义按钮文案（空则按状态使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制保修单号按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowButton",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“保修卡”、商品名称、保修单号与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-waterfall",
           "description": "瀑布流布局：index 轮询与 shortest 最短列；onClick 回传全局下标；支持触底加载。",
           "doc-url": "https://www.seeuui.cn/components/waterfall/",

@@ -373,6 +373,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeWarrantyCard/index",
+      "style": {
+        "navigationBarTitleText": "WarrantyCard 保修卡",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",

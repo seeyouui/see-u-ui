@@ -66,6 +66,7 @@ export { SeePointsCard } from './components/see-points-card/index'
 export { SeeFlightCard } from './components/see-flight-card/index'
 export { SeeHotelCard } from './components/see-hotel-card/index'
 export { SeeTrainCard } from './components/see-train-card/index'
+export { SeeWarrantyCard } from './components/see-warranty-card/index'
 export { SeeInstallment } from './components/see-installment/index'
 export { SeeInviteCard } from './components/see-invite-card/index'
 export { SeeQrcode } from './components/see-qrcode/index'
@@ -457,6 +458,7 @@ export type { SeePointsCardProps, SeePointsCardEmits, SeePointsCardExpose, Point
 export type { SeeFlightCardProps, SeeFlightCardEmits, SeeFlightCardExpose, FlightCardStatus } from './components/see-flight-card/type'
 export type { SeeHotelCardProps, SeeHotelCardEmits, SeeHotelCardExpose, HotelCardStatus } from './components/see-hotel-card/type'
 export type { SeeTrainCardProps, SeeTrainCardEmits, SeeTrainCardExpose, TrainCardStatus } from './components/see-train-card/type'
+export type { SeeWarrantyCardProps, SeeWarrantyCardEmits, SeeWarrantyCardExpose, WarrantyCardStatus } from './components/see-warranty-card/type'
 export type {
   SeeInstallmentProps,
   SeeInstallmentEmits,

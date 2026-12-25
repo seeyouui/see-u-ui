@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T07:48:46.049Z",
-  "total": 188,
-  "withMeta": 188,
+  "generatedAt": "2026-12-25T08:02:07.134Z",
+  "total": 189,
+  "withMeta": 189,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -19538,6 +19538,135 @@
         }
       ],
       "related": ["SeeMemberCard", "SeeGiftCard", "SeePrice", "SeeBankCard"]
+    },
+    {
+      "name": "SeeWarrantyCard",
+      "tag": "see-warranty-card",
+      "title": "保修卡",
+      "titleEn": "WarrantyCard",
+      "category": "业务组件",
+      "description": "保修卡：展示商品图片、名称、保修单号（可复制）、保修起止日期、剩余天数、保修进度与保障范围，支持保障中/即将到期/已过期/售后中状态与操作按钮，常用于售后服务、电子保修卡与延保服务列表。",
+      "docUrl": "/components/warranty-card/",
+      "props": [
+        {
+          "name": "name",
+          "required": false,
+          "type": "string",
+          "description": "商品名称",
+          "default": "''"
+        },
+        {
+          "name": "image",
+          "required": false,
+          "type": "string",
+          "description": "商品图片地址（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "warrantyNo",
+          "required": false,
+          "type": "string",
+          "description": "保修单号（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "startDate",
+          "required": false,
+          "type": "string",
+          "description": "保修开始日期文案",
+          "default": "''"
+        },
+        {
+          "name": "endDate",
+          "required": false,
+          "type": "string",
+          "description": "保修结束日期文案",
+          "default": "''"
+        },
+        {
+          "name": "remainingDays",
+          "required": false,
+          "type": "number | string",
+          "description": "剩余天数（向下取整且不小于 0，非有限数字按 0 处理；大于总天数时按总天数处理）",
+          "default": "0"
+        },
+        {
+          "name": "totalDays",
+          "required": false,
+          "type": "number | string",
+          "description": "保修总天数（向下取整且不小于 0，非有限数字按 0 处理；为 0 时不显示进度条）",
+          "default": "0"
+        },
+        {
+          "name": "coverage",
+          "required": false,
+          "type": "string",
+          "description": "保障范围说明（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'active' | 'expiring' | 'expired' | 'claimed'",
+          "description": "状态（非法值回退为 active）",
+          "default": "'active'"
+        },
+        {
+          "name": "buttonText",
+          "required": false,
+          "type": "string",
+          "description": "自定义按钮文案（空则按状态使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "copyText",
+          "required": false,
+          "type": "string",
+          "description": "自定义复制按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isCopyable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示复制保修单号按钮",
+          "default": "true"
+        },
+        {
+          "name": "isShowButton",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示操作按钮",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击、复制与操作按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签（为空时由“保修卡”、商品名称、保修单号与状态文案以空格拼接）",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-warranty-card name=\"See 智能手表 S2\" warranty-no=\"WR202612250001\" start-date=\"2026-01-01\" end-date=\"2027-12-31\" :remaining-days=\"371\" :total-days=\"730\" coverage=\"整机保修，非人为损坏免费维修\" @onAction=\"onAction\" @onCopy=\"onCopy\" />"
+        },
+        {
+          "title": "即将到期",
+          "code": "<see-warranty-card name=\"See 蓝牙耳机\" warranty-no=\"WR202612250002\" end-date=\"2027-01-10\" :remaining-days=\"16\" :total-days=\"365\" status=\"expiring\" @onAction=\"onAction\" />"
+        }
+      ],
+      "related": ["SeeOrderCard", "SeeReceiptCard", "SeeMemberCard"]
     },
     {
       "name": "SeeWaterfall",

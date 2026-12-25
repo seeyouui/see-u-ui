@@ -72,6 +72,7 @@ import pointsCard from './pointsCard'
 import flightCard from './flightCard'
 import hotelCard from './hotelCard'
 import trainCard from './trainCard'
+import warrantyCard from './warrantyCard'
 import installment from './installment'
 import inviteCard from './inviteCard'
 import textarea from './textarea'
@@ -158,6 +159,7 @@ const zhCN = {
   ...flightCard['zh-CN'],
   ...hotelCard['zh-CN'],
   ...trainCard['zh-CN'],
+  ...warrantyCard['zh-CN'],
   ...installment['zh-CN'],
   ...inviteCard['zh-CN'],
   ...textarea['zh-CN'],
