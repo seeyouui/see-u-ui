@@ -10,8 +10,10 @@
         'see-anchor__item--child': item.level > 0
       }"
       role="link"
+      :tabindex="0"
       :aria-current="normalizeHref(item.href) === activeHref ? 'true' : undefined"
       @tap="handleClick(item)"
+      @keydown="handleKeydown(item, $event)"
     >
       <text class="see-anchor__title">{{ item.title }}</text>
     </view>
@@ -26,6 +28,9 @@
  */
 import { computed, ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
+// #ifndef H5
+import { onPageScroll } from '@dcloudio/uni-app'
+// #endif
 import type { AnchorItem, SeeAnchorProps, SeeAnchorEmits, SeeAnchorExpose } from './type'
 
 defineOptions({ name: 'SeeAnchor' })
@@ -114,6 +119,19 @@ const handleClick = (item: FlatItem) => {
   scrollTo(item.href)
 }
 
+const handleKeydown = (item: FlatItem, e: KeyboardEvent) => {
+  // #ifdef H5
+  if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+    e.preventDefault?.()
+    handleClick(item)
+  }
+  // #endif
+}
+
+let isUnmounted = false
+/** Monotonic id so a slow selector query never overrides a newer one (MP / App). */
+let measureSeq = 0
+
 const pickActiveByScroll = (scrollTop: number) => {
   const list = flatItems.value
   if (!list.length) return
@@ -130,8 +148,32 @@ const pickActiveByScroll = (scrollTop: number) => {
     return
   }
   // #endif
-  // MP / fallback: approximate with equal sections when only scrollTop known
+  // #ifndef H5
+  // MP / App: targets live outside this component, so query them from the page scope.
   void scrollTop
+  if (isUnmounted || typeof uni === 'undefined' || typeof uni.createSelectorQuery !== 'function') return
+  const seq = ++measureSeq
+  try {
+    const query = uni.createSelectorQuery()
+    for (const item of list) {
+      query.select('#' + item.href).boundingClientRect()
+    }
+    query.exec((res: any) => {
+      if (isUnmounted || seq !== measureSeq) return
+      const rects: any[] = Array.isArray(res) ? res : [res]
+      let current = ''
+      for (let i = 0; i < list.length; i++) {
+        const rect = rects[i]
+        if (!rect || typeof rect.top !== 'number') continue
+        if (!current) current = list[i].href
+        if (rect.top - (props.offsetTop || 0) <= 8) current = list[i].href
+      }
+      if (current) setActive(current)
+    })
+  } catch {
+    /* noop */
+  }
+  // #endif
 }
 
 /** Coalesce scroll-driven active picking to one frame (H5 window scroll + scrollTop). */
@@ -164,7 +206,7 @@ const schedulePickByScroll = (scrollTop: number) => {
 watch(
   () => props.scrollTop,
   (v) => {
-    if (typeof v === 'number') schedulePickByScroll(v)
+    if (typeof v === 'number' && Number.isFinite(v)) schedulePickByScroll(v)
   }
 )
 
@@ -180,9 +222,23 @@ onMounted(() => {
     nextTick(() => onScroll && onScroll())
   }
   // #endif
+  if (typeof props.scrollTop === 'number' && Number.isFinite(props.scrollTop)) {
+    schedulePickByScroll(props.scrollTop)
+  }
 })
 
+// #ifndef H5
+// MP / App page scroll: follow the page without requiring the parent to pass scrollTop.
+onPageScroll((e: { scrollTop: number }) => {
+  if (isUnmounted) return
+  schedulePickByScroll(e?.scrollTop || 0)
+})
+// #endif
+
 onUnmounted(() => {
+  isUnmounted = true
+  measureSeq++
+  pendingScrollTop = null
   cancelScrollRaf()
   // #ifdef H5
   if (onScroll && typeof window !== 'undefined') {
