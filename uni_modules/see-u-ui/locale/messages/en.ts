@@ -70,6 +70,7 @@ import parkingCard from './parkingCard'
 import receiptCard from './receiptCard'
 import pointsCard from './pointsCard'
 import flightCard from './flightCard'
+import hotelCard from './hotelCard'
 import installment from './installment'
 import inviteCard from './inviteCard'
 import textarea from './textarea'
@@ -154,6 +155,7 @@ const en = {
   ...receiptCard.en,
   ...pointsCard.en,
   ...flightCard.en,
+  ...hotelCard.en,
   ...installment.en,
   ...inviteCard.en,
   ...textarea.en,
