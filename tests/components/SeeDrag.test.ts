@@ -109,4 +109,44 @@ describe('SeeDrag', () => {
     expect(after).toBeGreaterThanOrEqual(before)
     wrapper.unmount()
   })
+
+  it('allows subsequent click after suppressing the trailing post-drag tap', async () => {
+    const wrapper = mount(SeeDrag, { props: { left: 0, top: 0 } })
+    await wrapper.trigger('touchstart', { touches: [{ clientX: 0, clientY: 0 }] })
+    await wrapper.trigger('touchmove', { touches: [{ clientX: 25, clientY: 0 }] })
+    await wrapper.trigger('touchend')
+    // 尾随 tap 被屏蔽
+    await wrapper.trigger('tap')
+    expect(wrapper.emitted('onClick')).toBeUndefined()
+    // 后续独立点击应正常触发
+    await wrapper.trigger('tap')
+    expect(wrapper.emitted('onClick')).toHaveLength(1)
+    wrapper.unmount()
+  })
+
+  it('supports keyboard activation (Enter/Space) and disables tabindex when isDisabled', async () => {
+    const wrapper = mount(SeeDrag, { props: { left: 0, top: 0 } })
+    expect(wrapper.attributes('tabindex')).toBe('0')
+    await wrapper.trigger('keydown', { key: 'Enter' })
+    await wrapper.trigger('keydown', { key: ' ' })
+    expect(wrapper.emitted('onClick')).toHaveLength(2)
+
+    await wrapper.setProps({ isDisabled: true })
+    expect(wrapper.attributes('tabindex')).toBe('-1')
+    await wrapper.trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted('onClick')).toHaveLength(2)
+    wrapper.unmount()
+  })
+
+  it('cancels pending moveRaf when disabled mid-drag or unmounted', async () => {
+    const wrapper = mount(SeeDrag, {
+      props: { left: 0, top: 0, width: 40, height: 40 }
+    })
+    await wrapper.trigger('touchstart', { touches: [{ clientX: 0, clientY: 0 }] })
+    await wrapper.trigger('touchmove', { touches: [{ clientX: 40, clientY: 20 }] })
+    await wrapper.setProps({ isDisabled: true })
+    await flushFrame()
+    expect(wrapper.emitted('onDrag')).toBeUndefined()
+    wrapper.unmount()
+  })
 })
