@@ -141,3 +141,101 @@ describe('SeeSubsection', () => {
     expect(wrapper.findAll('.see-subsection__item').length).toBe(0)
   })
 })
+
+describe('SeeSubsection keyboard, a11y and edge cases', () => {
+  const opts = [
+    { label: 'A', value: 'a' },
+    { label: 'B', value: 'b', isDisabled: true },
+    { label: 'C', value: 'c' },
+    { label: 'D', value: 'd' }
+  ]
+  const itemsOf = (w: ReturnType<typeof mount>) => w.findAll('.see-subsection__item')
+
+  it('exposes tablist / tab roles with aria-selected and aria-disabled', () => {
+    const w = mount(SeeSubsection, { props: { modelValue: 'a', options: opts } })
+    expect(w.find('.see-subsection').attributes('role')).toBe('tablist')
+    expect(itemsOf(w).map((i) => i.attributes('role'))).toEqual(['tab', 'tab', 'tab', 'tab'])
+    expect(itemsOf(w).map((i) => i.attributes('aria-selected'))).toEqual(['true', 'false', 'false', 'false'])
+    expect(itemsOf(w).map((i) => i.attributes('aria-disabled'))).toEqual(['false', 'true', 'false', 'false'])
+    const d = mount(SeeSubsection, { props: { modelValue: 'a', options: opts, isDisabled: true } })
+    expect(itemsOf(d).every((i) => i.attributes('aria-disabled') === 'true')).toBe(true)
+  })
+
+  it('uses a roving tabindex and removes disabled options from the tab order', () => {
+    const w = mount(SeeSubsection, { props: { modelValue: 'c', options: opts } })
+    expect(itemsOf(w).map((i) => i.attributes('tabindex'))).toEqual(['-1', '-1', '0', '-1'])
+    const b = mount(SeeSubsection, { props: { modelValue: 'b', options: opts } })
+    expect(itemsOf(b).map((i) => i.attributes('tabindex'))).toEqual(['0', '-1', '-1', '-1'])
+    const m = mount(SeeSubsection, { props: { modelValue: 'zzz', options: opts } })
+    expect(itemsOf(m).map((i) => i.attributes('tabindex'))).toEqual(['0', '-1', '-1', '-1'])
+    const d = mount(SeeSubsection, { props: { modelValue: 'a', options: opts, isDisabled: true } })
+    expect(itemsOf(d).every((i) => i.attributes('tabindex') === '-1')).toBe(true)
+  })
+
+  it('activates an option with Enter or Space and ignores repeated keydown', async () => {
+    const w = mount(SeeSubsection, { props: { modelValue: 'a', options: opts } })
+    await itemsOf(w)[2].trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('update:modelValue')?.[0]).toEqual(['c'])
+    expect(w.emitted('onChange')?.[0]).toEqual(['c', opts[2]])
+    await itemsOf(w)[3].trigger('keydown', { key: ' ', repeat: true })
+    expect(w.emitted('update:modelValue')).toHaveLength(1)
+    await itemsOf(w)[3].trigger('keydown', { key: ' ' })
+    expect(w.emitted('update:modelValue')?.[1]).toEqual(['d'])
+  })
+
+  it('moves with Arrow keys, Home and End, skipping disabled options and wrapping around', async () => {
+    const w = mount(SeeSubsection, { props: { modelValue: 'a', options: opts } })
+    await itemsOf(w)[0].trigger('keydown', { key: 'ArrowRight' })
+    expect(w.emitted('update:modelValue')?.[0]).toEqual(['c'])
+    await w.setProps({ modelValue: 'c' })
+    await itemsOf(w)[2].trigger('keydown', { key: 'ArrowLeft' })
+    expect(w.emitted('update:modelValue')?.[1]).toEqual(['a'])
+    await w.setProps({ modelValue: 'a' })
+    await itemsOf(w)[0].trigger('keydown', { key: 'ArrowLeft' })
+    expect(w.emitted('update:modelValue')?.[2]).toEqual(['d'])
+    await w.setProps({ modelValue: 'd' })
+    await itemsOf(w)[3].trigger('keydown', { key: 'Home' })
+    expect(w.emitted('update:modelValue')?.[3]).toEqual(['a'])
+    await w.setProps({ modelValue: 'a' })
+    await itemsOf(w)[0].trigger('keydown', { key: 'End' })
+    expect(w.emitted('update:modelValue')?.[4]).toEqual(['d'])
+  })
+
+  it('ignores keyboard activation of disabled options and of a disabled group', async () => {
+    const w = mount(SeeSubsection, { props: { modelValue: 'a', options: opts } })
+    await itemsOf(w)[1].trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('update:modelValue')).toBeUndefined()
+    const d = mount(SeeSubsection, { props: { modelValue: 'a', options: opts, isDisabled: true } })
+    await itemsOf(d)[2].trigger('keydown', { key: 'Enter' })
+    await itemsOf(d)[0].trigger('keydown', { key: 'ArrowRight' })
+    expect(d.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('renders an empty list when options is not an array', () => {
+    for (const bad of [null, 'abc', { a: 1 }, 3]) {
+      const w = mount(SeeSubsection, { props: { options: bad as any, type: 'pill' } })
+      expect(itemsOf(w)).toHaveLength(0)
+    }
+  })
+
+  it('hides null or non-object option entries without throwing', async () => {
+    const w = mount(SeeSubsection, { props: { modelValue: 'a', options: [opts[0], null, 'x', opts[2]] as any } })
+    expect(itemsOf(w)).toHaveLength(2)
+    await itemsOf(w)[1].trigger('tap')
+    expect(w.emitted('update:modelValue')?.[0]).toEqual(['c'])
+  })
+
+  it('sizes the pill slider by the visible options when entries are hidden', () => {
+    const w = mount(SeeSubsection, {
+      props: { modelValue: 'c', options: [opts[0], null, opts[2], opts[3]] as any, type: 'pill' }
+    })
+    const style = w.find('.see-subsection__slider').attributes('style') || ''
+    expect(style).toMatch(/(\/ 3\))|(0\.3333\d* \* \(100% - 8rpx\))/)
+    expect(style).toContain('* 1)')
+  })
+
+  it('hides the pill slider when modelValue matches no option', () => {
+    const w = mount(SeeSubsection, { props: { modelValue: 'zzz', options: opts, type: 'pill' } })
+    expect(w.find('.see-subsection__slider').attributes('style') || '').toContain('display: none')
+  })
+})

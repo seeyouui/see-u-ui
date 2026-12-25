@@ -1,29 +1,36 @@
 <template>
-  <view class="see-subsection" :class="subsectionClass">
+  <view ref="rootRef" class="see-subsection" :class="subsectionClass" role="tablist" aria-orientation="horizontal">
     <!-- 滑块（pill 模式） -->
     <view v-if="type === 'pill'" class="see-subsection__slider" :style="sliderStyle" />
 
     <!-- 选项列表 -->
-    <view
-      v-for="(option, index) in options"
-      :key="option.value"
-      class="see-subsection__item"
-      :class="{
-        'see-subsection__item--active': modelValue === option.value,
-        'see-subsection__item--disabled': isDisabled || option.isDisabled
-      }"
-      :style="getItemStyle(option, index)"
-      @tap="handleClick(option)"
-    >
-      <text class="see-subsection__text" :style="getTextStyle(option)">
-        {{ option.label }}
-      </text>
-    </view>
+    <template v-for="(option, index) in normalizedOptions" :key="index">
+      <view
+        v-if="!isPlaceholder(option)"
+        class="see-subsection__item"
+        :class="{
+          'see-subsection__item--active': isSelected(option),
+          'see-subsection__item--disabled': isDisabled || option.isDisabled
+        }"
+        :style="getItemStyle(option, index)"
+        role="tab"
+        :aria-selected="isSelected(option) ? 'true' : 'false'"
+        :aria-disabled="isDisabled || option.isDisabled ? 'true' : 'false'"
+        :data-index="index"
+        :tabindex="tabIndex(index)"
+        @tap="handleClick(option)"
+        @keydown="handleKeydown($event, index)"
+      >
+        <text class="see-subsection__text" :style="getTextStyle(option)">
+          {{ option.label }}
+        </text>
+      </view>
+    </template>
   </view>
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import type { SubsectionOption, SeeSubsectionProps, SeeSubsectionEmits } from './type'
 
 defineOptions({ name: 'SeeSubsection' })
@@ -42,6 +49,28 @@ const props = withDefaults(defineProps<SeeSubsectionProps>(), {
 /** ---------- emits ---------- */
 const emit = defineEmits<SeeSubsectionEmits>()
 
+let isUnmounted = false
+const rootRef = ref<unknown>(null)
+onBeforeUnmount(() => {
+  isUnmounted = true
+})
+
+const PLACEHOLDER = { label: '', isDisabled: true } as SubsectionOption
+
+// options 非数组（null / 字符串 / 对象等）时按空列表处理；null / 非对象的选项保留原索引但隐藏
+const normalizedOptions = computed<SubsectionOption[]>(() =>
+  Array.isArray(props.options) ? props.options.map((o) => (o && typeof o === 'object' ? o : PLACEHOLDER)) : []
+)
+
+const isPlaceholder = (option: SubsectionOption) => option === PLACEHOLDER
+
+const isItemDisabled = (index: number) => {
+  const option = normalizedOptions.value[index]
+  return !option || isPlaceholder(option) || !!props.isDisabled || !!option.isDisabled
+}
+
+const isSelected = (option: SubsectionOption) => !isPlaceholder(option) && props.modelValue === option.value
+
 /** ---------- computed ---------- */
 const subsectionClass = computed(() => ({
   [`see-subsection--${props.type}`]: true,
@@ -49,18 +78,21 @@ const subsectionClass = computed(() => ({
   'see-subsection--full': props.isFullWidth
 }))
 
+// 可见选项在原始列表中的索引（隐藏的占位不计入滑块等分）
+const visibleIndexes = computed(() => normalizedOptions.value.map((_, i) => i).filter((i) => !isPlaceholder(normalizedOptions.value[i])))
+
 const activeIndex = computed(() => {
-  return props.options.findIndex((o) => o.value === props.modelValue)
+  return normalizedOptions.value.findIndex((o) => isSelected(o))
 })
 
 const sliderStyle = computed(() => {
   if (props.type !== 'pill') return {}
-  const index = activeIndex.value
-  if (index === -1) return { display: 'none' }
+  const index = visibleIndexes.value.indexOf(activeIndex.value)
+  if (activeIndex.value === -1 || index === -1) return { display: 'none' }
   // pill 模式下 .see-subsection 有 4rpx padding，滑块自身 left:4rpx + right 留 4rpx，
   // 因此滑块可活动的范围是 "100% - 8rpx"，等分 N 份；
   // 用 calc 表达式既保证宽度准确，又让 translateX 始终落在内容区内。
-  const n = props.options.length
+  const n = visibleIndexes.value.length
   const widthExpr = `calc((100% - 8rpx) / ${n})`
   const offsetExpr = `calc((100% - 8rpx) / ${n} * ${index})`
   return {
@@ -96,14 +128,79 @@ const getTextStyle = (option: SubsectionOption) => {
 }
 
 const handleClick = (option: SubsectionOption) => {
+  if (isUnmounted || !option || isPlaceholder(option)) return
   if (props.isDisabled || option.isDisabled) return
   if (option.value !== props.modelValue) {
     emit('update:modelValue', option.value)
     emit('onChange', option.value, option)
   }
 }
-</script>
 
+/** ---------- 键盘操作（H5） ---------- */
+/** roving tabindex：选中项可用时为选中项，否则为第一个可用项 */
+const focusableIndex = computed(() => {
+  if (props.isDisabled) return -1
+  const active = activeIndex.value
+  if (active !== -1 && !isItemDisabled(active)) return active
+  return normalizedOptions.value.findIndex((_, i) => !isItemDisabled(i))
+})
+
+const tabIndex = (index: number) => {
+  if (isItemDisabled(index)) return -1
+  return index === focusableIndex.value ? 0 : -1
+}
+
+const focusItem = (index: number) => {
+  nextTick(() => {
+    if (isUnmounted) return
+    const raw = rootRef.value as { $el?: HTMLElement } | HTMLElement | null
+    const root = raw && '$el' in raw ? raw.$el : (raw as HTMLElement | null)
+    const items = root && root.querySelectorAll ? root.querySelectorAll('.see-subsection__item') : null
+    const el = items ? (Array.from(items).find((n) => n.getAttribute('data-index') === String(index)) as HTMLElement | undefined) : undefined
+    if (el && typeof el.focus === 'function') el.focus()
+  })
+}
+
+const handleKeydown = (e: KeyboardEvent, index: number) => {
+  // #ifdef H5
+  if (isUnmounted || isItemDisabled(index)) return
+  const list = normalizedOptions.value
+  const key = e.key
+  if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
+    e.preventDefault?.()
+    if (e.repeat) return
+    handleClick(list[index])
+    return
+  }
+  const enabled = visibleIndexes.value.filter((i) => !isItemDisabled(i))
+  if (enabled.length === 0) return
+  const current = enabled.indexOf(index)
+  let target: number | undefined
+  switch (key) {
+    case 'ArrowRight':
+    case 'ArrowDown':
+      target = enabled[(Math.max(current, 0) + 1) % enabled.length]
+      break
+    case 'ArrowLeft':
+    case 'ArrowUp':
+      target = enabled[(Math.max(current, 0) - 1 + enabled.length) % enabled.length]
+      break
+    case 'Home':
+      target = enabled[0]
+      break
+    case 'End':
+      target = enabled[enabled.length - 1]
+      break
+    default:
+      return
+  }
+  e.preventDefault?.()
+  if (target === undefined) return
+  handleClick(list[target])
+  focusItem(target)
+  // #endif
+}
+</script>
 <style lang="scss" scoped>
 .see-subsection {
   position: relative;
