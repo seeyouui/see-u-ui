@@ -484,6 +484,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeShiftCard/index",
+      "style": {
+        "navigationBarTitleText": "ShiftCard 排班卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",
