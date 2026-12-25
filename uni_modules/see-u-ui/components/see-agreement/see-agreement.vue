@@ -8,7 +8,9 @@
       :aria-checked="modelValue ? 'true' : 'false'"
       :aria-disabled="isDisabled ? 'true' : undefined"
       :aria-label="resolvedAria"
+      :tabindex="isDisabled ? -1 : 0"
       @tap="toggle"
+      @keydown="handleKeydown"
     >
       <text v-if="modelValue" class="see-agreement__check">&#10003;</text>
     </view>
@@ -51,6 +53,15 @@ const { t } = useI18n()
 
 const shaking = ref(false)
 let shakeTimer: ReturnType<typeof setTimeout> | null = null
+/** 卸载标记：卸载后调用 shake 不再创建定时器 */
+let isUnmounted = false
+
+const clearShakeTimer = () => {
+  if (shakeTimer) {
+    clearTimeout(shakeTimer)
+    shakeTimer = null
+  }
+}
 
 const resolvedPrefix = computed(() => props.prefix || t('agreement.prefix'))
 const resolvedSeparator = computed(() => props.separator || t('agreement.separator'))
@@ -67,25 +78,38 @@ const toggle = () => {
   emit('onChange', next)
 }
 
+const handleKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (e.key === ' ' || e.key === 'Enter' || e.key === 'Spacebar') {
+    // 阻止空格滚动页面，并避免与后续合成点击重复切换
+    e.preventDefault?.()
+    toggle()
+  }
+  // #endif
+}
+
 const handleLink = (link: AgreementLink, index: number) => {
   emit('onLinkClick', link, index)
 }
 
 const shake = () => {
-  if (shakeTimer) clearTimeout(shakeTimer)
+  if (isUnmounted) return
+  clearShakeTimer()
   shaking.value = false
   shakeTimer = setTimeout(() => {
+    if (isUnmounted) return
     shaking.value = true
     shakeTimer = setTimeout(() => {
-      shaking.value = false
       shakeTimer = null
+      if (isUnmounted) return
+      shaking.value = false
     }, 500)
   }, 20)
 }
 
 onBeforeUnmount(() => {
-  if (shakeTimer) clearTimeout(shakeTimer)
-  shakeTimer = null
+  isUnmounted = true
+  clearShakeTimer()
 })
 
 defineExpose<SeeAgreementExpose>({
