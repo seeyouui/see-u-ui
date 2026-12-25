@@ -4034,6 +4034,222 @@
           ]
         },
         {
+          "name": "see-charging-card",
+          "description": "充电卡片：展示充电站名称、充电枪编号（可复制）、接口类型（直流/交流）、功率（kW）、电池 SOC 百分比与进度条、已充电量（kWh）、已充时长与费用，支持空闲/充电中/已完成/故障/已预约状态；空闲显示预约与开始充电按钮，充电中显示停止充电按钮，已完成显示查看详情与支付按钮，故障显示查看详情与报修按钮，已预约显示取消预约与开始充电按钮，常用于新能源汽车充电、充电站运营与充电订单列表。",
+          "doc-url": "https://www.seeuui.cn/components/charging-card/",
+          "attributes": [
+            {
+              "name": "stationName",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "充电站名称",
+              "default": "''"
+            },
+            {
+              "name": "chargerCode",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "充电枪 / 充电桩编号（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "connectorType",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "接口类型，如直流快充 / 交流慢充（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "power",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "充电功率（非负有限数字或数字字符串显示为 kW，非数字字符串原样显示，负数或非有限数字不显示）",
+              "default": "''"
+            },
+            {
+              "name": "soc",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "电池 SOC（数字或数字字符串按百分比显示并带进度条，限制在 0-100，非数字字符串原样显示且不带进度条，为空或非有限数字不显示）",
+              "default": "''"
+            },
+            {
+              "name": "energy",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "已充电量（非负有限数字或数字字符串显示为 kWh，非数字字符串原样显示，负数或非有限数字不显示）",
+              "default": "''"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "已充时长文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "amount",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "充电费用（非负有限数字或数字字符串保留两位小数并加货币符号，非数字字符串原样显示，负数或非有限数字不显示）",
+              "default": "''"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号（费用为数字时使用）",
+              "default": "'¥'"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'idle' | 'charging' | 'completed' | 'fault' | 'reserved'"
+              },
+              "description": "状态（非法值回退为 idle）",
+              "default": "'idle'"
+            },
+            {
+              "name": "reserveText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义预约按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "startText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义开始充电按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "stopText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义停止充电按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "payText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义支付按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "reportText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义报修按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "cancelText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义取消预约按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制充电枪编号按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowSoc",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示电池 SOC",
+              "default": "true"
+            },
+            {
+              "name": "isShowActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（空闲为预约与开始充电，充电中为停止充电，已完成为查看详情与支付，故障为查看详情与报修，已预约为取消预约与开始充电）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“充电”、充电站名称、充电枪编号与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-check-button",
           "description": "单选/多选标签按钮组：适合筛选、快捷选项与表单标签选择，支持 max、block、round 与自定义选项插槽。",
           "doc-url": "https://www.seeuui.cn/components/check-button/",

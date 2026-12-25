@@ -209,3 +209,5 @@
 - feat(device-card): add SeeDeviceCard device card with name, device ID and copy, location, model and firmware, battery and signal levels, last active time, status, toggle, control, reconnect and diagnose buttons and detail button
 
 - feat(course-card): add SeeCourseCard course card with title, course code and copy, instructor, category, schedule, completed and total lessons, progress bar, status, start, continue, review, certificate, renew and detail buttons
+
+- feat(charging-card): add SeeChargingCard charging card with station name, charger code and copy, connector type, power, battery SOC bar, energy, duration, fee, status, reserve, start, stop, pay, detail, report and cancel buttons

@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（207 个）
+## 组件清单（208 个）
 
 ### 基础组件
 
@@ -198,6 +198,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-bill-card>` — 账单卡片：展示账单标题、账单号（可复制）、账期、应缴金额、缴费截止日期与逾期天数，支持待缴费/已缴费/已逾期/已退款状态与操作按钮，常用于水电燃气账单、信用卡账单与缴费记录列表。 例：`<see-bill-card title="12 月电费账单" bill-no="BILL202612250001" period="2026-12-01 至 2026-12-31" :amount="236.5" due-date="2027-01-10" @onAction="onAction" @onCopy="onCopy" />`
 - `<see-booking-card>` — 预约卡片：展示预约项目、副标题、日期、时段、地点、联系人、人数、预约编号与状态，支持待确认/已确认/已完成/已取消状态，以及取消预约与查看详情按钮，常用于服务预约、场地预订与到店预约记录。 例：`<see-booking-card title="精致洗剪吹" subtitle="静安旗舰店" date-text="2026-12-26" time-text="14:00-15:00" location="上海市静安区南京西路 100 号" :people="2" status="confirmed" @onCancel="onCancel" @onDetail="onDetail" />`
 - `<see-cart-bar>` — 购物车底部栏：全选、合计金额、已选件数与结算按钮，编辑模式下切换为删除按钮，支持固定底部与安全区适配。 例：`<see-cart-bar v-model:is-checked-all="all" :checked-count="2" :total-price="148.5" @onCheckout="onCheckout" />`
+- `<see-charging-card>` — 充电卡片：展示充电站名称、充电枪编号（可复制）、接口类型（直流/交流）、功率（kW）、电池 SOC 百分比与进度条、已充电量（kWh）、已充时长与费用，支持空闲/充电中/已完成/故障/已预约状态；空闲显示预约与开始充电按钮，充电中显示停止充电按钮，已完成显示查看详情与支付按钮，故障显示查看详情与报修按钮，已预约显示取消预约与开始充电按钮，常用于新能源汽车充电、充电站运营与充电订单列表。 例：`<see-charging-card station-name="科技园超级充电站" charger-code="GUN-A03" connector-type="直流快充" :power="120" :soc="62" :energy="18.6" duration="00:25:40" :amount="27.9" status="charging" @onStop="onStop" />`
 - `<see-check-in>` — 每日签到卡片：展示连续签到天数、每日签到状态与奖励，支持签到按钮、今日已签到状态、日期点击与底部提示，常用于会员中心与积分任务。 例：`<see-check-in :streak="2" :days="days" tip="连续签到 7 天可领取额外奖励" @onCheckIn="onCheckIn" />`
 - `<see-contact-card>` — 订单页联系人卡片。支持添加态与编辑态，展示姓名与电话，适用于确认订单与收货人信息入口。 例：`<see-contact-card type="add" @on-click="onAdd" />`
 - `<see-contact-edit>` — 联系人编辑表单,编辑姓名/电话与默认联系人,支持保存删除与校验,对齐 ContactList / ContactCard 例：`<see-contact-edit v-model="contact" is-show-delete @on-save="onSave" @on-delete="onDelete" />`

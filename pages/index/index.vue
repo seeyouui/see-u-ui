@@ -123,6 +123,7 @@ const list = [
       { en: 'OvertimeCard', zh: '加班卡片', url: '/pages/seeOvertimeCard/index' },
       { en: 'DeviceCard', zh: '设备卡片', url: '/pages/seeDeviceCard/index' },
       { en: 'CourseCard', zh: '课程卡片', url: '/pages/seeCourseCard/index' },
+      { en: 'ChargingCard', zh: '充电卡片', url: '/pages/seeChargingCard/index' },
       { en: 'Installment', zh: '分期付款', url: '/pages/seeInstallment/index' },
       { en: 'InviteCard', zh: '邀请卡片', url: '/pages/seeInviteCard/index' },
       { en: 'BookingCard', zh: '预约卡片', url: '/pages/seeBookingCard/index' },
