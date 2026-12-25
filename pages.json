@@ -527,6 +527,13 @@
       }
     },
     {
+      "path": "pages/seeExamCard/index",
+      "style": {
+        "navigationBarTitleText": "ExamCard 考试卡片",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seePrescriptionCard/index",
       "style": {
         "navigationBarTitleText": "PrescriptionCard 处方卡片",

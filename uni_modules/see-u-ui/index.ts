@@ -88,6 +88,7 @@ export { SeeCourseCard } from './components/see-course-card/index'
 export { SeeChargingCard } from './components/see-charging-card/index'
 export { SeeClinicCard } from './components/see-clinic-card/index'
 export { SeePrescriptionCard } from './components/see-prescription-card/index'
+export { SeeExamCard } from './components/see-exam-card/index'
 export { SeeInstallment } from './components/see-installment/index'
 export { SeeInviteCard } from './components/see-invite-card/index'
 export { SeeQrcode } from './components/see-qrcode/index'
@@ -529,6 +530,7 @@ export type {
   SeePrescriptionCardExpose,
   PrescriptionCardStatus
 } from './components/see-prescription-card/type'
+export type { SeeExamCardProps, SeeExamCardEmits, SeeExamCardExpose, ExamCardStatus } from './components/see-exam-card/type'
 export type {
   SeeInstallmentProps,
   SeeInstallmentEmits,
