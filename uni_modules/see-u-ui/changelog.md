@@ -1,6 +1,7 @@
 ## 未发布
 
 - feat(gift-card): add SeeGiftCard gift card with masked number, balance, status and themes
+- fix(slider): finish quick taps after async track measure, ignore failed measures, stop drags when disabled, and add thumb keyboard support
 
 - feat(store-card): add SeeStoreCard store card with status, distance, call and navigate
 - fix(swipe-action): settle offset after short swipes and touchcancel, drag relative to open offset, and add action keyboard activation
