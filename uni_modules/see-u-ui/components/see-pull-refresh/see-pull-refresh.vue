@@ -56,7 +56,7 @@
  * @event {Function} onChange 状态变化
  * @event {Function} onUpdate:refreshing 刷新状态同步
  */
-import { computed, ref, watch, onUnmounted } from 'vue'
+import { computed, ref, watch, onBeforeUnmount } from 'vue'
 import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import SeeLoadingIcon from '../see-loading-icon/see-loading-icon.vue'
 import type { SeePullRefreshProps, SeePullRefreshEmits, SeePullRefreshExpose, PullRefreshStatus } from './type'
@@ -83,7 +83,9 @@ const distance = ref(0)
 const ceiling = ref(true)
 
 let startY = 0
-let touching = false
+const touching = ref(false)
+/** 卸载标记：防止卸载后延迟调用 finish() 或 rAF 回调再次写入状态/创建定时器 */
+let isUnmounted = false
 let successTimer: ReturnType<typeof setTimeout> | null = null
 /** Coalesce touchmove distance/status writes to one frame (fewer setData / re-renders). */
 let moveRaf: RafHandle = 0
@@ -104,7 +106,7 @@ const ariaLabelText = computed(() => {
 
 const trackStyle = computed(() => ({
   transform: distance.value > 0 ? `translate3d(0, ${distance.value}px, 0)` : 'none',
-  transition: touching ? 'none' : 'transform 0.3s ease'
+  transition: touching.value ? 'none' : 'transform 0.3s ease'
 }))
 
 const headStyle = computed(() => ({
@@ -133,9 +135,11 @@ const getPageScrollTop = (): number => {
   if (props.scrollTop !== undefined && props.scrollTop !== null) {
     return Number(props.scrollTop) || 0
   }
+  // #ifdef H5
   if (typeof document !== 'undefined') {
     return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0
   }
+  // #endif
   return 0
 }
 
@@ -150,7 +154,23 @@ const easeDistance = (raw: number) => {
   return Math.min(max, Math.max(0, eased))
 }
 
+const cancelMoveRaf = () => {
+  if (moveRaf) {
+    cancelRaf(moveRaf)
+    moveRaf = 0
+  }
+}
+
+const clearPendingDrag = () => {
+  touching.value = false
+  cancelMoveRaf()
+  pendingDistance = null
+  pendingStatus = null
+}
+
 const startRefresh = () => {
+  if (isUnmounted) return
+  clearPendingDrag()
   distance.value = props.headHeight
   setStatus('loading')
   emit('onUpdate:refreshing', true)
@@ -159,17 +179,21 @@ const startRefresh = () => {
 
 const reset = () => {
   clearSuccessTimer()
+  if (isUnmounted) return
   distance.value = 0
   setStatus('normal')
 }
 
 const finish = (showSuccess = true) => {
   clearSuccessTimer()
+  if (isUnmounted) return
   emit('onUpdate:refreshing', false)
   if (showSuccess && props.successText) {
     distance.value = props.headHeight
     setStatus('success')
     successTimer = setTimeout(() => {
+      successTimer = null
+      if (isUnmounted) return
       reset()
     }, props.successDuration)
   } else {
@@ -180,7 +204,10 @@ const finish = (showSuccess = true) => {
 watch(
   () => props.refreshing,
   (val) => {
+    if (isUnmounted) return
     if (val) {
+      clearPendingDrag()
+      clearSuccessTimer()
       if (status.value !== 'loading') {
         distance.value = props.headHeight
         setStatus('loading')
@@ -188,15 +215,9 @@ watch(
     } else if (status.value === 'loading') {
       finish(true)
     }
-  }
+  },
+  { immediate: true }
 )
-
-const cancelMoveRaf = () => {
-  if (moveRaf) {
-    cancelRaf(moveRaf)
-    moveRaf = 0
-  }
-}
 
 const flushPendingMove = () => {
   moveRaf = 0
@@ -204,6 +225,7 @@ const flushPendingMove = () => {
   const nextStatus = pendingStatus
   pendingDistance = null
   pendingStatus = null
+  if (isUnmounted || status.value === 'loading' || status.value === 'success') return
   if (nextDistance !== null && distance.value !== nextDistance) {
     distance.value = nextDistance
   }
@@ -223,16 +245,16 @@ const scheduleMoveFlush = () => {
 }
 
 const onTouchStart = (e: TouchEvent) => {
-  if (props.isDisabled || status.value === 'loading' || status.value === 'success') return
+  if (isUnmounted || props.isDisabled || status.value === 'loading' || status.value === 'success') return
   updateCeiling()
   const touch = e.touches?.[0]
   if (!touch) return
   startY = touch.clientY
-  touching = true
+  touching.value = true
 }
 
 const onTouchMove = (e: TouchEvent) => {
-  if (!touching || props.isDisabled || status.value === 'loading' || status.value === 'success') return
+  if (isUnmounted || !touching.value || props.isDisabled || status.value === 'loading' || status.value === 'success') return
   const touch = e.touches?.[0]
   if (!touch) return
 
@@ -248,6 +270,7 @@ const onTouchMove = (e: TouchEvent) => {
     return
   }
 
+  // #ifdef H5
   // H5: 阻止页面跟手滚动，避免与下拉冲突
   if (typeof document !== 'undefined' && e.cancelable && typeof e.preventDefault === 'function') {
     try {
@@ -256,6 +279,7 @@ const onTouchMove = (e: TouchEvent) => {
       /* jsdom may throw */
     }
   }
+  // #endif
 
   const next = easeDistance(delta)
   const nextStatus: PullRefreshStatus = next >= props.pullDistance ? 'loosing' : 'pulling'
@@ -265,8 +289,8 @@ const onTouchMove = (e: TouchEvent) => {
 }
 
 const onTouchEnd = () => {
-  if (!touching) return
-  touching = false
+  if (isUnmounted || !touching.value) return
+  touching.value = false
   cancelMoveRaf()
   flushPendingMove()
   if (props.isDisabled) {
@@ -280,11 +304,10 @@ const onTouchEnd = () => {
   }
 }
 
-onUnmounted(() => {
+onBeforeUnmount(() => {
+  isUnmounted = true
   clearSuccessTimer()
-  cancelMoveRaf()
-  pendingDistance = null
-  pendingStatus = null
+  clearPendingDrag()
 })
 
 defineExpose<SeePullRefreshExpose>({ finish })

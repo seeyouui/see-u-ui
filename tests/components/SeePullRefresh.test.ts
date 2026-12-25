@@ -153,4 +153,37 @@ describe('SeePullRefresh', () => {
     expect(afterFlush).toBeGreaterThan(0)
     wrapper.unmount()
   })
+
+  it('ignores finish() called after unmount and does not create a successTimer', async () => {
+    vi.useFakeTimers()
+    const wrapper = mountPR({ refreshing: true, successText: '刷新成功', successDuration: 300 })
+    await nextTick()
+    const vm = wrapper.vm as unknown as { finish: (v?: boolean) => void }
+    wrapper.unmount()
+    vm.finish(true)
+    expect(vi.getTimerCount()).toBe(0)
+    expect(wrapper.emitted('onUpdate:refreshing')).toBeUndefined()
+    vi.useRealTimers()
+  })
+
+  it('cancels pending mid-drag frame when refreshing becomes true externally', async () => {
+    const wrapper = mountPR({ pullDistance: 50, damping: 1, scrollTop: 0, refreshing: false })
+    await touch(wrapper, 'touchstart', 0)
+    await touch(wrapper, 'touchmove', 40)
+    // rAF 尚未 flush 时外部将 refreshing 设为 true
+    await wrapper.setProps({ refreshing: true })
+    await flushFrame()
+    await touch(wrapper, 'touchend', 40)
+    expect(wrapper.find('.see-pull-refresh').attributes('aria-busy')).toBe('true')
+    expect(wrapper.text()).toContain('加载中')
+    wrapper.unmount()
+  })
+
+  it('enters loading immediately when mounted with refreshing=true', async () => {
+    const wrapper = mountPR({ refreshing: true })
+    await nextTick()
+    expect(wrapper.find('.see-pull-refresh').attributes('aria-busy')).toBe('true')
+    expect(wrapper.text()).toContain('加载中')
+    wrapper.unmount()
+  })
 })
