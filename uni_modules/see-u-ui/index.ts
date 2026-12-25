@@ -65,6 +65,7 @@ export { SeeReceiptCard } from './components/see-receipt-card/index'
 export { SeePointsCard } from './components/see-points-card/index'
 export { SeeFlightCard } from './components/see-flight-card/index'
 export { SeeHotelCard } from './components/see-hotel-card/index'
+export { SeeTrainCard } from './components/see-train-card/index'
 export { SeeInstallment } from './components/see-installment/index'
 export { SeeInviteCard } from './components/see-invite-card/index'
 export { SeeQrcode } from './components/see-qrcode/index'
@@ -455,6 +456,7 @@ export type {
 export type { SeePointsCardProps, SeePointsCardEmits, SeePointsCardExpose, PointsCardStatus } from './components/see-points-card/type'
 export type { SeeFlightCardProps, SeeFlightCardEmits, SeeFlightCardExpose, FlightCardStatus } from './components/see-flight-card/type'
 export type { SeeHotelCardProps, SeeHotelCardEmits, SeeHotelCardExpose, HotelCardStatus } from './components/see-hotel-card/type'
+export type { SeeTrainCardProps, SeeTrainCardEmits, SeeTrainCardExpose, TrainCardStatus } from './components/see-train-card/type'
 export type {
   SeeInstallmentProps,
   SeeInstallmentEmits,

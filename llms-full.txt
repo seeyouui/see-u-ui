@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 187 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 188 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -6582,6 +6582,47 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-ticket-card title="城市音乐节" status="used" code="MF88001234" theme="orange" />
+```
+
+### TrainCard 火车票卡片 `<see-train-card>`
+
+火车票卡片：展示车次号、车次类型、出发日期、出发/到达时间与车站、历时、跨天标记、检票口、车厢、座位、席别、乘车人与票价，支持待支付/已出票/已发车/已到达/已退票状态与操作按钮，常用于火车票订单、行程列表与出行提醒。
+文档: https://www.seeuui.cn/components/train-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| trainNo | `string` | 否 | '' | 车次号 |
+| trainType | `string` | 否 | '' | 车次类型文案（如 高铁、动车；为空时不显示） |
+| dateText | `string` | 否 | '' | 出发日期文案 |
+| departTime | `string` | 否 | '' | 出发时间 |
+| arriveTime | `string` | 否 | '' | 到达时间 |
+| fromStation | `string` | 否 | '' | 出发站 |
+| toStation | `string` | 否 | '' | 到达站 |
+| durationText | `string` | 否 | '' | 历时文案（为空时不显示） |
+| dayOffset | `string` | 否 | '' | 跨天文案（如 +1；为空时不显示） |
+| gate | `string` | 否 | '' | 检票口（为空时不显示） |
+| carriage | `string` | 否 | '' | 车厢号（为空时不显示） |
+| seat | `string` | 否 | '' | 座位号（为空时不显示） |
+| seatClass | `string` | 否 | '' | 席别（为空时不显示） |
+| passenger | `string` | 否 | '' | 乘车人（为空时不显示） |
+| price | `number \| string` | 否 | 0 | 票价（限制为不小于 0，非有限数字按 0 处理） |
+| decimals | `number` | 否 | 2 | 价格小数位数（向下取整并限制在 0-4 之间，非有限数字按 2 处理） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| status | `'pending' \| 'ticketed' \| 'departed' \| 'arrived' \| 'refunded'` | 否 | 'ticketed' | 状态（非法值回退为 ticketed） |
+| buttonText | `string` | 否 | '' | 自定义按钮文案（空则按状态使用内置文案） |
+| isShowButton | `boolean` | 否 | true | 是否显示操作按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“火车票”、车次、出发站、到达站与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-train-card train-no="G1234" train-type="高铁" date-text="12-25 周五" depart-time="08:00" arrive-time="12:28" from-station="上海虹桥" to-station="北京南" duration-text="4时28分" gate="A12" carriage="05" seat="12A" seat-class="二等座" passenger="张三" :price="553" @onAction="onAction" />
+```
+```html
+<see-train-card train-no="D2286" depart-time="18:10" arrive-time="20:05" from-station="杭州东" to-station="南京南" :price="117.5" status="pending" @onAction="onAction" />
 ```
 
 ### Wallet 钱包 `<see-wallet>`

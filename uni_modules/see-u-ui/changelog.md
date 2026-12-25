@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(train-card): add SeeTrainCard train ticket card with train no, type, date, times, stations, duration, day offset, gate, carriage, seat, class, passenger, price, status and action button
+
 - fix(checkbox): make checkboxes focusable and toggle them with Enter or Space on H5, expose aria-readonly, tolerate a non-array group value, let checkAll and uncheckAll respect max and min, count only registered items for all-checked and indeterminate state, and re-register a child whose label changes
 - feat(hotel-card): add SeeHotelCard hotel card with image, name, rating, room, address, stay dates, nights, rooms, guests, price, status and action button
 

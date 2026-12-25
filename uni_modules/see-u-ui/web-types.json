@@ -20399,6 +20399,213 @@
           ]
         },
         {
+          "name": "see-train-card",
+          "description": "火车票卡片：展示车次号、车次类型、出发日期、出发/到达时间与车站、历时、跨天标记、检票口、车厢、座位、席别、乘车人与票价，支持待支付/已出票/已发车/已到达/已退票状态与操作按钮，常用于火车票订单、行程列表与出行提醒。",
+          "doc-url": "https://www.seeuui.cn/components/train-card/",
+          "attributes": [
+            {
+              "name": "trainNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "车次号",
+              "default": "''"
+            },
+            {
+              "name": "trainType",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "车次类型文案（如 高铁、动车；为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "dateText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "出发日期文案",
+              "default": "''"
+            },
+            {
+              "name": "departTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "出发时间",
+              "default": "''"
+            },
+            {
+              "name": "arriveTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "到达时间",
+              "default": "''"
+            },
+            {
+              "name": "fromStation",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "出发站",
+              "default": "''"
+            },
+            {
+              "name": "toStation",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "到达站",
+              "default": "''"
+            },
+            {
+              "name": "durationText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "历时文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "dayOffset",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "跨天文案（如 +1；为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "gate",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "检票口（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "carriage",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "车厢号（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "seat",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "座位号（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "seatClass",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "席别（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "passenger",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "乘车人（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "price",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "票价（限制为不小于 0，非有限数字按 0 处理）",
+              "default": "0"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "价格小数位数（向下取整并限制在 0-4 之间，非有限数字按 2 处理）",
+              "default": "2"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'pending' | 'ticketed' | 'departed' | 'arrived' | 'refunded'"
+              },
+              "description": "状态（非法值回退为 ticketed）",
+              "default": "'ticketed'"
+            },
+            {
+              "name": "buttonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义按钮文案（空则按状态使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isShowButton",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“火车票”、车次、出发站、到达站与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-transition",
           "description": "声明式进入/离开过渡，内置 fade / slide / zoom 等动画，基于 useTransition，适合包裹任意内容做显隐动效。",
           "doc-url": "https://www.seeuui.cn/components/transition/",
