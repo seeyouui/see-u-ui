@@ -7,7 +7,9 @@
     :aria-label="resolvedAriaLabel"
     :aria-disabled="isDisabled ? 'true' : 'false'"
     :aria-sort="ariaSort"
+    :tabindex="isDisabled ? -1 : 0"
     @tap="handleClick"
+    @keydown="handleKeydown"
   >
     <view class="see-sort-button__label">
       <slot>
@@ -15,8 +17,8 @@
       </slot>
     </view>
     <view class="see-sort-button__arrows" aria-hidden="true">
-      <view class="see-sort-button__arrow see-sort-button__arrow--up" :class="{ 'is-active': modelValue === 'asc' }" />
-      <view class="see-sort-button__arrow see-sort-button__arrow--down" :class="{ 'is-active': modelValue === 'desc' }" />
+      <view class="see-sort-button__arrow see-sort-button__arrow--up" :class="{ 'is-active': currentOrder === 'asc' }" />
+      <view class="see-sort-button__arrow see-sort-button__arrow--down" :class="{ 'is-active': currentOrder === 'desc' }" />
     </view>
   </view>
 </template>
@@ -44,15 +46,21 @@ const props = withDefaults(defineProps<SeeSortButtonProps>(), {
 
 const emit = defineEmits<SeeSortButtonEmits>()
 
+// modelValue 不是 '' / 'asc' / 'desc'（如大小写不符、数字、null）时按未排序处理
+const currentOrder = computed<SortButtonOrder>(() => {
+  const v = props.modelValue
+  return v === 'asc' || v === 'desc' ? v : ''
+})
+
 const rootClass = computed(() => ({
   'is-disabled': props.isDisabled,
-  'is-active': props.modelValue === 'asc' || props.modelValue === 'desc',
-  'is-asc': props.modelValue === 'asc',
-  'is-desc': props.modelValue === 'desc'
+  'is-active': currentOrder.value !== '',
+  'is-asc': currentOrder.value === 'asc',
+  'is-desc': currentOrder.value === 'desc'
 }))
 
 const rootStyle = computed(() => ({
-  color: props.modelValue ? props.activeColor : props.color,
+  color: currentOrder.value ? props.activeColor : props.color,
   '--see-sort-button-active': props.activeColor,
   '--see-sort-button-color': props.color
 }))
@@ -60,14 +68,14 @@ const rootStyle = computed(() => ({
 const resolvedAriaLabel = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   const base = props.title || '排序'
-  if (props.modelValue === 'asc') return base + '，升序'
-  if (props.modelValue === 'desc') return base + '，降序'
+  if (currentOrder.value === 'asc') return base + '，升序'
+  if (currentOrder.value === 'desc') return base + '，降序'
   return base + '，未排序'
 })
 
 const ariaSort = computed(() => {
-  if (props.modelValue === 'asc') return 'ascending'
-  if (props.modelValue === 'desc') return 'descending'
+  if (currentOrder.value === 'asc') return 'ascending'
+  if (currentOrder.value === 'desc') return 'descending'
   return 'none'
 })
 
@@ -80,9 +88,19 @@ const nextOrder = (current: SortButtonOrder): SortButtonOrder => {
 const handleClick = () => {
   if (props.isDisabled) return
   emit('onClick')
-  const next = nextOrder(props.modelValue || '')
+  const next = nextOrder(currentOrder.value)
   emit('update:modelValue', next)
   emit('onChange', next)
+}
+
+const handleKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (props.isDisabled) return
+  if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return
+  e.preventDefault?.()
+  if (e.repeat) return
+  handleClick()
+  // #endif
 }
 </script>
 
