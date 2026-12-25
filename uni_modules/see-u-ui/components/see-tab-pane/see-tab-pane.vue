@@ -76,9 +76,7 @@ watch(
   () => [props.title, props.isDisabled, props.badge, props.dot, props.icon, props.closable],
   () => {
     if (!tabsContext) return
-    // 先取消再注册一次（更稳妥的兼容做法）
-    tabsContext.unregisterPane(props.name)
-    tabsContext.registerPane({
+    const pane = {
       name: props.name,
       title: props.title,
       isDisabled: props.isDisabled,
@@ -86,7 +84,15 @@ watch(
       dot: props.dot,
       icon: props.icon,
       closable: props.closable
-    })
+    }
+    if (tabsContext.updatePane) {
+      // 原地更新，避免先注销再注册导致标签被移动到末尾
+      tabsContext.updatePane(pane)
+      return
+    }
+    // 兼容旧上下文：先取消再注册一次
+    tabsContext.unregisterPane(props.name)
+    tabsContext.registerPane(pane)
   }
 )
 
