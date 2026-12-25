@@ -108,6 +108,7 @@ const list = [
       { en: 'BillCard', zh: '账单卡片', url: '/pages/seeBillCard/index' },
       { en: 'ContractCard', zh: '合同卡片', url: '/pages/seeContractCard/index' },
       { en: 'InsuranceCard', zh: '保单卡片', url: '/pages/seeInsuranceCard/index' },
+      { en: 'ApprovalCard', zh: '审批卡片', url: '/pages/seeApprovalCard/index' },
       { en: 'Installment', zh: '分期付款', url: '/pages/seeInstallment/index' },
       { en: 'InviteCard', zh: '邀请卡片', url: '/pages/seeInviteCard/index' },
       { en: 'BookingCard', zh: '预约卡片', url: '/pages/seeBookingCard/index' },

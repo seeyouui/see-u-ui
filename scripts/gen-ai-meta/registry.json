@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T08:55:20.293Z",
-  "total": 192,
-  "withMeta": 192,
+  "generatedAt": "2026-12-25T09:15:31.898Z",
+  "total": 193,
+  "withMeta": 193,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -975,6 +975,149 @@
         }
       ],
       "related": ["SeeBreadcrumb", "SeeSticky", "SeeSidebar"]
+    },
+    {
+      "name": "SeeApprovalCard",
+      "tag": "see-approval-card",
+      "title": "审批卡片",
+      "titleEn": "ApprovalCard",
+      "category": "业务组件",
+      "description": "审批卡片：展示审批标题、审批单号（可复制）、申请人、申请时间、金额与申请事由，支持待审批/已通过/已驳回/已撤回状态；待审批时显示驳回与同意按钮，其他状态显示查看详情按钮，常用于 OA 审批、费用报销与 SaaS 工作流。",
+      "docUrl": "/components/approval-card/",
+      "props": [
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "审批标题",
+          "default": "''"
+        },
+        {
+          "name": "approvalNo",
+          "required": false,
+          "type": "string",
+          "description": "审批单号（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "applicant",
+          "required": false,
+          "type": "string",
+          "description": "申请人（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "applyTime",
+          "required": false,
+          "type": "string",
+          "description": "申请时间文案（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "amount",
+          "required": false,
+          "type": "number | string",
+          "description": "金额（保留 decimals 位小数；负数按 0 处理，非有限数字按 0 处理；为 0 时不显示金额）",
+          "default": "0"
+        },
+        {
+          "name": "decimals",
+          "required": false,
+          "type": "number | string",
+          "description": "金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理）",
+          "default": "2"
+        },
+        {
+          "name": "currency",
+          "required": false,
+          "type": "string",
+          "description": "货币符号",
+          "default": "'¥'"
+        },
+        {
+          "name": "reason",
+          "required": false,
+          "type": "string",
+          "description": "申请事由（为空时不显示；最多显示 2 行，超出省略）",
+          "default": "''"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'pending' | 'approved' | 'rejected' | 'withdrawn'",
+          "description": "状态（非法值回退为 pending）",
+          "default": "'pending'"
+        },
+        {
+          "name": "approveText",
+          "required": false,
+          "type": "string",
+          "description": "自定义同意按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "rejectText",
+          "required": false,
+          "type": "string",
+          "description": "自定义驳回按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "detailText",
+          "required": false,
+          "type": "string",
+          "description": "自定义查看详情按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "copyText",
+          "required": false,
+          "type": "string",
+          "description": "自定义复制按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isCopyable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示复制审批单号按钮",
+          "default": "true"
+        },
+        {
+          "name": "isShowActions",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示操作按钮（待审批时为驳回与同意，其他状态为查看详情）",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击、复制与操作按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签（为空时由“审批”、审批标题、审批单号与状态文案以空格拼接）",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-approval-card title=\"差旅费报销\" approval-no=\"SP202612250001\" applicant=\"张三\" apply-time=\"2026-12-25 10:00\" :amount=\"1280.5\" reason=\"上海出差交通与住宿费用\" status=\"pending\" @onApprove=\"onApprove\" @onReject=\"onReject\" />"
+        },
+        {
+          "title": "已通过",
+          "code": "<see-approval-card title=\"采购申请\" approval-no=\"SP202612250002\" applicant=\"李四\" :amount=\"5600\" status=\"approved\" @onDetail=\"onDetail\" />"
+        }
+      ],
+      "related": ["SeeContractCard", "SeeBillCard", "SeeTaskCard"]
     },
     {
       "name": "SeeArea",

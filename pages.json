@@ -401,6 +401,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeApprovalCard/index",
+      "style": {
+        "navigationBarTitleText": "ApprovalCard 审批卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",
