@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(pickup-code): add SeePickupCode pickup code card with copy and status
+
 - fix(agreement): allow keyboard toggle on the checkbox and ignore shake after unmount
 
 - fix(auto-complete): cancel pending blur close on expose open and ignore async results after unmount

@@ -52,6 +52,7 @@ import refund from './refund'
 import cartBar from './cartBar'
 import delivery from './delivery'
 import payMethod from './payMethod'
+import pickupCode from './pickupCode'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -116,6 +117,7 @@ const zhCN = {
   ...cartBar['zh-CN'],
   ...delivery['zh-CN'],
   ...payMethod['zh-CN'],
+  ...pickupCode['zh-CN'],
   ...textarea['zh-CN'],
   ...select['zh-CN'],
   ...list['zh-CN'],

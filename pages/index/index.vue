@@ -87,6 +87,7 @@ const list = [
       { en: 'CartBar', zh: '购物车栏', url: '/pages/seeCartBar/index' },
       { en: 'Delivery', zh: '配送方式', url: '/pages/seeDelivery/index' },
       { en: 'PayMethod', zh: '支付方式', url: '/pages/seePayMethod/index' },
+      { en: 'PickupCode', zh: '取货码', url: '/pages/seePickupCode/index' },
       { en: 'Textarea', zh: '文本域', url: '/pages/seeTextarea/index' },
       { en: 'Checkbox', zh: '复选框', url: '/pages/seeCheckbox/index' },
       { en: 'Radio', zh: '单选框', url: '/pages/seeRadio/index' },
