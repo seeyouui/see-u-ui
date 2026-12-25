@@ -60,6 +60,7 @@ import giftCard from './giftCard'
 import checkIn from './checkIn'
 import wallet from './wallet'
 import ticketCard from './ticketCard'
+import redPacket from './redPacket'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -132,6 +133,7 @@ const en = {
   ...checkIn.en,
   ...wallet.en,
   ...ticketCard.en,
+  ...redPacket.en,
   ...textarea.en,
   ...select.en,
   ...list.en,

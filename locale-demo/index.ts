@@ -96,6 +96,7 @@ import giftCard from './messages/giftCard'
 import checkIn from './messages/checkIn'
 import wallet from './messages/wallet'
 import ticketCard from './messages/ticketCard'
+import redPacket from './messages/redPacket'
 import keyboard from './messages/keyboard'
 import layout from './messages/layout'
 import lazyload from './messages/lazyload'
@@ -268,6 +269,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...checkIn['zh-CN'],
     ...wallet['zh-CN'],
     ...ticketCard['zh-CN'],
+    ...redPacket['zh-CN'],
     ...keyboard['zh-CN'],
     ...layout['zh-CN'],
     ...lazyload['zh-CN'],
@@ -439,6 +441,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...checkIn.en,
     ...wallet.en,
     ...ticketCard.en,
+    ...redPacket.en,
     ...keyboard.en,
     ...layout.en,
     ...lazyload.en,

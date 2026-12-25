@@ -54,6 +54,7 @@ export { SeeGiftCard } from './components/see-gift-card/index'
 export { SeeCheckIn } from './components/see-check-in/index'
 export { SeeWallet } from './components/see-wallet/index'
 export { SeeTicketCard } from './components/see-ticket-card/index'
+export { SeeRedPacket } from './components/see-red-packet/index'
 export { SeeQrcode } from './components/see-qrcode/index'
 export { SeeConfig } from './components/see-config/index'
 export { SeeForm } from './components/see-form/index'
@@ -425,6 +426,7 @@ export type {
   TicketCardStatus,
   TicketCardTheme
 } from './components/see-ticket-card/type'
+export type { SeeRedPacketProps, SeeRedPacketEmits, SeeRedPacketExpose, RedPacketStatus, RedPacketTheme } from './components/see-red-packet/type'
 export type { SeeNavbarProps, SeeNavbarEmits, SeeNavbarExpose } from './components/see-navbar/index'
 export type { SeeNavbarMiniProps, SeeNavbarMiniEmits } from './components/see-navbar-mini/index'
 export type { SeePaginationProps, SeePaginationEmits } from './components/see-pagination/index'
