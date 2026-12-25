@@ -5,6 +5,8 @@
 - fix(search): guard doFocus nextTick timer on unmount/re-entry, respect disabled on input/cancel/focus, and add H5 input fallback and a11y roles
 
 - fix(tour): guard stale refresh/scroll callbacks, clear scroll timers on close/unmount, and allow upward pageScrollTo
+- feat(address-card): add SeeAddressCard shipping address card with tags, edit and empty state
+
 - feat(pickup-code): add SeePickupCode pickup code card with copy and status
 
 - fix(agreement): allow keyboard toggle on the checkbox and ignore shake after unmount
