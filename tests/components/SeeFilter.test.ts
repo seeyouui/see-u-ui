@@ -137,3 +137,88 @@ describe('SeeFilter', () => {
     expect(qa('.see-filter__option--active').length).toBe(1)
   })
 })
+
+describe('SeeFilter keyboard, a11y and data edge cases', () => {
+  beforeEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  const fire = async (el: Element, k: string, repeat = false) => {
+    const ev = new KeyboardEvent('keydown', { key: k, repeat, bubbles: true, cancelable: true })
+    el.dispatchEvent(ev)
+    await nextTick()
+    return ev
+  }
+
+  it('makes the close button, enabled options, reset and confirm focusable and removes disabled options from the tab order', async () => {
+    const w = mountFilter()
+    await nextTick()
+    expect(q('.see-filter__close')?.getAttribute('tabindex')).toBe('0')
+    expect(qa('.see-filter__option').map((o) => o.getAttribute('tabindex'))).toEqual(['0', '0', '0', '-1'])
+    expect(q('.see-filter__btn--reset')?.getAttribute('tabindex')).toBe('0')
+    expect(q('.see-filter__btn--confirm')?.getAttribute('tabindex')).toBe('0')
+    w.unmount()
+  })
+
+  it('toggles options and activates reset, confirm and close with Enter or Space, and ignores repeated keydown', async () => {
+    const w = mountFilter()
+    await nextTick()
+    const opt = qa('.see-filter__option')[0]
+    await fire(opt, ' ', true)
+    expect(opt.classList.contains('see-filter__option--active')).toBe(false)
+    const ev = await fire(opt, ' ')
+    expect(ev.defaultPrevented).toBe(true)
+    expect(qa('.see-filter__option')[0].classList.contains('see-filter__option--active')).toBe(true)
+    await fire(qa('.see-filter__option')[2], 'Enter')
+    await fire(q('.see-filter__btn--reset') as Element, 'Enter')
+    expect(w.emitted('onReset')?.[0]).toEqual([{ brand: null, tag: [] }])
+    await fire(qa('.see-filter__option')[1], 'Enter')
+    await fire(q('.see-filter__btn--confirm') as Element, ' ')
+    expect(w.emitted('onConfirm')?.[0]).toEqual([{ brand: 'b', tag: [] }])
+    expect(w.emitted('update:show')?.some((e) => e[0] === false)).toBe(true)
+    await fire(q('.see-filter__close') as Element, 'Enter')
+    expect(w.emitted('update:show')?.filter((e) => e[0] === false)).toHaveLength(2)
+    w.unmount()
+  })
+
+  it('closes the panel with Escape', async () => {
+    const w = mountFilter()
+    await nextTick()
+    await fire(qa('.see-filter__option')[0], 'Escape')
+    expect(w.emitted('update:show')?.some((e) => e[0] === false)).toBe(true)
+    w.unmount()
+  })
+
+  it('renders safely when groups is not an array or contains null groups, and when options is not an array or contains null options', async () => {
+    for (const bad of [null, 'abc', { a: 1 }]) {
+      const w = mountFilter({ groups: bad })
+      await nextTick()
+      expect(qa('.see-filter__group')).toHaveLength(0)
+      q('.see-filter__btn--confirm')?.dispatchEvent(new Event('tap', { bubbles: true }))
+      await nextTick()
+      expect(w.emitted('onConfirm')?.[0]).toEqual([{}])
+      w.unmount()
+      document.body.innerHTML = ''
+    }
+    const w = mountFilter({
+      groups: [null, { name: 'brand', title: 'Brand', options: [null, { label: 'A', value: 'a' }] }, { name: 'x', title: 'X', options: 'ab' }]
+    })
+    await nextTick()
+    expect(qa('.see-filter__group')).toHaveLength(2)
+    expect(qa('.see-filter__option').map((o) => o.textContent?.trim())).toEqual(['A'])
+    w.unmount()
+  })
+
+  it('normalizes mismatched single and multiple values', async () => {
+    const w = mountFilter({ modelValue: { brand: ['b', 'a'], tag: 'hot' } })
+    await nextTick()
+    const active = () => qa('.see-filter__option').map((o) => o.classList.contains('see-filter__option--active'))
+    expect(active()).toEqual([false, true, true, false])
+    qa('.see-filter__option')[0].dispatchEvent(new Event('tap', { bubbles: true }))
+    await nextTick()
+    q('.see-filter__btn--confirm')?.dispatchEvent(new Event('tap', { bubbles: true }))
+    await nextTick()
+    expect(w.emitted('onConfirm')?.[0]).toEqual([{ brand: 'a', tag: ['hot'] }])
+    w.unmount()
+  })
+})
