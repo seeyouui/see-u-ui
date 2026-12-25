@@ -6,7 +6,9 @@
     role="button"
     :aria-label="resolvedAriaLabel"
     :aria-disabled="isDisabled ? 'true' : 'false'"
+    :tabindex="isDisabled ? -1 : 0"
     @tap="handleClick"
+    @keydown="handleKeydown"
     @touchstart="onTouchStart"
     @touchmove.stop.prevent="onTouchMove"
     @touchend="onTouchEnd"
@@ -48,7 +50,7 @@
  * @event {Function} onClick 点击
  * @event {Function} onDragEnd 拖拽结束
  */
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import type { SeeFabProps, SeeFabEmits, FabPosition, SeeFabDragOffset } from './type'
 
@@ -118,9 +120,11 @@ const getWindowSize = () => {
   } catch {
     // ignore
   }
+  // #ifdef H5
   if (typeof window !== 'undefined') {
     return { width: window.innerWidth || 375, height: window.innerHeight || 667 }
   }
+  // #endif
   return { width: 375, height: 667 }
 }
 
@@ -167,6 +171,8 @@ let originTop = 0
 let moveRaf: RafHandle = 0
 let pendingLeft: number | null = null
 let pendingTop: number | null = null
+/** 卸载标记：防止卸载后 rAF 回调继续写状态或 emit */
+let isUnmounted = false
 
 const sizePx = computed(() => (SIZE_MAP[props.size] || SIZE_MAP.middle).px)
 
@@ -221,9 +227,24 @@ const fabStyle = computed(() => {
 const resolvedAriaLabel = computed(() => props.ariaLabel || props.text || '悬浮按钮')
 
 const handleClick = () => {
-  if (props.isDisabled) return
-  if (moved.value) return
+  if (isUnmounted || props.isDisabled) return
+  if (moved.value) {
+    // 消费拖拽结束后的尾随 tap，避免后续点击或键盘激活被永久屏蔽
+    moved.value = false
+    return
+  }
   emit('onClick')
+}
+
+const handleKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (isUnmounted || props.isDisabled) return
+  if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+    e.preventDefault?.()
+    moved.value = false
+    emit('onClick')
+  }
+  // #endif
 }
 
 const cancelMoveRaf = () => {
@@ -235,7 +256,11 @@ const cancelMoveRaf = () => {
 
 const flushPendingMove = () => {
   moveRaf = 0
-  if (pendingLeft === null || pendingTop === null) return
+  if (isUnmounted || pendingLeft === null || pendingTop === null) {
+    pendingLeft = null
+    pendingTop = null
+    return
+  }
   dragLeft.value = pendingLeft
   dragTop.value = pendingTop
   pendingLeft = null
@@ -250,7 +275,7 @@ const scheduleMoveFlush = () => {
 }
 
 const onTouchStart = (e: TouchEvent) => {
-  if (!props.isDraggable || props.isDisabled) return
+  if (isUnmounted || !props.isDraggable || props.isDisabled) return
   const touches = listTouches(e.touches)
   if (!touches.length) return
   const p = getPoint(touches[0])
@@ -265,7 +290,7 @@ const onTouchStart = (e: TouchEvent) => {
 }
 
 const onTouchMove = (e: TouchEvent) => {
-  if (!dragging.value || !props.isDraggable) return
+  if (isUnmounted || props.isDisabled || !dragging.value || !props.isDraggable) return
   const touches = listTouches(e.touches)
   if (!touches.length) return
   const p = getPoint(touches[0])
@@ -298,7 +323,7 @@ const buildOffset = (left: number, top: number): SeeFabDragOffset => {
 }
 
 const onTouchEnd = () => {
-  if (!dragging.value) return
+  if (isUnmounted || !dragging.value) return
   cancelMoveRaf()
   flushPendingMove()
   dragging.value = false
@@ -318,6 +343,27 @@ const onTouchEnd = () => {
 
   emit('onDragEnd', buildOffset(left, top))
 }
+
+watch(
+  () => props.isDisabled || !props.isDraggable,
+  (blocked) => {
+    if (!blocked) return
+    // 禁用或关闭拖拽时取消待执行的位置帧并结束当前拖拽
+    cancelMoveRaf()
+    pendingLeft = null
+    pendingTop = null
+    dragging.value = false
+    moved.value = false
+  }
+)
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  dragging.value = false
+  cancelMoveRaf()
+  pendingLeft = null
+  pendingTop = null
+})
 </script>
 
 <style lang="scss" scoped>

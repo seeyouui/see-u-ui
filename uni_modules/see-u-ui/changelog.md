@@ -4,6 +4,7 @@
 
 - feat(red-packet): add SeeRedPacket red packet card with open button, claimed amount and status
 
+- fix(fab): reset moved flag after the trailing post-drag tap, cancel drag rAF on unmount/disable, and add keyboard activation
 - feat(ticket-card): add SeeTicketCard ticket card with status, grouped code, copy and use button
 
 - fix(sticky): cancel pending scroll frame on unmount, ignore stale measure callbacks, re-measure the latest scroll during a pending measure, and re-measure when offsetTop or container changes
