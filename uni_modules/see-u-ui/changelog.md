@@ -1,5 +1,7 @@
 ## 未发布
 
+- fix(search): guard doFocus nextTick timer on unmount/re-entry, respect disabled on input/cancel/focus, and add H5 input fallback and a11y roles
+
 - fix(tour): guard stale refresh/scroll callbacks, clear scroll timers on close/unmount, and allow upward pageScrollTo
 - feat(pickup-code): add SeePickupCode pickup code card with copy and status
 
