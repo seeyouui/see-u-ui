@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（167 个）
+## 组件清单（168 个）
 
 ### 基础组件
 
@@ -187,6 +187,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 ### 业务组件
 
+- `<see-address-card>` — 收货地址卡片：展示收货人、手机号、详细地址、默认标签与自定义标签，支持右侧箭头、编辑按钮与未选择地址的空状态，常用于订单确认页。 例：`<see-address-card name="张三" phone="138****0000" address="上海市黄浦区人民大道 1 号" is-default @onClick="onSelect" />`
 - `<see-address-edit>` — 地址编辑表单,编辑收货人/电话/地区/详细地址/邮编与默认地址,支持保存删除与地区行点击回调,对齐 AddressList 数据结构 例：`<see-address-edit v-model="address" is-show-delete @on-save="onSave" @on-delete="onDelete" @on-click-area="openArea" />`
 - `<see-address-list>` — 收货地址列表。支持选中、默认标签、不可配送分组、编辑与底部新增按钮，适用于订单确认与地址管理页。 例：`<see-address-list v-model="chosenId" :list="list" @on-add="onAdd" @on-edit="onEdit" @on-select="onSelect" />`
 - `<see-area>` — 底部弹出的省市区选择器。支持 Vant 风格 areaList 或树形 options，可选 2/3 列，确认后返回码路径与文案。 例：`<see-area v-model:show="show" v-model="codes" :options="options" @on-confirm="onConfirm" />`

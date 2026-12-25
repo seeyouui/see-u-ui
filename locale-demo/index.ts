@@ -89,6 +89,7 @@ import cartBar from './messages/cartBar'
 import delivery from './messages/delivery'
 import payMethod from './messages/payMethod'
 import pickupCode from './messages/pickupCode'
+import addressCard from './messages/addressCard'
 import keyboard from './messages/keyboard'
 import layout from './messages/layout'
 import lazyload from './messages/lazyload'
@@ -254,6 +255,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...delivery['zh-CN'],
     ...payMethod['zh-CN'],
     ...pickupCode['zh-CN'],
+    ...addressCard['zh-CN'],
     ...keyboard['zh-CN'],
     ...layout['zh-CN'],
     ...lazyload['zh-CN'],
@@ -418,6 +420,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...delivery.en,
     ...payMethod.en,
     ...pickupCode.en,
+    ...addressCard.en,
     ...keyboard.en,
     ...layout.en,
     ...lazyload.en,

@@ -141,6 +141,114 @@
           ]
         },
         {
+          "name": "see-address-card",
+          "description": "收货地址卡片：展示收货人、手机号、详细地址、默认标签与自定义标签，支持右侧箭头、编辑按钮与未选择地址的空状态，常用于订单确认页。",
+          "doc-url": "https://www.seeuui.cn/components/address-card/",
+          "attributes": [
+            {
+              "name": "name",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "收货人姓名",
+              "default": "''"
+            },
+            {
+              "name": "phone",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "手机号",
+              "default": "''"
+            },
+            {
+              "name": "address",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "详细地址",
+              "default": "''"
+            },
+            {
+              "name": "isDefault",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否默认地址（显示默认标签）",
+              "default": "false"
+            },
+            {
+              "name": "defaultText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "默认标签文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "tag",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义标签（如公司、家）",
+              "default": "''"
+            },
+            {
+              "name": "isArrow",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示右侧箭头",
+              "default": "true"
+            },
+            {
+              "name": "isEditable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示编辑按钮",
+              "default": "false"
+            },
+            {
+              "name": "emptyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "空状态文案（姓名与地址都为空时显示，空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-address-edit",
           "description": "地址编辑表单,编辑收货人/电话/地区/详细地址/邮编与默认地址,支持保存删除与地区行点击回调,对齐 AddressList 数据结构",
           "doc-url": "https://www.seeuui.cn/components/address-edit/",
