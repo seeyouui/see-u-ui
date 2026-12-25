@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T05:13:22.607Z",
+  "generatedAt": "2026-12-25T05:36:32.191Z",
   "total": 179,
   "withMeta": 179,
   "components": [
@@ -1472,6 +1472,13 @@
           "required": false,
           "type": "boolean",
           "description": "是否使用自定义插槽"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "'回到顶部'"
         }
       ],
       "emits": [],
