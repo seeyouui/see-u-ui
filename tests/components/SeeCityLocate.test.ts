@@ -156,3 +156,119 @@ describe('SeeCityLocate', () => {
     expect(wrapper.text()).toContain('Beijing')
   })
 })
+
+// ===== Batch 26 regression: keyboard activation, invalid lists & history, unmount locate guard =====
+describe('SeeCityLocate regression (batch 26)', () => {
+  const uniAny = (globalThis as any).uni as Record<string, any>
+  let origGetLocation: unknown
+  let origGetStorage: unknown
+  let origSetStorage: unknown
+
+  beforeEach(() => {
+    createI18n({ locale: 'zh-CN' })
+    origGetLocation = uniAny.getLocation
+    origGetStorage = uniAny.getStorageSync
+    origSetStorage = uniAny.setStorageSync
+    uniAny.getStorageSync = vi.fn(() => '')
+    uniAny.setStorageSync = vi.fn()
+  })
+
+  it('gives locate, hot, history, city and nav items button semantics and tabindex', async () => {
+    uniAny.getStorageSync = vi.fn(() => JSON.stringify([builtinCities[0]]))
+    const w = mount(SeeCityLocate)
+    await w.vm.$nextTick()
+    for (const sel of [
+      '.see-city-locate__location-city',
+      '.see-city-locate__hot-item',
+      '.see-city-locate__history-item',
+      '.see-city-locate__city-item',
+      '.see-city-locate__nav-item'
+    ]) {
+      const el = w.find(sel)
+      expect(el.attributes('role'), sel).toBe('button')
+      expect(el.attributes('tabindex'), sel).toBe('0')
+    }
+    uniAny.getStorageSync = origGetStorage
+    uniAny.setStorageSync = origSetStorage
+  })
+
+  it('activates hot city, city item and locate button with Enter or Space, prevents Space scroll and ignores repeats', async () => {
+    const getLocation = vi.fn()
+    uniAny.getLocation = getLocation
+    const w = mount(SeeCityLocate)
+
+    const preventSpace = vi.fn()
+    await w.find('.see-city-locate__hot-item').trigger('keydown', { key: ' ', preventDefault: preventSpace })
+    expect(preventSpace).toHaveBeenCalledTimes(1)
+    expect(w.emitted('onSelect')?.[0]?.[0]).toEqual(defaultHotCities[0])
+
+    await w.find('.see-city-locate__hot-item').trigger('keydown', { key: 'Enter', repeat: true })
+    await w.find('.see-city-locate__hot-item').trigger('keydown', { key: 'a' })
+    expect(w.emitted('onSelect')).toHaveLength(1)
+
+    await w.find('.see-city-locate__city-item').trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('onSelect')).toHaveLength(2)
+
+    await w.find('.see-city-locate__location-city').trigger('keydown', { key: 'Enter' })
+    expect(getLocation).toHaveBeenCalledTimes(1)
+
+    uniAny.getLocation = origGetLocation
+  })
+
+  it('renders safely when hotCities or cities is not an array or contains null entries', () => {
+    const wNull = mount(SeeCityLocate, { props: { hotCities: null, cities: 'bad' } as never })
+    expect(wNull.findAll('.see-city-locate__hot-item').length).toBe(defaultHotCities.length)
+    expect(wNull.findAll('.see-city-locate__city-item').length).toBe(builtinCities.length)
+
+    const wEntries = mount(SeeCityLocate, {
+      props: {
+        hotCities: [null, { id: 'x' }, builtinCities[0]],
+        cities: [null, { name: 'no-id' }, builtinCities[0]]
+      } as never
+    })
+    expect(wEntries.findAll('.see-city-locate__hot-item')).toHaveLength(1)
+    expect(wEntries.findAll('.see-city-locate__city-item')).toHaveLength(1)
+  })
+
+  it('handles non-array or null-entry cached history and normalizes invalid maxHistory', async () => {
+    uniAny.getStorageSync = vi.fn(() => JSON.stringify([null, { id: 'missing-name' }, ...builtinCities.slice(0, 5)]))
+    const w = mount(SeeCityLocate, { props: { maxHistory: 2.7 } })
+    await w.vm.$nextTick()
+    expect(w.findAll('.see-city-locate__history-item')).toHaveLength(2)
+
+    const wNaN = mount(SeeCityLocate, { props: { maxHistory: NaN } })
+    await wNaN.vm.$nextTick()
+    expect(wNaN.findAll('.see-city-locate__history-item')).toHaveLength(5)
+
+    const wNeg = mount(SeeCityLocate, { props: { maxHistory: -1 } })
+    await wNeg.vm.$nextTick()
+    expect(wNeg.findAll('.see-city-locate__history-item')).toHaveLength(5)
+
+    uniAny.getStorageSync = vi.fn(() => '{"not":"array"}')
+    const wBad = mount(SeeCityLocate)
+    await wBad.vm.$nextTick()
+    expect(wBad.find('.see-city-locate__history').exists()).toBe(false)
+
+    uniAny.getStorageSync = origGetStorage
+    uniAny.setStorageSync = origSetStorage
+  })
+
+  it('ignores async locate callbacks after unmount and deduplicates concurrent locate calls', async () => {
+    let successCb: ((res: { latitude: number; longitude: number }) => void) | undefined
+    const getLocation = vi.fn((opts: { success?: typeof successCb }) => {
+      successCb = opts.success
+    })
+    uniAny.getLocation = getLocation
+
+    const w = mount(SeeCityLocate)
+    await w.find('.see-city-locate__location-city').trigger('tap')
+    await w.find('.see-city-locate__location-city').trigger('tap')
+    expect(getLocation).toHaveBeenCalledTimes(1)
+
+    w.unmount()
+    successCb?.({ latitude: 39.9042, longitude: 116.4074 })
+    expect(w.emitted('onLocate')).toBeFalsy()
+
+    uniAny.getLocation = origGetLocation
+  })
+})

@@ -203,10 +203,10 @@ export function searchCities(cities: CityInfo[], query: string): CityInfo[] {
   const lowerQuery = query.toLowerCase()
 
   return cities.filter((city) => {
-    const name = city.name.toLowerCase()
-    const pinyin = (city.pinyin || '').toLowerCase()
-    const firstLetter = (city.firstLetter || '').toLowerCase()
-    const nameEn = (city.nameEn || '').toLowerCase()
+    const name = String(city.name ?? '').toLowerCase()
+    const pinyin = String(city.pinyin || '').toLowerCase()
+    const firstLetter = String(city.firstLetter || '').toLowerCase()
+    const nameEn = String(city.nameEn || '').toLowerCase()
 
     return name.includes(lowerQuery) || pinyin.includes(lowerQuery) || firstLetter.includes(lowerQuery) || nameEn.includes(lowerQuery)
   })
