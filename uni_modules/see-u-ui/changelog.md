@@ -156,3 +156,5 @@
 - feat(bill-card): add SeeBillCard bill card with title, bill no and copy, period, amount, due date, overdue days, status and action button
 
 - feat(contract-card): add SeeContractCard contract card with name, contract no and copy, party, term, amount, sign progress, status and action button
+
+- feat(insurance-card): add SeeInsuranceCard insurance policy card with policy name, policy no and copy, insured, coverage period, coverage, premium, days left, status and action button

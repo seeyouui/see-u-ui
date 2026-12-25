@@ -394,6 +394,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeInsuranceCard/index",
+      "style": {
+        "navigationBarTitleText": "InsuranceCard 保单卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",

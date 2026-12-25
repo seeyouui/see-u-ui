@@ -9913,6 +9913,168 @@
           "slots": []
         },
         {
+          "name": "see-insurance-card",
+          "description": "保单卡片：展示保单名称、保单号（可复制）、被保险人、保障期限、保额、保费与剩余保障天数，支持待生效/保障中/已过期/已退保状态与操作按钮，常用于保险订单、保单列表与理赔入口。",
+          "doc-url": "https://www.seeuui.cn/components/insurance-card/",
+          "attributes": [
+            {
+              "name": "policyName",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "保单名称",
+              "default": "''"
+            },
+            {
+              "name": "policyNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "保单号（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "insured",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "被保险人（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "startDate",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "保障开始日期文案",
+              "default": "''"
+            },
+            {
+              "name": "endDate",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "保障结束日期文案",
+              "default": "''"
+            },
+            {
+              "name": "coverage",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "保额（保留 decimals 位小数；负数按 0 处理，非有限数字按 0 处理；为 0 时不显示保额）",
+              "default": "0"
+            },
+            {
+              "name": "premium",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "保费（保留 decimals 位小数；负数按 0 处理，非有限数字按 0 处理；为 0 时不显示保费）",
+              "default": "0"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理）",
+              "default": "2"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "daysLeft",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "剩余保障天数（向下取整；负数或非有限数字视为未设置；仅 active 状态且已设置时显示）",
+              "default": "-1"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'pending' | 'active' | 'expired' | 'surrendered'"
+              },
+              "description": "状态（非法值回退为 pending）",
+              "default": "'pending'"
+            },
+            {
+              "name": "buttonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义按钮文案（空则按状态使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制保单号按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowButton",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“保单”、保单名称、保单号与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-invite-card",
           "description": "邀请好友卡片：展示标题、说明、邀请码（可复制）、奖励说明、已邀请人数、累计奖励与目标进度，支持进行中/已完成/已结束状态与立即邀请按钮，常用于拉新活动、分销推广与会员邀请。",
           "doc-url": "https://www.seeuui.cn/components/invite-card/",
