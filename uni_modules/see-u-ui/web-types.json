@@ -11741,6 +11741,114 @@
           "slots": []
         },
         {
+          "name": "see-pickup-code",
+          "description": "到店自提取货码卡片：分组展示取货码并支持复制，显示状态（待取货/已取货/已失效）、自提点名称、地址、有效期与提示文案。",
+          "doc-url": "https://www.seeuui.cn/components/pickup-code/",
+          "attributes": [
+            {
+              "name": "code",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "取货码",
+              "default": "''"
+            },
+            {
+              "name": "groupSize",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "每隔几位插入一个空格（0 表示不分组）",
+              "default": "4"
+            },
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "标题（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'pending' | 'used' | 'expired'"
+              },
+              "description": "状态",
+              "default": "'pending'"
+            },
+            {
+              "name": "statusText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义状态文案（空则按 status 使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "storeName",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自提点名称",
+              "default": "''"
+            },
+            {
+              "name": "address",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自提点地址",
+              "default": "''"
+            },
+            {
+              "name": "expireText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "有效期说明",
+              "default": "''"
+            },
+            {
+              "name": "tip",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "提示文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制按钮",
+              "default": "true"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-popconfirm",
           "description": "点击触发器后弹出附带确认/取消的气泡，适合删除、提交等高危轻量确认；基于 Popover，支持位置、警示图标与 beforeClose。",
           "doc-url": "https://www.seeuui.cn/components/popconfirm/",

@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 166 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 167 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5689,6 +5689,36 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 
 ```html
 <see-pay-method v-model="method" :options="options" @onChange="onChange" />
+```
+
+### PickupCode 取货码 `<see-pickup-code>`
+
+到店自提取货码卡片：分组展示取货码并支持复制，显示状态（待取货/已取货/已失效）、自提点名称、地址、有效期与提示文案。
+文档: https://www.seeuui.cn/components/pickup-code/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| code | `string` | 否 | '' | 取货码 |
+| groupSize | `number` | 否 | 4 | 每隔几位插入一个空格（0 表示不分组） |
+| title | `string` | 否 | '' | 标题（空则使用内置文案） |
+| status | `'pending' \| 'used' \| 'expired'` | 否 | 'pending' | 状态 |
+| statusText | `string` | 否 | '' | 自定义状态文案（空则按 status 使用内置文案） |
+| storeName | `string` | 否 | '' | 自提点名称 |
+| address | `string` | 否 | '' | 自提点地址 |
+| expireText | `string` | 否 | '' | 有效期说明 |
+| tip | `string` | 否 | '' | 提示文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-pickup-code code="83651209" store-name="See 自提点（人民广场店）" address="上海市黄浦区人民大道 1 号" expire-text="请在 12-26 20:00 前取货" />
+```
+```html
+<see-pickup-code code="83651209" status="used" />
 ```
 
 ### Price 价格 `<see-price>`
