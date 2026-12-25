@@ -519,6 +519,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeClinicCard/index",
+      "style": {
+        "navigationBarTitleText": "ClinicCard 就诊卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",

@@ -212,3 +212,5 @@
 - feat(course-card): add SeeCourseCard course card with title, course code and copy, instructor, category, schedule, completed and total lessons, progress bar, status, start, continue, review, certificate, renew and detail buttons
 
 - feat(charging-card): add SeeChargingCard charging card with station name, charger code and copy, connector type, power, battery SOC bar, energy, duration, fee, status, reserve, start, stop, pay, detail, report and cancel buttons
+
+- feat(clinic-card): add SeeClinicCard clinic card with hospital and department, doctor and title, queue number and copy, patient, appointment time, room, fee, status, cancel, check-in, view queue, detail, report and rebook buttons

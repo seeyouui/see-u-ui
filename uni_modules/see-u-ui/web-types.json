@@ -4974,6 +4974,213 @@
           "slots": []
         },
         {
+          "name": "see-clinic-card",
+          "description": "就诊卡片：展示医院与科室、医生姓名与职称、就诊号/排队号（可复制）、就诊人、就诊时间与诊室/楼层、挂号费，支持已预约/候诊中/就诊中/已完成/已取消/已过号状态；已预约显示取消预约与签到按钮，候诊中显示查看排队按钮，就诊中显示查看详情按钮，已完成显示重新预约与查看报告按钮，已取消与已过号显示查看详情与重新预约按钮，常用于互联网医院、门诊挂号与就诊记录列表。",
+          "doc-url": "https://www.seeuui.cn/components/clinic-card/",
+          "attributes": [
+            {
+              "name": "hospital",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "医院名称",
+              "default": "''"
+            },
+            {
+              "name": "department",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "科室（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "doctorName",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "医生姓名（与职称为空时不显示医生行）",
+              "default": "''"
+            },
+            {
+              "name": "doctorTitle",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "医生职称（与姓名为空时不显示医生行）",
+              "default": "''"
+            },
+            {
+              "name": "queueNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "就诊号 / 排队号（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "patientName",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "就诊人姓名（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "appointmentTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "就诊时间文案（与诊室为空时不显示该行）",
+              "default": "''"
+            },
+            {
+              "name": "room",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "诊室 / 楼层（与就诊时间为空时不显示该行）",
+              "default": "''"
+            },
+            {
+              "name": "fee",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "挂号费（非负有限数字或数字字符串保留两位小数并加货币符号，非数字字符串原样显示，为空、负数或非有限数字不显示）",
+              "default": "''"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号（挂号费为数字时使用）",
+              "default": "'¥'"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'booked' | 'waiting' | 'inProgress' | 'completed' | 'canceled' | 'missed'"
+              },
+              "description": "状态（非法值回退为 booked）",
+              "default": "'booked'"
+            },
+            {
+              "name": "cancelText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义取消预约按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "checkInText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义签到按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "viewQueueText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看排队按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "reportText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看报告按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "rebookText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义重新预约按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制就诊号按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（已预约为取消预约与签到，候诊中为查看排队，就诊中为查看详情，已完成为重新预约与查看报告，已取消与已过号为查看详情与重新预约）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“就诊”、医院、科室、就诊号与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-code",
           "description": "验证码/短密码输入框,固定格数分格显示,支持 box/line/bottom 样式、遮罩圆点、数字或文本键盘及输入完成回调",
           "doc-url": "https://www.seeuui.cn/components/code/",

@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 208 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 209 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5566,6 +5566,47 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-check-in :streak="3" :days="days" is-checked-today />
+```
+
+### ClinicCard 就诊卡片 `<see-clinic-card>`
+
+就诊卡片：展示医院与科室、医生姓名与职称、就诊号/排队号（可复制）、就诊人、就诊时间与诊室/楼层、挂号费，支持已预约/候诊中/就诊中/已完成/已取消/已过号状态；已预约显示取消预约与签到按钮，候诊中显示查看排队按钮，就诊中显示查看详情按钮，已完成显示重新预约与查看报告按钮，已取消与已过号显示查看详情与重新预约按钮，常用于互联网医院、门诊挂号与就诊记录列表。
+文档: https://www.seeuui.cn/components/clinic-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| hospital | `string` | 否 | '' | 医院名称 |
+| department | `string` | 否 | '' | 科室（为空时不显示） |
+| doctorName | `string` | 否 | '' | 医生姓名（与职称为空时不显示医生行） |
+| doctorTitle | `string` | 否 | '' | 医生职称（与姓名为空时不显示医生行） |
+| queueNo | `string` | 否 | '' | 就诊号 / 排队号（为空时不显示） |
+| patientName | `string` | 否 | '' | 就诊人姓名（为空时不显示） |
+| appointmentTime | `string` | 否 | '' | 就诊时间文案（与诊室为空时不显示该行） |
+| room | `string` | 否 | '' | 诊室 / 楼层（与就诊时间为空时不显示该行） |
+| fee | `number \| string` | 否 | '' | 挂号费（非负有限数字或数字字符串保留两位小数并加货币符号，非数字字符串原样显示，为空、负数或非有限数字不显示） |
+| currency | `string` | 否 | '¥' | 货币符号（挂号费为数字时使用） |
+| status | `'booked' \| 'waiting' \| 'inProgress' \| 'completed' \| 'canceled' \| 'missed'` | 否 | 'booked' | 状态（非法值回退为 booked） |
+| cancelText | `string` | 否 | '' | 自定义取消预约按钮文案（空则使用内置文案） |
+| checkInText | `string` | 否 | '' | 自定义签到按钮文案（空则使用内置文案） |
+| viewQueueText | `string` | 否 | '' | 自定义查看排队按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| reportText | `string` | 否 | '' | 自定义查看报告按钮文案（空则使用内置文案） |
+| rebookText | `string` | 否 | '' | 自定义重新预约按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制就诊号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（已预约为取消预约与签到，候诊中为查看排队，就诊中为查看详情，已完成为重新预约与查看报告，已取消与已过号为查看详情与重新预约） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“就诊”、医院、科室、就诊号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-clinic-card hospital="市第一人民医院" department="心血管内科" doctor-name="王医生" doctor-title="主任医师" queue-no="A012" patient-name="张三" appointment-time="2026-12-26 09:30" room="门诊楼 3F 305" :fee="25" status="booked" @onCheckIn="onCheckIn" @onCancel="onCancel" />
+```
+```html
+<see-clinic-card hospital="市第一人民医院" department="呼吸内科" doctor-name="李医生" doctor-title="副主任医师" queue-no="B007" patient-name="张三" room="门诊楼 2F 210" status="waiting" @onViewQueue="onViewQueue" />
 ```
 
 ### ContactCard 联系人卡片 `<see-contact-card>`

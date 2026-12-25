@@ -86,6 +86,7 @@ export { SeeOvertimeCard } from './components/see-overtime-card/index'
 export { SeeDeviceCard } from './components/see-device-card/index'
 export { SeeCourseCard } from './components/see-course-card/index'
 export { SeeChargingCard } from './components/see-charging-card/index'
+export { SeeClinicCard } from './components/see-clinic-card/index'
 export { SeeInstallment } from './components/see-installment/index'
 export { SeeInviteCard } from './components/see-invite-card/index'
 export { SeeQrcode } from './components/see-qrcode/index'
@@ -520,6 +521,7 @@ export type {
 export type { SeeDeviceCardProps, SeeDeviceCardEmits, SeeDeviceCardExpose, DeviceCardStatus } from './components/see-device-card/type'
 export type { SeeCourseCardProps, SeeCourseCardEmits, SeeCourseCardExpose, CourseCardStatus } from './components/see-course-card/type'
 export type { SeeChargingCardProps, SeeChargingCardEmits, SeeChargingCardExpose, ChargingCardStatus } from './components/see-charging-card/type'
+export type { SeeClinicCardProps, SeeClinicCardEmits, SeeClinicCardExpose, ClinicCardStatus } from './components/see-clinic-card/type'
 export type {
   SeeInstallmentProps,
   SeeInstallmentEmits,
