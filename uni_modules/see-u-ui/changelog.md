@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(task-card): add SeeTaskCard task card with reward, progress, todo/doing/claimable/claimed status and action button
+
 - fix(rate): make the slider focusable and support arrow, Home and End keys on H5, and hide decorative half hit areas from assistive tech
 - feat(installment): add SeeInstallment installment selector with plans, monthly amount, fee, v-model selection and confirm button
 

@@ -59,6 +59,7 @@ export { SeeFlashSale } from './components/see-flash-sale/index'
 export { SeeGroupBuy } from './components/see-group-buy/index'
 export { SeeBookingCard } from './components/see-booking-card/index'
 export { SeeQueueCard } from './components/see-queue-card/index'
+export { SeeTaskCard } from './components/see-task-card/index'
 export { SeeInstallment } from './components/see-installment/index'
 export { SeeInviteCard } from './components/see-invite-card/index'
 export { SeeQrcode } from './components/see-qrcode/index'
@@ -437,6 +438,7 @@ export type { SeeFlashSaleProps, SeeFlashSaleEmits, SeeFlashSaleExpose, FlashSal
 export type { SeeGroupBuyProps, SeeGroupBuyEmits, SeeGroupBuyExpose, GroupBuyStatus } from './components/see-group-buy/type'
 export type { SeeBookingCardProps, SeeBookingCardEmits, SeeBookingCardExpose, BookingCardStatus } from './components/see-booking-card/type'
 export type { SeeQueueCardProps, SeeQueueCardEmits, SeeQueueCardExpose, QueueCardStatus } from './components/see-queue-card/type'
+export type { SeeTaskCardProps, SeeTaskCardEmits, SeeTaskCardExpose, TaskCardStatus } from './components/see-task-card/type'
 export type {
   SeeInstallmentProps,
   SeeInstallmentEmits,
