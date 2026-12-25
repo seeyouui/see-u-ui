@@ -1,7 +1,17 @@
 <template>
   <view class="see-datetime-picker-wrapper">
     <!-- 触发区域 -->
-    <view class="see-datetime-picker" :class="pickerClasses" @click="handleOpen">
+    <view
+      class="see-datetime-picker"
+      :class="pickerClasses"
+      role="button"
+      :aria-disabled="mergedDisabled || mergedReadonly ? 'true' : 'false'"
+      :aria-expanded="isVisible ? 'true' : 'false'"
+      aria-haspopup="dialog"
+      :tabindex="mergedDisabled || mergedReadonly ? -1 : 0"
+      @click="handleOpen"
+      @keydown="handleTriggerKeydown"
+    >
       <text v-if="displayText" class="see-datetime-picker__value" :class="{ 'see-datetime-picker__value--placeholder': !isSelected }">
         {{ displayText }}
       </text>
@@ -13,16 +23,36 @@
 
     <!-- 弹出层 -->
     <view v-if="isVisible" class="see-datetime-picker__overlay" @click="handleCancel">
-      <view class="see-datetime-picker__popup" :class="popupClasses" @click.stop>
+      <view
+        class="see-datetime-picker__popup"
+        :class="popupClasses"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="props.toolbarTitle || resolvedPlaceholder"
+        @click.stop
+        @keydown="handlePopupKeydown"
+      >
         <!-- 工具栏 -->
         <view v-if="props.isShowToolbar" class="see-datetime-picker__toolbar">
-          <text class="see-datetime-picker__toolbar-btn see-datetime-picker__toolbar-btn--cancel" @click="handleCancel">
+          <text
+            class="see-datetime-picker__toolbar-btn see-datetime-picker__toolbar-btn--cancel"
+            role="button"
+            tabindex="0"
+            @click="handleCancel"
+            @keydown="handleCancelKeydown"
+          >
             {{ resolvedCancelText }}
           </text>
           <text class="see-datetime-picker__toolbar-title">
             {{ props.toolbarTitle }}
           </text>
-          <text class="see-datetime-picker__toolbar-btn see-datetime-picker__toolbar-btn--confirm" @click="handleConfirm">
+          <text
+            class="see-datetime-picker__toolbar-btn see-datetime-picker__toolbar-btn--confirm"
+            role="button"
+            tabindex="0"
+            @click="handleConfirm"
+            @keydown="handleConfirmKeydown"
+          >
             {{ resolvedConfirmText }}
           </text>
         </view>
@@ -274,17 +304,20 @@ const mergedSize = computed(() => {
 /** 当前选项高度（rpx），根据 size 动态计算 */
 const itemHeight = computed(() => ITEM_HEIGHT_MAP[mergedSize.value] || 88)
 
-/** 解析后的最小日期 */
-const parsedMinDate = computed(() => {
-  if (!props.minDate) return getDefaultMinDate()
-  return parseToDate(props.minDate)
-})
+/** 解析边界日期；为空或非法时回退到默认值 */
+function parseBoundary(value: Date | string | number | undefined, fallback: () => Date): Date {
+  if (value === undefined || value === null || value === '') return fallback()
+  return parseToDate(value) ?? fallback()
+}
 
-/** 解析后的最大日期 */
-const parsedMaxDate = computed(() => {
-  if (!props.maxDate) return getDefaultMaxDate()
-  return parseToDate(props.maxDate)
-})
+const rawMinDate = computed(() => parseBoundary(props.minDate, getDefaultMinDate))
+const rawMaxDate = computed(() => parseBoundary(props.maxDate, getDefaultMaxDate))
+
+/** 解析后的最小日期（minDate 晚于 maxDate 时交换两者） */
+const parsedMinDate = computed(() => (rawMinDate.value > rawMaxDate.value ? rawMaxDate.value : rawMinDate.value))
+
+/** 解析后的最大日期（minDate 晚于 maxDate 时交换两者） */
+const parsedMaxDate = computed(() => (rawMinDate.value > rawMaxDate.value ? rawMinDate.value : rawMaxDate.value))
 
 /** 是否已选择值 */
 const isSelected = computed(() => {
@@ -354,7 +387,7 @@ const displayColumns = computed<PickerColumn[]>(() => {
 const displayText = computed(() => {
   if (!isSelected.value) return ''
 
-  const date = parseToDate(props.modelValue)
+  const date = parseToDate(props.modelValue) ?? new Date()
   return formatDateForDisplay(date)
 })
 
@@ -379,15 +412,51 @@ const popupClasses = computed(() => {
  * @title 解析日期
  * @description 将 Date/string/number 转换为 Date 对象
  */
-function parseToDate(value: Date | string | number): Date {
-  if (value instanceof Date) return value
-  if (typeof value === 'number') return new Date(value)
-  if (typeof value === 'string' && value) {
-    // 处理常见的日期格式
-    const date = new Date(value.replace(/-/g, '/'))
+const daysInMonth = (year: number, month: number) => new Date(year, month, 0).getDate()
+
+/**
+ * @title 解析日期
+ * @description 将 Date/string/number 转换为 Date 对象；无法解析时返回 null。
+ * 支持 time 类型的 HH:mm(:ss)、month-day 类型的 MM-DD，以及 YYYY-MM(-DD) 等常见格式；
+ * 日期超出当月天数（如 2026-02-31）时收敛到当月最后一天，而不是溢出到下个月
+ */
+function parseToDate(value: Date | string | number): Date | null {
+  if (value instanceof Date) return isNaN(value.getTime()) ? null : value
+  if (typeof value === 'number') {
+    const d = new Date(value)
+    return isNaN(d.getTime()) ? null : d
+  }
+  if (typeof value === 'string' && value.trim()) {
+    const s = value.trim()
+    let m = s.match(/^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$/)
+    if (m) {
+      const [h, mi, se] = [Number(m[1]), Number(m[2]), Number(m[3] || 0)]
+      if (h > 23 || mi > 59 || se > 59) return null
+      const now = new Date()
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, mi, se)
+    }
+    m = s.match(/^(\d{1,2})[-/](\d{1,2})$/)
+    if (m && props.type === 'month-day') {
+      const [month, day] = [Number(m[1]), Number(m[2])]
+      if (month < 1 || month > 12 || day < 1) return null
+      // MM-DD 会被解析为 2001 年，改用当前年份，避免落到 minDate 之前被整体重置
+      const year = new Date().getFullYear()
+      return new Date(year, month - 1, Math.min(day, daysInMonth(year, month)))
+    }
+    m = s.match(/^(\d{4})[-/](\d{1,2})(?:[-/](\d{1,2}))?(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/)
+    if (m) {
+      const year = Number(m[1])
+      const month = Number(m[2])
+      const day = m[3] ? Number(m[3]) : 1
+      const [h, mi, se] = [Number(m[4] || 0), Number(m[5] || 0), Number(m[6] || 0)]
+      if (month < 1 || month > 12 || day < 1 || h > 23 || mi > 59 || se > 59) return null
+      return new Date(year, month - 1, Math.min(day, daysInMonth(year, month)), h, mi, se)
+    }
+    // 处理其他常见的日期格式
+    const date = new Date(s.replace(/-/g, '/'))
     if (!isNaN(date.getTime())) return date
   }
-  return new Date()
+  return null
 }
 
 /**
@@ -580,15 +649,28 @@ function initSelectedValues() {
     return
   }
 
-  const date = parseToDate(props.modelValue)
+  const parsed = parseToDate(props.modelValue)
+  // modelValue 非法（如 Invalid Date）时按未选择处理，使用当前日期
+  const date = parsed ?? new Date()
   selectedValues.value = {
     year: date.getFullYear(),
     month: date.getMonth() + 1,
     day: date.getDate(),
-    hour: date.getHours(),
-    minute: date.getMinutes(),
-    second: date.getSeconds()
+    hour: parsed ? date.getHours() : 0,
+    minute: parsed ? date.getMinutes() : 0,
+    second: parsed ? date.getSeconds() : 0
   }
+  if (props.type === 'month-day') {
+    // month-day 不展示年份：年份落在可选范围之外时改用范围内的当前年份，保留月、日
+    const minYear = parsedMinDate.value.getFullYear()
+    const maxYear = parsedMaxDate.value.getFullYear()
+    const year = selectedValues.value.year
+    if (year < minYear || year > maxYear) {
+      selectedValues.value.year = Math.min(maxYear, Math.max(minYear, new Date().getFullYear()))
+    }
+  }
+  // modelValue 超出 min/max 时收敛到范围内，使滚轮选中项与确认结果一致
+  validateAndFixDate()
 }
 
 /**
@@ -888,6 +970,47 @@ watch(
     })
   }
 )
+
+// ==================== 键盘操作（H5） ====================
+
+const isActivationKey = (e: KeyboardEvent) => e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'
+
+function handleTriggerKeydown(e: KeyboardEvent) {
+  // #ifdef H5
+  if (!isActivationKey(e)) return
+  e.preventDefault?.()
+  if (e.repeat) return
+  handleOpen()
+  // #endif
+}
+
+function handleCancelKeydown(e: KeyboardEvent) {
+  // #ifdef H5
+  if (!isActivationKey(e)) return
+  e.preventDefault?.()
+  e.stopPropagation?.()
+  if (e.repeat) return
+  handleCancel()
+  // #endif
+}
+
+function handleConfirmKeydown(e: KeyboardEvent) {
+  // #ifdef H5
+  if (!isActivationKey(e)) return
+  e.preventDefault?.()
+  e.stopPropagation?.()
+  if (e.repeat) return
+  handleConfirm()
+  // #endif
+}
+
+function handlePopupKeydown(e: KeyboardEvent) {
+  // #ifdef H5
+  if (e.key !== 'Escape' || !isVisible.value) return
+  e.stopPropagation?.()
+  handleCancel()
+  // #endif
+}
 
 /** ---------- lifecycle ---------- */
 
