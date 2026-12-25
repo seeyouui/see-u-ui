@@ -2053,6 +2053,159 @@
           "slots": []
         },
         {
+          "name": "see-booking-card",
+          "description": "预约卡片：展示预约项目、副标题、日期、时段、地点、联系人、人数、预约编号与状态，支持待确认/已确认/已完成/已取消状态，以及取消预约与查看详情按钮，常用于服务预约、场地预订与到店预约记录。",
+          "doc-url": "https://www.seeuui.cn/components/booking-card/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "预约项目名称",
+              "default": "''"
+            },
+            {
+              "name": "subtitle",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "副标题（如门店或服务说明）",
+              "default": "''"
+            },
+            {
+              "name": "dateText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "预约日期文案",
+              "default": "''"
+            },
+            {
+              "name": "timeText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "预约时段文案",
+              "default": "''"
+            },
+            {
+              "name": "location",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "地点",
+              "default": "''"
+            },
+            {
+              "name": "contact",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "联系人",
+              "default": "''"
+            },
+            {
+              "name": "people",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "预约人数（小于等于 0 时不显示）",
+              "default": "0"
+            },
+            {
+              "name": "bookingNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "预约编号",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'pending' | 'confirmed' | 'completed' | 'cancelled'"
+              },
+              "description": "状态",
+              "default": "'pending'"
+            },
+            {
+              "name": "statusText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义状态文案（空则按状态使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "cancelText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "取消按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isShowCancel",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示取消按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowDetail",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示详情按钮",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击并隐藏操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-box",
           "description": "基础布局容器，通过属性快捷配置内边距、外边距、背景色、圆角、阴影、边框，并内置 Flex 布局（方向/对齐/换行/间距）。",
           "doc-url": "https://www.seeuui.cn/components/box/",

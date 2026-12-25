@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(booking-card): add SeeBookingCard booking card with time, location, status, cancel and detail buttons
+
 - fix(affix): cancel pending scroll frame on unmount, ignore stale measure callbacks, re-measure the latest scroll during a pending measure, re-measure when offsets or container change, and emit onChange when disabled while fixed
 - feat(group-buy): add SeeGroupBuy group buy card with price, member avatars, remaining count and join button
 

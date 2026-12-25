@@ -317,6 +317,14 @@
     },
 
     {
+      "path": "pages/seeBookingCard/index",
+      "style": {
+        "navigationBarTitleText": "BookingCard 预约卡片",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeGroupBuy/index",
       "style": {
         "navigationBarTitleText": "GroupBuy 拼团",
