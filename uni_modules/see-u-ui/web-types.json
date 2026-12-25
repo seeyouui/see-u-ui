@@ -2062,6 +2062,150 @@
           "slots": []
         },
         {
+          "name": "see-bill-card",
+          "description": "账单卡片：展示账单标题、账单号（可复制）、账期、应缴金额、缴费截止日期与逾期天数，支持待缴费/已缴费/已逾期/已退款状态与操作按钮，常用于水电燃气账单、信用卡账单与缴费记录列表。",
+          "doc-url": "https://www.seeuui.cn/components/bill-card/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "账单标题",
+              "default": "''"
+            },
+            {
+              "name": "billNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "账单号（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "period",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "账期文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "amount",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "应缴金额（保留 decimals 位小数；负数按 0 处理，非有限数字按 0 处理）",
+              "default": "0"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理）",
+              "default": "2"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "dueDate",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "缴费截止日期文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "overdueDays",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "逾期天数（向下取整且不小于 0，非有限数字按 0 处理；仅 overdue 状态且大于 0 时显示）",
+              "default": "0"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'unpaid' | 'paid' | 'overdue' | 'refunded'"
+              },
+              "description": "状态（非法值回退为 unpaid）",
+              "default": "'unpaid'"
+            },
+            {
+              "name": "buttonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义按钮文案（空则按状态使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制账单号按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowButton",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“账单”、标题、账单号与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-booking-card",
           "description": "预约卡片：展示预约项目、副标题、日期、时段、地点、联系人、人数、预约编号与状态，支持待确认/已确认/已完成/已取消状态，以及取消预约与查看详情按钮，常用于服务预约、场地预订与到店预约记录。",
           "doc-url": "https://www.seeuui.cn/components/booking-card/",

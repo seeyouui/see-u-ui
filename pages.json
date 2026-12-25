@@ -380,6 +380,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeBillCard/index",
+      "style": {
+        "navigationBarTitleText": "BillCard 账单卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",

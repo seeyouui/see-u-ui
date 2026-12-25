@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 189 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 190 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5283,6 +5283,40 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-bank-card bank-name="SeeYou Bank" card-number="6222021234567890" is-selected @onClick="onPick" />
+```
+
+### BillCard 账单卡片 `<see-bill-card>`
+
+账单卡片：展示账单标题、账单号（可复制）、账期、应缴金额、缴费截止日期与逾期天数，支持待缴费/已缴费/已逾期/已退款状态与操作按钮，常用于水电燃气账单、信用卡账单与缴费记录列表。
+文档: https://www.seeuui.cn/components/bill-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 账单标题 |
+| billNo | `string` | 否 | '' | 账单号（为空时不显示） |
+| period | `string` | 否 | '' | 账期文案（为空时不显示） |
+| amount | `number \| string` | 否 | 0 | 应缴金额（保留 decimals 位小数；负数按 0 处理，非有限数字按 0 处理） |
+| decimals | `number \| string` | 否 | 2 | 金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| dueDate | `string` | 否 | '' | 缴费截止日期文案（为空时不显示） |
+| overdueDays | `number \| string` | 否 | 0 | 逾期天数（向下取整且不小于 0，非有限数字按 0 处理；仅 overdue 状态且大于 0 时显示） |
+| status | `'unpaid' \| 'paid' \| 'overdue' \| 'refunded'` | 否 | 'unpaid' | 状态（非法值回退为 unpaid） |
+| buttonText | `string` | 否 | '' | 自定义按钮文案（空则按状态使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制账单号按钮 |
+| isShowButton | `boolean` | 否 | true | 是否显示操作按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“账单”、标题、账单号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-bill-card title="12 月电费账单" bill-no="BILL202612250001" period="2026-12-01 至 2026-12-31" :amount="236.5" due-date="2027-01-10" @onAction="onAction" @onCopy="onCopy" />
+```
+```html
+<see-bill-card title="11 月水费账单" bill-no="BILL202611250002" :amount="58" due-date="2026-12-10" :overdue-days="15" status="overdue" @onAction="onAction" />
 ```
 
 ### BookingCard 预约卡片 `<see-booking-card>`

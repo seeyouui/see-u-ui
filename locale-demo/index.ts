@@ -109,6 +109,7 @@ import flightCard from './messages/flightCard'
 import hotelCard from './messages/hotelCard'
 import trainCard from './messages/trainCard'
 import warrantyCard from './messages/warrantyCard'
+import billCard from './messages/billCard'
 import installment from './messages/installment'
 import inviteCard from './messages/inviteCard'
 import keyboard from './messages/keyboard'
@@ -296,6 +297,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...hotelCard['zh-CN'],
     ...trainCard['zh-CN'],
     ...warrantyCard['zh-CN'],
+    ...billCard['zh-CN'],
     ...installment['zh-CN'],
     ...inviteCard['zh-CN'],
     ...keyboard['zh-CN'],
@@ -482,6 +484,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...hotelCard.en,
     ...trainCard.en,
     ...warrantyCard.en,
+    ...billCard.en,
     ...installment.en,
     ...inviteCard.en,
     ...keyboard.en,
