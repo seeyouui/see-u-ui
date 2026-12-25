@@ -16,6 +16,11 @@ export interface SeeBackTopProps {
   target?: string
   /** 是否使用自定义插槽 */
   isCustom?: boolean
+  /**
+   * 无障碍标签
+   * @default '回到顶部'
+   */
+  ariaLabel?: string
 }
 
 /**

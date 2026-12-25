@@ -4198,6 +4198,7 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 | duration | `number` | 否 | - | 滚动动画时长（ms） |
 | target | `string` | 否 | - | 指定滚动容器选择器 |
 | isCustom | `boolean` | 否 | - | 是否使用自定义插槽 |
+| ariaLabel | `string` | 否 | '回到顶部' | 无障碍标签 |
 
 **Slots**: `default`
 

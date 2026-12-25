@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(backtop): add button role, label and keyboard activation, re-evaluate visibility when visibilityHeight changes, and ignore page scroll after unmount
 - fix(anchor): follow scrollTop and page scroll on mini programs by measuring anchor targets, ignore stale or post-unmount measure callbacks, and add keyboard activation for anchor items
 - feat(queue-card): add SeeQueueCard queue card with number, ahead count, wait minutes, status, cancel and refresh buttons
 

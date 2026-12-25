@@ -1642,6 +1642,15 @@
                 "type": "boolean"
               },
               "description": "是否使用自定义插槽"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "'回到顶部'"
             }
           ],
           "events": [],
