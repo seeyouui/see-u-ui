@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（197 个）
+## 组件清单（198 个）
 
 ### 基础组件
 
@@ -242,6 +242,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-task-card>` — 任务卡片：展示任务标题、说明、奖励文案与完成进度，支持待完成/进行中/可领取/已领取状态与操作按钮，常用于积分任务、新手任务与成长任务列表。 例：`<see-task-card title="浏览 3 个商品" desc="每日 0 点刷新" reward-text="+20 积分" :current="1" :target="3" @onAction="onAction" />`
 - `<see-ticket-card>` — 票券卡片：展示标题、场次、时间、地点、座位与分组票券码，支持未使用/已使用/已过期/已退款状态、复制票券码、使用按钮及 primary/orange/dark 三种主题，常用于电影票、演出票与门票订单。 例：`<see-ticket-card title="星际穿越 重映" subtitle="IMAX 3D" time="2026-12-31 19:30" venue="万达影城 3 号厅" seat="6 排 8 座" code="TK20261231001" @onAction="onAction" />`
 - `<see-train-card>` — 火车票卡片：展示车次号、车次类型、出发日期、出发/到达时间与车站、历时、跨天标记、检票口、车厢、座位、席别、乘车人与票价，支持待支付/已出票/已发车/已到达/已退票状态与操作按钮，常用于火车票订单、行程列表与出行提醒。 例：`<see-train-card train-no="G1234" train-type="高铁" date-text="12-25 周五" depart-time="08:00" arrive-time="12:28" from-station="上海虹桥" to-station="北京南" duration-text="4时28分" gate="A12" carriage="05" seat="12A" seat-class="二等座" passenger="张三" :price="553" @onAction="onAction" />`
+- `<see-trip-card>` — 出差卡片：展示出差标题、出差单号（可复制）、申请人、出发/目的城市、开始/结束日期与出差天数、交通方式、预算与出差事由，支持待审批/已通过/已驳回/出差中/已完成/已撤销状态；待审批时申请人视角显示撤销按钮，审批人视角显示驳回与同意按钮，其他状态显示查看详情按钮，常用于企业 OA 出差申请、差旅审批与行程列表。 例：`<see-trip-card title="上海客户拜访" trip-no="CC202612250001" applicant="张三" departure="北京" destination="上海" start-date="2026-12-28" end-date="2026-12-30" duration="3 天" transport="高铁" budget="¥3,500.00" reason="拜访重点客户" status="pending" @onWithdraw="onWithdraw" />`
 - `<see-wallet>` — 钱包卡片：展示余额、冻结金额与积分，支持隐藏/显示金额、充值与提现按钮及 primary/dark 两种主题，常用于个人中心与资产页。 例：`<see-wallet :balance="12345.6" :frozen="200" :points="8600" @onRecharge="onRecharge" @onWithdraw="onWithdraw" />`
 - `<see-warranty-card>` — 保修卡：展示商品图片、名称、保修单号（可复制）、保修起止日期、剩余天数、保修进度与保障范围，支持保障中/即将到期/已过期/售后中状态与操作按钮，常用于售后服务、电子保修卡与延保服务列表。 例：`<see-warranty-card name="See 智能手表 S2" warranty-no="WR202612250001" start-date="2026-01-01" end-date="2027-12-31" :remaining-days="371" :total-days="730" coverage="整机保修，非人为损坏免费维修" @onAction="onAction" @onCopy="onCopy" />`
 - `<see-watermark>` — 水印组件，在内容区平铺文字水印，支持单行/多行内容、间距、旋转角度、字体样式、层级与全屏 fixed 覆盖 例：`<see-watermark content="SeeYouUI">`

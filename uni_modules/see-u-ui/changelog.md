@@ -177,3 +177,5 @@
 - feat(meeting-card): add SeeMeetingCard meeting card with title, meeting no and copy, organizer, start and end time, duration, location or online label, attendee count, status, cancel and join or check-in buttons and detail button
 
 - feat(attendance-card): add SeeAttendanceCard attendance card with date or shift title, location or Wi-Fi label, clock-in and clock-out times, work duration, note, status, clock-in, clock-out, supplement and appeal buttons and detail button
+
+- feat(trip-card): add SeeTripCard trip card with title, trip no and copy, applicant, departure and destination cities, start and end date, duration, transport, budget, reason, status, withdraw, approve and reject buttons and detail button
