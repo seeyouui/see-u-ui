@@ -14,16 +14,23 @@
     <view class="see-submit-bar__bar">
       <view class="see-submit-bar__left">
         <slot name="default">
-          <text class="see-submit-bar__label">{{ label }}</text>
-          <text class="see-submit-bar__currency">{{ currency }}</text>
+          <text class="see-submit-bar__label">{{ displayLabel }}</text>
+          <text class="see-submit-bar__currency">{{ displayCurrency }}</text>
           <text class="see-submit-bar__price">{{ integerPart }}</text>
-          <text v-if="decimalLength > 0" class="see-submit-bar__decimal">.{{ decimalPart }}</text>
+          <text v-if="normalizedDecimalLength > 0" class="see-submit-bar__decimal">.{{ decimalPart }}</text>
           <text v-if="suffixLabel" class="see-submit-bar__suffix">{{ suffixLabel }}</text>
         </slot>
       </view>
       <view class="see-submit-bar__right">
         <slot name="button">
-          <see-button :title="buttonText" :type="buttonType" size="default" :is-disabled="isDisabled" :loading="isLoading" @click="handleSubmit" />
+          <see-button
+            :title="displayButtonText"
+            :type="buttonType"
+            size="default"
+            :is-disabled="isDisabled"
+            :loading="isLoading"
+            @click="handleSubmit"
+          />
         </slot>
       </view>
     </view>
@@ -67,12 +74,37 @@ const rootStyle = computed(() => ({
 
 const resolvedAriaLabel = computed(() => props.ariaLabel || '提交订单栏')
 
+/** 金额：非有限数或负数按 0 处理 */
+const normalizedPrice = computed(() => {
+  const raw = props.price as unknown
+  const n = typeof raw === 'number' ? raw : typeof raw === 'string' && raw.trim() !== '' ? Number(raw) : 0
+  return Number.isFinite(n) && n > 0 ? n : 0
+})
+
+/** 小数位数：负数或 -Infinity 按 0 处理，NaN、Infinity 或非数字回退为 2，小数向下取整，最大 100（toFixed 上限） */
+const normalizedDecimalLength = computed(() => {
+  const raw = props.decimalLength as unknown
+  if (raw === null || raw === undefined) return 2
+  const n = typeof raw === 'number' ? raw : typeof raw === 'string' && raw.trim() !== '' ? Number(raw) : NaN
+  if (n < 0) return 0
+  if (!Number.isFinite(n)) return 2
+  return Math.min(100, Math.floor(n))
+})
+
 const normalized = computed(() => {
-  const n = Number(props.price) || 0
-  const fixed = n.toFixed(Math.max(0, props.decimalLength))
+  const fixed = normalizedPrice.value.toFixed(normalizedDecimalLength.value)
   const [integerPart, decimalPart = ''] = fixed.split('.')
   return { integerPart, decimalPart }
 })
+
+/** 文案展示值：null / undefined 回退为默认值 */
+const textOr = (v: unknown, fallback: string) => {
+  if (v === null || v === undefined) return fallback
+  return typeof v === 'string' ? v : String(v)
+}
+const displayLabel = computed(() => textOr(props.label, '合计：'))
+const displayCurrency = computed(() => textOr(props.currency, '¥'))
+const displayButtonText = computed(() => textOr(props.buttonText, '提交订单'))
 
 const integerPart = computed(() => normalized.value.integerPart)
 const decimalPart = computed(() => normalized.value.decimalPart)
