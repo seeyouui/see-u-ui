@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 196 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 197 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5291,6 +5291,40 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-area v-model:show="show" :area-list="areaList" :columns-num="3" />
+```
+
+### AttendanceCard 考勤卡片 `<see-attendance-card>`
+
+考勤卡片：展示日期/班次标题、地点/Wi-Fi 标签、上班与下班打卡时间、工作时长与备注，支持待打卡/正常/迟到/早退/缺勤/请假状态；待打卡时未上班打卡显示上班打卡按钮、已上班打卡显示下班打卡按钮，迟到/早退/缺勤显示补卡与申诉按钮，正常与请假显示查看详情按钮，常用于企业 HR 考勤打卡、排班记录与异常考勤处理。
+文档: https://www.seeuui.cn/components/attendance-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 日期/班次标题（如 12-25 周五 · 早班） |
+| location | `string` | 否 | '' | 地点/Wi-Fi 标签（为空时不显示） |
+| clockInTime | `string` | 否 | '' | 上班打卡时间（为空时显示 -；待打卡且为空时显示上班打卡按钮，否则显示下班打卡按钮） |
+| clockOutTime | `string` | 否 | '' | 下班打卡时间（为空时显示 -） |
+| duration | `string` | 否 | '' | 工作时长文案（如 8 小时 30 分） |
+| note | `string` | 否 | '' | 备注（为空时不显示；最多显示 2 行，超出省略） |
+| status | `'pending' \| 'normal' \| 'late' \| 'early' \| 'absent' \| 'leave'` | 否 | 'pending' | 状态（非法值回退为 pending） |
+| clockInText | `string` | 否 | '' | 自定义上班打卡按钮文案（空则使用内置文案） |
+| clockOutText | `string` | 否 | '' | 自定义下班打卡按钮文案（空则使用内置文案） |
+| supplementText | `string` | 否 | '' | 自定义补卡按钮文案（空则使用内置文案） |
+| appealText | `string` | 否 | '' | 自定义申诉按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（待打卡为上班/下班打卡，迟到/早退/缺勤为补卡与申诉，正常与请假为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“考勤”、日期/班次标题与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-attendance-card title="12-25 周五 · 早班 09:00-18:00" location="总部大楼 · Wi-Fi Office-5G" status="pending" @onClockIn="onClockIn" />
+```
+```html
+<see-attendance-card title="12-24 周四 · 早班" location="总部大楼" clock-in-time="09:26" clock-out-time="18:05" duration="8 小时 39 分" note="地铁故障导致迟到" status="late" @onSupplement="onSupplement" @onAppeal="onAppeal" />
 ```
 
 ### BankCard 银行卡 `<see-bank-card>`

@@ -434,6 +434,14 @@
     },
 
     {
+      "path": "pages/seeAttendanceCard/index",
+      "style": {
+        "navigationBarTitleText": "AttendanceCard 考勤卡片",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeInstallment/index",
       "style": {
         "navigationBarTitleText": "Installment 分期付款",

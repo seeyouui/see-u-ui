@@ -1364,6 +1364,150 @@
           "slots": []
         },
         {
+          "name": "see-attendance-card",
+          "description": "考勤卡片：展示日期/班次标题、地点/Wi-Fi 标签、上班与下班打卡时间、工作时长与备注，支持待打卡/正常/迟到/早退/缺勤/请假状态；待打卡时未上班打卡显示上班打卡按钮、已上班打卡显示下班打卡按钮，迟到/早退/缺勤显示补卡与申诉按钮，正常与请假显示查看详情按钮，常用于企业 HR 考勤打卡、排班记录与异常考勤处理。",
+          "doc-url": "https://www.seeuui.cn/components/attendance-card/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "日期/班次标题（如 12-25 周五 · 早班）",
+              "default": "''"
+            },
+            {
+              "name": "location",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "地点/Wi-Fi 标签（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "clockInTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "上班打卡时间（为空时显示 -；待打卡且为空时显示上班打卡按钮，否则显示下班打卡按钮）",
+              "default": "''"
+            },
+            {
+              "name": "clockOutTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "下班打卡时间（为空时显示 -）",
+              "default": "''"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "工作时长文案（如 8 小时 30 分）",
+              "default": "''"
+            },
+            {
+              "name": "note",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "备注（为空时不显示；最多显示 2 行，超出省略）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'pending' | 'normal' | 'late' | 'early' | 'absent' | 'leave'"
+              },
+              "description": "状态（非法值回退为 pending）",
+              "default": "'pending'"
+            },
+            {
+              "name": "clockInText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义上班打卡按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "clockOutText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义下班打卡按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "supplementText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义补卡按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "appealText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义申诉按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isShowActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（待打卡为上班/下班打卡，迟到/早退/缺勤为补卡与申诉，正常与请假为查看详情）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“考勤”、日期/班次标题与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-auto-complete",
           "description": "自动补全输入框：支持静态过滤与异步防抖联想、匹配片段高亮、H5 键盘导航、自定义选项插槽与全端兼容。",
           "doc-url": "https://www.seeuui.cn/components/auto-complete/",
