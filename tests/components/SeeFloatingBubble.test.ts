@@ -134,4 +134,48 @@ describe('SeeFloatingBubble', () => {
     await nextTick()
     wrapper.unmount()
   })
+
+  it('allows subsequent click after suppressing the trailing post-drag tap', async () => {
+    const wrapper = mount(SeeFloatingBubble, { props: { left: 200, top: 300 } })
+    const el = wrapper.find('.see-floating-bubble').element as HTMLElement
+    el.dispatchEvent(touchEvent('touchstart', [{ clientX: 200, clientY: 300 }]))
+    el.dispatchEvent(touchEvent('touchmove', [{ clientX: 160, clientY: 260 }]))
+    el.dispatchEvent(touchEvent('touchend', [{ clientX: 160, clientY: 260 }]))
+    await nextTick()
+    // 拖拽尾随 tap 被屏蔽
+    await wrapper.trigger('tap')
+    expect(wrapper.emitted('onClick')).toBeFalsy()
+    // 后续独立点击（如鼠标或锁轴后轻触）应正常触发
+    await wrapper.trigger('tap')
+    expect(wrapper.emitted('onClick')).toHaveLength(1)
+    wrapper.unmount()
+  })
+
+  it('supports keyboard activation (Enter/Space) and removes tabindex when disabled', async () => {
+    const wrapper = mount(SeeFloatingBubble)
+    expect(wrapper.attributes('tabindex')).toBe('0')
+    await wrapper.trigger('keydown', { key: 'Enter' })
+    await wrapper.trigger('keydown', { key: ' ' })
+    expect(wrapper.emitted('onClick')).toHaveLength(2)
+
+    await wrapper.setProps({ isDisabled: true })
+    expect(wrapper.attributes('tabindex')).toBe('-1')
+    await wrapper.trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted('onClick')).toHaveLength(2)
+    wrapper.unmount()
+  })
+
+  it('cancels pending moveRaf on unmount so update:offset is not emitted after teardown', async () => {
+    const onUpdateOffset = vi.fn()
+    const wrapper = mount(SeeFloatingBubble, {
+      props: { left: 40, top: 80, magnetic: false, 'onUpdate:offset': onUpdateOffset } as never
+    })
+    const el = wrapper.find('.see-floating-bubble').element as HTMLElement
+    el.dispatchEvent(touchEvent('touchstart', [{ clientX: 40, clientY: 80 }]))
+    el.dispatchEvent(touchEvent('touchmove', [{ clientX: 90, clientY: 110 }]))
+    const before = onUpdateOffset.mock.calls.length
+    wrapper.unmount()
+    await flushFrame()
+    expect(onUpdateOffset.mock.calls.length).toBe(before)
+  })
 })
