@@ -491,6 +491,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeOvertimeCard/index",
+      "style": {
+        "navigationBarTitleText": "OvertimeCard 加班卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",

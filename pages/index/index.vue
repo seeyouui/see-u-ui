@@ -120,6 +120,7 @@ const list = [
       { en: 'VehicleCard', zh: '车辆卡片', url: '/pages/seeVehicleCard/index' },
       { en: 'ParcelCard', zh: '包裹卡片', url: '/pages/seeParcelCard/index' },
       { en: 'ShiftCard', zh: '排班卡片', url: '/pages/seeShiftCard/index' },
+      { en: 'OvertimeCard', zh: '加班卡片', url: '/pages/seeOvertimeCard/index' },
       { en: 'Installment', zh: '分期付款', url: '/pages/seeInstallment/index' },
       { en: 'InviteCard', zh: '邀请卡片', url: '/pages/seeInviteCard/index' },
       { en: 'BookingCard', zh: '预约卡片', url: '/pages/seeBookingCard/index' },

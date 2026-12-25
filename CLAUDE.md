@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（204 个）
+## 组件清单（205 个）
 
 ### 基础组件
 
@@ -224,6 +224,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-meeting-card>` — 会议卡片：展示会议标题、会议号（可复制）、组织者、开始/结束时间与会议时长、会议室/地点（或线上会议标记）、参会人数，支持未开始/进行中/已结束/已取消状态；未开始时显示取消与加入/签到按钮，进行中显示加入/签到按钮，已结束与已取消显示查看详情按钮，常用于企业 OA 会议列表、会议室预订与线上会议入口。 例：`<see-meeting-card title="产品周会" meeting-no="812 3456 7890" organizer="张三" start-time="12-28 10:00" end-time="12-28 11:00" duration="1 小时" location="3F 会议室 A" :attendee-count="8" status="upcoming" @onJoin="onJoin" @onCancel="onCancel" />`
 - `<see-member-card>` — 会员卡：展示会员等级、昵称或卡号、积分、成长值升级进度与有效期，支持操作按钮与 gold/dark/primary 三种主题，常用于会员中心与个人中心。 例：`<see-member-card level="黄金会员" name="See 用户" :points="2680" :growth="680" :next-growth="1000" expire-text="有效期至 2027-12-31" @onAction="onBenefits" />`
 - `<see-order-card>` — 订单列表卡片：店铺名、订单状态、订单号、商品行（图片/标题/规格/单价/数量）、件数与合计金额，底部操作区默认按状态给出按钮并支持插槽自定义。 例：`<see-order-card shop-name="See 官方旗舰店" status="pending" order-no="20261218001" :items="items" @onAction="onAction" />`
+- `<see-overtime-card>` — 加班卡片：展示加班标题、加班单号（可复制）、申请人、开始/结束时间与加班时长、补偿方式（加班费/调休）与加班事由，支持待审批/已通过/已驳回/已撤销状态；待审批时申请人视角显示撤销按钮，审批人视角显示驳回与同意按钮，其他状态显示查看详情按钮，常用于企业 OA 加班申请、人事审批与考勤统计列表。 例：`<see-overtime-card title="周末加班" overtime-no="JB202612250001" applicant="张三" start-time="2026-12-26 09:00" end-time="2026-12-26 18:00" :hours="8" compensation="compOff" reason="版本上线支持" status="pending" @onWithdraw="onWithdraw" />`
 - `<see-parcel-card>` — 包裹卡片：展示快递公司、运单号（可复制）、取件码、快递柜/驿站位置、收件人、到达时间与逾期时间，支持运输中/待取件/已取件/已逾期/已退回状态；运输中显示查看物流按钮，待取件/已逾期显示出示取件码与取件按钮，已取件/已退回显示查看详情按钮，常用于快递柜取件、驿站代收与包裹物流列表。 例：`<see-parcel-card courier="顺丰速运" tracking-no="SF1234567890123" pickup-code="8-2-1605" location="1 号楼大厅 A 柜 12 格" recipient="张三" arrival-time="2026-12-25 10:20" overdue-time="2026-12-27 10:20" status="arrived" @onShowCode="onShowCode" @onPickup="onPickup" />`
 - `<see-parking-card>` — 停车卡片：展示车牌号、停车场名称、入场时间、停车时长与费用，支持停车中/待缴费/已缴费/已离场状态与操作按钮，常用于停车缴费、停车记录与离场凭证。 例：`<see-parking-card plate="粤B·12345" lot-name="万象城停车场" entry-time="2026-12-25 10:30" :duration="95" :fee="12" status="unpaid" @onAction="onAction" />`
 - `<see-pay-button>` — 底部支付栏：展示应付金额与支付按钮，支持加载/禁用、固定底栏与安全区，适用于结算与收银台。 例：`<see-pay-button :amount="128.5" @onSubmit="onPay" />`

@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 204 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 205 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -6335,6 +6335,44 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-order-card shop-name="See 官方旗舰店" status="completed" :items="items" total-price="199.00" />
+```
+
+### OvertimeCard 加班卡片 `<see-overtime-card>`
+
+加班卡片：展示加班标题、加班单号（可复制）、申请人、开始/结束时间与加班时长、补偿方式（加班费/调休）与加班事由，支持待审批/已通过/已驳回/已撤销状态；待审批时申请人视角显示撤销按钮，审批人视角显示驳回与同意按钮，其他状态显示查看详情按钮，常用于企业 OA 加班申请、人事审批与考勤统计列表。
+文档: https://www.seeuui.cn/components/overtime-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 加班标题 |
+| overtimeNo | `string` | 否 | '' | 加班单号（为空时不显示） |
+| applicant | `string` | 否 | '' | 申请人（为空时不显示） |
+| startTime | `string` | 否 | '' | 开始时间文案（为空时显示 -） |
+| endTime | `string` | 否 | '' | 结束时间文案（为空时显示 -） |
+| hours | `number \| string` | 否 | '' | 加班时长（数字按“小时”单位显示，字符串原样显示；为空、负数或非有限数字时不显示） |
+| compensation | `OvertimeCardCompensation \| ''` | 否 | '' | 补偿方式（pay 加班费 / compOff 调休；为空或非法值时不显示） |
+| reason | `string` | 否 | '' | 加班事由（为空时不显示；最多显示 2 行，超出省略） |
+| status | `'pending' \| 'approved' \| 'rejected' \| 'canceled'` | 否 | 'pending' | 状态（非法值回退为 pending） |
+| isApprover | `boolean` | 否 | false | 是否为审批人视角（待审批时显示驳回与同意按钮；否则显示撤销按钮） |
+| withdrawText | `string` | 否 | '' | 自定义撤销按钮文案（空则使用内置文案） |
+| approveText | `string` | 否 | '' | 自定义同意按钮文案（空则使用内置文案） |
+| rejectText | `string` | 否 | '' | 自定义驳回按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制加班单号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（待审批时申请人为撤销、审批人为驳回与同意，其他状态为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“加班”、加班标题、加班单号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-overtime-card title="周末加班" overtime-no="JB202612250001" applicant="张三" start-time="2026-12-26 09:00" end-time="2026-12-26 18:00" :hours="8" compensation="compOff" reason="版本上线支持" status="pending" @onWithdraw="onWithdraw" />
+```
+```html
+<see-overtime-card title="工作日加班" overtime-no="JB202612250002" applicant="李四" start-time="2026-12-25 19:00" end-time="2026-12-25 22:00" hours="3 小时" compensation="pay" status="pending" is-approver @onApprove="onApprove" @onReject="onReject" />
 ```
 
 ### ParcelCard 包裹卡片 `<see-parcel-card>`
