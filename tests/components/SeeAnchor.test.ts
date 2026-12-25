@@ -85,4 +85,31 @@ describe('SeeAnchor', () => {
     vm.scrollTo('a')
     expect(uni.pageScrollTo).toHaveBeenCalled()
   })
+
+  it('anchor items are focusable links', () => {
+    const wrapper = mount(SeeAnchor, {
+      props: { items: [{ href: 'a', title: 'A' }] }
+    })
+    const item = wrapper.find('.see-anchor__item')
+    expect(item.attributes('tabindex')).toBe('0')
+    expect(item.attributes('role')).toBe('link')
+  })
+
+  it('Enter and Space activate an anchor item', async () => {
+    const wrapper = mount(SeeAnchor, {
+      props: {
+        items: [
+          { href: 'a', title: 'A' },
+          { href: 'b', title: 'B' }
+        ]
+      }
+    })
+    const items = wrapper.findAll('.see-anchor__item')
+    await items[1].trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted('onClick')?.[0]?.[0]).toEqual({ href: 'b', title: 'B' })
+    await items[0].trigger('keydown', { key: ' ' })
+    expect(wrapper.emitted('onClick')?.[1]?.[0]).toEqual({ href: 'a', title: 'A' })
+    await items[1].trigger('keydown', { key: 'Tab' })
+    expect(wrapper.emitted('onClick')?.length).toBe(2)
+  })
 })
