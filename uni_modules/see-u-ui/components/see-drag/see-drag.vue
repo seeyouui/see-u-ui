@@ -6,7 +6,9 @@
     role="button"
     :aria-label="ariaLabel"
     :aria-disabled="isDisabled ? 'true' : 'false'"
+    :tabindex="isDisabled ? -1 : 0"
     @tap="handleClick"
+    @keydown="handleKeydown"
     @touchstart="onTouchStart"
     @touchmove.stop.prevent="onTouchMove"
     @touchend="onTouchEnd"
@@ -22,7 +24,7 @@
  * @description 通用拖拽容器：轴向限制、边界、松手吸边与受控 offset
  * @tutorial https://www.seeuui.cn/components/drag/
  */
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import type { DragBoundary, DragOffset, SeeDragEmits, SeeDragProps } from './type'
 
@@ -68,9 +70,11 @@ const getWindowSize = () => {
   } catch {
     // ignore
   }
+  // #ifdef H5
   if (typeof window !== 'undefined') {
     return { width: window.innerWidth || 375, height: window.innerHeight || 667 }
   }
+  // #endif
   return { width: 375, height: 667 }
 }
 
@@ -102,6 +106,8 @@ let originY = 0
 /** Coalesce drag move writes to one frame (fewer re-renders / setData). */
 let moveRaf: RafHandle = 0
 let pendingOffset: DragOffset | null = null
+/** 卸载标记：防止卸载后 rAF 回调继续写状态/emit */
+let isUnmounted = false
 
 watch(
   () => props.offset,
@@ -161,9 +167,24 @@ const applyAttract = (offset: DragOffset): DragOffset => {
 }
 
 const handleClick = () => {
-  if (props.isDisabled) return
-  if (moved.value) return
+  if (isUnmounted || props.isDisabled) return
+  if (moved.value) {
+    // 消费拖拽结束后的尾随 tap，避免后续鼠标点击/键盘激活被永久屏蔽
+    moved.value = false
+    return
+  }
   emit('onClick')
+}
+
+const handleKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (isUnmounted || props.isDisabled) return
+  if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+    e.preventDefault?.()
+    moved.value = false
+    emit('onClick')
+  }
+  // #endif
 }
 
 const cancelMoveRaf = () => {
@@ -175,13 +196,25 @@ const cancelMoveRaf = () => {
 
 const flushPendingMove = () => {
   moveRaf = 0
-  if (!pendingOffset) return
+  if (isUnmounted || !pendingOffset) {
+    pendingOffset = null
+    return
+  }
   const next = pendingOffset
   pendingOffset = null
   innerOffset.value = next
   emit('update:offset', next)
   emit('onDrag', next)
 }
+
+watch(canDrag, (allowed) => {
+  if (!allowed) {
+    cancelMoveRaf()
+    pendingOffset = null
+    dragging.value = false
+    moved.value = false
+  }
+})
 
 const scheduleMoveFlush = () => {
   if (moveRaf) return
@@ -224,7 +257,7 @@ const onTouchMove = (e: TouchEvent) => {
 }
 
 const onTouchEnd = () => {
-  if (!dragging.value) return
+  if (isUnmounted || !dragging.value) return
   cancelMoveRaf()
   flushPendingMove()
   dragging.value = false
@@ -234,6 +267,12 @@ const onTouchEnd = () => {
   emit('update:offset', next)
   emit('onDragEnd', next)
 }
+onBeforeUnmount(() => {
+  isUnmounted = true
+  dragging.value = false
+  cancelMoveRaf()
+  pendingOffset = null
+})
 </script>
 
 <style lang="scss" scoped>

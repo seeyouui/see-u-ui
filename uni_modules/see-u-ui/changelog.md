@@ -1,5 +1,7 @@
 ## 未发布
 
+- fix(drag): cancel drag rAF on unmount/disable, reset moved flag after trailing tap, and add keyboard activation
+
 - fix(floating-bubble): cancel drag rAF on unmount/disable, reset moved flag after trailing tap, and add keyboard activation
 - feat(member-card): add SeeMemberCard membership card with points, growth progress and themes
 
