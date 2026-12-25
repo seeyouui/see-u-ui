@@ -827,6 +827,8 @@
 | isInset | `boolean` | 否 | false | 是否圆角卡片分组 |
 | title | `string` | 否 | '' | 分组标题 |
 | checkedColor | `string` | 否 | 'var(--see-primary)' | 选中图标颜色 |
+| isDisabled | `boolean` | 否 | false | 是否禁用（父级 Form 禁用时同样生效） |
+| isReadonly | `boolean` | 否 | false | 是否只读（父级 Form 只读时同样生效） |
 | ariaLabel | `string` | 否 | '' | 无障碍标签 |
 
 **示例**

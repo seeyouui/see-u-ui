@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T11:54:37.030Z",
+  "generatedAt": "2026-12-25T12:10:52.092Z",
   "total": 201,
   "withMeta": 201,
   "components": [
@@ -3883,6 +3883,20 @@
           "type": "string",
           "description": "选中图标颜色",
           "default": "'var(--see-primary)'"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用（父级 Form 禁用时同样生效）",
+          "default": "false"
+        },
+        {
+          "name": "isReadonly",
+          "required": false,
+          "type": "boolean",
+          "description": "是否只读（父级 Form 只读时同样生效）",
+          "default": "false"
         },
         {
           "name": "ariaLabel",

@@ -57,6 +57,16 @@ export interface SeeCheckListProps {
    */
   checkedColor?: string
   /**
+   * 是否禁用（父级 Form 禁用时同样生效）
+   * @default false
+   */
+  isDisabled?: boolean
+  /**
+   * 是否只读（父级 Form 只读时同样生效）
+   * @default false
+   */
+  isReadonly?: boolean
+  /**
    * 无障碍标签
    * @default ''
    */
