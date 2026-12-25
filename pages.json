@@ -301,6 +301,14 @@
     },
 
     {
+      "path": "pages/seeTicketCard/index",
+      "style": {
+        "navigationBarTitleText": "TicketCard 票券卡片",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeQrcode/index",
       "style": {
         "navigationBarTitleText": "Qrcode 二维码",

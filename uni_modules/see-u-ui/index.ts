@@ -53,6 +53,7 @@ export { SeeStoreCard } from './components/see-store-card/index'
 export { SeeGiftCard } from './components/see-gift-card/index'
 export { SeeCheckIn } from './components/see-check-in/index'
 export { SeeWallet } from './components/see-wallet/index'
+export { SeeTicketCard } from './components/see-ticket-card/index'
 export { SeeQrcode } from './components/see-qrcode/index'
 export { SeeConfig } from './components/see-config/index'
 export { SeeForm } from './components/see-form/index'
@@ -417,6 +418,13 @@ export type { SeeStoreCardProps, SeeStoreCardEmits, SeeStoreCardExpose, StoreCar
 export type { SeeGiftCardProps, SeeGiftCardEmits, SeeGiftCardExpose, GiftCardStatus, GiftCardTheme } from './components/see-gift-card/type'
 export type { SeeCheckInProps, SeeCheckInEmits, SeeCheckInExpose, CheckInDay } from './components/see-check-in/type'
 export type { SeeWalletProps, SeeWalletEmits, SeeWalletExpose, WalletTheme } from './components/see-wallet/type'
+export type {
+  SeeTicketCardProps,
+  SeeTicketCardEmits,
+  SeeTicketCardExpose,
+  TicketCardStatus,
+  TicketCardTheme
+} from './components/see-ticket-card/type'
 export type { SeeNavbarProps, SeeNavbarEmits, SeeNavbarExpose } from './components/see-navbar/index'
 export type { SeeNavbarMiniProps, SeeNavbarMiniEmits } from './components/see-navbar-mini/index'
 export type { SeePaginationProps, SeePaginationEmits } from './components/see-pagination/index'

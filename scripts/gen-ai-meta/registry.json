@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T03:44:43.195Z",
-  "total": 173,
-  "withMeta": 173,
+  "generatedAt": "2026-12-25T04:00:41.125Z",
+  "total": 174,
+  "withMeta": 174,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -16371,6 +16371,121 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeTicketCard",
+      "tag": "see-ticket-card",
+      "title": "票券卡片",
+      "titleEn": "TicketCard",
+      "category": "业务组件",
+      "description": "票券卡片：展示标题、场次、时间、地点、座位与分组票券码，支持未使用/已使用/已过期/已退款状态、复制票券码、使用按钮及 primary/orange/dark 三种主题，常用于电影票、演出票与门票订单。",
+      "docUrl": "/components/ticket-card/",
+      "props": [
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "票券标题",
+          "default": "''"
+        },
+        {
+          "name": "subtitle",
+          "required": false,
+          "type": "string",
+          "description": "副标题（如场次、票种）",
+          "default": "''"
+        },
+        {
+          "name": "time",
+          "required": false,
+          "type": "string",
+          "description": "使用时间",
+          "default": "''"
+        },
+        {
+          "name": "venue",
+          "required": false,
+          "type": "string",
+          "description": "地点",
+          "default": "''"
+        },
+        {
+          "name": "seat",
+          "required": false,
+          "type": "string",
+          "description": "座位",
+          "default": "''"
+        },
+        {
+          "name": "code",
+          "required": false,
+          "type": "string",
+          "description": "票券码（按 4 位分组展示）",
+          "default": "''"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'unused' | 'used' | 'expired' | 'refunded'",
+          "description": "状态",
+          "default": "'unused'"
+        },
+        {
+          "name": "isActionable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示操作按钮（仅未使用状态显示）",
+          "default": "true"
+        },
+        {
+          "name": "actionText",
+          "required": false,
+          "type": "string",
+          "description": "操作按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isCopyable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示复制票券码按钮",
+          "default": "true"
+        },
+        {
+          "name": "theme",
+          "required": false,
+          "type": "'primary' | 'orange' | 'dark'",
+          "description": "主题",
+          "default": "'primary'"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击与按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-ticket-card title=\"星际穿越 重映\" subtitle=\"IMAX 3D\" time=\"2026-12-31 19:30\" venue=\"万达影城 3 号厅\" seat=\"6 排 8 座\" code=\"TK20261231001\" @onAction=\"onAction\" />"
+        },
+        {
+          "title": "已使用状态",
+          "code": "<see-ticket-card title=\"城市音乐节\" status=\"used\" code=\"MF88001234\" theme=\"orange\" />"
+        }
+      ],
+      "related": ["SeeCoupon", "SeePickupCode", "SeeOrderCard", "SeeQrcode"]
     },
     {
       "name": "SeeTimeSelect",

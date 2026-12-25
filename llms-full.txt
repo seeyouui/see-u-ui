@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 173 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 174 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -6120,6 +6120,38 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-submit-bar :price="128" tip="你的收货地址不在配送范围内" button-text="结算" />
+```
+
+### TicketCard 票券卡片 `<see-ticket-card>`
+
+票券卡片：展示标题、场次、时间、地点、座位与分组票券码，支持未使用/已使用/已过期/已退款状态、复制票券码、使用按钮及 primary/orange/dark 三种主题，常用于电影票、演出票与门票订单。
+文档: https://www.seeuui.cn/components/ticket-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 票券标题 |
+| subtitle | `string` | 否 | '' | 副标题（如场次、票种） |
+| time | `string` | 否 | '' | 使用时间 |
+| venue | `string` | 否 | '' | 地点 |
+| seat | `string` | 否 | '' | 座位 |
+| code | `string` | 否 | '' | 票券码（按 4 位分组展示） |
+| status | `'unused' \| 'used' \| 'expired' \| 'refunded'` | 否 | 'unused' | 状态 |
+| isActionable | `boolean` | 否 | true | 是否显示操作按钮（仅未使用状态显示） |
+| actionText | `string` | 否 | '' | 操作按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制票券码按钮 |
+| theme | `'primary' \| 'orange' \| 'dark'` | 否 | 'primary' | 主题 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击与按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-ticket-card title="星际穿越 重映" subtitle="IMAX 3D" time="2026-12-31 19:30" venue="万达影城 3 号厅" seat="6 排 8 座" code="TK20261231001" @onAction="onAction" />
+```
+```html
+<see-ticket-card title="城市音乐节" status="used" code="MF88001234" theme="orange" />
 ```
 
 ### Wallet 钱包 `<see-wallet>`
