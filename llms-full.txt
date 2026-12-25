@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 212 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 213 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -7021,6 +7021,43 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-refund status="refunded" :amount="49.5" :steps="steps" />
+```
+
+### RentCard 租赁卡片 `<see-rent-card>`
+
+租赁卡片：展示房源/单元标题、合同编号（可复制）、房东/经纪人、月租金与货币、租期、下次应付日与地址，支持履约中/即将到期/已逾期/续租中/已结束状态；即将到期与已逾期显示查看详情与缴纳租金按钮，履约中与续租中显示查看详情与续租按钮，已结束显示查看详情按钮，常用于公寓、房屋租赁与租约列表。
+文档: https://www.seeuui.cn/components/rent-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 房源 / 单元标题 |
+| contractNo | `string` | 否 | '' | 合同编号（为空时不显示） |
+| landlord | `string` | 否 | '' | 房东 / 经纪人（为空时不显示） |
+| rent | `number \| string` | 否 | 0 | 月租金（保留 decimals 位小数；负数按 0 处理，非有限数字按 0 处理） |
+| decimals | `number \| string` | 否 | 2 | 金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理） |
+| currency | `string` | 否 | '¥' | 货币符号（为空时不显示） |
+| period | `string` | 否 | '' | 租期文案（为空时不显示） |
+| dueDate | `string` | 否 | '' | 下次应付日文案（为空时不显示） |
+| address | `string` | 否 | '' | 地址（为空时不显示） |
+| status | `'active' \| 'dueSoon' \| 'overdue' \| 'renewing' \| 'ended'` | 否 | 'active' | 状态（非法值回退为 active） |
+| payText | `string` | 否 | '' | 自定义缴纳租金按钮文案（空则使用内置文案） |
+| renewText | `string` | 否 | '' | 自定义续租按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制合同编号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（即将到期与已逾期为查看详情与缴纳租金，履约中与续租中为查看详情与续租，已结束为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“租赁卡片”、标题、合同编号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-rent-card title="阳光花园 3 栋 1202" contract-no="HT2026120001" landlord="王先生" :rent="6800" period="2026-01-01 至 2026-12-31" due-date="2027-01-01" address="科技园南路 88 号" status="active" @onRenew="onRenew" @onDetail="onDetail" />
+```
+```html
+<see-rent-card title="阳光花园 3 栋 1202" contract-no="HT2026120001" landlord="李经纪" :rent="6800" period="2026-01-01 至 2026-12-31" due-date="2026-12-28" address="科技园南路 88 号" status="dueSoon" @onPay="onPay" @onDetail="onDetail" />
 ```
 
 ### Review 商品评价 `<see-review>`

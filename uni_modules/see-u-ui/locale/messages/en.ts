@@ -96,6 +96,7 @@ import clinicCard from './clinicCard'
 import prescriptionCard from './prescriptionCard'
 import examCard from './examCard'
 import gymCard from './gymCard'
+import rentCard from './rentCard'
 import installment from './installment'
 import inviteCard from './inviteCard'
 import textarea from './textarea'
@@ -205,6 +206,7 @@ const en = {
   ...clinicCard.en,
   ...examCard.en,
   ...gymCard.en,
+  ...rentCard.en,
   ...prescriptionCard.en,
   ...installment.en,
   ...inviteCard.en,

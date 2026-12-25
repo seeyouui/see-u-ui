@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 212
+版本: 1.3.3 | 组件数: 213
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -220,6 +220,7 @@
 - `<see-receipt-card>` ReceiptCard 小票卡片：小票卡片：展示商户名称、小票编号、交易时间、明细列表与合计金额，支持待开票/已开票/已作废状态与操作按钮，常用于消费小票、电子凭证与开票记录。 [文档](https://www.seeuui.cn/components/receipt-card/)
 - `<see-red-packet>` RedPacket 红包：红包卡片：展示发送者、祝福语与领取金额，支持未拆/已领取/已过期/已抢完状态、开红包按钮及 red/gold 两种主题，常用于营销活动、节日红包与群红包。 [文档](https://www.seeuui.cn/components/red-packet/)
 - `<see-refund>` Refund 退款进度：退款/售后进度卡片：退款状态与说明、退款金额、退款原因、退款单号（可复制）以及退款进度节点。 [文档](https://www.seeuui.cn/components/refund/)
+- `<see-rent-card>` RentCard 租赁卡片：租赁卡片：展示房源/单元标题、合同编号（可复制）、房东/经纪人、月租金与货币、租期、下次应付日与地址，支持履约中/即将到期/已逾期/续租中/已结束状态；即将到期与已逾期显示查看详情与缴纳租金按钮，履约中与续租中显示查看详情与续租按钮，已结束显示查看详情按钮，常用于公寓、房屋租赁与租约列表。 [文档](https://www.seeuui.cn/components/rent-card/)
 - `<see-review>` Review 商品评价：商品评价卡片：头像、昵称（支持匿名）、星级、时间、已购规格、评价内容、图片列表、商家回复与点赞。 [文档](https://www.seeuui.cn/components/review/)
 - `<see-scratch-card>` ScratchCard 刮刮卡：基于 Canvas 的刮刮卡组件，覆盖层可用纯色/图片/文字，可配笔刷大小与揭晓阈值，达到阈值自动揭晓奖品插槽内容 [文档](https://www.seeuui.cn/components/scratch-card/)
 - `<see-shift-card>` ShiftCard 排班卡片：排班卡片：展示班次名称、班次编号（可复制）、日期与星期、开始/结束时间与时长、地点/岗位、值班人与交接备注，支持待上班/值班中/已完成/已换班/休息状态；待上班显示申请调整与换班按钮，值班中显示交接与签到按钮，已完成/已换班/休息显示查看详情按钮，常用于企业排班、门店与酒店班表、医院护士排班与值班交接。 [文档](https://www.seeuui.cn/components/shift-card/)
