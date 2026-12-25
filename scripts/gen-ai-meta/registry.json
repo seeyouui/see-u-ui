@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T07:26:13.308Z",
-  "total": 186,
-  "withMeta": 186,
+  "generatedAt": "2026-12-25T07:36:02.309Z",
+  "total": 187,
+  "withMeta": 187,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -7497,6 +7497,156 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeHotelCard",
+      "tag": "see-hotel-card",
+      "title": "酒店卡片",
+      "titleEn": "HotelCard",
+      "category": "业务组件",
+      "description": "酒店卡片：展示酒店图片、名称、评分、房型、地址、入住/离店日期、晚数、房间数、入住人数与总价，支持待支付/已确认/已入住/已完成/已取消状态与操作按钮，常用于酒店订单、行程列表与预订记录。",
+      "docUrl": "/components/hotel-card/",
+      "props": [
+        {
+          "name": "name",
+          "required": false,
+          "type": "string",
+          "description": "酒店名称",
+          "default": "''"
+        },
+        {
+          "name": "image",
+          "required": false,
+          "type": "string",
+          "description": "酒店图片地址",
+          "default": "''"
+        },
+        {
+          "name": "rating",
+          "required": false,
+          "type": "number | string",
+          "description": "评分（限制在 0-5 之间，非有限数字按 0 处理；为 0 时不显示）",
+          "default": "0"
+        },
+        {
+          "name": "roomType",
+          "required": false,
+          "type": "string",
+          "description": "房型",
+          "default": "''"
+        },
+        {
+          "name": "address",
+          "required": false,
+          "type": "string",
+          "description": "酒店地址",
+          "default": "''"
+        },
+        {
+          "name": "checkIn",
+          "required": false,
+          "type": "string",
+          "description": "入住日期文案",
+          "default": "''"
+        },
+        {
+          "name": "checkOut",
+          "required": false,
+          "type": "string",
+          "description": "离店日期文案",
+          "default": "''"
+        },
+        {
+          "name": "nights",
+          "required": false,
+          "type": "number | string",
+          "description": "入住晚数（向下取整且不小于 0，非有限数字按 0 处理）",
+          "default": "1"
+        },
+        {
+          "name": "rooms",
+          "required": false,
+          "type": "number | string",
+          "description": "房间数（向下取整且不小于 0，非有限数字按 0 处理；为 0 时不显示）",
+          "default": "1"
+        },
+        {
+          "name": "guests",
+          "required": false,
+          "type": "number | string",
+          "description": "入住人数（向下取整且不小于 0，非有限数字按 0 处理；为 0 时不显示）",
+          "default": "0"
+        },
+        {
+          "name": "price",
+          "required": false,
+          "type": "number | string",
+          "description": "总价",
+          "default": "0"
+        },
+        {
+          "name": "decimals",
+          "required": false,
+          "type": "number",
+          "description": "价格小数位数（0-4）",
+          "default": "2"
+        },
+        {
+          "name": "currency",
+          "required": false,
+          "type": "string",
+          "description": "货币符号",
+          "default": "'¥'"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'pending' | 'confirmed' | 'checkedIn' | 'completed' | 'cancelled'",
+          "description": "状态",
+          "default": "'confirmed'"
+        },
+        {
+          "name": "buttonText",
+          "required": false,
+          "type": "string",
+          "description": "自定义按钮文案（空则按状态使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isShowButton",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示操作按钮",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击与操作按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-hotel-card name=\"See 酒店 静安店\" :rating=\"4.8\" room-type=\"豪华大床房 · 含双早\" address=\"上海市静安区南京西路 100 号\" check-in=\"12-25 周五\" check-out=\"12-27 周日\" :nights=\"2\" :rooms=\"1\" :guests=\"2\" :price=\"1360\" @onAction=\"onAction\" />"
+        },
+        {
+          "title": "待支付",
+          "code": "<see-hotel-card name=\"See 民宿\" check-in=\"12-30 周三\" check-out=\"12-31 周四\" :price=\"399\" status=\"pending\" @onAction=\"onAction\" />"
+        }
+      ],
+      "related": ["SeeFlightCard", "SeeBookingCard", "SeeOrderCard", "SeeStoreCard"]
     },
     {
       "name": "SeeIcon",

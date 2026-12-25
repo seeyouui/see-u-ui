@@ -359,6 +359,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeHotelCard/index",
+      "style": {
+        "navigationBarTitleText": "HotelCard 酒店卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",

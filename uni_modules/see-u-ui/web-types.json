@@ -8244,6 +8244,177 @@
           "slots": []
         },
         {
+          "name": "see-hotel-card",
+          "description": "酒店卡片：展示酒店图片、名称、评分、房型、地址、入住/离店日期、晚数、房间数、入住人数与总价，支持待支付/已确认/已入住/已完成/已取消状态与操作按钮，常用于酒店订单、行程列表与预订记录。",
+          "doc-url": "https://www.seeuui.cn/components/hotel-card/",
+          "attributes": [
+            {
+              "name": "name",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "酒店名称",
+              "default": "''"
+            },
+            {
+              "name": "image",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "酒店图片地址",
+              "default": "''"
+            },
+            {
+              "name": "rating",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "评分（限制在 0-5 之间，非有限数字按 0 处理；为 0 时不显示）",
+              "default": "0"
+            },
+            {
+              "name": "roomType",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "房型",
+              "default": "''"
+            },
+            {
+              "name": "address",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "酒店地址",
+              "default": "''"
+            },
+            {
+              "name": "checkIn",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "入住日期文案",
+              "default": "''"
+            },
+            {
+              "name": "checkOut",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "离店日期文案",
+              "default": "''"
+            },
+            {
+              "name": "nights",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "入住晚数（向下取整且不小于 0，非有限数字按 0 处理）",
+              "default": "1"
+            },
+            {
+              "name": "rooms",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "房间数（向下取整且不小于 0，非有限数字按 0 处理；为 0 时不显示）",
+              "default": "1"
+            },
+            {
+              "name": "guests",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "入住人数（向下取整且不小于 0，非有限数字按 0 处理；为 0 时不显示）",
+              "default": "0"
+            },
+            {
+              "name": "price",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "总价",
+              "default": "0"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "价格小数位数（0-4）",
+              "default": "2"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'pending' | 'confirmed' | 'checkedIn' | 'completed' | 'cancelled'"
+              },
+              "description": "状态",
+              "default": "'confirmed'"
+            },
+            {
+              "name": "buttonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义按钮文案（空则按状态使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isShowButton",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-icon",
           "description": "图标组件，支持 Unicode 字符、图片路径、自定义图标字体等",
           "doc-url": "https://www.seeuui.cn/components/icon/",

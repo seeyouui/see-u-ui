@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(hotel-card): add SeeHotelCard hotel card with image, name, rating, room, address, stay dates, nights, rooms, guests, price, status and action button
+
 - fix(collapse): add button semantics, aria-expanded, aria-disabled, tabindex and Enter or Space activation on H5 to item headers, keep a single expanded item in accordion mode, skip disabled items in expandAll, drop the name of a dynamically removed expanded item, and accept a non-array model value
 - fix(switch): make the switch focusable and toggle it with Enter or Space on H5, remove it from the tab order when disabled or readonly, and mark form-level readonly as aria-disabled
 - feat(flight-card): add SeeFlightCard flight card with airline, flight no, route, times, stops, day offset, cabin, gate, seat, status and action button
