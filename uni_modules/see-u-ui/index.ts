@@ -456,6 +456,7 @@ export type {
 export type { SeePointsCardProps, SeePointsCardEmits, SeePointsCardExpose, PointsCardStatus } from './components/see-points-card/type'
 export type { SeeFlightCardProps, SeeFlightCardEmits, SeeFlightCardExpose, FlightCardStatus } from './components/see-flight-card/type'
 export type { SeeHotelCardProps, SeeHotelCardEmits, SeeHotelCardExpose, HotelCardStatus } from './components/see-hotel-card/type'
+export type { SeeTrainCardProps, SeeTrainCardEmits, SeeTrainCardExpose, TrainCardStatus } from './components/see-train-card/type'
 export type {
   SeeInstallmentProps,
   SeeInstallmentEmits,
