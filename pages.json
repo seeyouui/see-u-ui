@@ -420,7 +420,7 @@
     {
       "path": "pages/seeLeaveCard/index",
       "style": {
-        "navigationBarTitleText": "ExpenseCard 报销卡片",
+        "navigationBarTitleText": "LeaveCard 请假卡片",
         "enablePullDownRefresh": false
       }
     },
@@ -437,6 +437,14 @@
       "path": "pages/seeAttendanceCard/index",
       "style": {
         "navigationBarTitleText": "AttendanceCard 考勤卡片",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
+      "path": "pages/seeTripCard/index",
+      "style": {
+        "navigationBarTitleText": "TripCard 出差卡片",
         "enablePullDownRefresh": false
       }
     },

@@ -22194,6 +22194,213 @@
           "slots": []
         },
         {
+          "name": "see-trip-card",
+          "description": "出差卡片：展示出差标题、出差单号（可复制）、申请人、出发/目的城市、开始/结束日期与出差天数、交通方式、预算与出差事由，支持待审批/已通过/已驳回/出差中/已完成/已撤销状态；待审批时申请人视角显示撤销按钮，审批人视角显示驳回与同意按钮，其他状态显示查看详情按钮，常用于企业 OA 出差申请、差旅审批与行程列表。",
+          "doc-url": "https://www.seeuui.cn/components/trip-card/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "出差标题",
+              "default": "''"
+            },
+            {
+              "name": "tripNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "出差单号（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "applicant",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "申请人（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "departure",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "出发城市（与目的城市均为空时不显示行程）",
+              "default": "''"
+            },
+            {
+              "name": "destination",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "目的城市（与出发城市均为空时不显示行程）",
+              "default": "''"
+            },
+            {
+              "name": "startDate",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "开始日期文案（为空时显示 -）",
+              "default": "''"
+            },
+            {
+              "name": "endDate",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "结束日期文案（为空时显示 -）",
+              "default": "''"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "出差天数文案（如 3 天）",
+              "default": "''"
+            },
+            {
+              "name": "transport",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "交通方式（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "budget",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "预算文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "reason",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "出差事由（为空时不显示；最多显示 2 行，超出省略）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'pending' | 'approved' | 'rejected' | 'ongoing' | 'completed' | 'canceled'"
+              },
+              "description": "状态（非法值回退为 pending）",
+              "default": "'pending'"
+            },
+            {
+              "name": "isApprover",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否为审批人视角（待审批时显示驳回与同意按钮；否则显示撤销按钮）",
+              "default": "false"
+            },
+            {
+              "name": "withdrawText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义撤销按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "approveText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义同意按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "rejectText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义驳回按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制出差单号按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（待审批时申请人为撤销、审批人为驳回与同意，其他状态为查看详情）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“出差”、出差标题、出差单号与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-upload",
           "description": "文件上传,v-model 绑定文件列表,支持图片/视频/文件类型、多选、数量与大小限制、预览、删除、压缩及自定义上传函数",
           "doc-url": "https://www.seeuui.cn/components/upload/",

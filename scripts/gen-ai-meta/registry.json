@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T10:23:56.358Z",
-  "total": 197,
-  "withMeta": 197,
+  "generatedAt": "2026-12-25T10:58:30.838Z",
+  "total": 198,
+  "withMeta": 198,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -20216,6 +20216,184 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeTripCard",
+      "tag": "see-trip-card",
+      "title": "出差卡片",
+      "titleEn": "TripCard",
+      "category": "业务组件",
+      "description": "出差卡片：展示出差标题、出差单号（可复制）、申请人、出发/目的城市、开始/结束日期与出差天数、交通方式、预算与出差事由，支持待审批/已通过/已驳回/出差中/已完成/已撤销状态；待审批时申请人视角显示撤销按钮，审批人视角显示驳回与同意按钮，其他状态显示查看详情按钮，常用于企业 OA 出差申请、差旅审批与行程列表。",
+      "docUrl": "/components/trip-card/",
+      "props": [
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "出差标题",
+          "default": "''"
+        },
+        {
+          "name": "tripNo",
+          "required": false,
+          "type": "string",
+          "description": "出差单号（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "applicant",
+          "required": false,
+          "type": "string",
+          "description": "申请人（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "departure",
+          "required": false,
+          "type": "string",
+          "description": "出发城市（与目的城市均为空时不显示行程）",
+          "default": "''"
+        },
+        {
+          "name": "destination",
+          "required": false,
+          "type": "string",
+          "description": "目的城市（与出发城市均为空时不显示行程）",
+          "default": "''"
+        },
+        {
+          "name": "startDate",
+          "required": false,
+          "type": "string",
+          "description": "开始日期文案（为空时显示 -）",
+          "default": "''"
+        },
+        {
+          "name": "endDate",
+          "required": false,
+          "type": "string",
+          "description": "结束日期文案（为空时显示 -）",
+          "default": "''"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "type": "string",
+          "description": "出差天数文案（如 3 天）",
+          "default": "''"
+        },
+        {
+          "name": "transport",
+          "required": false,
+          "type": "string",
+          "description": "交通方式（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "budget",
+          "required": false,
+          "type": "string",
+          "description": "预算文案（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "reason",
+          "required": false,
+          "type": "string",
+          "description": "出差事由（为空时不显示；最多显示 2 行，超出省略）",
+          "default": "''"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'pending' | 'approved' | 'rejected' | 'ongoing' | 'completed' | 'canceled'",
+          "description": "状态（非法值回退为 pending）",
+          "default": "'pending'"
+        },
+        {
+          "name": "isApprover",
+          "required": false,
+          "type": "boolean",
+          "description": "是否为审批人视角（待审批时显示驳回与同意按钮；否则显示撤销按钮）",
+          "default": "false"
+        },
+        {
+          "name": "withdrawText",
+          "required": false,
+          "type": "string",
+          "description": "自定义撤销按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "approveText",
+          "required": false,
+          "type": "string",
+          "description": "自定义同意按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "rejectText",
+          "required": false,
+          "type": "string",
+          "description": "自定义驳回按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "detailText",
+          "required": false,
+          "type": "string",
+          "description": "自定义查看详情按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "copyText",
+          "required": false,
+          "type": "string",
+          "description": "自定义复制按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isCopyable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示复制出差单号按钮",
+          "default": "true"
+        },
+        {
+          "name": "isShowActions",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示操作按钮（待审批时申请人为撤销、审批人为驳回与同意，其他状态为查看详情）",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击、复制与操作按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签（为空时由“出差”、出差标题、出差单号与状态文案以空格拼接）",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-trip-card title=\"上海客户拜访\" trip-no=\"CC202612250001\" applicant=\"张三\" departure=\"北京\" destination=\"上海\" start-date=\"2026-12-28\" end-date=\"2026-12-30\" duration=\"3 天\" transport=\"高铁\" budget=\"¥3,500.00\" reason=\"拜访重点客户\" status=\"pending\" @onWithdraw=\"onWithdraw\" />"
+        },
+        {
+          "title": "审批人视角",
+          "code": "<see-trip-card title=\"深圳技术交流\" trip-no=\"CC202612250002\" applicant=\"李四\" departure=\"广州\" destination=\"深圳\" start-date=\"2026-12-26\" end-date=\"2026-12-26\" duration=\"1 天\" status=\"pending\" is-approver @onApprove=\"onApprove\" @onReject=\"onReject\" />"
+        }
+      ],
+      "related": ["SeeLeaveCard", "SeeExpenseCard", "SeeApprovalCard"]
     },
     {
       "name": "SeeUpload",
