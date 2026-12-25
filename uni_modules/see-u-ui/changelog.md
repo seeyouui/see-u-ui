@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(cascader): add button, tab and option semantics with aria-selected and aria-disabled, support Enter, Space, Arrow, Home, End and Escape on H5 with listener cleanup, render an empty panel when options is not an array, hide null option entries, treat a scalar modelValue as a single level path, and treat a non-array lazyLoad result as an empty list
 - fix(tree-select): give the right panel listbox semantics and options a roving tabindex, support Arrow, Home, End, Enter and Space on H5, tolerate non-array items or children and null entries, fall back to the first navigation for a NaN mainActiveIndex, match numeric and numeric-string ids, and show only the first value when single mode receives an array
 - fix(check-button): make enabled buttons focusable and activatable with Enter or Space on H5, remove disabled buttons from the tab order, render an empty group when options is not an array, hide null option entries, keep a scalar modelValue as one selected value in multiple mode, and show only the first value when single mode receives an array
 - fix(subsection): add tablist / tab semantics, aria-selected, aria-disabled and a roving tabindex, support Arrow, Home, End, Enter and Space keyboard navigation on H5, render an empty list when options is not an array, hide null option entries, and size the pill slider by the visible options

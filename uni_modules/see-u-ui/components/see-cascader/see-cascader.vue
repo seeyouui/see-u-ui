@@ -1,11 +1,29 @@
 <template>
-  <view class="see-cascader" :class="cascaderClasses">
+  <view ref="rootRef" class="see-cascader" :class="cascaderClasses">
     <!-- 触发区域 -->
-    <view class="see-cascader__trigger" :class="triggerClasses" @click="open">
+    <view
+      class="see-cascader__trigger"
+      :class="triggerClasses"
+      role="button"
+      aria-haspopup="dialog"
+      :aria-expanded="visible ? 'true' : 'false'"
+      :aria-disabled="!isInteractive ? 'true' : 'false'"
+      :tabindex="isInteractive ? 0 : -1"
+      @click="open"
+      @keydown="handleTriggerKeydown"
+    >
       <text class="see-cascader__trigger-text" :class="{ 'is-placeholder': !displayText }">
         {{ displayText || resolvedPlaceholder }}
       </text>
-      <view v-if="isShowClear" class="see-cascader__clear" @click.stop="handleClear">
+      <view
+        v-if="isShowClear"
+        class="see-cascader__clear"
+        role="button"
+        aria-label="clear"
+        tabindex="0"
+        @click.stop="handleClear"
+        @keydown.stop="handleClearKeydown"
+      >
         <text class="see-cascader__clear-icon see-cascader-icon-close"></text>
       </view>
       <text v-else class="see-cascader__arrow see-cascader-icon-arrow"></text>
@@ -16,23 +34,40 @@
       <view class="see-cascader__panel" @click.stop>
         <!-- Toolbar -->
         <view v-if="props.isShowToolbar" class="see-cascader__toolbar">
-          <text class="see-cascader__toolbar-btn is-cancel" @click="onCancel">
+          <text
+            class="see-cascader__toolbar-btn is-cancel"
+            role="button"
+            tabindex="0"
+            @click="onCancel"
+            @keydown="handleToolbarKeydown($event, 'cancel')"
+          >
             {{ resolvedCancelText }}
           </text>
           <text class="see-cascader__toolbar-title">{{ props.toolbarTitle }}</text>
-          <text class="see-cascader__toolbar-btn is-confirm" @click="onConfirm">
+          <text
+            class="see-cascader__toolbar-btn is-confirm"
+            role="button"
+            tabindex="0"
+            @click="onConfirm"
+            @keydown="handleToolbarKeydown($event, 'confirm')"
+          >
             {{ resolvedConfirmText }}
           </text>
         </view>
 
         <!-- Tab 导航 -->
-        <view v-if="props.isShowTab && panels.length > 0" class="see-cascader__tabs">
+        <view v-if="props.isShowTab && panels.length > 0" class="see-cascader__tabs" role="tablist">
           <view
             v-for="(tab, index) in tabs"
             :key="index"
             class="see-cascader__tab"
             :class="{ 'is-active': index === activeLevel }"
+            role="tab"
+            :aria-selected="index === activeLevel ? 'true' : 'false'"
+            :tabindex="index === activeLevel ? 0 : -1"
+            :data-index="index"
             @click="handleTabClick(index)"
+            @keydown="handleTabKeydown($event, index)"
           >
             <text class="see-cascader__tab-text">{{ tab.text }}</text>
             <view v-if="index === activeLevel" class="see-cascader__tab-line"></view>
@@ -52,16 +87,22 @@
           </view>
 
           <!-- 选项列表 -->
-          <view v-else class="see-cascader__list">
+          <view v-else class="see-cascader__list" role="listbox">
             <view
-              v-for="node in currentPanel.nodes"
-              :key="node.value"
+              v-for="(node, index) in currentPanel.nodes"
+              :key="index"
               class="see-cascader__option"
               :class="{
                 'is-selected': node.isSelected,
                 'is-disabled': node.isDisabled
               }"
+              role="option"
+              :aria-selected="node.isSelected ? 'true' : 'false'"
+              :aria-disabled="node.isDisabled ? 'true' : 'false'"
+              :tabindex="tabIndex(index)"
+              :data-index="index"
               @click="handleOptionClick(node)"
+              @keydown="handleOptionKeydown($event, index)"
             >
               <text class="see-cascader__option-text">{{ node.text }}</text>
               <text v-if="node.isSelected" class="see-cascader__option-check see-cascader-icon-check"></text>
@@ -102,7 +143,7 @@
  * @property {String}   separator             触发区选中文本分隔符（默认 ' / '）
  * @property {Boolean}  isCloseOnSelectLeaf   选中叶子后是否自动确认关闭（默认 true）
  */
-import { ref, computed, watch, inject, nextTick } from 'vue'
+import { ref, computed, watch, inject, nextTick, onBeforeUnmount } from 'vue'
 import { formKey } from '../../utils/shared/form-keys'
 import { useI18n } from '../../locale'
 import type { CascaderOption, CascaderNode, CascaderPanel, CascaderTab, CascaderSize } from './type'
@@ -208,6 +249,10 @@ const visible = ref(false)
 const activeLevel = ref(0)
 /** 各层级面板数据 */
 const panels = ref<CascaderPanel[]>([])
+/** 组件是否已卸载 */
+let isUnmounted = false
+/** 根节点引用，用于键盘导航时定位选项 / tab */
+const rootRef = ref<unknown>(null)
 
 /** ---------- computed ---------- */
 /** 值键名 */
@@ -247,6 +292,20 @@ const resolvedConfirmText = computed(() => props.confirmText || t('cascader.conf
 /** 是否可交互 */
 const isInteractive = computed(() => {
   return !mergedDisabled.value && !mergedReadonly.value
+})
+
+/** 规范化后的选项数据：非数组按空列表处理，null / 非对象的选项会被过滤 */
+function normalizeOptions(list: unknown): CascaderOption[] {
+  if (!Array.isArray(list)) return []
+  return list.filter((item) => item && typeof item === 'object') as CascaderOption[]
+}
+
+/** 规范化后的选中值路径：非数组的标量值视为单级路径 */
+const valuePath = computed<(string | number)[]>(() => {
+  const v = props.modelValue as unknown
+  if (Array.isArray(v)) return v as (string | number)[]
+  if (typeof v === 'string' || typeof v === 'number') return v === '' ? [] : [v]
+  return []
 })
 
 /** 根节点选项列表 */
@@ -301,7 +360,7 @@ const triggerClasses = computed(() => {
 /** 是否显示清除按钮 */
 const isShowClear = computed(() => {
   if (!props.isClearable || mergedDisabled.value || mergedReadonly.value) return false
-  return Array.isArray(props.modelValue) && props.modelValue.length > 0
+  return valuePath.value.length > 0
 })
 
 /** ---------- methods ---------- */
@@ -311,11 +370,12 @@ const isShowClear = computed(() => {
  */
 function getOptionChildren(option: CascaderOption): CascaderOption[] | undefined {
   const raw = option[cKey.value]
-  return Array.isArray(raw) ? (raw as CascaderOption[]) : undefined
+  // 子选项非数组时按无子选项处理；null / 非对象的子选项会被过滤
+  return Array.isArray(raw) ? normalizeOptions(raw) : undefined
 }
 
-function mapOptionsToNodes(options: CascaderOption[], level: number): CascaderNode[] {
-  return options.map((option) => {
+function mapOptionsToNodes(options: CascaderOption[] | unknown, level: number): CascaderNode[] {
+  return normalizeOptions(options).map((option) => {
     const value = option[vKey.value] ?? ''
     const text = option[lKey.value] ?? ''
     const children = getOptionChildren(option)
@@ -337,8 +397,9 @@ function mapOptionsToNodes(options: CascaderOption[], level: number): CascaderNo
  * 根据 modelValue 初始化面板
  */
 function initPanelsFromValue(): void {
-  const valuePath = props.modelValue
-  if (!valuePath || valuePath.length === 0 || !props.options || props.options.length === 0) {
+  const path = valuePath.value
+  const options = normalizeOptions(props.options)
+  if (path.length === 0 || options.length === 0) {
     panels.value = [
       {
         level: 0,
@@ -353,10 +414,10 @@ function initPanelsFromValue(): void {
   }
 
   const newPanels: CascaderPanel[] = []
-  let currentOptions = props.options
+  let currentOptions: CascaderOption[] = options
 
-  for (let i = 0; i < valuePath.length; i++) {
-    const targetValue = valuePath[i]
+  for (let i = 0; i < path.length; i++) {
+    const targetValue = path[i]
     const nodes = mapOptionsToNodes(currentOptions, i)
 
     // 查找匹配的节点
@@ -416,9 +477,10 @@ function initPanelsFromValue(): void {
  * 打开面板
  */
 function open(): void {
-  if (!isInteractive.value) return
+  if (isUnmounted || !isInteractive.value) return
   initPanelsFromValue()
   visible.value = true
+  bindEscapeListener()
 }
 
 /**
@@ -426,13 +488,41 @@ function open(): void {
  */
 function close(): void {
   visible.value = false
+  unbindEscapeListener()
 }
+
+/** ---------- Escape 关闭（H5） ---------- */
+let escapeBound = false
+function handleDocumentKeydown(e: KeyboardEvent): void {
+  if (e.key === 'Escape' && visible.value) {
+    onCancel()
+  }
+}
+function bindEscapeListener(): void {
+  // #ifdef H5
+  if (escapeBound || typeof document === 'undefined') return
+  document.addEventListener('keydown', handleDocumentKeydown)
+  escapeBound = true
+  // #endif
+}
+function unbindEscapeListener(): void {
+  // #ifdef H5
+  if (!escapeBound || typeof document === 'undefined') return
+  document.removeEventListener('keydown', handleDocumentKeydown)
+  escapeBound = false
+  // #endif
+}
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  unbindEscapeListener()
+})
 
 /**
  * 处理选项点击
  */
 function handleOptionClick(node: CascaderNode): void {
-  if (node.isDisabled) return
+  if (isUnmounted || !node || node.isDisabled) return
 
   const currentPanelData = panels.value[node.level]
   if (!currentPanelData) return
@@ -453,6 +543,8 @@ function handleOptionClick(node: CascaderNode): void {
     // 叶子节点：默认自动确认；可通过 isCloseOnSelectLeaf=false 仅选中、需点确认
     if (props.isCloseOnSelectLeaf) {
       nextTick(() => {
+        // 组件已卸载时不再触发确认
+        if (isUnmounted) return
         onConfirm()
       })
     }
@@ -494,14 +586,20 @@ async function loadChildren(node: CascaderNode): Promise<void> {
   activeLevel.value = nextLevel
 
   try {
-    const children = await props.lazyLoad(node.option)
+    const loaded = await props.lazyLoad(node.option)
+    // 加载期间组件已卸载，或面板已被取消 / 重新选择替换时，丢弃结果
+    if (isUnmounted) return
     const targetPanel = panels.value[nextLevel]
+    if (!targetPanel || !targetPanel.isLoading) return
+    // 懒加载结果非数组时按空列表处理
+    const children = Array.isArray(loaded) ? loaded : []
     if (targetPanel) {
       targetPanel.nodes = mapOptionsToNodes(children || [], nextLevel)
       targetPanel.isLoading = false
     }
   } catch (err) {
     // 加载失败，移除面板
+    if (isUnmounted) return
     panels.value.splice(nextLevel)
     activeLevel.value = node.level
     console.warn('[SeeCascader] lazyLoad failed:', err instanceof Error ? err.message : 'Unknown error')
@@ -512,6 +610,7 @@ async function loadChildren(node: CascaderNode): Promise<void> {
  * 处理 Tab 点击
  */
 function handleTabClick(index: number): void {
+  if (isUnmounted) return
   activeLevel.value = index
   emit('onTabChange', index)
 }
@@ -531,6 +630,7 @@ function handleClear(): void {
  * 确认选择
  */
 function onConfirm(): void {
+  if (isUnmounted) return
   const selectedPath = panels.value.map((p) => p.selectedValue!).filter((v) => v != null)
   emit('update:modelValue', selectedPath)
   emit('onChange', selectedPath)
@@ -544,6 +644,7 @@ function onConfirm(): void {
  * 丢弃打开期间的临时导航状态。
  */
 function onCancel(): void {
+  if (isUnmounted) return
   initPanelsFromValue()
   emit('onCancel')
   close()
@@ -573,6 +674,152 @@ watch(
   },
   { immediate: true, deep: false }
 )
+
+/** ---------- 键盘操作（H5） ---------- */
+const isActivationKey = (e: KeyboardEvent) => e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'
+
+function handleTriggerKeydown(e: KeyboardEvent): void {
+  // #ifdef H5
+  if (!isActivationKey(e)) return
+  e.preventDefault?.()
+  if (e.repeat) return
+  if (visible.value) return
+  open()
+  // #endif
+}
+
+function handleClearKeydown(e: KeyboardEvent): void {
+  // #ifdef H5
+  if (!isActivationKey(e)) return
+  e.preventDefault?.()
+  if (e.repeat) return
+  handleClear()
+  // #endif
+}
+
+function handleToolbarKeydown(e: KeyboardEvent, type: 'cancel' | 'confirm'): void {
+  // #ifdef H5
+  if (!isActivationKey(e)) return
+  e.preventDefault?.()
+  if (e.repeat) return
+  if (type === 'cancel') onCancel()
+  else onConfirm()
+  // #endif
+}
+
+const isOptionDisabled = (index: number) => {
+  const node = currentPanel.value?.nodes[index]
+  return !node || !!node.isDisabled
+}
+
+/** roving tabindex：当前层级选中且可用的选项，否则第一个可用选项 */
+const focusableIndex = computed(() => {
+  const list = currentPanel.value?.nodes || []
+  const selected = list.findIndex((n, i) => !isOptionDisabled(i) && n.isSelected)
+  if (selected !== -1) return selected
+  return list.findIndex((_, i) => !isOptionDisabled(i))
+})
+
+const tabIndex = (index: number) => {
+  if (isOptionDisabled(index)) return -1
+  return index === focusableIndex.value ? 0 : -1
+}
+
+function getRootEl(): HTMLElement | null {
+  const raw = rootRef.value as { $el?: HTMLElement } | HTMLElement | null
+  if (!raw) return null
+  return ('$el' in raw ? raw.$el : (raw as HTMLElement)) || null
+}
+
+function focusBySelector(selector: string, index: number): void {
+  nextTick(() => {
+    if (isUnmounted) return
+    const root = getRootEl()
+    const items = root && root.querySelectorAll ? root.querySelectorAll(selector) : null
+    const el = items ? (Array.from(items).find((n) => n.getAttribute('data-index') === String(index)) as HTMLElement | undefined) : undefined
+    if (el && typeof el.focus === 'function') el.focus()
+  })
+}
+
+function handleOptionKeydown(e: KeyboardEvent, index: number): void {
+  // #ifdef H5
+  if (isUnmounted || isOptionDisabled(index)) return
+  const list = currentPanel.value?.nodes || []
+  if (isActivationKey(e)) {
+    e.preventDefault?.()
+    if (e.repeat) return
+    handleOptionClick(list[index])
+    return
+  }
+  if (e.key === 'ArrowLeft') {
+    // 返回上一级
+    if (activeLevel.value > 0) {
+      e.preventDefault?.()
+      handleTabClick(activeLevel.value - 1)
+    }
+    return
+  }
+  const enabled = list.map((_, i) => i).filter((i) => !isOptionDisabled(i))
+  if (enabled.length === 0) return
+  const current = enabled.indexOf(index)
+  let target: number | undefined
+  switch (e.key) {
+    case 'ArrowDown':
+      target = enabled[(Math.max(current, 0) + 1) % enabled.length]
+      break
+    case 'ArrowUp':
+      target = enabled[(Math.max(current, 0) - 1 + enabled.length) % enabled.length]
+      break
+    case 'Home':
+      target = enabled[0]
+      break
+    case 'End':
+      target = enabled[enabled.length - 1]
+      break
+    default:
+      return
+  }
+  e.preventDefault?.()
+  if (target === undefined || target === index) return
+  // 方向键只移动焦点，不改变选中项
+  focusBySelector('.see-cascader__option', target)
+  // #endif
+}
+
+function handleTabKeydown(e: KeyboardEvent, index: number): void {
+  // #ifdef H5
+  if (isUnmounted) return
+  if (isActivationKey(e)) {
+    e.preventDefault?.()
+    if (e.repeat) return
+    handleTabClick(index)
+    return
+  }
+  const len = panels.value.length
+  if (len === 0) return
+  let target: number | undefined
+  switch (e.key) {
+    case 'ArrowRight':
+      target = (index + 1) % len
+      break
+    case 'ArrowLeft':
+      target = (index - 1 + len) % len
+      break
+    case 'Home':
+      target = 0
+      break
+    case 'End':
+      target = len - 1
+      break
+    default:
+      return
+  }
+  e.preventDefault?.()
+  if (target === index) return
+  handleTabClick(target)
+  focusBySelector('.see-cascader__tab', target)
+  // #endif
+}
 
 defineExpose({
   /** 打开面板 */
