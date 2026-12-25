@@ -1,5 +1,5 @@
 <template>
-  <view class="see-coupon" :class="couponClasses" @tap="onCardClick">
+  <view class="see-coupon" :class="couponClasses" :aria-disabled="isInactive ? 'true' : 'false'" @tap="onCardClick" @click="onCardClick">
     <!-- 左侧：金额区 -->
     <view class="see-coupon__left">
       <view class="see-coupon__amount-wrap">
@@ -8,8 +8,8 @@
             <text class="see-coupon__discount">{{ props.discountText }}</text>
           </template>
           <template v-else>
-            <text class="see-coupon__unit">{{ props.unit }}</text>
-            <text class="see-coupon__amount">{{ props.amount }}</text>
+            <text class="see-coupon__unit">{{ displayUnit }}</text>
+            <text class="see-coupon__amount">{{ displayAmount }}</text>
           </template>
         </slot>
       </view>
@@ -27,22 +27,31 @@
     <view class="see-coupon__right">
       <view class="see-coupon__info">
         <slot name="title">
-          <text v-if="props.title" class="see-coupon__title">{{ props.title }}</text>
+          <text v-if="displayTitle" class="see-coupon__title">{{ displayTitle }}</text>
         </slot>
         <slot name="description">
-          <text v-if="props.description" class="see-coupon__desc">{{ props.description }}</text>
+          <text v-if="displayDescription" class="see-coupon__desc">{{ displayDescription }}</text>
         </slot>
-        <text v-if="props.validDate" class="see-coupon__valid">{{ props.validDate }}</text>
+        <text v-if="displayValidDate" class="see-coupon__valid">{{ displayValidDate }}</text>
       </view>
       <slot name="button">
-        <view class="see-coupon__button" :class="{ 'see-coupon__button--disabled': isButtonDisabled }" @tap.stop="onButtonTap">
+        <view
+          class="see-coupon__button"
+          :class="{ 'see-coupon__button--disabled': isButtonDisabled }"
+          role="button"
+          :aria-disabled="isButtonDisabled ? 'true' : 'false'"
+          :tabindex="isButtonDisabled ? -1 : 0"
+          @tap.stop="onButtonTap"
+          @click.stop="onButtonTap"
+          @keydown="onButtonKeydown"
+        >
           {{ resolvedButtonText }}
         </view>
       </slot>
     </view>
 
     <!-- 右上角标签 -->
-    <view v-if="props.tag" class="see-coupon__tag">{{ props.tag }}</view>
+    <view v-if="displayTag" class="see-coupon__tag">{{ displayTag }}</view>
 
     <!-- 印章 -->
     <slot name="stamp">
@@ -101,38 +110,88 @@ const emit = defineEmits<{
   (e: 'onButtonClick', payload: { amount?: string | number; status?: CouponStatus }): void
 }>()
 
+const STATUSES: CouponStatus[] = ['available', 'received', 'used', 'expired']
+const TYPES = ['primary', 'warning', 'success', 'error']
+
+/** 规范化后的状态（未知状态回退为 available） */
+const normalizedStatus = computed<CouponStatus>(() =>
+  STATUSES.includes(props.status as CouponStatus) ? (props.status as CouponStatus) : 'available'
+)
+
+/** 规范化后的主题色（未知主题回退为 primary） */
+const normalizedType = computed(() => (TYPES.includes(props.type as string) ? (props.type as string) : 'primary'))
+
+/** 文本类字段展示值：null / undefined / NaN / Infinity 视为空串，其他非字符串转为字符串 */
+const toText = (v: unknown): string => {
+  if (v == null) return ''
+  if (typeof v === 'number' && !Number.isFinite(v)) return ''
+  return typeof v === 'string' ? v : String(v)
+}
+
+const displayUnit = computed(() => toText(props.unit))
+const displayAmount = computed(() => toText(props.amount))
+const displayTitle = computed(() => toText(props.title))
+const displayDescription = computed(() => toText(props.description))
+const displayValidDate = computed(() => toText(props.validDate))
+const displayTag = computed(() => toText(props.tag))
+
+/** 整张卡片是否不可用（禁用、已使用或已过期） */
+const isInactive = computed(() => props.isDisabled || normalizedStatus.value === 'expired' || normalizedStatus.value === 'used')
+
 /** 印章文字 */
 const stampText = computed(() => {
-  if (props.status === 'used') return t('coupon.used')
-  if (props.status === 'expired') return t('coupon.expired')
+  if (normalizedStatus.value === 'used') return t('coupon.used')
+  if (normalizedStatus.value === 'expired') return t('coupon.expired')
   return ''
 })
 
 /** 按钮是否禁用 */
-const isButtonDisabled = computed(() => props.isDisabled || props.status !== 'available')
+const isButtonDisabled = computed(() => props.isDisabled || normalizedStatus.value !== 'available')
 
 /** 按钮显示文字 */
 const resolvedButtonText = computed(() => {
-  if (props.status === 'received') return t('coupon.received')
-  if (props.status === 'used') return t('coupon.used')
-  if (props.status === 'expired') return t('coupon.expired')
-  return props.buttonText || t('coupon.receive')
+  if (normalizedStatus.value === 'received') return t('coupon.received')
+  if (normalizedStatus.value === 'used') return t('coupon.used')
+  if (normalizedStatus.value === 'expired') return t('coupon.expired')
+  return toText(props.buttonText) || t('coupon.receive')
 })
 
 /** 容器 class */
 const couponClasses = computed(() => ({
-  [`see-coupon--${props.type}`]: !!props.type,
-  'see-coupon--disabled': props.isDisabled || props.status === 'expired' || props.status === 'used'
+  [`see-coupon--${normalizedType.value}`]: true,
+  'see-coupon--disabled': isInactive.value
 }))
 
+/** 同一次点击在 H5 上可能同时触发 tap 与 click，短时间内只处理一次 */
+let lastCardClickAt = 0
+let lastButtonTapAt = 0
+const DEDUPE_MS = 50
+
 const onCardClick = () => {
-  if (props.isDisabled) return
-  emit('onClick', { amount: props.amount, status: props.status })
+  if (isInactive.value) return
+  const now = Date.now()
+  if (now - lastCardClickAt < DEDUPE_MS) return
+  lastCardClickAt = now
+  emit('onClick', { amount: props.amount, status: normalizedStatus.value })
 }
 
 const onButtonTap = () => {
   if (isButtonDisabled.value) return
-  emit('onButtonClick', { amount: props.amount, status: props.status })
+  const now = Date.now()
+  if (now - lastButtonTapAt < DEDUPE_MS) return
+  lastButtonTapAt = now
+  emit('onButtonClick', { amount: props.amount, status: normalizedStatus.value })
+}
+
+/** 按钮键盘激活（H5）：Enter / Space */
+const onButtonKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return
+  e.preventDefault?.()
+  e.stopPropagation?.()
+  if (e.repeat) return
+  onButtonTap()
+  // #endif
 }
 </script>
 
