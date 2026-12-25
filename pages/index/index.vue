@@ -125,6 +125,7 @@ const list = [
       { en: 'CourseCard', zh: '课程卡片', url: '/pages/seeCourseCard/index' },
       { en: 'ChargingCard', zh: '充电卡片', url: '/pages/seeChargingCard/index' },
       { en: 'ClinicCard', zh: '就诊卡片', url: '/pages/seeClinicCard/index' },
+      { en: 'PrescriptionCard', zh: '处方卡片', url: '/pages/seePrescriptionCard/index' },
       { en: 'Installment', zh: '分期付款', url: '/pages/seeInstallment/index' },
       { en: 'InviteCard', zh: '邀请卡片', url: '/pages/seeInviteCard/index' },
       { en: 'BookingCard', zh: '预约卡片', url: '/pages/seeBookingCard/index' },

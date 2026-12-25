@@ -526,6 +526,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seePrescriptionCard/index",
+      "style": {
+        "navigationBarTitleText": "PrescriptionCard 处方卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",
