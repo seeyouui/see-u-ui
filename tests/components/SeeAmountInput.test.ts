@@ -73,3 +73,91 @@ describe('SeeAmountInput', () => {
     await nextTick()
   })
 })
+
+// ===== Batch 26 regression: keyboard, form propagation, invalid decimals/max/min, value sanitization =====
+describe('SeeAmountInput regression (batch 26)', () => {
+  const mountAmount = (props: Record<string, unknown>) =>
+    mount(SeeAmountInput, { props: props as never, global: { stubs: { SeeNumberKeyboard: KeyboardStub } } })
+
+  it('makes the field focusable unless disabled and the clear button a focusable button', () => {
+    const w = mountAmount({ modelValue: '1', isClearable: true })
+    expect(w.find('.see-amount-input__field').attributes('tabindex')).toBe('0')
+    expect(w.find('.see-amount-input__clear').attributes('tabindex')).toBe('0')
+    const d = mountAmount({ modelValue: '1', isDisabled: true })
+    expect(d.find('.see-amount-input__field').attributes('tabindex')).toBe('-1')
+  })
+
+  it('opens the keyboard with Enter or Space on the field and ignores repeats', async () => {
+    const w = mountAmount({ modelValue: '' })
+    await w.find('.see-amount-input__field').trigger('keydown', { key: 'Enter', repeat: true })
+    expect(w.find('.stub-keyboard').exists()).toBe(false)
+    await w.find('.see-amount-input__field').trigger('keydown', { key: ' ' })
+    expect(w.find('.stub-keyboard').exists()).toBe(true)
+    expect(w.emitted('onFocus')).toHaveLength(1)
+    await w.find('.see-amount-input__field').trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('onFocus')).toHaveLength(1)
+  })
+
+  it('clears with Enter on the clear button without opening the keyboard, emitting once for tap and click', async () => {
+    const w = mountAmount({ modelValue: '12', isClearable: true })
+    await w.find('.see-amount-input__clear').trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('onClear')).toHaveLength(1)
+    expect(w.find('.stub-keyboard').exists()).toBe(false)
+
+    const c = mountAmount({ modelValue: '12', isClearable: true })
+    await c.find('.see-amount-input__clear').trigger('tap')
+    await c.find('.see-amount-input__clear').trigger('click')
+    expect(c.emitted('onClear')).toHaveLength(1)
+  })
+
+  it('falls back to 2 decimals for invalid decimals and floors fractional decimals', async () => {
+    for (const decimals of [NaN, Infinity, -1]) {
+      const w = mountAmount({ modelValue: '1.23', decimals })
+      await w.find('.see-amount-input__field').trigger('tap')
+      await w.find('.k-1').trigger('click')
+      expect(w.emitted('update:modelValue'), String(decimals)).toBeUndefined()
+    }
+    const f = mountAmount({ modelValue: '1.2', decimals: 1.9 })
+    await f.find('.see-amount-input__field').trigger('tap')
+    await f.find('.k-1').trigger('click')
+    expect(f.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('ignores invalid max or min and still clamps valid bounds', async () => {
+    for (const max of [NaN, 'abc', -5]) {
+      const w = mountAmount({ modelValue: '9', max })
+      await w.find('.see-amount-input__field').trigger('tap')
+      await w.find('.k-1').trigger('click')
+      expect(w.emitted('update:modelValue')?.[0]?.[0], String(max)).toBe('91')
+    }
+    const m = mountAmount({ modelValue: '12', max: 10 })
+    await m.find('.see-amount-input__field').trigger('tap')
+    await m.find('.k-1').trigger('click')
+    expect(m.emitted('update:modelValue')?.[0]?.[0]).toBe('10')
+  })
+
+  it('sanitizes non-numeric, multi-dot and leading-zero model values for display and input', async () => {
+    const cases: [unknown, string][] = [
+      ['1.2.3', '1.23'],
+      ['abc', ''],
+      ['007', '7'],
+      ['00.5', '0.5'],
+      [12, '12'],
+      [null, '']
+    ]
+    for (const [value, shown] of cases) {
+      const w = mountAmount({ modelValue: value, isClearable: true })
+      const text = w.find('.see-amount-input__value').text()
+      if (shown) expect(text, String(value)).toBe(shown)
+      else expect(w.find('.see-amount-input__value').classes(), String(value)).toContain('see-amount-input__value--placeholder')
+    }
+    const w = mountAmount({ modelValue: '1..2' })
+    await w.find('.see-amount-input__field').trigger('tap')
+    await w.find('.k-1').trigger('click')
+    expect(w.emitted('update:modelValue')?.[0]?.[0]).toBe('1.21')
+    const z = mountAmount({ modelValue: '007' })
+    await z.find('.see-amount-input__field').trigger('tap')
+    await z.find('.k-1').trigger('click')
+    expect(z.emitted('update:modelValue')?.[0]?.[0]).toBe('71')
+  })
+})
