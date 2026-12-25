@@ -222,4 +222,123 @@ describe('SeeTour', () => {
     expect(wrapper.find('.see-tour__actions').attributes('aria-label')).toBe('步骤操作')
     expect(wrapper.find('.see-tour__btn--ghost').attributes('role')).toBe('button')
   })
+
+  it('clears fallback scroll timer when pageScrollTo completes and on unmount', async () => {
+    vi.useFakeTimers()
+    const uniApi = makeUni({ left: 20, top: 800, width: 100, height: 40 })
+    vi.stubGlobal('uni', uniApi)
+    const wrapper = mount(SeeTour, {
+      props: { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 200 }
+    })
+    await flush()
+    expect(uniApi.pageScrollTo).toHaveBeenCalledTimes(1)
+    // pageScrollTo 立即触发了 success/complete，不应残留兜底定时器
+    expect(vi.getTimerCount()).toBe(0)
+    wrapper.unmount()
+
+    // 若 pageScrollTo 不触发回调，卸载应清理兜底定时器
+    const silentScroll = vi.fn()
+    vi.stubGlobal('uni', {
+      ...makeUni({ left: 20, top: 800, width: 100, height: 40 }),
+      pageScrollTo: silentScroll
+    })
+    const wrapper2 = mount(SeeTour, {
+      props: { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 200 }
+    })
+    await flush()
+    expect(silentScroll).toHaveBeenCalledTimes(1)
+    expect(vi.getTimerCount()).toBe(1)
+    wrapper2.unmount()
+    expect(vi.getTimerCount()).toBe(0)
+    vi.useRealTimers()
+  })
+
+  it('ignores stale step refresh result after switching to the next step', async () => {
+    let pendingScrollComplete: (() => void) | null = null
+    let lastSelector = ''
+    const uniApi = {
+      getSystemInfoSync: () => ({ windowWidth: 375, windowHeight: 667 }),
+      pageScrollTo: vi.fn((opts: { complete?: () => void }) => {
+        pendingScrollComplete = () => opts.complete?.()
+      }),
+      createSelectorQuery: () => {
+        const api = {
+          in: () => api,
+          select: (sel: string) => {
+            lastSelector = sel
+            return api
+          },
+          selectViewport: () => api,
+          boundingClientRect: () => api,
+          scrollOffset: (cb: (res: { scrollTop: number }) => void) => {
+            cb({ scrollTop: 0 })
+            return api
+          },
+          exec: (cb?: (res: unknown) => void) => {
+            if (!cb) return
+            if (lastSelector === '#a') {
+              cb([{ left: 10, top: 900, width: 100, height: 40 }])
+            } else {
+              cb([{ left: 120, top: 150, width: 80, height: 30 }])
+            }
+          }
+        }
+        return api
+      }
+    }
+    vi.stubGlobal('uni', uniApi)
+
+    const wrapper = mount(SeeTour, {
+      props: { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 200 }
+    })
+    await flush()
+    expect(pendingScrollComplete).toBeTypeOf('function')
+    const finishStep0Scroll = pendingScrollComplete!
+
+    // 在步骤 0 滚动完成前切换到步骤 1
+    await wrapper.find('.see-tour__btn--primary').trigger('tap')
+    await flush()
+    expect(wrapper.find('.see-tour__highlight').attributes('style')).toContain('left: 112px')
+
+    // 步骤 0 迟到的滚动完成回调不应覆盖步骤 1 的高亮位置
+    finishStep0Scroll()
+    await flush()
+    expect(wrapper.find('.see-tour__highlight').attributes('style')).toContain('left: 112px')
+    wrapper.unmount()
+  })
+
+  it('scrolls upward when target is above the viewport', async () => {
+    const pageScrollTo = vi.fn((opts: { scrollTop: number; complete?: () => void }) => {
+      opts.complete?.()
+    })
+    vi.stubGlobal('uni', {
+      getSystemInfoSync: () => ({ windowWidth: 375, windowHeight: 667 }),
+      pageScrollTo,
+      createSelectorQuery: () => {
+        const api = {
+          in: () => api,
+          select: () => api,
+          selectViewport: () => api,
+          boundingClientRect: () => api,
+          scrollOffset: (cb: (res: { scrollTop: number }) => void) => {
+            cb({ scrollTop: 1000 })
+            return api
+          },
+          exec: (cb?: (res: unknown) => void) => {
+            cb?.([{ left: 20, top: -300, width: 100, height: 40 }])
+          }
+        }
+        return api
+      }
+    })
+    const wrapper = mount(SeeTour, {
+      props: { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 50 }
+    })
+    await flush()
+    expect(pageScrollTo).toHaveBeenCalledTimes(1)
+    const calledTop = pageScrollTo.mock.calls[0][0].scrollTop
+    expect(calledTop).toBeLessThan(1000)
+    expect(calledTop).toBeCloseTo(386.5, 1)
+    wrapper.unmount()
+  })
 })

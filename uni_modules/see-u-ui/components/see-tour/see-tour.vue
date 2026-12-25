@@ -66,7 +66,7 @@
  * @slot content 自定义说明
  * @slot highlight 自定义高亮
  */
-import { computed, getCurrentInstance, nextTick, ref, watch } from 'vue'
+import { computed, getCurrentInstance, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import type { SeeTourEmits, SeeTourProps, TourMissingStrategy, TourPlacement, TourStep } from './type'
 
 defineOptions({ name: 'SeeTour' })
@@ -103,6 +103,23 @@ const targetRect = ref<{ left: number; top: number; width: number; height: numbe
 const winSize = ref({ width: 375, height: 667 })
 /** 防止 missingStrategy=skip 时连环跳步死循环 */
 const skipGuard = ref(0)
+/** 卸载标记与刷新序号：防止切步、关闭或卸载后旧的异步测量/滚动回写状态 */
+let isUnmounted = false
+let refreshSeq = 0
+let scrollTimer: ReturnType<typeof setTimeout> | null = null
+let pendingScrollResolve: (() => void) | null = null
+
+const clearScrollTimer = () => {
+  if (scrollTimer) {
+    clearTimeout(scrollTimer)
+    scrollTimer = null
+  }
+  if (pendingScrollResolve) {
+    const done = pendingScrollResolve
+    pendingScrollResolve = null
+    done()
+  }
+}
 
 const steps = computed(() => props.steps || [])
 const activeStep = computed<TourStep | null>(() => steps.value[innerCurrent.value] || null)
@@ -196,7 +213,19 @@ const scrollTargetIntoView = async (selector: string, rect: Rect) => {
       const el = document.querySelector(selector) as HTMLElement | null
       if (el && typeof el.scrollIntoView === 'function') {
         el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' })
-        await new Promise((r) => setTimeout(r, Math.min(props.scrollDuration, 320)))
+        await new Promise<void>((resolve) => {
+          clearScrollTimer()
+          const done = () => {
+            if (scrollTimer) {
+              clearTimeout(scrollTimer)
+              scrollTimer = null
+            }
+            if (pendingScrollResolve === done) pendingScrollResolve = null
+            resolve()
+          }
+          pendingScrollResolve = done
+          scrollTimer = setTimeout(done, Math.min(props.scrollDuration, 320))
+        })
         return
       }
     }
@@ -206,19 +235,35 @@ const scrollTargetIntoView = async (selector: string, rect: Rect) => {
   // #endif
 
   const scrollTop = await queryScrollOffset()
-  const centerOffset = Math.max(0, rect.top + rect.height / 2 - winSize.value.height / 2)
+  // 允许负偏移以向上滚动到视口上方的目标元素
+  const centerOffset = rect.top + rect.height / 2 - winSize.value.height / 2
   const targetTop = Math.max(0, scrollTop + centerOffset)
   try {
     await new Promise<void>((resolve) => {
+      clearScrollTimer()
+      let settled = false
+      const done = () => {
+        if (settled) return
+        settled = true
+        if (scrollTimer) {
+          clearTimeout(scrollTimer)
+          scrollTimer = null
+        }
+        if (pendingScrollResolve === done) pendingScrollResolve = null
+        resolve()
+      }
+      pendingScrollResolve = done
       uni.pageScrollTo({
         scrollTop: targetTop,
         duration: props.scrollDuration,
-        success: () => resolve(),
-        fail: () => resolve(),
-        complete: () => resolve()
+        success: done,
+        fail: done,
+        complete: done
       })
-      // 兜底：部分端无回调
-      setTimeout(() => resolve(), props.scrollDuration + 40)
+      // 兜底：部分端无回调（若 pageScrollTo 已同步回调则不再创建定时器）
+      if (!settled) {
+        scrollTimer = setTimeout(done, props.scrollDuration + 40)
+      }
     })
   } catch {
     /* noop */
@@ -262,6 +307,9 @@ const handleMissing = (element?: string) => {
 }
 
 const refreshTarget = async () => {
+  const seq = ++refreshSeq
+  clearScrollTimer()
+  if (isUnmounted || !props.modelValue) return
   measureWindow()
   const step = activeStep.value
   if (!step?.element) {
@@ -269,7 +317,9 @@ const refreshTarget = async () => {
     return
   }
   await nextTick()
+  if (isUnmounted || seq !== refreshSeq || !props.modelValue) return
   let rect = await queryTarget(step.element)
+  if (isUnmounted || seq !== refreshSeq || !props.modelValue) return
   if (!rect) {
     handleMissing(step.element)
     return
@@ -277,8 +327,11 @@ const refreshTarget = async () => {
 
   if (shouldScroll() && !isRectInViewport(rect)) {
     await scrollTargetIntoView(step.element, rect)
+    if (isUnmounted || seq !== refreshSeq || !props.modelValue) return
     await nextTick()
+    if (isUnmounted || seq !== refreshSeq || !props.modelValue) return
     rect = (await queryTarget(step.element)) || rect
+    if (isUnmounted || seq !== refreshSeq || !props.modelValue) return
   }
 
   skipGuard.value = 0
@@ -408,6 +461,8 @@ watch(
       emit('update:current', innerCurrent.value)
       nextTick(() => refreshTarget())
     } else {
+      refreshSeq++
+      clearScrollTimer()
       targetRect.value = null
       skipGuard.value = 0
     }
@@ -432,6 +487,12 @@ const stepsLayoutIdentity = () =>
 
 watch(stepsLayoutIdentity, () => {
   if (props.modelValue) refreshTarget()
+})
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  refreshSeq++
+  clearScrollTimer()
 })
 
 defineExpose({ next, prev, finish, skip, refresh: refreshTarget })
