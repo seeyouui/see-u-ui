@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 183 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 184 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -6140,6 +6140,37 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-queue-card store-name="市民服务中心" queue-no="B036" status="called" tip-text="请前往 3 号窗口" />
+```
+
+### ReceiptCard 小票卡片 `<see-receipt-card>`
+
+小票卡片：展示商户名称、小票编号、交易时间、明细列表与合计金额，支持待开票/已开票/已作废状态与操作按钮，常用于消费小票、电子凭证与开票记录。
+文档: https://www.seeuui.cn/components/receipt-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| merchant | `string` | 否 | '' | 商户名称 |
+| receiptNo | `string` | 否 | '' | 小票编号 |
+| timeText | `string` | 否 | '' | 交易时间文案 |
+| amount | `number \| string` | 否 | 0 | 合计金额 |
+| decimals | `number` | 否 | 2 | 金额小数位数（0-4） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| items | `ReceiptCardItem[]` | 否 | [] | 明细列表 |
+| status | `'pending' \| 'issued' \| 'void'` | 否 | 'issued' | 状态 |
+| buttonText | `string` | 否 | '' | 自定义按钮文案（空则按状态使用内置文案） |
+| isShowButton | `boolean` | 否 | true | 是否显示操作按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-receipt-card merchant="See 咖啡" receipt-no="R20261225001" time-text="2026-12-25 12:30" :amount="36.5" :items="items" @onAction="onAction" />
+```
+```html
+<see-receipt-card merchant="See 咖啡" receipt-no="R20261225002" :amount="18" status="pending" @onAction="onAction" />
 ```
 
 ### RedPacket 红包 `<see-red-packet>`

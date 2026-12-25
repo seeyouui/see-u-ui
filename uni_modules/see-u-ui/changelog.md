@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(receipt-card): add SeeReceiptCard receipt card with merchant, receipt no, time, items, amount, status and action button
+
 - fix(lazyload): skip observer creation scheduled before unmount or superseded by a newer setup, ignore callbacks from replaced observers, and render content when the intersection observer cannot be created
 - feat(parking-card): add SeeParkingCard parking card with plate, lot, entry time, duration, fee, status and action button
 

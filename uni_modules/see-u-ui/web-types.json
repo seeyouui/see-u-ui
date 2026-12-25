@@ -14560,6 +14560,123 @@
           "slots": []
         },
         {
+          "name": "see-receipt-card",
+          "description": "小票卡片：展示商户名称、小票编号、交易时间、明细列表与合计金额，支持待开票/已开票/已作废状态与操作按钮，常用于消费小票、电子凭证与开票记录。",
+          "doc-url": "https://www.seeuui.cn/components/receipt-card/",
+          "attributes": [
+            {
+              "name": "merchant",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "商户名称",
+              "default": "''"
+            },
+            {
+              "name": "receiptNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "小票编号",
+              "default": "''"
+            },
+            {
+              "name": "timeText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "交易时间文案",
+              "default": "''"
+            },
+            {
+              "name": "amount",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "合计金额",
+              "default": "0"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "金额小数位数（0-4）",
+              "default": "2"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "items",
+              "value": {
+                "kind": "expression",
+                "type": "ReceiptCardItem[]"
+              },
+              "description": "明细列表",
+              "default": "[]"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'pending' | 'issued' | 'void'"
+              },
+              "description": "状态",
+              "default": "'issued'"
+            },
+            {
+              "name": "buttonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义按钮文案（空则按状态使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isShowButton",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-red-packet",
           "description": "红包卡片：展示发送者、祝福语与领取金额，支持未拆/已领取/已过期/已抢完状态、开红包按钮及 red/gold 两种主题，常用于营销活动、节日红包与群红包。",
           "doc-url": "https://www.seeuui.cn/components/red-packet/",

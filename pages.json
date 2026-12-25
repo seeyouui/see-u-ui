@@ -338,6 +338,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeReceiptCard/index",
+      "style": {
+        "navigationBarTitleText": "ReceiptCard 小票卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",
