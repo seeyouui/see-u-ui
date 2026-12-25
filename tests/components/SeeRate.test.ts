@@ -41,3 +41,90 @@ describe('SeeRate', () => {
     expect(wrapper.attributes('aria-valuenow') || wrapper.attributes('aria-valuetext')).toBeTruthy()
   })
 })
+
+describe('SeeRate keyboard and a11y', () => {
+  const lastValue = (w: ReturnType<typeof mount>) => w.emitted('update:modelValue')?.at(-1)?.[0]
+
+  it('is focusable when interactive and removed from tab order when disabled or readonly', () => {
+    expect(mount(SeeRate, { props: { modelValue: 2 } }).attributes('tabindex')).toBe('0')
+    expect(mount(SeeRate, { props: { modelValue: 2, isDisabled: true } }).attributes('tabindex')).toBe('-1')
+    expect(mount(SeeRate, { props: { modelValue: 2, isReadonly: true } }).attributes('tabindex')).toBe('-1')
+  })
+
+  it('hides decorative half hit areas from assistive tech', () => {
+    const wrapper = mount(SeeRate, { props: { modelValue: 1, allowHalf: true } })
+    const halves = wrapper.findAll('.see-rate__half')
+    expect(halves.length).toBe(10)
+    for (const half of halves) {
+      expect(half.attributes('aria-hidden')).toBe('true')
+      expect(half.attributes('role')).toBeUndefined()
+    }
+  })
+
+  it('increases and decreases by one star with arrow keys', async () => {
+    const wrapper = mount(SeeRate, { props: { modelValue: 2, count: 5 } })
+    await wrapper.trigger('keydown', { key: 'ArrowRight' })
+    expect(lastValue(wrapper)).toBe(3)
+    await wrapper.setProps({ modelValue: 3 })
+    await wrapper.trigger('keydown', { key: 'ArrowDown' })
+    expect(lastValue(wrapper)).toBe(2)
+    await wrapper.setProps({ modelValue: 2 })
+    await wrapper.trigger('keydown', { key: 'ArrowUp' })
+    expect(lastValue(wrapper)).toBe(3)
+    await wrapper.setProps({ modelValue: 3 })
+    await wrapper.trigger('keydown', { key: 'ArrowLeft' })
+    expect(lastValue(wrapper)).toBe(2)
+    expect(wrapper.emitted('onChange')?.length).toBe(4)
+  })
+
+  it('steps by half a star when allowHalf is set', async () => {
+    const wrapper = mount(SeeRate, { props: { modelValue: 1.5, allowHalf: true } })
+    await wrapper.trigger('keydown', { key: 'ArrowRight' })
+    expect(lastValue(wrapper)).toBe(2)
+    await wrapper.setProps({ modelValue: 2 })
+    await wrapper.trigger('keydown', { key: 'ArrowLeft' })
+    expect(lastValue(wrapper)).toBe(1.5)
+  })
+
+  it('snaps an off-step value to the next step', async () => {
+    const wrapper = mount(SeeRate, { props: { modelValue: 1.5, allowHalf: false } })
+    await wrapper.trigger('keydown', { key: 'ArrowRight' })
+    expect(lastValue(wrapper)).toBe(2)
+    await wrapper.trigger('keydown', { key: 'ArrowLeft' })
+    expect(lastValue(wrapper)).toBe(1)
+  })
+
+  it('clamps at 0 and count, Home clears and End sets full score', async () => {
+    const wrapper = mount(SeeRate, { props: { modelValue: 5, count: 5 } })
+    await wrapper.trigger('keydown', { key: 'ArrowRight' })
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    await wrapper.trigger('keydown', { key: 'Home' })
+    expect(lastValue(wrapper)).toBe(0)
+    await wrapper.setProps({ modelValue: 0 })
+    await wrapper.trigger('keydown', { key: 'ArrowLeft' })
+    expect(wrapper.emitted('update:modelValue')?.length).toBe(1)
+    await wrapper.trigger('keydown', { key: 'End' })
+    expect(lastValue(wrapper)).toBe(5)
+  })
+
+  it('treats an invalid model value as 0 for keyboard steps', async () => {
+    const wrapper = mount(SeeRate, { props: { modelValue: Number.NaN, count: 5 } })
+    await wrapper.trigger('keydown', { key: 'ArrowRight' })
+    expect(lastValue(wrapper)).toBe(1)
+  })
+
+  it('ignores keyboard when disabled or readonly', async () => {
+    const disabled = mount(SeeRate, { props: { modelValue: 2, isDisabled: true } })
+    await disabled.trigger('keydown', { key: 'ArrowRight' })
+    expect(disabled.emitted('update:modelValue')).toBeUndefined()
+    const readonly = mount(SeeRate, { props: { modelValue: 2, isReadonly: true } })
+    await readonly.trigger('keydown', { key: 'End' })
+    expect(readonly.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('ignores unrelated keys', async () => {
+    const wrapper = mount(SeeRate, { props: { modelValue: 2 } })
+    await wrapper.trigger('keydown', { key: 'a' })
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  })
+})

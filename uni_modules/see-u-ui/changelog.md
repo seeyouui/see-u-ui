@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(rate): make the slider focusable and support arrow, Home and End keys on H5, and hide decorative half hit areas from assistive tech
 - feat(installment): add SeeInstallment installment selector with plans, monthly amount, fee, v-model selection and confirm button
 
 - fix(scratch-card): end scratching on touchcancel, ignore touch events without points, use canvas-relative touch coordinates on mini programs, emit onComplete only once when autoReveal is false, reset pressing state when disabled, and skip async init after unmount

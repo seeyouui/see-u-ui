@@ -10,18 +10,14 @@
     :aria-disabled="mergedDisabled ? 'true' : 'false'"
     :aria-readonly="mergedReadonly ? 'true' : undefined"
     :aria-label="name || '评分'"
+    :tabindex="mergedDisabled || mergedReadonly ? -1 : 0"
+    @keydown="onKeydown"
   >
     <view v-for="index in count" :key="index" class="see-rate__item" :style="itemStyle" role="presentation">
       <!-- 左半星（半星模式） -->
-      <view
-        v-if="allowHalf"
-        class="see-rate__half see-rate__half--left"
-        role="button"
-        :aria-label="index - 0.5 + '星'"
-        @click="onTapHalf(index, 'left')"
-      ></view>
+      <view v-if="allowHalf" class="see-rate__half see-rate__half--left" aria-hidden="true" @click="onTapHalf(index, 'left')"></view>
       <!-- 右半星 / 整星 -->
-      <view class="see-rate__half see-rate__half--right" role="button" :aria-label="index + '星'" @click="onTapHalf(index, 'right')"></view>
+      <view class="see-rate__half see-rate__half--right" aria-hidden="true" @click="onTapHalf(index, 'right')"></view>
       <!-- 背景图标（未选中） -->
       <text class="see-rate__icon see-rate__icon--void" :style="{ fontSize: size + 'px', color: mergedVoidColor }">
         {{ voidIcon }}
@@ -52,7 +48,7 @@
  * @property {Number}   gap          星星间距，单位 px（默认 4）
  * @property {String}   name         表单字段名
  */
-import { computed, inject } from 'vue'
+import { computed, inject, onBeforeUnmount } from 'vue'
 import { formKey } from '../../utils/shared/form-keys'
 import type { RateProps } from './type'
 
@@ -167,6 +163,66 @@ const onTapHalf = (index: number, side: 'left' | 'right') => {
 
   emit('update:modelValue', newValue)
   emit('onChange', newValue)
+}
+
+/**
+ * @title 当前分值
+ * @description 非法值按 0 处理，并限制在 [0, count] 区间内
+ */
+const currentScore = computed(() => {
+  const v = Number(props.modelValue)
+  if (!Number.isFinite(v)) return 0
+  return Math.max(0, Math.min(props.count, v))
+})
+
+/** 键盘步进：半星模式 0.5，否则 1 */
+const keyStep = computed(() => (props.allowHalf ? 0.5 : 1))
+
+let isUnmounted = false
+onBeforeUnmount(() => {
+  isUnmounted = true
+})
+
+const emitValue = (value: number) => {
+  if (value === props.modelValue) return
+  emit('update:modelValue', value)
+  emit('onChange', value)
+}
+
+/**
+ * @title 键盘调整评分（H5）
+ * @description 方向键按步进增减，Home 归零，End 设为满分；禁用 / 只读时不响应
+ */
+const onKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (isUnmounted || mergedDisabled.value || mergedReadonly.value) return
+  const step = keyStep.value
+  const current = currentScore.value
+  let next: number
+  switch (e.key) {
+    case 'ArrowRight':
+    case 'ArrowUp':
+      // 非整步的当前值先对齐到下一个步进
+      next = Math.floor(current / step + 1e-6) * step + step
+      break
+    case 'ArrowLeft':
+    case 'ArrowDown':
+      next = Math.ceil(current / step - 1e-6) * step - step
+      break
+    case 'Home':
+      next = 0
+      break
+    case 'End':
+      next = props.count
+      break
+    default:
+      return
+  }
+  e.preventDefault?.()
+  next = Math.max(0, Math.min(props.count, next))
+  next = Number(next.toFixed(1))
+  emitValue(next)
+  // #endif
 }
 
 /** ---------- expose ---------- */
