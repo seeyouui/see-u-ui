@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 182 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 183 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5929,6 +5929,37 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-order-card shop-name="See 官方旗舰店" status="completed" :items="items" total-price="199.00" />
+```
+
+### ParkingCard 停车卡片 `<see-parking-card>`
+
+停车卡片：展示车牌号、停车场名称、入场时间、停车时长与费用，支持停车中/待缴费/已缴费/已离场状态与操作按钮，常用于停车缴费、停车记录与离场凭证。
+文档: https://www.seeuui.cn/components/parking-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| plate | `string` | 否 | '' | 车牌号 |
+| lotName | `string` | 否 | '' | 停车场名称 |
+| entryTime | `string` | 否 | '' | 入场时间文案 |
+| duration | `number` | 否 | 0 | 停车时长（分钟） |
+| fee | `number \| string` | 否 | 0 | 停车费用 |
+| decimals | `number` | 否 | 2 | 费用小数位数（0-4） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| status | `'parking' \| 'unpaid' \| 'paid' \| 'finished'` | 否 | 'parking' | 状态 |
+| buttonText | `string` | 否 | '' | 自定义按钮文案（空则按状态使用内置文案） |
+| isShowButton | `boolean` | 否 | true | 是否显示操作按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-parking-card plate="粤B·12345" lot-name="万象城停车场" entry-time="2026-12-25 10:30" :duration="95" :fee="12" status="unpaid" @onAction="onAction" />
+```
+```html
+<see-parking-card plate="粤B·12345" lot-name="万象城停车场" :duration="95" :fee="12" status="paid" />
 ```
 
 ### PayButton 支付栏 `<see-pay-button>`
