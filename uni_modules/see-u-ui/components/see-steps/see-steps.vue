@@ -1,15 +1,17 @@
 <template>
   <view class="see-steps" :class="stepsClass" role="list" aria-label="步骤条">
     <view
-      v-for="(step, index) in steps"
+      v-for="(step, index) in normalizedSteps"
       :key="index"
       class="see-steps__item"
       :class="getStepClass(index, step)"
       role="listitem"
       :aria-current="getStepStatus(index, step) === 'process' ? 'step' : undefined"
-      :aria-disabled="!isClickable ? 'true' : undefined"
+      :aria-disabled="isStepDisabled(index) ? 'true' : undefined"
+      :tabindex="stepTabIndex(index)"
       :aria-label="step.title"
       @tap="handleStepClick(index, step)"
+      @keydown="handleKeydown($event, index, step)"
     >
       <!-- 图标区域 -->
       <view class="see-steps__icon" :style="getIconStyle(index, step)">
@@ -22,7 +24,7 @@
       </view>
 
       <!-- 连接线 -->
-      <view v-if="index < steps.length - 1" class="see-steps__line" :style="getLineStyle(index, step)" />
+      <view v-if="index < normalizedSteps.length - 1" class="see-steps__line" :style="getLineStyle(index, step)" />
 
       <!-- 文字区域 -->
       <view class="see-steps__content">
@@ -34,7 +36,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { computed, onBeforeUnmount } from 'vue'
 import type { StepItem, SeeStepsProps, SeeStepsEmits } from './type'
 
 defineOptions({ name: 'SeeSteps' })
@@ -55,6 +57,16 @@ const props = withDefaults(defineProps<SeeStepsProps>(), {
 const emit = defineEmits<SeeStepsEmits>()
 
 /** ---------- computed ---------- */
+let isUnmounted = false
+onBeforeUnmount(() => {
+  isUnmounted = true
+})
+
+// steps 非数组（null / 字符串等）时按空列表处理；null / 非对象的步骤替换为占位，保持后续步骤的索引不变
+const normalizedSteps = computed<StepItem[]>(() =>
+  Array.isArray(props.steps) ? props.steps.map((step) => (step && typeof step === 'object' ? step : ({ title: '' } as StepItem))) : []
+)
+
 const stepsClass = computed(() => ({
   [`see-steps--${props.direction}`]: true,
   'see-steps--dot': props.isDotStyle
@@ -62,11 +74,13 @@ const stepsClass = computed(() => ({
 
 // 将 modelValue clamp 到 [0, steps.length - 1] 范围内，避免越界导致全部 step 显示 finish
 const safeCurrent = computed(() => {
-  const n = props.steps.length
+  const n = normalizedSteps.value.length
   if (n === 0) return 0
-  if (props.modelValue < 0) return 0
-  if (props.modelValue > n - 1) return n - 1
-  return props.modelValue
+  const value = Number(props.modelValue)
+  // NaN 等非法值按第 0 步处理，避免所有步骤都显示为 wait
+  if (!Number.isFinite(value) || value < 0) return 0
+  if (value > n - 1) return n - 1
+  return Math.floor(value)
 })
 
 /** ---------- methods ---------- */
@@ -113,17 +127,35 @@ const getTitleStyle = (index: number, step: StepItem) => {
   return style
 }
 
+// 步骤是否不可达：不可点击，或非自由跳转时位于当前步骤之后
+const isStepDisabled = (index: number) => !props.isClickable || (!props.isFreeJump && index > safeCurrent.value)
+
+const stepTabIndex = (index: number) => {
+  if (!props.isClickable) return undefined
+  return isStepDisabled(index) ? -1 : 0
+}
+
 const handleStepClick = (index: number, step: StepItem) => {
-  if (!props.isClickable) return
+  if (isUnmounted || !props.isClickable) return
   // 越界保护：不能点击不存在的步骤
-  if (index < 0 || index >= props.steps.length) return
+  if (index < 0 || index >= normalizedSteps.value.length) return
   // isFreeJump=false（默认）时只允许回退到已完成步骤；isFreeJump=true 时允许任意跳转
   if (!props.isFreeJump && index > safeCurrent.value) return
   emit('update:modelValue', index)
   emit('onChange', index, step)
-  if (index === props.steps.length - 1) {
+  if (index === normalizedSteps.value.length - 1) {
     emit('onFinish')
   }
+}
+
+const handleKeydown = (e: KeyboardEvent, index: number, step: StepItem) => {
+  // #ifdef H5
+  const key = e.key
+  if (key !== 'Enter' && key !== ' ' && key !== 'Spacebar') return
+  e.preventDefault?.()
+  if (e.repeat) return
+  handleStepClick(index, step)
+  // #endif
 }
 </script>
 

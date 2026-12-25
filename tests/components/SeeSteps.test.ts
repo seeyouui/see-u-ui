@@ -172,3 +172,64 @@ describe('SeeSteps', () => {
     expect(numbers[2].text()).toBe('3')
   })
 })
+
+describe('SeeSteps keyboard and edge cases', () => {
+  const steps = [{ title: 'A' }, { title: 'B' }, { title: 'C' }, { title: 'D' }]
+  const itemsOf = (w: ReturnType<typeof mount>) => w.findAll('.see-steps__item')
+
+  it('is not focusable when it is not clickable', () => {
+    const w = mount(SeeSteps, { props: { modelValue: 1, steps } })
+    expect(itemsOf(w).every((i) => i.attributes('tabindex') === undefined)).toBe(true)
+  })
+
+  it('makes reachable steps focusable and removes unreachable future steps from the tab order', () => {
+    const w = mount(SeeSteps, { props: { modelValue: 1, steps, isClickable: true } })
+    expect(itemsOf(w).map((i) => i.attributes('tabindex'))).toEqual(['0', '0', '-1', '-1'])
+    expect(itemsOf(w).map((i) => i.attributes('aria-disabled'))).toEqual([undefined, undefined, 'true', 'true'])
+    const f = mount(SeeSteps, { props: { modelValue: 1, steps, isClickable: true, isFreeJump: true } })
+    expect(itemsOf(f).map((i) => i.attributes('tabindex'))).toEqual(['0', '0', '0', '0'])
+  })
+
+  it('activates a reachable step with Enter or Space and ignores repeated keydown', async () => {
+    const w = mount(SeeSteps, { props: { modelValue: 2, steps, isClickable: true } })
+    await itemsOf(w)[0].trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('update:modelValue')?.[0]).toEqual([0])
+    await itemsOf(w)[1].trigger('keydown', { key: ' ', repeat: true })
+    expect(w.emitted('update:modelValue')).toHaveLength(1)
+    await itemsOf(w)[1].trigger('keydown', { key: ' ' })
+    expect(w.emitted('update:modelValue')?.[1]).toEqual([1])
+  })
+
+  it('does not activate a future step or a non-clickable step from the keyboard', async () => {
+    const w = mount(SeeSteps, { props: { modelValue: 0, steps, isClickable: true } })
+    await itemsOf(w)[2].trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('update:modelValue')).toBeUndefined()
+    const n = mount(SeeSteps, { props: { modelValue: 2, steps } })
+    await itemsOf(n)[0].trigger('keydown', { key: 'Enter' })
+    expect(n.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('renders an empty list when steps is not an array', () => {
+    for (const bad of [null, 'abc', 5]) {
+      const w = mount(SeeSteps, { props: { steps: bad as any } })
+      expect(itemsOf(w)).toHaveLength(0)
+    }
+  })
+
+  it('keeps rendering when a step entry is null and preserves indexes', async () => {
+    const w = mount(SeeSteps, { props: { steps: [{ title: 'a' }, null, { title: 'c' }] as any, modelValue: 2, isClickable: true } })
+    expect(itemsOf(w)).toHaveLength(3)
+    await itemsOf(w)[0].trigger('tap')
+    expect(w.emitted('onChange')?.[0]?.[0]).toBe(0)
+  })
+
+  it('treats a NaN current step as the first step', () => {
+    const w = mount(SeeSteps, { props: { steps, modelValue: NaN } })
+    expect(itemsOf(w)[0].classes()).toContain('see-steps__item--process')
+  })
+
+  it('floors a fractional current step so one step is in process', () => {
+    const w = mount(SeeSteps, { props: { steps, modelValue: 1.5 } })
+    expect(itemsOf(w).map((i) => i.classes().includes('see-steps__item--process'))).toEqual([false, true, false, false])
+  })
+})
