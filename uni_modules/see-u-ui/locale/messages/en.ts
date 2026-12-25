@@ -54,6 +54,7 @@ import delivery from './delivery'
 import payMethod from './payMethod'
 import pickupCode from './pickupCode'
 import addressCard from './addressCard'
+import memberCard from './memberCard'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -120,6 +121,7 @@ const en = {
   ...payMethod.en,
   ...pickupCode.en,
   ...addressCard.en,
+  ...memberCard.en,
   ...textarea.en,
   ...select.en,
   ...list.en,

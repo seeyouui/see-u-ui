@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 168 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 169 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5637,6 +5637,38 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-logistics status="signed" latest-text="已签收，感谢使用" @onClick="onDetail" />
+```
+
+### MemberCard 会员卡 `<see-member-card>`
+
+会员卡：展示会员等级、昵称或卡号、积分、成长值升级进度与有效期，支持操作按钮与 gold/dark/primary 三种主题，常用于会员中心与个人中心。
+文档: https://www.seeuui.cn/components/member-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| level | `string` | 否 | '' | 会员等级名称（如 黄金会员） |
+| name | `string` | 否 | '' | 会员昵称或卡号 |
+| points | `number` | 否 | 0 | 当前积分 |
+| pointsLabel | `string` | 否 | '' | 积分标签文案（空则使用内置文案） |
+| growth | `number` | 否 | 0 | 当前成长值 |
+| nextGrowth | `number` | 否 | 0 | 升级所需成长值（小于等于 0 时不显示进度） |
+| growthText | `string` | 否 | '' | 成长值说明（空且 nextGrowth 大于 0 时显示「成长值 growth/nextGrowth」） |
+| expireText | `string` | 否 | '' | 有效期说明 |
+| isAction | `boolean` | 否 | true | 是否显示操作按钮 |
+| actionText | `string` | 否 | '' | 操作按钮文案（空则使用内置文案） |
+| theme | `'gold' \| 'dark' \| 'primary'` | 否 | 'gold' | 主题 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-member-card level="黄金会员" name="See 用户" :points="2680" :growth="680" :next-growth="1000" expire-text="有效期至 2027-12-31" @onAction="onBenefits" />
+```
+```html
+<see-member-card theme="dark" level="黑金会员" name="VIP 0001" :points="12000" :is-action="false" />
 ```
 
 ### OrderCard 订单卡片 `<see-order-card>`

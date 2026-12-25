@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(member-card): add SeeMemberCard membership card with points, growth progress and themes
+
 - fix(floating-panel): cancel pending drag rAF on unmount/snapTo, ignore empty touch events, and add keyboard stepping on the slider header
 
 - fix(pull-refresh): guard finish/raf after unmount, cancel pending drag when entering loading, and make touching reactive for track transition

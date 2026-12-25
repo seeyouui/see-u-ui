@@ -89,6 +89,7 @@ const list = [
       { en: 'PayMethod', zh: '支付方式', url: '/pages/seePayMethod/index' },
       { en: 'PickupCode', zh: '取货码', url: '/pages/seePickupCode/index' },
       { en: 'AddressCard', zh: '收货地址卡片', url: '/pages/seeAddressCard/index' },
+      { en: 'MemberCard', zh: '会员卡', url: '/pages/seeMemberCard/index' },
       { en: 'Textarea', zh: '文本域', url: '/pages/seeTextarea/index' },
       { en: 'Checkbox', zh: '复选框', url: '/pages/seeCheckbox/index' },
       { en: 'Radio', zh: '单选框', url: '/pages/seeRadio/index' },
