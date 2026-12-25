@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（170 个）
+## 组件清单（171 个）
 
 ### 基础组件
 
@@ -201,6 +201,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-coupon-list>` — 优惠券列表。可用/不可用分组切换、选中、空状态，内嵌 SeeCoupon 卡片，适用于结算页选券。 例：`<see-coupon-list v-model="chosenId" :coupons="coupons" :disabled-coupons="disabledCoupons" @on-change="onChange" />`
 - `<see-delivery>` — 配送方式选择：以单选列表展示快递、同城配送、到店自提等方式，显示说明与运费（0 显示免运费），支持禁用单项或整体禁用。 例：`<see-delivery v-model="delivery" :options="options" @onChange="onChange" />`
 - `<see-filter>` — 底部弹出的多分组筛选面板：支持单选/多选、重置与确认，受控 modelValue，适合商品列表与搜索结果过滤。 例：`<see-filter v-model:show="show" :groups="groups" v-model="values" @on-confirm="onConfirm" />`
+- `<see-gift-card>` — 礼品卡：展示礼品卡名称、卡号（可隐藏中间部分）、余额、面值、有效期与状态（可用/已用完/已过期），支持使用按钮与 red/blue/dark 三种主题，常用于礼品卡包与储值卡列表。 例：`<see-gift-card title="See 礼品卡" card-no="6228000012345678" :balance="200" :face-value="500" expire-text="有效期至 2027-12-31" @onUse="onUse" />`
 - `<see-goods-action>` — 用于商品详情页底部的操作栏。左侧放置图标按钮（客服/购物车等），右侧放置主操作按钮（加入购物车/立即购买），支持徽标、安全区与固定底部。 例：`<see-goods-action>`
 - `<see-invoice>` — 订单页发票信息卡片：未填写态与展示态，支持个人/企业抬头、税号、默认标记与缺税号提示。 例：`<see-invoice @onClick="onEdit" />`
 - `<see-logistics>` — 订单物流状态卡片：展示物流状态、最新轨迹与时间、承运商与运单号，支持复制运单号与点击查看详情。 例：`<see-logistics status="transit" latest-text="包裹已到达上海转运中心" latest-time="12-18 10:20" company="顺丰速运" tracking-no="SF1234567890" />`

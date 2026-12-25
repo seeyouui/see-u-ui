@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(gift-card): add SeeGiftCard gift card with masked number, balance, status and themes
+
 - feat(store-card): add SeeStoreCard store card with status, distance, call and navigate
 - fix(swipe-action): settle offset after short swipes and touchcancel, drag relative to open offset, and add action keyboard activation
 
