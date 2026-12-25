@@ -233,3 +233,121 @@ describe('SeePagination', () => {
     expect(wrapper.find('.see-pagination').classes()).toContain('see-pagination--disabled')
   })
 })
+
+describe('SeePagination keyboard and edge cases', () => {
+  const pagesOf = (w: ReturnType<typeof mount>) => w.findAll('.see-pagination__page').map((p) => p.text())
+
+  it('makes prev, next, page and size buttons focusable and removes disabled ones from the tab order', () => {
+    const w = mount(SeePagination, { props: { modelValue: 1, total: 100, isShowSizeChanger: true } })
+    const btns = w.findAll('.see-pagination__btn')
+    expect(btns[0].attributes('role')).toBe('button')
+    expect(btns[0].attributes('tabindex')).toBe('-1')
+    expect(btns[0].attributes('aria-disabled')).toBe('true')
+    expect(btns[1].attributes('tabindex')).toBe('0')
+    const pages = w.findAll('.see-pagination__page')
+    expect(pages[0].attributes('tabindex')).toBe('0')
+    expect(pages[0].attributes('aria-current')).toBe('page')
+    const ellipsis = pages.find((p) => p.classes().includes('see-pagination__page--ellipsis'))!
+    expect(ellipsis.attributes('tabindex')).toBeUndefined()
+    expect(w.findAll('.see-pagination__size-option').map((o) => o.attributes('tabindex'))).toEqual(['0', '0', '0', '0'])
+  })
+
+  it('removes every control from the tab order when disabled', () => {
+    const w = mount(SeePagination, { props: { modelValue: 3, total: 100, isDisabled: true, isShowSizeChanger: true } })
+    expect(w.findAll('.see-pagination__btn').map((b) => b.attributes('tabindex'))).toEqual(['-1', '-1'])
+    expect(w.findAll('.see-pagination__page').filter((p) => p.attributes('tabindex') === '0')).toHaveLength(0)
+    expect(w.findAll('.see-pagination__size-option').every((o) => o.attributes('tabindex') === '-1')).toBe(true)
+  })
+
+  it('activates prev, next, page and size buttons with Enter or Space', async () => {
+    const w = mount(SeePagination, { props: { modelValue: 3, total: 100, isShowSizeChanger: true } })
+    const btns = w.findAll('.see-pagination__btn')
+    await btns[1].trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('update:modelValue')?.[0]).toEqual([4])
+    await btns[0].trigger('keydown', { key: ' ' })
+    expect(w.emitted('update:modelValue')?.[1]).toEqual([2])
+    await w.findAll('.see-pagination__page')[5].trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('update:modelValue')?.[2]).toEqual([6])
+    await w.findAll('.see-pagination__size-option')[1].trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('onChange')?.[3]).toEqual([2, 20])
+  })
+
+  it('ignores repeated keydown and unrelated keys', async () => {
+    const w = mount(SeePagination, { props: { modelValue: 3, total: 100 } })
+    const next = w.findAll('.see-pagination__btn')[1]
+    await next.trigger('keydown', { key: 'Enter', repeat: true })
+    await next.trigger('keydown', { key: 'a' })
+    expect(w.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('does not change the page when a disabled page button is clicked', async () => {
+    const w = mount(SeePagination, { props: { modelValue: 2, total: 100, isDisabled: true } })
+    await w.findAll('.see-pagination__page')[3].trigger('tap')
+    expect(w.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('does not re-emit when the current page is clicked', async () => {
+    const w = mount(SeePagination, { props: { modelValue: 2, total: 100 } })
+    await w.findAll('.see-pagination__page')[1].trigger('tap')
+    expect(w.emitted('update:modelValue')).toBeUndefined()
+    expect(w.emitted('onChange')).toBeUndefined()
+  })
+
+  it('falls back to one page when pageSize is 0, negative or NaN', async () => {
+    for (const pageSize of [0, -5, NaN]) {
+      const w = mount(SeePagination, { props: { modelValue: 1, total: 100, pageSize } })
+      expect(pagesOf(w)).toEqual(['1', '2', '3', '4', '5', '6', '7', '...', '10'])
+    }
+  })
+
+  it('renders a single page when total is NaN or negative and next does not emit NaN', async () => {
+    for (const total of [NaN, -10]) {
+      const w = mount(SeePagination, { props: { modelValue: 1, total } })
+      expect(pagesOf(w)).toEqual(['1'])
+      await w.findAll('.see-pagination__btn')[1].trigger('tap')
+      expect(w.emitted('update:modelValue')).toBeUndefined()
+    }
+  })
+
+  it('treats an out-of-range current page as the last page', async () => {
+    const w = mount(SeePagination, { props: { modelValue: 50, total: 100 } })
+    const active = w.findAll('.see-pagination__page').find((p) => p.classes().includes('see-pagination__page--active'))
+    expect(active?.text()).toBe('10')
+    expect(w.findAll('.see-pagination__btn')[1].attributes('aria-disabled')).toBe('true')
+    await w.findAll('.see-pagination__btn')[0].trigger('tap')
+    expect(w.emitted('update:modelValue')?.[0]).toEqual([9])
+  })
+
+  it('treats a current page of 0, negative or NaN as the first page', async () => {
+    for (const modelValue of [0, -3, NaN]) {
+      const w = mount(SeePagination, { props: { modelValue, total: 100, mode: 'simple' } })
+      expect(w.find('.see-pagination__simple-text').text()).toBe('1 / 10')
+      await w.findAll('.see-pagination__btn')[1].trigger('tap')
+      expect(w.emitted('update:modelValue')?.[0]).toEqual([2])
+      expect(w.findAll('.see-pagination__btn')[0].attributes('tabindex')).toBe('-1')
+    }
+  })
+
+  it('falls back to the default maxPages when it is invalid', () => {
+    for (const maxPages of [0, -3, NaN]) {
+      const w = mount(SeePagination, { props: { modelValue: 1, total: 100, maxPages } })
+      expect(pagesOf(w)).toEqual(['1', '2', '3', '4', '5', '6', '7', '...', '10'])
+    }
+  })
+
+  it('ignores invalid size options and a non-array pageSizeOptions', async () => {
+    const w = mount(SeePagination, {
+      props: { modelValue: 1, total: 100, isShowSizeChanger: true, pageSizeOptions: [0, -1, 20, NaN] }
+    })
+    expect(w.findAll('.see-pagination__size-option').map((o) => o.text())).toEqual(['20'])
+    const n = mount(SeePagination, {
+      props: { modelValue: 1, total: 100, isShowSizeChanger: true, pageSizeOptions: null as any }
+    })
+    expect(n.findAll('.see-pagination__size-option')).toHaveLength(0)
+  })
+
+  it('renders number mode for an unknown mode', () => {
+    const w = mount(SeePagination, { props: { modelValue: 1, total: 100, mode: 'weird' as any } })
+    expect(pagesOf(w).length).toBeGreaterThan(0)
+  })
+})
