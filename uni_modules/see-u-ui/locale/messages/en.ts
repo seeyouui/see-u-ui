@@ -88,6 +88,7 @@ import assetCard from './assetCard'
 import vehicleCard from './vehicleCard'
 import parcelCard from './parcelCard'
 import shiftCard from './shiftCard'
+import overtimeCard from './overtimeCard'
 import installment from './installment'
 import inviteCard from './inviteCard'
 import textarea from './textarea'
@@ -190,6 +191,7 @@ const en = {
   ...vehicleCard.en,
   ...parcelCard.en,
   ...shiftCard.en,
+  ...overtimeCard.en,
   ...installment.en,
   ...inviteCard.en,
   ...textarea.en,

@@ -199,3 +199,5 @@
 - feat(parcel-card): add SeeParcelCard parcel card with courier, tracking number and copy, pickup code, location, recipient, arrival and overdue time, status, track, show code and pickup buttons and detail button
 
 - feat(shift-card): add SeeShiftCard shift card with title, shift code and copy, date and weekday, start/end time and duration, location/post, assignee, handoff note, status, swap, request change, check-in and handoff buttons and detail button
+
+- feat(overtime-card): add SeeOvertimeCard overtime card with title, overtime number and copy, applicant, start/end time and hours, compensation type, reason, status, withdraw, approve and reject buttons and detail button
