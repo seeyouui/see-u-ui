@@ -325,6 +325,14 @@
     },
 
     {
+      "path": "pages/seeInviteCard/index",
+      "style": {
+        "navigationBarTitleText": "InviteCard 邀请卡片",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeBookingCard/index",
       "style": {
         "navigationBarTitleText": "BookingCard 预约卡片",
