@@ -2,6 +2,7 @@
 
 - feat(wallet): add SeeWallet wallet card with balance, frozen amount, points, hide toggle and actions
 
+- fix(color-picker): remove window mouse listeners on unmount/disable, cancel pending move frames, ignore empty touches, keep hue for black/gray values, and add keyboard support for panel, hue, alpha and swatches
 - feat(check-in): add SeeCheckIn daily check-in card with streak, day rewards and checked state
 - fix(tabs): keep tab order when pane props change, skip disabled tabs after removal, and add tablist keyboard navigation
 
