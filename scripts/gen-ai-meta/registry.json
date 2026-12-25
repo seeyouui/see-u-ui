@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T08:02:07.134Z",
-  "total": 189,
-  "withMeta": 189,
+  "generatedAt": "2026-12-25T08:22:42.421Z",
+  "total": 190,
+  "withMeta": 190,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -1882,6 +1882,135 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeBillCard",
+      "tag": "see-bill-card",
+      "title": "账单卡片",
+      "titleEn": "BillCard",
+      "category": "业务组件",
+      "description": "账单卡片：展示账单标题、账单号（可复制）、账期、应缴金额、缴费截止日期与逾期天数，支持待缴费/已缴费/已逾期/已退款状态与操作按钮，常用于水电燃气账单、信用卡账单与缴费记录列表。",
+      "docUrl": "/components/bill-card/",
+      "props": [
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "账单标题",
+          "default": "''"
+        },
+        {
+          "name": "billNo",
+          "required": false,
+          "type": "string",
+          "description": "账单号（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "period",
+          "required": false,
+          "type": "string",
+          "description": "账期文案（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "amount",
+          "required": false,
+          "type": "number | string",
+          "description": "应缴金额（保留 decimals 位小数；负数按 0 处理，非有限数字按 0 处理）",
+          "default": "0"
+        },
+        {
+          "name": "decimals",
+          "required": false,
+          "type": "number | string",
+          "description": "金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理）",
+          "default": "2"
+        },
+        {
+          "name": "currency",
+          "required": false,
+          "type": "string",
+          "description": "货币符号",
+          "default": "'¥'"
+        },
+        {
+          "name": "dueDate",
+          "required": false,
+          "type": "string",
+          "description": "缴费截止日期文案（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "overdueDays",
+          "required": false,
+          "type": "number | string",
+          "description": "逾期天数（向下取整且不小于 0，非有限数字按 0 处理；仅 overdue 状态且大于 0 时显示）",
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'unpaid' | 'paid' | 'overdue' | 'refunded'",
+          "description": "状态（非法值回退为 unpaid）",
+          "default": "'unpaid'"
+        },
+        {
+          "name": "buttonText",
+          "required": false,
+          "type": "string",
+          "description": "自定义按钮文案（空则按状态使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "copyText",
+          "required": false,
+          "type": "string",
+          "description": "自定义复制按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isCopyable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示复制账单号按钮",
+          "default": "true"
+        },
+        {
+          "name": "isShowButton",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示操作按钮",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击、复制与操作按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签（为空时由“账单”、标题、账单号与状态文案以空格拼接）",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-bill-card title=\"12 月电费账单\" bill-no=\"BILL202612250001\" period=\"2026-12-01 至 2026-12-31\" :amount=\"236.5\" due-date=\"2027-01-10\" @onAction=\"onAction\" @onCopy=\"onCopy\" />"
+        },
+        {
+          "title": "已逾期",
+          "code": "<see-bill-card title=\"11 月水费账单\" bill-no=\"BILL202611250002\" :amount=\"58\" due-date=\"2026-12-10\" :overdue-days=\"15\" status=\"overdue\" @onAction=\"onAction\" />"
+        }
+      ],
+      "related": ["SeeReceiptCard", "SeeOrderCard", "SeeWallet"]
     },
     {
       "name": "SeeBookingCard",

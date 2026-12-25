@@ -149,3 +149,5 @@
 - fix(popup): cancel enter timer/rAF on close/unmount, guard scroll-lock per instance, and add MP-WEIXIN tests
 
 - feat(slide-verify): add SeeSlideVerify human verification slider component
+
+- feat(bill-card): add SeeBillCard bill card with title, bill no and copy, period, amount, due date, overdue days, status and action button
