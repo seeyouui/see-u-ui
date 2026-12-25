@@ -65,6 +65,7 @@ import flashSale from './flashSale'
 import groupBuy from './groupBuy'
 import bookingCard from './bookingCard'
 import queueCard from './queueCard'
+import installment from './installment'
 import inviteCard from './inviteCard'
 import textarea from './textarea'
 import select from './select'
@@ -143,6 +144,7 @@ const en = {
   ...groupBuy.en,
   ...bookingCard.en,
   ...queueCard.en,
+  ...installment.en,
   ...inviteCard.en,
   ...textarea.en,
   ...select.en,

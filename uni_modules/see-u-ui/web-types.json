@@ -9148,6 +9148,114 @@
           ]
         },
         {
+          "name": "see-installment",
+          "description": "分期付款选择：展示分期金额与多个分期方案，自动计算每期应还金额与手续费，支持免息标记、选中状态（v-model）与确认按钮，常用于收银台、商品详情与账单分期。",
+          "doc-url": "https://www.seeuui.cn/components/installment/",
+          "attributes": [
+            {
+              "name": "amount",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "分期金额",
+              "default": "0"
+            },
+            {
+              "name": "plans",
+              "value": {
+                "kind": "expression",
+                "type": "InstallmentPlan[]"
+              },
+              "description": "分期方案列表 periods: 3 }, { periods: 6 }, { periods: 12 }]",
+              "default": "[{"
+            },
+            {
+              "name": "feeRate",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "默认手续费率（方案未单独设置 feeRate 时使用）",
+              "default": "0"
+            },
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "当前选中的期数（v-model）",
+              "default": "0"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "金额小数位数",
+              "default": "2"
+            },
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "标题（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "confirmText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "确认按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isShowConfirm",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示确认按钮",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用选择与确认",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-invite-card",
           "description": "邀请好友卡片：展示标题、说明、邀请码（可复制）、奖励说明、已邀请人数、累计奖励与目标进度，支持进行中/已完成/已结束状态与立即邀请按钮，常用于拉新活动、分销推广与会员邀请。",
           "doc-url": "https://www.seeuui.cn/components/invite-card/",
