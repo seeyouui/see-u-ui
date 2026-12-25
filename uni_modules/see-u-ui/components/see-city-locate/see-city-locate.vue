@@ -8,7 +8,14 @@
     <!-- 定位区域 -->
     <view v-if="isShowLocation" class="see-city-locate__location">
       <text class="see-city-locate__location-label">{{ t('cityLocate.currentCity') }}</text>
-      <view class="see-city-locate__location-city" @tap="handleLocate">
+      <view
+        class="see-city-locate__location-city"
+        role="button"
+        tabindex="0"
+        :aria-label="locatedCity ? getCityName(locatedCity) : displayLocateText"
+        @tap="handleLocate"
+        @keydown="onKeyActivate($event, handleLocate)"
+      >
         <text class="see-city-locate__location-text">{{ locatedCity ? getCityName(locatedCity) : displayLocateText }}</text>
       </view>
     </view>
@@ -21,8 +28,12 @@
           v-for="city in hotCitiesData"
           :key="city.id"
           class="see-city-locate__hot-item"
-          :class="{ 'see-city-locate__hot-item--active': selectedCity && selectedCity.id === city.id }"
+          :class="{ 'see-city-locate__hot-item--active': isSelected(city) }"
+          role="button"
+          tabindex="0"
+          :aria-pressed="isSelected(city) ? 'true' : 'false'"
           @tap="handleSelect(city)"
+          @keydown="onKeyActivate($event, () => handleSelect(city))"
         >
           <text class="see-city-locate__hot-text">{{ getCityName(city) }}</text>
         </view>
@@ -34,7 +45,15 @@
       <text class="see-city-locate__section-title">{{ t('cityLocate.recent') }}</text>
       <scroll-view class="see-city-locate__history-scroll" scroll-x>
         <view class="see-city-locate__history-list">
-          <view v-for="city in historyCities" :key="city.id" class="see-city-locate__history-item" @tap="handleSelect(city)">
+          <view
+            v-for="city in historyCities"
+            :key="city.id"
+            class="see-city-locate__history-item"
+            role="button"
+            tabindex="0"
+            @tap="handleSelect(city)"
+            @keydown="onKeyActivate($event, () => handleSelect(city))"
+          >
             <text class="see-city-locate__history-text">{{ getCityName(city) }}</text>
           </view>
         </view>
@@ -52,8 +71,12 @@
             v-for="city in group[1]"
             :key="city.id"
             class="see-city-locate__city-item"
-            :class="{ 'see-city-locate__city-item--active': selectedCity && selectedCity.id === city.id }"
+            :class="{ 'see-city-locate__city-item--active': isSelected(city) }"
+            role="button"
+            tabindex="0"
+            :aria-pressed="isSelected(city) ? 'true' : 'false'"
             @tap="handleSelect(city)"
+            @keydown="onKeyActivate($event, () => handleSelect(city))"
           >
             <text class="see-city-locate__city-name">{{ getCityName(city) }}</text>
           </view>
@@ -62,7 +85,16 @@
 
       <!-- 右侧索引导航条 -->
       <view class="see-city-locate__nav">
-        <view v-for="letter in navLetters" :key="letter" class="see-city-locate__nav-item" @tap="handleNavTap(letter)">
+        <view
+          v-for="letter in navLetters"
+          :key="letter"
+          class="see-city-locate__nav-item"
+          role="button"
+          tabindex="0"
+          :aria-label="letter"
+          @tap="handleNavTap(letter)"
+          @keydown="onKeyActivate($event, () => handleNavTap(letter))"
+        >
           <text class="see-city-locate__nav-text">{{ letter }}</text>
         </view>
       </view>
@@ -71,7 +103,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, watch, onMounted } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from '../../locale'
 import type { CityInfo, SeeCityLocateProps, SeeCityLocateEmits } from './type'
 import { builtinCities, defaultHotCities, groupCitiesByLetter, searchCities } from './city-data'
@@ -85,6 +117,7 @@ const { t, getLocale } = useI18n()
  * 英文环境下优先使用 nameEn，中文环境使用 name
  */
 const getCityName = (city: CityInfo): string => {
+  if (!city) return ''
   if (getLocale() === 'en' && city.nameEn) {
     return city.nameEn
   }
@@ -130,13 +163,33 @@ watch(
 )
 
 /** ---------- computed ---------- */
+/** 过滤非数组输入与 null / 非对象 / 缺少 id 或 name 的条目 */
+const sanitizeCities = (list: unknown): CityInfo[] => {
+  if (!Array.isArray(list)) return []
+  return list.filter(
+    (city): city is CityInfo =>
+      !!city && typeof city === 'object' && city.id != null && (typeof city.name === 'string' || typeof city.name === 'number')
+  )
+}
+
 const hotCitiesData = computed(() => {
-  return props.hotCities.length > 0 ? props.hotCities : defaultHotCities
+  const list = sanitizeCities(props.hotCities)
+  return list.length > 0 ? list : defaultHotCities
 })
 
 const allCities = computed(() => {
-  return props.cities.length > 0 ? props.cities : builtinCities
+  const list = sanitizeCities(props.cities)
+  return list.length > 0 ? list : builtinCities
 })
+
+/** 最近访问最大数量：无效或负数回退为 10，小数向下取整 */
+const historyLimit = computed(() => {
+  const n = Number(props.maxHistory)
+  if (!Number.isFinite(n) || n < 0) return 10
+  return Math.floor(n)
+})
+
+const isSelected = (city: CityInfo): boolean => !!selectedCity.value && selectedCity.value.id === city.id
 
 const groupedCities = computed(() => {
   return groupCitiesByLetter(allCities.value)
@@ -158,12 +211,29 @@ const handleSearch = (e: any) => {
   searchQuery.value = e.detail?.value || e.target?.value || ''
 }
 
+/** 键盘激活（H5）：Enter / Space，阻止 Space 滚动页面，忽略长按重复 */
+const onKeyActivate = (e: KeyboardEvent, handler: () => void) => {
+  // #ifdef H5
+  if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return
+  e.preventDefault?.()
+  e.stopPropagation?.()
+  if (e.repeat) return
+  handler()
+  // #endif
+}
+
 const handleSelect = (city: CityInfo) => {
+  if (!city) return
   saveHistory(city)
   selectedCity.value = city
   emit('update:modelValue', city)
   emit('onSelect', city)
 }
+
+/** 组件是否已卸载，用于忽略卸载后返回的异步定位结果 */
+let isUnmounted = false
+/** 是否正在定位，避免重复发起定位请求 */
+let isLocating = false
 
 const handleLocate = () => {
   if (locatedCity.value) {
@@ -171,44 +241,56 @@ const handleLocate = () => {
     return
   }
 
+  if (isLocating) return
+  isLocating = true
+
   // GPS 定位
-  uni.getLocation({
-    type: 'gcj02',
-    // 超时设置（部分小程序端支持），避免长时间无响应卡在"定位中"
-    timeout: 10000,
-    success: (res) => {
-      const { latitude, longitude } = res
-      // 匹配最近城市
-      const matched = findNearestCity(latitude, longitude)
-      if (matched) {
-        locatedCity.value = matched
-        emit('onLocate', matched)
-      } else {
-        emit('onLocateError', t('cityLocate.noMatchCity'))
-      }
-    },
-    fail: (err) => {
-      const msg = err?.errMsg || t('cityLocate.demo.locateError', { error: '' })
-      // 识别权限拒绝场景，引导用户去设置中开启
-      if (/deny|denied|disable|auth/i.test(msg)) {
-        // #ifdef MP-WEIXIN || MP-ALIPAY || MP-BAIDU || MP-TOUTIAO || MP-QQ
-        uni.showModal({
-          title: t('cityLocate.locationPermissionTitle'),
-          content: t('cityLocate.locationPermissionContent'),
-          confirmText: t('cityLocate.goToSettings'),
-          success: (modalRes) => {
-            if (modalRes.confirm) {
-              uni.openSetting?.({})
+  try {
+    uni.getLocation({
+      type: 'gcj02',
+      // 超时设置（部分小程序端支持），避免长时间无响应卡在"定位中"
+      timeout: 10000,
+      success: (res) => {
+        isLocating = false
+        if (isUnmounted) return
+        const { latitude, longitude } = res
+        // 匹配最近城市
+        const matched = findNearestCity(latitude, longitude)
+        if (matched) {
+          locatedCity.value = matched
+          emit('onLocate', matched)
+        } else {
+          emit('onLocateError', t('cityLocate.noMatchCity'))
+        }
+      },
+      fail: (err) => {
+        isLocating = false
+        if (isUnmounted) return
+        const msg = err?.errMsg || t('cityLocate.demo.locateError', { error: '' })
+        // 识别权限拒绝场景，引导用户去设置中开启
+        if (/deny|denied|disable|auth/i.test(msg)) {
+          // #ifdef MP-WEIXIN || MP-ALIPAY || MP-BAIDU || MP-TOUTIAO || MP-QQ
+          uni.showModal({
+            title: t('cityLocate.locationPermissionTitle'),
+            content: t('cityLocate.locationPermissionContent'),
+            confirmText: t('cityLocate.goToSettings'),
+            success: (modalRes) => {
+              if (isUnmounted) return
+              if (modalRes.confirm) {
+                uni.openSetting?.({})
+              }
             }
-          }
-        })
-        // #endif
-        emit('onLocateError', t('cityLocate.locationPermissionTitle'))
-      } else {
-        emit('onLocateError', msg)
+          })
+          // #endif
+          emit('onLocateError', t('cityLocate.locationPermissionTitle'))
+        } else {
+          emit('onLocateError', msg)
+        }
       }
-    }
-  })
+    })
+  } catch {
+    isLocating = false
+  }
 }
 
 // 用 Haversine 公式计算两个经纬度之间的真实距离（km），跨纬度也准确
@@ -247,7 +329,9 @@ const loadHistory = () => {
   try {
     const cached = uni.getStorageSync('see-city-history')
     if (cached) {
-      historyCities.value = JSON.parse(cached).slice(0, props.maxHistory)
+      // 兼容以字符串或对象形式存储的历史记录
+      const parsed = typeof cached === 'string' ? JSON.parse(cached) : cached
+      historyCities.value = sanitizeCities(parsed).slice(0, historyLimit.value)
     }
   } catch {
     // 忽略解析错误
@@ -256,7 +340,7 @@ const loadHistory = () => {
 
 const saveHistory = (city: CityInfo) => {
   const existing = historyCities.value.filter((c) => c.id !== city.id)
-  historyCities.value = [city, ...existing].slice(0, props.maxHistory)
+  historyCities.value = [city, ...existing].slice(0, historyLimit.value)
 
   try {
     uni.setStorageSync('see-city-history', JSON.stringify(historyCities.value))
@@ -268,6 +352,10 @@ const saveHistory = (city: CityInfo) => {
 /** ---------- lifecycle ---------- */
 onMounted(() => {
   loadHistory()
+})
+
+onBeforeUnmount(() => {
+  isUnmounted = true
 })
 </script>
 
