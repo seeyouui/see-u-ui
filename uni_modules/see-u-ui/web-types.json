@@ -14139,6 +14139,168 @@
           "slots": []
         },
         {
+          "name": "see-parcel-card",
+          "description": "包裹卡片：展示快递公司、运单号（可复制）、取件码、快递柜/驿站位置、收件人、到达时间与逾期时间，支持运输中/待取件/已取件/已逾期/已退回状态；运输中显示查看物流按钮，待取件/已逾期显示出示取件码与取件按钮，已取件/已退回显示查看详情按钮，常用于快递柜取件、驿站代收与包裹物流列表。",
+          "doc-url": "https://www.seeuui.cn/components/parcel-card/",
+          "attributes": [
+            {
+              "name": "courier",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "快递公司名称",
+              "default": "''"
+            },
+            {
+              "name": "trackingNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "运单号（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "pickupCode",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "取件码（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "location",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "快递柜/驿站位置（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "recipient",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "收件人（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "arrivalTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "到达时间文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "overdueTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "逾期/截止时间文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'inTransit' | 'arrived' | 'pickedUp' | 'overdue' | 'returned'"
+              },
+              "description": "状态（非法值回退为 inTransit）",
+              "default": "'inTransit'"
+            },
+            {
+              "name": "trackText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看物流按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "pickupText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义取件按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "showCodeText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义出示取件码按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制运单号按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（运输中为查看物流，已到站/已逾期为出示取件码与取件，已取件/已退回为查看详情）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“包裹”、快递公司、运单号与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-parking-card",
           "description": "停车卡片：展示车牌号、停车场名称、入场时间、停车时长与费用，支持停车中/待缴费/已缴费/已离场状态与操作按钮，常用于停车缴费、停车记录与离场凭证。",
           "doc-url": "https://www.seeuui.cn/components/parking-card/",

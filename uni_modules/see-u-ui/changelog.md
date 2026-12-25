@@ -193,3 +193,5 @@
 - feat(asset-card): add SeeAssetCard asset card with name, asset code and copy, category, model, custodian, department, location, purchase date, value, status, claim, borrow, return and repair buttons and detail button
 
 - feat(vehicle-card): add SeeVehicleCard vehicle card with brand/model, plate number and copy, driver, mileage, fuel/battery level, inspection and insurance expiry, status, reserve, report, return and cancel buttons and detail button
+
+- feat(parcel-card): add SeeParcelCard parcel card with courier, tracking number and copy, pickup code, location, recipient, arrival and overdue time, status, track, show code and pickup buttons and detail button
