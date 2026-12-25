@@ -410,6 +410,14 @@
     },
 
     {
+      "path": "pages/seeExpenseCard/index",
+      "style": {
+        "navigationBarTitleText": "ExpenseCard 报销卡片",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeInstallment/index",
       "style": {
         "navigationBarTitleText": "Installment 分期付款",

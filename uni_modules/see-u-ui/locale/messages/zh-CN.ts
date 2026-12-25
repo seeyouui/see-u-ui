@@ -77,6 +77,7 @@ import billCard from './billCard'
 import contractCard from './contractCard'
 import insuranceCard from './insuranceCard'
 import approvalCard from './approvalCard'
+import expenseCard from './expenseCard'
 import installment from './installment'
 import inviteCard from './inviteCard'
 import textarea from './textarea'
@@ -168,6 +169,7 @@ const zhCN = {
   ...contractCard['zh-CN'],
   ...insuranceCard['zh-CN'],
   ...approvalCard['zh-CN'],
+  ...expenseCard['zh-CN'],
   ...installment['zh-CN'],
   ...inviteCard['zh-CN'],
   ...textarea['zh-CN'],

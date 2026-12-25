@@ -113,6 +113,7 @@ import billCard from './messages/billCard'
 import contractCard from './messages/contractCard'
 import insuranceCard from './messages/insuranceCard'
 import approvalCard from './messages/approvalCard'
+import expenseCard from './messages/expenseCard'
 import installment from './messages/installment'
 import inviteCard from './messages/inviteCard'
 import keyboard from './messages/keyboard'
@@ -304,6 +305,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...contractCard['zh-CN'],
     ...insuranceCard['zh-CN'],
     ...approvalCard['zh-CN'],
+    ...expenseCard['zh-CN'],
     ...installment['zh-CN'],
     ...inviteCard['zh-CN'],
     ...keyboard['zh-CN'],
@@ -494,6 +496,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...contractCard.en,
     ...insuranceCard.en,
     ...approvalCard.en,
+    ...expenseCard.en,
     ...installment.en,
     ...inviteCard.en,
     ...keyboard.en,
