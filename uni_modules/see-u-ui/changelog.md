@@ -162,3 +162,5 @@
 - feat(insurance-card): add SeeInsuranceCard insurance policy card with policy name, policy no and copy, insured, coverage period, coverage, premium, days left, status and action button
 
 - feat(approval-card): add SeeApprovalCard approval card with title, approval no and copy, applicant, apply time, amount, reason, status, approve and reject buttons and detail button
+
+- feat(expense-card): add SeeExpenseCard expense card with title, expense no and copy, applicant, category, date, amount, item count, note, status, submit and edit buttons and detail button

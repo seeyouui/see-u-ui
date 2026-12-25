@@ -71,6 +71,7 @@ export { SeeBillCard } from './components/see-bill-card/index'
 export { SeeContractCard } from './components/see-contract-card/index'
 export { SeeInsuranceCard } from './components/see-insurance-card/index'
 export { SeeApprovalCard } from './components/see-approval-card/index'
+export { SeeExpenseCard } from './components/see-expense-card/index'
 export { SeeInstallment } from './components/see-installment/index'
 export { SeeInviteCard } from './components/see-invite-card/index'
 export { SeeQrcode } from './components/see-qrcode/index'
@@ -467,6 +468,7 @@ export type { SeeBillCardProps, SeeBillCardEmits, SeeBillCardExpose, BillCardSta
 export type { SeeContractCardProps, SeeContractCardEmits, SeeContractCardExpose, ContractCardStatus } from './components/see-contract-card/type'
 export type { SeeInsuranceCardProps, SeeInsuranceCardEmits, SeeInsuranceCardExpose, InsuranceCardStatus } from './components/see-insurance-card/type'
 export type { SeeApprovalCardProps, SeeApprovalCardEmits, SeeApprovalCardExpose, ApprovalCardStatus } from './components/see-approval-card/type'
+export type { SeeExpenseCardProps, SeeExpenseCardEmits, SeeExpenseCardExpose, ExpenseCardStatus } from './components/see-expense-card/type'
 export type {
   SeeInstallmentProps,
   SeeInstallmentEmits,

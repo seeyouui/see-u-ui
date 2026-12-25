@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 193
+版本: 1.3.3 | 组件数: 194
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -181,6 +181,7 @@
 - `<see-coupon-cell>` CouponCell 优惠券单元格：结算页优惠券入口单元格。展示已选优惠或可用数量，点击可打开 CouponList；与 CouponList 的 coupons / chosenId 对齐。 [文档](https://www.seeuui.cn/components/coupon-cell/)
 - `<see-coupon-list>` CouponList 优惠券列表：优惠券列表。可用/不可用分组切换、选中、空状态，内嵌 SeeCoupon 卡片，适用于结算页选券。 [文档](https://www.seeuui.cn/components/coupon-list/)
 - `<see-delivery>` Delivery 配送方式：配送方式选择：以单选列表展示快递、同城配送、到店自提等方式，显示说明与运费（0 显示免运费），支持禁用单项或整体禁用。 [文档](https://www.seeuui.cn/components/delivery/)
+- `<see-expense-card>` ExpenseCard 报销卡片：报销卡片：展示报销标题、报销单号（可复制）、申请人、费用类别、费用日期、报销金额（货币符号与格式化金额）、明细条数与备注，支持草稿/审批中/已通过/已驳回/已打款状态；草稿时显示编辑与提交按钮，已驳回时显示查看详情与编辑按钮，其他状态显示查看详情按钮，常用于企业 OA 报销、费用申请与财务审核列表。 [文档](https://www.seeuui.cn/components/expense-card/)
 - `<see-filter>` Filter 筛选：底部弹出的多分组筛选面板：支持单选/多选、重置与确认，受控 modelValue，适合商品列表与搜索结果过滤。 [文档](https://www.seeuui.cn/components/filter/)
 - `<see-flash-sale>` FlashSale 秒杀：秒杀商品卡片：展示商品图片、标题、秒杀价、原价、已抢进度、时间提示与抢购按钮，支持即将开始/进行中/已抢光/已结束状态，常用于秒杀会场与限时抢购列表。 [文档](https://www.seeuui.cn/components/flash-sale/)
 - `<see-flight-card>` FlightCard 航班卡片：航班卡片：展示航司、航班号、出发/到达机场与时间、飞行时长、经停、跨天标记、舱位、登机口与座位，支持计划/登机中/已起飞/已到达/延误/已取消状态与操作按钮，常用于机票订单、行程列表与航班动态。 [文档](https://www.seeuui.cn/components/flight-card/)

@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（193 个）
+## 组件清单（194 个）
 
 ### 基础组件
 
@@ -205,6 +205,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-coupon-cell>` — 结算页优惠券入口单元格。展示已选优惠或可用数量，点击可打开 CouponList；与 CouponList 的 coupons / chosenId 对齐。 例：`<see-coupon-cell :coupons="coupons" @on-click="openList" />`
 - `<see-coupon-list>` — 优惠券列表。可用/不可用分组切换、选中、空状态，内嵌 SeeCoupon 卡片，适用于结算页选券。 例：`<see-coupon-list v-model="chosenId" :coupons="coupons" :disabled-coupons="disabledCoupons" @on-change="onChange" />`
 - `<see-delivery>` — 配送方式选择：以单选列表展示快递、同城配送、到店自提等方式，显示说明与运费（0 显示免运费），支持禁用单项或整体禁用。 例：`<see-delivery v-model="delivery" :options="options" @onChange="onChange" />`
+- `<see-expense-card>` — 报销卡片：展示报销标题、报销单号（可复制）、申请人、费用类别、费用日期、报销金额（货币符号与格式化金额）、明细条数与备注，支持草稿/审批中/已通过/已驳回/已打款状态；草稿时显示编辑与提交按钮，已驳回时显示查看详情与编辑按钮，其他状态显示查看详情按钮，常用于企业 OA 报销、费用申请与财务审核列表。 例：`<see-expense-card title="上海出差报销" expense-no="BX202612250001" applicant="张三" category="差旅费" date="2026-12-25" :amount="3280.5" :item-count="4" note="往返高铁与两晚住宿" status="draft" @onSubmit="onSubmit" @onEdit="onEdit" />`
 - `<see-filter>` — 底部弹出的多分组筛选面板：支持单选/多选、重置与确认，受控 modelValue，适合商品列表与搜索结果过滤。 例：`<see-filter v-model:show="show" :groups="groups" v-model="values" @on-confirm="onConfirm" />`
 - `<see-flash-sale>` — 秒杀商品卡片：展示商品图片、标题、秒杀价、原价、已抢进度、时间提示与抢购按钮，支持即将开始/进行中/已抢光/已结束状态，常用于秒杀会场与限时抢购列表。 例：`<see-flash-sale title="无线蓝牙耳机" :price="99" :origin-price="299" :sold="68" :total="100" time-text="距结束 01:23:45" @onBuy="onBuy" />`
 - `<see-flight-card>` — 航班卡片：展示航司、航班号、出发/到达机场与时间、飞行时长、经停、跨天标记、舱位、登机口与座位，支持计划/登机中/已起飞/已到达/延误/已取消状态与操作按钮，常用于机票订单、行程列表与航班动态。 例：`<see-flight-card airline="东方航空" flight-no="MU5101" date-text="2026-12-25 周五" from-code="SHA" from-city="上海虹桥" to-code="PEK" to-city="北京首都" depart-time="08:30" arrive-time="10:45" duration-text="2h15m" cabin="经济舱" @onAction="onAction" />`

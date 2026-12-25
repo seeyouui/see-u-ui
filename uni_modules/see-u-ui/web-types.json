@@ -6872,6 +6872,186 @@
           ]
         },
         {
+          "name": "see-expense-card",
+          "description": "报销卡片：展示报销标题、报销单号（可复制）、申请人、费用类别、费用日期、报销金额（货币符号与格式化金额）、明细条数与备注，支持草稿/审批中/已通过/已驳回/已打款状态；草稿时显示编辑与提交按钮，已驳回时显示查看详情与编辑按钮，其他状态显示查看详情按钮，常用于企业 OA 报销、费用申请与财务审核列表。",
+          "doc-url": "https://www.seeuui.cn/components/expense-card/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "报销标题",
+              "default": "''"
+            },
+            {
+              "name": "expenseNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "报销单号（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "applicant",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "申请人（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "category",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "费用类别（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "date",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "费用日期文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "amount",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "报销金额（保留 decimals 位小数并添加千分位；负数按 0 处理，非有限数字按 0 处理）",
+              "default": "0"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理）",
+              "default": "2"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "itemCount",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "明细条数（向下取整，负数与非有限数字按 0 处理；为 0 时不显示）",
+              "default": "0"
+            },
+            {
+              "name": "note",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "备注（为空时不显示；最多显示 2 行，超出省略）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'draft' | 'pending' | 'approved' | 'rejected' | 'paid'"
+              },
+              "description": "状态（非法值回退为 draft）",
+              "default": "'draft'"
+            },
+            {
+              "name": "submitText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义提交按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "editText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义编辑按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制报销单号按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（草稿为编辑与提交，已驳回为查看详情与编辑，其他状态为查看详情）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“报销”、报销标题、报销单号与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-fab",
           "description": "页面级悬浮按钮：贴边位置、可拖拽吸边、主题色、尺寸/形状、图标文字与自定义插槽。",
           "doc-url": "https://www.seeuui.cn/components/fab/",

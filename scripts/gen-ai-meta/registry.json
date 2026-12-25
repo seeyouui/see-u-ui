@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T09:15:31.898Z",
-  "total": 193,
-  "withMeta": 193,
+  "generatedAt": "2026-12-25T09:29:53.949Z",
+  "total": 194,
+  "withMeta": 194,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -6276,6 +6276,163 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeExpenseCard",
+      "tag": "see-expense-card",
+      "title": "报销卡片",
+      "titleEn": "ExpenseCard",
+      "category": "业务组件",
+      "description": "报销卡片：展示报销标题、报销单号（可复制）、申请人、费用类别、费用日期、报销金额（货币符号与格式化金额）、明细条数与备注，支持草稿/审批中/已通过/已驳回/已打款状态；草稿时显示编辑与提交按钮，已驳回时显示查看详情与编辑按钮，其他状态显示查看详情按钮，常用于企业 OA 报销、费用申请与财务审核列表。",
+      "docUrl": "/components/expense-card/",
+      "props": [
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "报销标题",
+          "default": "''"
+        },
+        {
+          "name": "expenseNo",
+          "required": false,
+          "type": "string",
+          "description": "报销单号（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "applicant",
+          "required": false,
+          "type": "string",
+          "description": "申请人（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "category",
+          "required": false,
+          "type": "string",
+          "description": "费用类别（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "date",
+          "required": false,
+          "type": "string",
+          "description": "费用日期文案（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "amount",
+          "required": false,
+          "type": "number | string",
+          "description": "报销金额（保留 decimals 位小数并添加千分位；负数按 0 处理，非有限数字按 0 处理）",
+          "default": "0"
+        },
+        {
+          "name": "decimals",
+          "required": false,
+          "type": "number | string",
+          "description": "金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理）",
+          "default": "2"
+        },
+        {
+          "name": "currency",
+          "required": false,
+          "type": "string",
+          "description": "货币符号",
+          "default": "'¥'"
+        },
+        {
+          "name": "itemCount",
+          "required": false,
+          "type": "number | string",
+          "description": "明细条数（向下取整，负数与非有限数字按 0 处理；为 0 时不显示）",
+          "default": "0"
+        },
+        {
+          "name": "note",
+          "required": false,
+          "type": "string",
+          "description": "备注（为空时不显示；最多显示 2 行，超出省略）",
+          "default": "''"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'draft' | 'pending' | 'approved' | 'rejected' | 'paid'",
+          "description": "状态（非法值回退为 draft）",
+          "default": "'draft'"
+        },
+        {
+          "name": "submitText",
+          "required": false,
+          "type": "string",
+          "description": "自定义提交按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "editText",
+          "required": false,
+          "type": "string",
+          "description": "自定义编辑按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "detailText",
+          "required": false,
+          "type": "string",
+          "description": "自定义查看详情按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "copyText",
+          "required": false,
+          "type": "string",
+          "description": "自定义复制按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isCopyable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示复制报销单号按钮",
+          "default": "true"
+        },
+        {
+          "name": "isShowActions",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示操作按钮（草稿为编辑与提交，已驳回为查看详情与编辑，其他状态为查看详情）",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击、复制与操作按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签（为空时由“报销”、报销标题、报销单号与状态文案以空格拼接）",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-expense-card title=\"上海出差报销\" expense-no=\"BX202612250001\" applicant=\"张三\" category=\"差旅费\" date=\"2026-12-25\" :amount=\"3280.5\" :item-count=\"4\" note=\"往返高铁与两晚住宿\" status=\"draft\" @onSubmit=\"onSubmit\" @onEdit=\"onEdit\" />"
+        },
+        {
+          "title": "已打款",
+          "code": "<see-expense-card title=\"办公用品采购\" expense-no=\"BX202612250002\" applicant=\"李四\" :amount=\"560\" status=\"paid\" @onDetail=\"onDetail\" />"
+        }
+      ],
+      "related": ["SeeApprovalCard", "SeeBillCard", "SeeContractCard"]
     },
     {
       "name": "SeeFab",

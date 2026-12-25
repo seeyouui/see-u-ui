@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 193 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 194 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5683,6 +5683,44 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 
 ```html
 <see-delivery v-model="delivery" :options="options" @onChange="onChange" />
+```
+
+### ExpenseCard 报销卡片 `<see-expense-card>`
+
+报销卡片：展示报销标题、报销单号（可复制）、申请人、费用类别、费用日期、报销金额（货币符号与格式化金额）、明细条数与备注，支持草稿/审批中/已通过/已驳回/已打款状态；草稿时显示编辑与提交按钮，已驳回时显示查看详情与编辑按钮，其他状态显示查看详情按钮，常用于企业 OA 报销、费用申请与财务审核列表。
+文档: https://www.seeuui.cn/components/expense-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 报销标题 |
+| expenseNo | `string` | 否 | '' | 报销单号（为空时不显示） |
+| applicant | `string` | 否 | '' | 申请人（为空时不显示） |
+| category | `string` | 否 | '' | 费用类别（为空时不显示） |
+| date | `string` | 否 | '' | 费用日期文案（为空时不显示） |
+| amount | `number \| string` | 否 | 0 | 报销金额（保留 decimals 位小数并添加千分位；负数按 0 处理，非有限数字按 0 处理） |
+| decimals | `number \| string` | 否 | 2 | 金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| itemCount | `number \| string` | 否 | 0 | 明细条数（向下取整，负数与非有限数字按 0 处理；为 0 时不显示） |
+| note | `string` | 否 | '' | 备注（为空时不显示；最多显示 2 行，超出省略） |
+| status | `'draft' \| 'pending' \| 'approved' \| 'rejected' \| 'paid'` | 否 | 'draft' | 状态（非法值回退为 draft） |
+| submitText | `string` | 否 | '' | 自定义提交按钮文案（空则使用内置文案） |
+| editText | `string` | 否 | '' | 自定义编辑按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制报销单号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（草稿为编辑与提交，已驳回为查看详情与编辑，其他状态为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“报销”、报销标题、报销单号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-expense-card title="上海出差报销" expense-no="BX202612250001" applicant="张三" category="差旅费" date="2026-12-25" :amount="3280.5" :item-count="4" note="往返高铁与两晚住宿" status="draft" @onSubmit="onSubmit" @onEdit="onEdit" />
+```
+```html
+<see-expense-card title="办公用品采购" expense-no="BX202612250002" applicant="李四" :amount="560" status="paid" @onDetail="onDetail" />
 ```
 
 ### Filter 筛选 `<see-filter>`
