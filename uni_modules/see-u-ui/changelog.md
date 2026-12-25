@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(switch): make the switch focusable and toggle it with Enter or Space on H5, remove it from the tab order when disabled or readonly, and mark form-level readonly as aria-disabled
 - feat(flight-card): add SeeFlightCard flight card with airline, flight no, route, times, stops, day offset, cabin, gate, seat, status and action button
 
 - feat(points-card): add SeePointsCard points card with balance, level, expiring points, upgrade progress, status, detail and redeem buttons
