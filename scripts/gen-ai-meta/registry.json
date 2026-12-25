@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T07:12:44.778Z",
+  "generatedAt": "2026-12-25T07:26:13.308Z",
   "total": 186,
   "withMeta": 186,
   "components": [
@@ -3875,8 +3875,8 @@
         {
           "name": "modelValue",
           "required": false,
-          "type": "(string | number)[]",
-          "description": "当前展开项 name 数组（v-model）",
+          "type": "(string | number)[] | string | number",
+          "description": "当前展开项 name 数组（v-model）；手风琴模式下也可传入单个 name",
           "default": "[]"
         },
         {

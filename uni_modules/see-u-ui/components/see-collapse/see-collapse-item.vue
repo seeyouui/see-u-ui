@@ -1,7 +1,15 @@
 <template>
   <view class="see-collapse-item" :class="{ 'see-collapse-item--disabled': isDisabled }">
     <!-- 标题栏 -->
-    <view class="see-collapse-item__header" @click="handleClick">
+    <view
+      class="see-collapse-item__header"
+      role="button"
+      :aria-expanded="isExpanded ? 'true' : 'false'"
+      :aria-disabled="isDisabled ? 'true' : 'false'"
+      :tabindex="isDisabled ? -1 : 0"
+      @click="handleClick"
+      @keydown="handleKeydown"
+    >
       <!-- 左侧图标 -->
       <view v-if="icon || $slots.icon" class="see-collapse-item__icon">
         <slot name="icon">
@@ -84,10 +92,25 @@ const isExpanded = computed(() => {
 
 // ==================== 事件处理 ====================
 
+let isUnmounted = false
+
 const handleClick = () => {
-  if (props.isDisabled) return
+  if (isUnmounted || props.isDisabled) return
   emit('onClick', props.name)
   collapse?.toggle(props.name)
+}
+
+/**
+ * @title 键盘展开 / 折叠（H5）
+ * @description Enter / 空格键切换展开状态；禁用时不响应。空格键阻止默认滚动
+ */
+const handleKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return
+  e.preventDefault?.()
+  if (e.repeat) return
+  handleClick()
+  // #endif
 }
 
 // ==================== 监听 ====================
@@ -105,10 +128,28 @@ onMounted(() => {
     hasBeenExpanded.value = true
   }
   // 注册到父组件
-  collapse?.registerItem(props.name)
+  collapse?.registerItem(props.name, props.isDisabled)
 })
 
+// name 变化时重新注册，保证 expandAll 与移除清理使用最新的 name
+watch(
+  () => props.name,
+  (name, oldName) => {
+    if (name === oldName) return
+    collapse?.unregisterItem(oldName)
+    collapse?.registerItem(name, props.isDisabled)
+  }
+)
+
+watch(
+  () => props.isDisabled,
+  (val) => {
+    collapse?.updateItemDisabled?.(props.name, val)
+  }
+)
+
 onUnmounted(() => {
+  isUnmounted = true
   // 从父组件注销
   collapse?.unregisterItem(props.name)
 })

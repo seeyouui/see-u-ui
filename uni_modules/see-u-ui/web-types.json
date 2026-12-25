@@ -4226,9 +4226,9 @@
               "name": "modelValue",
               "value": {
                 "kind": "expression",
-                "type": "(string | number)[]"
+                "type": "(string | number)[] | string | number"
               },
-              "description": "当前展开项 name 数组（v-model）",
+              "description": "当前展开项 name 数组（v-model）；手风琴模式下也可传入单个 name",
               "default": "[]"
             },
             {
