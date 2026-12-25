@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(filter): make the close button, enabled options, reset and confirm focusable, remove disabled options from the tab order, support Enter and Space activation and Escape close on H5, render safely when groups is not an array, a group is null, options is not an array or an option is null, and normalize a single-select value passed as an array or a multiple-select value passed as a scalar
 - fix(sort-button): make the sort button focusable, remove it from the tab order when disabled, cycle the order with Enter or Space on H5, and treat a modelValue other than empty, asc or desc as unsorted
 - fix(time-select): make the trigger, clear button, cancel button and options focusable, give options a roving tabindex, support Enter, Space, Arrow keys, Home, End and Escape on H5, add an isReadonly prop, inherit disabled and readonly from a parent Form, fall back to a 30 minute step when step is invalid or smaller than 1, swap start and end when start is later, and fall back to the default start or end when it is invalid
 
