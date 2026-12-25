@@ -576,3 +576,143 @@ describe('SeeCalendar', () => {
     wrapper.unmount()
   })
 })
+
+describe('SeeCalendar keyboard, a11y and edge cases', () => {
+  const daysOf = (w: ReturnType<typeof mount>) =>
+    w.findAll('.see-calendar__day').filter((d) => !d.classes().includes('see-calendar__day--placeholder'))
+  const dayByText = (w: ReturnType<typeof mount>, text: string, month = 0) =>
+    w
+      .findAll('.see-calendar__month')
+      [month].findAll('.see-calendar__day')
+      .find((d) => !d.classes().includes('see-calendar__day--placeholder') && d.find('.see-calendar__day-text').text() === text)!
+  const base = { defaultDate: '2026-06-15', monthsCount: 1 }
+
+  it('gives date cells gridcell semantics with aria-selected and aria-disabled', () => {
+    const w = mount(SeeCalendar, { props: { ...base, modelValue: '2026-06-03', minDate: '2026-06-02' } })
+    expect(w.find('.see-calendar__days').attributes('role')).toBe('grid')
+    const d3 = dayByText(w, '3')
+    expect(d3.attributes('role')).toBe('gridcell')
+    expect(d3.attributes('aria-selected')).toBe('true')
+    expect(dayByText(w, '4').attributes('aria-selected')).toBe('false')
+    expect(dayByText(w, '1').attributes('aria-disabled')).toBe('true')
+    expect(dayByText(w, '1').attributes('tabindex')).toBe('-1')
+    const placeholder = w.findAll('.see-calendar__day--placeholder')[0]
+    expect(placeholder.attributes('role')).toBeUndefined()
+  })
+
+  it('uses a roving tabindex that starts at the selected date', () => {
+    const w = mount(SeeCalendar, { props: { ...base, modelValue: '2026-06-03' } })
+    expect(dayByText(w, '3').attributes('tabindex')).toBe('0')
+    expect(dayByText(w, '4').attributes('tabindex')).toBe('-1')
+    const none = mount(SeeCalendar, { props: { ...base } })
+    expect(dayByText(none, '1').attributes('tabindex')).toBe('0')
+  })
+
+  it('marks every cell disabled and removes it from the tab order when readonly', () => {
+    const w = mount(SeeCalendar, { props: { ...base, isReadonly: true } })
+    expect(daysOf(w).every((d) => d.attributes('tabindex') === '-1')).toBe(true)
+    expect(dayByText(w, '5').attributes('aria-disabled')).toBe('true')
+  })
+
+  it('selects a date with Enter or Space and ignores repeated keydown', async () => {
+    const w = mount(SeeCalendar, { props: { ...base, isShowConfirm: false } })
+    await dayByText(w, '5').trigger('keydown', { key: ' ', repeat: true })
+    expect(w.emitted('onSelect')).toBeUndefined()
+    await dayByText(w, '5').trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('onSelect')).toHaveLength(1)
+    expect((w.emitted('update:modelValue')?.[0]?.[0] as Date).getDate()).toBe(5)
+    await dayByText(w, '6').trigger('keydown', { key: ' ' })
+    expect((w.emitted('update:modelValue')?.[1]?.[0] as Date).getDate()).toBe(6)
+  })
+
+  it('ignores keyboard activation of disabled dates', async () => {
+    const w = mount(SeeCalendar, { props: { ...base, minDate: '2026-06-10' } })
+    await dayByText(w, '3').trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('onSelect')).toBeUndefined()
+  })
+
+  it('moves focus between dates with Arrow keys without changing the selection', async () => {
+    const w = mount(SeeCalendar, { props: { ...base }, attachTo: document.body })
+    const d10 = dayByText(w, '10')
+    ;(d10.element as HTMLElement).focus()
+    await d10.trigger('keydown', { key: 'ArrowRight' })
+    await nextTick()
+    expect(document.activeElement).toBe(dayByText(w, '11').element)
+    await dayByText(w, '11').trigger('keydown', { key: 'ArrowDown' })
+    await nextTick()
+    expect(document.activeElement).toBe(dayByText(w, '18').element)
+    await dayByText(w, '18').trigger('keydown', { key: 'ArrowUp' })
+    await nextTick()
+    expect(document.activeElement).toBe(dayByText(w, '11').element)
+    await dayByText(w, '11').trigger('keydown', { key: 'ArrowLeft' })
+    await nextTick()
+    expect(document.activeElement).toBe(dayByText(w, '10').element)
+    expect(w.emitted('onSelect')).toBeUndefined()
+    w.unmount()
+  })
+
+  it('gives the confirm button button semantics and confirms with Enter', async () => {
+    const w = mount(SeeCalendar, { props: { ...base, modelValue: '2026-06-03' } })
+    const btn = w.find('.see-calendar__confirm')
+    expect(btn.attributes('role')).toBe('button')
+    expect(btn.attributes('tabindex')).toBe('0')
+    await btn.trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('onConfirm')).toHaveLength(1)
+    const empty = mount(SeeCalendar, { props: { ...base } })
+    expect(empty.find('.see-calendar__confirm').attributes('aria-disabled')).toBe('true')
+    expect(empty.find('.see-calendar__confirm').attributes('tabindex')).toBe('-1')
+    await empty.find('.see-calendar__confirm').trigger('keydown', { key: 'Enter' })
+    expect(empty.emitted('onConfirm')).toBeUndefined()
+  })
+
+  it('keeps rendering the default months when monthsCount is invalid', () => {
+    for (const bad of [NaN, Infinity, 0, -2, null]) {
+      const w = mount(SeeCalendar, { props: { defaultDate: '2026-06-15', monthsCount: bad as any } })
+      expect(w.findAll('.see-calendar__month')).toHaveLength(6)
+    }
+    const frac = mount(SeeCalendar, { props: { defaultDate: '2026-06-15', monthsCount: 2.5 } })
+    expect(frac.findAll('.see-calendar__month')).toHaveLength(2)
+  })
+
+  it('normalizes an out-of-range firstDayOfWeek', () => {
+    const w = mount(SeeCalendar, { props: { ...base, firstDayOfWeek: 9 as any } })
+    const tue = mount(SeeCalendar, { props: { ...base, firstDayOfWeek: 2 } })
+    const leading = (x: ReturnType<typeof mount>) => x.findAll('.see-calendar__day').findIndex((d) => d.find('.see-calendar__day-text').exists())
+    expect(leading(w)).toBe(leading(tue))
+    expect(w.findAll('.see-calendar__weekday').map((d) => d.text())).toEqual(tue.findAll('.see-calendar__weekday').map((d) => d.text()))
+    const neg = mount(SeeCalendar, { props: { ...base, firstDayOfWeek: -1 as any } })
+    const sat = mount(SeeCalendar, { props: { ...base, firstDayOfWeek: 6 } })
+    expect(leading(neg)).toBe(leading(sat))
+  })
+
+  it('swaps minDate and maxDate when minDate is later than maxDate', async () => {
+    const w = mount(SeeCalendar, { props: { ...base, minDate: '2026-06-10', maxDate: '2026-06-05' } })
+    expect(dayByText(w, '7').classes()).not.toContain('see-calendar__day--disabled')
+    expect(dayByText(w, '4').classes()).toContain('see-calendar__day--disabled')
+    expect(dayByText(w, '11').classes()).toContain('see-calendar__day--disabled')
+    await dayByText(w, '7').trigger('tap')
+    expect(w.emitted('onSelect')).toHaveLength(1)
+  })
+
+  it('keeps the default day when formatter returns null', () => {
+    const w = mount(SeeCalendar, { props: { ...base, formatter: (() => null) as any } })
+    expect(dayByText(w, '15').exists()).toBe(true)
+  })
+
+  it('orders a reversed range modelValue so the middle days are highlighted', () => {
+    const w = mount(SeeCalendar, {
+      props: { ...base, mode: 'range', modelValue: ['2026-06-05', '2026-06-02'] }
+    })
+    expect(dayByText(w, '2').classes()).toContain('see-calendar__day--start')
+    expect(dayByText(w, '3').classes()).toContain('see-calendar__day--middle')
+    expect(dayByText(w, '5').classes()).toContain('see-calendar__day--end')
+  })
+
+  it('uses only the first two dates of a range modelValue with extra entries', () => {
+    const w = mount(SeeCalendar, {
+      props: { ...base, mode: 'range', modelValue: ['2026-06-02', '2026-06-04', '2026-06-20'] }
+    })
+    expect(dayByText(w, '20').classes()).not.toContain('see-calendar__day--end')
+    expect(dayByText(w, '4').classes()).toContain('see-calendar__day--end')
+  })
+})
