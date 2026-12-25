@@ -16,6 +16,8 @@
       :aria-valuenow="Math.round(currentHeight)"
       :aria-valuemin="Math.round(resolvedAnchors[0] || 0)"
       :aria-valuemax="Math.round(resolvedAnchors[resolvedAnchors.length - 1] || 0)"
+      tabindex="0"
+      @keydown="onHeaderKeydown"
       @touchstart.stop="onHeaderTouchStart"
       @touchmove.stop.prevent="onTouchMove"
       @touchend.stop="onTouchEnd"
@@ -54,7 +56,7 @@
  * @event {Function} update:height 高度同步
  * @event {Function} onHeightChange 拖拽结束高度变化
  */
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import type { SeeFloatingPanelEmits, SeeFloatingPanelProps } from './type'
 
@@ -100,6 +102,8 @@ const startHeight = ref(0)
 /** Coalesce panel height writes during drag to one frame. */
 let moveRaf: RafHandle = 0
 let pendingHeight: number | null = null
+/** 卸载标记：防止卸载后 rAF 回调或延迟 snapTo 继续写状态/emit */
+let isUnmounted = false
 const animating = ref(false)
 
 const clampToRange = (h: number) => {
@@ -124,6 +128,7 @@ const nearestAnchor = (h: number) => {
 }
 
 const setHeight = (h: number, withTransition: boolean, emitChange: boolean) => {
+  if (isUnmounted) return
   const next = clampToRange(h)
   animating.value = withTransition
   currentHeight.value = next
@@ -157,7 +162,10 @@ const cancelMoveRaf = () => {
 
 const flushPendingMove = () => {
   moveRaf = 0
-  if (pendingHeight === null) return
+  if (isUnmounted || pendingHeight === null) {
+    pendingHeight = null
+    return
+  }
   const next = pendingHeight
   pendingHeight = null
   setHeight(next, false, false)
@@ -171,6 +179,7 @@ const scheduleMoveFlush = () => {
 }
 
 const beginDrag = (clientY: number) => {
+  if (isUnmounted) return
   dragging.value = true
   animating.value = false
   startY.value = clientY
@@ -178,14 +187,14 @@ const beginDrag = (clientY: number) => {
 }
 
 const moveDrag = (clientY: number) => {
-  if (!dragging.value) return
+  if (isUnmounted || !dragging.value) return
   const delta = startY.value - clientY
   pendingHeight = startHeight.value + delta
   scheduleMoveFlush()
 }
 
 const endDrag = () => {
-  if (!dragging.value) return
+  if (isUnmounted || !dragging.value) return
   cancelMoveRaf()
   flushPendingMove()
   dragging.value = false
@@ -193,28 +202,60 @@ const endDrag = () => {
   setHeight(snapped, true, true)
 }
 
-const touchY = (e: TouchEvent | { touches?: Array<{ clientY: number }>; changedTouches?: Array<{ clientY: number }> }) => {
+const touchY = (e: TouchEvent | { touches?: Array<{ clientY: number }>; changedTouches?: Array<{ clientY: number }> }): number | null => {
   const t = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0])
-  return t ? t.clientY : 0
+  return t && typeof t.clientY === 'number' ? t.clientY : null
 }
 
 const onHeaderTouchStart = (e: TouchEvent) => {
-  beginDrag(touchY(e))
+  const y = touchY(e)
+  if (y !== null) beginDrag(y)
 }
 
 const onContentTouchStart = (e: TouchEvent) => {
   if (!props.isContentDraggable) return
-  beginDrag(touchY(e))
+  const y = touchY(e)
+  if (y !== null) beginDrag(y)
 }
 
 const onTouchMove = (e: TouchEvent) => {
-  moveDrag(touchY(e))
+  const y = touchY(e)
+  if (y !== null) moveDrag(y)
 }
 
 const onContentTouchMove = (e: TouchEvent) => {
   if (!props.isContentDraggable) return
-  // 内容可拖时阻止默认，避免与内部滚动冲突的简单策略：始终跟手
-  moveDrag(touchY(e))
+  const y = touchY(e)
+  if (y !== null) moveDrag(y)
+}
+
+const onHeaderKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (isUnmounted) return
+  const anchors = resolvedAnchors.value
+  if (!anchors.length) return
+  if (e.key === 'ArrowUp' || e.key === 'ArrowRight') {
+    e.preventDefault?.()
+    const higher = anchors.find((a) => a > currentHeight.value + 0.5)
+    snapTo(higher ?? anchors[anchors.length - 1])
+  } else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') {
+    e.preventDefault?.()
+    let lower: number | undefined
+    for (let i = anchors.length - 1; i >= 0; i--) {
+      if (anchors[i] < currentHeight.value - 0.5) {
+        lower = anchors[i]
+        break
+      }
+    }
+    snapTo(lower ?? anchors[0])
+  } else if (e.key === 'Home') {
+    e.preventDefault?.()
+    snapTo(anchors[0])
+  } else if (e.key === 'End') {
+    e.preventDefault?.()
+    snapTo(anchors[anchors.length - 1])
+  }
+  // #endif
 }
 
 const onTouchEnd = () => {
@@ -222,6 +263,10 @@ const onTouchEnd = () => {
 }
 
 const snapTo = (anchorOrIndex: number) => {
+  if (isUnmounted) return
+  cancelMoveRaf()
+  pendingHeight = null
+  dragging.value = false
   const anchors = resolvedAnchors.value
   const asIndex = Number.isInteger(anchorOrIndex) && anchorOrIndex >= 0 && anchorOrIndex < anchors.length && !anchors.includes(anchorOrIndex)
   setHeight(asIndex ? anchors[anchorOrIndex] : anchorOrIndex, true, true)
@@ -255,6 +300,13 @@ onMounted(() => {
   const anchors = resolvedAnchors.value
   const initial = props.height > 0 ? props.height : anchors[0]
   setHeight(initial, false, false)
+})
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  dragging.value = false
+  cancelMoveRaf()
+  pendingHeight = null
 })
 
 defineExpose({ snapTo })

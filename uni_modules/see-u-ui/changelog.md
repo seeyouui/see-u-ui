@@ -1,5 +1,7 @@
 ## 未发布
 
+- fix(floating-panel): cancel pending drag rAF on unmount/snapTo, ignore empty touch events, and add keyboard stepping on the slider header
+
 - fix(pull-refresh): guard finish/raf after unmount, cancel pending drag when entering loading, and make touching reactive for track transition
 
 - fix(search): guard doFocus nextTick timer on unmount/re-entry, respect disabled on input/cancel/focus, and add H5 input fallback and a11y roles

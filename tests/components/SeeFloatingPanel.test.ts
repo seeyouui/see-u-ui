@@ -126,4 +126,54 @@ describe('SeeFloatingPanel', () => {
     await header.trigger('touchend', { changedTouches: [{ clientY: 380 }] })
     wrapper.unmount()
   })
+
+  it('cancels pending moveRaf on unmount and ignores snapTo after unmount', async () => {
+    const onUpdateHeight = vi.fn()
+    const wrapper = mount(SeeFloatingPanel, {
+      props: { anchors: [100, 300], height: 100, 'onUpdate:height': onUpdateHeight } as never
+    })
+    await nextTick()
+    const header = wrapper.find('.see-floating-panel__header')
+    await header.trigger('touchstart', { touches: [{ clientY: 500 }] })
+    await header.trigger('touchmove', { touches: [{ clientY: 320 }] })
+    const before = onUpdateHeight.mock.calls.length
+    const exposed = wrapper.vm as unknown as SeeFloatingPanelExpose
+    wrapper.unmount()
+    await flushFrame()
+    exposed.snapTo(300)
+    expect(onUpdateHeight.mock.calls.length).toBe(before)
+  })
+
+  it('snapTo during drag cancels pending moveRaf so the snapped height is not overwritten', async () => {
+    const wrapper = mount(SeeFloatingPanel, {
+      props: { anchors: [100, 250, 400], height: 100 }
+    })
+    await nextTick()
+    const header = wrapper.find('.see-floating-panel__header')
+    await header.trigger('touchstart', { touches: [{ clientY: 500 }] })
+    await header.trigger('touchmove', { touches: [{ clientY: 360 }] })
+    const exposed = wrapper.vm as unknown as SeeFloatingPanelExpose
+    exposed.snapTo(400)
+    await flushFrame()
+    expect(wrapper.find('.see-floating-panel').attributes('style')).toContain('height: 400px')
+    wrapper.unmount()
+  })
+
+  it('supports keyboard stepping (ArrowUp, ArrowDown, Home, End) on the slider header', async () => {
+    const wrapper = mount(SeeFloatingPanel, {
+      props: { anchors: [100, 250, 400], height: 100 }
+    })
+    await nextTick()
+    const header = wrapper.find('.see-floating-panel__header')
+    expect(header.attributes('tabindex')).toBe('0')
+    await header.trigger('keydown', { key: 'ArrowUp' })
+    expect(wrapper.emitted('onHeightChange')?.at(-1)).toEqual([{ height: 250 }])
+    await header.trigger('keydown', { key: 'End' })
+    expect(wrapper.emitted('onHeightChange')?.at(-1)).toEqual([{ height: 400 }])
+    await header.trigger('keydown', { key: 'ArrowDown' })
+    expect(wrapper.emitted('onHeightChange')?.at(-1)).toEqual([{ height: 250 }])
+    await header.trigger('keydown', { key: 'Home' })
+    expect(wrapper.emitted('onHeightChange')?.at(-1)).toEqual([{ height: 100 }])
+    wrapper.unmount()
+  })
 })
