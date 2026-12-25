@@ -152,3 +152,5 @@
 - feat(slide-verify): add SeeSlideVerify human verification slider component
 
 - feat(bill-card): add SeeBillCard bill card with title, bill no and copy, period, amount, due date, overdue days, status and action button
+
+- feat(contract-card): add SeeContractCard contract card with name, contract no and copy, party, term, amount, sign progress, status and action button

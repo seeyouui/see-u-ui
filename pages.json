@@ -387,6 +387,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeContractCard/index",
+      "style": {
+        "navigationBarTitleText": "ContractCard 合同卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",
