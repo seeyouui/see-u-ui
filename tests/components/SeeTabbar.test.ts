@@ -174,3 +174,100 @@ describe('SeeTabbar', () => {
     expect(wrapper.emitted('update:modelValue')![0]).toEqual(['cart'])
   })
 })
+
+describe('SeeTabbar keyboard, focus and edge cases', () => {
+  const tabs = [
+    { name: 'home', text: 'home', icon: '' },
+    { name: 'disabled', text: 'disabled', icon: '', isDisabled: true },
+    { name: 'cart', text: 'cart', icon: '' },
+    { name: 'mine', text: 'mine', icon: '' }
+  ]
+  const centerTabs = [
+    { name: 'home', text: 'home', icon: '' },
+    { name: 'publish', text: 'publish', icon: '', isCenter: true },
+    { name: 'mine', text: 'mine', icon: '' }
+  ]
+
+  it('uses a roving tabindex and removes disabled tabs from the tab order', () => {
+    const w = mount(SeeTabbar, { props: { tabs, modelValue: 'cart' } })
+    expect(w.findAll('.see-tabbar__item').map((i) => i.attributes('tabindex'))).toEqual(['-1', '-1', '0', '-1'])
+    const none = mount(SeeTabbar, { props: { tabs, modelValue: 'missing' } })
+    expect(none.findAll('.see-tabbar__item').map((i) => i.attributes('tabindex'))).toEqual(['0', '-1', '-1', '-1'])
+  })
+
+  it('activates a tab with Enter and Space on H5 and prevents the default Space scroll', async () => {
+    const w = mount(SeeTabbar, { props: { tabs, modelValue: 'home' } })
+    const items = w.findAll('.see-tabbar__item')
+    await items[2].trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('update:modelValue')?.[0]).toEqual(['cart'])
+    expect(w.emitted('onChange')?.[0]).toEqual(['cart', 2])
+    let prevented = false
+    await items[3].trigger('keydown', { key: ' ', preventDefault: () => (prevented = true) })
+    expect(prevented).toBe(true)
+    expect(w.emitted('update:modelValue')?.[1]).toEqual(['mine'])
+    await items[3].trigger('keydown', { key: ' ', repeat: true })
+    expect(w.emitted('update:modelValue')).toHaveLength(2)
+  })
+
+  it('does not activate a disabled tab from the keyboard', async () => {
+    const w = mount(SeeTabbar, { props: { tabs, modelValue: 'home' } })
+    await w.findAll('.see-tabbar__item')[1].trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('onClick')).toBeUndefined()
+  })
+
+  it('moves with arrow keys, skipping disabled tabs, and wraps around', async () => {
+    const w = mount(SeeTabbar, { props: { tabs, modelValue: 'home' } })
+    const items = w.findAll('.see-tabbar__item')
+    await items[0].trigger('keydown', { key: 'ArrowRight' })
+    expect(w.emitted('update:modelValue')?.[0]).toEqual(['cart'])
+    await w.setProps({ modelValue: 'cart' })
+    await items[0].trigger('keydown', { key: 'ArrowLeft' })
+    expect(w.emitted('update:modelValue')?.[1]).toEqual(['mine'])
+    await w.setProps({ modelValue: 'mine' })
+    await items[3].trigger('keydown', { key: 'Home' })
+    expect(w.emitted('update:modelValue')?.[2]).toEqual(['home'])
+    await w.setProps({ modelValue: 'home' })
+    await items[0].trigger('keydown', { key: 'End' })
+    expect(w.emitted('update:modelValue')?.[3]).toEqual(['mine'])
+  })
+
+  it('moves focus to the tab reached with arrow keys', async () => {
+    const w = mount(SeeTabbar, { attachTo: document.body, props: { tabs, modelValue: 'home' } })
+    await w.findAll('.see-tabbar__item')[0].trigger('keydown', { key: 'ArrowRight' })
+    await w.vm.$nextTick()
+    await w.vm.$nextTick()
+    expect(document.activeElement?.textContent?.trim()).toBe('cart')
+  })
+
+  it('triggers the center button from the keyboard without changing the value', async () => {
+    const w = mount(SeeTabbar, { props: { tabs: centerTabs, modelValue: 'home' } })
+    await w.findAll('.see-tabbar__item')[1].trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('onCenterClick')).toHaveLength(1)
+    expect(w.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('switchTab ignores disabled tabs, treats the center button like a tap, and skips the current tab', async () => {
+    const w = mount(SeeTabbar, { props: { tabs, modelValue: 'home' } })
+    ;(w.vm as any).switchTab('disabled')
+    ;(w.vm as any).switchTab('home')
+    expect(w.emitted('update:modelValue')).toBeUndefined()
+    expect(w.emitted('onChange')).toBeUndefined()
+    const c = mount(SeeTabbar, { props: { tabs: centerTabs, modelValue: 'home' } })
+    ;(c.vm as any).switchTab('publish')
+    expect(c.emitted('onCenterClick')).toHaveLength(1)
+    expect(c.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('renders an empty bar when tabs is not an array', () => {
+    for (const bad of [null, 'abc']) {
+      const w = mount(SeeTabbar, { props: { tabs: bad as any } })
+      expect(w.findAll('.see-tabbar__item')).toHaveLength(0)
+    }
+  })
+
+  it('falls back to the first enabled tab in the tab order when the selected tab is removed', async () => {
+    const w = mount(SeeTabbar, { props: { tabs, modelValue: 'mine' } })
+    await w.setProps({ tabs: tabs.slice(0, 3) })
+    expect(w.findAll('.see-tabbar__item').map((i) => i.attributes('tabindex'))).toEqual(['0', '-1', '-1'])
+  })
+})

@@ -11,7 +11,7 @@
       <!-- #endif -->
 
       <!-- Tab 列表 -->
-      <view class="see-tabbar__content" role="tablist">
+      <view ref="contentRef" class="see-tabbar__content" role="tablist">
         <view
           v-for="(tab, index) in internalTabs"
           :key="tab.name"
@@ -25,7 +25,9 @@
           :aria-selected="modelValue === tab.name ? 'true' : 'false'"
           :aria-disabled="tab.isDisabled ? 'true' : 'false'"
           :aria-label="tab.text || String(tab.name)"
+          :tabindex="tabIndex(tab)"
           @tap="handleTabClick(tab, index)"
+          @keydown="handleKeydown($event, tab, index)"
         >
           <!-- 中央凸起按钮 -->
           <view v-if="tab.isCenter" class="see-tabbar__center-btn">
@@ -61,7 +63,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, nextTick, onBeforeUnmount, onMounted, watch } from 'vue'
 import type { TabbarItem, SeeTabbarProps, SeeTabbarEmits, SeeTabbarExpose } from './type'
 
 defineOptions({ name: 'SeeTabbar' })
@@ -88,15 +90,24 @@ const emit = defineEmits<SeeTabbarEmits>()
 /** ---------- state ---------- */
 const safeAreaBottom = ref(20)
 
+// tabs 非数组（null / 字符串等）时按空列表处理，避免 map 抛错
+const normalizeTabs = (val: unknown): TabbarItem[] => (Array.isArray(val) ? (val as TabbarItem[]) : [])
+
 // 维护一份内部 tabs 副本，避免 setBadge / clearBadge 直接 mutate props
-const internalTabs = ref<TabbarItem[]>(props.tabs.map((t) => ({ ...t })))
+const internalTabs = ref<TabbarItem[]>(normalizeTabs(props.tabs).map((t) => ({ ...t })))
 watch(
   () => props.tabs,
   (val) => {
-    internalTabs.value = val.map((t) => ({ ...t }))
+    internalTabs.value = normalizeTabs(val).map((t) => ({ ...t }))
   },
   { deep: true }
 )
+
+let isUnmounted = false
+const contentRef = ref<unknown>(null)
+onBeforeUnmount(() => {
+  isUnmounted = true
+})
 
 onMounted(() => {
   try {
@@ -142,7 +153,7 @@ const placeholderStyle = computed(() => {
 
 /** ---------- methods ---------- */
 const handleTabClick = (tab: TabbarItem, index: number) => {
-  if (tab.isDisabled) return
+  if (isUnmounted || tab.isDisabled) return
 
   emit('onClick', tab.name, index)
 
@@ -162,11 +173,85 @@ const handleTabClick = (tab: TabbarItem, index: number) => {
 }
 
 const switchTab = (name: string | number) => {
+  if (isUnmounted) return
   const index = internalTabs.value.findIndex((t) => t.name === name)
-  if (index !== -1) {
-    emit('update:modelValue', name)
-    emit('onChange', name, index)
+  if (index === -1) return
+  const tab = internalTabs.value[index]
+  // 与点击行为保持一致：禁用项不切换，中央按钮只触发点击事件，当前项不重复触发
+  if (tab.isDisabled) return
+  if (tab.isCenter) {
+    emit('onClick', tab.name, index)
+    emit('onCenterClick')
+    return
   }
+  if (name === props.modelValue) return
+  emit('update:modelValue', name)
+  emit('onChange', name, index)
+}
+
+/** ---------- 键盘操作（H5） ---------- */
+/** roving tabindex：选中项可用时为选中项，否则为第一个可用项 */
+const focusableIndex = computed(() => {
+  const tabs = internalTabs.value
+  const active = tabs.findIndex((t) => t.name === props.modelValue && !t.isDisabled)
+  if (active !== -1) return active
+  return tabs.findIndex((t) => !t.isDisabled)
+})
+
+const tabIndex = (tab: TabbarItem) => {
+  if (tab.isDisabled) return -1
+  return internalTabs.value.indexOf(tab) === focusableIndex.value ? 0 : -1
+}
+
+const focusTab = (index: number) => {
+  nextTick(() => {
+    if (isUnmounted) return
+    const raw = contentRef.value as { $el?: HTMLElement } | HTMLElement | null
+    const root = raw && '$el' in raw ? raw.$el : (raw as HTMLElement | null)
+    const items = root && root.querySelectorAll ? root.querySelectorAll('.see-tabbar__item') : null
+    const el = items ? (items[index] as HTMLElement | undefined) : undefined
+    if (el && typeof el.focus === 'function') el.focus()
+  })
+}
+
+const handleKeydown = (e: KeyboardEvent, tab: TabbarItem, index: number) => {
+  // #ifdef H5
+  if (isUnmounted) return
+  const key = e.key
+  if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
+    e.preventDefault?.()
+    if (e.repeat) return
+    handleTabClick(tab, index)
+    return
+  }
+  const tabs = internalTabs.value
+  const enabled = tabs.map((t, i) => i).filter((i) => !tabs[i].isDisabled)
+  if (enabled.length === 0) return
+  const current = enabled.indexOf(index)
+  let target: number | undefined
+  switch (key) {
+    case 'ArrowRight':
+    case 'ArrowDown':
+      target = enabled[(Math.max(current, 0) + 1) % enabled.length]
+      break
+    case 'ArrowLeft':
+    case 'ArrowUp':
+      target = enabled[(Math.max(current, 0) - 1 + enabled.length) % enabled.length]
+      break
+    case 'Home':
+      target = enabled[0]
+      break
+    case 'End':
+      target = enabled[enabled.length - 1]
+      break
+    default:
+      return
+  }
+  e.preventDefault?.()
+  if (target === undefined) return
+  handleTabClick(tabs[target], target)
+  focusTab(target)
+  // #endif
 }
 
 const setBadge = (name: string | number, badge: string | number) => {

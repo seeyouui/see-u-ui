@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(tabbar): add a roving tabindex and Arrow, Home, End, Enter and Space keyboard navigation on H5, make switchTab ignore disabled tabs and the current tab and treat the center button like a tap, and render an empty bar when tabs is not an array
 - feat(warranty-card): add SeeWarrantyCard warranty card with product, warranty no and copy, start and end dates, remaining days, progress, coverage, status and action button
 
 - fix(radio): make radios focusable with a roving tabindex inside a group, select and move between radios with Enter, Space and arrow keys on H5 while skipping disabled items, propagate readonly from a parent form, expose aria-readonly, and stop re-emitting the group value when the selected radio is chosen again from the keyboard
