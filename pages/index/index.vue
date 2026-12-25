@@ -111,6 +111,7 @@ const list = [
       { en: 'ApprovalCard', zh: '审批卡片', url: '/pages/seeApprovalCard/index' },
       { en: 'ExpenseCard', zh: '报销卡片', url: '/pages/seeExpenseCard/index' },
       { en: 'LeaveCard', zh: '请假卡片', url: '/pages/seeLeaveCard/index' },
+      { en: 'MeetingCard', zh: '会议卡片', url: '/pages/seeMeetingCard/index' },
       { en: 'Installment', zh: '分期付款', url: '/pages/seeInstallment/index' },
       { en: 'InviteCard', zh: '邀请卡片', url: '/pages/seeInviteCard/index' },
       { en: 'BookingCard', zh: '预约卡片', url: '/pages/seeBookingCard/index' },

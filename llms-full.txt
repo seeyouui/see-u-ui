@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 195 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 196 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -6158,6 +6158,43 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-logistics status="signed" latest-text="已签收，感谢使用" @onClick="onDetail" />
+```
+
+### MeetingCard 会议卡片 `<see-meeting-card>`
+
+会议卡片：展示会议标题、会议号（可复制）、组织者、开始/结束时间与会议时长、会议室/地点（或线上会议标记）、参会人数，支持未开始/进行中/已结束/已取消状态；未开始时显示取消与加入/签到按钮，进行中显示加入/签到按钮，已结束与已取消显示查看详情按钮，常用于企业 OA 会议列表、会议室预订与线上会议入口。
+文档: https://www.seeuui.cn/components/meeting-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 会议标题 |
+| meetingNo | `string` | 否 | '' | 会议号/会议 ID（为空时不显示） |
+| organizer | `string` | 否 | '' | 组织者（为空时不显示） |
+| startTime | `string` | 否 | '' | 开始时间文案（为空时显示 -） |
+| endTime | `string` | 否 | '' | 结束时间文案（为空时显示 -） |
+| duration | `string` | 否 | '' | 会议时长文案（如 1 小时、30 分钟） |
+| location | `string` | 否 | '' | 会议室/地点（线上会议且为空时显示“线上会议”；线下且为空时不显示地点行） |
+| isOnline | `boolean` | 否 | false | 是否为线上会议（显示“线上会议”标记；加入按钮默认文案为“加入会议”，线下为“签到”） |
+| attendeeCount | `number \| string` | 否 | '' | 参会人数（数字会追加单位；字符串原样显示；为空、负数或非有限数字时不显示） |
+| status | `'upcoming' \| 'ongoing' \| 'ended' \| 'canceled'` | 否 | 'upcoming' | 状态（非法值回退为 upcoming） |
+| joinText | `string` | 否 | '' | 自定义加入/签到按钮文案（空则线上使用“加入会议”，线下使用“签到”） |
+| cancelText | `string` | 否 | '' | 自定义取消按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制会议号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（未开始为取消与加入/签到，进行中为加入/签到，已结束与已取消为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“会议”、会议标题、会议号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-meeting-card title="产品周会" meeting-no="812 3456 7890" organizer="张三" start-time="12-28 10:00" end-time="12-28 11:00" duration="1 小时" location="3F 会议室 A" :attendee-count="8" status="upcoming" @onJoin="onJoin" @onCancel="onCancel" />
+```
+```html
+<see-meeting-card title="季度复盘" meeting-no="556 1234 0001" organizer="李四" start-time="12-25 14:00" end-time="12-25 15:30" duration="1.5 小时" is-online :attendee-count="24" status="ongoing" @onJoin="onJoin" />
 ```
 
 ### MemberCard 会员卡 `<see-member-card>`

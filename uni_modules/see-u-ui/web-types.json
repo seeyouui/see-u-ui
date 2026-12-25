@@ -12217,6 +12217,177 @@
           ]
         },
         {
+          "name": "see-meeting-card",
+          "description": "会议卡片：展示会议标题、会议号（可复制）、组织者、开始/结束时间与会议时长、会议室/地点（或线上会议标记）、参会人数，支持未开始/进行中/已结束/已取消状态；未开始时显示取消与加入/签到按钮，进行中显示加入/签到按钮，已结束与已取消显示查看详情按钮，常用于企业 OA 会议列表、会议室预订与线上会议入口。",
+          "doc-url": "https://www.seeuui.cn/components/meeting-card/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "会议标题",
+              "default": "''"
+            },
+            {
+              "name": "meetingNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "会议号/会议 ID（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "organizer",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "组织者（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "startTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "开始时间文案（为空时显示 -）",
+              "default": "''"
+            },
+            {
+              "name": "endTime",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "结束时间文案（为空时显示 -）",
+              "default": "''"
+            },
+            {
+              "name": "duration",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "会议时长文案（如 1 小时、30 分钟）",
+              "default": "''"
+            },
+            {
+              "name": "location",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "会议室/地点（线上会议且为空时显示“线上会议”；线下且为空时不显示地点行）",
+              "default": "''"
+            },
+            {
+              "name": "isOnline",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否为线上会议（显示“线上会议”标记；加入按钮默认文案为“加入会议”，线下为“签到”）",
+              "default": "false"
+            },
+            {
+              "name": "attendeeCount",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "参会人数（数字会追加单位；字符串原样显示；为空、负数或非有限数字时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'upcoming' | 'ongoing' | 'ended' | 'canceled'"
+              },
+              "description": "状态（非法值回退为 upcoming）",
+              "default": "'upcoming'"
+            },
+            {
+              "name": "joinText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义加入/签到按钮文案（空则线上使用“加入会议”，线下使用“签到”）",
+              "default": "''"
+            },
+            {
+              "name": "cancelText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义取消按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制会议号按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（未开始为取消与加入/签到，进行中为加入/签到，已结束与已取消为查看详情）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“会议”、会议标题、会议号与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-member-card",
           "description": "会员卡：展示会员等级、昵称或卡号、积分、成长值升级进度与有效期，支持操作按钮与 gold/dark/primary 三种主题，常用于会员中心与个人中心。",
           "doc-url": "https://www.seeuui.cn/components/member-card/",
