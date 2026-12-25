@@ -96,6 +96,7 @@ const list = [
       { en: 'Wallet', zh: '钱包', url: '/pages/seeWallet/index' },
       { en: 'TicketCard', zh: '票券卡片', url: '/pages/seeTicketCard/index' },
       { en: 'RedPacket', zh: '红包', url: '/pages/seeRedPacket/index' },
+      { en: 'QueueCard', zh: '排队卡片', url: '/pages/seeQueueCard/index' },
       { en: 'BookingCard', zh: '预约卡片', url: '/pages/seeBookingCard/index' },
       { en: 'GroupBuy', zh: '拼团', url: '/pages/seeGroupBuy/index' },
       { en: 'FlashSale', zh: '秒杀', url: '/pages/seeFlashSale/index' },

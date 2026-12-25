@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(queue-card): add SeeQueueCard queue card with number, ahead count, wait minutes, status, cancel and refresh buttons
+
 - fix(signature): bind touch and mouse drawing events, ignore empty touch points, end strokes on touchcancel, resolve CSS variable pen and background colors for canvas, and find the real canvas inside the uni-app H5 wrapper
 - feat(booking-card): add SeeBookingCard booking card with time, location, status, cancel and detail buttons
 

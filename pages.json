@@ -317,6 +317,14 @@
     },
 
     {
+      "path": "pages/seeQueueCard/index",
+      "style": {
+        "navigationBarTitleText": "QueueCard 排队卡片",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeBookingCard/index",
       "style": {
         "navigationBarTitleText": "BookingCard 预约卡片",

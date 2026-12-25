@@ -64,6 +64,7 @@ import redPacket from './redPacket'
 import flashSale from './flashSale'
 import groupBuy from './groupBuy'
 import bookingCard from './bookingCard'
+import queueCard from './queueCard'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -140,6 +141,7 @@ const zhCN = {
   ...flashSale['zh-CN'],
   ...groupBuy['zh-CN'],
   ...bookingCard['zh-CN'],
+  ...queueCard['zh-CN'],
   ...textarea['zh-CN'],
   ...select['zh-CN'],
   ...list['zh-CN'],

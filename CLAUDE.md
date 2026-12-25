@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（178 个）
+## 组件清单（179 个）
 
 ### 基础组件
 
@@ -216,6 +216,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-pickup-code>` — 到店自提取货码卡片：分组展示取货码并支持复制，显示状态（待取货/已取货/已失效）、自提点名称、地址、有效期与提示文案。 例：`<see-pickup-code code="83651209" store-name="See 自提点（人民广场店）" address="上海市黄浦区人民大道 1 号" expire-text="请在 12-26 20:00 前取货" />`
 - `<see-price>` — 电商价格展示：货币符号、千分位、小数位、划线原价，支持尺寸与拆分样式，适合商品卡、提交栏与订单金额。 例：`<see-price :price="12800" />`
 - `<see-product-card>` — 商品信息卡片：缩略图、标题、描述、标签、价格/原价与数量，适合订单与商品列表。 例：`<see-product-card title="SeeYouUI 周边 T 恤" desc="纯棉 / 多色可选" thumb="https://www.seeuui.cn/logo.png" :price="89" :origin-price="129" :num="1" :tags="['包邮', '热销']" />`
+- `<see-queue-card>` — 排队取号卡片：展示门店、我的号码、桌型、前方等待数、预计等待分钟、当前叫号与提示，支持排队中/已叫号/已过号/已完成状态，以及取消排队与刷新按钮，常用于餐厅取号、医院叫号与政务大厅排队。 例：`<see-queue-card store-name="海底捞 静安店" queue-no="A128" type-text="小桌 1-2 人" current-no="A120" :ahead="8" :wait-minutes="25" @onCancel="onCancel" @onRefresh="onRefresh" />`
 - `<see-red-packet>` — 红包卡片：展示发送者、祝福语与领取金额，支持未拆/已领取/已过期/已抢完状态、开红包按钮及 red/gold 两种主题，常用于营销活动、节日红包与群红包。 例：`<see-red-packet sender="SeeYouUI" blessing="恭喜发财，大吉大利" expire-text="2026-12-31 前有效" @onOpen="onOpen" />`
 - `<see-refund>` — 退款/售后进度卡片：退款状态与说明、退款金额、退款原因、退款单号（可复制）以及退款进度节点。 例：`<see-refund status="processing" :amount="99" reason="不想要了" refund-no="R20261218001" />`
 - `<see-review>` — 商品评价卡片：头像、昵称（支持匿名）、星级、时间、已购规格、评价内容、图片列表、商家回复与点赞。 例：`<see-review nickname="小明" :rate="4" time="2026-12-18" spec="白色 / 标准版" content="音质不错，佩戴舒适。" :like-count="12" />`
