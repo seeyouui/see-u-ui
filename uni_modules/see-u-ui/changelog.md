@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(steps): make clickable steps focusable and activatable with Enter or Space on H5, remove unreachable future steps from the tab order, render an empty list when steps is not an array, tolerate null step entries, and treat a NaN or fractional current step safely
 - fix(pagination): make prev, next, page and size buttons focusable and activatable with Enter or Space on H5, ignore page clicks while disabled and re-clicks of the current page, clamp an out-of-range current page, and fall back to safe values for invalid total, pageSize, maxPages and size options
 - fix(sidebar): add a roving tabindex and Arrow, Home, End, Enter and Space keyboard navigation on H5, prefer a matching item name over an index so only one item is selected, and tolerate non-array items and null entries
 - fix(tabbar): add a roving tabindex and Arrow, Home, End, Enter and Space keyboard navigation on H5, make switchTab ignore disabled tabs and the current tab and treat the center button like a tap, and render an empty bar when tabs is not an array
