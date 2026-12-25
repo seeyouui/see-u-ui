@@ -90,6 +90,7 @@ import parcelCard from './parcelCard'
 import shiftCard from './shiftCard'
 import overtimeCard from './overtimeCard'
 import deviceCard from './deviceCard'
+import courseCard from './courseCard'
 import installment from './installment'
 import inviteCard from './inviteCard'
 import textarea from './textarea'
@@ -194,6 +195,7 @@ const zhCN = {
   ...shiftCard['zh-CN'],
   ...overtimeCard['zh-CN'],
   ...deviceCard['zh-CN'],
+  ...courseCard['zh-CN'],
   ...installment['zh-CN'],
   ...inviteCard['zh-CN'],
   ...textarea['zh-CN'],
