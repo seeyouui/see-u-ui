@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(dropdown): keep expose open idempotent and skip disabled items, raise the menu bar above the overlay, close the panel when the open item is removed or disabled, close on Escape on H5, and add button semantics and keyboard activation for menu items
 - feat(task-card): add SeeTaskCard task card with reward, progress, todo/doing/claimable/claimed status and action button
 
 - fix(rate): make the slider focusable and support arrow, Home and End keys on H5, and hide decorative half hit areas from assistive tech

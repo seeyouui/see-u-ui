@@ -94,4 +94,6 @@ export interface DropdownContext {
   closeItem: (name: string) => void
   closeAll: () => void
   emitChange: (value: any, name: string) => void
+  /** 同步菜单项禁用状态，禁用展开中的菜单项时关闭面板 */
+  setItemDisabled?: (name: string, disabled: boolean) => void
 }
