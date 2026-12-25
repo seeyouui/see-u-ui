@@ -50,6 +50,7 @@ import orderCard from './orderCard'
 import review from './review'
 import refund from './refund'
 import cartBar from './cartBar'
+import delivery from './delivery'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -112,6 +113,7 @@ const zhCN = {
   ...review['zh-CN'],
   ...refund['zh-CN'],
   ...cartBar['zh-CN'],
+  ...delivery['zh-CN'],
   ...textarea['zh-CN'],
   ...select['zh-CN'],
   ...list['zh-CN'],

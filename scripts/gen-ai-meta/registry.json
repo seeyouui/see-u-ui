@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-18T13:53:57.491Z",
-  "total": 164,
-  "withMeta": 164,
+  "generatedAt": "2026-12-18T14:08:10.796Z",
+  "total": 165,
+  "withMeta": 165,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -4840,6 +4840,75 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeDelivery",
+      "tag": "see-delivery",
+      "title": "配送方式",
+      "titleEn": "Delivery",
+      "category": "业务组件",
+      "description": "配送方式选择：以单选列表展示快递、同城配送、到店自提等方式，显示说明与运费（0 显示免运费），支持禁用单项或整体禁用。",
+      "docUrl": "/components/delivery/",
+      "props": [
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "string | number",
+          "description": "当前选中的配送方式（v-model）",
+          "default": "''"
+        },
+        {
+          "name": "options",
+          "required": false,
+          "type": "DeliveryOption[]",
+          "description": "配送方式列表",
+          "default": "[]"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "标题（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isTitle",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示标题",
+          "default": "true"
+        },
+        {
+          "name": "currency",
+          "required": false,
+          "type": "string",
+          "description": "货币符号",
+          "default": "'¥'"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用整个组件",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-delivery v-model=\"delivery\" :options=\"options\" @onChange=\"onChange\" />"
+        }
+      ],
+      "related": ["SeeRadio", "SeeOrderCard", "SeeSubmitBar", "SeeCartBar"]
     },
     {
       "name": "SeeDescriptions",
