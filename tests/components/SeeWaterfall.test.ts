@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { mount, flushPromises } from '@vue/test-utils'
+import { nextTick } from 'vue'
 import SeeWaterfall from '../../uni_modules/see-u-ui/components/see-waterfall/see-waterfall.vue'
 
 describe('SeeWaterfall 组件测试', () => {
@@ -199,5 +200,159 @@ describe('SeeWaterfall 组件测试', () => {
       const style = wrapper.find('.see-waterfall__columns').attributes('style')
       expect(style).toContain('gap: 20rpx')
     })
+  })
+})
+
+describe('SeeWaterfall observer lifecycle', () => {
+  type Cb = (res: { intersectionRatio: number } | undefined) => void
+  interface FakeObserver {
+    relativeToViewport: ReturnType<typeof vi.fn>
+    observe: ReturnType<typeof vi.fn>
+    disconnect: ReturnType<typeof vi.fn>
+    cb: Cb | null
+  }
+  let created: FakeObserver[] = []
+  let createSpy: ReturnType<typeof vi.fn>
+
+  const installManualObserver = () => {
+    created = []
+    createSpy = vi.fn(() => {
+      const o: FakeObserver = {
+        relativeToViewport: vi.fn(() => o),
+        observe: vi.fn((_sel: string, cb: Cb) => {
+          o.cb = cb
+        }),
+        disconnect: vi.fn(),
+        cb: null
+      }
+      created.push(o)
+      return o
+    })
+    vi.stubGlobal('uni', { ...(globalThis as any).uni, createIntersectionObserver: createSpy })
+  }
+
+  const settle = async () => {
+    await flushPromises()
+    await nextTick()
+    await nextTick()
+  }
+
+  const liveCount = () => created.filter((o) => o.disconnect.mock.calls.length === 0).length
+
+  beforeEach(() => {
+    installManualObserver()
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('observes the footer and emits onLoadMore once while it stays visible', async () => {
+    const w = mount(SeeWaterfall, { props: { hasMore: true, list: [{ id: 1 }] } })
+    await settle()
+    expect(created).toHaveLength(1)
+    expect(created[0].relativeToViewport).toHaveBeenCalledWith({ bottom: 100 })
+    expect(created[0].observe.mock.calls[0][0]).toBe('.see-waterfall__footer')
+    created[0].cb?.({ intersectionRatio: 1 })
+    created[0].cb?.({ intersectionRatio: 1 })
+    expect(w.emitted('onLoadMore')?.length).toBe(1)
+    w.unmount()
+  })
+
+  it('does not create an observer when unmounted before the pending setup runs', async () => {
+    const w = mount(SeeWaterfall, { props: { hasMore: true } })
+    w.unmount()
+    await settle()
+    expect(created).toHaveLength(0)
+  })
+
+  it('does not create an observer when hasMore turns false before the pending setup runs', async () => {
+    const w = mount(SeeWaterfall, { props: { hasMore: false } })
+    await settle()
+    await w.setProps({ hasMore: true })
+    await w.setProps({ hasMore: false })
+    await settle()
+    expect(liveCount()).toBe(0)
+    w.unmount()
+  })
+
+  it('keeps only one live observer when rebuilt twice before render', async () => {
+    const w = mount(SeeWaterfall, { props: { hasMore: true, list: [{ id: 1 }] } })
+    await settle()
+    const vm = w.vm as unknown as { resetLoading: () => void }
+    vm.resetLoading()
+    vm.resetLoading()
+    await settle()
+    expect(liveCount()).toBe(1)
+    w.unmount()
+    expect(liveCount()).toBe(0)
+  })
+
+  it('ignores callbacks from a replaced observer', async () => {
+    const w = mount(SeeWaterfall, { props: { hasMore: true, list: [{ id: 1 }] } })
+    await settle()
+    const first = created[0]
+    await w.setProps({ list: [{ id: 1 }, { id: 2 }] })
+    await settle()
+    expect(created).toHaveLength(2)
+    first.cb?.({ intersectionRatio: 1 })
+    expect(w.emitted('onLoadMore')).toBeUndefined()
+    created[1].cb?.({ intersectionRatio: 1 })
+    expect(w.emitted('onLoadMore')?.length).toBe(1)
+    w.unmount()
+  })
+
+  it('ignores callbacks after unmount and tolerates an empty callback payload', async () => {
+    const w = mount(SeeWaterfall, { props: { hasMore: true } })
+    await settle()
+    const o = created[0]
+    expect(() => o.cb?.(undefined)).not.toThrow()
+    expect(w.emitted('onLoadMore')).toBeUndefined()
+    w.unmount()
+    o.cb?.({ intersectionRatio: 1 })
+    expect(w.emitted('onLoadMore')).toBeUndefined()
+    expect(o.disconnect).toHaveBeenCalled()
+  })
+
+  it('does not throw when the intersection observer cannot be created', async () => {
+    createSpy.mockImplementation(() => {
+      throw new Error('unsupported')
+    })
+    const errors: unknown[] = []
+    const w = mount(SeeWaterfall, {
+      props: { hasMore: true },
+      global: { config: { errorHandler: (e) => errors.push(e) } }
+    })
+    await settle()
+    expect(errors).toHaveLength(0)
+    expect(w.find('.see-waterfall__footer').exists()).toBe(true)
+    w.unmount()
+  })
+})
+
+describe('SeeWaterfall columns and list edge cases', () => {
+  const list = [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }]
+  const counts = (w: ReturnType<typeof mount>) => w.findAll('.see-waterfall__column').map((c) => c.findAll('.see-waterfall__item').length)
+
+  it('floors a fractional column count instead of throwing', () => {
+    const w = mount(SeeWaterfall, { props: { list, columns: 2.5 } })
+    expect(counts(w)).toEqual([3, 2])
+  })
+
+  it('falls back to 2 columns for non-finite column counts', () => {
+    expect(counts(mount(SeeWaterfall, { props: { list, columns: Infinity } }))).toEqual([3, 2])
+    expect(counts(mount(SeeWaterfall, { props: { list, columns: NaN } }))).toEqual([3, 2])
+  })
+
+  it('uses a single column when columns is below 1', () => {
+    expect(counts(mount(SeeWaterfall, { props: { list, columns: 0 } }))).toEqual([5])
+    expect(counts(mount(SeeWaterfall, { props: { list, columns: -2, distribute: 'shortest' } }))).toEqual([5])
+  })
+
+  it('renders an empty container when list is not an array', async () => {
+    const w = mount(SeeWaterfall, { props: { list: null as any, hasMore: true } })
+    expect(w.findAll('.see-waterfall__item')).toHaveLength(0)
+    await w.setProps({ list: undefined as any })
+    expect(w.findAll('.see-waterfall__column')).toHaveLength(2)
   })
 })
