@@ -1929,6 +1929,7 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 | placeholder | `string` | 否 | '' | 占位文案 |
 | title | `string` | 否 | '' | 弹层标题 |
 | isDisabled | `boolean` | 否 | false | 是否禁用 |
+| isReadonly | `boolean` | 否 | false | 是否只读（父级 Form 的 isReadonly 也会生效） |
 | isClearable | `boolean` | 否 | false | 是否可清空 |
 | maxHeight | `string` | 否 | '50vh' | 列表最大高度 |
 | ariaLabel | `string` | 否 | '' | 无障碍标签 |
