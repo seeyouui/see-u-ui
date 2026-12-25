@@ -325,6 +325,14 @@
     },
 
     {
+      "path": "pages/seeTaskCard/index",
+      "style": {
+        "navigationBarTitleText": "TaskCard 任务卡片",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeInstallment/index",
       "style": {
         "navigationBarTitleText": "Installment 分期付款",

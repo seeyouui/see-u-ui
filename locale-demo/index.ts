@@ -101,6 +101,7 @@ import flashSale from './messages/flashSale'
 import groupBuy from './messages/groupBuy'
 import bookingCard from './messages/bookingCard'
 import queueCard from './messages/queueCard'
+import taskCard from './messages/taskCard'
 import installment from './messages/installment'
 import inviteCard from './messages/inviteCard'
 import keyboard from './messages/keyboard'
@@ -280,6 +281,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...groupBuy['zh-CN'],
     ...bookingCard['zh-CN'],
     ...queueCard['zh-CN'],
+    ...taskCard['zh-CN'],
     ...installment['zh-CN'],
     ...inviteCard['zh-CN'],
     ...keyboard['zh-CN'],
@@ -458,6 +460,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...groupBuy.en,
     ...bookingCard.en,
     ...queueCard.en,
+    ...taskCard.en,
     ...installment.en,
     ...inviteCard.en,
     ...keyboard.en,

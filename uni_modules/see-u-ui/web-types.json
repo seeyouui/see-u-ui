@@ -18439,6 +18439,105 @@
           ]
         },
         {
+          "name": "see-task-card",
+          "description": "任务卡片：展示任务标题、说明、奖励文案与完成进度，支持待完成/进行中/可领取/已领取状态与操作按钮，常用于积分任务、新手任务与成长任务列表。",
+          "doc-url": "https://www.seeuui.cn/components/task-card/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "任务标题",
+              "default": "''"
+            },
+            {
+              "name": "desc",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "任务说明",
+              "default": "''"
+            },
+            {
+              "name": "rewardText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "奖励文案（如 +20 积分）",
+              "default": "''"
+            },
+            {
+              "name": "current",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "当前进度",
+              "default": "0"
+            },
+            {
+              "name": "target",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "目标进度（大于 0 时显示进度条）",
+              "default": "0"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'todo' | 'doing' | 'claimable' | 'claimed'"
+              },
+              "description": "状态",
+              "default": "'todo'"
+            },
+            {
+              "name": "buttonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义按钮文案（空则按状态使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isShowButton",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-text",
           "description": "多功能文本组件，通过 mode 处理普通文本/链接/电话/日期/时间距今/金额，并支持数字滚动与打字机效果",
           "doc-url": "https://www.seeuui.cn/components/text/",

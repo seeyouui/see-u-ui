@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（181 个）
+## 组件清单（182 个）
 
 ### 基础组件
 
@@ -226,6 +226,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-sku>` — 商品 SKU 选择弹层：规格树、库存联动、数量步进、加入购物车/立即购买。 例：`<see-sku v-model:show="show" :goods="goods" :sku-tree="skuTree" :sku-list="skuList" @on-buy="onBuy" />`
 - `<see-store-card>` — 门店卡片：展示门店图片、名称、营业状态、地址、距离、营业时间与标签，支持一键拨打电话与导航按钮，常用于门店列表、自提点选择与附近门店。 例：`<see-store-card name="See 门店（人民广场店）" address="上海市黄浦区人民大道 1 号" distance="1.2km" hours="10:00-22:00" phone="021-12345678" @onNavigate="onNavigate" />`
 - `<see-submit-bar>` — 用于订单结算页底部的提交栏。展示合计金额、提示文案与提交按钮，支持禁用/加载、安全区与固定底部，可插槽扩展左侧内容。 例：`<see-submit-bar :price="30.5" button-text="提交订单" @on-submit="onSubmit" />`
+- `<see-task-card>` — 任务卡片：展示任务标题、说明、奖励文案与完成进度，支持待完成/进行中/可领取/已领取状态与操作按钮，常用于积分任务、新手任务与成长任务列表。 例：`<see-task-card title="浏览 3 个商品" desc="每日 0 点刷新" reward-text="+20 积分" :current="1" :target="3" @onAction="onAction" />`
 - `<see-ticket-card>` — 票券卡片：展示标题、场次、时间、地点、座位与分组票券码，支持未使用/已使用/已过期/已退款状态、复制票券码、使用按钮及 primary/orange/dark 三种主题，常用于电影票、演出票与门票订单。 例：`<see-ticket-card title="星际穿越 重映" subtitle="IMAX 3D" time="2026-12-31 19:30" venue="万达影城 3 号厅" seat="6 排 8 座" code="TK20261231001" @onAction="onAction" />`
 - `<see-wallet>` — 钱包卡片：展示余额、冻结金额与积分，支持隐藏/显示金额、充值与提现按钮及 primary/dark 两种主题，常用于个人中心与资产页。 例：`<see-wallet :balance="12345.6" :frozen="200" :points="8600" @onRecharge="onRecharge" @onWithdraw="onWithdraw" />`
 - `<see-watermark>` — 水印组件，在内容区平铺文字水印，支持单行/多行内容、间距、旋转角度、字体样式、层级与全屏 fixed 覆盖 例：`<see-watermark content="SeeYouUI">`

@@ -48,6 +48,7 @@ import { SeeFlashSale } from './components/see-flash-sale/index'
 import { SeeGroupBuy } from './components/see-group-buy/index'
 import { SeeBookingCard } from './components/see-booking-card/index'
 import { SeeQueueCard } from './components/see-queue-card/index'
+import { SeeTaskCard } from './components/see-task-card/index'
 import { SeeInstallment } from './components/see-installment/index'
 import { SeeInviteCard } from './components/see-invite-card/index'
 import { SeeQrcode } from './components/see-qrcode/index'
@@ -229,6 +230,7 @@ const components: Component[] = [
   SeeGroupBuy,
   SeeBookingCard,
   SeeQueueCard,
+  SeeTaskCard,
   SeeInstallment,
   SeeInviteCard,
   SeeQrcode,
