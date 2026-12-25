@@ -24,7 +24,7 @@ import { ref, computed, onMounted, onUnmounted, getCurrentInstance, watch } from
 // #ifndef H5
 import { onPageScroll } from '@dcloudio/uni-app'
 // #endif
-import { raf } from '../../utils/shared/raf'
+import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
 import type { SeeAffixEmits, SeeAffixExpose, SeeAffixProps } from './type'
 
@@ -51,6 +51,12 @@ const fixedWidth = ref(0)
 const fixedTop = ref(0)
 const fixedBottom = ref(0)
 let ticking = false
+let scrollRaf: RafHandle = 0
+/** 卸载标记：H5 与小程序统一忽略卸载后的帧回调与测量回调 */
+let disposed = false
+/** 测量期间又有滚动到达时，记录最新位置并在本次测量结束后补测 */
+let recheck = false
+let recheckPos: number | undefined
 
 const isBottomMode = computed(() => props.offsetBottom !== undefined && props.offsetBottom !== null)
 
@@ -145,12 +151,27 @@ function readExecRects(callback: (rects: { placeholder?: Rect; content?: Rect; c
 }
 
 const handleScroll = (scrollPos?: number) => {
-  if (!props.isEnabled || ticking) return
+  if (disposed || !props.isEnabled) return
+  if (ticking) {
+    recheck = true
+    recheckPos = scrollPos
+    return
+  }
   ticking = true
-  raf(() => {
+  scrollRaf = raf(() => {
+    scrollRaf = 0
+    if (disposed) {
+      ticking = false
+      return
+    }
     readExecRects(({ placeholder, content, container }) => {
+      if (disposed) {
+        ticking = false
+        return
+      }
       if (!placeholder) {
         ticking = false
+        flushRecheck()
         return
       }
       if (!isFixed.value && content && content.height) {
@@ -194,8 +215,20 @@ const handleScroll = (scrollPos?: number) => {
 
       applyFixedState(nextFixed, nextTop, nextBottom, placeholder, pos)
       ticking = false
+      flushRecheck()
     })
   })
+}
+
+function flushRecheck() {
+  if (!recheck || disposed) {
+    recheck = false
+    return
+  }
+  recheck = false
+  const pos = recheckPos
+  recheckPos = undefined
+  handleScroll(pos)
 }
 
 const check: SeeAffixExpose['check'] = (scrollTop) => {
@@ -207,7 +240,6 @@ const handleH5Scroll = () => handleScroll()
 // #endif
 
 // #ifndef H5
-let disposed = false
 onPageScroll((e: { scrollTop: number }) => {
   if (disposed) return
   handleScroll(e.scrollTop)
@@ -224,13 +256,27 @@ watch(
 )
 
 watch(
-  () => [props.isEnabled, props.offsetTop, props.offsetBottom] as const,
-  () => {
-    if (!props.isEnabled) {
-      isFixed.value = false
+  () => props.isEnabled,
+  (enabled) => {
+    if (!enabled) {
+      recheck = false
+      if (isFixed.value) {
+        // 关闭固钉时同步通知状态变化，避免外部仍认为处于固钉状态
+        isFixed.value = false
+        emit('onChange', false)
+        emit('onScroll', { isFixed: false, scrollTop: scrollTopState.value })
+      }
     } else {
-      handleScroll()
+      handleScroll(typeof props.scrollTop === 'number' ? props.scrollTop : undefined)
     }
+  }
+)
+
+// offsetTop / offsetBottom / container 变化后重新测量，避免 fixed 位置或容器边界停留在旧值
+watch(
+  () => [props.offsetTop, props.offsetBottom, props.container] as const,
+  () => {
+    if (props.isEnabled) handleScroll(typeof props.scrollTop === 'number' ? props.scrollTop : undefined)
   }
 )
 
@@ -246,13 +292,17 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  disposed = true
+  recheck = false
+  if (scrollRaf) {
+    cancelRaf(scrollRaf)
+    scrollRaf = 0
+  }
+  ticking = false
   // #ifdef H5
   if (typeof window !== 'undefined') {
     window.removeEventListener('scroll', handleH5Scroll)
   }
-  // #endif
-  // #ifndef H5
-  disposed = true
   // #endif
 })
 

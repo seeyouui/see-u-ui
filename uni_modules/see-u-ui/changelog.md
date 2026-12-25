@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(affix): cancel pending scroll frame on unmount, ignore stale measure callbacks, re-measure the latest scroll during a pending measure, re-measure when offsets or container change, and emit onChange when disabled while fixed
 - feat(group-buy): add SeeGroupBuy group buy card with price, member avatars, remaining count and join button
 
 - feat(flash-sale): add SeeFlashSale flash sale card with price, sold progress, status and buy button
