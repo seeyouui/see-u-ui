@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 188
+版本: 1.3.3 | 组件数: 189
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -211,4 +211,5 @@
 - `<see-ticket-card>` TicketCard 票券卡片：票券卡片：展示标题、场次、时间、地点、座位与分组票券码，支持未使用/已使用/已过期/已退款状态、复制票券码、使用按钮及 primary/orange/dark 三种主题，常用于电影票、演出票与门票订单。 [文档](https://www.seeuui.cn/components/ticket-card/)
 - `<see-train-card>` TrainCard 火车票卡片：火车票卡片：展示车次号、车次类型、出发日期、出发/到达时间与车站、历时、跨天标记、检票口、车厢、座位、席别、乘车人与票价，支持待支付/已出票/已发车/已到达/已退票状态与操作按钮，常用于火车票订单、行程列表与出行提醒。 [文档](https://www.seeuui.cn/components/train-card/)
 - `<see-wallet>` Wallet 钱包：钱包卡片：展示余额、冻结金额与积分，支持隐藏/显示金额、充值与提现按钮及 primary/dark 两种主题，常用于个人中心与资产页。 [文档](https://www.seeuui.cn/components/wallet/)
+- `<see-warranty-card>` WarrantyCard 保修卡：保修卡：展示商品图片、名称、保修单号（可复制）、保修起止日期、剩余天数、保修进度与保障范围，支持保障中/即将到期/已过期/售后中状态与操作按钮，常用于售后服务、电子保修卡与延保服务列表。 [文档](https://www.seeuui.cn/components/warranty-card/)
 - `<see-watermark>` Watermark 水印：水印组件，在内容区平铺文字水印，支持单行/多行内容、间距、旋转角度、字体样式、层级与全屏 fixed 覆盖 [文档](https://www.seeuui.cn/components/watermark/)

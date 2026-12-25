@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 188 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 189 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -6657,6 +6657,40 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-wallet theme="dark" :balance="520" is-hidden />
+```
+
+### WarrantyCard 保修卡 `<see-warranty-card>`
+
+保修卡：展示商品图片、名称、保修单号（可复制）、保修起止日期、剩余天数、保修进度与保障范围，支持保障中/即将到期/已过期/售后中状态与操作按钮，常用于售后服务、电子保修卡与延保服务列表。
+文档: https://www.seeuui.cn/components/warranty-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| name | `string` | 否 | '' | 商品名称 |
+| image | `string` | 否 | '' | 商品图片地址（为空时不显示） |
+| warrantyNo | `string` | 否 | '' | 保修单号（为空时不显示） |
+| startDate | `string` | 否 | '' | 保修开始日期文案 |
+| endDate | `string` | 否 | '' | 保修结束日期文案 |
+| remainingDays | `number \| string` | 否 | 0 | 剩余天数（向下取整且不小于 0，非有限数字按 0 处理；大于总天数时按总天数处理） |
+| totalDays | `number \| string` | 否 | 0 | 保修总天数（向下取整且不小于 0，非有限数字按 0 处理；为 0 时不显示进度条） |
+| coverage | `string` | 否 | '' | 保障范围说明（为空时不显示） |
+| status | `'active' \| 'expiring' \| 'expired' \| 'claimed'` | 否 | 'active' | 状态（非法值回退为 active） |
+| buttonText | `string` | 否 | '' | 自定义按钮文案（空则按状态使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制保修单号按钮 |
+| isShowButton | `boolean` | 否 | true | 是否显示操作按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“保修卡”、商品名称、保修单号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-warranty-card name="See 智能手表 S2" warranty-no="WR202612250001" start-date="2026-01-01" end-date="2027-12-31" :remaining-days="371" :total-days="730" coverage="整机保修，非人为损坏免费维修" @onAction="onAction" @onCopy="onCopy" />
+```
+```html
+<see-warranty-card name="See 蓝牙耳机" warranty-no="WR202612250002" end-date="2027-01-10" :remaining-days="16" :total-days="365" status="expiring" @onAction="onAction" />
 ```
 
 ### Watermark 水印 `<see-watermark>`
