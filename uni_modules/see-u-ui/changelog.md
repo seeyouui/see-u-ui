@@ -202,3 +202,5 @@
 - feat(shift-card): add SeeShiftCard shift card with title, shift code and copy, date and weekday, start/end time and duration, location/post, assignee, handoff note, status, swap, request change, check-in and handoff buttons and detail button
 
 - feat(overtime-card): add SeeOvertimeCard overtime card with title, overtime number and copy, applicant, start/end time and hours, compensation type, reason, status, withdraw, approve and reject buttons and detail button
+
+- feat(device-card): add SeeDeviceCard device card with name, device ID and copy, location, model and firmware, battery and signal levels, last active time, status, toggle, control, reconnect and diagnose buttons and detail button

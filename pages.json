@@ -498,6 +498,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeDeviceCard/index",
+      "style": {
+        "navigationBarTitleText": "DeviceCard 设备卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",

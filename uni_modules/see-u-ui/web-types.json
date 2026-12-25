@@ -6655,6 +6655,186 @@
           ]
         },
         {
+          "name": "see-device-card",
+          "description": "设备卡片：展示设备名称、设备 ID / SN（可复制）、房间/位置、型号与固件版本、电量与信号强度（进度条）、最近活跃时间，支持在线/离线/故障/升级中/待机状态；在线与待机显示开关与控制按钮，离线与故障显示重新连接与诊断按钮，升级中显示查看详情按钮，常用于智能家居、IoT 设备管理与设备运维列表。",
+          "doc-url": "https://www.seeuui.cn/components/device-card/",
+          "attributes": [
+            {
+              "name": "name",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "设备名称",
+              "default": "''"
+            },
+            {
+              "name": "deviceId",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "设备 ID / SN（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "location",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "房间 / 位置（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "model",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "设备型号（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "firmware",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "固件版本（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "battery",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "电量（数字或数字字符串按百分比显示并绘制进度条，限制在 0-100；非数字字符串原样显示；为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "signal",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "信号强度（数字或数字字符串按百分比显示并绘制进度条，限制在 0-100；非数字字符串原样显示；为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "lastActive",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "最近活跃时间文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'online' | 'offline' | 'fault' | 'upgrading' | 'standby'"
+              },
+              "description": "状态（非法值回退为 online）",
+              "default": "'online'"
+            },
+            {
+              "name": "toggleText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义开关按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "controlText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义控制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "reconnectText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义重新连接按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "diagnoseText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义诊断按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制设备 ID 按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（在线/待机为开关与控制，离线/故障为重新连接与诊断，升级中为查看详情）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“设备”、设备名称、设备 ID 与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-divider",
           "description": "水平/垂直分割线，支持虚线、hairline、中间文案与左右对齐；纯线条场景可继续使用 SeeLine",
           "doc-url": "https://www.seeuui.cn/components/divider/",

@@ -121,6 +121,7 @@ const list = [
       { en: 'ParcelCard', zh: '包裹卡片', url: '/pages/seeParcelCard/index' },
       { en: 'ShiftCard', zh: '排班卡片', url: '/pages/seeShiftCard/index' },
       { en: 'OvertimeCard', zh: '加班卡片', url: '/pages/seeOvertimeCard/index' },
+      { en: 'DeviceCard', zh: '设备卡片', url: '/pages/seeDeviceCard/index' },
       { en: 'Installment', zh: '分期付款', url: '/pages/seeInstallment/index' },
       { en: 'InviteCard', zh: '邀请卡片', url: '/pages/seeInviteCard/index' },
       { en: 'BookingCard', zh: '预约卡片', url: '/pages/seeBookingCard/index' },
