@@ -2,7 +2,7 @@
 
 > 一个基于 uni-app + Vue3 + TypeScript 的跨端组件库，支持 H5、小程序、App。组件标签以 `see-` 为前缀。
 
-版本: 1.3.3 | 组件数: 196
+版本: 1.3.3 | 组件数: 197
 
 ## 使用约定
 - 组件标签前缀 `see-`，如 `<see-button>`；PascalCase 组件名如 `SeeButton`。
@@ -168,6 +168,7 @@
 - `<see-address-list>` AddressList 地址列表：收货地址列表。支持选中、默认标签、不可配送分组、编辑与底部新增按钮，适用于订单确认与地址管理页。 [文档](https://www.seeuui.cn/components/address-list/)
 - `<see-approval-card>` ApprovalCard 审批卡片：审批卡片：展示审批标题、审批单号（可复制）、申请人、申请时间、金额与申请事由，支持待审批/已通过/已驳回/已撤回状态；待审批时显示驳回与同意按钮，其他状态显示查看详情按钮，常用于 OA 审批、费用报销与 SaaS 工作流。 [文档](https://www.seeuui.cn/components/approval-card/)
 - `<see-area>` Area 省市区选择：底部弹出的省市区选择器。支持 Vant 风格 areaList 或树形 options，可选 2/3 列，确认后返回码路径与文案。 [文档](https://www.seeuui.cn/components/area/)
+- `<see-attendance-card>` AttendanceCard 考勤卡片：考勤卡片：展示日期/班次标题、地点/Wi-Fi 标签、上班与下班打卡时间、工作时长与备注，支持待打卡/正常/迟到/早退/缺勤/请假状态；待打卡时未上班打卡显示上班打卡按钮、已上班打卡显示下班打卡按钮，迟到/早退/缺勤显示补卡与申诉按钮，正常与请假显示查看详情按钮，常用于企业 HR 考勤打卡、排班记录与异常考勤处理。 [文档](https://www.seeuui.cn/components/attendance-card/)
 - `<see-bank-card>` BankCard 银行卡：银行卡展示卡片：银行名、卡类型、掩码/完整卡号与持卡人，适用于支付方式选择与账户列表。 [文档](https://www.seeuui.cn/components/bank-card/)
 - `<see-bill-card>` BillCard 账单卡片：账单卡片：展示账单标题、账单号（可复制）、账期、应缴金额、缴费截止日期与逾期天数，支持待缴费/已缴费/已逾期/已退款状态与操作按钮，常用于水电燃气账单、信用卡账单与缴费记录列表。 [文档](https://www.seeuui.cn/components/bill-card/)
 - `<see-booking-card>` BookingCard 预约卡片：预约卡片：展示预约项目、副标题、日期、时段、地点、联系人、人数、预约编号与状态，支持待确认/已确认/已完成/已取消状态，以及取消预约与查看详情按钮，常用于服务预约、场地预订与到店预约记录。 [文档](https://www.seeuui.cn/components/booking-card/)

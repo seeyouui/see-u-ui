@@ -80,6 +80,7 @@ import approvalCard from './approvalCard'
 import expenseCard from './expenseCard'
 import leaveCard from './leaveCard'
 import meetingCard from './meetingCard'
+import attendanceCard from './attendanceCard'
 import installment from './installment'
 import inviteCard from './inviteCard'
 import textarea from './textarea'
@@ -174,6 +175,7 @@ const en = {
   ...expenseCard.en,
   ...leaveCard.en,
   ...meetingCard.en,
+  ...attendanceCard.en,
   ...installment.en,
   ...inviteCard.en,
   ...textarea.en,
