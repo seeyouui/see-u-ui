@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(waterfall): skip observer creation scheduled before unmount or superseded by a newer setup, ignore callbacks from replaced observers, tolerate observer creation failure, and normalize invalid column counts and non-array lists
 - feat(receipt-card): add SeeReceiptCard receipt card with merchant, receipt no, time, items, amount, status and action button
 
 - fix(lazyload): skip observer creation scheduled before unmount or superseded by a newer setup, ignore callbacks from replaced observers, and render content when the intersection observer cannot be created
