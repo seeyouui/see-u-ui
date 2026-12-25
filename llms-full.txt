@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 175 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 176 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5575,6 +5575,39 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-filter :show="true" :groups="multiGroups" />
+```
+
+### FlashSale 秒杀 `<see-flash-sale>`
+
+秒杀商品卡片：展示商品图片、标题、秒杀价、原价、已抢进度、时间提示与抢购按钮，支持即将开始/进行中/已抢光/已结束状态，常用于秒杀会场与限时抢购列表。
+文档: https://www.seeuui.cn/components/flash-sale/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 商品标题 |
+| image | `string` | 否 | '' | 商品图片地址 |
+| price | `number` | 否 | 0 | 秒杀价 |
+| originPrice | `number` | 否 | 0 | 原价（不传或为 0 则不显示） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| decimals | `number` | 否 | 2 | 小数位数 |
+| sold | `number` | 否 | 0 | 已抢数量 |
+| total | `number` | 否 | 0 | 总库存 |
+| timeText | `string` | 否 | '' | 倒计时或时间提示文案（如 距结束 01:23:45） |
+| status | `'upcoming' \| 'ongoing' \| 'soldout' \| 'ended'` | 否 | 'ongoing' | 状态 |
+| buttonText | `string` | 否 | '' | 按钮文案（空则按状态使用内置文案） |
+| isShowProgress | `boolean` | 否 | true | 是否显示抢购进度 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击与按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-flash-sale title="无线蓝牙耳机" :price="99" :origin-price="299" :sold="68" :total="100" time-text="距结束 01:23:45" @onBuy="onBuy" />
+```
+```html
+<see-flash-sale title="保温杯" status="soldout" :price="19.9" :origin-price="59" :sold="100" :total="100" />
 ```
 
 ### GiftCard 礼品卡 `<see-gift-card>`
