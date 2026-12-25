@@ -9958,6 +9958,132 @@
           ]
         },
         {
+          "name": "see-member-card",
+          "description": "会员卡：展示会员等级、昵称或卡号、积分、成长值升级进度与有效期，支持操作按钮与 gold/dark/primary 三种主题，常用于会员中心与个人中心。",
+          "doc-url": "https://www.seeuui.cn/components/member-card/",
+          "attributes": [
+            {
+              "name": "level",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "会员等级名称（如 黄金会员）",
+              "default": "''"
+            },
+            {
+              "name": "name",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "会员昵称或卡号",
+              "default": "''"
+            },
+            {
+              "name": "points",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "当前积分",
+              "default": "0"
+            },
+            {
+              "name": "pointsLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "积分标签文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "growth",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "当前成长值",
+              "default": "0"
+            },
+            {
+              "name": "nextGrowth",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "升级所需成长值（小于等于 0 时不显示进度）",
+              "default": "0"
+            },
+            {
+              "name": "growthText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "成长值说明（空且 nextGrowth 大于 0 时显示「成长值 growth/nextGrowth」）",
+              "default": "''"
+            },
+            {
+              "name": "expireText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "有效期说明",
+              "default": "''"
+            },
+            {
+              "name": "isAction",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮",
+              "default": "true"
+            },
+            {
+              "name": "actionText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "操作按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "theme",
+              "value": {
+                "kind": "expression",
+                "type": "'gold' | 'dark' | 'primary'"
+              },
+              "description": "主题",
+              "default": "'gold'"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-modal",
           "description": "居中弹出的模态对话框，v-model:show 控制显隐，支持标题/内容/确认取消按钮、确认按钮类型与加载态、beforeClose 钩子；同时提供命令式 API modal.confirm() / modal.alert() 返回 Promise",
           "doc-url": "https://www.seeuui.cn/components/modal/",
