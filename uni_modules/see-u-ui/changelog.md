@@ -1,6 +1,7 @@
 ## 未发布
 
 - feat(store-card): add SeeStoreCard store card with status, distance, call and navigate
+- fix(swipe-action): settle offset after short swipes and touchcancel, drag relative to open offset, and add action keyboard activation
 
 - fix(drag): cancel drag rAF on unmount/disable, reset moved flag after trailing tap, and add keyboard activation
 
