@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import SeeCheckIn from '../../uni_modules/see-u-ui/components/see-check-in/see-check-in.vue'
 
@@ -58,5 +59,93 @@ describe('SeeCheckIn', () => {
     expect((wrapper.vm as any).streak).toBe(0)
     expect(wrapper.find('.see-check-in__days').exists()).toBe(false)
     expect(wrapper.find('.see-check-in__tip').exists()).toBe(false)
+  })
+})
+
+describe('SeeCheckIn regressions', () => {
+  const pressKey = async (el: Element, key: string, extra: Record<string, unknown> = {}) => {
+    const ev = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...extra })
+    el.dispatchEvent(ev)
+    await nextTick()
+    return ev
+  }
+
+  it('makes the check-in button and day items focusable with button semantics', () => {
+    const wrapper = mount(SeeCheckIn, { props: { days: week } })
+    expect(wrapper.find('.see-check-in__button').attributes('tabindex')).toBe('0')
+    const days = wrapper.findAll('.see-check-in__day')
+    expect(days.map((d) => d.attributes('tabindex'))).toEqual(['0', '0', '0', '0'])
+    expect(days.map((d) => d.attributes('role'))).toEqual(['button', 'button', 'button', 'button'])
+    expect(days[1].attributes('aria-label')).toBe('周二')
+  })
+
+  it('removes the button from the tab order when checked today or disabled, and day items when disabled', () => {
+    const done = mount(SeeCheckIn, { props: { days: week, isCheckedToday: true } })
+    expect(done.find('.see-check-in__button').attributes('tabindex')).toBe('-1')
+    expect(done.findAll('.see-check-in__day')[0].attributes('tabindex')).toBe('0')
+    const dis = mount(SeeCheckIn, { props: { days: week, isDisabled: true } })
+    expect(dis.find('.see-check-in__button').attributes('tabindex')).toBe('-1')
+    for (const d of dis.findAll('.see-check-in__day')) {
+      expect(d.attributes('tabindex')).toBe('-1')
+      expect(d.attributes('aria-disabled')).toBe('true')
+    }
+  })
+
+  it('checks in and clicks a day with Enter or Space, preventing the Space default', async () => {
+    const wrapper = mount(SeeCheckIn, { props: { days: week } })
+    const ev = await pressKey(wrapper.find('.see-check-in__button').element, ' ')
+    expect(ev.defaultPrevented).toBe(true)
+    expect(wrapper.emitted('onCheckIn')).toHaveLength(1)
+    await pressKey(wrapper.findAll('.see-check-in__day')[2].element, 'Enter')
+    expect(wrapper.emitted('onDayClick')).toEqual([[2]])
+    await pressKey(wrapper.findAll('.see-check-in__day')[2].element, 'a')
+    expect(wrapper.emitted('onDayClick')).toHaveLength(1)
+    expect(wrapper.emitted('onCheckIn')).toHaveLength(1)
+  })
+
+  it('ignores repeated activation keys and blocks keyboard activation when checked today or disabled', async () => {
+    const wrapper = mount(SeeCheckIn, { props: { days: week } })
+    await pressKey(wrapper.find('.see-check-in__button').element, 'Enter', { repeat: true })
+    await pressKey(wrapper.findAll('.see-check-in__day')[0].element, ' ', { repeat: true })
+    expect(wrapper.emitted('onCheckIn')).toBeUndefined()
+    expect(wrapper.emitted('onDayClick')).toBeUndefined()
+    await pressKey(wrapper.find('.see-check-in__button').element, 'Enter')
+    expect(wrapper.emitted('onCheckIn')).toHaveLength(1)
+    const done = mount(SeeCheckIn, { props: { days: week, isCheckedToday: true } })
+    await pressKey(done.find('.see-check-in__button').element, 'Enter')
+    expect(done.emitted('onCheckIn')).toBeUndefined()
+    const dis = mount(SeeCheckIn, { props: { days: week, isDisabled: true } })
+    await pressKey(dis.find('.see-check-in__button').element, ' ')
+    await pressKey(dis.findAll('.see-check-in__day')[1].element, 'Enter')
+    expect(dis.emitted('onCheckIn')).toBeUndefined()
+    expect(dis.emitted('onDayClick')).toBeUndefined()
+  })
+
+  it('skips null or non-object day entries and renders nothing for non-array days', async () => {
+    for (const days of [null, 'abc', { 0: 1 }, 3]) {
+      const wrapper = mount(SeeCheckIn, { props: { days } as any })
+      expect(wrapper.findAll('.see-check-in__day'), String(days)).toHaveLength(0)
+    }
+    const wrapper = mount(SeeCheckIn, { props: { days: [null, week[0], undefined, 'x', week[2]] } as any })
+    const days = wrapper.findAll('.see-check-in__day')
+    expect(days).toHaveLength(2)
+    expect(days[1].classes()).toContain('see-check-in__day--today')
+    await days[1].trigger('tap')
+    expect(wrapper.emitted('onDayClick')).toEqual([[1]])
+    expect((wrapper.vm as any).checkedCount).toBe(1)
+  })
+
+  it('normalizes invalid streak values', () => {
+    for (const [streak, expected] of [
+      [NaN, 0],
+      [Infinity, 0],
+      [-Infinity, 0],
+      [-3, 0],
+      [2.7, 2],
+      ['3', 3]
+    ] as [unknown, number][]) {
+      const wrapper = mount(SeeCheckIn, { props: { streak } as any })
+      expect((wrapper.vm as any).streak, String(streak)).toBe(expected)
+    }
   })
 })
