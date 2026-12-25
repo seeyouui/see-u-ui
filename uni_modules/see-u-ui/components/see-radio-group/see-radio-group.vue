@@ -19,8 +19,9 @@
  * @property {String}                      checkedColor 选中时颜色
  * @property {String}                      name         表单字段名
  */
-import { computed, provide, inject } from 'vue'
+import { computed, provide, inject, shallowReactive } from 'vue'
 import { formKey, radioGroupKey } from '../../utils/shared/form-keys'
+import type { RadioGroupItem } from '../see-radio/type'
 
 defineOptions({ name: 'SeeRadioGroup' })
 
@@ -75,7 +76,7 @@ const mergedDisabled = computed(() => {
 
 /** 实际只读状态（考虑 Form 联动） */
 const mergedReadonly = computed(() => {
-  return props.isReadonly || false
+  return props.isReadonly || formContext?.props?.isReadonly || false
 })
 
 /** 样式类 */
@@ -94,8 +95,22 @@ const groupClasses = computed(() => {
  */
 const updateValue = (label: string | number | boolean) => {
   if (mergedDisabled.value || mergedReadonly.value) return
+  // 重复选择当前项不重复触发更新
+  if (label === props.modelValue) return
   emit('update:modelValue', label)
   emit('onChange', label)
+}
+
+/** 已注册的子 Radio（按注册顺序） */
+const items = shallowReactive<RadioGroupItem[]>([])
+
+const register = (item: RadioGroupItem) => {
+  if (!items.includes(item)) items.push(item)
+}
+
+const unregister = (item: RadioGroupItem) => {
+  const index = items.indexOf(item)
+  if (index > -1) items.splice(index, 1)
 }
 
 /** 向子组件提供上下文 */
@@ -118,7 +133,10 @@ provide(radioGroupKey, {
   get checkedColor() {
     return props.checkedColor
   },
-  updateValue
+  updateValue,
+  register,
+  unregister,
+  items
 })
 </script>
 

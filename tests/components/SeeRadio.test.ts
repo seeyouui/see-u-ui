@@ -65,3 +65,114 @@ describe('SeeRadioGroup', () => {
     expect(wrapper.emitted('update:modelValue')).toBeFalsy()
   })
 })
+
+describe('SeeRadio keyboard, focus and form state', () => {
+  const group = (props: Record<string, unknown>, children?: any[]) =>
+    mount(SeeRadioGroup, {
+      attachTo: document.body,
+      props,
+      slots: {
+        default: () =>
+          children || [
+            h(SeeRadio, { label: 'a' }, () => 'a'),
+            h(SeeRadio, { label: 'b', isDisabled: true }, () => 'b'),
+            h(SeeRadio, { label: 'c' }, () => 'c'),
+            h(SeeRadio, { label: 'd' }, () => 'd')
+          ]
+      }
+    })
+
+  it('is focusable standalone and removed from the tab order when disabled', () => {
+    expect(mount(SeeRadio, { props: { label: 'a' } }).attributes('tabindex')).toBe('0')
+    expect(mount(SeeRadio, { props: { label: 'a', isDisabled: true } }).attributes('tabindex')).toBe('-1')
+  })
+
+  it('uses a roving tabindex in a group', async () => {
+    const g = group({ modelValue: 'c' })
+    await nextTick()
+    await nextTick()
+    expect(g.findAll('.see-radio').map((i) => i.attributes('tabindex'))).toEqual(['-1', '-1', '0', '-1'])
+    await g.setProps({ modelValue: '' })
+    await nextTick()
+    expect(g.findAll('.see-radio').map((i) => i.attributes('tabindex'))).toEqual(['0', '-1', '-1', '-1'])
+  })
+
+  it('selects with Enter and Space on H5 and prevents the default Space scroll', async () => {
+    const w = mount(SeeRadio, { props: { label: 'a', modelValue: '' } })
+    let prevented = false
+    await w.trigger('keydown', { key: ' ', preventDefault: () => (prevented = true) })
+    expect(prevented).toBe(true)
+    expect(w.emitted('update:modelValue')?.[0]).toEqual(['a'])
+    const g = group({ modelValue: 'a' })
+    await nextTick()
+    await g.findAll('.see-radio')[2].trigger('keydown', { key: 'Enter' })
+    expect(g.emitted('update:modelValue')?.[0]).toEqual(['c'])
+  })
+
+  it('moves selection with arrow keys, skipping disabled items, and wraps around', async () => {
+    const g = group({ modelValue: 'a' })
+    await nextTick()
+    const items = g.findAll('.see-radio')
+    await items[0].trigger('keydown', { key: 'ArrowDown' })
+    expect(g.emitted('update:modelValue')?.[0]).toEqual(['c'])
+    await g.setProps({ modelValue: 'c' })
+    await items[2].trigger('keydown', { key: 'ArrowRight' })
+    expect(g.emitted('update:modelValue')?.[1]).toEqual(['d'])
+    await g.setProps({ modelValue: 'd' })
+    await items[3].trigger('keydown', { key: 'ArrowDown' })
+    expect(g.emitted('update:modelValue')?.[2]).toEqual(['a'])
+    await g.setProps({ modelValue: 'a' })
+    await items[0].trigger('keydown', { key: 'ArrowUp' })
+    expect(g.emitted('update:modelValue')?.[3]).toEqual(['d'])
+    await items[0].trigger('keydown', { key: 'End' })
+    expect(g.emitted('update:modelValue')?.[4]).toEqual(['d'])
+  })
+
+  it('moves focus to the newly selected radio', async () => {
+    const g = group({ modelValue: 'a' })
+    await nextTick()
+    await g.findAll('.see-radio')[0].trigger('keydown', { key: 'ArrowRight' })
+    await nextTick()
+    await nextTick()
+    expect(document.activeElement?.textContent).toBe('c')
+  })
+
+  it('does not change selection from the keyboard when the group is readonly', async () => {
+    const g = group({ modelValue: 'a', isReadonly: true })
+    await nextTick()
+    const items = g.findAll('.see-radio')
+    expect(items[0].attributes('aria-readonly')).toBe('true')
+    expect(items[0].attributes('tabindex')).toBe('-1')
+    await items[0].trigger('keydown', { key: 'ArrowDown' })
+    await items[2].trigger('keydown', { key: 'Enter' })
+    expect(g.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('does not re-emit when the already selected radio is chosen from the keyboard', async () => {
+    const g = group({ modelValue: 'a' })
+    await nextTick()
+    await g.findAll('.see-radio')[0].trigger('keydown', { key: 'Enter' })
+    expect(g.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('respects readonly inherited from a parent form', async () => {
+    const { defineComponent, provide } = await import('vue')
+    const { formKey } = await import('../../uni_modules/see-u-ui/utils/shared/form-keys')
+    const Host = defineComponent({
+      components: { SeeRadioGroup, SeeRadio },
+      setup() {
+        provide(formKey, { props: { isReadonly: true } } as any)
+      },
+      template: '<view><SeeRadioGroup modelValue="a"><SeeRadio label="a" /><SeeRadio label="c" /></SeeRadioGroup><SeeRadio label="z" /></view>'
+    })
+    const w = mount(Host)
+    await nextTick()
+    const radios = w.findAll('.see-radio')
+    expect(radios[1].attributes('aria-disabled')).toBe('true')
+    expect(radios[1].attributes('aria-readonly')).toBe('true')
+    await radios[1].trigger('click')
+    await radios[2].trigger('click')
+    expect(w.findComponent(SeeRadioGroup).emitted('update:modelValue')).toBeUndefined()
+    expect(w.findAllComponents(SeeRadio)[2].emitted('update:modelValue')).toBeUndefined()
+  })
+})

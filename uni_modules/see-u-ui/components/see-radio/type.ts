@@ -73,6 +73,22 @@ export interface RadioGroupContext {
   checkedColor: string
   /** 更新选中值 */
   updateValue: (label: string | number | boolean) => void
+  /** 注册子 Radio（用于方向键导航与 roving tabindex） */
+  register?: (item: RadioGroupItem) => void
+  /** 注销子 Radio */
+  unregister?: (item: RadioGroupItem) => void
+  /** 已注册的子 Radio 列表（按注册顺序） */
+  items?: RadioGroupItem[]
+}
+
+/** 注册到 RadioGroup 的子 Radio */
+export interface RadioGroupItem {
+  /** 选项值 */
+  label: string | number | boolean
+  /** 是否禁用或只读（不可通过键盘选中） */
+  isUnavailable: () => boolean
+  /** 聚焦该 Radio（H5） */
+  focus: () => void
 }
 
 export type { FormContext } from '../../utils/shared/form-types'
