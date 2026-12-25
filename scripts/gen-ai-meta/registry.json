@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T05:36:32.191Z",
-  "total": 179,
-  "withMeta": 179,
+  "generatedAt": "2026-12-25T05:43:51.768Z",
+  "total": 180,
+  "withMeta": 180,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -8347,6 +8347,135 @@
         }
       ],
       "related": ["SeeInput", "SeeTag", "SeeSelect", "SeeForm"]
+    },
+    {
+      "name": "SeeInviteCard",
+      "tag": "see-invite-card",
+      "title": "邀请卡片",
+      "titleEn": "InviteCard",
+      "category": "业务组件",
+      "description": "邀请好友卡片：展示标题、说明、邀请码（可复制）、奖励说明、已邀请人数、累计奖励与目标进度，支持进行中/已完成/已结束状态与立即邀请按钮，常用于拉新活动、分销推广与会员邀请。",
+      "docUrl": "/components/invite-card/",
+      "props": [
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "标题（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "desc",
+          "required": false,
+          "type": "string",
+          "description": "说明文案",
+          "default": "''"
+        },
+        {
+          "name": "inviteCode",
+          "required": false,
+          "type": "string",
+          "description": "邀请码",
+          "default": "''"
+        },
+        {
+          "name": "rewardText",
+          "required": false,
+          "type": "string",
+          "description": "奖励说明文案",
+          "default": "''"
+        },
+        {
+          "name": "invited",
+          "required": false,
+          "type": "number",
+          "description": "已邀请人数",
+          "default": "0"
+        },
+        {
+          "name": "reward",
+          "required": false,
+          "type": "number",
+          "description": "累计奖励",
+          "default": "0"
+        },
+        {
+          "name": "target",
+          "required": false,
+          "type": "number",
+          "description": "邀请目标人数（大于 0 时显示进度条）",
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'active' | 'completed' | 'expired'",
+          "description": "状态",
+          "default": "'active'"
+        },
+        {
+          "name": "statusText",
+          "required": false,
+          "type": "string",
+          "description": "自定义状态文案（空则按状态使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "copyText",
+          "required": false,
+          "type": "string",
+          "description": "复制按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "inviteText",
+          "required": false,
+          "type": "string",
+          "description": "邀请按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isCopyable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示复制按钮",
+          "default": "true"
+        },
+        {
+          "name": "isShowInvite",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示邀请按钮",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击并隐藏操作按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-invite-card invite-code=\"SEE2026\" reward-text=\"每邀请 1 位好友得 20 积分\" :invited=\"3\" :reward=\"60\" :target=\"5\" @onCopy=\"onCopy\" @onInvite=\"onInvite\" />"
+        },
+        {
+          "title": "已完成",
+          "code": "<see-invite-card invite-code=\"SEE2026\" :invited=\"5\" :target=\"5\" status=\"completed\" />"
+        }
+      ],
+      "related": ["SeeShareSheet", "SeeMemberCard", "SeeRedPacket", "SeeCheckIn"]
     },
     {
       "name": "SeeInvoice",

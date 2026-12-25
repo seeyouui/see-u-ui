@@ -9148,6 +9148,150 @@
           ]
         },
         {
+          "name": "see-invite-card",
+          "description": "邀请好友卡片：展示标题、说明、邀请码（可复制）、奖励说明、已邀请人数、累计奖励与目标进度，支持进行中/已完成/已结束状态与立即邀请按钮，常用于拉新活动、分销推广与会员邀请。",
+          "doc-url": "https://www.seeuui.cn/components/invite-card/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "标题（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "desc",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "说明文案",
+              "default": "''"
+            },
+            {
+              "name": "inviteCode",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "邀请码",
+              "default": "''"
+            },
+            {
+              "name": "rewardText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "奖励说明文案",
+              "default": "''"
+            },
+            {
+              "name": "invited",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "已邀请人数",
+              "default": "0"
+            },
+            {
+              "name": "reward",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "累计奖励",
+              "default": "0"
+            },
+            {
+              "name": "target",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "邀请目标人数（大于 0 时显示进度条）",
+              "default": "0"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'active' | 'completed' | 'expired'"
+              },
+              "description": "状态",
+              "default": "'active'"
+            },
+            {
+              "name": "statusText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义状态文案（空则按状态使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "inviteText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "邀请按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowInvite",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示邀请按钮",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击并隐藏操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-invoice",
           "description": "订单页发票信息卡片：未填写态与展示态，支持个人/企业抬头、税号、默认标记与缺税号提示。",
           "doc-url": "https://www.seeuui.cn/components/invoice/",

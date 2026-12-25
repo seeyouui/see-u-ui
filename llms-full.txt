@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 179 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 180 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5745,6 +5745,40 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-group-buy title="保温杯" status="success" :price="19.9" :group-size="2" :joined="2" />
+```
+
+### InviteCard 邀请卡片 `<see-invite-card>`
+
+邀请好友卡片：展示标题、说明、邀请码（可复制）、奖励说明、已邀请人数、累计奖励与目标进度，支持进行中/已完成/已结束状态与立即邀请按钮，常用于拉新活动、分销推广与会员邀请。
+文档: https://www.seeuui.cn/components/invite-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| title | `string` | 否 | '' | 标题（空则使用内置文案） |
+| desc | `string` | 否 | '' | 说明文案 |
+| inviteCode | `string` | 否 | '' | 邀请码 |
+| rewardText | `string` | 否 | '' | 奖励说明文案 |
+| invited | `number` | 否 | 0 | 已邀请人数 |
+| reward | `number` | 否 | 0 | 累计奖励 |
+| target | `number` | 否 | 0 | 邀请目标人数（大于 0 时显示进度条） |
+| status | `'active' \| 'completed' \| 'expired'` | 否 | 'active' | 状态 |
+| statusText | `string` | 否 | '' | 自定义状态文案（空则按状态使用内置文案） |
+| copyText | `string` | 否 | '' | 复制按钮文案（空则使用内置文案） |
+| inviteText | `string` | 否 | '' | 邀请按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制按钮 |
+| isShowInvite | `boolean` | 否 | true | 是否显示邀请按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击并隐藏操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-invite-card invite-code="SEE2026" reward-text="每邀请 1 位好友得 20 积分" :invited="3" :reward="60" :target="5" @onCopy="onCopy" @onInvite="onInvite" />
+```
+```html
+<see-invite-card invite-code="SEE2026" :invited="5" :target="5" status="completed" />
 ```
 
 ### Invoice 发票信息 `<see-invoice>`
