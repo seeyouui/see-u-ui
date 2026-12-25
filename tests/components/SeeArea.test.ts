@@ -109,3 +109,122 @@ describe('SeeArea', () => {
     expect(wrapper.emitted('onCancel')).toBeTruthy()
   })
 })
+
+// ==================== 回归：键盘与无效数据 ====================
+import { nextTick } from 'vue'
+
+const pressAreaKey = async (el: Element, key: string, extra: Record<string, unknown> = {}) => {
+  const ev = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...extra })
+  el.dispatchEvent(ev)
+  await nextTick()
+  await nextTick()
+  return ev
+}
+
+describe('SeeArea regressions', () => {
+  const mountFixed = (props: Record<string, unknown> = {}) =>
+    mount(SeeArea, {
+      props: { show: true, options: tree, ...props } as never,
+      attachTo: document.body,
+      global: {
+        stubs: {
+          SeePopup: {
+            name: 'SeePopup',
+            props: ['show'],
+            template: '<div class="stub-popup" v-if="show"><slot /></div>'
+          }
+        }
+      }
+    })
+
+  it('makes toolbar buttons focusable and gives each column a roving tabindex', () => {
+    const wrapper = mountFixed()
+    expect(wrapper.find('.see-area__cancel').attributes('tabindex')).toBe('0')
+    expect(wrapper.find('.see-area__confirm').attributes('tabindex')).toBe('0')
+    expect(wrapper.findAll('.see-area__column').map((c) => c.attributes('role'))).toEqual(['listbox', 'listbox', 'listbox'])
+    expect(wrapper.findAll('.see-area__item').map((i) => i.attributes('tabindex'))).toEqual(['0', '-1', '0', '-1', '0', '-1'])
+    expect(wrapper.findAll('.see-area__item').map((i) => i.attributes('aria-selected'))).toEqual(['true', 'false', 'true', 'false', 'true', 'false'])
+    wrapper.unmount()
+  })
+
+  it('selects an option with Enter or Space on H5 and ignores repeated keys', async () => {
+    const wrapper = mountFixed()
+    const items = wrapper.findAll('.see-area__item')
+    const ev = await pressAreaKey(items[1].element, 'Enter')
+    expect(ev.defaultPrevented).toBe(true)
+    expect((wrapper.emitted('onChange')?.[0]?.[0] as { codes: string[] }).codes).toEqual(['11', '1101', '110105'])
+    await pressAreaKey(wrapper.findAll('.see-area__item')[0].element, ' ', { repeat: true })
+    expect(wrapper.emitted('onChange')).toHaveLength(1)
+    wrapper.unmount()
+  })
+
+  it('moves focus within a column with ArrowDown and ArrowUp', async () => {
+    const wrapper = mountFixed()
+    const items = wrapper.findAll('.see-area__item')
+    await pressAreaKey(items[0].element, 'ArrowDown')
+    expect(document.activeElement?.textContent?.trim()).toBe('北京市')
+    await pressAreaKey(document.activeElement as Element, 'ArrowUp')
+    expect(document.activeElement?.textContent?.trim()).toBe('浙江省')
+    expect(wrapper.emitted('onChange')).toBeUndefined()
+    wrapper.unmount()
+  })
+
+  it('confirms or cancels from the toolbar with the keyboard and cancels on Escape', async () => {
+    const wrapper = mountFixed({ modelValue: ['33', '3301', '330110'] })
+    await pressAreaKey(wrapper.find('.see-area__confirm').element, ' ')
+    expect((wrapper.emitted('onConfirm')?.[0]?.[0] as { codes: string[] }).codes).toEqual(['33', '3301', '330110'])
+    await pressAreaKey(wrapper.find('.see-area__cancel').element, 'Enter')
+    expect(wrapper.emitted('onCancel')).toHaveLength(1)
+    await pressAreaKey(wrapper.find('.see-area').element, 'Escape')
+    expect(wrapper.emitted('onCancel')).toHaveLength(2)
+    wrapper.unmount()
+  })
+
+  it('renders safely when options is not an array, contains null entries or children is not an array', () => {
+    for (const bad of [null, 'x']) {
+      const wrapper = mountFixed({ options: bad })
+      expect(wrapper.findAll('.see-area__column')).toHaveLength(3)
+      expect(wrapper.findAll('.see-area__item').map((i) => i.text())).toEqual(['-', '-', '-'])
+      wrapper.unmount()
+    }
+    const mixed = mountFixed({ options: [null, ...tree] })
+    expect(mixed.findAll('.see-area__item').map((i) => i.text())).toEqual(['浙江省', '北京市', '杭州市', '宁波市', '西湖区', '余杭区'])
+    mixed.unmount()
+    const child = mountFixed({ options: [{ text: 'a', value: 1, children: 'x' }] })
+    expect(child.findAll('.see-area__item').map((i) => i.text())).toEqual(['a', '-', '-'])
+    child.unmount()
+  })
+
+  it('falls back to options when areaList is not an object and tolerates non-object list fields', () => {
+    const wrapper = mountFixed({ areaList: 'x' })
+    expect(wrapper.findAll('.see-area__item').map((i) => i.text())).toEqual(['浙江省', '北京市', '杭州市', '宁波市', '西湖区', '余杭区'])
+    wrapper.unmount()
+    const fields = mountFixed({ areaList: { province_list: null } })
+    expect(fields.findAll('.see-area__item').map((i) => i.text())).toEqual(['-', '-', '-'])
+    fields.unmount()
+  })
+
+  it('treats a non-array modelValue as no selection', async () => {
+    const wrapper = mountFixed({ modelValue: '33' })
+    expect(wrapper.findAll('.see-area__item').map((i) => i.text())).toEqual(['浙江省', '北京市', '杭州市', '宁波市', '西湖区', '余杭区'])
+    await wrapper.find('.see-area__confirm').trigger('tap')
+    expect((wrapper.emitted('onConfirm')?.[0]?.[0] as { codes: string[] }).codes).toEqual(['33', '3301', '330106'])
+    wrapper.unmount()
+  })
+
+  it('normalizes an invalid, out-of-range or fractional columnsNum', () => {
+    const cases: Array<[unknown, number]> = [
+      [NaN, 3],
+      [null, 3],
+      [0, 2],
+      [1, 2],
+      [5, 3],
+      [2.5, 2]
+    ]
+    for (const [columnsNum, expected] of cases) {
+      const wrapper = mountFixed({ columnsNum })
+      expect(wrapper.findAll('.see-area__column'), String(columnsNum)).toHaveLength(expected)
+      wrapper.unmount()
+    }
+  })
+})
