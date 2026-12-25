@@ -89,6 +89,8 @@ export interface TabsContext {
   activeName: import('vue').Ref<string | number>
   registerPane: (pane: SeeTabPaneProps) => void
   unregisterPane: (name: string | number) => void
+  /** 原地更新已注册 pane 的展示信息，保持标签顺序 */
+  updatePane?: (pane: SeeTabPaneProps) => void
   isLazy: import('vue').ComputedRef<boolean>
   isCache: import('vue').ComputedRef<boolean>
 }

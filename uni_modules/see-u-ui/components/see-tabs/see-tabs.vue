@@ -25,7 +25,9 @@
             :aria-selected="activeName === pane.name ? 'true' : 'false'"
             :aria-disabled="pane.isDisabled ? 'true' : 'false'"
             :aria-label="pane.title || undefined"
+            :tabindex="tabIndex(pane)"
             @tap="handleTabClick(pane)"
+            @keydown="handleTabKeydown($event, pane)"
           >
             <text class="see-tabs__tab-text" :style="{ color: activeName === pane.name ? activeColorVar : inactiveColorVar }">
               {{ pane.title }}
@@ -55,7 +57,9 @@
           :aria-selected="activeName === pane.name ? 'true' : 'false'"
           :aria-disabled="pane.isDisabled ? 'true' : 'false'"
           :aria-label="pane.title || undefined"
+          :tabindex="tabIndex(pane)"
           @tap="handleTabClick(pane)"
+          @keydown="handleTabKeydown($event, pane)"
         >
           <text class="see-tabs__tab-text" :style="{ color: activeName === pane.name ? activeColorVar : inactiveColorVar }">
             {{ pane.title }}
@@ -122,15 +126,19 @@ const scrollLeft = ref(0)
 /** Coalesce scrollLeft indicator corrections to one frame. */
 let scrollRaf: RafHandle = 0
 let pendingScrollLeft: number | null = null
+/** 卸载标记：防止卸载后测量回调或滚动帧继续写状态 */
+let isUnmounted = false
 const instance = getCurrentInstance()
 
 const measureTabs = () => {
-  if (!instance) return
+  if (!instance || isUnmounted) return
   nextTick(() => {
+    if (isUnmounted) return
     const query = createScopedSelectorQuery(instance)
     query.selectAll('.see-tabs__tab').boundingClientRect()
     query.select('.see-tabs__nav-inner').boundingClientRect()
     query.exec((res) => {
+      if (isUnmounted || !res) return
       const rects = res[0] as Array<{ left: number; width: number } | null>
       const container = res[1] as { left: number } | null
       const containerLeft = container?.left || 0
@@ -204,6 +212,15 @@ const unregisterPane = (name: string | number) => {
   panes.value = panes.value.filter((p) => p.name !== name)
 }
 
+const updatePane = (pane: SeeTabPaneProps) => {
+  const index = panes.value.findIndex((p) => p.name === pane.name)
+  if (index === -1) {
+    panes.value.push(pane)
+    return
+  }
+  panes.value[index] = pane
+}
+
 // 用 computed 保持响应式，避免父组件改 isLazy/isCache 后子组件感知不到
 const isLazyRef = computed(() => props.isLazy)
 const isCacheRef = computed(() => props.isCache)
@@ -212,6 +229,7 @@ provide<TabsContext>('see-tabs', {
   activeName,
   registerPane,
   unregisterPane,
+  updatePane,
   isLazy: isLazyRef,
   isCache: isCacheRef
 })
@@ -246,7 +264,10 @@ const cancelScrollRaf = () => {
 
 const flushPendingScroll = () => {
   scrollRaf = 0
-  if (pendingScrollLeft === null) return
+  if (isUnmounted || pendingScrollLeft === null) {
+    pendingScrollLeft = null
+    return
+  }
   scrollLeft.value = pendingScrollLeft
   pendingScrollLeft = null
 }
@@ -273,10 +294,75 @@ const addTab = (tab: SeeTabPaneProps) => {
 }
 
 const removeTab = (name: string | number) => {
+  const removedIndex = panes.value.findIndex((p) => p.name === name)
   unregisterPane(name)
-  if (activeName.value === name && panes.value.length > 0) {
-    switchTo(panes.value[0].name)
+  if (activeName.value !== name || panes.value.length === 0) return
+  // 优先选择被移除标签之后（否则之前）最近的可用标签，跳过禁用项
+  const after = panes.value.slice(Math.max(removedIndex, 0)).find((p) => !p.isDisabled)
+  const before = [...panes.value.slice(0, Math.max(removedIndex, 0))].reverse().find((p) => !p.isDisabled)
+  const next = after || before
+  if (next) switchTo(next.name)
+}
+
+/** ---------- 键盘操作（H5） ---------- */
+/** 当前可用于 roving tabindex 的标签：激活项可用时为激活项，否则为第一个可用项 */
+const focusableName = computed(() => {
+  const active = panes.value.find((p) => p.name === activeName.value)
+  if (active && !active.isDisabled) return active.name
+  return panes.value.find((p) => !p.isDisabled)?.name
+})
+
+const tabIndex = (pane: SeeTabPaneProps) => {
+  if (pane.isDisabled) return -1
+  return pane.name === focusableName.value ? 0 : -1
+}
+
+const handleTabKeydown = (e: KeyboardEvent, pane: SeeTabPaneProps) => {
+  // #ifdef H5
+  if (isUnmounted) return
+  const enabled = panes.value.filter((p) => !p.isDisabled)
+  if (enabled.length === 0) return
+  const current = enabled.findIndex((p) => p.name === pane.name)
+  if (current === -1) return
+  let target: SeeTabPaneProps | undefined
+  switch (e.key) {
+    case 'ArrowRight':
+    case 'ArrowDown':
+      target = enabled[(current + 1) % enabled.length]
+      break
+    case 'ArrowLeft':
+    case 'ArrowUp':
+      target = enabled[(current - 1 + enabled.length) % enabled.length]
+      break
+    case 'Home':
+      target = enabled[0]
+      break
+    case 'End':
+      target = enabled[enabled.length - 1]
+      break
+    case 'Enter':
+    case ' ':
+    case 'Spacebar':
+      e.preventDefault?.()
+      handleTabClick(pane)
+      return
+    default:
+      return
   }
+  e.preventDefault?.()
+  if (!target) return
+  handleTabClick(target)
+  const name = target.name
+  nextTick(() => {
+    if (isUnmounted || !instance || !instance.proxy) return
+    const root = instance.proxy.$el as HTMLElement | undefined
+    const tabs = root && root.querySelectorAll ? root.querySelectorAll('.see-tabs__tab') : null
+    if (!tabs) return
+    const index = panes.value.findIndex((p) => p.name === name)
+    const el = tabs[index] as HTMLElement | undefined
+    if (el && el.focus) el.focus()
+  })
+  // #endif
 }
 
 const scrollToTab = (name: string | number) => {
@@ -303,7 +389,9 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  isUnmounted = true
   cancelScrollRaf()
+  pendingScrollLeft = null
 })
 
 /** ---------- expose ---------- */

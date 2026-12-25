@@ -308,4 +308,116 @@ describe('SeeTabs', () => {
     })
     expect(wrapper.find('.see-tabs__scroll').exists()).toBe(true)
   })
+
+  describe('标签顺序、移除与键盘', () => {
+    const activeText = (w: ReturnType<typeof mount>) => (w.find('.see-tabs__tab--active').exists() ? w.find('.see-tabs__tab--active').text() : '')
+    const order = (w: ReturnType<typeof mount>) => w.findAll('.see-tabs__tab').map((t) => t.find('.see-tabs__tab-text').text())
+
+    it('动态修改 pane 的 badge 等属性不会改变标签顺序', async () => {
+      const w = mount(TestWrapper)
+      await w.vm.$nextTick()
+      await w.vm.$nextTick()
+      expect(order(w)).toEqual(['标签一', '标签二', '标签三'])
+      await w.setProps({
+        paneConfigs: [
+          { name: 'tab1', title: '标签一' },
+          { name: 'tab2', title: '标签二', badge: 5 },
+          { name: 'tab3', title: '标签三' }
+        ]
+      })
+      await w.vm.$nextTick()
+      await w.vm.$nextTick()
+      expect(order(w)).toEqual(['标签一', '标签二', '标签三'])
+      expect(w.find('.see-tabs__badge').exists()).toBe(true)
+    })
+
+    it('移除激活标签时跳过禁用标签并选择相邻可用标签', async () => {
+      const w = mount(TestWrapper, {
+        props: {
+          modelValue: 'tab2',
+          paneConfigs: [
+            { name: 'tab1', title: '标签一', isDisabled: true },
+            { name: 'tab2', title: '标签二' },
+            { name: 'tab3', title: '标签三' }
+          ]
+        }
+      })
+      await w.vm.$nextTick()
+      await w.vm.$nextTick()
+      ;(w.vm as any).removeTab('tab2')
+      await w.vm.$nextTick()
+      await w.vm.$nextTick()
+      expect(order(w)).toEqual(['标签一', '标签三'])
+      expect(activeText(w)).toBe('标签三')
+      expect((w.vm as any).getActive()).toBe('tab3')
+    })
+
+    it('roving tabindex：仅激活标签可聚焦，禁用标签为 -1', async () => {
+      const w = mount(TestWrapper, {
+        props: {
+          paneConfigs: [
+            { name: 'tab1', title: '标签一' },
+            { name: 'tab2', title: '标签二', isDisabled: true },
+            { name: 'tab3', title: '标签三' }
+          ]
+        }
+      })
+      await w.vm.$nextTick()
+      await w.vm.$nextTick()
+      const tabs = w.findAll('.see-tabs__tab')
+      expect(tabs.map((t) => t.attributes('tabindex'))).toEqual(['0', '-1', '-1'])
+      expect(w.find('.see-tabs__nav').attributes('role')).toBe('tablist')
+    })
+
+    it('方向键跳过禁用标签并循环，Home/End 定位首尾可用标签', async () => {
+      const w = mount(TestWrapper, {
+        props: {
+          paneConfigs: [
+            { name: 'tab1', title: '标签一' },
+            { name: 'tab2', title: '标签二', isDisabled: true },
+            { name: 'tab3', title: '标签三' }
+          ]
+        }
+      })
+      await w.vm.$nextTick()
+      await w.vm.$nextTick()
+      let tabs = w.findAll('.see-tabs__tab')
+      await tabs[0].trigger('keydown', { key: 'ArrowRight' })
+      await w.vm.$nextTick()
+      expect(activeText(w)).toBe('标签三')
+      expect((w.vm as any).getActive()).toBe('tab3')
+      tabs = w.findAll('.see-tabs__tab')
+      expect(tabs.map((t) => t.attributes('tabindex'))).toEqual(['-1', '-1', '0'])
+      await tabs[2].trigger('keydown', { key: 'ArrowRight' })
+      await w.vm.$nextTick()
+      expect(activeText(w)).toBe('标签一')
+      tabs = w.findAll('.see-tabs__tab')
+      await tabs[0].trigger('keydown', { key: 'End' })
+      await w.vm.$nextTick()
+      expect(activeText(w)).toBe('标签三')
+      tabs = w.findAll('.see-tabs__tab')
+      await tabs[2].trigger('keydown', { key: 'ArrowLeft' })
+      await w.vm.$nextTick()
+      expect(activeText(w)).toBe('标签一')
+      tabs = w.findAll('.see-tabs__tab')
+      await tabs[0].trigger('keydown', { key: 'ArrowLeft' })
+      await w.vm.$nextTick()
+      expect(activeText(w)).toBe('标签三')
+      tabs = w.findAll('.see-tabs__tab')
+      await tabs[2].trigger('keydown', { key: 'Home' })
+      await w.vm.$nextTick()
+      expect(activeText(w)).toBe('标签一')
+    })
+
+    it('可滚动模式下方向键同样切换标签', async () => {
+      const w = mount(TestWrapper, { props: { tabsProps: { isScrollable: true } } })
+      await w.vm.$nextTick()
+      await w.vm.$nextTick()
+      const tabs = w.findAll('.see-tabs__tab')
+      expect(tabs[0].attributes('tabindex')).toBe('0')
+      await tabs[0].trigger('keydown', { key: 'ArrowRight' })
+      await w.vm.$nextTick()
+      expect(activeText(w)).toBe('标签二')
+    })
+  })
 })
