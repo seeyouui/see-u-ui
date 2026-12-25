@@ -94,6 +94,7 @@ import courseCard from './courseCard'
 import chargingCard from './chargingCard'
 import clinicCard from './clinicCard'
 import examCard from './examCard'
+import gymCard from './gymCard'
 import prescriptionCard from './prescriptionCard'
 import installment from './installment'
 import inviteCard from './inviteCard'
@@ -203,6 +204,7 @@ const zhCN = {
   ...chargingCard['zh-CN'],
   ...clinicCard['zh-CN'],
   ...examCard['zh-CN'],
+  ...gymCard['zh-CN'],
   ...prescriptionCard['zh-CN'],
   ...installment['zh-CN'],
   ...inviteCard['zh-CN'],

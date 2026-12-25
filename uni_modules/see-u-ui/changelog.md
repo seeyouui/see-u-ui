@@ -226,3 +226,5 @@
 - feat(prescription-card): add SeePrescriptionCard prescription card with title, prescription number and copy, patient, doctor, department, issue and expiry dates, medication summary, item count, amount, status, dispense, reorder and detail buttons
 
 - feat(exam-card): add SeeExamCard exam card with title, exam code and copy, subject, start and end time, duration, question count, score, pass score, status, enter, remind, report, retake and detail buttons
+
+- feat(gym-card): add SeeGymCard gym card with venue, card code and copy, plan, coach, time or validity period, remaining sessions or days, location, status, book, cancel, check-in, renew, unfreeze, review and detail buttons

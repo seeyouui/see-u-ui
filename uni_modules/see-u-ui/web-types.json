@@ -10125,6 +10125,204 @@
           "slots": []
         },
         {
+          "name": "see-gym-card",
+          "description": "健身卡：展示场馆名称、卡号/预约码（可复制）、课程/套餐名称、教练、时间/有效期、剩余次数/天数与位置，支持生效中/已预约/已签到/已完成/已过期/已冻结状态；已预约显示取消预约与签到按钮，生效中显示查看详情与预约按钮，已过期显示查看详情与续费按钮，已冻结显示查看详情与解冻按钮，已签到与已完成显示查看详情与评价按钮，常用于健身房、运动场馆预约与会员卡列表。",
+          "doc-url": "https://www.seeuui.cn/components/gym-card/",
+          "attributes": [
+            {
+              "name": "venue",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "场馆名称",
+              "default": "''"
+            },
+            {
+              "name": "plan",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "课程 / 套餐名称（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "cardCode",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "卡号 / 预约码（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "coach",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "教练（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "period",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "时间 / 有效期文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "remaining",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "剩余次数 / 天数（非负有限数字或数字字符串向下取整并按 remainingUnit 显示为“N 次”或“N 天”，非数字字符串原样显示，为空、负数或非有限数字不显示）",
+              "default": "''"
+            },
+            {
+              "name": "remainingUnit",
+              "value": {
+                "kind": "expression",
+                "type": "'sessions' | 'days'"
+              },
+              "description": "剩余量单位（sessions 为次数，days 为天数；非法值按 sessions 处理）",
+              "default": "'sessions'"
+            },
+            {
+              "name": "location",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "位置（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'active' | 'booked' | 'checkedIn' | 'completed' | 'expired' | 'frozen'"
+              },
+              "description": "状态（非法值回退为 active）",
+              "default": "'active'"
+            },
+            {
+              "name": "bookText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义预约按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "cancelText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义取消预约按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "checkInText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义签到按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "renewText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义续费按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "unfreezeText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义解冻按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "reviewText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义评价按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制卡号按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（已预约为取消预约与签到，生效中为查看详情与预约，已过期为查看详情与续费，已冻结为查看详情与解冻，已签到与已完成为查看详情与评价）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“健身卡”、场馆名称、卡号与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-highlight",
           "description": "按关键词高亮文本片段，支持多关键词、大小写、自动转义与自定义高亮样式，适合搜索结果与关键词标注。",
           "doc-url": "https://www.seeuui.cn/components/highlight/",
