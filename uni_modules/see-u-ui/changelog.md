@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(checkbox): make checkboxes focusable and toggle them with Enter or Space on H5, expose aria-readonly, tolerate a non-array group value, let checkAll and uncheckAll respect max and min, count only registered items for all-checked and indeterminate state, and re-register a child whose label changes
 - feat(hotel-card): add SeeHotelCard hotel card with image, name, rating, room, address, stay dates, nights, rooms, guests, price, status and action button
 
 - fix(collapse): add button semantics, aria-expanded, aria-disabled, tabindex and Enter or Space activation on H5 to item headers, keep a single expanded item in accordion mode, skip disabled items in expandAll, drop the name of a dynamically removed expanded item, and accept a non-array model value
