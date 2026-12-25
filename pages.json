@@ -237,6 +237,14 @@
     },
 
     {
+      "path": "pages/seePayMethod/index",
+      "style": {
+        "navigationBarTitleText": "PayMethod 支付方式",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeQrcode/index",
       "style": {
         "navigationBarTitleText": "Qrcode 二维码",

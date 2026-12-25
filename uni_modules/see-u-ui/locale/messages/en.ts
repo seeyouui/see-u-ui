@@ -51,6 +51,7 @@ import review from './review'
 import refund from './refund'
 import cartBar from './cartBar'
 import delivery from './delivery'
+import payMethod from './payMethod'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -114,6 +115,7 @@ const en = {
   ...refund.en,
   ...cartBar.en,
   ...delivery.en,
+  ...payMethod.en,
   ...textarea.en,
   ...select.en,
   ...list.en,

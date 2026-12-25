@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 165 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 166 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5667,6 +5667,28 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-pay-button :amount="99" button-text="确认付款" tip-text="含运费" />
+```
+
+### PayMethod 支付方式 `<see-pay-method>`
+
+支付方式选择：以单选列表展示各支付方式的图标、名称、说明与标签，支持禁用单项或整体禁用，常用于收银台与订单确认页。
+文档: https://www.seeuui.cn/components/pay-method/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue | `string \| number` | 否 | '' | 当前选中的支付方式（v-model） |
+| options | `PayMethodOption[]` | 否 | [] | 支付方式列表 |
+| title | `string` | 否 | '' | 标题（空则使用内置文案） |
+| isTitle | `boolean` | 否 | true | 是否显示标题 |
+| isDisabled | `boolean` | 否 | false | 是否禁用整个组件 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签 |
+
+**示例**
+
+```html
+<see-pay-method v-model="method" :options="options" @onChange="onChange" />
 ```
 
 ### Price 价格 `<see-price>`

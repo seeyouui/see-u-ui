@@ -3,6 +3,7 @@
 - fix(agreement): allow keyboard toggle on the checkbox and ignore shake after unmount
 
 - fix(auto-complete): cancel pending blur close on expose open and ignore async results after unmount
+- feat(pay-method): add SeePayMethod payment method selector with icon, desc and tag
 
 - fix(no-network): ignore network callbacks after unmount and clean up in onBeforeUnmount
 - feat(delivery): add SeeDelivery delivery method selector with fee and disabled options

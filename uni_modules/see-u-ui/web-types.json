@@ -11504,6 +11504,69 @@
           "slots": []
         },
         {
+          "name": "see-pay-method",
+          "description": "支付方式选择：以单选列表展示各支付方式的图标、名称、说明与标签，支持禁用单项或整体禁用，常用于收银台与订单确认页。",
+          "doc-url": "https://www.seeuui.cn/components/pay-method/",
+          "attributes": [
+            {
+              "name": "modelValue",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "当前选中的支付方式（v-model）",
+              "default": "''"
+            },
+            {
+              "name": "options",
+              "value": {
+                "kind": "expression",
+                "type": "PayMethodOption[]"
+              },
+              "description": "支付方式列表",
+              "default": "[]"
+            },
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "标题（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isTitle",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示标题",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用整个组件",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-picker",
           "description": "滚轮选择器,支持单列、多列及联动三种模式,通过 columns 传选项,可自定义键名、toolbar 与可见项数",
           "doc-url": "https://www.seeuui.cn/components/picker/",
