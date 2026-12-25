@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(scratch-card): end scratching on touchcancel, ignore touch events without points, use canvas-relative touch coordinates on mini programs, emit onComplete only once when autoReveal is false, reset pressing state when disabled, and skip async init after unmount
 - feat(invite-card): add SeeInviteCard invite card with invite code, copy, invited count, rewards, target progress, status and invite button
 
 - fix(backtop): add button role, label and keyboard activation, re-evaluate visibility when visibilityHeight changes, and ignore page scroll after unmount

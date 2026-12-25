@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import SeeScratchCard from '../../uni_modules/see-u-ui/components/see-scratch-card/see-scratch-card.vue'
@@ -184,5 +184,103 @@ describe('SeeScratchCard', () => {
     await nextTick()
     expect(wrapper.find('.see-scratch-card').exists()).toBe(true)
     wrapper.unmount()
+  })
+
+  let h5ctx: any
+  // 笔刷半径约 20px，颗粒纹理的小圆点半径远小于此，用半径区分刮开笔迹
+  const eraseArcs = () => (h5ctx.arc.mock.calls as number[][]).filter((c) => c[2] > 10)
+
+  const flushMount = async () => {
+    await nextTick()
+    await Promise.resolve()
+    await nextTick()
+  }
+
+  beforeEach(() => {
+    h5ctx = {
+      setTransform: vi.fn(),
+      createLinearGradient: vi.fn(() => ({ addColorStop: vi.fn() })),
+      beginPath: vi.fn(),
+      moveTo: vi.fn(),
+      lineTo: vi.fn(),
+      arc: vi.fn(),
+      stroke: vi.fn(),
+      fill: vi.fn(),
+      fillRect: vi.fn(),
+      fillText: vi.fn(),
+      drawImage: vi.fn(),
+      clearRect: vi.fn(),
+      getImageData: vi.fn(() => ({ data: new Uint8ClampedArray(4) }))
+    }
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => h5ctx)
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  const dispatchTouch = (el: Element, type: string, touches: Array<{ clientX: number; clientY: number }>, changed = touches) => {
+    const ev = new Event(type, { bubbles: true, cancelable: true }) as any
+    ev.touches = touches
+    ev.changedTouches = changed
+    el.dispatchEvent(ev)
+  }
+
+  it('touchcancel ends the scratch so a later touchmove does not keep erasing', async () => {
+    const wrapper = mount(SeeScratchCard, { props: { canvasId: 'sc-h5-cancel' }, attachTo: document.body })
+    await flushMount()
+    const el = document.getElementById('sc-h5-cancel') as HTMLElement
+    dispatchTouch(el, 'touchstart', [{ clientX: 10, clientY: 10 }])
+    expect(eraseArcs().length).toBe(1)
+    dispatchTouch(el, 'touchcancel', [], [{ clientX: 10, clientY: 10 }])
+    dispatchTouch(el, 'touchmove', [{ clientX: 40, clientY: 40 }])
+    expect(eraseArcs().length).toBe(1)
+    wrapper.unmount()
+  })
+
+  it('touchstart without touch points does not start scratching', async () => {
+    const wrapper = mount(SeeScratchCard, { props: { canvasId: 'sc-h5-empty' }, attachTo: document.body })
+    await flushMount()
+    const el = document.getElementById('sc-h5-empty') as HTMLElement
+    dispatchTouch(el, 'touchstart', [], [])
+    expect(wrapper.emitted('onStart')).toBeFalsy()
+    wrapper.unmount()
+  })
+
+  it('releasing the mouse outside the canvas ends scratching', async () => {
+    const wrapper = mount(SeeScratchCard, { props: { canvasId: 'sc-h5-mouseup' }, attachTo: document.body })
+    await flushMount()
+    const el = document.getElementById('sc-h5-mouseup') as HTMLElement
+    el.dispatchEvent(new MouseEvent('mousedown', { clientX: 10, clientY: 10, bubbles: true }))
+    expect(eraseArcs().length).toBe(1)
+    window.dispatchEvent(new MouseEvent('mouseup', { clientX: 900, clientY: 900 }))
+    el.dispatchEvent(new MouseEvent('mousemove', { clientX: 30, clientY: 30, bubbles: true }))
+    expect(eraseArcs().length).toBe(1)
+    wrapper.unmount()
+  })
+
+  it('removes the window mouseup listener on unmount even if released outside the canvas', async () => {
+    const addSpy = vi.spyOn(window, 'addEventListener')
+    const removeSpy = vi.spyOn(window, 'removeEventListener')
+    const wrapper = mount(SeeScratchCard, { props: { canvasId: 'sc-h5-mouse' }, attachTo: document.body })
+    await flushMount()
+    const added = addSpy.mock.calls.filter((c) => c[0] === 'mouseup').map((c) => c[1])
+    expect(added.length).toBe(1)
+    wrapper.unmount()
+    const removed = removeSpy.mock.calls.filter((c) => c[0] === 'mouseup').map((c) => c[1])
+    expect(removed).toContain(added[0])
+    addSpy.mockRestore()
+    removeSpy.mockRestore()
+  })
+
+  it('does not attach window listeners when unmounted before async canvas init finishes', async () => {
+    const addSpy = vi.spyOn(window, 'addEventListener')
+    const wrapper = mount(SeeScratchCard, { props: { canvasId: 'sc-h5-early' }, attachTo: document.body })
+    wrapper.unmount()
+    await flushMount()
+    await flushMount()
+    const added = addSpy.mock.calls.filter((c) => c[0] === 'mouseup')
+    expect(added.length).toBe(0)
+    addSpy.mockRestore()
   })
 })
