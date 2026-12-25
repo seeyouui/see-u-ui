@@ -512,6 +512,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeChargingCard/index",
+      "style": {
+        "navigationBarTitleText": "ChargingCard 充电卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",

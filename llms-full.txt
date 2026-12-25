@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 207 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 208 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5496,6 +5496,48 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-cart-bar is-edit :checked-count="1" @onDelete="onDelete" />
+```
+
+### ChargingCard 充电卡片 `<see-charging-card>`
+
+充电卡片：展示充电站名称、充电枪编号（可复制）、接口类型（直流/交流）、功率（kW）、电池 SOC 百分比与进度条、已充电量（kWh）、已充时长与费用，支持空闲/充电中/已完成/故障/已预约状态；空闲显示预约与开始充电按钮，充电中显示停止充电按钮，已完成显示查看详情与支付按钮，故障显示查看详情与报修按钮，已预约显示取消预约与开始充电按钮，常用于新能源汽车充电、充电站运营与充电订单列表。
+文档: https://www.seeuui.cn/components/charging-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| stationName | `string` | 否 | '' | 充电站名称 |
+| chargerCode | `string` | 否 | '' | 充电枪 / 充电桩编号（为空时不显示） |
+| connectorType | `string` | 否 | '' | 接口类型，如直流快充 / 交流慢充（为空时不显示） |
+| power | `number \| string` | 否 | '' | 充电功率（非负有限数字或数字字符串显示为 kW，非数字字符串原样显示，负数或非有限数字不显示） |
+| soc | `number \| string` | 否 | '' | 电池 SOC（数字或数字字符串按百分比显示并带进度条，限制在 0-100，非数字字符串原样显示且不带进度条，为空或非有限数字不显示） |
+| energy | `number \| string` | 否 | '' | 已充电量（非负有限数字或数字字符串显示为 kWh，非数字字符串原样显示，负数或非有限数字不显示） |
+| duration | `string` | 否 | '' | 已充时长文案（为空时不显示） |
+| amount | `number \| string` | 否 | '' | 充电费用（非负有限数字或数字字符串保留两位小数并加货币符号，非数字字符串原样显示，负数或非有限数字不显示） |
+| currency | `string` | 否 | '¥' | 货币符号（费用为数字时使用） |
+| status | `'idle' \| 'charging' \| 'completed' \| 'fault' \| 'reserved'` | 否 | 'idle' | 状态（非法值回退为 idle） |
+| reserveText | `string` | 否 | '' | 自定义预约按钮文案（空则使用内置文案） |
+| startText | `string` | 否 | '' | 自定义开始充电按钮文案（空则使用内置文案） |
+| stopText | `string` | 否 | '' | 自定义停止充电按钮文案（空则使用内置文案） |
+| payText | `string` | 否 | '' | 自定义支付按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| reportText | `string` | 否 | '' | 自定义报修按钮文案（空则使用内置文案） |
+| cancelText | `string` | 否 | '' | 自定义取消预约按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制充电枪编号按钮 |
+| isShowSoc | `boolean` | 否 | true | 是否显示电池 SOC |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（空闲为预约与开始充电，充电中为停止充电，已完成为查看详情与支付，故障为查看详情与报修，已预约为取消预约与开始充电） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“充电”、充电站名称、充电枪编号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-charging-card station-name="科技园超级充电站" charger-code="GUN-A03" connector-type="直流快充" :power="120" :soc="62" :energy="18.6" duration="00:25:40" :amount="27.9" status="charging" @onStop="onStop" />
+```
+```html
+<see-charging-card station-name="市民中心充电站" charger-code="GUN-B12" connector-type="交流慢充" :power="7" :soc="100" :energy="32.4" duration="04:12:08" amount="35.64" status="completed" @onPay="onPay" @onDetail="onDetail" />
 ```
 
 ### CheckIn 签到 `<see-check-in>`
