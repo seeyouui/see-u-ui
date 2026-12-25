@@ -10,6 +10,13 @@
     <view
       class="see-color-picker__panel"
       :style="panelStyle"
+      role="slider"
+      aria-label="饱和度与明度"
+      :aria-valuetext="`饱和度 ${Math.round(hsv.s)}%，明度 ${Math.round(hsv.v)}%`"
+      :aria-disabled="isDisabled ? 'true' : 'false'"
+      :tabindex="isDisabled ? -1 : 0"
+      @keydown="onPanelKeydown"
+      @touchcancel.stop="onTouchEnd"
       @touchstart.stop="onPanelStart"
       @touchmove.stop.prevent="onPanelMove"
       @touchend.stop="onTouchEnd"
@@ -24,6 +31,16 @@
     <view v-if="isShowHue" class="see-color-picker__bar-wrap">
       <view
         class="see-color-picker__bar see-color-picker__bar--hue"
+        role="slider"
+        aria-label="色相"
+        aria-orientation="horizontal"
+        aria-valuemin="0"
+        aria-valuemax="360"
+        :aria-valuenow="Math.round(hsv.h)"
+        :aria-disabled="isDisabled ? 'true' : 'false'"
+        :tabindex="isDisabled ? -1 : 0"
+        @keydown="onHueKeydown"
+        @touchcancel.stop="onTouchEnd"
         @touchstart.stop="onHueStart"
         @touchmove.stop.prevent="onHueMove"
         @touchend.stop="onTouchEnd"
@@ -36,7 +53,17 @@
     <view v-if="isShowAlpha" class="see-color-picker__bar-wrap">
       <view
         class="see-color-picker__bar see-color-picker__bar--alpha"
+        role="slider"
+        aria-label="透明度"
+        aria-orientation="horizontal"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        :aria-valuenow="Math.round(hsv.a * 100)"
+        :aria-disabled="isDisabled ? 'true' : 'false'"
+        :tabindex="isDisabled ? -1 : 0"
         :style="alphaBarStyle"
+        @keydown="onAlphaKeydown"
+        @touchcancel.stop="onTouchEnd"
         @touchstart.stop="onAlphaStart"
         @touchmove.stop.prevent="onAlphaMove"
         @touchend.stop="onTouchEnd"
@@ -57,8 +84,12 @@
         :key="i"
         class="see-color-picker__swatch-item"
         :style="{ background: c }"
+        role="button"
         :aria-label="c"
+        :aria-disabled="isDisabled ? 'true' : 'false'"
+        :tabindex="isDisabled ? -1 : 0"
         @tap="pickSwatch(c)"
+        @keydown="onSwatchKeydown($event, c)"
       />
     </view>
   </view>
@@ -70,7 +101,7 @@
  * @description HSV 面板 + 色相/透明度条，输出 hex；跨端触摸，无 canvas 依赖
  * @tutorial https://www.seeuui.cn/components/color-picker/
  */
-import { computed, getCurrentInstance, ref, watch } from 'vue'
+import { computed, getCurrentInstance, onBeforeUnmount, ref, watch } from 'vue'
 import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import type { SeeColorPickerProps, SeeColorPickerEmits } from './type'
 import { clamp, hexFromHsv, hsvFromHex, type Hsv } from './color'
@@ -93,6 +124,18 @@ const instance = getCurrentInstance()
 
 const hsv = ref<Hsv>(hsvFromHex(props.modelValue))
 let dragging: 'panel' | 'hue' | 'alpha' | null = null
+/** 卸载标记：防止异步测量/待执行帧在卸载后继续写状态或 emit */
+let isUnmounted = false
+/** 当前挂在 window 上的鼠标拖拽监听清理函数 */
+let detachMouse: (() => void) | null = null
+
+const releaseMouse = () => {
+  if (detachMouse) {
+    const fn = detachMouse
+    detachMouse = null
+    fn()
+  }
+}
 
 watch(
   () => props.modelValue,
@@ -173,16 +216,32 @@ const queryRect = (selector: string): Promise<{ left: number; top: number; width
   })
 }
 
-const clientPoint = (e: any) => {
-  const t = e.touches?.[0] || e.changedTouches?.[0] || e
-  return { x: t.clientX ?? t.pageX ?? t.x ?? 0, y: t.clientY ?? t.pageY ?? t.y ?? 0 }
+/**
+ * 读取指针坐标。触摸事件触点为空（或坐标缺失）时返回 null，避免回退到事件对象本身
+ * 把颜色错误地跳到 (0, 0)；鼠标事件直接读取 clientX/clientY（兼容 pageX/pageY）。
+ */
+const clientPoint = (e: any): { x: number; y: number } | null => {
+  if (!e) return null
+  let t: any = e
+  if (e.touches !== undefined || e.changedTouches !== undefined) {
+    t = e.touches && e.touches.length ? e.touches[0] : e.changedTouches && e.changedTouches.length ? e.changedTouches[0] : null
+    if (!t) return null
+  }
+  const x = t.clientX ?? t.pageX ?? t.x
+  const y = t.clientY ?? t.pageY ?? t.y
+  if (typeof x !== 'number' || typeof y !== 'number' || !Number.isFinite(x) || !Number.isFinite(y)) return null
+  return { x, y }
 }
 
+const canInteract = () => !isUnmounted && !props.isDisabled
+
 const updatePanel = async (e: any) => {
-  if (props.isDisabled) return
+  if (!canInteract()) return
+  const point = clientPoint(e)
+  if (!point) return
   const rect = await queryRect('.see-color-picker__panel')
-  if (!rect || !rect.width) return
-  const { x, y } = clientPoint(e)
+  if (!canInteract() || !rect || !rect.width || !rect.height) return
+  const { x, y } = point
   const s = clamp(((x - rect.left) / rect.width) * 100, 0, 100)
   const v = clamp(100 - ((y - rect.top) / rect.height) * 100, 0, 100)
   hsv.value = { ...hsv.value, s, v }
@@ -190,20 +249,24 @@ const updatePanel = async (e: any) => {
 }
 
 const updateHue = async (e: any) => {
-  if (props.isDisabled) return
+  if (!canInteract()) return
+  const point = clientPoint(e)
+  if (!point) return
   const rect = await queryRect('.see-color-picker__bar--hue')
-  if (!rect || !rect.width) return
-  const { x } = clientPoint(e)
+  if (!canInteract() || !rect || !rect.width) return
+  const { x } = point
   const h = clamp(((x - rect.left) / rect.width) * 360, 0, 360)
   hsv.value = { ...hsv.value, h }
   emitValue()
 }
 
 const updateAlpha = async (e: any) => {
-  if (props.isDisabled) return
+  if (!canInteract()) return
+  const point = clientPoint(e)
+  if (!point) return
   const rect = await queryRect('.see-color-picker__bar--alpha')
-  if (!rect || !rect.width) return
-  const { x } = clientPoint(e)
+  if (!canInteract() || !rect || !rect.width) return
+  const { x } = point
   const a = clamp((x - rect.left) / rect.width, 0, 1)
   hsv.value = { ...hsv.value, a }
   emitValue()
@@ -227,6 +290,7 @@ const flushPendingMove = async () => {
   moveRaf = 0
   const kind = pendingKind
   pendingKind = null
+  if (isUnmounted) return
   if (!kind) {
     if (inflight) await inflight
     return
@@ -243,7 +307,10 @@ const flushPendingMove = async () => {
 }
 
 const scheduleMove = (kind: 'panel' | 'hue' | 'alpha', e: any) => {
-  const { x, y } = clientPoint(e)
+  if (!canInteract()) return
+  const point = clientPoint(e)
+  if (!point) return
+  const { x, y } = point
   pendingKind = kind
   pendingX = x
   pendingY = y
@@ -254,6 +321,7 @@ const scheduleMove = (kind: 'panel' | 'hue' | 'alpha', e: any) => {
 }
 
 const onPanelStart = (e: any) => {
+  if (!canInteract() || !clientPoint(e)) return
   dragging = 'panel'
   updatePanel(e)
 }
@@ -261,6 +329,7 @@ const onPanelMove = (e: any) => {
   if (dragging === 'panel') scheduleMove('panel', e)
 }
 const onHueStart = (e: any) => {
+  if (!canInteract() || !clientPoint(e)) return
   dragging = 'hue'
   updateHue(e)
 }
@@ -268,6 +337,7 @@ const onHueMove = (e: any) => {
   if (dragging === 'hue') scheduleMove('hue', e)
 }
 const onAlphaStart = (e: any) => {
+  if (!canInteract() || !clientPoint(e)) return
   dragging = 'alpha'
   updateAlpha(e)
 }
@@ -275,6 +345,7 @@ const onAlphaMove = (e: any) => {
   if (dragging === 'alpha') scheduleMove('alpha', e)
 }
 const onTouchEnd = async () => {
+  if (isUnmounted) return
   if (dragging) {
     cancelMoveRaf()
     await flushPendingMove()
@@ -285,13 +356,18 @@ const onTouchEnd = async () => {
 
 const bindMouse = (kind: 'panel' | 'hue' | 'alpha', move: (e: any) => void) => (e: any) => {
   if (props.isDisabled || typeof window === 'undefined') return
+  // 上一次拖拽若未收到 mouseup，先移除旧监听，避免重复挂载
+  releaseMouse()
   dragging = kind
   move(e)
   const onMove = (ev: MouseEvent) => scheduleMove(kind, ev)
   const onUp = () => {
+    releaseMouse()
+    onTouchEnd()
+  }
+  detachMouse = () => {
     window.removeEventListener('mousemove', onMove)
     window.removeEventListener('mouseup', onUp)
-    onTouchEnd()
   }
   window.addEventListener('mousemove', onMove)
   window.addEventListener('mouseup', onUp)
@@ -302,10 +378,102 @@ const onHueMouseDown = bindMouse('hue', updateHue)
 const onAlphaMouseDown = bindMouse('alpha', updateAlpha)
 
 const pickSwatch = (c: string) => {
-  if (props.isDisabled) return
+  if (!canInteract()) return
   hsv.value = hsvFromHex(c, hsv.value)
   emitValue(true)
 }
+
+/** 键盘调整后同步 v-model 并触发 onChange / onFinish */
+const commitKeyboard = () => {
+  emitValue()
+  emitValue(true)
+}
+
+const arrowDelta = (key: string, step: number): number | null => {
+  if (key === 'ArrowLeft' || key === 'ArrowDown') return -step
+  if (key === 'ArrowRight' || key === 'ArrowUp') return step
+  return null
+}
+
+const onPanelKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (!canInteract()) return
+  const key = e.key
+  const step = e.shiftKey ? 10 : 1
+  let { s, v } = hsv.value
+  if (key === 'ArrowLeft') s -= step
+  else if (key === 'ArrowRight') s += step
+  else if (key === 'ArrowUp') v += step
+  else if (key === 'ArrowDown') v -= step
+  else if (key === 'Home') s = 0
+  else if (key === 'End') s = 100
+  else return
+  e.preventDefault?.()
+  hsv.value = { ...hsv.value, s: clamp(s, 0, 100), v: clamp(v, 0, 100) }
+  commitKeyboard()
+  // #endif
+}
+
+const onHueKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (!canInteract()) return
+  const step = e.shiftKey ? 10 : 1
+  let h = hsv.value.h
+  const delta = arrowDelta(e.key, step)
+  if (delta !== null) h += delta
+  else if (e.key === 'Home') h = 0
+  else if (e.key === 'End') h = 360
+  else return
+  e.preventDefault?.()
+  hsv.value = { ...hsv.value, h: clamp(h, 0, 360) }
+  commitKeyboard()
+  // #endif
+}
+
+const onAlphaKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (!canInteract()) return
+  const step = (e.shiftKey ? 10 : 1) / 100
+  let a = hsv.value.a
+  const delta = arrowDelta(e.key, step)
+  if (delta !== null) a += delta
+  else if (e.key === 'Home') a = 0
+  else if (e.key === 'End') a = 1
+  else return
+  e.preventDefault?.()
+  hsv.value = { ...hsv.value, a: Math.round(clamp(a, 0, 1) * 1000) / 1000 }
+  commitKeyboard()
+  // #endif
+}
+
+const onSwatchKeydown = (e: KeyboardEvent, c: string) => {
+  // #ifdef H5
+  if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+    e.preventDefault?.()
+    pickSwatch(c)
+  }
+  // #endif
+}
+
+watch(
+  () => props.isDisabled,
+  (disabled) => {
+    if (!disabled) return
+    // 禁用时终止进行中的拖拽并移除 window 鼠标监听
+    releaseMouse()
+    cancelMoveRaf()
+    pendingKind = null
+    dragging = null
+  }
+)
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  releaseMouse()
+  cancelMoveRaf()
+  pendingKind = null
+  dragging = null
+})
 </script>
 
 <style lang="scss" scoped>

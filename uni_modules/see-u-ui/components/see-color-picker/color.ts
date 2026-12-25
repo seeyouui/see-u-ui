@@ -104,5 +104,13 @@ export function hexFromHsv(hsv: Hsv, withAlpha = false): string {
 export function hsvFromHex(hex: string, fallback: Hsv = { h: 210, s: 70, v: 100, a: 1 }): Hsv {
   const rgb = parseHex(hex)
   if (!rgb) return { ...fallback }
-  return rgbToHsv(rgb.r, rgb.g, rgb.b, rgb.a)
+  const next = rgbToHsv(rgb.r, rgb.g, rgb.b, rgb.a)
+  // 灰色/黑色没有色相信息，纯黑也没有饱和度信息：沿用 fallback 中的值，
+  // 避免拖到黑/白/灰或外部回写灰色时色相条、饱和度游标跳回 0
+  if (next.s === 0) next.h = fallback.h
+  if (next.v === 0) {
+    next.h = fallback.h
+    next.s = fallback.s
+  }
+  return next
 }
