@@ -73,6 +73,7 @@ export { SeeInsuranceCard } from './components/see-insurance-card/index'
 export { SeeApprovalCard } from './components/see-approval-card/index'
 export { SeeExpenseCard } from './components/see-expense-card/index'
 export { SeeLeaveCard } from './components/see-leave-card/index'
+export { SeeMeetingCard } from './components/see-meeting-card/index'
 export { SeeInstallment } from './components/see-installment/index'
 export { SeeInviteCard } from './components/see-invite-card/index'
 export { SeeQrcode } from './components/see-qrcode/index'
@@ -471,6 +472,7 @@ export type { SeeInsuranceCardProps, SeeInsuranceCardEmits, SeeInsuranceCardExpo
 export type { SeeApprovalCardProps, SeeApprovalCardEmits, SeeApprovalCardExpose, ApprovalCardStatus } from './components/see-approval-card/type'
 export type { SeeExpenseCardProps, SeeExpenseCardEmits, SeeExpenseCardExpose, ExpenseCardStatus } from './components/see-expense-card/type'
 export type { SeeLeaveCardProps, SeeLeaveCardEmits, SeeLeaveCardExpose, LeaveCardStatus } from './components/see-leave-card/type'
+export type { SeeMeetingCardProps, SeeMeetingCardEmits, SeeMeetingCardExpose, MeetingCardStatus } from './components/see-meeting-card/type'
 export type {
   SeeInstallmentProps,
   SeeInstallmentEmits,

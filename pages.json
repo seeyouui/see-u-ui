@@ -426,6 +426,14 @@
     },
 
     {
+      "path": "pages/seeMeetingCard/index",
+      "style": {
+        "navigationBarTitleText": "MeetingCard 会议卡片",
+        "enablePullDownRefresh": false
+      }
+    },
+
+    {
       "path": "pages/seeInstallment/index",
       "style": {
         "navigationBarTitleText": "Installment 分期付款",

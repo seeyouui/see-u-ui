@@ -168,3 +168,5 @@
 - feat(expense-card): add SeeExpenseCard expense card with title, expense no and copy, applicant, category, date, amount, item count, note, status, submit and edit buttons and detail button
 
 - feat(leave-card): add SeeLeaveCard leave card with title, leave no and copy, applicant, start and end time, duration, reason, status, withdraw, approve and reject buttons and detail button
+
+- feat(meeting-card): add SeeMeetingCard meeting card with title, meeting no and copy, organizer, start and end time, duration, location or online label, attendee count, status, cancel and join or check-in buttons and detail button
