@@ -62,6 +62,7 @@ import wallet from './wallet'
 import ticketCard from './ticketCard'
 import redPacket from './redPacket'
 import flashSale from './flashSale'
+import groupBuy from './groupBuy'
 import textarea from './textarea'
 import select from './select'
 import list from './list'
@@ -136,6 +137,7 @@ const en = {
   ...ticketCard.en,
   ...redPacket.en,
   ...flashSale.en,
+  ...groupBuy.en,
   ...textarea.en,
   ...select.en,
   ...list.en,

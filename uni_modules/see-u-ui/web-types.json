@@ -7650,6 +7650,150 @@
           ]
         },
         {
+          "name": "see-group-buy",
+          "description": "拼团商品卡片：展示商品图片、标题、拼团价、原价、成团人数、成员头像、还差人数、时间提示与参团按钮，支持进行中/已成团/已失败/已结束状态，常用于拼团活动与社交电商列表。",
+          "doc-url": "https://www.seeuui.cn/components/group-buy/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "商品标题",
+              "default": "''"
+            },
+            {
+              "name": "image",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "商品图片地址",
+              "default": "''"
+            },
+            {
+              "name": "price",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "拼团价",
+              "default": "0"
+            },
+            {
+              "name": "originPrice",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "原价（不传或为 0 则不显示）",
+              "default": "0"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "小数位数",
+              "default": "2"
+            },
+            {
+              "name": "groupSize",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "成团所需人数",
+              "default": "2"
+            },
+            {
+              "name": "joined",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "已参团人数",
+              "default": "0"
+            },
+            {
+              "name": "avatars",
+              "value": {
+                "kind": "expression",
+                "type": "string[]"
+              },
+              "description": "已参团成员头像地址列表",
+              "default": "[]"
+            },
+            {
+              "name": "timeText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "倒计时或时间提示文案（如 剩余 02:10:00）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'ongoing' | 'success' | 'failed' | 'ended'"
+              },
+              "description": "状态",
+              "default": "'ongoing'"
+            },
+            {
+              "name": "buttonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "按钮文案（空则按状态使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isShowAvatars",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示成员头像",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击与按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-highlight",
           "description": "按关键词高亮文本片段，支持多关键词、大小写、自动转义与自定义高亮样式，适合搜索结果与关键词标注。",
           "doc-url": "https://www.seeuui.cn/components/highlight/",

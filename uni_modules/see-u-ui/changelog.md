@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(group-buy): add SeeGroupBuy group buy card with price, member avatars, remaining count and join button
+
 - feat(flash-sale): add SeeFlashSale flash sale card with price, sold progress, status and buy button
 
 - feat(red-packet): add SeeRedPacket red packet card with open button, claimed amount and status
