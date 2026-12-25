@@ -18592,6 +18592,177 @@
           "slots": []
         },
         {
+          "name": "see-rent-card",
+          "description": "租赁卡片：展示房源/单元标题、合同编号（可复制）、房东/经纪人、月租金与货币、租期、下次应付日与地址，支持履约中/即将到期/已逾期/续租中/已结束状态；即将到期与已逾期显示查看详情与缴纳租金按钮，履约中与续租中显示查看详情与续租按钮，已结束显示查看详情按钮，常用于公寓、房屋租赁与租约列表。",
+          "doc-url": "https://www.seeuui.cn/components/rent-card/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "房源 / 单元标题",
+              "default": "''"
+            },
+            {
+              "name": "contractNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "合同编号（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "landlord",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "房东 / 经纪人（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "rent",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "月租金（保留 decimals 位小数；负数按 0 处理，非有限数字按 0 处理）",
+              "default": "0"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number | string"
+              },
+              "description": "金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理）",
+              "default": "2"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号（为空时不显示）",
+              "default": "'¥'"
+            },
+            {
+              "name": "period",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "租期文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "dueDate",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "下次应付日文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "address",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "地址（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'active' | 'dueSoon' | 'overdue' | 'renewing' | 'ended'"
+              },
+              "description": "状态（非法值回退为 active）",
+              "default": "'active'"
+            },
+            {
+              "name": "payText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义缴纳租金按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "renewText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义续租按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制合同编号按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（即将到期与已逾期为查看详情与缴纳租金，履约中与续租中为查看详情与续租，已结束为查看详情）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“租赁卡片”、标题、合同编号与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-result",
           "description": "操作结果反馈页：success / error / info / warning / waiting 状态图标与文案，支持主/次操作按钮与自定义插槽，适合支付、提交、审核结果等场景。",
           "doc-url": "https://www.seeuui.cn/components/result/",

@@ -541,6 +541,13 @@
       }
     },
     {
+      "path": "pages/seeRentCard/index",
+      "style": {
+        "navigationBarTitleText": "RentCard 租赁卡片",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
       "path": "pages/seePrescriptionCard/index",
       "style": {
         "navigationBarTitleText": "PrescriptionCard 处方卡片",

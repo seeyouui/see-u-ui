@@ -230,3 +230,5 @@
 - feat(exam-card): add SeeExamCard exam card with title, exam code and copy, subject, start and end time, duration, question count, score, pass score, status, enter, remind, report, retake and detail buttons
 
 - feat(gym-card): add SeeGymCard gym card with venue, card code and copy, plan, coach, time or validity period, remaining sessions or days, location, status, book, cancel, check-in, renew, unfreeze, review and detail buttons
+
+- feat(rent-card): add SeeRentCard rent card with title, contract number and copy, landlord, monthly rent and currency, lease period, next due date, address, status, pay, renew and detail buttons

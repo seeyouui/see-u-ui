@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（212 个）
+## 组件清单（213 个）
 
 ### 基础组件
 
@@ -244,6 +244,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-receipt-card>` — 小票卡片：展示商户名称、小票编号、交易时间、明细列表与合计金额，支持待开票/已开票/已作废状态与操作按钮，常用于消费小票、电子凭证与开票记录。 例：`<see-receipt-card merchant="See 咖啡" receipt-no="R20261225001" time-text="2026-12-25 12:30" :amount="36.5" :items="items" @onAction="onAction" />`
 - `<see-red-packet>` — 红包卡片：展示发送者、祝福语与领取金额，支持未拆/已领取/已过期/已抢完状态、开红包按钮及 red/gold 两种主题，常用于营销活动、节日红包与群红包。 例：`<see-red-packet sender="SeeYouUI" blessing="恭喜发财，大吉大利" expire-text="2026-12-31 前有效" @onOpen="onOpen" />`
 - `<see-refund>` — 退款/售后进度卡片：退款状态与说明、退款金额、退款原因、退款单号（可复制）以及退款进度节点。 例：`<see-refund status="processing" :amount="99" reason="不想要了" refund-no="R20261218001" />`
+- `<see-rent-card>` — 租赁卡片：展示房源/单元标题、合同编号（可复制）、房东/经纪人、月租金与货币、租期、下次应付日与地址，支持履约中/即将到期/已逾期/续租中/已结束状态；即将到期与已逾期显示查看详情与缴纳租金按钮，履约中与续租中显示查看详情与续租按钮，已结束显示查看详情按钮，常用于公寓、房屋租赁与租约列表。 例：`<see-rent-card title="阳光花园 3 栋 1202" contract-no="HT2026120001" landlord="王先生" :rent="6800" period="2026-01-01 至 2026-12-31" due-date="2027-01-01" address="科技园南路 88 号" status="active" @onRenew="onRenew" @onDetail="onDetail" />`
 - `<see-review>` — 商品评价卡片：头像、昵称（支持匿名）、星级、时间、已购规格、评价内容、图片列表、商家回复与点赞。 例：`<see-review nickname="小明" :rate="4" time="2026-12-18" spec="白色 / 标准版" content="音质不错，佩戴舒适。" :like-count="12" />`
 - `<see-scratch-card>` — 基于 Canvas 的刮刮卡组件，覆盖层可用纯色/图片/文字，可配笔刷大小与揭晓阈值，达到阈值自动揭晓奖品插槽内容 例：`<see-scratch-card :width="300" :height="160" coverText="刮一刮">`
 - `<see-shift-card>` — 排班卡片：展示班次名称、班次编号（可复制）、日期与星期、开始/结束时间与时长、地点/岗位、值班人与交接备注，支持待上班/值班中/已完成/已换班/休息状态；待上班显示申请调整与换班按钮，值班中显示交接与签到按钮，已完成/已换班/休息显示查看详情按钮，常用于企业排班、门店与酒店班表、医院护士排班与值班交接。 例：`<see-shift-card title="早班" shift-code="SH20261228001" date="2026-12-28" weekday="周一" start-time="08:00" end-time="16:00" duration="8 小时" location="1F 前台" assignee="张三" status="upcoming" @onSwap="onSwap" @onRequestChange="onRequestChange" />`
