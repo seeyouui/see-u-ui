@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（199 个）
+## 组件清单（200 个）
 
 ### 基础组件
 - `<see-album>` — 图片宫格相册，支持单图/多图布局、最大展示数与 +N 角标，点击可联动 ImagePreview 全屏预览。  例：`<see-album :urls="urls" />`
@@ -239,6 +239,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-wallet>` — 钱包卡片：展示余额、冻结金额与积分，支持隐藏/显示金额、充值与提现按钮及 primary/dark 两种主题，常用于个人中心与资产页。  例：`<see-wallet :balance="12345.6" :frozen="200" :points="8600" @onRecharge="onRecharge" @onWithdraw="onWithdraw" />`
 - `<see-warranty-card>` — 保修卡：展示商品图片、名称、保修单号（可复制）、保修起止日期、剩余天数、保修进度与保障范围，支持保障中/即将到期/已过期/售后中状态与操作按钮，常用于售后服务、电子保修卡与延保服务列表。  例：`<see-warranty-card name="See 智能手表 S2" warranty-no="WR202612250001" start-date="2026-01-01" end-date="2027-12-31" :remaining-days="371" :total-days="730" coverage="整机保修，非人为损坏免费维修" @onAction="onAction" @onCopy="onCopy" />`
 - `<see-watermark>` — 水印组件，在内容区平铺文字水印，支持单行/多行内容、间距、旋转角度、字体样式、层级与全屏 fixed 覆盖  例：`<see-watermark content="SeeYouUI">`
+- `<see-work-order-card>` — 工单卡片：展示工单标题、工单编号（可复制）、优先级（低/中/高/紧急）、分类、报修人、处理人、创建时间、截止时间与问题描述，支持待受理/处理中/已解决/已关闭/已取消状态；待受理时显示接单与开始处理按钮，处理中显示解决与完成按钮，已解决/已关闭/已取消显示查看详情与重新打开按钮，常用于客服工单、IT 服务台、物业报修与 OA 工单列表。  例：`<see-work-order-card title="打印机无法连接网络" order-no="WO202612250001" priority="high" category="IT 设备" reporter="张三" assignee="李四" created-time="2026-12-25 09:00" due-time="2026-12-26 18:00" description="三楼打印机无法连接公司网络" status="open" @onAccept="onAccept" @onStart="onStart" />`
 
 ## 完整 API
 

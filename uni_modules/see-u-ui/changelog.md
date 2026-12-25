@@ -183,3 +183,5 @@
 - feat(trip-card): add SeeTripCard trip card with title, trip no and copy, applicant, departure and destination cities, start and end date, duration, transport, budget, reason, status, withdraw, approve and reject buttons and detail button
 
 - feat(visitor-card): add SeeVisitorCard visitor card with visitor name, company, phone, visit no and copy, host, visit time, location, purpose, status, cancel, approve, reject, show pass and check-in buttons and detail button
+
+- feat(work-order-card): add SeeWorkOrderCard work order card with title, order no and copy, priority, category, reporter, assignee, created and due time, description, status, accept, start, resolve and complete buttons and detail and reopen buttons
