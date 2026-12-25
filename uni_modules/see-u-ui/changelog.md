@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(circle-progress): show 0 for a NaN or non-numeric percentage, fall back to max 100 when max is infinite, fall back to defaults for an invalid duration, size or strokeWidth, add px to a numeric size, cap a strokeWidth that is at least half the size, use the normal status color for an unknown status, and ignore a non-function format
 - fix(barrage): skip null or non-object list entries and add() arguments, treat a non-array list as empty, fall back to defaults for NaN, infinite, zero or negative rows, duration, height and font size, floor fractional rows, use speed 1 for an infinite item speed, push pending list items when autoPlay turns on, keep duplicate ids independent when an item ends, and ignore add() after unmount
 - fix(check-in): make the check-in button and day items focusable, give day items button semantics and a label, remove the button from the tab order when checked today or disabled and day items when disabled, check in or click a day with Enter or Space on H5, and skip null or non-object entries in days
 - fix(contact-edit): make the save and delete buttons focusable and remove a disabled save button from the tab order, save or delete with Enter or Space on H5, treat a null or non-object modelValue as an empty contact, validate a numeric name or tel without throwing, and accept a tel containing spaces
