@@ -7165,6 +7165,150 @@
           ]
         },
         {
+          "name": "see-gift-card",
+          "description": "礼品卡：展示礼品卡名称、卡号（可隐藏中间部分）、余额、面值、有效期与状态（可用/已用完/已过期），支持使用按钮与 red/blue/dark 三种主题，常用于礼品卡包与储值卡列表。",
+          "doc-url": "https://www.seeuui.cn/components/gift-card/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "礼品卡名称（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "cardNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "卡号",
+              "default": "''"
+            },
+            {
+              "name": "isMasked",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否隐藏卡号中间部分（保留前 4 位与后 4 位）",
+              "default": "true"
+            },
+            {
+              "name": "balance",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "余额",
+              "default": "0"
+            },
+            {
+              "name": "faceValue",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "面值（大于 0 时显示）",
+              "default": "0"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "小数位数",
+              "default": "2"
+            },
+            {
+              "name": "expireText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "有效期说明",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'available' | 'used' | 'expired'"
+              },
+              "description": "状态",
+              "default": "'available'"
+            },
+            {
+              "name": "statusText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义状态文案（空则按 status 使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isUsable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示使用按钮（仅可用状态显示）",
+              "default": "true"
+            },
+            {
+              "name": "useText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "使用按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "theme",
+              "value": {
+                "kind": "expression",
+                "type": "'red' | 'blue' | 'dark'"
+              },
+              "description": "主题",
+              "default": "'red'"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-goods-action",
           "description": "用于商品详情页底部的操作栏。左侧放置图标按钮（客服/购物车等），右侧放置主操作按钮（加入购物车/立即购买），支持徽标、安全区与固定底部。",
           "doc-url": "https://www.seeuui.cn/components/goods-action/",

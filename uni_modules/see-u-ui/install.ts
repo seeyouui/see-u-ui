@@ -39,6 +39,7 @@ import { SeePickupCode } from './components/see-pickup-code/index'
 import { SeeAddressCard } from './components/see-address-card/index'
 import { SeeMemberCard } from './components/see-member-card/index'
 import { SeeStoreCard } from './components/see-store-card/index'
+import { SeeGiftCard } from './components/see-gift-card/index'
 import { SeeQrcode } from './components/see-qrcode/index'
 import { SeeConfig } from './components/see-config/index'
 import { SeeForm } from './components/see-form/index'
@@ -209,6 +210,7 @@ const components: Component[] = [
   SeeAddressCard,
   SeeMemberCard,
   SeeStoreCard,
+  SeeGiftCard,
   SeeQrcode,
   SeeConfig,
   // 表单体系

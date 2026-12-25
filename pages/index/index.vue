@@ -91,6 +91,7 @@ const list = [
       { en: 'AddressCard', zh: '收货地址卡片', url: '/pages/seeAddressCard/index' },
       { en: 'MemberCard', zh: '会员卡', url: '/pages/seeMemberCard/index' },
       { en: 'StoreCard', zh: '门店卡片', url: '/pages/seeStoreCard/index' },
+      { en: 'GiftCard', zh: '礼品卡', url: '/pages/seeGiftCard/index' },
       { en: 'Textarea', zh: '文本域', url: '/pages/seeTextarea/index' },
       { en: 'Checkbox', zh: '复选框', url: '/pages/seeCheckbox/index' },
       { en: 'Radio', zh: '单选框', url: '/pages/seeRadio/index' },
