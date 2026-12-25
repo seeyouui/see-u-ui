@@ -29,8 +29,10 @@
         v-if="props.isShowArea"
         class="see-address-edit__cell see-address-edit__cell--clickable"
         role="button"
-        :aria-label="resolvedAreaPlaceholder"
+        :aria-label="areaDisplay || resolvedAreaPlaceholder"
+        tabindex="0"
         @tap="handleClickArea"
+        @keydown="onButtonKeydown($event, handleClickArea)"
       >
         <text class="see-address-edit__label">{{ tAreaLabel }}</text>
         <text class="see-address-edit__value" :class="{ 'is-placeholder': !areaDisplay }">
@@ -75,11 +77,20 @@
         :class="{ 'is-disabled': props.isDisableSave }"
         role="button"
         :aria-disabled="props.isDisableSave ? 'true' : undefined"
+        :tabindex="props.isDisableSave ? -1 : 0"
         @tap="handleSave"
+        @keydown="onButtonKeydown($event, handleSave)"
       >
         <text class="see-address-edit__btn-text">{{ resolvedSaveText }}</text>
       </view>
-      <view v-if="props.isShowDelete" class="see-address-edit__btn see-address-edit__btn--delete" role="button" @tap="handleDelete">
+      <view
+        v-if="props.isShowDelete"
+        class="see-address-edit__btn see-address-edit__btn--delete"
+        role="button"
+        tabindex="0"
+        @tap="handleDelete"
+        @keydown="onButtonKeydown($event, handleDelete)"
+      >
         <text class="see-address-edit__btn-text see-address-edit__btn-text--delete">{{ resolvedDeleteText }}</text>
       </view>
     </view>
@@ -137,19 +148,29 @@ const emptyInfo = (): AddressEditInfo => ({
 
 const inner = reactive<AddressEditInfo>(emptyInfo())
 
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
+
+/** 文本字段统一转为字符串；数字（如数字类型的手机号、邮编）会被转换，null / 对象转为空串 */
+function toText(v: unknown): string {
+  if (typeof v === 'string') return v
+  if (typeof v === 'number') return Number.isFinite(v) ? String(v) : ''
+  return ''
+}
+
 function syncFromModel(val?: AddressEditInfo) {
-  const src = val || {}
+  // modelValue 为 null 或非对象时按空地址处理
+  const src: Record<string, unknown> = isRecord(val) ? val : {}
   Object.assign(inner, emptyInfo(), {
-    id: src.id,
-    name: src.name ?? '',
-    tel: src.tel ?? '',
+    id: typeof src.id === 'string' || typeof src.id === 'number' ? src.id : undefined,
+    name: toText(src.name),
+    tel: toText(src.tel),
     areaCode: Array.isArray(src.areaCode) ? [...src.areaCode] : [],
-    province: src.province ?? '',
-    city: src.city ?? '',
-    county: src.county ?? '',
-    areaText: src.areaText ?? '',
-    addressDetail: src.addressDetail ?? '',
-    postalCode: src.postalCode ?? '',
+    province: toText(src.province),
+    city: toText(src.city),
+    county: toText(src.county),
+    areaText: toText(src.areaText),
+    addressDetail: toText(src.addressDetail),
+    postalCode: toText(src.postalCode),
     isDefault: !!src.isDefault
   })
 }
@@ -223,20 +244,39 @@ function handleClickArea() {
 }
 
 function validate(): string | null {
-  const name = (inner.name || '').trim()
-  const tel = (inner.tel || '').trim()
+  const name = toText(inner.name).trim()
+  // 电话中的空格（如 138 0013 8000）在校验时忽略
+  const tel = toText(inner.tel).replace(/\s+/g, '')
   if (!name) return t('addressEdit.errorName')
   if (!tel) return t('addressEdit.errorTel')
   if (!/^1\d{10}$/.test(tel) && !/^\+?\d{6,20}$/.test(tel)) {
     return t('addressEdit.errorTelFormat')
   }
-  if (props.isShowArea && !areaDisplay.value) {
+  if (props.isShowArea && !areaDisplay.value.trim()) {
     return t('addressEdit.errorArea')
   }
-  if (props.isShowDetail && !(inner.addressDetail || '').trim()) {
+  if (props.isShowDetail && !toText(inner.addressDetail).trim()) {
     return t('addressEdit.errorDetail')
   }
+  // 邮编为选填，填写时必须是 6 位数字
+  const postal = toText(inner.postalCode).trim()
+  if (props.isShowPostal && postal && !/^\d{6}$/.test(postal)) {
+    return t('addressEdit.errorPostal')
+  }
   return null
+}
+
+// ==================== 键盘操作（H5） ====================
+
+/** 地区行 / 保存 / 删除：Enter / Space 激活，阻止 Space 滚动页面，忽略长按重复 */
+function onButtonKeydown(e: KeyboardEvent, handler: () => void) {
+  // #ifdef H5
+  if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return
+  e.preventDefault?.()
+  e.stopPropagation?.()
+  if (e.repeat) return
+  handler()
+  // #endif
 }
 
 function handleSave() {
