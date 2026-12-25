@@ -10,6 +10,8 @@ export interface ContactListItem {
   tel: string
   /** 是否默认 */
   isDefault?: boolean
+  /** 是否禁用 */
+  isDisabled?: boolean
   /** 扩展字段 */
   [key: string]: unknown
 }
