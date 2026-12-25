@@ -1,5 +1,5 @@
 <template>
-  <view class="see-search" :class="searchClasses" :style="searchStyle">
+  <view class="see-search" :class="searchClasses" :style="searchStyle" role="search">
     <!-- 左侧插槽 -->
     <view v-if="$slots.left" class="see-search__left">
       <slot name="left" />
@@ -31,13 +31,13 @@
       />
 
       <!-- 清除按钮 -->
-      <view v-if="isShowClear" class="see-search__clear" @click.stop="handleClear">
+      <view v-if="isShowClear" class="see-search__clear" role="button" aria-label="清除" @click.stop="handleClear">
         <text class="see-search__clear-icon see-search-icon-close-circle"></text>
       </view>
     </view>
 
     <!-- 右侧操作按钮 -->
-    <view v-if="props.isShowAction" class="see-search__action" @click.stop="handleCancel">
+    <view v-if="props.isShowAction" class="see-search__action" role="button" :aria-label="resolvedActionText" @click.stop="handleCancel">
       <text class="see-search__action-text">{{ resolvedActionText }}</text>
     </view>
 
@@ -170,6 +170,16 @@ const focused = ref(false)
 const needFocus = ref(props.isFocus)
 /** 聚焦定时器（用于 doFocus 跨平台方案的清理） */
 let focusTimer: ReturnType<typeof setTimeout> | null = null
+/** 卸载标记与聚焦序号：防止卸载或连点后 nextTick 回调泄漏定时器 */
+let isUnmounted = false
+let focusSeq = 0
+
+const clearFocusTimer = () => {
+  if (focusTimer !== null) {
+    clearTimeout(focusTimer)
+    focusTimer = null
+  }
+}
 
 /** ---------- computed ---------- */
 
@@ -233,7 +243,10 @@ const searchStyle = computed(() => {
  * @title 处理输入事件
  */
 const handleInput = (event: any) => {
-  const value = event.detail?.value ?? ''
+  if (mergedDisabled.value || mergedReadonly.value) return
+  const detailVal = event?.detail?.value
+  const targetVal = event?.target?.value
+  const value = detailVal !== undefined ? String(detailVal) : targetVal !== undefined ? String(targetVal) : ''
   emit('update:modelValue', value)
   emit('onInput', value)
 }
@@ -263,6 +276,7 @@ const handleBlur = (event: any) => {
  * @title 处理搜索事件（键盘确认）
  */
 const handleSearch = () => {
+  if (mergedDisabled.value) return
   emit('onSearch', props.modelValue)
 }
 
@@ -270,6 +284,7 @@ const handleSearch = () => {
  * @title 处理取消事件
  */
 const handleCancel = () => {
+  if (mergedDisabled.value) return
   emit('update:modelValue', '')
   emit('onInput', '')
   emit('onClear')
@@ -281,6 +296,7 @@ const handleCancel = () => {
  * @title 清除输入内容
  */
 const handleClear = () => {
+  if (mergedDisabled.value || mergedReadonly.value) return
   emit('update:modelValue', '')
   emit('onInput', '')
   emit('onClear')
@@ -288,7 +304,7 @@ const handleClear = () => {
 
   // 清除后重新聚焦
   nextTick(() => {
-    doFocus()
+    if (!isUnmounted) doFocus()
   })
 }
 
@@ -298,17 +314,18 @@ const handleClear = () => {
  *              需要先设 false 再设 true，再重置 false 以允许后续重复聚焦
  */
 const doFocus = () => {
-  // 清理可能存在的上一次聚焦定时器
-  if (focusTimer !== null) {
-    clearTimeout(focusTimer)
-    focusTimer = null
-  }
+  if (isUnmounted || mergedDisabled.value || mergedReadonly.value) return
+  const seq = ++focusSeq
+  clearFocusTimer()
   needFocus.value = false
   nextTick(() => {
+    if (isUnmounted || seq !== focusSeq || mergedDisabled.value || mergedReadonly.value) return
     needFocus.value = true
+    clearFocusTimer()
     focusTimer = setTimeout(() => {
-      needFocus.value = false
       focusTimer = null
+      if (isUnmounted) return
+      needFocus.value = false
     }, 100)
   })
 }
@@ -333,10 +350,9 @@ const doBlur = () => {
 
 /** ---------- lifecycle ---------- */
 onBeforeUnmount(() => {
-  if (focusTimer !== null) {
-    clearTimeout(focusTimer)
-    focusTimer = null
-  }
+  isUnmounted = true
+  focusSeq++
+  clearFocusTimer()
 })
 
 /** ---------- expose ---------- */
