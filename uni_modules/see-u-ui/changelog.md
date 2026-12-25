@@ -190,3 +190,5 @@
 - feat(work-order-card): add SeeWorkOrderCard work order card with title, order no and copy, priority, category, reporter, assignee, created and due time, description, status, accept, start, resolve and complete buttons and detail and reopen buttons
 
 - feat(asset-card): add SeeAssetCard asset card with name, asset code and copy, category, model, custodian, department, location, purchase date, value, status, claim, borrow, return and repair buttons and detail button
+
+- feat(vehicle-card): add SeeVehicleCard vehicle card with brand/model, plate number and copy, driver, mileage, fuel/battery level, inspection and insurance expiry, status, reserve, report, return and cancel buttons and detail button

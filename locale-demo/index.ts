@@ -121,6 +121,7 @@ import tripCard from './messages/tripCard'
 import visitorCard from './messages/visitorCard'
 import workOrderCard from './messages/workOrderCard'
 import assetCard from './messages/assetCard'
+import vehicleCard from './messages/vehicleCard'
 import installment from './messages/installment'
 import inviteCard from './messages/inviteCard'
 import keyboard from './messages/keyboard'
@@ -320,6 +321,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...visitorCard['zh-CN'],
     ...workOrderCard['zh-CN'],
     ...assetCard['zh-CN'],
+    ...vehicleCard['zh-CN'],
     ...installment['zh-CN'],
     ...inviteCard['zh-CN'],
     ...keyboard['zh-CN'],
@@ -518,6 +520,7 @@ const demoMessages: Record<string, Record<string, string>> = {
     ...visitorCard.en,
     ...workOrderCard.en,
     ...assetCard.en,
+    ...vehicleCard.en,
     ...installment.en,
     ...inviteCard.en,
     ...keyboard.en,

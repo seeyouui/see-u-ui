@@ -22858,6 +22858,186 @@
           ]
         },
         {
+          "name": "see-vehicle-card",
+          "description": "车辆卡片：展示车辆品牌/型号、车牌号（可复制）、驾驶员/车主、行驶里程、油量/电量、年检与保险到期日，支持可预约/使用中/已预约/维修中/离线状态；可预约时显示预约用车按钮，使用中显示上报异常与还车按钮，已预约显示取消预约按钮，维修中/离线显示查看详情按钮，常用于企业车队管理、公务用车预约与车辆调度。",
+          "doc-url": "https://www.seeuui.cn/components/vehicle-card/",
+          "attributes": [
+            {
+              "name": "name",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "车辆品牌/型号",
+              "default": "''"
+            },
+            {
+              "name": "plateNo",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "车牌号（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "driver",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "驾驶员/车主（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "mileage",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "里程（数字或数字字符串按千分位格式化并加 km；其他字符串原样显示；为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "energyLevel",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "油量/电量（数字或数字字符串限制在 0-100 并显示为百分比；其他字符串原样显示；为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "energyType",
+              "value": {
+                "kind": "expression",
+                "type": "'fuel' | 'battery'"
+              },
+              "description": "能源类型（fuel 显示油量，battery 显示电量；非法值回退为 fuel）",
+              "default": "'fuel'"
+            },
+            {
+              "name": "inspectionExpiry",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "年检到期日文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "insuranceExpiry",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "保险到期日文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'available' | 'inUse' | 'reserved' | 'maintenance' | 'offline'"
+              },
+              "description": "状态（非法值回退为 available）",
+              "default": "'available'"
+            },
+            {
+              "name": "reserveText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义预约按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "returnText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义还车按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "reportText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义上报按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "cancelText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义取消预约按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制车牌号按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（可预约为预约，使用中为上报与还车，已预约为取消预约，维修中/离线为查看详情）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“车辆”、品牌/型号、车牌号与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-virtual-list",
           "description": "虚拟列表组件，仅渲染可视区域项以承载海量数据，支持固定/动态高度、横向滚动、缓冲区与触底加载",
           "doc-url": "https://www.seeuui.cn/components/virtual-list/",

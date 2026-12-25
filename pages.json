@@ -470,6 +470,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeVehicleCard/index",
+      "style": {
+        "navigationBarTitleText": "VehicleCard 车辆卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",
