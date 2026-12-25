@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T08:22:42.421Z",
-  "total": 190,
-  "withMeta": 190,
+  "generatedAt": "2026-12-25T08:34:30.935Z",
+  "total": 191,
+  "withMeta": 191,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -4360,6 +4360,142 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeContractCard",
+      "tag": "see-contract-card",
+      "title": "合同卡片",
+      "titleEn": "ContractCard",
+      "category": "业务组件",
+      "description": "合同卡片：展示合同名称、合同编号（可复制）、签约方、合同起止日期、合同金额与签署进度，支持草稿/待签署/生效中/已到期/已终止状态与操作按钮，常用于电子合同、签约管理与 SaaS 合同列表。",
+      "docUrl": "/components/contract-card/",
+      "props": [
+        {
+          "name": "name",
+          "required": false,
+          "type": "string",
+          "description": "合同名称",
+          "default": "''"
+        },
+        {
+          "name": "contractNo",
+          "required": false,
+          "type": "string",
+          "description": "合同编号（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "party",
+          "required": false,
+          "type": "string",
+          "description": "签约方（为空时不显示）",
+          "default": "''"
+        },
+        {
+          "name": "startDate",
+          "required": false,
+          "type": "string",
+          "description": "合同开始日期文案",
+          "default": "''"
+        },
+        {
+          "name": "endDate",
+          "required": false,
+          "type": "string",
+          "description": "合同结束日期文案",
+          "default": "''"
+        },
+        {
+          "name": "amount",
+          "required": false,
+          "type": "number | string",
+          "description": "合同金额（保留 decimals 位小数；负数按 0 处理，非有限数字按 0 处理；为 0 时不显示金额）",
+          "default": "0"
+        },
+        {
+          "name": "decimals",
+          "required": false,
+          "type": "number | string",
+          "description": "金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理）",
+          "default": "2"
+        },
+        {
+          "name": "currency",
+          "required": false,
+          "type": "string",
+          "description": "货币符号",
+          "default": "'¥'"
+        },
+        {
+          "name": "signProgress",
+          "required": false,
+          "type": "number | string",
+          "description": "签署进度（向下取整并限制在 0-100，非有限数字按 0 处理；仅 pending 状态显示）",
+          "default": "0"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'draft' | 'pending' | 'active' | 'expired' | 'terminated'",
+          "description": "状态（非法值回退为 draft）",
+          "default": "'draft'"
+        },
+        {
+          "name": "buttonText",
+          "required": false,
+          "type": "string",
+          "description": "自定义按钮文案（空则按状态使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "copyText",
+          "required": false,
+          "type": "string",
+          "description": "自定义复制按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isCopyable",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示复制合同编号按钮",
+          "default": "true"
+        },
+        {
+          "name": "isShowButton",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示操作按钮",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击、复制与操作按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签（为空时由“合同”、合同名称、合同编号与状态文案以空格拼接）",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-contract-card name=\"软件服务合同\" contract-no=\"HT202612250001\" party=\"上海示例科技有限公司\" start-date=\"2026-01-01\" end-date=\"2026-12-31\" :amount=\"12800\" status=\"active\" @onAction=\"onAction\" @onCopy=\"onCopy\" />"
+        },
+        {
+          "title": "待签署",
+          "code": "<see-contract-card name=\"房屋租赁合同\" contract-no=\"HT202612250002\" party=\"张三\" :amount=\"36000\" :sign-progress=\"50\" status=\"pending\" @onAction=\"onAction\" />"
+        }
+      ],
+      "related": ["SeeOrderCard", "SeeReceiptCard", "SeeWarrantyCard"]
     },
     {
       "name": "SeeCopy",

@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（190 个）
+## 组件清单（191 个）
 
 ### 基础组件
 
@@ -199,6 +199,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-contact-card>` — 订单页联系人卡片。支持添加态与编辑态，展示姓名与电话，适用于确认订单与收货人信息入口。 例：`<see-contact-card type="add" @on-click="onAdd" />`
 - `<see-contact-edit>` — 联系人编辑表单,编辑姓名/电话与默认联系人,支持保存删除与校验,对齐 ContactList / ContactCard 例：`<see-contact-edit v-model="contact" is-show-delete @on-save="onSave" @on-delete="onDelete" />`
 - `<see-contact-list>` — 联系人列表。支持选中、默认标签、编辑与底部新建，适用于订单联系人选择与通讯录管理。 例：`<see-contact-list v-model="chosenId" :list="list" @on-add="onAdd" @on-edit="onEdit" @on-select="onSelect" />`
+- `<see-contract-card>` — 合同卡片：展示合同名称、合同编号（可复制）、签约方、合同起止日期、合同金额与签署进度，支持草稿/待签署/生效中/已到期/已终止状态与操作按钮，常用于电子合同、签约管理与 SaaS 合同列表。 例：`<see-contract-card name="软件服务合同" contract-no="HT202612250001" party="上海示例科技有限公司" start-date="2026-01-01" end-date="2026-12-31" :amount="12800" status="active" @onAction="onAction" @onCopy="onCopy" />`
 - `<see-coupon>` — 优惠券卡片组件，支持满减/折扣两种券面、四种主题色、可用/已领/已用/过期状态与领取按钮 例：`<see-coupon :amount="10" unit="¥" condition="满 100 元可用" title="新人专享券" validDate="2026-12-31 到期" buttonText="立即领取" @on-button-click="onReceive" />`
 - `<see-coupon-cell>` — 结算页优惠券入口单元格。展示已选优惠或可用数量，点击可打开 CouponList；与 CouponList 的 coupons / chosenId 对齐。 例：`<see-coupon-cell :coupons="coupons" @on-click="openList" />`
 - `<see-coupon-list>` — 优惠券列表。可用/不可用分组切换、选中、空状态，内嵌 SeeCoupon 卡片，适用于结算页选券。 例：`<see-coupon-list v-model="chosenId" :coupons="coupons" :disabled-coupons="disabledCoupons" @on-change="onChange" />`

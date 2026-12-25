@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 190 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 191 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5489,6 +5489,41 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 
 ```html
 <see-contact-list v-model="chosenId" :list="list" @on-add="onAdd" @on-edit="onEdit" @on-select="onSelect" />
+```
+
+### ContractCard 合同卡片 `<see-contract-card>`
+
+合同卡片：展示合同名称、合同编号（可复制）、签约方、合同起止日期、合同金额与签署进度，支持草稿/待签署/生效中/已到期/已终止状态与操作按钮，常用于电子合同、签约管理与 SaaS 合同列表。
+文档: https://www.seeuui.cn/components/contract-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| name | `string` | 否 | '' | 合同名称 |
+| contractNo | `string` | 否 | '' | 合同编号（为空时不显示） |
+| party | `string` | 否 | '' | 签约方（为空时不显示） |
+| startDate | `string` | 否 | '' | 合同开始日期文案 |
+| endDate | `string` | 否 | '' | 合同结束日期文案 |
+| amount | `number \| string` | 否 | 0 | 合同金额（保留 decimals 位小数；负数按 0 处理，非有限数字按 0 处理；为 0 时不显示金额） |
+| decimals | `number \| string` | 否 | 2 | 金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| signProgress | `number \| string` | 否 | 0 | 签署进度（向下取整并限制在 0-100，非有限数字按 0 处理；仅 pending 状态显示） |
+| status | `'draft' \| 'pending' \| 'active' \| 'expired' \| 'terminated'` | 否 | 'draft' | 状态（非法值回退为 draft） |
+| buttonText | `string` | 否 | '' | 自定义按钮文案（空则按状态使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制合同编号按钮 |
+| isShowButton | `boolean` | 否 | true | 是否显示操作按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“合同”、合同名称、合同编号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-contract-card name="软件服务合同" contract-no="HT202612250001" party="上海示例科技有限公司" start-date="2026-01-01" end-date="2026-12-31" :amount="12800" status="active" @onAction="onAction" @onCopy="onCopy" />
+```
+```html
+<see-contract-card name="房屋租赁合同" contract-no="HT202612250002" party="张三" :amount="36000" :sign-progress="50" status="pending" @onAction="onAction" />
 ```
 
 ### Coupon 优惠券 `<see-coupon>`
