@@ -1,22 +1,25 @@
 <template>
   <view class="see-check-button" :class="rootClass" role="group" :aria-label="resolvedAria" :aria-disabled="isDisabled ? 'true' : 'false'">
-    <view
-      v-for="item in options"
-      :key="String(item.value)"
-      class="see-check-button__item"
-      :class="{
-        'see-check-button__item--active': isActive(item.value),
-        'see-check-button__item--disabled': isDisabled || item.isDisabled
-      }"
-      role="button"
-      :aria-pressed="isActive(item.value) ? 'true' : 'false'"
-      :aria-disabled="isDisabled || item.isDisabled ? 'true' : 'false'"
-      @tap="toggle(item)"
-    >
-      <slot name="option" :option="item" :active="isActive(item.value)">
-        <text class="see-check-button__label">{{ item.label }}</text>
-      </slot>
-    </view>
+    <template v-for="(item, index) in normalizedOptions" :key="index">
+      <view
+        v-if="!isPlaceholder(item)"
+        class="see-check-button__item"
+        :class="{
+          'see-check-button__item--active': isActive(item.value),
+          'see-check-button__item--disabled': isDisabled || item.isDisabled
+        }"
+        role="button"
+        :aria-pressed="isActive(item.value) ? 'true' : 'false'"
+        :aria-disabled="isDisabled || item.isDisabled ? 'true' : 'false'"
+        :tabindex="isDisabled || item.isDisabled ? -1 : 0"
+        @tap="toggle(item)"
+        @keydown="handleKeydown($event, item)"
+      >
+        <slot name="option" :option="item" :active="isActive(item.value)">
+          <text class="see-check-button__label">{{ item.label }}</text>
+        </slot>
+      </view>
+    </template>
   </view>
 </template>
 
@@ -26,7 +29,7 @@
  * @description 单选/多选标签按钮组，适合筛选、快捷选项与表单标签选择
  * @tutorial https://www.seeuui.cn/components/check-button/
  */
-import { computed } from 'vue'
+import { computed, onBeforeUnmount } from 'vue'
 import { useI18n } from '../../locale'
 import type { CheckButtonOption, SeeCheckButtonEmits, SeeCheckButtonExpose, SeeCheckButtonProps } from './type'
 
@@ -47,6 +50,28 @@ const props = withDefaults(defineProps<SeeCheckButtonProps>(), {
 const emit = defineEmits<SeeCheckButtonEmits>()
 const { t } = useI18n()
 
+let isUnmounted = false
+onBeforeUnmount(() => {
+  isUnmounted = true
+})
+
+const PLACEHOLDER = { value: '', label: '', isDisabled: true } as CheckButtonOption
+
+// options 非数组（null / 字符串 / 对象等）时按空列表处理；null / 非对象的选项隐藏
+const normalizedOptions = computed<CheckButtonOption[]>(() =>
+  Array.isArray(props.options) ? props.options.map((o) => (o && typeof o === 'object' ? o : PLACEHOLDER)) : []
+)
+
+const isPlaceholder = (item: CheckButtonOption) => item === PLACEHOLDER
+
+// 多选时 modelValue 不是数组：标量值视为只选中该项，null / undefined 视为未选中
+const multipleValues = (): Array<string | number> => {
+  const v = props.modelValue
+  if (Array.isArray(v)) return [...v]
+  if (v === undefined || v === null || v === '') return []
+  return [v as string | number]
+}
+
 const resolvedAria = computed(() => props.ariaLabel || t('checkButton.aria'))
 
 const rootClass = computed(() => ({
@@ -58,22 +83,23 @@ const rootClass = computed(() => ({
 
 const selectedSet = computed(() => {
   if (props.isMultiple) {
-    const arr = Array.isArray(props.modelValue) ? props.modelValue : []
-    return new Set(arr.map(String))
+    return new Set(multipleValues().map(String))
   }
-  if (props.modelValue === undefined || props.modelValue === null || props.modelValue === '') {
-    return new Set<string>()
-  }
-  return new Set([String(props.modelValue)])
+  const v = props.modelValue
+  if (v === undefined || v === null || v === '') return new Set<string>()
+  // 单选时 modelValue 误传数组：只取第一个值，避免多个按钮同时显示为选中
+  if (Array.isArray(v)) return v.length ? new Set([String(v[0])]) : new Set<string>()
+  return new Set([String(v)])
 })
 
 const isActive = (value: string | number) => selectedSet.value.has(String(value))
 
 const toggle = (option: CheckButtonOption) => {
+  if (isUnmounted || !option || isPlaceholder(option)) return
   if (props.isDisabled || option.isDisabled) return
 
   if (props.isMultiple) {
-    const current = Array.isArray(props.modelValue) ? [...props.modelValue] : []
+    const current = multipleValues()
     const idx = current.findIndex((v) => String(v) === String(option.value))
     if (idx >= 0) {
       current.splice(idx, 1)
@@ -90,7 +116,19 @@ const toggle = (option: CheckButtonOption) => {
   }
 }
 
+const handleKeydown = (e: KeyboardEvent, option: CheckButtonOption) => {
+  // #ifdef H5
+  const key = e.key
+  if (key !== 'Enter' && key !== ' ' && key !== 'Spacebar') return
+  // 阻止空格键滚动页面，并忽略长按产生的重复 keydown
+  e.preventDefault?.()
+  if (e.repeat) return
+  toggle(option)
+  // #endif
+}
+
 const clear = () => {
+  if (isUnmounted) return
   const empty = props.isMultiple ? ([] as Array<string | number>) : undefined
   emit('update:modelValue', empty)
 }

@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(check-button): make enabled buttons focusable and activatable with Enter or Space on H5, remove disabled buttons from the tab order, render an empty group when options is not an array, hide null option entries, keep a scalar modelValue as one selected value in multiple mode, and show only the first value when single mode receives an array
 - fix(subsection): add tablist / tab semantics, aria-selected, aria-disabled and a roving tabindex, support Arrow, Home, End, Enter and Space keyboard navigation on H5, render an empty list when options is not an array, hide null option entries, and size the pill slider by the visible options
 - fix(steps): make clickable steps focusable and activatable with Enter or Space on H5, remove unreachable future steps from the tab order, render an empty list when steps is not an array, tolerate null step entries, and treat a NaN or fractional current step safely
 - fix(pagination): make prev, next, page and size buttons focusable and activatable with Enter or Space on H5, ignore page clicks while disabled and re-clicks of the current page, clamp an out-of-range current page, and fall back to safe values for invalid total, pageSize, maxPages and size options
