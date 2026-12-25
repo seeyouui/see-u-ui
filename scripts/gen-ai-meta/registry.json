@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T03:16:54.264Z",
-  "total": 171,
-  "withMeta": 171,
+  "generatedAt": "2026-12-25T03:29:52.291Z",
+  "total": 172,
+  "withMeta": 172,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -3024,6 +3024,93 @@
         }
       ],
       "related": ["SeeCheckbox", "SeeRadio", "SeeTag", "SeeSubsection"]
+    },
+    {
+      "name": "SeeCheckIn",
+      "tag": "see-check-in",
+      "title": "签到",
+      "titleEn": "CheckIn",
+      "category": "业务组件",
+      "description": "每日签到卡片：展示连续签到天数、每日签到状态与奖励，支持签到按钮、今日已签到状态、日期点击与底部提示，常用于会员中心与积分任务。",
+      "docUrl": "/components/check-in/",
+      "props": [
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "标题（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "streak",
+          "required": false,
+          "type": "number",
+          "description": "连续签到天数",
+          "default": "0"
+        },
+        {
+          "name": "days",
+          "required": false,
+          "type": "CheckInDay[]",
+          "description": "每日签到列表",
+          "default": "[]"
+        },
+        {
+          "name": "isCheckedToday",
+          "required": false,
+          "type": "boolean",
+          "description": "今天是否已签到",
+          "default": "false"
+        },
+        {
+          "name": "buttonText",
+          "required": false,
+          "type": "string",
+          "description": "签到按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "checkedText",
+          "required": false,
+          "type": "string",
+          "description": "已签到按钮文案（空则使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "tip",
+          "required": false,
+          "type": "string",
+          "description": "底部提示文案",
+          "default": "''"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-check-in :streak=\"2\" :days=\"days\" tip=\"连续签到 7 天可领取额外奖励\" @onCheckIn=\"onCheckIn\" />"
+        },
+        {
+          "title": "今日已签到",
+          "code": "<see-check-in :streak=\"3\" :days=\"days\" is-checked-today />"
+        }
+      ],
+      "related": ["SeeMemberCard", "SeeCalendar", "SeeSteps", "SeeGiftCard"]
     },
     {
       "name": "SeeCheckList",

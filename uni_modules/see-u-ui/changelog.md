@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(check-in): add SeeCheckIn daily check-in card with streak, day rewards and checked state
+
 - feat(gift-card): add SeeGiftCard gift card with masked number, balance, status and themes
 - fix(slider): finish quick taps after async track measure, ignore failed measures, stop drags when disabled, and add thumb keyboard support
 

@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（171 个）
+## 组件清单（172 个）
 
 ### 基础组件
 
@@ -193,6 +193,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-area>` — 底部弹出的省市区选择器。支持 Vant 风格 areaList 或树形 options，可选 2/3 列，确认后返回码路径与文案。 例：`<see-area v-model:show="show" v-model="codes" :options="options" @on-confirm="onConfirm" />`
 - `<see-bank-card>` — 银行卡展示卡片：银行名、卡类型、掩码/完整卡号与持卡人，适用于支付方式选择与账户列表。 例：`<see-bank-card bank-name="SeeYou Bank" card-number="6222021234567890" card-type="debit" />`
 - `<see-cart-bar>` — 购物车底部栏：全选、合计金额、已选件数与结算按钮，编辑模式下切换为删除按钮，支持固定底部与安全区适配。 例：`<see-cart-bar v-model:is-checked-all="all" :checked-count="2" :total-price="148.5" @onCheckout="onCheckout" />`
+- `<see-check-in>` — 每日签到卡片：展示连续签到天数、每日签到状态与奖励，支持签到按钮、今日已签到状态、日期点击与底部提示，常用于会员中心与积分任务。 例：`<see-check-in :streak="2" :days="days" tip="连续签到 7 天可领取额外奖励" @onCheckIn="onCheckIn" />`
 - `<see-contact-card>` — 订单页联系人卡片。支持添加态与编辑态，展示姓名与电话，适用于确认订单与收货人信息入口。 例：`<see-contact-card type="add" @on-click="onAdd" />`
 - `<see-contact-edit>` — 联系人编辑表单,编辑姓名/电话与默认联系人,支持保存删除与校验,对齐 ContactList / ContactCard 例：`<see-contact-edit v-model="contact" is-show-delete @on-save="onSave" @on-delete="onDelete" />`
 - `<see-contact-list>` — 联系人列表。支持选中、默认标签、编辑与底部新建，适用于订单联系人选择与通讯录管理。 例：`<see-contact-list v-model="chosenId" :list="list" @on-add="onAdd" @on-edit="onEdit" @on-select="onSelect" />`
