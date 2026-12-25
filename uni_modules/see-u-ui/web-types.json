@@ -6711,6 +6711,141 @@
           ]
         },
         {
+          "name": "see-flash-sale",
+          "description": "秒杀商品卡片：展示商品图片、标题、秒杀价、原价、已抢进度、时间提示与抢购按钮，支持即将开始/进行中/已抢光/已结束状态，常用于秒杀会场与限时抢购列表。",
+          "doc-url": "https://www.seeuui.cn/components/flash-sale/",
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "商品标题",
+              "default": "''"
+            },
+            {
+              "name": "image",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "商品图片地址",
+              "default": "''"
+            },
+            {
+              "name": "price",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "秒杀价",
+              "default": "0"
+            },
+            {
+              "name": "originPrice",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "原价（不传或为 0 则不显示）",
+              "default": "0"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号",
+              "default": "'¥'"
+            },
+            {
+              "name": "decimals",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "小数位数",
+              "default": "2"
+            },
+            {
+              "name": "sold",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "已抢数量",
+              "default": "0"
+            },
+            {
+              "name": "total",
+              "value": {
+                "kind": "expression",
+                "type": "number"
+              },
+              "description": "总库存",
+              "default": "0"
+            },
+            {
+              "name": "timeText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "倒计时或时间提示文案（如 距结束 01:23:45）",
+              "default": "''"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'upcoming' | 'ongoing' | 'soldout' | 'ended'"
+              },
+              "description": "状态",
+              "default": "'ongoing'"
+            },
+            {
+              "name": "buttonText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "按钮文案（空则按状态使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isShowProgress",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示抢购进度",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击与按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-floating-bubble",
           "description": "可拖拽浮动气泡：支持轴向限制、松手吸边、受控 offset，适合客服入口、活动入口等页面级悬浮交互。与 Fab 相比更偏自由拖拽与受控位置。",
           "doc-url": "https://www.seeuui.cn/components/floating-bubble/",

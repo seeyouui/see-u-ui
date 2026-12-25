@@ -1,5 +1,7 @@
 ## 未发布
 
+- feat(flash-sale): add SeeFlashSale flash sale card with price, sold progress, status and buy button
+
 - feat(red-packet): add SeeRedPacket red packet card with open button, claimed amount and status
 
 - feat(ticket-card): add SeeTicketCard ticket card with status, grouped code, copy and use button

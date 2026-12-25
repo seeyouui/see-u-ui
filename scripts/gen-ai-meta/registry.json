@@ -1,9 +1,9 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T04:18:55.238Z",
-  "total": 175,
-  "withMeta": 175,
+  "generatedAt": "2026-12-25T04:30:16.852Z",
+  "total": 176,
+  "withMeta": 176,
   "components": [
     {
       "name": "SeeActionSheet",
@@ -6126,6 +6126,128 @@
         }
       ],
       "related": []
+    },
+    {
+      "name": "SeeFlashSale",
+      "tag": "see-flash-sale",
+      "title": "秒杀",
+      "titleEn": "FlashSale",
+      "category": "业务组件",
+      "description": "秒杀商品卡片：展示商品图片、标题、秒杀价、原价、已抢进度、时间提示与抢购按钮，支持即将开始/进行中/已抢光/已结束状态，常用于秒杀会场与限时抢购列表。",
+      "docUrl": "/components/flash-sale/",
+      "props": [
+        {
+          "name": "title",
+          "required": false,
+          "type": "string",
+          "description": "商品标题",
+          "default": "''"
+        },
+        {
+          "name": "image",
+          "required": false,
+          "type": "string",
+          "description": "商品图片地址",
+          "default": "''"
+        },
+        {
+          "name": "price",
+          "required": false,
+          "type": "number",
+          "description": "秒杀价",
+          "default": "0"
+        },
+        {
+          "name": "originPrice",
+          "required": false,
+          "type": "number",
+          "description": "原价（不传或为 0 则不显示）",
+          "default": "0"
+        },
+        {
+          "name": "currency",
+          "required": false,
+          "type": "string",
+          "description": "货币符号",
+          "default": "'¥'"
+        },
+        {
+          "name": "decimals",
+          "required": false,
+          "type": "number",
+          "description": "小数位数",
+          "default": "2"
+        },
+        {
+          "name": "sold",
+          "required": false,
+          "type": "number",
+          "description": "已抢数量",
+          "default": "0"
+        },
+        {
+          "name": "total",
+          "required": false,
+          "type": "number",
+          "description": "总库存",
+          "default": "0"
+        },
+        {
+          "name": "timeText",
+          "required": false,
+          "type": "string",
+          "description": "倒计时或时间提示文案（如 距结束 01:23:45）",
+          "default": "''"
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "'upcoming' | 'ongoing' | 'soldout' | 'ended'",
+          "description": "状态",
+          "default": "'ongoing'"
+        },
+        {
+          "name": "buttonText",
+          "required": false,
+          "type": "string",
+          "description": "按钮文案（空则按状态使用内置文案）",
+          "default": "''"
+        },
+        {
+          "name": "isShowProgress",
+          "required": false,
+          "type": "boolean",
+          "description": "是否显示抢购进度",
+          "default": "true"
+        },
+        {
+          "name": "isDisabled",
+          "required": false,
+          "type": "boolean",
+          "description": "是否禁用点击与按钮",
+          "default": "false"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string",
+          "description": "无障碍标签",
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "title": "基础用法",
+          "code": "<see-flash-sale title=\"无线蓝牙耳机\" :price=\"99\" :origin-price=\"299\" :sold=\"68\" :total=\"100\" time-text=\"距结束 01:23:45\" @onBuy=\"onBuy\" />"
+        },
+        {
+          "title": "已抢光",
+          "code": "<see-flash-sale title=\"保温杯\" status=\"soldout\" :price=\"19.9\" :origin-price=\"59\" :sold=\"100\" :total=\"100\" />"
+        }
+      ],
+      "related": ["SeeProductCard", "SeePrice", "SeeCountDown", "SeeGoodsAction"]
     },
     {
       "name": "SeeFloatingBubble",
