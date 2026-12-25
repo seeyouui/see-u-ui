@@ -41,10 +41,14 @@ const props = withDefaults(defineProps<SeeGridProps>(), {
 })
 
 // 通过 provide 向子组件传递配置（使用类型安全的 InjectionKey）
-provide(
-  gridColumnsKey,
-  computed(() => props.columns)
-)
+// columns 为 NaN、无穷大、小于 1 或非数字时回退为默认 4；小数向下取整
+const safeColumns = computed(() => {
+  const n = Number(props.columns)
+  if (!Number.isFinite(n) || n < 1) return 4
+  return Math.floor(n)
+})
+
+provide(gridColumnsKey, safeColumns)
 provide(
   gridIsSquareKey,
   computed(() => props.isSquare)

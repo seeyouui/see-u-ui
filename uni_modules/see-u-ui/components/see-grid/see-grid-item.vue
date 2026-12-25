@@ -8,7 +8,10 @@
       }
     ]"
     :style="itemStyle"
+    :role="gridClickable ? 'button' : undefined"
+    :tabindex="gridClickable ? 0 : undefined"
     @click="handleClick"
+    @keydown="handleKeydown"
   >
     <slot name="icon">
       <text v-if="props.icon" class="see-grid-item__icon" :style="{ fontSize: props.iconSize }">{{ props.icon }}</text>
@@ -66,7 +69,12 @@ const gridBorderColor = inject(
   computed(() => 'var(--see-border-color)')
 )
 
-const columns = computed(() => gridColumns.value ?? 4)
+// 兜底：父级未提供或提供了非法列数时回退为 4，避免 width 为 Infinity% / NaN%
+const columns = computed(() => {
+  const n = Number(gridColumns.value)
+  if (!Number.isFinite(n) || n < 1) return 4
+  return Math.floor(n)
+})
 const isSquare = computed(() => gridIsSquare.value ?? false)
 const gridClickable = computed(() => gridIsClickable.value ?? false)
 
@@ -82,6 +90,16 @@ const itemStyle = computed(() => ({
   borderRight: gridBorder.value ? `1px solid ${gridBorderColor.value}` : undefined,
   ...(isSquare.value ? { aspectRatio: '1' } : {})
 }))
+
+const handleKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (!gridClickable.value) return
+  if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return
+  e.preventDefault?.()
+  if (e.repeat) return
+  handleClick()
+  // #endif
+}
 
 const handleClick = () => {
   emit('onClick', props.index)
