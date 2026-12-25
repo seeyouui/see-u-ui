@@ -1,12 +1,24 @@
 <template>
-  <view class="see-code" :class="codeClasses" :style="codeStyle" @click="handleContainerClick">
+  <view
+    class="see-code"
+    :class="codeClasses"
+    :style="codeStyle"
+    role="group"
+    :aria-disabled="mergedDisabled ? 'true' : 'false'"
+    :aria-readonly="mergedReadonly ? 'true' : 'false'"
+    :tabindex="containerTabindex"
+    @focus="handleContainerFocus"
+    @keydown="handleKeydown"
+    @click="handleContainerClick"
+  >
     <!-- 隐藏的原生 input 接收输入 -->
     <input
       ref="inputRef"
       class="see-code__hidden-input"
-      :value="modelValue"
+      :value="normalizedValue"
       :type="inputType"
-      :maxlength="length"
+      :maxlength="normalizedLength"
+      :tabindex="inputTabindex"
       :focus="needFocus"
       :disabled="mergedDisabled"
       :adjust-position="true"
@@ -17,7 +29,7 @@
     />
 
     <!-- 显示的格子 -->
-    <view v-for="(_, index) in length" :key="index" class="see-code__cell" :class="getCellClasses(index)" @click="handleCellClick(index)">
+    <view v-for="(_, index) in normalizedLength" :key="index" class="see-code__cell" :class="getCellClasses(index)" @click="handleCellClick(index)">
       <!-- 遮罩圆点 -->
       <view v-if="isMask && chars[index]" class="see-code__dot"></view>
       <!-- 文字 -->
@@ -135,7 +147,14 @@ const mergedReadonly = computed(() => {
 
 /** 实际尺寸（优先本地 > Form > default） */
 const mergedSize = computed(() => {
-  return props.size || formContext?.props?.size || 'default'
+  const s = props.size || formContext?.props?.size || 'default'
+  return s === 'small' || s === 'large' ? s : 'default'
+})
+
+/** 实际显示类型（非法值回退为 box） */
+const mergedType = computed(() => {
+  const t = props.type
+  return t === 'line' || t === 'bottom' ? t : 'box'
 })
 
 /** input 的 type 属性 */
@@ -143,11 +162,50 @@ const inputType = computed(() => {
   return props.keyboard === 'number' ? 'number' : 'text'
 })
 
+/**
+ * 规范化后的验证码长度
+ * @description 非有限数或小于 1 时回退为 4，小数向下取整
+ */
+const normalizedLength = computed(() => {
+  const n = Number(props.length)
+  if (!Number.isFinite(n) || n < 1) return 4
+  return Math.floor(n)
+})
+
+/**
+ * 规范化后的绑定值
+ * @description null / undefined 视为空串，数字转为字符串（NaN 视为空串），数组按元素拼接，其他类型视为空串，并截断到验证码长度
+ */
+const normalizedValue = computed(() => {
+  const v = props.modelValue as unknown
+  let s: string
+  if (v == null) s = ''
+  else if (typeof v === 'string') s = v
+  else if (typeof v === 'number') s = Number.isNaN(v) ? '' : String(v)
+  else if (Array.isArray(v)) s = v.filter((x) => x != null).join('')
+  else s = ''
+  if (props.keyboard === 'number') s = s.replace(/[^0-9]/g, '')
+  return s.slice(0, normalizedLength.value)
+})
+
+/** 规范化后的格子间距（非有限数或负数时回退为 10） */
+const normalizedGap = computed(() => {
+  const n = Number(props.gap)
+  if (!Number.isFinite(n) || n < 0) return 10
+  return n
+})
+
+/** 容器 tabindex：禁用时移出 Tab 顺序 */
+const containerTabindex = computed(() => (mergedDisabled.value ? -1 : 0))
+
+/** 隐藏 input 不单独进入 Tab 顺序，由容器统一接收焦点 */
+const inputTabindex = -1
+
 /** 当前值的字符数组 */
 const chars = computed(() => {
-  const val = props.modelValue || ''
+  const val = normalizedValue.value
   const result: string[] = []
-  for (let i = 0; i < props.length; i++) {
+  for (let i = 0; i < normalizedLength.value; i++) {
     result.push(val[i] || '')
   }
   return result
@@ -155,14 +213,14 @@ const chars = computed(() => {
 
 /** 当前光标位置（下一个待输入的位置） */
 const cursorIndex = computed(() => {
-  const val = props.modelValue || ''
-  if (val.length >= props.length) return -1
+  const val = normalizedValue.value
+  if (val.length >= normalizedLength.value) return -1
   return val.length
 })
 
 /** 组件样式类 */
 const codeClasses = computed(() => {
-  const classes: string[] = [`see-code--${mergedSize.value}`, `see-code--${props.type}`]
+  const classes: string[] = [`see-code--${mergedSize.value}`, `see-code--${mergedType.value}`]
   if (mergedDisabled.value) classes.push('is-disabled')
   if (mergedReadonly.value) classes.push('is-readonly')
   if (isFocused.value) classes.push('is-focused')
@@ -172,7 +230,7 @@ const codeClasses = computed(() => {
 /** 组件整体样式 */
 const codeStyle = computed(() => {
   return {
-    gap: `${props.gap}rpx`
+    gap: `${normalizedGap.value}rpx`
   }
 })
 
@@ -183,7 +241,7 @@ const codeStyle = computed(() => {
  */
 function getCellClasses(index: number): string {
   const classes: string[] = []
-  const val = props.modelValue || ''
+  const val = normalizedValue.value
 
   if (val[index]) {
     classes.push('is-filled')
@@ -224,14 +282,14 @@ function handleInput(e: any) {
   }
 
   // 截取到指定长度
-  value = value.slice(0, props.length)
+  value = value.slice(0, normalizedLength.value)
 
   // 更新 v-model
   emit('update:modelValue', value)
   emit('onChange', value)
 
   // 判断是否输入完成
-  if (value.length === props.length) {
+  if (value.length === normalizedLength.value) {
     emit('onComplete', value)
   }
 }
@@ -251,16 +309,16 @@ function handlePaste(e: { clipboardData?: { getData: (type: string) => string };
   if (!pasted) return
 
   let value = props.keyboard === 'number' ? pasted.replace(/[^0-9]/g, '') : pasted
-  value = value.slice(0, props.length)
+  value = value.slice(0, normalizedLength.value)
 
   // 合并已有值（保留已输入的，用粘贴内容填充剩余位置）
-  const existing = props.modelValue || ''
-  const merged = (existing + value).slice(0, props.length)
+  const existing = normalizedValue.value
+  const merged = (existing + value).slice(0, normalizedLength.value)
 
   emit('update:modelValue', merged)
   emit('onChange', merged)
 
-  if (merged.length === props.length) {
+  if (merged.length === normalizedLength.value) {
     emit('onComplete', merged)
   }
 }
@@ -280,6 +338,46 @@ function handleFocus() {
 function handleBlur() {
   isFocused.value = false
   emit('onBlur')
+}
+
+/** 容器获得焦点时把焦点交给隐藏 input（来自内部 input 的冒泡焦点不重复处理） */
+function handleContainerFocus(e?: FocusEvent) {
+  if (mergedDisabled.value || mergedReadonly.value) return
+  const target = e?.target as unknown
+  if (target && e && target !== e.currentTarget) return
+  focusInput()
+}
+
+/** 更新值并触发 onChange */
+function updateValue(next: string) {
+  emit('update:modelValue', next)
+  emit('onChange', next)
+}
+
+/**
+ * @title 容器键盘处理（H5）
+ * @description Backspace 删除最后一位（焦点在内部 input 时交给原生处理，避免重复删除），Escape 或 Delete 清空；禁用或只读时忽略
+ */
+function handleKeydown(e: KeyboardEvent) {
+  // #ifdef H5
+  if (mergedDisabled.value || mergedReadonly.value) return
+  const target = e.target as HTMLElement | null
+  const fromInput = !!target && (target as unknown) !== e.currentTarget && target.tagName === 'INPUT'
+  const current = normalizedValue.value
+  if (e.key === 'Backspace') {
+    if (fromInput) return
+    e.preventDefault?.()
+    if (!current.length) return
+    updateValue(current.slice(0, -1))
+    return
+  }
+  if (e.key === 'Escape' || e.key === 'Delete') {
+    if (!current.length) return
+    e.preventDefault?.()
+    if (e.repeat) return
+    updateValue('')
+  }
+  // #endif
 }
 
 /**
@@ -336,7 +434,7 @@ defineExpose({
   /** 聚焦输入框 */
   focus: focusInput,
   /** 获取当前值 */
-  getValue: () => props.modelValue || '',
+  getValue: () => normalizedValue.value,
   /** 是否禁用 */
   isDisabled: () => mergedDisabled.value
 } satisfies SeeCodeInstance)
