@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（191 个）
+## 组件清单（192 个）
 
 ### 基础组件
 
@@ -212,6 +212,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-group-buy>` — 拼团商品卡片：展示商品图片、标题、拼团价、原价、成团人数、成员头像、还差人数、时间提示与参团按钮，支持进行中/已成团/已失败/已结束状态，常用于拼团活动与社交电商列表。 例：`<see-group-buy title="坚果礼盒" :price="59" :origin-price="99" :group-size="3" :joined="2" time-text="剩余 02:10:00" @onJoin="onJoin" />`
 - `<see-hotel-card>` — 酒店卡片：展示酒店图片、名称、评分、房型、地址、入住/离店日期、晚数、房间数、入住人数与总价，支持待支付/已确认/已入住/已完成/已取消状态与操作按钮，常用于酒店订单、行程列表与预订记录。 例：`<see-hotel-card name="See 酒店 静安店" :rating="4.8" room-type="豪华大床房 · 含双早" address="上海市静安区南京西路 100 号" check-in="12-25 周五" check-out="12-27 周日" :nights="2" :rooms="1" :guests="2" :price="1360" @onAction="onAction" />`
 - `<see-installment>` — 分期付款选择：展示分期金额与多个分期方案，自动计算每期应还金额与手续费，支持免息标记、选中状态（v-model）与确认按钮，常用于收银台、商品详情与账单分期。 例：`<see-installment v-model="periods" :amount="1200" :plans="[{ periods: 3 }, { periods: 6, feeRate: 0.045 }, { periods: 12, feeRate: 0.075 }]" @onConfirm="onConfirm" />`
+- `<see-insurance-card>` — 保单卡片：展示保单名称、保单号（可复制）、被保险人、保障期限、保额、保费与剩余保障天数，支持待生效/保障中/已过期/已退保状态与操作按钮，常用于保险订单、保单列表与理赔入口。 例：`<see-insurance-card policy-name="综合意外险" policy-no="P202612250001" insured="张三" start-date="2026-01-01" end-date="2026-12-31" :coverage="500000" :premium="128" :days-left="30" status="active" @onAction="onAction" @onCopy="onCopy" />`
 - `<see-invite-card>` — 邀请好友卡片：展示标题、说明、邀请码（可复制）、奖励说明、已邀请人数、累计奖励与目标进度，支持进行中/已完成/已结束状态与立即邀请按钮，常用于拉新活动、分销推广与会员邀请。 例：`<see-invite-card invite-code="SEE2026" reward-text="每邀请 1 位好友得 20 积分" :invited="3" :reward="60" :target="5" @onCopy="onCopy" @onInvite="onInvite" />`
 - `<see-invoice>` — 订单页发票信息卡片：未填写态与展示态，支持个人/企业抬头、税号、默认标记与缺税号提示。 例：`<see-invoice @onClick="onEdit" />`
 - `<see-logistics>` — 订单物流状态卡片：展示物流状态、最新轨迹与时间、承运商与运单号，支持复制运单号与点击查看详情。 例：`<see-logistics status="transit" latest-text="包裹已到达上海转运中心" latest-time="12-18 10:20" company="顺丰速运" tracking-no="SF1234567890" />`

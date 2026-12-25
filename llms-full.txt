@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 191 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 192 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5920,6 +5920,42 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-installment :amount="999" :fee-rate="0.02" :decimals="2" />
+```
+
+### InsuranceCard 保单卡片 `<see-insurance-card>`
+
+保单卡片：展示保单名称、保单号（可复制）、被保险人、保障期限、保额、保费与剩余保障天数，支持待生效/保障中/已过期/已退保状态与操作按钮，常用于保险订单、保单列表与理赔入口。
+文档: https://www.seeuui.cn/components/insurance-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| policyName | `string` | 否 | '' | 保单名称 |
+| policyNo | `string` | 否 | '' | 保单号（为空时不显示） |
+| insured | `string` | 否 | '' | 被保险人（为空时不显示） |
+| startDate | `string` | 否 | '' | 保障开始日期文案 |
+| endDate | `string` | 否 | '' | 保障结束日期文案 |
+| coverage | `number \| string` | 否 | 0 | 保额（保留 decimals 位小数；负数按 0 处理，非有限数字按 0 处理；为 0 时不显示保额） |
+| premium | `number \| string` | 否 | 0 | 保费（保留 decimals 位小数；负数按 0 处理，非有限数字按 0 处理；为 0 时不显示保费） |
+| decimals | `number \| string` | 否 | 2 | 金额小数位数（向下取整并限制在 0-4，非有限数字按 2 处理） |
+| currency | `string` | 否 | '¥' | 货币符号 |
+| daysLeft | `number \| string` | 否 | -1 | 剩余保障天数（向下取整；负数或非有限数字视为未设置；仅 active 状态且已设置时显示） |
+| status | `'pending' \| 'active' \| 'expired' \| 'surrendered'` | 否 | 'pending' | 状态（非法值回退为 pending） |
+| buttonText | `string` | 否 | '' | 自定义按钮文案（空则按状态使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制保单号按钮 |
+| isShowButton | `boolean` | 否 | true | 是否显示操作按钮 |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“保单”、保单名称、保单号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-insurance-card policy-name="综合意外险" policy-no="P202612250001" insured="张三" start-date="2026-01-01" end-date="2026-12-31" :coverage="500000" :premium="128" :days-left="30" status="active" @onAction="onAction" @onCopy="onCopy" />
+```
+```html
+<see-insurance-card policy-name="百万医疗险" policy-no="P202612250002" insured="李四" start-date="2027-01-01" end-date="2027-12-31" :coverage="1000000" :premium="368" status="pending" @onAction="onAction" />
 ```
 
 ### InviteCard 邀请卡片 `<see-invite-card>`
