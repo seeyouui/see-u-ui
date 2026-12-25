@@ -3425,7 +3425,7 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 
 | 属性 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
-| modelValue | `(string \| number)[]` | 否 | [] | 当前展开项 name 数组（v-model） |
+| modelValue | `(string \| number)[] \| string \| number` | 否 | [] | 当前展开项 name 数组（v-model）；手风琴模式下也可传入单个 name |
 | isAccordion | `boolean` | 否 | false | 是否手风琴模式 |
 | isShowBorder | `boolean` | 否 | true | 是否显示边框 |
 

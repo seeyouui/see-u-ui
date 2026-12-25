@@ -3,10 +3,10 @@
  */
 export interface SeeCollapseProps {
   /**
-   * 当前展开项 name 数组（v-model）
+   * 当前展开项 name 数组（v-model）；手风琴模式下也可传入单个 name
    * @default []
    */
-  modelValue?: (string | number)[]
+  modelValue?: (string | number)[] | string | number
   /**
    * 是否手风琴模式
    * @default false
@@ -81,8 +81,10 @@ export interface CollapseContext {
   activeNames: Ref<(string | number)[]>
   isAccordion: Ref<boolean>
   toggle: (name: string | number) => void
-  registerItem: (name: string | number) => void
+  registerItem: (name: string | number, isDisabled?: boolean) => void
   unregisterItem: (name: string | number) => void
+  /** 同步 item 的禁用状态 */
+  updateItemDisabled?: (name: string | number, isDisabled: boolean) => void
 }
 
 export const collapseInjectionKey: InjectionKey<CollapseContext> = Symbol('see-collapse')
