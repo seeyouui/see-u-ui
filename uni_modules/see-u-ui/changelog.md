@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(sidebar): add a roving tabindex and Arrow, Home, End, Enter and Space keyboard navigation on H5, prefer a matching item name over an index so only one item is selected, and tolerate non-array items and null entries
 - fix(tabbar): add a roving tabindex and Arrow, Home, End, Enter and Space keyboard navigation on H5, make switchTab ignore disabled tabs and the current tab and treat the center button like a tap, and render an empty bar when tabs is not an array
 - feat(warranty-card): add SeeWarrantyCard warranty card with product, warranty no and copy, start and end dates, remaining days, progress, coverage, status and action button
 
