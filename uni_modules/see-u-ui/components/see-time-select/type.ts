@@ -48,6 +48,11 @@ export interface SeeTimeSelectProps {
    */
   isDisabled?: boolean
   /**
+   * 是否只读（父级 Form 的 isReadonly 也会生效）
+   * @default false
+   */
+  isReadonly?: boolean
+  /**
    * 是否可清空
    * @default false
    */

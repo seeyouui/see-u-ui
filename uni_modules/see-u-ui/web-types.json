@@ -21162,6 +21162,15 @@
               "default": "false"
             },
             {
+              "name": "isReadonly",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否只读（父级 Form 的 isReadonly 也会生效）",
+              "default": "false"
+            },
+            {
               "name": "isClearable",
               "value": {
                 "kind": "expression",
