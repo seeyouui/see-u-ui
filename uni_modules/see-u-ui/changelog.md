@@ -187,3 +187,5 @@
 - feat(visitor-card): add SeeVisitorCard visitor card with visitor name, company, phone, visit no and copy, host, visit time, location, purpose, status, cancel, approve, reject, show pass and check-in buttons and detail button
 
 - feat(work-order-card): add SeeWorkOrderCard work order card with title, order no and copy, priority, category, reporter, assignee, created and due time, description, status, accept, start, resolve and complete buttons and detail and reopen buttons
+
+- feat(asset-card): add SeeAssetCard asset card with name, asset code and copy, category, model, custodian, department, location, purchase date, value, status, claim, borrow, return and repair buttons and detail button

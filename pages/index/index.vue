@@ -116,6 +116,7 @@ const list = [
       { en: 'TripCard', zh: '出差卡片', url: '/pages/seeTripCard/index' },
       { en: 'VisitorCard', zh: '访客卡片', url: '/pages/seeVisitorCard/index' },
       { en: 'WorkOrderCard', zh: '工单卡片', url: '/pages/seeWorkOrderCard/index' },
+      { en: 'AssetCard', zh: '资产卡片', url: '/pages/seeAssetCard/index' },
       { en: 'Installment', zh: '分期付款', url: '/pages/seeInstallment/index' },
       { en: 'InviteCard', zh: '邀请卡片', url: '/pages/seeInviteCard/index' },
       { en: 'BookingCard', zh: '预约卡片', url: '/pages/seeBookingCard/index' },

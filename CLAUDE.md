@@ -23,7 +23,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 
 > uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。
 
-## 组件清单（200 个）
+## 组件清单（201 个）
 
 ### 基础组件
 
@@ -192,6 +192,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-address-list>` — 收货地址列表。支持选中、默认标签、不可配送分组、编辑与底部新增按钮，适用于订单确认与地址管理页。 例：`<see-address-list v-model="chosenId" :list="list" @on-add="onAdd" @on-edit="onEdit" @on-select="onSelect" />`
 - `<see-approval-card>` — 审批卡片：展示审批标题、审批单号（可复制）、申请人、申请时间、金额与申请事由，支持待审批/已通过/已驳回/已撤回状态；待审批时显示驳回与同意按钮，其他状态显示查看详情按钮，常用于 OA 审批、费用报销与 SaaS 工作流。 例：`<see-approval-card title="差旅费报销" approval-no="SP202612250001" applicant="张三" apply-time="2026-12-25 10:00" :amount="1280.5" reason="上海出差交通与住宿费用" status="pending" @onApprove="onApprove" @onReject="onReject" />`
 - `<see-area>` — 底部弹出的省市区选择器。支持 Vant 风格 areaList 或树形 options，可选 2/3 列，确认后返回码路径与文案。 例：`<see-area v-model:show="show" v-model="codes" :options="options" @on-confirm="onConfirm" />`
+- `<see-asset-card>` — 资产卡片：展示资产名称、资产编码（可复制）、分类、型号、保管人、部门、存放位置、购置日期与资产价值，支持使用中/闲置/维修中/已借出/已报废状态；闲置时显示借用与领用按钮，使用中/已借出显示报修与归还按钮，维修中/已报废显示查看详情按钮，常用于企业固定资产、IT 设备台账与设备借用管理。 例：`<see-asset-card name="MacBook Pro 14" asset-code="ZC202612250001" category="电子设备" model="M4 Pro / 24GB" custodian="张三" department="研发部" location="总部大楼 3F-A12" purchase-date="2026-03-18" :value="16999" status="inUse" @onReturn="onReturn" @onRepair="onRepair" />`
 - `<see-attendance-card>` — 考勤卡片：展示日期/班次标题、地点/Wi-Fi 标签、上班与下班打卡时间、工作时长与备注，支持待打卡/正常/迟到/早退/缺勤/请假状态；待打卡时未上班打卡显示上班打卡按钮、已上班打卡显示下班打卡按钮，迟到/早退/缺勤显示补卡与申诉按钮，正常与请假显示查看详情按钮，常用于企业 HR 考勤打卡、排班记录与异常考勤处理。 例：`<see-attendance-card title="12-25 周五 · 早班 09:00-18:00" location="总部大楼 · Wi-Fi Office-5G" status="pending" @onClockIn="onClockIn" />`
 - `<see-bank-card>` — 银行卡展示卡片：银行名、卡类型、掩码/完整卡号与持卡人，适用于支付方式选择与账户列表。 例：`<see-bank-card bank-name="SeeYou Bank" card-number="6222021234567890" card-type="debit" />`
 - `<see-bill-card>` — 账单卡片：展示账单标题、账单号（可复制）、账期、应缴金额、缴费截止日期与逾期天数，支持待缴费/已缴费/已逾期/已退款状态与操作按钮，常用于水电燃气账单、信用卡账单与缴费记录列表。 例：`<see-bill-card title="12 月电费账单" bill-no="BILL202612250001" period="2026-12-01 至 2026-12-31" :amount="236.5" due-date="2027-01-10" @onAction="onAction" @onCopy="onCopy" />`

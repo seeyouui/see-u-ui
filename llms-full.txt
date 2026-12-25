@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 200 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 201 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -5292,6 +5292,46 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-area v-model:show="show" :area-list="areaList" :columns-num="3" />
+```
+
+### AssetCard 资产卡片 `<see-asset-card>`
+
+资产卡片：展示资产名称、资产编码（可复制）、分类、型号、保管人、部门、存放位置、购置日期与资产价值，支持使用中/闲置/维修中/已借出/已报废状态；闲置时显示借用与领用按钮，使用中/已借出显示报修与归还按钮，维修中/已报废显示查看详情按钮，常用于企业固定资产、IT 设备台账与设备借用管理。
+文档: https://www.seeuui.cn/components/asset-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| name | `string` | 否 | '' | 资产名称 |
+| assetCode | `string` | 否 | '' | 资产编码（为空时不显示） |
+| category | `string` | 否 | '' | 资产分类（为空时不显示） |
+| model | `string` | 否 | '' | 型号/规格（为空时不显示） |
+| custodian | `string` | 否 | '' | 保管人（为空时不显示） |
+| department | `string` | 否 | '' | 所属部门（为空时不显示） |
+| location | `string` | 否 | '' | 存放位置（为空时不显示） |
+| purchaseDate | `string` | 否 | '' | 购置日期文案（为空时不显示） |
+| value | `string \| number` | 否 | '' | 资产价值（数字或数字字符串按千分位与两位小数格式化并加货币符号；其他字符串原样显示；为空时不显示） |
+| currency | `string` | 否 | '¥' | 货币符号（仅在资产价值为数字或数字字符串时显示在前面） |
+| status | `'inUse' \| 'idle' \| 'maintenance' \| 'lentOut' \| 'scrapped'` | 否 | 'inUse' | 状态（非法值回退为 inUse） |
+| claimText | `string` | 否 | '' | 自定义领用按钮文案（空则使用内置文案） |
+| borrowText | `string` | 否 | '' | 自定义借用按钮文案（空则使用内置文案） |
+| returnText | `string` | 否 | '' | 自定义归还按钮文案（空则使用内置文案） |
+| repairText | `string` | 否 | '' | 自定义报修按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制资产编码按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（闲置为借用与领用，使用中/已借出为报修与归还，维修中/已报废为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“资产”、资产名称、资产编码与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-asset-card name="MacBook Pro 14" asset-code="ZC202612250001" category="电子设备" model="M4 Pro / 24GB" custodian="张三" department="研发部" location="总部大楼 3F-A12" purchase-date="2026-03-18" :value="16999" status="inUse" @onReturn="onReturn" @onRepair="onRepair" />
+```
+```html
+<see-asset-card name="便携投影仪" asset-code="ZC202612250002" category="会议设备" model="XGIMI H6" location="仓库 B-02" :value="3999" status="idle" @onBorrow="onBorrow" @onClaim="onClaim" />
 ```
 
 ### AttendanceCard 考勤卡片 `<see-attendance-card>`
