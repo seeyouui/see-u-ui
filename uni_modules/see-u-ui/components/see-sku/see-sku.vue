@@ -24,13 +24,13 @@
           <text class="see-sku__stock">{{ stockText }}</text>
           <text class="see-sku__selected-tip">{{ selectedTip }}</text>
         </view>
-        <view class="see-sku__close" role="button" aria-label="关闭" @tap="close">
+        <view class="see-sku__close" role="button" aria-label="关闭" tabindex="0" @tap="close" @keydown="handleCloseKeydown">
           <text class="see-sku__close-icon">×</text>
         </view>
       </view>
 
       <scroll-view scroll-y class="see-sku__body" :show-scrollbar="false">
-        <view v-for="(tree, treeIndex) in skuTree" :key="treeKey(tree, treeIndex)" class="see-sku__row">
+        <view v-for="(tree, treeIndex) in safeSkuTree" :key="treeKey(tree, treeIndex)" class="see-sku__row">
           <text class="see-sku__row-title">{{ tree.name }}</text>
           <view class="see-sku__values">
             <view
@@ -44,7 +44,9 @@
               role="button"
               :aria-pressed="isSelected(treeIndex, value.id) ? 'true' : 'false'"
               :aria-disabled="isValueDisabled(treeIndex, value) ? 'true' : 'false'"
+              :tabindex="isValueDisabled(treeIndex, value) ? -1 : 0"
               @tap="selectValue(treeIndex, value)"
+              @keydown="handleValueKeydown($event, treeIndex, value)"
             >
               <image v-if="value.imgUrl" class="see-sku__value-img" :src="value.imgUrl" mode="aspectFill" />
               <text class="see-sku__value-text">{{ value.name }}</text>
@@ -56,7 +58,7 @@
           <text class="see-sku__row-title">{{ numLabel }}</text>
           <see-number-box
             :model-value="innerNum"
-            :min="startSaleNum"
+            :min="normalizedStartSaleNum"
             :max="numMax"
             :is-disabled="!matchedSku || matchedSku.stock <= 0"
             @update:model-value="onNumUpdate"
@@ -74,7 +76,9 @@
           :class="{ 'see-sku__action--disabled': !canSubmit }"
           role="button"
           :aria-disabled="!canSubmit ? 'true' : 'false'"
+          :tabindex="canSubmit ? 0 : -1"
           @tap="handleAddCart"
+          @keydown="handleAddCartKeydown"
         >
           <text class="see-sku__action-text">{{ addCartText }}</text>
         </view>
@@ -84,7 +88,9 @@
           :class="{ 'see-sku__action--disabled': !canSubmit }"
           role="button"
           :aria-disabled="!canSubmit ? 'true' : 'false'"
+          :tabindex="canSubmit ? 0 : -1"
           @tap="handleBuy"
+          @keydown="handleBuyKeydown"
         >
           <text class="see-sku__action-text">{{ buyText }}</text>
         </view>
@@ -111,7 +117,7 @@
 import { computed, ref, watch } from 'vue'
 import SeePopup from '../see-popup/see-popup.vue'
 import SeeNumberBox from '../see-number-box/see-number-box.vue'
-import type { SeeSkuProps, SeeSkuEmits, SeeSkuListItem, SeeSkuTreeItem, SeeSkuTreeValue, SeeSkuSelectedDetail } from './type'
+import type { SeeSkuProps, SeeSkuEmits, SeeSkuListItem, SeeSkuTreeItem, SeeSkuTreeValue, SeeSkuSelectedDetail, SeeSkuGoods } from './type'
 
 defineOptions({ name: 'SeeSku' })
 
@@ -139,6 +145,37 @@ const props = withDefaults(defineProps<SeeSkuProps>(), {
 
 const emit = defineEmits<SeeSkuEmits>()
 
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object'
+
+/** 安全的规格树：非数组视为空，忽略 null / 非对象的规格与规格值，values 非数组视为空 */
+const safeSkuTree = computed<SeeSkuTreeItem[]>(() => {
+  const tree = props.skuTree as unknown
+  if (!Array.isArray(tree)) return []
+  return tree
+    .filter((item): item is SeeSkuTreeItem => isRecord(item))
+    .map((item) => ({
+      ...item,
+      values: Array.isArray(item.values) ? item.values.filter((v) => isRecord(v)) : []
+    }))
+})
+
+/** 安全的 SKU 列表：非数组视为空，忽略 null / 非对象项与 specs 为空的项 */
+const safeSkuList = computed<SeeSkuListItem[]>(() => {
+  const list = props.skuList as unknown
+  if (!Array.isArray(list)) return []
+  return list.filter((item): item is SeeSkuListItem => isRecord(item) && isRecord((item as unknown as SeeSkuListItem).specs))
+})
+
+/** 安全的商品信息 */
+const safeGoods = computed<SeeSkuGoods>(() => (isRecord(props.goods) ? (props.goods as SeeSkuGoods) : {}))
+
+/** 规范化后的起售数量：非有限数或小于 1 时回退为 1，小数向下取整 */
+const normalizedStartSaleNum = computed(() => {
+  const n = Number(props.startSaleNum)
+  if (!Number.isFinite(n) || n < 1) return 1
+  return Math.floor(n)
+})
+
 const selected = ref<Array<string | number | null>>([])
 const innerNum = ref(1)
 const numLabel = '购买数量'
@@ -146,33 +183,26 @@ const numLabel = '购买数量'
 const treeKey = (tree: SeeSkuTreeItem, index: number) => tree.key || tree.name || index
 
 const normalizeSelected = (value?: Array<string | number | null>) => {
-  const len = props.skuTree.length
+  const len = safeSkuTree.value.length
+  const list = Array.isArray(value) ? value : []
   const next: Array<string | number | null> = []
   for (let i = 0; i < len; i++) {
-    next[i] = value && value[i] !== undefined ? value[i] : null
+    next[i] = list[i] !== undefined ? list[i] : null
   }
   return next
 }
 
 watch(
-  () => [props.modelValue, props.skuTree] as const,
+  () => [props.modelValue, safeSkuTree.value] as const,
   () => {
     selected.value = normalizeSelected(props.modelValue)
   },
   { immediate: true, deep: true }
 )
 
-watch(
-  () => props.num,
-  (val) => {
-    innerNum.value = typeof val === 'number' && val > 0 ? val : props.startSaleNum
-  },
-  { immediate: true }
-)
-
 const getSpecIds = (item: SeeSkuListItem): Array<string | number> => {
   if (Array.isArray(item.specs)) return item.specs
-  return props.skuTree.map((tree, index) => {
+  return safeSkuTree.value.map((tree, index) => {
     const key = tree.key || tree.name
     return item.specs[key] ?? item.specs['s' + (index + 1)]
   })
@@ -189,10 +219,10 @@ const matchesPartial = (item: SeeSkuListItem, draft: Array<string | number | nul
 }
 
 const matchedSku = computed<SeeSkuListItem | null>(() => {
-  if (!props.skuTree.length) return null
+  if (!safeSkuTree.value.length) return null
   if (selected.value.some((v) => v === null || v === undefined || v === '')) return null
   return (
-    props.skuList.find((item) => {
+    safeSkuList.value.find((item) => {
       const ids = getSpecIds(item)
       return ids.every((id, index) => String(id) === String(selected.value[index]))
     }) || null
@@ -205,31 +235,49 @@ const stock = computed(() => matchedSku.value?.stock ?? 0)
 
 const numMax = computed(() => {
   const stockMax = matchedSku.value ? matchedSku.value.stock : 0
-  if (props.quota > 0) return Math.max(props.startSaleNum, Math.min(stockMax, props.quota))
-  return Math.max(props.startSaleNum, stockMax)
+  const quota = Number(props.quota)
+  if (Number.isFinite(quota) && quota > 0) return Math.max(normalizedStartSaleNum.value, Math.min(stockMax, Math.floor(quota)))
+  return Math.max(normalizedStartSaleNum.value, stockMax)
 })
 
-const canSubmit = computed(() => isComplete.value && stock.value > 0 && innerNum.value >= props.startSaleNum)
+/** 规范化数量：非有限数或非正数回退为起售数量，小数向下取整，并限制在 [起售数量, 上限] */
+const normalizeNum = (val: unknown) => {
+  const n = Number(val)
+  const start = normalizedStartSaleNum.value
+  if (!Number.isFinite(n) || n <= 0) return start
+  const floored = Math.max(start, Math.floor(n))
+  return matchedSku.value ? Math.min(floored, numMax.value) : floored
+}
+
+watch(
+  () => [props.num, normalizedStartSaleNum.value, matchedSku.value] as const,
+  () => {
+    innerNum.value = normalizeNum(props.num)
+  },
+  { immediate: true }
+)
+
+const canSubmit = computed(() => isComplete.value && stock.value > 0 && innerNum.value >= normalizedStartSaleNum.value)
 
 const displayPicture = computed(() => {
   if (matchedSku.value?.picture) return matchedSku.value.picture
   for (let i = 0; i < selected.value.length; i++) {
     const id = selected.value[i]
     if (id === null || id === undefined) continue
-    const value = props.skuTree[i]?.values.find((v) => String(v.id) === String(id))
+    const value = safeSkuTree.value[i]?.values.find((v) => String(v.id) === String(id))
     if (value?.imgUrl) return value.imgUrl
   }
-  return props.goods.picture || ''
+  return safeGoods.value.picture || ''
 })
 
 const displayPriceText = computed(() => {
-  const price = matchedSku.value?.price ?? props.goods.price
+  const price = matchedSku.value?.price ?? safeGoods.value.price
   if (price === undefined || price === null) return '--'
   return String(price)
 })
 
 const displayOriginText = computed(() => {
-  const origin = matchedSku.value?.originPrice ?? props.goods.originPrice
+  const origin = matchedSku.value?.originPrice ?? safeGoods.value.originPrice
   if (origin === undefined || origin === null) return ''
   return String(origin)
 })
@@ -243,10 +291,10 @@ const selectedTip = computed(() => {
   const names: string[] = []
   selected.value.forEach((id, index) => {
     if (id === null || id === undefined) return
-    const value = props.skuTree[index]?.values.find((v) => String(v.id) === String(id))
+    const value = safeSkuTree.value[index]?.values.find((v) => String(v.id) === String(id))
     if (value) names.push(value.name)
   })
-  if (!names.length) return props.goods.title || '请选择规格'
+  if (!names.length) return safeGoods.value.title || '请选择规格'
   return '已选：' + names.join(' / ')
 })
 
@@ -256,7 +304,7 @@ const isValueDisabled = (treeIndex: number, value: SeeSkuTreeValue) => {
   if (value.isDisabled) return true
   const draft = selected.value.slice()
   draft[treeIndex] = value.id
-  const candidates = props.skuList.filter((item) => matchesPartial(item, draft))
+  const candidates = safeSkuList.value.filter((item) => matchesPartial(item, draft))
   if (!candidates.length) return true
   const hasStock = candidates.some((item) => item.stock > 0)
   if (!hasStock && props.isHideSoldout) return true
@@ -266,7 +314,7 @@ const isValueDisabled = (treeIndex: number, value: SeeSkuTreeValue) => {
 const buildDetail = (): SeeSkuSelectedDetail => ({
   selected: selected.value.slice(),
   sku: matchedSku.value,
-  goods: props.goods,
+  goods: safeGoods.value,
   num: innerNum.value,
   isComplete: isComplete.value
 })
@@ -280,19 +328,63 @@ const selectValue = (treeIndex: number, value: SeeSkuTreeValue) => {
   emit('update:modelValue', next.slice())
   emit('onSelect', buildDetail())
   if (matchedSku.value && innerNum.value > matchedSku.value.stock) {
-    const capped = Math.max(props.startSaleNum, matchedSku.value.stock)
+    const capped = Math.max(normalizedStartSaleNum.value, matchedSku.value.stock)
     innerNum.value = capped
     emit('update:num', capped)
   }
 }
 
 const onNumUpdate = (value: number) => {
-  innerNum.value = value
-  emit('update:num', value)
+  const next = normalizeNum(value)
+  innerNum.value = next
+  emit('update:num', next)
+}
+
+/** H5 下 Enter / Space 是否为激活键 */
+const isActivationKey = (e: KeyboardEvent) => e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'
+
+const handleCloseKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (!isActivationKey(e)) return
+  e.preventDefault?.()
+  e.stopPropagation?.()
+  if (e.repeat) return
+  close()
+  // #endif
+}
+
+const handleValueKeydown = (e: KeyboardEvent, treeIndex: number, value: SeeSkuTreeValue) => {
+  // #ifdef H5
+  if (!isActivationKey(e)) return
+  e.preventDefault?.()
+  e.stopPropagation?.()
+  if (e.repeat) return
+  selectValue(treeIndex, value)
+  // #endif
+}
+
+const handleAddCartKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (!isActivationKey(e)) return
+  e.preventDefault?.()
+  e.stopPropagation?.()
+  if (e.repeat) return
+  handleAddCart()
+  // #endif
+}
+
+const handleBuyKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (!isActivationKey(e)) return
+  e.preventDefault?.()
+  e.stopPropagation?.()
+  if (e.repeat) return
+  handleBuy()
+  // #endif
 }
 
 const onNumOverlimit = () => {
-  emit('onOverlimit', innerNum.value <= props.startSaleNum ? 'min' : 'max')
+  emit('onOverlimit', innerNum.value <= normalizedStartSaleNum.value ? 'min' : 'max')
 }
 
 const close = () => {
