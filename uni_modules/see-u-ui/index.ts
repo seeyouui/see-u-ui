@@ -78,6 +78,7 @@ export { SeeAttendanceCard } from './components/see-attendance-card/index'
 export { SeeTripCard } from './components/see-trip-card/index'
 export { SeeVisitorCard } from './components/see-visitor-card/index'
 export { SeeWorkOrderCard } from './components/see-work-order-card/index'
+export { SeeAssetCard } from './components/see-asset-card/index'
 export { SeeInstallment } from './components/see-installment/index'
 export { SeeInviteCard } from './components/see-invite-card/index'
 export { SeeQrcode } from './components/see-qrcode/index'
@@ -492,6 +493,7 @@ export type {
   WorkOrderCardStatus,
   WorkOrderCardPriority
 } from './components/see-work-order-card/type'
+export type { SeeAssetCardProps, SeeAssetCardEmits, SeeAssetCardExpose, AssetCardStatus } from './components/see-asset-card/type'
 export type {
   SeeInstallmentProps,
   SeeInstallmentEmits,

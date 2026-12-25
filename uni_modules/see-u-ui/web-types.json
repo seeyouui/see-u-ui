@@ -1364,6 +1364,204 @@
           "slots": []
         },
         {
+          "name": "see-asset-card",
+          "description": "资产卡片：展示资产名称、资产编码（可复制）、分类、型号、保管人、部门、存放位置、购置日期与资产价值，支持使用中/闲置/维修中/已借出/已报废状态；闲置时显示借用与领用按钮，使用中/已借出显示报修与归还按钮，维修中/已报废显示查看详情按钮，常用于企业固定资产、IT 设备台账与设备借用管理。",
+          "doc-url": "https://www.seeuui.cn/components/asset-card/",
+          "attributes": [
+            {
+              "name": "name",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "资产名称",
+              "default": "''"
+            },
+            {
+              "name": "assetCode",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "资产编码（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "category",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "资产分类（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "model",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "型号/规格（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "custodian",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "保管人（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "department",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "所属部门（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "location",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "存放位置（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "purchaseDate",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "购置日期文案（为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "value",
+              "value": {
+                "kind": "expression",
+                "type": "string | number"
+              },
+              "description": "资产价值（数字或数字字符串按千分位与两位小数格式化并加货币符号；其他字符串原样显示；为空时不显示）",
+              "default": "''"
+            },
+            {
+              "name": "currency",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "货币符号（仅在资产价值为数字或数字字符串时显示在前面）",
+              "default": "'¥'"
+            },
+            {
+              "name": "status",
+              "value": {
+                "kind": "expression",
+                "type": "'inUse' | 'idle' | 'maintenance' | 'lentOut' | 'scrapped'"
+              },
+              "description": "状态（非法值回退为 inUse）",
+              "default": "'inUse'"
+            },
+            {
+              "name": "claimText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义领用按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "borrowText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义借用按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "returnText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义归还按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "repairText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义报修按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "detailText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义查看详情按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "copyText",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "自定义复制按钮文案（空则使用内置文案）",
+              "default": "''"
+            },
+            {
+              "name": "isCopyable",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示复制资产编码按钮",
+              "default": "true"
+            },
+            {
+              "name": "isShowActions",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否显示操作按钮（闲置为借用与领用，使用中/已借出为报修与归还，维修中/已报废为查看详情）",
+              "default": "true"
+            },
+            {
+              "name": "isDisabled",
+              "value": {
+                "kind": "expression",
+                "type": "boolean"
+              },
+              "description": "是否禁用点击、复制与操作按钮",
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "value": {
+                "kind": "expression",
+                "type": "string"
+              },
+              "description": "无障碍标签（为空时由“资产”、资产名称、资产编码与状态文案以空格拼接）",
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": []
+        },
+        {
           "name": "see-attendance-card",
           "description": "考勤卡片：展示日期/班次标题、地点/Wi-Fi 标签、上班与下班打卡时间、工作时长与备注，支持待打卡/正常/迟到/早退/缺勤/请假状态；待打卡时未上班打卡显示上班打卡按钮、已上班打卡显示下班打卡按钮，迟到/早退/缺勤显示补卡与申诉按钮，正常与请假显示查看详情按钮，常用于企业 HR 考勤打卡、排班记录与异常考勤处理。",
           "doc-url": "https://www.seeuui.cn/components/attendance-card/",

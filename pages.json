@@ -463,6 +463,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeAssetCard/index",
+      "style": {
+        "navigationBarTitleText": "AssetCard 资产卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",
