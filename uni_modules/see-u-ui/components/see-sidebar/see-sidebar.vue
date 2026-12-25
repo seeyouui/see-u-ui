@@ -1,26 +1,30 @@
 <template>
-  <view class="see-sidebar" :style="rootStyle" role="tablist" aria-orientation="vertical" aria-label="侧边导航">
-    <view
-      v-for="(item, index) in items"
-      :key="resolveKey(item, index)"
-      class="see-sidebar__item"
-      :class="{
-        'see-sidebar__item--active': isActive(item, index),
-        'see-sidebar__item--disabled': item.isDisabled
-      }"
-      role="tab"
-      :aria-selected="isActive(item, index) ? 'true' : 'false'"
-      :aria-disabled="item.isDisabled ? 'true' : 'false'"
-      :aria-label="item.title"
-      @tap="handleClick(item, index)"
-    >
-      <view v-if="showIndicator && isActive(item, index)" class="see-sidebar__indicator" :style="indicatorStyle" />
-      <text class="see-sidebar__title" :style="titleStyle(item, index)">{{ item.title }}</text>
-      <view v-if="item.dot" class="see-sidebar__dot" />
-      <view v-else-if="item.badge !== undefined && item.badge !== null && item.badge !== ''" class="see-sidebar__badge">
-        <text class="see-sidebar__badge-text">{{ item.badge }}</text>
+  <view ref="rootRef" class="see-sidebar" :style="rootStyle" role="tablist" aria-orientation="vertical" aria-label="侧边导航">
+    <template v-for="(item, index) in normalizedItems" :key="resolveKey(item, index)">
+      <view
+        v-if="!isPlaceholder(item)"
+        class="see-sidebar__item"
+        :class="{
+          'see-sidebar__item--active': activeIndex === index,
+          'see-sidebar__item--disabled': item.isDisabled
+        }"
+        role="tab"
+        :aria-selected="activeIndex === index ? 'true' : 'false'"
+        :aria-disabled="item.isDisabled ? 'true' : 'false'"
+        :aria-label="item.title"
+        :data-index="index"
+        :tabindex="tabIndex(index)"
+        @tap="handleClick(item, index)"
+        @keydown="handleKeydown($event, index)"
+      >
+        <view v-if="showIndicator && activeIndex === index" class="see-sidebar__indicator" :style="indicatorStyle" />
+        <text class="see-sidebar__title" :style="titleStyle(item, index)">{{ item.title }}</text>
+        <view v-if="item.dot" class="see-sidebar__dot" />
+        <view v-else-if="item.badge !== undefined && item.badge !== null && item.badge !== ''" class="see-sidebar__badge">
+          <text class="see-sidebar__badge-text">{{ item.badge }}</text>
+        </view>
       </view>
-    </view>
+    </template>
   </view>
 </template>
 
@@ -39,7 +43,7 @@
  * @event {Function} onChange 选中变化
  * @event {Function} onClick 点击选项
  */
-import { computed } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import type { SeeSidebarProps, SeeSidebarEmits, SidebarItem } from './type'
 
 defineOptions({ name: 'SeeSidebar' })
@@ -56,12 +60,36 @@ const props = withDefaults(defineProps<SeeSidebarProps>(), {
 
 const emit = defineEmits<SeeSidebarEmits>()
 
-const resolveKey = (item: SidebarItem, index: number) => (item.name !== undefined && item.name !== null ? item.name : index)
+const PLACEHOLDER: SidebarItem = { title: '', isDisabled: true }
 
-const isActive = (item: SidebarItem, index: number) => {
-  const key = resolveKey(item, index)
-  return props.modelValue === key || props.modelValue === index
-}
+// items 非数组（null / 字符串等）时按空列表处理；过滤掉 null / 非对象的选项，避免渲染时报错
+const normalizedItems = computed<SidebarItem[]>(() =>
+  Array.isArray(props.items) ? props.items.map((item) => (item && typeof item === 'object' ? item : PLACEHOLDER)) : []
+)
+
+// null / 非对象选项保留原索引但隐藏，避免后续选项的索引发生偏移
+const isPlaceholder = (item: SidebarItem) => item === PLACEHOLDER
+
+const hasName = (item: SidebarItem) => item.name !== undefined && item.name !== null
+
+const resolveKey = (item: SidebarItem, index: number) => (hasName(item) ? (item.name as string | number) : index)
+
+// 选中项索引：优先匹配选项的 name，没有任何 name 匹配时才把 modelValue 当作索引，
+// 避免某个选项的 name 与另一个选项的索引相同时出现两个选中项
+const activeIndex = computed(() => {
+  const list = normalizedItems.value
+  const byName = list.findIndex((item) => hasName(item) && item.name === props.modelValue)
+  if (byName !== -1) return byName
+  const value = props.modelValue
+  if (typeof value === 'number' && Number.isInteger(value) && value >= 0 && value < list.length) return value
+  return -1
+})
+
+let isUnmounted = false
+const rootRef = ref<unknown>(null)
+onBeforeUnmount(() => {
+  isUnmounted = true
+})
 
 const rootStyle = computed(() => {
   const style: Record<string, string> = { width: props.width }
@@ -77,18 +105,85 @@ const indicatorStyle = computed(() => {
 
 const titleStyle = (item: SidebarItem, index: number) => {
   const style: Record<string, string> = {}
-  if (isActive(item, index) && props.activeColor) style.color = props.activeColor
-  else if (!isActive(item, index) && props.inactiveColor) style.color = props.inactiveColor
+  if (activeIndex.value === index && props.activeColor) style.color = props.activeColor
+  else if (activeIndex.value !== index && props.inactiveColor) style.color = props.inactiveColor
   return style
 }
 
 const handleClick = (item: SidebarItem, index: number) => {
-  if (item.isDisabled) return
+  if (isUnmounted || !item || item.isDisabled) return
   const key = resolveKey(item, index)
   emit('onClick', key, index, item)
-  if (props.modelValue === key || props.modelValue === index) return
+  if (activeIndex.value === index) return
   emit('update:modelValue', key)
   emit('onChange', key, index, item)
+}
+
+/** ---------- 键盘操作（H5） ---------- */
+/** roving tabindex：选中项可用时为选中项，否则为第一个可用项 */
+const focusableIndex = computed(() => {
+  const list = normalizedItems.value
+  const active = activeIndex.value
+  if (active !== -1 && !list[active].isDisabled) return active
+  return list.findIndex((item) => !item.isDisabled)
+})
+
+const tabIndex = (index: number) => {
+  if (normalizedItems.value[index]?.isDisabled) return -1
+  return index === focusableIndex.value ? 0 : -1
+}
+
+const focusItem = (index: number) => {
+  nextTick(() => {
+    if (isUnmounted) return
+    const raw = rootRef.value as { $el?: HTMLElement } | HTMLElement | null
+    const root = raw && '$el' in raw ? raw.$el : (raw as HTMLElement | null)
+    const items = root && root.querySelectorAll ? root.querySelectorAll('.see-sidebar__item') : null
+    const el = items ? (Array.from(items).find((n) => n.getAttribute('data-index') === String(index)) as HTMLElement | undefined) : undefined
+    if (el && typeof el.focus === 'function') el.focus()
+  })
+}
+
+const handleKeydown = (e: KeyboardEvent, index: number) => {
+  // #ifdef H5
+  if (isUnmounted) return
+  const list = normalizedItems.value
+  const item = list[index]
+  if (!item) return
+  const key = e.key
+  if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
+    e.preventDefault?.()
+    if (e.repeat) return
+    handleClick(item, index)
+    return
+  }
+  const enabled = list.map((_, i) => i).filter((i) => !list[i].isDisabled)
+  if (enabled.length === 0) return
+  const current = enabled.indexOf(index)
+  let target: number | undefined
+  switch (key) {
+    case 'ArrowDown':
+    case 'ArrowRight':
+      target = enabled[(Math.max(current, 0) + 1) % enabled.length]
+      break
+    case 'ArrowUp':
+    case 'ArrowLeft':
+      target = enabled[(Math.max(current, 0) - 1 + enabled.length) % enabled.length]
+      break
+    case 'Home':
+      target = enabled[0]
+      break
+    case 'End':
+      target = enabled[enabled.length - 1]
+      break
+    default:
+      return
+  }
+  e.preventDefault?.()
+  if (target === undefined) return
+  handleClick(list[target], target)
+  focusItem(target)
+  // #endif
 }
 </script>
 
