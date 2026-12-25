@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(signature): bind touch and mouse drawing events, ignore empty touch points, end strokes on touchcancel, resolve CSS variable pen and background colors for canvas, and find the real canvas inside the uni-app H5 wrapper
 - feat(booking-card): add SeeBookingCard booking card with time, location, status, cancel and detail buttons
 
 - fix(affix): cancel pending scroll frame on unmount, ignore stale measure callbacks, re-measure the latest scroll during a pending measure, re-measure when offsets or container change, and emit onChange when disabled while fixed
