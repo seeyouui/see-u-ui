@@ -1,5 +1,6 @@
 ## 未发布
 
+- fix(lazyload): skip observer creation scheduled before unmount or superseded by a newer setup, ignore callbacks from replaced observers, and render content when the intersection observer cannot be created
 - feat(parking-card): add SeeParkingCard parking card with plate, lot, entry time, duration, fee, status and action button
 
 - fix(dropdown): keep expose open idempotent and skip disabled items, raise the menu bar above the overlay, close the panel when the open item is removed or disabled, close on Escape on H5, and add button semantics and keyboard activation for menu items

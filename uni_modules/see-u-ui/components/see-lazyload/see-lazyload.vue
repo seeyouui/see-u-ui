@@ -44,6 +44,9 @@ const visible = ref(false)
 const rootId = `see-lazy-${Math.random().toString(36).slice(2, 10)}`
 let observer: ReturnType<typeof uni.createIntersectionObserver> | null = null
 let hasLoadedOnce = false
+// 每次清理或重建都会递增，用于丢弃过期的 nextTick 回调与已断开 observer 的回调
+let observerSeq = 0
+let isUnmounted = false
 
 const offsetPx = computed(() => {
   const n = typeof props.offset === 'string' ? parseFloat(props.offset) : Number(props.offset)
@@ -70,6 +73,7 @@ const setVisible = (next: boolean) => {
 }
 
 const cleanupObserver = () => {
+  observerSeq++
   if (observer) {
     observer.disconnect()
     observer = null
@@ -78,24 +82,38 @@ const cleanupObserver = () => {
 
 const setupObserver = () => {
   cleanupObserver()
+  if (isUnmounted) return
   if (props.disabled) {
     setVisible(true)
     return
   }
   if (!instance?.proxy) return
 
+  const seq = observerSeq
   nextTick(() => {
+    // 等待渲染期间组件已卸载，或已有更新的重建/清理：不要再创建 observer
+    if (isUnmounted || seq !== observerSeq || props.disabled) return
     const margin = offsetPx.value
-    observer = uni.createIntersectionObserver(instance.proxy as any, {
-      thresholds: [0, 0.01, 0.1]
-    })
-    observer.relativeToViewport({
-      top: margin,
-      bottom: margin,
-      left: margin,
-      right: margin
-    })
-    observer.observe(`#${rootId}`, (res) => {
+    let created: ReturnType<typeof uni.createIntersectionObserver>
+    try {
+      created = uni.createIntersectionObserver(instance.proxy as any, {
+        thresholds: [0, 0.01, 0.1]
+      })
+      created.relativeToViewport({
+        top: margin,
+        bottom: margin,
+        left: margin,
+        right: margin
+      })
+    } catch {
+      // 平台不支持或创建失败时直接渲染内容，避免一直停留在占位状态
+      setVisible(true)
+      return
+    }
+    observer = created
+    created.observe(`#${rootId}`, (res) => {
+      // 忽略卸载后或已被替换/断开的 observer 的回调
+      if (isUnmounted || seq !== observerSeq || observer !== created) return
       const ratio = res?.intersectionRatio ?? 0
       if (ratio > 0) {
         setVisible(true)
@@ -114,6 +132,7 @@ const check = () => {
 }
 
 const show = () => {
+  if (isUnmounted) return
   cleanupObserver()
   setVisible(true)
 }
@@ -143,6 +162,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  isUnmounted = true
   cleanupObserver()
 })
 

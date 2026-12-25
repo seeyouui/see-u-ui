@@ -104,3 +104,119 @@ describe('SeeLazyload', () => {
     expect(wrapper.emitted('onUnload')?.length).toBe(1)
   })
 })
+
+describe('SeeLazyload observer lifecycle', () => {
+  type Cb = (res: { intersectionRatio: number }) => void
+  interface FakeObserver {
+    relativeToViewport: ReturnType<typeof vi.fn>
+    observe: ReturnType<typeof vi.fn>
+    disconnect: ReturnType<typeof vi.fn>
+    cb: Cb | null
+  }
+  let created: FakeObserver[] = []
+
+  const installManualObserver = () => {
+    created = []
+    const create = uni.createIntersectionObserver as unknown as ReturnType<typeof vi.fn>
+    create.mockImplementation(() => {
+      const o: FakeObserver = {
+        relativeToViewport: vi.fn(() => o),
+        observe: vi.fn((_sel: string, cb: Cb) => {
+          o.cb = cb
+        }),
+        disconnect: vi.fn(),
+        cb: null
+      }
+      created.push(o)
+      return o
+    })
+  }
+
+  const settle = async () => {
+    await flushPromises()
+    await nextTick()
+    await nextTick()
+  }
+
+  beforeEach(() => {
+    installManualObserver()
+  })
+
+  it('does not create an observer when unmounted before the pending setup runs', async () => {
+    const wrapper = mount(SeeLazyload, { slots: { default: '<view>x</view>' } })
+    wrapper.unmount()
+    await settle()
+    expect(created).toHaveLength(0)
+  })
+
+  it('creates only one observer when setup is requested twice before render', async () => {
+    const wrapper = mount(SeeLazyload, { slots: { default: '<view>x</view>' } })
+    ;(wrapper.vm as unknown as { check: () => void }).check()
+    await settle()
+    expect(created).toHaveLength(1)
+    wrapper.unmount()
+  })
+
+  it('does not create an observer when disabled before the pending setup runs', async () => {
+    const wrapper = mount(SeeLazyload, { slots: { default: '<view>x</view>' } })
+    await wrapper.setProps({ disabled: true })
+    await settle()
+    expect(created).toHaveLength(0)
+    expect(wrapper.find('.see-lazyload__content').exists()).toBe(true)
+    wrapper.unmount()
+  })
+
+  it('ignores callbacks from an observer that was replaced', async () => {
+    const wrapper = mount(SeeLazyload, {
+      props: { unload: true },
+      slots: { default: '<view>x</view>', placeholder: '<view>p</view>' }
+    })
+    await settle()
+    expect(created).toHaveLength(1)
+    const first = created[0]
+    first.cb?.({ intersectionRatio: 1 })
+    await nextTick()
+    expect(wrapper.find('.see-lazyload__content').exists()).toBe(true)
+    await wrapper.setProps({ offset: 50 })
+    await settle()
+    expect(created).toHaveLength(2)
+    expect(first.disconnect).toHaveBeenCalled()
+    first.cb?.({ intersectionRatio: 0 })
+    await nextTick()
+    expect(wrapper.find('.see-lazyload__content').exists()).toBe(true)
+    expect(wrapper.emitted('onUnload')).toBeUndefined()
+    wrapper.unmount()
+  })
+
+  it('ignores callbacks after unmount', async () => {
+    const wrapper = mount(SeeLazyload, {
+      props: { unload: true },
+      slots: { default: '<view>x</view>' }
+    })
+    await settle()
+    const o = created[0]
+    wrapper.unmount()
+    expect(() => o.cb?.({ intersectionRatio: 1 })).not.toThrow()
+    expect(wrapper.emitted('onLoad')).toBeUndefined()
+  })
+
+  it('renders content when the intersection observer cannot be created', async () => {
+    const create = uni.createIntersectionObserver as unknown as ReturnType<typeof vi.fn>
+    create.mockImplementation(() => {
+      throw new Error('unsupported')
+    })
+    const wrapper = mount(SeeLazyload, { slots: { default: '<view>fallback</view>' } })
+    await settle()
+    expect(wrapper.find('.see-lazyload__content').exists()).toBe(true)
+    expect(wrapper.emitted('onLoad')?.length).toBe(1)
+    wrapper.unmount()
+  })
+
+  it('disconnects the observer on unmount', async () => {
+    const wrapper = mount(SeeLazyload, { slots: { default: '<view>x</view>' } })
+    await settle()
+    expect(created).toHaveLength(1)
+    wrapper.unmount()
+    expect(created[0].disconnect).toHaveBeenCalled()
+  })
+})
