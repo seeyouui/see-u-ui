@@ -5,8 +5,11 @@
     role="checkbox"
     :aria-checked="isIndeterminate && !isChecked ? 'mixed' : isChecked ? 'true' : 'false'"
     :aria-disabled="mergedDisabled || mergedReadonly ? 'true' : 'false'"
+    :aria-readonly="mergedReadonly ? 'true' : undefined"
+    :tabindex="mergedDisabled || mergedReadonly ? -1 : 0"
     :aria-label="label !== undefined && label !== null ? String(label) : undefined"
     @click="handleClick"
+    @keydown="handleKeydown"
   >
     <!-- 复选框图标 -->
     <view class="see-checkbox__icon" :style="iconStyle">
@@ -42,7 +45,7 @@
  * @property {String}                      checkedColor    选中时颜色
  * @property {String}                      name            表单字段名
  */
-import { computed, inject, onBeforeUnmount, onMounted } from 'vue'
+import { computed, inject, onBeforeUnmount, onMounted, watch } from 'vue'
 import { formKey, checkboxGroupKey } from '../../utils/shared/form-keys'
 import type { CheckboxSize } from './type'
 
@@ -99,7 +102,8 @@ const isInGroup = computed(() => !!checkboxGroup)
 /** 当前是否选中 */
 const isChecked = computed(() => {
   if (isInGroup.value && checkboxGroup && props.label !== undefined) {
-    return checkboxGroup.modelValue.includes(props.label)
+    const values = checkboxGroup.modelValue
+    return Array.isArray(values) && values.includes(props.label)
   }
   return props.modelValue
 })
@@ -179,8 +183,10 @@ const iconStyle = computed(() => {
  * @title 处理点击事件
  * @description 切换复选框状态
  */
+let isUnmounted = false
+
 const handleClick = () => {
-  if (!isClickable.value) return
+  if (isUnmounted || !isClickable.value) return
 
   if (isInGroup.value && checkboxGroup && props.label !== undefined) {
     checkboxGroup.toggle(props.label)
@@ -191,16 +197,43 @@ const handleClick = () => {
   }
 }
 
+/**
+ * @title 键盘切换（H5）
+ * @description Enter / 空格键切换复选框状态；禁用 / 只读 / 超出数量限制时不响应。空格键阻止默认滚动
+ */
+const handleKeydown = (e: KeyboardEvent) => {
+  // #ifdef H5
+  if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return
+  e.preventDefault?.()
+  // 长按产生的重复 keydown 不应反复切换
+  if (e.repeat) return
+  handleClick()
+  // #endif
+}
+
 /** ---------- lifecycle ---------- */
+const inGroupWithLabel = () => isInGroup.value && !!checkboxGroup && props.label !== undefined
+
 onMounted(() => {
-  if (isInGroup.value && checkboxGroup && props.label !== undefined) {
-    checkboxGroup.register(props.label)
+  if (inGroupWithLabel() && checkboxGroup) {
+    checkboxGroup.register(props.label as string | number | boolean)
   }
 })
 
+// label 动态变化时，重新向 Group 注册，避免 checkAll 等仍使用旧 label
+watch(
+  () => props.label,
+  (next, prev) => {
+    if (!isInGroup.value || !checkboxGroup || isUnmounted) return
+    if (prev !== undefined) checkboxGroup.unregister(prev)
+    if (next !== undefined) checkboxGroup.register(next)
+  }
+)
+
 onBeforeUnmount(() => {
-  if (isInGroup.value && checkboxGroup && props.label !== undefined) {
-    checkboxGroup.unregister(props.label)
+  isUnmounted = true
+  if (inGroupWithLabel() && checkboxGroup) {
+    checkboxGroup.unregister(props.label as string | number | boolean)
   }
 })
 
