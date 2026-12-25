@@ -1,6 +1,6 @@
 # SeeYouUI 完整组件 API (see-u-ui v1.3.3)
 
-基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 202 个组件的属性、事件、插槽与示例。
+基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 203 个组件的属性、事件、插槽与示例。
 
 ## 基础组件
 
@@ -6335,6 +6335,42 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-order-card shop-name="See 官方旗舰店" status="completed" :items="items" total-price="199.00" />
+```
+
+### ParcelCard 包裹卡片 `<see-parcel-card>`
+
+包裹卡片：展示快递公司、运单号（可复制）、取件码、快递柜/驿站位置、收件人、到达时间与逾期时间，支持运输中/待取件/已取件/已逾期/已退回状态；运输中显示查看物流按钮，待取件/已逾期显示出示取件码与取件按钮，已取件/已退回显示查看详情按钮，常用于快递柜取件、驿站代收与包裹物流列表。
+文档: https://www.seeuui.cn/components/parcel-card/
+
+**Props**
+
+| 属性 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| courier | `string` | 否 | '' | 快递公司名称 |
+| trackingNo | `string` | 否 | '' | 运单号（为空时不显示） |
+| pickupCode | `string` | 否 | '' | 取件码（为空时不显示） |
+| location | `string` | 否 | '' | 快递柜/驿站位置（为空时不显示） |
+| recipient | `string` | 否 | '' | 收件人（为空时不显示） |
+| arrivalTime | `string` | 否 | '' | 到达时间文案（为空时不显示） |
+| overdueTime | `string` | 否 | '' | 逾期/截止时间文案（为空时不显示） |
+| status | `'inTransit' \| 'arrived' \| 'pickedUp' \| 'overdue' \| 'returned'` | 否 | 'inTransit' | 状态（非法值回退为 inTransit） |
+| trackText | `string` | 否 | '' | 自定义查看物流按钮文案（空则使用内置文案） |
+| pickupText | `string` | 否 | '' | 自定义取件按钮文案（空则使用内置文案） |
+| showCodeText | `string` | 否 | '' | 自定义出示取件码按钮文案（空则使用内置文案） |
+| detailText | `string` | 否 | '' | 自定义查看详情按钮文案（空则使用内置文案） |
+| copyText | `string` | 否 | '' | 自定义复制按钮文案（空则使用内置文案） |
+| isCopyable | `boolean` | 否 | true | 是否显示复制运单号按钮 |
+| isShowActions | `boolean` | 否 | true | 是否显示操作按钮（运输中为查看物流，已到站/已逾期为出示取件码与取件，已取件/已退回为查看详情） |
+| isDisabled | `boolean` | 否 | false | 是否禁用点击、复制与操作按钮 |
+| ariaLabel | `string` | 否 | '' | 无障碍标签（为空时由“包裹”、快递公司、运单号与状态文案以空格拼接） |
+
+**示例**
+
+```html
+<see-parcel-card courier="顺丰速运" tracking-no="SF1234567890123" pickup-code="8-2-1605" location="1 号楼大厅 A 柜 12 格" recipient="张三" arrival-time="2026-12-25 10:20" overdue-time="2026-12-27 10:20" status="arrived" @onShowCode="onShowCode" @onPickup="onPickup" />
+```
+```html
+<see-parcel-card courier="中通快递" tracking-no="ZT9876543210987" recipient="李四" status="inTransit" @onTrack="onTrack" />
 ```
 
 ### ParkingCard 停车卡片 `<see-parking-card>`

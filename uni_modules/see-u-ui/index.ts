@@ -80,6 +80,7 @@ export { SeeVisitorCard } from './components/see-visitor-card/index'
 export { SeeWorkOrderCard } from './components/see-work-order-card/index'
 export { SeeAssetCard } from './components/see-asset-card/index'
 export { SeeVehicleCard } from './components/see-vehicle-card/index'
+export { SeeParcelCard } from './components/see-parcel-card/index'
 export { SeeInstallment } from './components/see-installment/index'
 export { SeeInviteCard } from './components/see-invite-card/index'
 export { SeeQrcode } from './components/see-qrcode/index'
@@ -502,6 +503,7 @@ export type {
   VehicleCardStatus,
   VehicleCardEnergyType
 } from './components/see-vehicle-card/type'
+export type { SeeParcelCardProps, SeeParcelCardEmits, SeeParcelCardExpose, ParcelCardStatus } from './components/see-parcel-card/type'
 export type {
   SeeInstallmentProps,
   SeeInstallmentEmits,

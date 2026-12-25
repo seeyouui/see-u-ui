@@ -86,6 +86,7 @@ import visitorCard from './visitorCard'
 import workOrderCard from './workOrderCard'
 import assetCard from './assetCard'
 import vehicleCard from './vehicleCard'
+import parcelCard from './parcelCard'
 import installment from './installment'
 import inviteCard from './inviteCard'
 import textarea from './textarea'
@@ -186,6 +187,7 @@ const zhCN = {
   ...workOrderCard['zh-CN'],
   ...assetCard['zh-CN'],
   ...vehicleCard['zh-CN'],
+  ...parcelCard['zh-CN'],
   ...installment['zh-CN'],
   ...inviteCard['zh-CN'],
   ...textarea['zh-CN'],
