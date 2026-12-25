@@ -366,6 +366,13 @@
         "enablePullDownRefresh": false
       }
     },
+    {
+      "path": "pages/seeTrainCard/index",
+      "style": {
+        "navigationBarTitleText": "TrainCard 火车票卡片",
+        "enablePullDownRefresh": false
+      }
+    },
 
     {
       "path": "pages/seeInstallment/index",
