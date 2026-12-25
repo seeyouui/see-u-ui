@@ -78,6 +78,7 @@ import contractCard from './contractCard'
 import insuranceCard from './insuranceCard'
 import approvalCard from './approvalCard'
 import expenseCard from './expenseCard'
+import leaveCard from './leaveCard'
 import installment from './installment'
 import inviteCard from './inviteCard'
 import textarea from './textarea'
@@ -170,6 +171,7 @@ const en = {
   ...insuranceCard.en,
   ...approvalCard.en,
   ...expenseCard.en,
+  ...leaveCard.en,
   ...installment.en,
   ...inviteCard.en,
   ...textarea.en,
