@@ -1,6 +1,7 @@
 ## 未发布
 
 - fix(no-network): ignore network callbacks after unmount and clean up in onBeforeUnmount
+- feat(delivery): add SeeDelivery delivery method selector with fee and disabled options
 
 - fix(marquee): guard measure/play after unmount and clear delay timers
 - feat(cart-bar): add SeeCartBar cart bottom bar with select all, total and edit mode

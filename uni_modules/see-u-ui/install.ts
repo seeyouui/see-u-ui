@@ -33,6 +33,7 @@ import { SeeOrderCard } from './components/see-order-card/index'
 import { SeeReview } from './components/see-review/index'
 import { SeeRefund } from './components/see-refund/index'
 import { SeeCartBar } from './components/see-cart-bar/index'
+import { SeeDelivery } from './components/see-delivery/index'
 import { SeeQrcode } from './components/see-qrcode/index'
 import { SeeConfig } from './components/see-config/index'
 import { SeeForm } from './components/see-form/index'
@@ -197,6 +198,7 @@ const components: Component[] = [
   SeeReview,
   SeeRefund,
   SeeCartBar,
+  SeeDelivery,
   SeeQrcode,
   SeeConfig,
   // 表单体系
