@@ -27,6 +27,7 @@
  * @event {Function} onError 图片加载失败
  */
 import { computed, ref, watch } from 'vue'
+import SeeIcon from '../see-icon/see-icon.vue'
 import type { AvatarSize, SeeAvatarEmits, SeeAvatarProps } from './type'
 
 defineOptions({ name: 'SeeAvatar' })

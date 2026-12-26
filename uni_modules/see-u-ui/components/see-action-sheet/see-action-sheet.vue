@@ -99,7 +99,7 @@
 import { computed, onBeforeUnmount } from 'vue'
 import { useI18n } from '../../locale'
 import type { SeeActionSheetProps, SeeActionSheetEmits, ActionSheetAction } from './type'
-import { SeePopup } from '../see-popup'
+import SeePopup from '../see-popup/see-popup.vue'
 
 defineOptions({ name: 'SeeActionSheet' })
 

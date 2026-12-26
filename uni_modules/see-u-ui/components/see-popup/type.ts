@@ -48,7 +48,7 @@ export interface SeePopupProps {
    */
   isCloseOnClickOverlay?: boolean
   /**
-   * 是否锁定背景滚动
+   * H5 是否锁定背景滚动，最后一层释放后恢复页面
    * @default true
    */
   isLockScroll?: boolean
@@ -93,12 +93,12 @@ export interface SeePopupProps {
    */
   transitionName?: string
   /**
-   * 是否响应返回键（App/H5）
+   * H5 是否响应 Escape，仅最上层可处理
    * @default true
    */
   isCloseOnPressBack?: boolean
   /**
-   * 关闭前钩子，返回 false 可阻止关闭
+   * 点击遮罩关闭前的钩子，返回 false 或 Promise 被拒绝时阻止关闭
    * @default null
    */
   beforeClose?: (() => boolean | Promise<boolean>) | null

@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { nextTick, reactive } from 'vue'
 import SeeSku from '../../uni_modules/see-u-ui/components/see-sku/see-sku.vue'
 
 const skuTree = [
@@ -94,7 +94,7 @@ describe('SeeSku', () => {
     })
   })
 
-  it('disables sold-out combinations', async () => {
+  it('keeps sold-out combinations visible and disabled with either isHideSoldout value', async () => {
     const wrapper = mount(SeeSku, {
       props: { show: true, skuTree, skuList },
       attachTo: document.body,
@@ -111,6 +111,11 @@ describe('SeeSku', () => {
     await nextTick()
     // s2 for c1 is stock 0 → disabled
     expect(values[3].classes()).toContain('see-sku__value--disabled')
+    await wrapper.setProps({ isHideSoldout: true })
+    const updated = wrapper.findAll('.see-sku__value')
+    expect(updated).toHaveLength(4)
+    expect(updated[3].attributes('aria-disabled')).toBe('true')
+    wrapper.unmount()
   })
 })
 
@@ -132,6 +137,104 @@ describe('SeeSku regressions', () => {
       attachTo: document.body,
       global: { stubs: { 'see-popup': { template: '<div class="stub-popup"><slot /></div>', props: ['show'] } } }
     })
+
+  it('does not scan the SKU list again when changing only the quantity', async () => {
+    let reads = 0
+    const rows = skuList.map(({ specs, ...item }) => ({
+      ...item,
+      specs: {
+        get color() {
+          reads++
+          return specs.color
+        },
+        size: specs.size
+      }
+    }))
+    // 挂载后再传入数据，排除 Vue Test Utils 初始化时对所有 props 的遍历。
+    const wrapper = mountSku({ skuList: [], modelValue: ['c1', 's1'] })
+    await wrapper.setProps({ skuList: rows })
+    expect(reads).toBeGreaterThan(0)
+    expect(reads).toBeLessThanOrEqual(rows.length)
+    reads = 0
+    await wrapper.find('.see-number-box__plus').trigger('click')
+    expect(wrapper.emitted('update:num')).toEqual([[2]])
+    await wrapper.setProps({ num: 2 })
+    expect(reads).toBe(0)
+    await wrapper.findAll('.see-sku__value')[1].trigger('tap')
+    expect(reads).toBeLessThanOrEqual(rows.length)
+    wrapper.unmount()
+  })
+
+  it('refreshes availability after stock, specs, options and selection change in place', async () => {
+    const rows = reactive(skuList.map((row) => ({ ...row, specs: { ...row.specs } })))
+    const tree = reactive(skuTree.map((item) => ({ ...item, values: [...item.values] })))
+    const wrapper = mountSku({ skuTree: tree, skuList: rows, modelValue: ['c1'], isHideSoldout: true })
+    const disabled = () => wrapper.findAll('.see-sku__value').map((el) => el.attributes('aria-disabled') === 'true')
+    expect(disabled()).toEqual([false, false, false, true])
+    rows[1].stock = 2
+    await nextTick()
+    expect(disabled()).toEqual([false, false, false, false])
+    rows[1].specs.size = 's3'
+    await nextTick()
+    expect(disabled()).toEqual([false, false, false, true])
+    tree[1].values.push({ id: 's3', name: 'L' })
+    await nextTick()
+    expect(disabled()).toEqual([false, false, false, true, false])
+    await wrapper.findAll('.see-sku__value')[4].trigger('tap')
+    expect(wrapper.emitted('onSelect')?.at(-1)?.[0]).toMatchObject({ selected: ['c1', 's3'], sku: { id: 2 } })
+    expect(disabled()).toEqual([false, true, false, true, false])
+    await wrapper.setProps({ modelValue: [] })
+    expect(disabled()).toEqual([false, false, false, false, false])
+    rows.splice(1, 1)
+    await nextTick()
+    expect(disabled()).toEqual([false, false, false, false, true])
+    wrapper.unmount()
+  })
+
+  it('compares IDs by dimension, treats blanks as wildcards and preserves the first exact match', async () => {
+    const wrapper = mountSku({
+      skuTree: [
+        {
+          name: '颜色',
+          values: [
+            { id: 0, name: '白' },
+            { id: '01', name: '黑' },
+            { id: '', name: '不限' }
+          ]
+        },
+        {
+          name: '尺码',
+          values: [
+            { id: '1', name: 'S' },
+            { id: 11, name: 'M' },
+            { id: 2, name: 'L', isDisabled: true }
+          ]
+        }
+      ],
+      skuList: [
+        { id: 1, price: 15, stock: 0, specs: ['0', 11] },
+        { id: 2, price: 16, stock: 3, specs: { s1: 0, s2: '11' } },
+        { id: 3, price: 20, stock: 3, specs: ['01', 1] },
+        { id: 4, price: 21, stock: 5, specs: [0, 2] },
+        { id: 5, price: 22, stock: 5, specs: [0] }
+      ],
+      modelValue: ['0', '11']
+    })
+    const values = wrapper.findAll('.see-sku__value')
+    const disabled = () => values.map((el) => el.attributes('aria-disabled') === 'true')
+    expect(disabled()).toEqual([false, true, false, true, false, true])
+    expect(wrapper.text()).toContain('剩余 0 件')
+    await values[5].trigger('tap')
+    expect(wrapper.emitted('onSelect')).toBeUndefined()
+    await values[0].trigger('tap')
+    expect(wrapper.emitted('update:modelValue')?.at(-1)?.[0]).toEqual([null, '11'])
+    expect(disabled()).toEqual([false, true, false, false, false, true])
+    await values[3].trigger('tap')
+    expect(disabled()).toEqual([true, false, false, false, false, true])
+    await values[1].trigger('tap')
+    expect(wrapper.emitted('onSelect')?.at(-1)?.[0]).toMatchObject({ selected: ['01', '1'], sku: { id: 3 } })
+    wrapper.unmount()
+  })
 
   it('makes the close button and enabled spec options focusable and removes disabled ones from tab order', async () => {
     const wrapper = mountSku()

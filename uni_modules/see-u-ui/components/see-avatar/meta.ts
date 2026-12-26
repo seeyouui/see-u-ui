@@ -18,6 +18,10 @@ const meta: ComponentMeta = {
       code: '<see-avatar text="See" size="large" />'
     },
     {
+      title: '图标占位',
+      code: '<see-avatar icon="★" />'
+    },
+    {
       title: '方形',
       code: '<see-avatar src="https://www.seeuui.cn/logo.png" shape="square" />'
     }

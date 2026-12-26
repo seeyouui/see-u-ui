@@ -22,6 +22,7 @@
 import { ref, computed } from 'vue'
 import type { SeeCopyProps, SeeCopyEmits } from './type'
 import { useI18n } from '../../locale'
+import { writeClipboard } from '../../utils/shared/clipboard'
 
 defineOptions({ name: 'SeeCopy' })
 
@@ -43,7 +44,6 @@ const emit = defineEmits<SeeCopyEmits>()
 // ==================== 状态管理 ====================
 
 const isCopying = ref(false)
-const lastResult = ref<boolean | null>(null)
 
 // ==================== 复制方法 ====================
 
@@ -51,55 +51,16 @@ const lastResult = ref<boolean | null>(null)
  * 执行复制操作
  */
 const copy = async (): Promise<boolean> => {
-  if (isCopying.value || props.isDisabled || !props.text) {
+  const text = props.text
+  if (isCopying.value || props.isDisabled || !text) {
     return false
   }
 
   isCopying.value = true
-  emit('onClick', props.text)
+  emit('onClick', text)
 
   try {
-    let success = false
-
-    // #ifdef H5
-    // H5 环境：优先使用 Clipboard API，回退到 execCommand
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(props.text)
-        success = true
-      }
-    } catch {
-      // 回退到 execCommand
-      try {
-        const textarea = document.createElement('textarea')
-        textarea.value = props.text
-        textarea.style.position = 'fixed'
-        textarea.style.left = '-9999px'
-        textarea.style.top = '-9999px'
-        textarea.style.opacity = '0'
-        document.body.appendChild(textarea)
-        textarea.select()
-        success = document.execCommand('copy')
-        document.body.removeChild(textarea)
-      } catch {
-        success = false
-      }
-    }
-    // #endif
-
-    // #ifndef H5
-    // 小程序/App 环境
-    success = await new Promise<boolean>((resolve) => {
-      uni.setClipboardData({
-        data: props.text,
-        success: () => resolve(true),
-        fail: () => resolve(false)
-      })
-    })
-    // #endif
-
-    lastResult.value = success
-
+    const success = await writeClipboard(text)
     if (success) {
       // 显示成功提示
       if (props.isShowToast) {
@@ -109,7 +70,7 @@ const copy = async (): Promise<boolean> => {
           duration: props.toastDuration
         })
       }
-      emit('onSuccess', props.text)
+      emit('onSuccess', text)
     } else {
       const error = new Error('Copy failed')
       emit('onError', error)
@@ -117,7 +78,6 @@ const copy = async (): Promise<boolean> => {
 
     return success
   } catch (err) {
-    lastResult.value = false
     emit('onError', err instanceof Error ? err : new Error('复制失败'))
     return false
   } finally {

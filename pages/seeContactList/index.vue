@@ -12,6 +12,7 @@
         @on-select="onSelect"
       />
     </view>
+    <see-toast />
   </see-config>
 </template>
 

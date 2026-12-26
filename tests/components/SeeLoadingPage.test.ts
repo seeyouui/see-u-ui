@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
-import SeeLoadingPage from '../../uni_modules/see-u-ui/components/see-loading-page/see-loading-page.vue'
+import { SeeLoadingPage } from '../../uni_modules/see-u-ui/components/see-loading-page'
 
 describe('SeeLoadingPage', () => {
   it('shows loading mask when loading is true (default)', () => {
@@ -66,14 +66,12 @@ describe('SeeLoadingPage', () => {
     expect(wrapper.find('.see-loading-page__mask--fullscreen').exists()).toBe(false)
   })
 
-  it('passes iconType to see-loading-icon', () => {
+  it('renders its loading icon without global component registration', () => {
     const wrapper = mount(SeeLoadingPage, {
-      props: { loading: true, iconType: 'circular' }
+      props: { loading: true, iconType: 'circular', iconSize: '42px' }
     })
-    const icon = wrapper.findComponent({ name: 'SeeLoadingIcon' })
-    if (icon.exists()) {
-      expect(icon.props('type')).toBe('circular')
-    }
+    expect(wrapper.getComponent({ name: 'SeeLoadingIcon' }).props()).toMatchObject({ type: 'circular', size: '42px' })
+    expect(wrapper.find('.see-loading-icon__circular-dot').exists()).toBe(true)
   })
 
   it('applies custom background color', () => {

@@ -105,7 +105,7 @@ export interface SeeSkuProps {
    */
   isShowBuy?: boolean
   /**
-   * 隐藏库存为 0 的规格值
+   * 兼容选项，当前无库存规格值始终保留并禁用
    * @default false
    */
   isHideSoldout?: boolean

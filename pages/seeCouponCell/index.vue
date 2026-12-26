@@ -36,6 +36,7 @@
         />
       </view>
     </see-popup>
+    <see-toast />
   </see-config>
 </template>
 

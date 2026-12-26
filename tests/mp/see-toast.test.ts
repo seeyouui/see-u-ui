@@ -4,8 +4,11 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { nextTick } from 'vue'
-import { mount } from '@vue/test-utils'
+import { enableAutoUnmount, mount } from '@vue/test-utils'
 import SeeToast from '../../uni_modules/see-u-ui/components/see-toast/see-toast.vue'
+import { toast } from '../../uni_modules/see-u-ui/components/see-toast'
+
+enableAutoUnmount(afterEach)
 
 describe('SeeToast (MP-WEIXIN)', () => {
   const g = globalThis as any
@@ -59,5 +62,26 @@ describe('SeeToast (MP-WEIXIN)', () => {
     wrapper.unmount()
     vi.advanceTimersByTime(600)
     expect(wrapper.emitted('onClose')).toBeUndefined()
+  })
+
+  it('无 rAF 时切页会取消旧宿主的入场，回退后仍能显示新消息', async () => {
+    const first = mount(SeeToast)
+    toast.loading('旧页')
+    await nextTick()
+    const second = mount(SeeToast)
+    toast.show({ message: '新页', position: 'top', duration: 0 })
+    await nextTick()
+    await vi.advanceTimersByTimeAsync(30)
+    expect(first.attributes('aria-hidden')).toBe('true')
+    expect(second.classes()).toContain('see-toast--top')
+    expect(second.classes()).toContain('see-toast--visible')
+    second.unmount()
+    toast.success('返回', 50)
+    await nextTick()
+    await vi.advanceTimersByTimeAsync(30)
+    expect(first.text()).toContain('返回')
+    expect(first.classes()).toContain('see-toast--visible')
+    await vi.advanceTimersByTimeAsync(350)
+    expect(first.attributes('aria-hidden')).toBe('true')
   })
 })

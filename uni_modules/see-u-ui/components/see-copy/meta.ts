@@ -17,6 +17,18 @@ const meta: ComponentMeta = {
     {
       title: '自定义提示文字',
       code: '<see-copy text="13800138000" toast-message="手机号已复制">\n  <text>13800138000</text>\n</see-copy>'
+    },
+    {
+      title: '同一页面使用复制组件和命令式方法',
+      code: `<script setup lang="ts">
+import { seeCopy as clipboard } from '@/uni_modules/see-u-ui'
+const copyCode = () => clipboard.copy('A123')
+</script>
+
+<template>
+  <see-copy text="A123"><text>A123</text></see-copy>
+  <see-button title="复制编号" @click="copyCode" />
+</template>`
     }
   ]
 }

@@ -36,7 +36,7 @@
 
     <text class="title">{{ t('copy.demo.noToast') }}</text>
     <view class="demo-content">
-      <see-copy :text="t('copy.demo.silentText')" :is-show-toast="false" @on-success="onSuccess">
+      <see-copy :text="t('copy.demo.silentText')" :is-show-toast="false">
         <see-button :title="t('copy.demo.silentBtn')" type="primary" />
       </see-copy>
     </view>
@@ -56,21 +56,12 @@
 </template>
 
 <script lang="ts" setup>
-import { toast, seeCopy, useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { seeCopy as clipboard, useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
 
 const { t } = useI18n()
 useNavbarI18n('navbar.seeCopy')
 
-const onSuccess = () => {
-  toast.success(t('copy.demo.clipboardSuccess'))
-}
-
-const handleCopy = async () => {
-  const success = await seeCopy.copy(t('copy.demo.imperativeText'))
-  if (success) {
-    toast.success(t('copy.demo.copySuccess'))
-  }
-}
+const handleCopy = () => clipboard.copy(t('copy.demo.imperativeText'), { toastMessage: t('copy.demo.copySuccess') })
 </script>
 
 <style lang="scss" scoped>

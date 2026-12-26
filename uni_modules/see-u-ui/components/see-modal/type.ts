@@ -33,13 +33,13 @@ export interface SeeModalProps {
    */
   isShowFooter?: boolean
   /**
-   * 确认按钮文字
-   * @default '确认'
+   * 确认按钮文字，留空使用语言包
+   * @default ''
    */
   confirmText?: string
   /**
-   * 取消按钮文字
-   * @default '取消'
+   * 取消按钮文字，留空使用语言包
+   * @default ''
    */
   cancelText?: string
   /**

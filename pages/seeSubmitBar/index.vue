@@ -9,6 +9,7 @@
     </view>
 
     <see-submit-bar :price="price" :tip="tip" :button-text="t('submitBar.demo.submit')" @on-submit="onSubmit" />
+    <see-toast />
   </see-config>
 </template>
 

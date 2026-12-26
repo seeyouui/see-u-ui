@@ -17,6 +17,10 @@ const meta: ComponentMeta = {
     {
       title: '全屏加载',
       code: '<see-loading-page :loading="isLoading" is-fullscreen icon-type="circular" icon-size="100rpx" />'
+    },
+    {
+      title: '仅展示内置图标',
+      code: '<see-loading-page :loading="true" :is-show-message="false" icon-type="dots" />'
     }
   ]
 }

@@ -15,6 +15,7 @@
       <see-goods-action-button type="warning" :text="t('goodsAction.demo.add')" @on-click="onAdd" />
       <see-goods-action-button type="error" :text="t('goodsAction.demo.buy')" @on-click="onBuy" />
     </see-goods-action>
+    <see-toast />
   </see-config>
 </template>
 

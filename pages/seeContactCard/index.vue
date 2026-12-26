@@ -19,6 +19,7 @@
         <see-contact-edit v-model="draft" @on-save="onSave" />
       </view>
     </see-popup>
+    <see-toast />
   </see-config>
 </template>
 

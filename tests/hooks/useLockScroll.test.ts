@@ -82,14 +82,40 @@ describe('useLockScroll', () => {
 
   it('resetLockScroll 不应破坏后续新锁的工作（regression: P2 useLockScroll reset）', async () => {
     const a = ref(true)
-    mountWithLock(a)
+    const previous = mountWithLock(a)
     resetLockScroll()
-    cleanBody()
     expect(isUnlocked()).toBe(true)
 
     const b = ref(true)
     mountWithLock(b)
+    previous.unmount()
     expect(document.body.style.position).toBe('fixed')
+  })
+
+  it('解锁还原原有行内样式及优先级，保留锁定期间其他属性的变化', () => {
+    const style = document.body.style
+    style.cssText = 'position: relative; top: 7px; width: 92% !important; overflow: auto'
+    const wrapper = mountWithLock(ref(true))
+    style.color = 'red'
+    wrapper.unmount()
+    expect(style.position).toBe('relative')
+    expect(style.top).toBe('7px')
+    expect(style.width).toBe('92%')
+    expect(style.getPropertyPriority('width')).toBe('important')
+    expect(style.overflow).toBe('auto')
+    expect(style.color).toBe('red')
+  })
+
+  it('手动重置只还原行内样式，不改变新页面的滚动位置', () => {
+    document.body.style.overflow = 'auto'
+    document.documentElement.scrollTop = 120
+    const wrapper = mountWithLock(ref(true))
+    document.documentElement.scrollTop = 47
+    resetLockScroll()
+    wrapper.unmount()
+    expect(document.body.style.overflow).toBe('auto')
+    expect(document.documentElement.scrollTop).toBe(47)
+    document.documentElement.scrollTop = 0
   })
 
   describe('非 H5 环境（无 document）', () => {

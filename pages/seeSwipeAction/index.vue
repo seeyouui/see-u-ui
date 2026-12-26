@@ -48,6 +48,7 @@
         <see-cell :title="item.title" />
       </see-swipe-action>
     </view>
+    <see-toast />
   </see-config>
 </template>
 

@@ -1,7 +1,8 @@
 <template>
   <!-- #ifdef H5 -->
   <Teleport to="body">
-    <view v-show="visible" class="see-popup" :class="popupClasses" :style="popupStyle" @click="handleOverlayClick">
+    <!-- #endif -->
+    <view v-show="visible" ref="popupRoot" class="see-popup" :class="popupClasses" :style="popupStyle" @click="handleOverlayClick">
       <view class="see-popup__overlay" :class="{ 'see-popup__overlay--active': isShow }" :style="overlayStyle" />
       <view
         class="see-popup__container"
@@ -32,41 +33,8 @@
         </view>
       </view>
     </view>
+    <!-- #ifdef H5 -->
   </Teleport>
-  <!-- #endif -->
-
-  <!-- #ifndef H5 -->
-  <view v-show="visible" class="see-popup" :class="popupClasses" :style="popupStyle" @click="handleOverlayClick">
-    <view class="see-popup__overlay" :class="{ 'see-popup__overlay--active': isShow }" :style="overlayStyle" />
-    <view
-      class="see-popup__container"
-      :class="containerClasses"
-      :style="containerStyle"
-      role="dialog"
-      aria-modal="true"
-      :aria-label="title || undefined"
-      @click.stop
-    >
-      <!-- 标题栏 -->
-      <view v-if="isShowHeader || title || $slots.header" class="see-popup__header">
-        <slot name="header">
-          <text class="see-popup__title">{{ title }}</text>
-        </slot>
-      </view>
-
-      <!-- 关闭按钮 -->
-      <view v-if="isShowCloseBtn" class="see-popup__close" :class="`see-popup__close--${closeBtnPosition}`" @click="handleClose">
-        <slot name="close-btn">
-          <text class="see-popup__close-icon">×</text>
-        </slot>
-      </view>
-
-      <!-- 内容区域 -->
-      <view class="see-popup__content">
-        <slot />
-      </view>
-    </view>
-  </view>
   <!-- #endif -->
 </template>
 
@@ -83,7 +51,7 @@
  * @property {String} overlayBackground 遮罩背景色
  * @property {Number} overlayOpacity 遮罩透明度
  * @property {Boolean} isCloseOnClickOverlay 点击遮罩是否关闭
- * @property {Boolean} isLockScroll 是否锁定背景滚动
+ * @property {Boolean} isLockScroll H5 是否锁定背景滚动，最后一层释放后恢复页面
  * @property {Boolean} isShowCloseBtn 是否显示关闭按钮
  * @property {String} closeBtnPosition 关闭按钮位置
  * @property {Boolean} isRound 是否圆角
@@ -92,50 +60,23 @@
  * @property {Boolean} isShowHeader 是否显示标题栏
  * @property {String} title 标题文字
  * @property {String} transitionName 过渡动画名称
- * @property {Boolean} isCloseOnPressBack 是否响应返回键
- * @property {Function} beforeClose 关闭前钩子
+ * @property {Boolean} isCloseOnPressBack H5 是否响应 Escape，仅最上层可处理
+ * @property {Function} beforeClose 点击遮罩关闭前的钩子
  * @event {Function} onOpen 弹出层打开时触发
  * @event {Function} onOpened 弹出层打开动画结束时触发
  * @event {Function} onClose 弹出层关闭时触发
  * @event {Function} onClosed 弹出层关闭动画结束时触发
  * @event {Function} onClickOverlay 点击遮罩时触发
  */
-import { computed, ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
+import { computed, ref, shallowRef, watch, onMounted, onUnmounted, nextTick } from 'vue'
+import { useLockScroll } from '../../utils/hooks/useLockScroll'
+// #ifdef H5
+import { resolveElement } from '../../utils/shared/element'
+import { registerLayer, unregisterLayer } from './escape'
+// #endif
 import type { SeePopupProps, SeePopupEmits } from './type'
 
 defineOptions({ name: 'SeePopup' })
-
-// ==================== 全局滚动锁定（共享计数器） ====================
-
-let globalLockCount = 0
-let globalSavedScrollTop = 0
-
-const globalLockScroll = () => {
-  // 仅在存在 document 的环境（H5）锁定页面滚动；小程序/App 逻辑层无 document，安全跳过
-  if (typeof document === 'undefined') return
-  if (globalLockCount === 0) {
-    globalSavedScrollTop = document.documentElement.scrollTop || document.body.scrollTop
-    document.body.style.overflow = 'hidden'
-    document.body.style.position = 'fixed'
-    document.body.style.top = `-${globalSavedScrollTop}px`
-    document.body.style.width = '100%'
-  }
-  globalLockCount++
-}
-
-const globalUnlockScroll = () => {
-  if (typeof document === 'undefined') return
-  globalLockCount--
-  if (globalLockCount <= 0) {
-    globalLockCount = 0
-    document.body.style.overflow = ''
-    document.body.style.position = ''
-    document.body.style.top = ''
-    document.body.style.width = ''
-    document.documentElement.scrollTop = globalSavedScrollTop
-    document.body.scrollTop = globalSavedScrollTop
-  }
-}
 
 const props = withDefaults(defineProps<SeePopupProps>(), {
   show: false,
@@ -167,8 +108,8 @@ const emit = defineEmits<SeePopupEmits>()
 const visible = ref(false)
 /** 是否正在显示（用于动画 class） */
 const isShow = ref(false)
-/** 当前实例是否持有全局滚动锁（防止未打开实例卸载时错误解锁） */
-let isScrollLocked = false
+useLockScroll(computed(() => visible.value && props.isLockScroll))
+let closing = false
 /** 打开/关闭序列号，用于防止旧 timer/rAF 回调干扰新状态 */
 let transitionSequence = 0
 /** 组件是否已卸载 */
@@ -183,24 +124,20 @@ let rafId2: number | null = null
 
 let currentZIndex = props.zIndex
 
-const getNextZIndex = () => {
-  currentZIndex += 1
-  return currentZIndex
+// #ifdef H5
+const popupRoot = shallowRef<unknown>(null)
+const layer = {
+  get zIndex() {
+    return currentZIndex
+  },
+  get element() {
+    return resolveElement(popupRoot.value)
+  },
+  onEscape() {
+    if (!closing && props.isCloseOnPressBack) close()
+  }
 }
-
-// ==================== 滚动锁定 ====================
-
-const lockScroll = () => {
-  if (!props.isLockScroll || isScrollLocked) return
-  isScrollLocked = true
-  globalLockScroll()
-}
-
-const unlockScroll = () => {
-  if (!isScrollLocked) return
-  isScrollLocked = false
-  globalUnlockScroll()
-}
+// #endif
 
 // ==================== 计算属性 ====================
 
@@ -281,9 +218,12 @@ const open = () => {
   cleanupTimer()
   // 递增序列号使旧 open/close 回调失效
   const thisOpen = ++transitionSequence
-  currentZIndex = getNextZIndex()
+  currentZIndex++
+  closing = false
   visible.value = true
-  lockScroll()
+  // #ifdef H5
+  registerLayer(layer)
+  // #endif
   emit('onOpen')
   emit('update:show', true)
 
@@ -327,6 +267,8 @@ const open = () => {
 }
 
 const close = () => {
+  if (closing || isUnmounted || !visible.value) return
+  closing = true
   cleanupTimer()
   isShow.value = false
   emit('onClose')
@@ -339,7 +281,9 @@ const close = () => {
     animationTimer = null
     if (isUnmounted || transitionSequence !== thisClose) return
     visible.value = false
-    unlockScroll()
+    // #ifdef H5
+    unregisterLayer(layer)
+    // #endif
     emit('onClosed')
     emit('update:show', false)
   }, props.duration)
@@ -348,41 +292,26 @@ const close = () => {
 // ==================== 事件处理 ====================
 
 const handleOverlayClick = () => {
+  const sequence = transitionSequence
   emit('onClickOverlay')
-  if (props.isCloseOnClickOverlay) {
-    // 同步执行关闭，不使用 async
-    if (props.beforeClose) {
-      const result = props.beforeClose()
-      if (result instanceof Promise) {
-        result
-          .then((canClose) => {
-            if (!isUnmounted && canClose !== false) close()
-          })
-          .catch(() => {
-            // beforeClose 拒绝时保持弹层打开，避免未捕获 Promise 拒绝
-          })
-      } else if (result !== false) {
-        close()
-      }
-    } else {
-      close()
-    }
+  if (!props.isCloseOnClickOverlay || closing) return
+  const result = props.beforeClose?.()
+  if (result instanceof Promise) {
+    result
+      .then((canClose) => {
+        if (sequence === transitionSequence && canClose !== false) close()
+      })
+      .catch(() => {
+        // beforeClose 拒绝时保持弹层打开
+      })
+  } else if (result !== false && sequence === transitionSequence) {
+    close()
   }
 }
 
 const handleClose = () => {
   close()
 }
-
-// ==================== 返回键处理 ====================
-
-// #ifdef H5
-const handleKeydown = (e: KeyboardEvent) => {
-  if (e.key === 'Escape' && props.isCloseOnPressBack && visible.value) {
-    close()
-  }
-}
-// #endif
 
 // ==================== 生命周期 ====================
 
@@ -398,12 +327,6 @@ watch(
 )
 
 onMounted(() => {
-  // #ifdef H5
-  if (props.isCloseOnPressBack) {
-    document.addEventListener('keydown', handleKeydown)
-  }
-  // #endif
-
   // 初始状态为显示时
   if (props.show) {
     open()
@@ -414,10 +337,8 @@ onUnmounted(() => {
   isUnmounted = true
   transitionSequence++
   cleanupTimer()
-  unlockScroll()
-
   // #ifdef H5
-  document.removeEventListener('keydown', handleKeydown)
+  unregisterLayer(layer)
   // #endif
 })
 

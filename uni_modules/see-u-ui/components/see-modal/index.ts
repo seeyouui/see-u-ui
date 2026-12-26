@@ -18,20 +18,21 @@ function showModal(options: ModalOptions): Promise<ModalResult> {
     document.body.appendChild(container)
 
     const visible = ref(true)
-    // 用渲染函数包裹，使 show 响应式驱动：
-    // 关闭时 visible 置 false 会真正更新组件 show prop，从而播放关闭动画，动画结束后再卸载
+    // 按钮事件先于 update:show(false)，遮罩和 Escape 则直接触发关闭。
+    let settled = false
+    const settle = (confirm: boolean) => {
+      if (settled) return
+      settled = true
+      resolve({ confirm, cancel: !confirm })
+    }
+
     const app = createApp({
       render() {
         return h(SeeModal, {
           show: visible.value,
           'onUpdate:show': (val: boolean) => {
             visible.value = val
-            if (!val) {
-              setTimeout(() => {
-                app.unmount()
-                container.remove()
-              }, 300)
-            }
+            if (!val) settle(false)
           },
           title: options.title || '',
           content: options.content || '',
@@ -40,8 +41,13 @@ function showModal(options: ModalOptions): Promise<ModalResult> {
           isShowCancelBtn: options.isShowCancelBtn !== false,
           confirmType: options.confirmType || 'primary',
           beforeClose: options.beforeClose,
-          onConfirm: () => resolve({ confirm: true, cancel: false }),
-          onCancel: () => resolve({ confirm: false, cancel: true }),
+          onOnConfirm: () => settle(true),
+          onOnCancel: () => settle(false),
+          onOnClose: () => settle(false),
+          onOnClosed: () => {
+            app.unmount()
+            container.remove()
+          },
           isCloseOnClickOverlay: options.isCloseOnClickOverlay
         })
       }

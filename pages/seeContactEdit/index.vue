@@ -11,6 +11,7 @@
         <see-contact-edit v-model="withDelete" is-show-delete @on-save="onSave" @on-delete="onDelete" @on-validate-error="onError" />
       </view>
     </view>
+    <see-toast />
   </see-config>
 </template>
 

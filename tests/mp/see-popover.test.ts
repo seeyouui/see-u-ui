@@ -6,10 +6,46 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import SeePopover from '../../uni_modules/see-u-ui/components/see-popover/see-popover.vue'
+import SeeTooltip from '../../uni_modules/see-u-ui/components/see-tooltip/see-tooltip.vue'
 
 describe('SeePopover (MP-WEIXIN)', () => {
   afterEach(() => {
     vi.restoreAllMocks()
+  })
+
+  it.each([
+    [SeePopover, 'see-popover', '190px', '190px'],
+    [SeeTooltip, 'see-tooltip', '330px', '240px']
+  ] as const)('内容节点未返回尺寸时使用各自估值，并忽略卸载后才返回的查询 %#', async (component, name, top, left) => {
+    let respond!: (rects: unknown[]) => void
+    const query = {
+      in: vi.fn().mockReturnThis(),
+      select: vi.fn().mockReturnThis(),
+      boundingClientRect: vi.fn().mockReturnThis(),
+      exec(cb: typeof respond) {
+        respond = cb
+      }
+    }
+    const select = query as unknown as ReturnType<typeof uni.createSelectorQuery>
+    vi.mocked(uni.createSelectorQuery).mockReturnValueOnce(select).mockReturnValueOnce(select)
+    const info = vi
+      .mocked(uni.getSystemInfoSync)
+      .mockReturnValueOnce({ windowWidth: 750, windowHeight: 800 } as ReturnType<typeof uni.getSystemInfoSync>)
+    const wrapper = mount(component, { props: { trigger: 'manual', show: true, position: 'top', offset: 10 } })
+    await nextTick()
+    expect(query.in.mock.calls[0]?.[0] === wrapper.vm.$.proxy).toBe(true)
+    expect(query.select.mock.calls).toEqual([['.' + name], ['.' + name + '__content']])
+    const anchor = { top: 400, left: 300, width: 80, height: 40, right: 380, bottom: 440 }
+    respond([anchor, null])
+    await nextTick()
+    const content = wrapper.get('[aria-hidden]').element as HTMLElement
+    expect([content.style.top, content.style.left]).toEqual([top, left])
+    wrapper.vm.updatePosition()
+    await nextTick()
+    wrapper.unmount()
+    const reads = info.mock.calls.length
+    respond([anchor, { width: 100, height: 50 }])
+    expect(info).toHaveBeenCalledTimes(reads)
   })
 
   it('点击透明遮罩关闭气泡，不向根节点冒泡导致立即重开', async () => {
@@ -69,11 +105,11 @@ describe('SeePopover (MP-WEIXIN)', () => {
   })
 
   it('超宽内容边界钳制不产生负的 top/left 坐标', async () => {
-    vi.spyOn(uni, 'getSystemInfoSync').mockReturnValue({
+    vi.mocked(uni.getSystemInfoSync).mockReturnValueOnce({
       windowWidth: 320,
       windowHeight: 568
     } as any)
-    vi.spyOn(uni, 'createSelectorQuery').mockReturnValue({
+    vi.mocked(uni.createSelectorQuery).mockReturnValueOnce({
       in() {
         return this
       },

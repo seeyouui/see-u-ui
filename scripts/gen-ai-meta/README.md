@@ -36,8 +36,8 @@
 ## 维护约定
 
 - **新增组件**：写好 `type.ts`（导出 `SeeXxxProps` 接口）与 `.vue` 后，跑 `pnpm ai:drafts` 生成 `meta.ts` 草稿，再精修 description / examples，最后 `pnpm ai:gen`。
-- **meta.ts 只写抽不出来的信息**：分组、一句话描述、典型示例。props/emits/slots 由生成器自动从代码抽取，不要手写。
-- **一致性校验**：`report.json` 会列出 `missingMeta`（缺元数据）、`metaError`（语法错误）、`noProps`（未解析到属性）。`noProps` 里的 `see-config`（配置提供者）、`see-icon`（占位）为合理无属性组件。
+- **meta.ts 只写抽不出来的信息**：分组、一句话描述、典型示例。props/emits/slots 由生成器自动从代码抽取。事件支持内联函数重载和 `defineEmits<Events>()` 引用的具名元组。
+- **一致性校验**：`report.json` 会列出 `missingMeta`（缺元数据）、`metaError`（语法错误）、`noProps`（未解析到属性）。其中 `see-config` 是无属性的配置提供者。运行 `pnpm exec vitest run tests/scripts/event-metadata.test.mjs` 可对照 Vue 编译结果逐一核对顶层属性、必填标志和事件名。
 - 联合字面量类型（如 `type ButtonSize = 'default' | ...`）会自动内联到 registry，AI 可直接看到合法取值。
 
 ## 环境变量 / 路径解析
@@ -51,5 +51,5 @@
 
 ## 技术说明
 
-- 生成器用 Node 原生解析（`--experimental-strip-types` 直接 import `meta.ts`），零重型依赖。
+- Node 直接导入 `meta.ts`，属性与事件声明由项目已有的 TypeScript 编译器解析。多行联合类型和嵌套对象会保留在所属属性内。默认值优先取 JSDoc 的 `@default`，缺失时读取 `withDefaults` 中的静态字面量，不执行组件代码或动态默认值工厂。
 - `parse.mjs` 支持三种 props 写法：内联 `defineProps<{...}>`、引用本地/vue 内接口 `defineProps<SeeXxxProps>`、以及跟随 `import type` 到父组件 type.ts（子组件如 dropdown-item）。

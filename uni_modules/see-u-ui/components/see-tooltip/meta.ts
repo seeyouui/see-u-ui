@@ -16,7 +16,11 @@ const meta: ComponentMeta = {
       code: '<see-tooltip content="这是一段提示文字" position="top">\n  <see-button title="长按触发" />\n</see-tooltip>'
     },
     {
-      title: '悬停 + 浅色效果',
+      title: '点击显示，再次点击关闭',
+      code: '<see-tooltip content="显示最近 30 天的数据" trigger="click" position="bottom-left">\n  <text>统计范围</text>\n</see-tooltip>'
+    },
+    {
+      title: 'H5 悬停 + 浅色效果',
       code: '<see-tooltip content="帮助说明" trigger="hover" effect="light" position="right">\n  <text>?</text>\n</see-tooltip>'
     }
   ]

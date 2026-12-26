@@ -99,7 +99,7 @@
 import { computed } from 'vue'
 import { useI18n } from '../../locale'
 import type { SeeModalProps, SeeModalEmits } from './type'
-import { SeePopup } from '../see-popup'
+import SeePopup from '../see-popup/see-popup.vue'
 
 defineOptions({ name: 'SeeModal' })
 

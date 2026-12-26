@@ -1,4 +1,5 @@
 import { ref } from 'vue'
+import { writeClipboard } from '../../shared/clipboard'
 import { t } from '../../../locale'
 
 export interface UseCopyOptions {
@@ -25,63 +26,6 @@ export function useCopy(options: UseCopyOptions = {}) {
   const lastResult = ref<boolean | null>(null)
 
   /**
-   * H5 环境复制
-   * @description 优先使用 Clipboard API，回退到 execCommand
-   */
-  const copyH5 = async (text: string): Promise<boolean> => {
-    let result = false
-    // #ifdef H5
-    try {
-      // 优先使用 Clipboard API（需要 HTTPS 或 localhost）
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text)
-        result = true
-      }
-    } catch {
-      // Clipboard API 失败，回退到 execCommand
-    }
-
-    if (!result) {
-      // execCommand 回退方案
-      try {
-        const textarea = document.createElement('textarea')
-        textarea.value = text
-        textarea.style.position = 'fixed'
-        textarea.style.left = '-9999px'
-        textarea.style.top = '-9999px'
-        textarea.style.opacity = '0'
-        document.body.appendChild(textarea)
-        textarea.select()
-        result = document.execCommand('copy')
-        document.body.removeChild(textarea)
-      } catch {
-        result = false
-      }
-    }
-    // #endif
-
-    return result
-  }
-
-  /**
-   * 小程序/App 环境复制
-   */
-  const copyUni = async (text: string): Promise<boolean> => {
-    let result = false
-    // #ifndef H5
-    result = await new Promise((resolve) => {
-      uni.setClipboardData({
-        data: text,
-        success: () => resolve(true),
-        fail: () => resolve(false)
-      })
-    })
-    // #endif
-
-    return result
-  }
-
-  /**
    * 复制文本到剪贴板
    * @param text 要复制的文本
    * @returns 是否复制成功
@@ -93,16 +37,7 @@ export function useCopy(options: UseCopyOptions = {}) {
     isCopying.value = true
 
     try {
-      let success = false
-
-      // #ifdef H5
-      success = await copyH5(text)
-      // #endif
-
-      // #ifndef H5
-      success = await copyUni(text)
-      // #endif
-
+      const success = await writeClipboard(text)
       lastResult.value = success
 
       // 显示成功提示

@@ -55,45 +55,36 @@ function genLlmsFull() {
   L.push('')
   L.push('基于 uni-app + Vue3 + TypeScript 的跨端组件库。以下为全部 ' + reg.total + ' 个组件的属性、事件、插槽与示例。')
   L.push('')
+  L.push(
+    '组件名链接到文档，代码块是用法示例。属性名带 `?` 表示可选，`=` 后为默认值。事件按 emit 名和参数列出，模板使用 kebab-case，例如 `onChange` 绑定为 `@on-change`。'
+  )
+  L.push('')
+  const signature = (value, description) => {
+    const fence = value.includes('`') ? '``' : '`'
+    return '- ' + fence + value + fence + (description ? ' ' + description : '')
+  }
   for (const cat of cats) {
     L.push('## ' + cat)
     L.push('')
     for (const c of byCat[cat]) {
-      L.push('### ' + (c.titleEn || c.name) + (c.title ? ' ' + c.title : '') + ' `<' + c.tag + '>`')
+      const label = (c.titleEn || c.name) + (c.title ? ' ' + c.title : '')
+      const title = c.docUrl ? '[' + label + '](' + SITE + c.docUrl + ')' : label
+      L.push('### ' + title + ' `<' + c.tag + '>`')
       L.push('')
       if (c.description) L.push(c.description)
-      if (c.docUrl) L.push('文档: ' + SITE + c.docUrl)
       L.push('')
       if (c.props.length) {
         L.push('**Props**')
-        L.push('')
-        L.push('| 属性 | 类型 | 必填 | 默认值 | 说明 |')
-        L.push('| --- | --- | --- | --- | --- |')
         for (const p of c.props) {
-          const def = p.default != null ? String(p.default).replace(/\|/g, '\\|') : '-'
-          L.push(
-            '| ' +
-              p.name +
-              ' | `' +
-              p.type.replace(/\|/g, '\\|') +
-              '` | ' +
-              (p.required ? '是' : '否') +
-              ' | ' +
-              def +
-              ' | ' +
-              (p.description || '') +
-              ' |'
-          )
+          const def = p.default == null ? '' : ' = ' + p.default
+          L.push(signature(p.name + (p.required ? '' : '?') + ': ' + p.type + def, p.description))
         }
         L.push('')
       }
       if (c.emits.length) {
         L.push('**Events**')
-        L.push('')
-        L.push('| 事件 | 参数 | 说明 |')
-        L.push('| --- | --- | --- |')
         for (const e of c.emits) {
-          L.push('| ' + e.name + ' | `' + (e.payload || '-').replace(/\|/g, '\\|') + '` | ' + (e.description || '') + ' |')
+          L.push(signature(e.name + '(' + (e.payload || '') + ')', e.description))
         }
         L.push('')
       }
@@ -102,8 +93,6 @@ function genLlmsFull() {
         L.push('')
       }
       if (c.examples.length) {
-        L.push('**示例**')
-        L.push('')
         for (const ex of c.examples) {
           L.push(ex.code.trimStart().startsWith('{') ? '```json' : '```html')
           L.push(ex.code)
@@ -144,7 +133,7 @@ function genAgents() {
   L.push('import { SeeButton, SeeInput } from "see-u-ui"')
   L.push('```')
   L.push('')
-  L.push('> uni_modules 用户：组件已自动全局注册，模板直接用 `<see-xxx>` 即可，无需手动 import。')
+  L.push('> uni_modules 用户配置 easycom 后可在模板中直接使用 `<see-xxx>`，编译器会按需导入组件。')
   L.push('')
   L.push('## 组件清单（' + reg.total + ' 个）')
   L.push('')

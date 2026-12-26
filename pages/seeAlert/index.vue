@@ -62,6 +62,7 @@
         @on-action="onAction"
       />
     </view>
+    <see-toast />
   </see-config>
 </template>
 

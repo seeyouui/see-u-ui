@@ -39,7 +39,9 @@
         :title="t('modal.demo.title')"
         :content="t('modal.demo.asyncContent')"
         :is-confirm-loading="isLoading"
-        @on-confirm="handleAsyncConfirm"
+        :before-close="beforeAsyncClose"
+        @on-confirm="toast.success(t('modal.demo.completed'))"
+        @on-close="cancelAsync"
       />
     </view>
 
@@ -58,11 +60,12 @@
     <view class="demo-content">
       <see-button :title="t('modal.demo.confirmBtn')" type="primary" is-ripple @click="showConfirm" />
     </view>
+    <see-toast />
   </see-config>
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
+import { onBeforeUnmount, ref } from 'vue'
 import { modal, toast, useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
 
 const { t } = useI18n()
@@ -83,18 +86,29 @@ const onCancel = () => {
   toast.info(t('modal.demo.cancelled'))
 }
 
-const handleAsyncConfirm = () => {
+let cancelPending: (() => void) | undefined
+const cancelAsync = () => cancelPending?.()
+onBeforeUnmount(cancelAsync)
+
+const beforeAsyncClose = (action: 'confirm' | 'cancel') => {
+  if (action === 'cancel') return true
+  if (isLoading.value) return false
   isLoading.value = true
-  setTimeout(() => {
-    isLoading.value = false
-    show4.value = false
-    toast.success(t('modal.demo.completed'))
-  }, 2000)
+  return new Promise<boolean>((resolve) => {
+    const finish = (confirmed: boolean) => {
+      clearTimeout(timer)
+      cancelPending = undefined
+      isLoading.value = false
+      resolve(confirmed)
+    }
+    const timer = setTimeout(() => finish(true), 2000)
+    cancelPending = () => finish(false)
+  })
 }
 
 const showConfirm = async () => {
   const result = await modal.confirm(t('modal.demo.confirmAction'))
-  if (result) {
+  if (result.confirm) {
     toast.success(t('modal.demo.confirmedText'))
   } else {
     toast.info(t('modal.demo.cancelledText'))

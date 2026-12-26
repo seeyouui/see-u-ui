@@ -12,6 +12,10 @@ const meta: ComponentMeta = {
     {
       title: '基本使用',
       code: '<see-sku v-model:show="show" :goods="goods" :sku-tree="skuTree" :sku-list="skuList" @on-buy="onBuy" />'
+    },
+    {
+      title: '限购并同步数量',
+      code: '<see-sku v-model:show="show" v-model:num="quantity" :goods="goods" :sku-tree="skuTree" :sku-list="skuList" :quota="3" />'
     }
   ]
 }

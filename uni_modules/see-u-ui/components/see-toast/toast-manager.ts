@@ -1,4 +1,4 @@
-import { ref, type Ref } from 'vue'
+import { ref, shallowRef, type Ref } from 'vue'
 import type { ToastOptions, ToastType, ToastPosition } from './type'
 import { t } from '../../locale'
 
@@ -25,12 +25,10 @@ class ToastManager {
   /** 当前激活实例 id（仅该实例响应命令式调用，避免多实例重复弹出） */
   readonly activeId: Ref<number> = ref(0)
 
-  /** 关闭回调 */
-  private onCloseCallback: (() => void) | null = null
+  /** 连续调用时 show 可能一直为 true，每次显示都发布一个独立快照。 */
+  readonly currentOptions = shallowRef<ToastOptions | null>(null)
   /** 自动关闭定时器 */
   private timer: ReturnType<typeof setTimeout> | null = null
-  /** 当前选项（用于队列管理） */
-  private currentOptions: ToastOptions | null = null
   /** 已挂载实例 id 栈（后进先出，最新挂载的为激活实例） */
   private instanceStack: number[] = []
   /** 实例 id 自增计数 */
@@ -39,7 +37,9 @@ class ToastManager {
   /**
    * 注册组件实例，返回唯一 id，并将其设为激活实例
    */
-  register(): number {
+  register(previous = this.currentOptions.value): number {
+    // 清除宿主创建前的旧提示，保留兄弟组件在本轮 mounted 发出的新提示。
+    if (this.currentOptions.value === previous) this.destroy()
     const id = ++this.idSeed
     this.instanceStack.push(id)
     this.activeId.value = id
@@ -52,9 +52,10 @@ class ToastManager {
    */
   unregister(id: number) {
     const idx = this.instanceStack.lastIndexOf(id)
-    if (idx !== -1) {
-      this.instanceStack.splice(idx, 1)
-    }
+    if (idx === -1) return
+    this.instanceStack.splice(idx, 1)
+    if (this.activeId.value !== id) return
+    this.destroy()
     this.activeId.value = this.instanceStack[this.instanceStack.length - 1] ?? 0
   }
 
@@ -83,8 +84,7 @@ class ToastManager {
     this.duration.value = options.duration ?? 2000
     this.position.value = options.position || 'center'
     this.isOverlay.value = options.isOverlay ?? false
-    this.onCloseCallback = options.onClose || null
-    this.currentOptions = options
+    this.currentOptions.value = { ...options }
 
     // 显示
     this.show.value = true
@@ -101,10 +101,9 @@ class ToastManager {
    * 隐藏 Toast
    */
   hide() {
-    this.clearTimer()
-    this.show.value = false
-    this.onCloseCallback?.()
-    this.currentOptions = null
+    const onClose = this.currentOptions.value?.onClose
+    this.destroy()
+    onClose?.()
   }
 
   /**
@@ -166,8 +165,7 @@ class ToastManager {
   destroy() {
     this.clearTimer()
     this.show.value = false
-    this.currentOptions = null
-    this.onCloseCallback = null
+    this.currentOptions.value = null
   }
 }
 

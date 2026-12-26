@@ -27,7 +27,7 @@ export interface SeeCardProps {
   radius?: string
   /**
    * 卡片外边距
-   * @default '30rpx'
+   * @default '0'
    */
   margin?: string
   /**

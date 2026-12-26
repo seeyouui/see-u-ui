@@ -40,6 +40,7 @@
       @on-buy="onBuy"
       @on-overlimit="onOverlimit"
     />
+    <see-toast />
   </see-config>
 </template>
 
