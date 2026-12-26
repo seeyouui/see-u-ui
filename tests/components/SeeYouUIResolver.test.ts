@@ -20,7 +20,8 @@ describe('SeeYouUIResolver / tree-shake DX helpers', () => {
     })
   })
 
-  it('resolves nested subcomponents', () => {
+  it('resolves path exceptions and nested subcomponents', () => {
+    expect(resolveSeeYouUIComponent('SeeBackTop')?.from).toBe('see-u-ui/src/components/see-backtop/see-backtop.vue')
     expect(resolveSeeYouUIComponent('SeeLayoutItem')?.from).toBe('see-u-ui/src/components/see-layout/see-layout-item.vue')
     expect(resolveSeeYouUIComponent('SeeGoodsActionButton')?.from).toBe('see-u-ui/src/components/see-goods-action/see-goods-action-button.vue')
   })
@@ -37,6 +38,10 @@ describe('SeeYouUIResolver / tree-shake DX helpers', () => {
   it('returns unplugin-compatible resolver shape', () => {
     const resolver = SeeYouUIResolver()
     expect(resolver.type).toBe('component')
-    expect(resolver.resolve('SeeSpace')?.from).toContain('see-space/see-space.vue')
+    expect(resolver.resolve('SeeSpace')).toEqual({ from: 'see-u-ui/src/components/see-space/see-space.vue' })
+    expect(resolver.resolve('Button')).toBeUndefined()
+    expect(SeeYouUIResolver({ uniModules: true }).resolve('SeeLayoutItem')).toEqual({
+      from: '@/uni_modules/see-u-ui/components/see-layout/see-layout-item.vue'
+    })
   })
 })

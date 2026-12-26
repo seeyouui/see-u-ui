@@ -1,8 +1,8 @@
 import type { ComponentMeta } from '../../utils/shared/ai-meta-types'
 
-/** SeeBacktop AI 元数据 */
+/** SeeBackTop AI 元数据 */
 const meta: ComponentMeta = {
-  name: 'SeeBacktop',
+  name: 'SeeBackTop',
   tag: 'see-backtop',
   title: '返回顶部',
   titleEn: 'BackTop',

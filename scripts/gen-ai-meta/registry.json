@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-26T12:45:04.235Z",
+  "generatedAt": "2026-12-26T13:14:00.865Z",
   "total": 213,
   "withMeta": 213,
   "components": [
@@ -2258,7 +2258,7 @@
       "related": []
     },
     {
-      "name": "SeeBacktop",
+      "name": "SeeBackTop",
       "tag": "see-backtop",
       "title": "返回顶部",
       "titleEn": "BackTop",
