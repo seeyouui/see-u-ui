@@ -29,6 +29,10 @@ const meta: ComponentMeta = {
         '  <see-goods-action-button text="立即购买" @on-click="onBuy" />',
         '</see-goods-action>'
       ].join('\n')
+    },
+    {
+      title: 'uni_modules 子组件的 easycom 配置，放在通用规则之前',
+      code: '{\n  "^see-goods-action-icon$": "@/uni_modules/see-u-ui/components/see-goods-action/see-goods-action-icon.vue",\n  "^see-goods-action-button$": "@/uni_modules/see-u-ui/components/see-goods-action/see-goods-action-button.vue"\n}'
     }
   ]
 }

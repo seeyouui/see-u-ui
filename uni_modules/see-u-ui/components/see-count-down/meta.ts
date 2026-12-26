@@ -17,6 +17,10 @@ const meta: ComponentMeta = {
     {
       title: '自定义格式与天数',
       code: '<see-count-down :time="90061000" :showDays="true" format="DD 天 HH:mm:ss" @on-change="onChange" />'
+    },
+    {
+      title: '通过作用域插槽读取剩余毫秒数和格式化文本',
+      code: '<see-count-down :time="60000">\n  <template #default="{ total, formatted }">\n    <text>{{ total > 0 ? formatted : \'已结束\' }}</text>\n  </template>\n</see-count-down>'
     }
   ]
 }

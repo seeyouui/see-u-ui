@@ -108,7 +108,7 @@ export function useCountUp(config: CountUpConfig = {}) {
 
       if (count >= steps) {
         current = end
-        clearInterval(countUpTimer.value)
+        clearInterval(countUpTimer.value ?? undefined)
       }
 
       currentValue.value = current

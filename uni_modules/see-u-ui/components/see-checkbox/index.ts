@@ -3,4 +3,5 @@ import SeeCheckboxGroup from '../see-checkbox-group/see-checkbox-group.vue'
 
 export { SeeCheckbox, SeeCheckboxGroup }
 
-export default { SeeCheckbox, SeeCheckboxGroup }
+const components: { SeeCheckbox: typeof SeeCheckbox; SeeCheckboxGroup: typeof SeeCheckboxGroup } = { SeeCheckbox, SeeCheckboxGroup }
+export default components

@@ -512,6 +512,9 @@
 <see-text :text="1299.99" mode="price" :isCountUp="true"></see-text>
 <see-text text="13800138000" mode="phone" type="primary"></see-text>
 ```
+```html
+<see-text :text="1234.567" mode="price" />
+```
 
 ### TextEllipsis 文本省略 `<see-text-ellipsis>`
 
@@ -668,6 +671,9 @@
 ```
 ```html
 <see-auto-complete v-model="keyword" :fetch-suggestions="fetchRemote" :debounce="200" />
+```
+```html
+<see-auto-complete v-model="keyword" :options="options" :max-suggestions="10" />
 ```
 
 ### Calendar 日历 `<see-calendar>`
@@ -2841,6 +2847,13 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 ```html
 <see-count-down :time="90061000" :showDays="true" format="DD 天 HH:mm:ss" @on-change="onChange" />
 ```
+```html
+<see-count-down :time="60000">
+  <template #default="{ total, formatted }">
+    <text>{{ total > 0 ? formatted : '已结束' }}</text>
+  </template>
+</see-count-down>
+```
 
 ### CountTo 数字滚动 `<see-count-to>`
 
@@ -3264,6 +3277,9 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
   @on-sort-change="onSortChange"
   @on-row-click="onRowClick"
 />
+```
+```html
+<see-table :columns="columns" :data="rows" row-key="id" selectable virtual :height="400" :row-height="40" @on-selection-change="onSelectionChange" />
 ```
 
 ### Timeline 时间轴 `<see-timeline>`
@@ -4369,6 +4385,9 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
 ```html
 <template>
   <see-dropdown>
+    <template #menu>
+      <see-dropdown-item name="sort" title="排序" />
+    </template>
     <template #panels>
       <see-dropdown-panel name="sort">
         <view>排序面板内容</view>
@@ -5015,6 +5034,9 @@ toast.show({ message: '自定义提示', type: 'info', position: 'top' })
     @on-check-change="onCheckChange"
   />
 </template>
+```
+```html
+<see-tree :data="data" key-field="id" label-field="label" is-filterable is-virtual :virtual-height="400" :node-height="40" />
 ```
 
 ### TreeSelect 分类选择 `<see-tree-select>`
@@ -6169,6 +6191,12 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
   <see-goods-action-icon icon="⭐" text="收藏" is-dot @on-click="onFav" />
   <see-goods-action-button text="立即购买" @on-click="onBuy" />
 </see-goods-action>
+```
+```json
+{
+  "^see-goods-action-icon$": "@/uni_modules/see-u-ui/components/see-goods-action/see-goods-action-icon.vue",
+  "^see-goods-action-button$": "@/uni_modules/see-u-ui/components/see-goods-action/see-goods-action-button.vue"
+}
 ```
 
 ### GroupBuy 拼团 `<see-group-buy>`

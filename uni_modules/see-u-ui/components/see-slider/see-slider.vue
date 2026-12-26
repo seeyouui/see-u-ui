@@ -371,7 +371,8 @@ function getTrackRect(): Promise<TrackRect> {
     const query = createScopedSelectorQuery(instance)
     query
       .select('.see-slider__track')
-      .boundingClientRect((rect: { left?: number; top?: number; width?: number; height?: number } | null) => {
+      .boundingClientRect((result) => {
+        const rect = Array.isArray(result) ? result[0] : result
         if (rect) {
           resolve({
             left: rect.left || 0,

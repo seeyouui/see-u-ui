@@ -45,7 +45,19 @@ const allScss = walk(LIB, (p) => p.endsWith('.scss'))
 const utils = walk(path.join(LIB, 'utils'), (p) => /\.(ts|js|vue|scss)$/.test(p))
 const locale = walk(path.join(LIB, 'locale'), (p) => /\.(ts|js)$/.test(p))
 
-const heavy = ['see-table','see-virtual-list','see-waterfall','see-index-list','see-picker','see-cascader','see-calendar','see-list','see-form','see-select','see-datetime-picker']
+const heavy = [
+  'see-table',
+  'see-virtual-list',
+  'see-waterfall',
+  'see-index-list',
+  'see-picker',
+  'see-cascader',
+  'see-calendar',
+  'see-list',
+  'see-form',
+  'see-select',
+  'see-datetime-picker'
+]
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -57,6 +69,7 @@ const report = {
     locale: bytesOf(locale),
     indexTs: bytesOf([path.join(LIB, 'index.ts')]),
     installTs: bytesOf([path.join(LIB, 'install.ts')]),
+    publicEntry: bytesOf(['index.ts', 'install.ts', 'component-exports.ts'].map((name) => path.join(LIB, name)).filter((p) => fs.existsSync(p))),
     webTypes: bytesOf([path.join(LIB, 'web-types.json')].filter((p) => fs.existsSync(p)))
   },
   heavyComponents: {}
@@ -77,17 +90,24 @@ report.summary = {
   note: 'Proxy sizes from source (not webpack/vite output). On-demand ≈ one heavy component dir; full ≈ all SFCs.'
 }
 
-const outDir = path.join(ROOT, 'scripts/perf')
+const outDir = process.env.SEE_PERF_OUT || path.join(ROOT, 'scripts/perf')
 fs.mkdirSync(outDir, { recursive: true })
 const outFile = path.join(outDir, 'size-baseline.json')
 fs.writeFileSync(outFile, JSON.stringify(report, null, 2) + String.fromCharCode(10))
 
 console.log('=== SeeYouUI size baseline ===')
-console.log('all .vue :', fmt(report.library.componentsVue.raw), 'raw /', fmt(report.library.componentsVue.gzip), 'gzip', '(' + report.library.componentsVue.files + ' files)')
+console.log(
+  'all .vue :',
+  fmt(report.library.componentsVue.raw),
+  'raw /',
+  fmt(report.library.componentsVue.gzip),
+  'gzip',
+  '(' + report.library.componentsVue.files + ' files)'
+)
 console.log('all .scss:', fmt(report.library.scss.raw), 'raw /', fmt(report.library.scss.gzip), 'gzip')
 console.log('utils    :', fmt(report.library.utils.raw), 'raw /', fmt(report.library.utils.gzip), 'gzip')
 console.log('locale   :', fmt(report.library.locale.raw), 'raw /', fmt(report.library.locale.gzip), 'gzip')
-console.log('install.ts:', fmt(report.library.installTs.raw))
+console.log('public entry (index, install, component exports):', fmt(report.library.publicEntry.raw))
 console.log('--- heavy component dirs ---')
 for (const [k, v] of Object.entries(report.heavyComponents)) {
   console.log(k.padEnd(22), fmt(v.raw).padStart(10), 'raw /', fmt(v.gzip).padStart(10), 'gzip')

@@ -27,6 +27,65 @@ const simpleColumns = [
 ]
 
 describe('SeeTable regressions', () => {
+  it('only emits loaded rows from a partially populated virtual table', async () => {
+    const data = new Array<TestRow>(1000)
+    data[10] = simpleData[0]
+    data[900] = simpleData[1]
+    const wrapper = mount(SeeTable, { props: { data, columns: simpleColumns, height: 200, selectable: true } })
+    const header = wrapper.get('.see-table__header .see-table__checkbox')
+    await header.trigger('tap')
+    expect(wrapper.emitted('onSelectionChange')![0]).toEqual([[10, 900], simpleData.slice(0, 2)])
+    await header.trigger('tap')
+    expect(wrapper.emitted('onSelectionChange')![1]).toEqual([[], []])
+    wrapper.unmount()
+  })
+
+  it('selects all virtual rows without re-reading keys outside the viewport on every toggle', async () => {
+    const data = Array.from({ length: 250 }, (_, id) => ({ id, name: `Row ${id}`, age: id }))
+    let tailReads = 0
+    const rowKey = (row: TestRow) => {
+      if (row.id === 249) tailReads++
+      return row.id
+    }
+    const wrapper = mount(SeeTable, {
+      props: { data, columns: simpleColumns, rowKey, height: 200, selectable: true, defaultSelectedKeys: ['other', 3] }
+    })
+    const header = wrapper.get('.see-table__header .see-table__checkbox')
+    expect(header.classes()).toContain('see-table__checkbox--indeterminate')
+    await header.trigger('tap')
+    const [keys, rows] = wrapper.emitted<[Array<string | number>, TestRow[]]>('onSelectionChange')![0]
+    expect(keys).toEqual(['other', 3, ...data.map((item) => item.id).filter((id) => id !== 3)])
+    expect(rows).toEqual(data)
+    expect(rows).not.toBe(wrapper.props('data'))
+    expect(header.classes()).toContain('see-table__checkbox--checked')
+    await header.trigger('tap')
+    expect(wrapper.emitted('onSelectionChange')![1]).toEqual([['other'], []])
+    expect(tailReads).toBe(1)
+    wrapper.unmount()
+  })
+
+  it('retains controlled off-page keys and emits only current-page rows in display order', async () => {
+    const wrapper = mount(SeeTable, {
+      props: {
+        data: simpleData,
+        columns: simpleColumns,
+        rowKey: 'id',
+        selectable: true,
+        selectedKeys: [3, 2],
+        pagination: { current: 1, pageSize: 2 }
+      }
+    })
+    const header = wrapper.get('.see-table__header .see-table__checkbox')
+    await header.trigger('tap')
+    expect(wrapper.emitted('onSelectionChange')![0]).toEqual([[3, 2, 1], simpleData.slice(0, 2)])
+    expect(header.classes()).toContain('see-table__checkbox--indeterminate')
+    await wrapper.setProps({ selectedKeys: [3, 2, 1] })
+    await header.trigger('tap')
+    expect(wrapper.emitted('onSelectionChange')![1]).toEqual([[3], []])
+    expect(header.classes()).toContain('see-table__checkbox--checked')
+    wrapper.unmount()
+  })
+
   // Issue 2: global sortable=true should work
   it('global sortable=true makes all data columns sortable', () => {
     const onSortChange = vi.fn()

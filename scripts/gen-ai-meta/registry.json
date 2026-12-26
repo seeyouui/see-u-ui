@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-25T16:19:24.069Z",
+  "generatedAt": "2026-12-26T10:52:04.422Z",
   "total": 213,
   "withMeta": 213,
   "components": [
@@ -1664,6 +1664,10 @@
         {
           "title": "异步防抖联想",
           "code": "<see-auto-complete v-model=\"keyword\" :fetch-suggestions=\"fetchRemote\" :debounce=\"200\" />"
+        },
+        {
+          "title": "大列表按原顺序显示前 10 个匹配项",
+          "code": "<see-auto-complete v-model=\"keyword\" :options=\"options\" :max-suggestions=\"10\" />"
         }
       ],
       "related": ["SeeInput", "SeeSearch", "SeeSelect", "SeeInputTag"]
@@ -5532,6 +5536,10 @@
         {
           "title": "自定义格式与天数",
           "code": "<see-count-down :time=\"90061000\" :showDays=\"true\" format=\"DD 天 HH:mm:ss\" @on-change=\"onChange\" />"
+        },
+        {
+          "title": "通过作用域插槽读取剩余毫秒数和格式化文本",
+          "code": "<see-count-down :time=\"60000\">\n  <template #default=\"{ total, formatted }\">\n    <text>{{ total > 0 ? formatted : '已结束' }}</text>\n  </template>\n</see-count-down>"
         }
       ],
       "related": []
@@ -7204,7 +7212,7 @@
       "examples": [
         {
           "title": "基本使用",
-          "code": "<template>\n  <see-dropdown>\n    <template #panels>\n      <see-dropdown-panel name=\"sort\">\n        <view>排序面板内容</view>\n      </see-dropdown-panel>\n    </template>\n  </see-dropdown>\n</template>"
+          "code": "<template>\n  <see-dropdown>\n    <template #menu>\n      <see-dropdown-item name=\"sort\" title=\"排序\" />\n    </template>\n    <template #panels>\n      <see-dropdown-panel name=\"sort\">\n        <view>排序面板内容</view>\n      </see-dropdown-panel>\n    </template>\n  </see-dropdown>\n</template>"
         }
       ],
       "related": []
@@ -8932,6 +8940,10 @@
         {
           "title": "图标红点",
           "code": "<see-goods-action>\n  <see-goods-action-icon icon=\"⭐\" text=\"收藏\" is-dot @on-click=\"onFav\" />\n  <see-goods-action-button text=\"立即购买\" @on-click=\"onBuy\" />\n</see-goods-action>"
+        },
+        {
+          "title": "uni_modules 子组件的 easycom 配置，放在通用规则之前",
+          "code": "{\n  \"^see-goods-action-icon$\": \"@/uni_modules/see-u-ui/components/see-goods-action/see-goods-action-icon.vue\",\n  \"^see-goods-action-button$\": \"@/uni_modules/see-u-ui/components/see-goods-action/see-goods-action-button.vue\"\n}"
         }
       ],
       "related": []
@@ -18524,7 +18536,7 @@
       "slots": ["default"],
       "examples": [
         {
-          "title": "基本使用",
+          "title": "组件与 useSkeletonGlobal 从同一份组件库引入，确保共享显隐状态",
           "code": "<template>\n  <see-skeleton-global />\n  <view class=\"content\">页面内容</view>\n</template>\n\n<script setup>\nimport { useSkeletonGlobal } from '@/uni_modules/see-u-ui'\nconst { show, hide } = useSkeletonGlobal()\nshow()\n// 数据加载完成后调用 hide()\n</script>"
         },
         {
@@ -20369,6 +20381,10 @@
         {
           "title": "可选择与排序",
           "code": "<see-table\n  :columns=\"columns\"\n  :data=\"data\"\n  rowKey=\"id\"\n  :selectable=\"true\"\n  :sortable=\"true\"\n  @on-selection-change=\"onSelectionChange\"\n  @on-sort-change=\"onSortChange\"\n  @on-row-click=\"onRowClick\"\n/>"
+        },
+        {
+          "title": "虚拟滚动与全选。使用稳定且唯一的行键，事件返回跨页选中键和当前页选中行",
+          "code": "<see-table :columns=\"columns\" :data=\"rows\" row-key=\"id\" selectable virtual :height=\"400\" :row-height=\"40\" @on-selection-change=\"onSelectionChange\" />"
         }
       ],
       "related": []
@@ -20844,6 +20860,10 @@
         {
           "title": "金额与数字滚动",
           "code": "<see-text :text=\"1299.99\" mode=\"price\" :isCountUp=\"true\"></see-text>\n<see-text text=\"13800138000\" mode=\"phone\" type=\"primary\"></see-text>"
+        },
+        {
+          "title": "列表金额按两位小数截断并分组，显示 1,234.56",
+          "code": "<see-text :text=\"1234.567\" mode=\"price\" />"
         }
       ],
       "related": []
@@ -22129,6 +22149,10 @@
         {
           "title": "可勾选级联",
           "code": "<template>\n  <see-tree\n    v-model=\"checkedKeys\"\n    :data=\"data\"\n    :is-checkable=\"true\"\n    select-mode=\"check-cascade\"\n    :is-filterable=\"true\"\n    @on-check-change=\"onCheckChange\"\n  />\n</template>"
+        },
+        {
+          "title": "大树搜索。匹配已加载节点并显示祖先路径，虚拟滚动只渲染可视区域",
+          "code": "<see-tree :data=\"data\" key-field=\"id\" label-field=\"label\" is-filterable is-virtual :virtual-height=\"400\" :node-height=\"40\" />"
         }
       ],
       "related": []

@@ -12,7 +12,7 @@ const meta: ComponentMeta = {
   examples: [
     {
       title: '基本使用',
-      code: '<template>\n  <see-dropdown>\n    <template #panels>\n      <see-dropdown-panel name="sort">\n        <view>排序面板内容</view>\n      </see-dropdown-panel>\n    </template>\n  </see-dropdown>\n</template>'
+      code: '<template>\n  <see-dropdown>\n    <template #menu>\n      <see-dropdown-item name="sort" title="排序" />\n    </template>\n    <template #panels>\n      <see-dropdown-panel name="sort">\n        <view>排序面板内容</view>\n      </see-dropdown-panel>\n    </template>\n  </see-dropdown>\n</template>'
     }
   ]
 }

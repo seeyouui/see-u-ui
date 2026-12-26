@@ -10,7 +10,7 @@ import SeeSlider from '../../uni_modules/see-u-ui/components/see-slider/see-slid
 const wait = (ms = 40) => new Promise((r) => setTimeout(r, ms))
 const last = (w: ReturnType<typeof mount>) => w.emitted('update:modelValue')?.at(-1)?.[0]
 
-function stubUni(rect: Record<string, number> | null, calls?: string[]) {
+function stubUni(rect: Record<string, number> | Record<string, number>[] | null, calls?: string[]) {
   const q: any = {
     in: (scope: unknown) => {
       calls?.push(scope ? 'in' : 'in-empty')
@@ -50,6 +50,18 @@ describe('SeeSlider (MP-WEIXIN)', () => {
     expect(last(w)).toBe(25)
     await t.trigger('touchend')
     expect(w.emitted('onDragEnd')).toHaveLength(1)
+    w.unmount()
+  })
+
+  it('测量返回数组时按第一个轨道的位置和宽度更新', async () => {
+    stubUni([{ left: 20, top: 0, width: 200, height: 40 }])
+    const w = mount(SeeSlider, { props: { modelValue: 10 } })
+    await nextTick()
+    const track = w.get('.see-slider__track')
+    await track.trigger('touchstart', { touches: [{ clientX: 120, clientY: 5 }] })
+    await nextTick()
+    expect(last(w)).toBe(50)
+    await track.trigger('touchend')
     w.unmount()
   })
 

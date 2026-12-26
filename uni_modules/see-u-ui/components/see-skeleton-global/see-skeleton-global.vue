@@ -54,7 +54,7 @@
  * @property {String} highlightColor 高亮色
  */
 import { computed } from 'vue'
-import { useSkeletonGlobal } from '@/uni_modules/see-u-ui/utils/hooks/useSkeletonGlobal'
+import { useSkeletonGlobal } from '../../utils/hooks/useSkeletonGlobal'
 import type { SeeSkeletonGlobalProps } from './type'
 
 defineOptions({ name: 'SeeSkeletonGlobal' })

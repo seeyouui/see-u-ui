@@ -298,7 +298,7 @@ function handleInput(e: any) {
  * @title 处理粘贴事件
  * @description 将粘贴内容截取到指定长度并更新
  */
-function handlePaste(e: { clipboardData?: { getData: (type: string) => string }; detail?: { value: string; text?: string } }) {
+function handlePaste(e: { clipboardData?: { getData: (type: string) => string } | null; detail?: { value: string; text?: string } }) {
   if (mergedDisabled.value || mergedReadonly.value) return
 
   let pasted = (e.clipboardData?.getData('text') || '').trim()

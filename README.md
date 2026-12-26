@@ -20,7 +20,7 @@
 
 ## 特性
 
-- 🧩 100+个组件（即将），希望让你少写点代码。
+- 🧩 200+ 个组件（主库），希望让你少写点代码。
 - 🔍 支持 TypeScript，提供完整的类型定义文件。
 - 🔧 全链路开发和设计工具体系。
 - 🔨 深入每个细节的主题定制能力。
@@ -41,9 +41,11 @@ pnpm add see-u-ui
 
 也支持从 [DCloud 插件市场](https://ext.dcloud.net.cn/plugin?id=26088) 导入到 `uni_modules/see-u-ui`。需要 SCSS（`sass` + `sass-loader@10`）。
 
-想最快上手可直接 clone [see-u-ui-project](https://github.com/seeyouui/see-u-ui-project) 模板仓库。
+克隆 [see-u-ui-project](https://github.com/seeyouui/see-u-ui-project) 模板后先运行 `npm ci`。模板使用锁定的 npm 版本，可用组件以安装包为准。体验主库当前示例可克隆 [see-u-ui-cli](https://github.com/seeyouui/see-u-ui-cli)，运行 `pnpm install --frozen-lockfile` 和 `pnpm dev:h5`。
 
 ### 2. 注册（main.js / main.ts）
+
+使用 easycom 时可直接跳至主题配置。下例用于全量注册。已发布的 npm 1.3.3 在小程序端请使用 easycom，H5 全量注册时请参考模板的 [骨架屏兼容入口](https://github.com/seeyouui/see-u-ui-project/blob/main/utils/hooks/useSkeletonGlobal.ts)。
 
 ```js
 import { createSSRApp } from 'vue'
@@ -57,7 +59,9 @@ export function createApp() {
 }
 ```
 
-### 3. 主题（uni.scss）
+### 3. 全局主题（App.vue）
+
+在不带 `scoped` 的 `<style lang="scss">` 中按安装方式选择一个路径，只引入一次。需要静态 SCSS 变量时，可在 `uni.scss` 中引入同目录的 `index.scss`。
 
 ```scss
 /* npm */
@@ -68,7 +72,7 @@ export function createApp() {
 
 ### 4. easycom（pages.json）
 
-配置后模板里可直接写 `<see-button>`，无需 import：
+嵌套子组件的精确匹配放在通用规则之前。配置后模板里可直接写 `<see-button>`。
 
 ```json
 {
@@ -78,6 +82,8 @@ export function createApp() {
       "^see-layout-item$": "see-u-ui/src/components/see-layout/see-layout-item.vue",
       "^see-grid-item$": "see-u-ui/src/components/see-grid/see-grid-item.vue",
       "^see-collapse-item$": "see-u-ui/src/components/see-collapse/see-collapse-item.vue",
+      "^see-goods-action-icon$": "see-u-ui/src/components/see-goods-action/see-goods-action-icon.vue",
+      "^see-goods-action-button$": "see-u-ui/src/components/see-goods-action/see-goods-action-button.vue",
       "^see-(.*)": "see-u-ui/src/components/see-$1/see-$1.vue"
     }
   }
@@ -109,6 +115,8 @@ pnpm format:check     # Prettier 格式检查
 ```
 
 组件源码位于 `uni_modules/see-u-ui`，演示页面位于 `pages/`，可直接用 HBuilderX 运行到 H5 / 小程序 / App。每个 PR 都会由 GitHub Actions 自动执行上述检查。
+
+性能复测见 [基准说明](scripts/perf/PERF.md)。`pnpm perf:interactions` 测量挂载后交互，`pnpm perf:utils` 测量树与金额格式化。
 
 ## 关于 PR
 

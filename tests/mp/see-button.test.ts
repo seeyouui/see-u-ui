@@ -77,6 +77,25 @@ describe('SeeButton (MP-WEIXIN)', () => {
     expect(ripple.classes()).toContain('active')
   })
 
+  it('测量返回数组时以首个按钮边界计算水波纹位置', async () => {
+    const query = uni.createSelectorQuery()
+    const node = query.select('.see-button')
+    vi.mocked(node.boundingClientRect).mockImplementationOnce((callback) => {
+      callback?.([{ left: 10, top: 20, width: 100, height: 40 }])
+      return query
+    })
+    vi.mocked(uni.createSelectorQuery).mockReturnValueOnce(query)
+    const wrapper = mount(SeeButton, { props: { isRipple: true } })
+    await wrapper.find('.see-button').trigger('touchstart', { touches: [{ clientX: 70, clientY: 55 }] })
+    await nextTick()
+    await nextTick()
+    const ripple = wrapper.get('.see-button-ripple')
+    expect(ripple.classes()).toContain('active')
+    expect(ripple.attributes('style')).toContain('left: 10px')
+    expect(ripple.attributes('style')).toContain('top: -15px')
+    wrapper.unmount()
+  })
+
   it('卸载后 selectorQuery 回调不再把 active 置为 true', async () => {
     let rectCb: ((data: any) => void) | null = null
     vi.spyOn(uni, 'createSelectorQuery').mockReturnValue({

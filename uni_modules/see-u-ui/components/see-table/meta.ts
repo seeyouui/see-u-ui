@@ -17,6 +17,10 @@ const meta: ComponentMeta = {
     {
       title: '可选择与排序',
       code: '<see-table\n  :columns="columns"\n  :data="data"\n  rowKey="id"\n  :selectable="true"\n  :sortable="true"\n  @on-selection-change="onSelectionChange"\n  @on-sort-change="onSortChange"\n  @on-row-click="onRowClick"\n/>'
+    },
+    {
+      title: '虚拟滚动与全选。使用稳定且唯一的行键，事件返回跨页选中键和当前页选中行',
+      code: '<see-table :columns="columns" :data="rows" row-key="id" selectable virtual :height="400" :row-height="40" @on-selection-change="onSelectionChange" />'
     }
   ]
 }

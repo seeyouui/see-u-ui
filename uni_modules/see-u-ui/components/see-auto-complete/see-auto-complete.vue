@@ -134,22 +134,28 @@ const normalizeOption = (item: AutoCompleteOptionInput): AutoCompleteOption =>
 
 const queryLower = computed(() => (props.modelValue || '').trim().toLowerCase())
 
+const matchesQuery = (item: AutoCompleteOptionInput, query: string) =>
+  typeof item === 'string'
+    ? item.toLowerCase().includes(query)
+    : item.label?.toLowerCase().includes(query) || item.value.toLowerCase().includes(query)
+
 const displayOptions = computed<AutoCompleteOption[]>(() => {
-  let list: AutoCompleteOption[]
+  // 与 slice(0, maxSuggestions) 的正小数截断行为保持一致。
+  const limit = props.maxSuggestions > 0 ? Math.floor(props.maxSuggestions) : Infinity
+  if (limit === 0) return []
   if (typeof props.fetchSuggestions === 'function') {
-    list = remoteOptions.value
-  } else {
-    const normalized = (props.options || []).map(normalizeOption)
-    if (props.isFilterLocal && queryLower.value) {
-      list = normalized.filter((item) => {
-        const label = (item.label || item.value).toLowerCase()
-        return label.includes(queryLower.value) || item.value.toLowerCase().includes(queryLower.value)
-      })
-    } else {
-      list = normalized
-    }
+    return limit < remoteOptions.value.length ? remoteOptions.value.slice(0, limit) : remoteOptions.value
   }
-  return props.maxSuggestions > 0 ? list.slice(0, props.maxSuggestions) : list
+  const query = props.isFilterLocal && queryLower.value
+  const options = props.options || []
+  if (!query) return (limit < options.length ? options.slice(0, limit) : options).map(normalizeOption)
+  const list: AutoCompleteOption[] = []
+  for (const item of options) {
+    if (item == null || !matchesQuery(item, query)) continue
+    list.push(normalizeOption(item))
+    if (list.length === limit) break
+  }
+  return list
 })
 
 const resolvedPlaceholder = computed(() => props.placeholder || t('autoComplete.placeholder'))
