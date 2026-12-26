@@ -25,7 +25,7 @@ const root = exportsField['.'] || {
 
 const next = {
   '.': root,
-  './resolver': {
+  './resolver': exportsField['./resolver'] ?? {
     types: './src/resolver.ts',
     import: './src/resolver.ts',
     require: './src/resolver.ts',

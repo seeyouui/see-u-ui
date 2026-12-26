@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { compileScript, parse } from 'vue/compiler-sfc'
+import { camelize, capitalize } from 'vue'
 import ts from 'typescript'
 import { parseEmits, parseProps } from '../../scripts/gen-ai-meta/parse.mjs'
 import { SeeYouUIResolver } from '../../uni_modules/see-u-ui/resolver'
@@ -30,19 +31,13 @@ describe('component API metadata', () => {
       for (const item of statement.exportClause.elements) names.add(item.name.text)
     }
     const resolver = SeeYouUIResolver()
-    for (const { tag, name } of components) {
+    const tags = new Set(components.map((item) => item.tag))
+    for (const { tag, name, related } of components) {
       expect(names.has(name), name).toBe(true)
+      for (const ref of related) expect(tags.has(ref) || names.has(ref), `${tag} → ${ref}`).toBe(true)
       const from = `see-u-ui/src/components/${tag}/${tag}.vue`
       expect(resolver.resolve(name), tag).toEqual({ from })
-      expect(
-        resolver.resolve(
-          tag
-            .split('-')
-            .map((s) => s[0].toUpperCase() + s.slice(1))
-            .join('')
-        ),
-        tag
-      ).toEqual({ from })
+      expect(resolver.resolve(capitalize(camelize(tag))), tag).toEqual({ from })
     }
   })
 

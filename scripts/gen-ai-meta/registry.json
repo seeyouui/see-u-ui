@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-26T13:14:00.865Z",
+  "generatedAt": "2026-12-26T13:19:01.444Z",
   "total": 213,
   "withMeta": 213,
   "components": [
@@ -611,7 +611,7 @@
           "code": "<see-affix :offset-bottom=\"0\">\n  <view>底部固钉</view>\n</see-affix>"
         }
       ],
-      "related": ["SeeSticky", "SeeBacktop", "SeeNavbar", "SeeFixedNav"]
+      "related": ["SeeSticky", "SeeBackTop", "SeeNavbar", "SeeFixedNav"]
     },
     {
       "name": "SeeAgreement",
@@ -7101,7 +7101,7 @@
           "code": "<see-course-card title=\"TypeScript 进阶\" course-code=\"CRS-2026-002\" instructor=\"李老师\" category=\"前端开发\" :completed-lessons=\"18\" :total-lessons=\"18\" status=\"completed\" @onReview=\"onReview\" @onCertificate=\"onCertificate\" />"
         }
       ],
-      "related": ["SeeTrainCard", "SeeCertificate", "SeeCheckIn"]
+      "related": ["SeeTrainCard", "SeeCheckIn"]
     },
     {
       "name": "SeeCurtain",
