@@ -1,8 +1,9 @@
 // @vitest-environment node
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import { createApp } from 'vue'
+import { compileScript, compileTemplate, parse } from 'vue/compiler-sfc'
 import * as library from '../../uni_modules/see-u-ui'
 
 const components = 'uni_modules/see-u-ui/components'
@@ -37,5 +38,46 @@ describe('cross-platform component paths', () => {
   it('keeps runtime imports independent of the host project @ alias for npm installs', () => {
     const hostImports = files.filter((file) => /^\s*import\s+.*['"]@\//m.test(readFileSync(join(components, file), 'utf8')))
     expect(hostImports).toEqual([])
+  })
+
+  it.each(['H5', 'MP-WEIXIN'])('binds child components locally for standalone imports on %s', async (platform) => {
+    const { conditionalCompilationPlugin } = await vi.importActual<{
+      conditionalCompilationPlugin: (platform: string) => { transform: (source: string, id: string) => { code: string } | undefined }
+    }>('../plugins/conditional-compilation')
+    const { transform } = conditionalCompilationPlugin(platform)
+    const missing: string[] = []
+    for (const file of files) {
+      const filename = join(components, file)
+      const raw = readFileSync(filename, 'utf8')
+      if (!/<(?:see-|See[A-Z])/.test(raw)) continue
+      const { descriptor, errors } = parse(transform(raw, filename)?.code ?? raw, { filename })
+      expect(errors).toEqual([])
+      if (!descriptor.template) continue
+      const { bindings } = compileScript(descriptor, {
+        id: file,
+        fs: { fileExists: existsSync, readFile: (path) => readFileSync(path, 'utf8') }
+      })
+      const template = compileTemplate({
+        id: file,
+        filename,
+        source: descriptor.template.content,
+        compilerOptions: { bindingMetadata: bindings }
+      })
+      expect(template.errors).toEqual([])
+      // 仍出现在 components 中的标签需要运行时全局注册。
+      for (const tag of template.ast!.components) {
+        if (/^(see-|See[A-Z])/.test(tag)) missing.push(file + ' → ' + tag)
+      }
+    }
+    expect(missing).toEqual([])
+  })
+
+  it('mounts the toast host in each demo using the imperative toast API', () => {
+    const missing = readdirSync('pages', { recursive: true, encoding: 'utf8' }).filter((file) => {
+      if (!file.endsWith('.vue')) return false
+      const page = readFileSync(join('pages', file), 'utf8')
+      return /\btoast\.\w+\s*\(/.test(page) && !/<see-toast[\s/>]/.test(page)
+    })
+    expect(missing).toEqual([])
   })
 })

@@ -46,6 +46,7 @@
  */
 import { computed } from 'vue'
 import { useI18n } from '../../locale'
+import SeeLoadingIcon from '../see-loading-icon/see-loading-icon.vue'
 import type { SeeLoadingPageProps } from './type'
 
 defineOptions({ name: 'SeeLoadingPage' })

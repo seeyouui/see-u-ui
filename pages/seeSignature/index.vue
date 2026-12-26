@@ -11,6 +11,7 @@
         <text class="hint">{{ status }}</text>
       </view>
     </view>
+    <see-toast />
   </see-config>
 </template>
 

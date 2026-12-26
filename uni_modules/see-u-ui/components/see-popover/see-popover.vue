@@ -71,13 +71,12 @@
  * @event {Function} onOpen 显示时触发
  * @event {Function} onClose 隐藏时触发
  */
-import { ref, computed, watch, onMounted, onUnmounted, nextTick, getCurrentInstance, type CSSProperties } from 'vue'
-import type { SeePopoverProps, SeePopoverEmits, PopoverPosition } from './type'
-import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
+import { ref, computed, watch, onMounted, onUnmounted, type CSSProperties } from 'vue'
+import type { SeePopoverProps, SeePopoverEmits } from './type'
+import { useFloatingPosition } from '../../utils/shared/popover'
+import { resolveElement } from '../../utils/shared/element'
 
 defineOptions({ name: 'SeePopover' })
-
-const instance = getCurrentInstance()
 
 const props = withDefaults(defineProps<SeePopoverProps>(), {
   show: false,
@@ -101,13 +100,8 @@ const emit = defineEmits<SeePopoverEmits>()
 
 // ==================== 状态管理 ====================
 
-const triggerRef = ref<HTMLElement | null>(null)
-const popoverRef = ref<HTMLElement | null>(null)
 const isVisible = ref(props.trigger === 'manual' ? props.show : false)
-const computedPosition = ref<PopoverPosition>(props.position)
-const popoverTop = ref<number | null>(null)
-const popoverLeft = ref<number | null>(null)
-let isUnmounted = false
+const { triggerRef, popoverRef, computedPosition, positionStyle, updatePosition } = useFloatingPosition('see-popover', props, isVisible)
 
 // ==================== 计算属性 ====================
 
@@ -118,207 +112,15 @@ const contentClasses = computed(() => [
   }
 ])
 
-const contentStyle = computed<CSSProperties>(() => {
-  const style: CSSProperties = {
-    width: props.width,
-    maxWidth: props.maxWidth,
-    zIndex: props.zIndex,
-    position: 'fixed'
-  }
-  if (popoverTop.value !== null) {
-    style.top = `${popoverTop.value}px`
-  }
-  if (popoverLeft.value !== null) {
-    style.left = `${popoverLeft.value}px`
-  }
-  return style
-})
+const contentStyle = computed<CSSProperties>(() => ({
+  width: props.width,
+  maxWidth: props.maxWidth,
+  zIndex: props.zIndex,
+  position: 'fixed',
+  ...positionStyle.value
+}))
 
 const arrowClasses = computed(() => [`see-popover__arrow--${computedPosition.value}`])
-
-// ==================== 位置计算 ====================
-
-const updatePosition = () => {
-  // #ifdef H5
-  nextTick(() => {
-    if (isUnmounted || !isVisible.value) return
-    const trigger = triggerRef.value
-    const popover = popoverRef.value
-    if (!trigger || !popover) return
-
-    const triggerRect = trigger.getBoundingClientRect()
-    const popoverRect = popover.getBoundingClientRect()
-    const offsetPx = (props.offset / 750) * window.innerWidth
-
-    let top = 0
-    let left = 0
-
-    switch (props.position) {
-      case 'top':
-        top = triggerRect.top - popoverRect.height - offsetPx
-        left = triggerRect.left + triggerRect.width / 2 - popoverRect.width / 2
-        break
-      case 'top-left':
-        top = triggerRect.top - popoverRect.height - offsetPx
-        left = triggerRect.left
-        break
-      case 'top-right':
-        top = triggerRect.top - popoverRect.height - offsetPx
-        left = triggerRect.right - popoverRect.width
-        break
-      case 'bottom':
-        top = triggerRect.bottom + offsetPx
-        left = triggerRect.left + triggerRect.width / 2 - popoverRect.width / 2
-        break
-      case 'bottom-left':
-        top = triggerRect.bottom + offsetPx
-        left = triggerRect.left
-        break
-      case 'bottom-right':
-        top = triggerRect.bottom + offsetPx
-        left = triggerRect.right - popoverRect.width
-        break
-      case 'left':
-        top = triggerRect.top + triggerRect.height / 2 - popoverRect.height / 2
-        left = triggerRect.left - popoverRect.width - offsetPx
-        break
-      case 'left-top':
-        top = triggerRect.top
-        left = triggerRect.left - popoverRect.width - offsetPx
-        break
-      case 'left-bottom':
-        top = triggerRect.bottom - popoverRect.height
-        left = triggerRect.left - popoverRect.width - offsetPx
-        break
-      case 'right':
-        top = triggerRect.top + triggerRect.height / 2 - popoverRect.height / 2
-        left = triggerRect.right + offsetPx
-        break
-      case 'right-top':
-        top = triggerRect.top
-        left = triggerRect.right + offsetPx
-        break
-      case 'right-bottom':
-        top = triggerRect.bottom - popoverRect.height
-        left = triggerRect.right + offsetPx
-        break
-    }
-
-    // 边界检测（先校正下/右越界，再保底不小于 padding，避免超宽/超高内容算出负坐标）
-    const padding = 16
-    if (top + popoverRect.height > window.innerHeight - padding) {
-      top = window.innerHeight - popoverRect.height - padding
-    }
-    if (left + popoverRect.width > window.innerWidth - padding) {
-      left = window.innerWidth - popoverRect.width - padding
-    }
-    if (top < padding) top = padding
-    if (left < padding) left = padding
-
-    popover.style.top = `${top}px`
-    popover.style.left = `${left}px`
-
-    computedPosition.value = props.position
-  })
-  // #endif
-
-  // #ifndef H5
-  // 小程序/App 使用 uni.createSelectorQuery 获取位置
-  nextTick(() => {
-    if (isUnmounted || !isVisible.value) return
-    const query = createScopedSelectorQuery(instance)
-    query
-      .select('.see-popover')
-      .boundingClientRect()
-      .select('.see-popover__content')
-      .boundingClientRect()
-      .exec((rects) => {
-        if (isUnmounted || !isVisible.value) return
-        const triggerRect = rects?.[0]
-        const contentRect = rects?.[1]
-        if (!triggerRect) return
-        const systemInfo = uni.getSystemInfoSync()
-        const offsetPx = (props.offset / 750) * systemInfo.windowWidth
-        const screenWidth = systemInfo.windowWidth
-        const screenHeight = systemInfo.windowHeight
-        const contentW = contentRect?.width || 300
-        const contentH = contentRect?.height || 200
-
-        let top = 0
-        let left = 0
-
-        switch (props.position) {
-          case 'top':
-            top = triggerRect.top - contentH - offsetPx
-            left = triggerRect.left + triggerRect.width / 2 - contentW / 2
-            break
-          case 'top-left':
-            top = triggerRect.top - contentH - offsetPx
-            left = triggerRect.left
-            break
-          case 'top-right':
-            top = triggerRect.top - contentH - offsetPx
-            left = triggerRect.right - contentW
-            break
-          case 'bottom':
-            top = triggerRect.bottom + offsetPx
-            left = triggerRect.left + triggerRect.width / 2 - contentW / 2
-            break
-          case 'bottom-left':
-            top = triggerRect.bottom + offsetPx
-            left = triggerRect.left
-            break
-          case 'bottom-right':
-            top = triggerRect.bottom + offsetPx
-            left = triggerRect.right - contentW
-            break
-          case 'left':
-            top = triggerRect.top + triggerRect.height / 2 - contentH / 2
-            left = triggerRect.left - contentW - offsetPx
-            break
-          case 'left-top':
-            top = triggerRect.top
-            left = triggerRect.left - contentW - offsetPx
-            break
-          case 'left-bottom':
-            top = triggerRect.bottom - contentH
-            left = triggerRect.left - contentW - offsetPx
-            break
-          case 'right':
-            top = triggerRect.top + triggerRect.height / 2 - contentH / 2
-            left = triggerRect.right + offsetPx
-            break
-          case 'right-top':
-            top = triggerRect.top
-            left = triggerRect.right + offsetPx
-            break
-          case 'right-bottom':
-            top = triggerRect.bottom - contentH
-            left = triggerRect.right + offsetPx
-            break
-          default:
-            top = triggerRect.bottom + offsetPx
-            left = triggerRect.left
-        }
-
-        // 边界检测（先校正下/右越界，再保底不小于 padding，避免超宽/超高内容算出负坐标）
-        const padding = 16
-        if (top + contentH > screenHeight - padding) {
-          top = screenHeight - contentH - padding
-        }
-        if (left + contentW > screenWidth - padding) {
-          left = screenWidth - contentW - padding
-        }
-        if (top < padding) top = padding
-        if (left < padding) left = padding
-
-        computedPosition.value = props.position
-        popoverTop.value = top
-        popoverLeft.value = left
-      })
-  })
-  // #endif
-}
 
 // ==================== 显示/隐藏 ====================
 
@@ -377,8 +179,8 @@ const handleClose = () => {
 // 点击外部关闭
 const handleClickOutside = (e: Event) => {
   if (!isVisible.value || !props.isCloseOnClickOutside) return
-  const trigger = triggerRef.value
-  const popover = popoverRef.value
+  const trigger = resolveElement(triggerRef.value)
+  const popover = resolveElement(popoverRef.value)
   if (!trigger || !popover) return
   if (!trigger.contains(e.target as Node) && !popover.contains(e.target as Node)) {
     hide()
@@ -412,7 +214,6 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  isUnmounted = true
   // #ifdef H5
   document.removeEventListener('click', handleClickOutside)
   // #endif

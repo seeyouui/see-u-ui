@@ -94,7 +94,7 @@
 import { computed } from 'vue'
 import { useI18n } from '../../locale'
 import type { SeePopconfirmProps, SeePopconfirmEmits } from './type'
-import { SeePopover } from '../see-popover'
+import SeePopover from '../see-popover/see-popover.vue'
 
 defineOptions({ name: 'SeePopconfirm' })
 

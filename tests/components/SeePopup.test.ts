@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { nextTick, ref } from 'vue'
 import SeePopup from '../../uni_modules/see-u-ui/components/see-popup/see-popup.vue'
+import { useLockScroll } from '../../uni_modules/see-u-ui/utils/hooks/useLockScroll'
 
 // 跟踪所有 wrapper 以便 afterEach 清理
 let wrappers: any[] = []
@@ -29,7 +30,7 @@ describe('SeePopup 组件测试', () => {
       }
     })
     wrappers = []
-    // 强制重置 body 样式（兜底，防止 globalLockCount 泄漏）
+    // 清除用例临时设置的行内样式
     document.body.style.overflow = ''
     document.body.style.position = ''
     document.body.style.top = ''
@@ -93,6 +94,18 @@ describe('SeePopup 组件测试', () => {
   })
 
   describe('v-model 与事件', () => {
+    it('上次打开的遮罩异步确认不能关掉重新打开的弹层', async () => {
+      let accept!: (ok: boolean) => void
+      const beforeClose = () => new Promise<boolean>((resolve) => (accept = resolve))
+      const popup = trackedMount(SeePopup, { props: { show: true, beforeClose } })
+      document.querySelector<HTMLElement>('.see-popup__overlay')!.click()
+      await popup.setProps({ show: false })
+      await popup.setProps({ show: true })
+      accept(true)
+      await nextTick()
+      expect(popup.emitted('onClose')).toHaveLength(1)
+    })
+
     it('点击遮罩应 emit update:show false', async () => {
       const wrapper = trackedMount(SeePopup, {
         props: { show: true, isOverlay: true, isCloseOnClickOverlay: true }
@@ -146,6 +159,74 @@ describe('SeePopup 组件测试', () => {
   })
 
   describe('滚动锁泄漏（regression: P0-4 快速切换不应让 body 永久 fixed）', () => {
+    it('与其它使用 useLockScroll 的组件共享锁，最后关闭时还原之前的页面', async () => {
+      document.body.style.overflow = 'auto'
+      document.documentElement.scrollTop = 125
+      const popup = trackedMount(SeePopup, { props: { show: true } })
+      const other = trackedMount({
+        setup() {
+          useLockScroll(ref(true))
+          return () => null
+        }
+      })
+      popup.unmount()
+      expect(document.body.style.overflow).toBe('hidden')
+      other.unmount()
+      expect(document.body.style.overflow).toBe('auto')
+      expect(document.documentElement.scrollTop).toBe(125)
+      document.documentElement.scrollTop = 0
+    })
+
+    it('打开时可以动态切换 isLockScroll', async () => {
+      const popup = trackedMount(SeePopup, { props: { show: true, isLockScroll: false } })
+      expect(document.body.style.overflow).toBe('')
+      await popup.setProps({ isLockScroll: true })
+      expect(document.body.style.overflow).toBe('hidden')
+      await popup.setProps({ isLockScroll: false })
+      expect(document.body.style.overflow).toBe('')
+    })
+
+    it('从页面分离的弹层不能截获可见弹层的 Escape', async () => {
+      const visible = trackedMount(SeePopup, { props: { show: true, zIndex: 2000 } })
+      const detached = trackedMount(SeePopup, { props: { show: true, zIndex: 3000 } })
+      await nextTick()
+      const dialogs = document.querySelectorAll('.see-popup')
+      dialogs[1].remove()
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+      expect(detached.emitted('onClose')).toBeUndefined()
+      expect(visible.emitted('onClose')).toHaveLength(1)
+    })
+
+    it('相同层级按画面顺序处理 Escape，即使两个已挂载的弹窗按相反顺序打开', async () => {
+      const first = trackedMount(SeePopup, { props: { show: false, title: 'first' } })
+      const last = trackedMount(SeePopup, { props: { show: false, title: 'last' } })
+      await last.setProps({ show: true })
+      await first.setProps({ show: true })
+      const dialogs = document.querySelectorAll<HTMLElement>('.see-popup')
+      expect(dialogs[0].style.zIndex).toBe(dialogs[1].style.zIndex)
+      expect(dialogs[1].querySelector('[role=dialog]')?.getAttribute('aria-label')).toBe('last')
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+      expect(first.emitted('onClose')).toBeUndefined()
+      expect(last.emitted('onClose')).toHaveLength(1)
+    })
+
+    it('只让最上层弹窗处理 Escape，禁止返回时不穿透到下层', async () => {
+      const top = trackedMount(SeePopup, { props: { show: true, zIndex: 2000, isCloseOnPressBack: false } })
+      const lower = trackedMount(SeePopup, { props: { show: true, zIndex: 1000 } })
+      const escape = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+      escape()
+      expect(lower.emitted('onClose')).toBeUndefined()
+      expect(top.emitted('onClose')).toBeUndefined()
+      await top.setProps({ isCloseOnPressBack: true })
+      escape()
+      escape()
+      expect(top.emitted('onClose')).toHaveLength(1)
+      expect(lower.emitted('onClose')).toBeUndefined()
+      top.unmount()
+      escape()
+      expect(lower.emitted('onClose')).toHaveLength(1)
+    })
+
     it('[修复后通过] 单次 open→close 后 body 应解锁', async () => {
       document.body.removeAttribute('style')
       const wrapper = trackedMount(SeePopup, { props: { show: false, isLockScroll: true } })

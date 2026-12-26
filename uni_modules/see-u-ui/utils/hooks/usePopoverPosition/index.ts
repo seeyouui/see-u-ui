@@ -1,4 +1,6 @@
 import { ref, computed, watch, type Ref, type CSSProperties, type MaybeRef } from 'vue'
+import { calculatePosition, SCREEN_PADDING } from '../../shared/popover'
+import { resolveElement } from '../../shared/element'
 
 export type PopoverPosition =
   | 'top'
@@ -35,9 +37,6 @@ export interface UsePopoverPositionOptions {
   /** 箭头尺寸(rpx)，默认 10 */
   arrowSize?: MaybeRef<number>
 }
-
-/** 屏幕边距 */
-const SCREEN_PADDING = 16
 
 /**
  * rpx 转 px
@@ -84,24 +83,6 @@ export function usePopoverPosition(options: UsePopoverPositionOptions) {
   /** 触发器元素位置 */
   const triggerRect = ref<Rect>({ top: 0, left: 0, width: 0, height: 0, bottom: 0, right: 0 })
 
-  /** 弹出层元素位置 */
-  const popoverRect = ref<Rect>({ top: 0, left: 0, width: 0, height: 0, bottom: 0, right: 0 })
-
-  /**
-   * 更新元素位置信息
-   */
-  const updateRects = () => {
-    const trigger = triggerRef.value
-    const popover = popoverRef.value
-
-    if (trigger) {
-      triggerRect.value = getElementRect(trigger)
-    }
-    if (popover) {
-      popoverRect.value = getElementRect(popover)
-    }
-  }
-
   /**
    * 检查位置是否超出屏幕边界
    */
@@ -121,73 +102,6 @@ export function usePopoverPosition(options: UsePopoverPositionOptions) {
     return (
       top < SCREEN_PADDING || left < SCREEN_PADDING || top + height > screenHeight - SCREEN_PADDING || left + width > screenWidth - SCREEN_PADDING
     )
-  }
-
-  /**
-   * 根据位置计算弹出层坐标
-   */
-  const calculatePosition = (
-    pos: PopoverPosition,
-    trigger: Rect,
-    popoverW: number,
-    popoverH: number,
-    offsetPx: number
-  ): { top: number; left: number } => {
-    let top = 0
-    let left = 0
-
-    switch (pos) {
-      case 'top':
-        top = trigger.top - popoverH - offsetPx
-        left = trigger.left + trigger.width / 2 - popoverW / 2
-        break
-      case 'top-left':
-        top = trigger.top - popoverH - offsetPx
-        left = trigger.left
-        break
-      case 'top-right':
-        top = trigger.top - popoverH - offsetPx
-        left = trigger.right - popoverW
-        break
-      case 'bottom':
-        top = trigger.bottom + offsetPx
-        left = trigger.left + trigger.width / 2 - popoverW / 2
-        break
-      case 'bottom-left':
-        top = trigger.bottom + offsetPx
-        left = trigger.left
-        break
-      case 'bottom-right':
-        top = trigger.bottom + offsetPx
-        left = trigger.right - popoverW
-        break
-      case 'left':
-        top = trigger.top + trigger.height / 2 - popoverH / 2
-        left = trigger.left - popoverW - offsetPx
-        break
-      case 'left-top':
-        top = trigger.top
-        left = trigger.left - popoverW - offsetPx
-        break
-      case 'left-bottom':
-        top = trigger.bottom - popoverH
-        left = trigger.left - popoverW - offsetPx
-        break
-      case 'right':
-        top = trigger.top + trigger.height / 2 - popoverH / 2
-        left = trigger.right + offsetPx
-        break
-      case 'right-top':
-        top = trigger.top
-        left = trigger.right + offsetPx
-        break
-      case 'right-bottom':
-        top = trigger.bottom - popoverH
-        left = trigger.right + offsetPx
-        break
-    }
-
-    return { top, left }
   }
 
   /**
@@ -265,10 +179,11 @@ export function usePopoverPosition(options: UsePopoverPositionOptions) {
    * 更新弹出层位置
    */
   const updatePosition = () => {
-    updateRects()
+    const anchor = resolveElement(triggerRef.value)
+    if (anchor) triggerRect.value = getElementRect(anchor)
 
     const trigger = triggerRect.value
-    const popover = popoverRef.value
+    const popover = resolveElement(popoverRef.value)
     if (!popover) return
 
     const popoverW = popover.offsetWidth
@@ -311,7 +226,7 @@ export function usePopoverPosition(options: UsePopoverPositionOptions) {
    */
   const arrowStyle = computed<CSSProperties>(() => {
     const trigger = triggerRect.value
-    const popover = popoverRef.value
+    const popover = resolveElement(popoverRef.value)
     if (!popover) return {}
     return calculateArrowStyle(computedPosition.value, trigger, popover.offsetWidth, popover.offsetHeight)
   })

@@ -74,6 +74,7 @@
       @on-add-cart="onAddCart"
       @on-buy="onBuy"
     />
+    <see-toast />
   </see-config>
 </template>
 

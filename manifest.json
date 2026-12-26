@@ -50,6 +50,9 @@
   },
   /* 快应用特有相关 */
   "quickapp": {},
+  "quickapp-webview": {
+    "icon": "/static/logo.png"
+  },
   /* 小程序特有相关 */
   "mp-weixin": {
     "darkmode": true,

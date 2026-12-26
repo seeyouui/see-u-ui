@@ -32,6 +32,7 @@
     <see-floating-bubble v-model:offset="controlled" :right="24" :bottom="220" @on-click="onClick">
       <text class="custom">{{ t('floatingBubble.demo.custom') }}</text>
     </see-floating-bubble>
+    <see-toast />
   </see-config>
 </template>
 

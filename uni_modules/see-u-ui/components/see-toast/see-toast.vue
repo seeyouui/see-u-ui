@@ -50,9 +50,9 @@
  * @property {Boolean} isCloseOnClickOverlay 点击遮罩是否关闭
  * @event {Function} onClose Toast 关闭时触发
  */
-import { computed, ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
+import { computed, ref, shallowRef, watch, onMounted, onUnmounted, onActivated, onDeactivated, nextTick } from 'vue'
 import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
-import type { SeeToastProps, SeeToastEmits, ToastType } from './type'
+import type { SeeToastProps, SeeToastEmits, ToastOptions, ToastType } from './type'
 import { toastManager } from './toast-manager'
 
 defineOptions({ name: 'SeeToast' })
@@ -79,28 +79,16 @@ let closeTimer: ReturnType<typeof setTimeout> | null = null
 let exitTimer: ReturnType<typeof setTimeout> | null = null
 let enterRaf: RafHandle | null = null
 let isUnmounted = false
-/** 标记当前是否为命令式（manager）模式 */
-let isManagerMode = false
 /** 当前实例在 manager 中的注册 id */
 let instanceId = 0
 
 // ==================== 当前状态（支持命令式和组件式） ====================
 
-/** 是否通过命令式 API 调用 */
-const isImperative = ref(false)
-
-const currentMessage = computed(() => {
-  if (isImperative.value) return toastManager.message.value
-  return props.message
-})
-const currentType = computed<ToastType>(() => {
-  if (isImperative.value) return toastManager.type.value
-  return props.type !== 'default' ? props.type : 'default'
-})
-const currentIsOverlay = computed(() => {
-  if (isImperative.value) return toastManager.isOverlay.value
-  return props.isOverlay
-})
+// 保留本次消息直到退出动画结束，其他页面的新消息不会改变此实例。
+const current = shallowRef<ToastOptions | null>(null)
+const currentMessage = computed(() => (current.value ? current.value.message || '' : props.message))
+const currentType = computed<ToastType>(() => (current.value ? current.value.type || 'default' : props.type))
+const currentIsOverlay = computed(() => (current.value ? !!current.value.isOverlay : props.isOverlay))
 
 // ==================== 图标映射 ====================
 
@@ -112,15 +100,13 @@ const typeIconMap: Record<string, string> = {
 }
 
 const iconName = computed(() => {
-  if (props.icon) return props.icon
-  if (toastManager.icon.value) return toastManager.icon.value
-  return typeIconMap[currentType.value] || ''
+  return current.value?.icon || props.icon || typeIconMap[currentType.value] || ''
 })
 
 // ==================== 计算属性 ====================
 
 const toastClasses = computed(() => [
-  `see-toast--${props.position}`,
+  `see-toast--${current.value?.position ?? props.position}`,
   `see-toast--${currentType.value}`,
   {
     'see-toast--visible': showAnimation.value
@@ -154,15 +140,13 @@ const cleanupTimer = () => {
 
 const open = (imperative = false) => {
   cleanupTimer()
+  if (!imperative && current.value && toastManager.activeId.value === instanceId) toastManager.destroy()
+  current.value = imperative ? toastManager.currentOptions.value : null
   visible.value = true
-  isImperative.value = imperative
-  if (imperative) {
-    isManagerMode = true
-  }
 
   // 延迟添加动画类，让浏览器先绘制初始状态（opacity: 0），再过渡到可见
   nextTick(() => {
-    if (isUnmounted) return
+    if (isUnmounted || !visible.value || exitTimer !== null || enterRaf !== null || showAnimation.value) return
     enterRaf = raf(() => {
       enterRaf = null
       if (isUnmounted || !visible.value) return
@@ -185,8 +169,8 @@ const open = (imperative = false) => {
 }
 
 const close = () => {
-  if (!visible.value && !showAnimation.value) return // 防止重复关闭
-  const wasManagerMode = isManagerMode
+  if (!visible.value || exitTimer !== null) return
+  const wasManagerMode = !!current.value
   cleanupTimer()
   showAnimation.value = false
   // 等待退出动画完成后再隐藏元素
@@ -194,22 +178,24 @@ const close = () => {
     exitTimer = null
     if (isUnmounted) return
     visible.value = false
-    isImperative.value = false
+    current.value = null
     emit('onClose')
     // 只在非命令式（v-model）模式下才 emit update:show，避免 manager 自动关闭时覆盖 v-model 值
     if (!wasManagerMode) {
       emit('update:show', false)
     }
-    isManagerMode = false
   }, 300) // 与 CSS transition 时长一致
 }
 
 // ==================== 事件处理 ====================
 
+const hide = () => {
+  if (current.value && toastManager.activeId.value === instanceId) toastManager.hide()
+  else close()
+}
+
 const handleOverlayClick = () => {
-  if (props.isCloseOnClickOverlay) {
-    close()
-  }
+  if (props.isCloseOnClickOverlay) hide()
 }
 
 // ==================== 监听 ====================
@@ -226,25 +212,45 @@ watch(
   }
 )
 
-// 监听 toastManager.show（命令式调用）
-// 仅激活实例响应，避免多页面/常驻实例重复弹出
+// 宿主可能在同一轮更新中切换又返回，失去激活状态时立即撤掉旧的命令式提示。
 watch(
-  () => toastManager.show.value,
-  (val) => {
-    if (toastManager.activeId.value !== instanceId) return
-    if (val) {
-      open(true) // 标记为命令式调用
-    } else if (visible.value && isManagerMode) {
-      // manager 触发的关闭，走 close 流程（不会 emit update:show）
-      close()
-    }
-  }
+  toastManager.activeId,
+  (activeId) => {
+    if (activeId === instanceId || !current.value) return
+    cleanupTimer()
+    showAnimation.value = false
+    visible.value = false
+    current.value = null
+  },
+  { flush: 'sync' }
 )
+
+watch(toastManager.currentOptions, (options) => {
+  if (!instanceId || toastManager.activeId.value !== instanceId) return
+  if (options) open(true)
+  else if (current.value) close()
+})
 
 // ==================== 生命周期 ====================
 
+let optionsAtSetup: ToastOptions | null | undefined = toastManager.currentOptions.value
+const registerHost = () => {
+  if (instanceId) return
+  instanceId = toastManager.register(optionsAtSetup)
+  optionsAtSetup = undefined
+}
+
+const unregisterHost = () => {
+  if (!instanceId) return
+  toastManager.unregister(instanceId)
+  instanceId = 0
+}
+
+onActivated(registerHost)
+onDeactivated(unregisterHost)
+
 onMounted(() => {
-  instanceId = toastManager.register()
+  registerHost()
   // 初始 show=true 时同步走 open，确保入场动画与 duration 自动关闭定时器生效
   if (props.show) {
     open()
@@ -255,14 +261,14 @@ onUnmounted(() => {
   isUnmounted = true
   cleanupTimer()
   showAnimation.value = false
-  toastManager.unregister(instanceId)
+  unregisterHost()
 })
 
 // ==================== Expose ====================
 
 defineExpose({
   show: open,
-  hide: close
+  hide
 })
 </script>
 

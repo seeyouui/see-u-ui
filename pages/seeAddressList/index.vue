@@ -23,6 +23,7 @@
         <see-address-edit v-model="draft" :is-show-delete="Boolean(draft.id)" @on-save="onSave" @on-delete="onDelete" />
       </view>
     </see-popup>
+    <see-toast />
   </see-config>
 </template>
 

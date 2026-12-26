@@ -12,6 +12,7 @@
         @on-change="onChange"
       />
     </view>
+    <see-toast />
   </see-config>
 </template>
 

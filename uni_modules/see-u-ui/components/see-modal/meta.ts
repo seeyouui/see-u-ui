@@ -18,6 +18,10 @@ const meta: ComponentMeta = {
     {
       title: '命令式调用',
       code: "import { modal } from '@/uni_modules/see-u-ui'\nconst res = await modal.confirm({ title: '提示', content: '确认删除？' })\nif (res.confirm) { /* 用户点击了确认 */ }"
+    },
+    {
+      title: '只显示确认按钮',
+      code: `<see-modal v-model:show="show" title="保存成功" :is-show-cancel-btn="false" confirm-text="知道了" />`
     }
   ]
 }

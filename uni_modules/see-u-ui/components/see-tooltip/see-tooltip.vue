@@ -56,13 +56,11 @@
  * @event {Function} onOpen 显示时触发
  * @event {Function} onClose 隐藏时触发
  */
-import { ref, computed, watch, onMounted, onUnmounted, nextTick, getCurrentInstance, type CSSProperties } from 'vue'
-import type { SeeTooltipProps, SeeTooltipEmits, TooltipPosition } from './type'
-import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
+import { ref, computed, watch, onMounted, onUnmounted, type CSSProperties } from 'vue'
+import type { SeeTooltipProps, SeeTooltipEmits } from './type'
+import { useFloatingPosition } from '../../utils/shared/popover'
 
 defineOptions({ name: 'SeeTooltip' })
-
-const instance = getCurrentInstance()
 
 const props = withDefaults(defineProps<SeeTooltipProps>(), {
   content: '',
@@ -85,12 +83,8 @@ const emit = defineEmits<SeeTooltipEmits>()
 
 // ==================== 状态管理 ====================
 
-const triggerRef = ref<HTMLElement | null>(null)
-const popoverRef = ref<HTMLElement | null>(null)
 const isVisible = ref(props.trigger === 'manual' ? props.show : false)
-const computedPosition = ref<TooltipPosition>(props.position)
-const tooltipTop = ref<number | null>(null)
-const tooltipLeft = ref<number | null>(null)
+const { triggerRef, popoverRef, computedPosition, positionStyle, updatePosition } = useFloatingPosition('see-tooltip', props, isVisible)
 
 let showTimer: ReturnType<typeof setTimeout> | null = null
 let hideTimer: ReturnType<typeof setTimeout> | null = null
@@ -106,20 +100,12 @@ const contentClasses = computed(() => [
   }
 ])
 
-const contentStyle = computed<CSSProperties>(() => {
-  const style: CSSProperties = {
-    maxWidth: props.maxWidth,
-    zIndex: props.zIndex,
-    position: 'fixed'
-  }
-  if (tooltipTop.value !== null) {
-    style.top = `${tooltipTop.value}px`
-  }
-  if (tooltipLeft.value !== null) {
-    style.left = `${tooltipLeft.value}px`
-  }
-  return style
-})
+const contentStyle = computed<CSSProperties>(() => ({
+  maxWidth: props.maxWidth,
+  zIndex: props.zIndex,
+  position: 'fixed',
+  ...positionStyle.value
+}))
 
 const arrowClasses = computed(() => [`see-tooltip__arrow--${computedPosition.value}`, `see-tooltip__arrow--${props.effect}`])
 
@@ -136,192 +122,6 @@ const clearTimers = () => {
     clearTimeout(hideTimer)
     hideTimer = null
   }
-}
-
-// ==================== 位置计算 ====================
-
-const updatePosition = () => {
-  // #ifdef H5
-  nextTick(() => {
-    if (isUnmounted || !isVisible.value) return
-    const trigger = triggerRef.value
-    const popover = popoverRef.value
-    if (!trigger || !popover) return
-
-    const triggerRect = trigger.getBoundingClientRect()
-    const popoverRect = popover.getBoundingClientRect()
-    const offsetPx = (props.offset / 750) * window.innerWidth
-
-    let top = 0
-    let left = 0
-
-    switch (props.position) {
-      case 'top':
-        top = triggerRect.top - popoverRect.height - offsetPx
-        left = triggerRect.left + triggerRect.width / 2 - popoverRect.width / 2
-        break
-      case 'top-left':
-        top = triggerRect.top - popoverRect.height - offsetPx
-        left = triggerRect.left
-        break
-      case 'top-right':
-        top = triggerRect.top - popoverRect.height - offsetPx
-        left = triggerRect.right - popoverRect.width
-        break
-      case 'bottom':
-        top = triggerRect.bottom + offsetPx
-        left = triggerRect.left + triggerRect.width / 2 - popoverRect.width / 2
-        break
-      case 'bottom-left':
-        top = triggerRect.bottom + offsetPx
-        left = triggerRect.left
-        break
-      case 'bottom-right':
-        top = triggerRect.bottom + offsetPx
-        left = triggerRect.right - popoverRect.width
-        break
-      case 'left':
-        top = triggerRect.top + triggerRect.height / 2 - popoverRect.height / 2
-        left = triggerRect.left - popoverRect.width - offsetPx
-        break
-      case 'left-top':
-        top = triggerRect.top
-        left = triggerRect.left - popoverRect.width - offsetPx
-        break
-      case 'left-bottom':
-        top = triggerRect.bottom - popoverRect.height
-        left = triggerRect.left - popoverRect.width - offsetPx
-        break
-      case 'right':
-        top = triggerRect.top + triggerRect.height / 2 - popoverRect.height / 2
-        left = triggerRect.right + offsetPx
-        break
-      case 'right-top':
-        top = triggerRect.top
-        left = triggerRect.right + offsetPx
-        break
-      case 'right-bottom':
-        top = triggerRect.bottom - popoverRect.height
-        left = triggerRect.right + offsetPx
-        break
-    }
-
-    // 边界检测（先校正下/右越界，再保底不小于 padding，避免超宽/超高内容算出负坐标）
-    const padding = 16
-    if (top + popoverRect.height > window.innerHeight - padding) {
-      top = window.innerHeight - popoverRect.height - padding
-    }
-    if (left + popoverRect.width > window.innerWidth - padding) {
-      left = window.innerWidth - popoverRect.width - padding
-    }
-    if (top < padding) top = padding
-    if (left < padding) left = padding
-
-    popover.style.top = `${top}px`
-    popover.style.left = `${left}px`
-
-    computedPosition.value = props.position
-  })
-  // #endif
-
-  // #ifndef H5
-  // 小程序/App 使用 uni.createSelectorQuery 获取位置
-  nextTick(() => {
-    if (isUnmounted || !isVisible.value) return
-    const query = createScopedSelectorQuery(instance)
-    query
-      .select('.see-tooltip')
-      .boundingClientRect()
-      .select('.see-tooltip__content')
-      .boundingClientRect()
-      .exec((rects) => {
-        if (isUnmounted || !isVisible.value) return
-        const triggerRect = rects?.[0]
-        const popoverRect = rects?.[1]
-        if (!triggerRect) return
-        const systemInfo = uni.getSystemInfoSync()
-        const offsetPx = (props.offset / 750) * systemInfo.windowWidth
-        const screenWidth = systemInfo.windowWidth
-        const screenHeight = systemInfo.windowHeight
-        const popoverW = popoverRect?.width || 200
-        const popoverH = popoverRect?.height || 60
-
-        let top = 0
-        let left = 0
-
-        switch (props.position) {
-          case 'top':
-            top = triggerRect.top - popoverH - offsetPx
-            left = triggerRect.left + triggerRect.width / 2 - popoverW / 2
-            break
-          case 'top-left':
-            top = triggerRect.top - popoverH - offsetPx
-            left = triggerRect.left
-            break
-          case 'top-right':
-            top = triggerRect.top - popoverH - offsetPx
-            left = triggerRect.right - popoverW
-            break
-          case 'bottom':
-            top = triggerRect.bottom + offsetPx
-            left = triggerRect.left + triggerRect.width / 2 - popoverW / 2
-            break
-          case 'bottom-left':
-            top = triggerRect.bottom + offsetPx
-            left = triggerRect.left
-            break
-          case 'bottom-right':
-            top = triggerRect.bottom + offsetPx
-            left = triggerRect.right - popoverW
-            break
-          case 'left':
-            top = triggerRect.top + triggerRect.height / 2 - popoverH / 2
-            left = triggerRect.left - popoverW - offsetPx
-            break
-          case 'left-top':
-            top = triggerRect.top
-            left = triggerRect.left - popoverW - offsetPx
-            break
-          case 'left-bottom':
-            top = triggerRect.bottom - popoverH
-            left = triggerRect.left - popoverW - offsetPx
-            break
-          case 'right':
-            top = triggerRect.top + triggerRect.height / 2 - popoverH / 2
-            left = triggerRect.right + offsetPx
-            break
-          case 'right-top':
-            top = triggerRect.top
-            left = triggerRect.right + offsetPx
-            break
-          case 'right-bottom':
-            top = triggerRect.bottom - popoverH
-            left = triggerRect.right + offsetPx
-            break
-          default:
-            top = triggerRect.bottom + offsetPx
-            left = triggerRect.left
-        }
-
-        // 边界检测（先校正下/右越界，再保底不小于 padding，避免超宽/超高内容算出负坐标）
-        const padding = 16
-        if (top + popoverH > screenHeight - padding) {
-          top = screenHeight - popoverH - padding
-        }
-        if (left + popoverW > screenWidth - padding) {
-          left = screenWidth - popoverW - padding
-        }
-        if (top < padding) top = padding
-        if (left < padding) left = padding
-
-        computedPosition.value = props.position
-
-        // 通过响应式状态更新位置
-        tooltipTop.value = top
-        tooltipLeft.value = left
-      })
-  })
-  // #endif
 }
 
 // ==================== 显示/隐藏 ====================

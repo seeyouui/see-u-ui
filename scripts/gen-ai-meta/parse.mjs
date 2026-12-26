@@ -1,6 +1,7 @@
 // 解析器：从 vue(defineProps/defineEmits/slot) 与 type.ts 抽取 API
 import fs from 'node:fs'
 import path from 'node:path'
+import ts from 'typescript'
 
 /** 从 JSDoc 描述中拆出 @default（支持引号内空格，如 CSS var()） */
 export function splitDefaultDesc(desc) {
@@ -10,7 +11,9 @@ export function splitDefaultDesc(desc) {
   const before = desc.slice(0, idx).trim()
   let rest = desc.slice(idx + '@default'.length).trim()
   let def
-  if (rest.startsWith("'") || rest.startsWith('"')) {
+  if (rest.startsWith('{') || rest.startsWith('[')) {
+    return { default: rest, description: before }
+  } else if (rest.startsWith("'") || rest.startsWith('"')) {
     const q = rest[0]
     let i = 1
     while (i < rest.length) {
@@ -32,162 +35,141 @@ export function splitDefaultDesc(desc) {
   return { default: def, description }
 }
 
-/** 提取平衡括号内容：从 startIdx(指向左括号 open) 起，返回内部文本 */
-function extractBalanced(text, startIdx, open, close) {
-  let depth = 0
-  let i = startIdx
-  for (; i < text.length; i++) {
-    if (text[i] === open) depth++
-    else if (text[i] === close) {
-      depth--
-      if (depth === 0) return { body: text.slice(startIdx + 1, i), end: i }
-    }
-  }
-  return null
+// 只解析声明，不执行组件代码。TypeScript 会保留多行联合类型、嵌套对象和元组的边界。
+function sourceFile(source) {
+  const blocks = [...(source ?? '').matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
+  const code = blocks.length ? blocks.map((block) => block[1]).join('\n') : (source ?? '')
+  return ts.createSourceFile('component.ts', code, ts.ScriptTarget.Latest, true)
 }
 
-/** 解析形如 `/** 描述 *\/ name?: type` 的属性行块 */
-function parsePropEntries(body) {
-  const props = []
-  // 按行扫描，累积注释，遇到 `name?: type` 收集
-  const lines = body.split('\n')
-  let pendingDesc = ''
-  for (let raw of lines) {
-    const line = raw.trim()
-    if (!line) continue
-    // 单行块注释 /** xxx */
-    const inline = line.match(/^\/\*\*\s*(.*?)\s*\*\/$/)
-    if (inline) {
-      pendingDesc = inline[1]
-      continue
-    }
-    if (line.startsWith('/**') || line.startsWith('*') || line.startsWith('//') || line.startsWith('*/')) {
-      const m = line.replace(/^\/\*\*|^\*\/?|\*\/$/g, '').trim()
-      if (!m) continue
-      // @default 等标签不得覆盖已有说明；拼到描述末尾供 web-types / llms 拆分
-      if (m.startsWith('@default')) {
-        const def = m.replace(/^@default\s*/, '').trim()
-        pendingDesc = pendingDesc ? pendingDesc + ' @default ' + def : '@default ' + def
-        continue
-      }
-      if (m.startsWith('@')) continue
-      pendingDesc = pendingDesc ? pendingDesc + ' ' + m : m
-      continue
-    }
-    // 属性: name?: type  (type 可能含 | 和 <>，取到行尾的分号/逗号/换行前)
-    const pm = line.match(/^([a-zA-Z_$][\w$]*)\s*(\?)?\s*:\s*(.+?)[;,]?$/)
-    if (pm) {
-      const split = splitDefaultDesc(pendingDesc)
-      props.push({
-        name: pm[1],
-        required: !pm[2],
-        type: pm[3].replace(/import\(['"]vue['"]\)\./g, '').trim(),
-        description: split.description,
-        default: split.default
-      })
-      pendingDesc = ''
-    }
+function declaredMembers(file, name) {
+  for (const node of file.statements) {
+    if (node.name?.text !== name) continue
+    if (ts.isInterfaceDeclaration(node)) return node.members
+    if (ts.isTypeAliasDeclaration(node) && ts.isTypeLiteralNode(node.type)) return node.type.members
   }
-  return props
 }
 
-/** 顺着 import type { Iface } from '../xxx/type' 读兄弟组件 type.ts */
-function resolveImportedIface(vueSrc, ifaceName, dir) {
-  if (!dir) return []
-  const impRe = new RegExp('import\\s+type\\s*\\{[^}]*\\b' + ifaceName + '\\b[^}]*\\}\\s*from\\s*[\'"]([^\'"]+)[\'"]')
-  const m = vueSrc.match(impRe)
-  if (!m) return []
-  let rel = m[1]
-  if (!/\.(ts|js)$/.test(rel)) rel += '.ts'
-  const target = path.resolve(dir, rel)
-  const src = readIfExists(target)
-  if (!src) return []
-  return parseIfaceFromType(src, ifaceName)
-}
-
-/**
- * 从 vue 源码解析 props（内联 defineProps<{...}>）或从 type.ts / import 接口解析
- * @param {string} dir 组件目录（用于跟随相对 import）
- */
-export function parseProps(vueSrc, typeSrc, propsIfaceName, dir) {
-  if (vueSrc) {
-    const dp = vueSrc.search(/defineProps\s*</)
-    if (dp !== -1) {
-      const braceIdx = vueSrc.indexOf('{', dp)
-      const angleClose = vueSrc.indexOf('>', dp)
-      // 泛型是内联对象 {…}
-      if (braceIdx !== -1 && braceIdx < angleClose + 3) {
-        const b = extractBalanced(vueSrc, braceIdx, '{', '}')
-        if (b) return parsePropEntries(b.body)
-      }
-      // 泛型引用接口 defineProps<SeeXxxProps>()：type.ts → vue 内部 → 跟随 import
-      const refm = vueSrc.slice(dp).match(/defineProps\s*<\s*([A-Za-z_$][\w$]*)\s*>/)
-      if (refm) {
-        const fromType = typeSrc ? parseIfaceFromType(typeSrc, refm[1]) : []
-        if (fromType.length) return fromType
-        const fromVue = parseIfaceFromType(vueSrc, refm[1])
-        if (fromVue.length) return fromVue
-        const fromImport = resolveImportedIface(vueSrc, refm[1], dir)
-        if (fromImport.length) return fromImport
-      }
+function resolveMembers(vue, types, type, fallback, dir) {
+  if (type && ts.isTypeLiteralNode(type)) return type.members
+  const name = type?.typeName?.text || fallback
+  if (!name) return []
+  const local = declaredMembers(vue, name) || declaredMembers(types, name)
+  if (local) return local
+  if (dir) {
+    for (const statement of vue.statements) {
+      if (!ts.isImportDeclaration(statement)) continue
+      const binding = statement.importClause?.namedBindings?.elements?.find((item) => item.name.text === name)
+      const from = statement.moduleSpecifier.text
+      if (!binding || !from.startsWith('.')) continue
+      const source = readIfExists(path.resolve(dir, /\.(ts|js)$/.test(from) ? from : from + '.ts'))
+      return declaredMembers(sourceFile(source), binding.propertyName?.text || name) ?? []
     }
-  }
-  if (typeSrc && propsIfaceName) {
-    return parseIfaceFromType(typeSrc, propsIfaceName)
   }
   return []
 }
 
-/** 从 type.ts 抽取指定 interface 的属性 */
-export function parseIfaceFromType(typeSrc, ifaceName) {
-  // 支持泛型 interface Name<T = ...> { 与 type Name = { 两种
-  const re = new RegExp('(?:interface|type)\\s+' + ifaceName + '\\s*(?:<[^>]*>)?\\s*=?\\s*\\{')
-  const m = typeSrc.search(re)
-  if (m === -1) return []
-  const braceIdx = typeSrc.indexOf('{', m)
-  const b = extractBalanced(typeSrc, braceIdx, '{', '}')
-  if (!b) return []
-  return parsePropEntries(b.body)
+function description(node) {
+  const doc = node.jsDoc?.at(-1)
+  if (!doc) return ''
+  return doc
+    .getText()
+    .slice(3, -2)
+    .split(/\r?\n/)
+    .map((line) => line.trim().replace(/^\*\s*/, ''))
+    .filter((line) => line && (!line.startsWith('@') || line.startsWith('@default')))
+    .join(' ')
 }
 
-/** 解析 emits：vue 的 defineEmits<{...}> 里的 (e: 'name', ...) */
-export function parseEmits(vueSrc) {
-  if (!vueSrc) return []
-  const de = vueSrc.search(/defineEmits\s*</)
-  if (de === -1) return []
-  const braceIdx = vueSrc.indexOf('{', de)
-  const b = extractBalanced(vueSrc, braceIdx, '{', '}')
-  if (!b) return []
-  const emits = []
-  const lines = b.body.split('\n')
-  let pendingDesc = ''
-  for (const raw of lines) {
-    const line = raw.trim()
-    if (!line) continue
-    const inline = line.match(/^\/\*\*\s*(.*?)\s*\*\/$/)
-    if (inline) {
-      pendingDesc = inline[1]
-      continue
-    }
-    if (line.startsWith('/**') || line.startsWith('*')) {
-      const mm = line.replace(/^\/\*\*|^\*\/?|\*\/$/g, '').trim()
-      if (!mm) continue
-      if (mm.startsWith('@default')) {
-        const def = mm.replace(/^@default\s*/, '').trim()
-        pendingDesc = pendingDesc ? pendingDesc + ' @default ' + def : '@default ' + def
-        continue
-      }
-      if (mm.startsWith('@')) continue
-      pendingDesc = pendingDesc ? pendingDesc + ' ' + mm : mm
-      continue
-    }
-    const em = line.match(/\(\s*e\s*:\s*['"]([^'"]+)['"]\s*(?:,\s*(.+?))?\)\s*:/)
-    if (em) {
-      emits.push({ name: em[1], payload: (em[2] || '').trim(), description: pendingDesc })
-      pendingDesc = ''
-    }
+function typeText(node) {
+  const raw = node.getText()
+  if (!raw.includes('\n')) return raw
+  if (ts.isUnionTypeNode(node)) return node.types.map(typeText).join(' | ')
+  if (ts.isTypeLiteralNode(node)) return '{ ' + node.members.map((m) => typeText(m).replace(/[;,]$/, '')).join('; ') + ' }'
+  return raw.replace(/\s*\r?\n\s*/g, ' ')
+}
+
+// 仅读取可静态表示的字面量和数组/对象工厂。函数调用、外部引用等动态表达式留空。
+function literalDefault(node) {
+  if (!node) return
+  if (ts.isArrowFunction(node)) return literalDefault(node.body)
+  if (ts.isParenthesizedExpression(node) || ts.isAsExpression(node)) return literalDefault(node.expression)
+  if (ts.isArrayLiteralExpression(node)) {
+    if (node.elements.every((item) => literalDefault(item) != null)) return typeText(node)
+  } else if (ts.isObjectLiteralExpression(node)) {
+    if (node.properties.every((p) => ts.isPropertyAssignment(p) && !ts.isComputedPropertyName(p.name) && literalDefault(p.initializer) != null))
+      return typeText(node)
+  } else if (ts.isStringLiteral(node) || ts.isNumericLiteral(node) || /^(?:true|false|null|Infinity|-\d+(?:\.\d+)?)$/.test(node.getText())) {
+    return node.getText()
   }
-  return emits
+}
+
+function propsOf(members, defaults) {
+  return members.filter(ts.isPropertySignature).map((node) => {
+    const split = splitDefaultDesc(description(node))
+    return {
+      name: node.name.text,
+      required: !node.questionToken,
+      type: typeText(node.type).replace(/import\(['"]vue['"]\)\./g, ''),
+      description: split.description,
+      default: split.default ?? defaults?.get(node.name.text)
+    }
+  })
+}
+
+function eventsOf(members) {
+  const events = []
+  for (const node of members) {
+    let name, params
+    if (ts.isPropertySignature(node) && ts.isTupleTypeNode(node.type)) {
+      name = node.name.text
+      params = node.type.elements
+    } else if (ts.isCallSignatureDeclaration(node)) {
+      name = node.parameters[0]?.type?.literal?.text
+      params = node.parameters.slice(1)
+    }
+    if (name) events.push({ name, payload: params.map(typeText).join(', '), description: description(node) })
+  }
+  return events
+}
+
+export function parseComponent(vueSrc, typeSrc, propsIfaceName, dir) {
+  const vue = sourceFile(vueSrc)
+  const types = sourceFile(typeSrc)
+  const defaults = new Map()
+  let props, emits
+  function visit(node) {
+    if (ts.isCallExpression(node)) {
+      if (node.expression.text === 'defineProps') {
+        props = node.typeArguments?.[0]
+        const parent = node.parent
+        if (ts.isCallExpression(parent) && parent.expression.text === 'withDefaults' && ts.isObjectLiteralExpression(parent.arguments[1])) {
+          for (const field of parent.arguments[1].properties) {
+            if (ts.isPropertyAssignment(field)) defaults.set(field.name.text, literalDefault(field.initializer))
+          }
+        }
+      }
+      if (node.expression.text === 'defineEmits') emits = node.typeArguments?.[0]
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(vue)
+  return {
+    props: propsOf(resolveMembers(vue, types, props, propsIfaceName, dir), defaults),
+    emits: eventsOf(resolveMembers(vue, types, emits, undefined, dir))
+  }
+}
+
+export function parseProps(...args) {
+  return parseComponent(...args).props
+}
+
+export function parseEmits(...args) {
+  return parseComponent(...args).emits
+}
+
+export function parseIfaceFromType(typeSrc, ifaceName) {
+  return propsOf(declaredMembers(sourceFile(typeSrc), ifaceName) ?? [])
 }
 
 /** 解析 slot：模板里的 <slot name="xxx"> 与默认 <slot> */

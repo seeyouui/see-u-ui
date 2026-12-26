@@ -36,6 +36,7 @@
     <see-fab position="left-top" icon="★" size="small" shape="square" type="warning" @on-click="onClick" />
     <see-fab position="right-top" icon="✕" type="error" :is-disabled="true" />
     <see-fab icon="✥" type="info" :is-draggable="true" :bottom="240" :right="20" @on-drag-end="onDragEnd" @on-click="onClick" />
+    <see-toast />
   </see-config>
 </template>
 

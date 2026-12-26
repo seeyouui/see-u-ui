@@ -1,23 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { defineComponent, h } from 'vue'
-import SeeAvatar from '../../uni_modules/see-u-ui/components/see-avatar/see-avatar.vue'
+import { SeeAvatar } from '../../uni_modules/see-u-ui/components/see-avatar'
 
-const SeeIconStub = defineComponent({
-  name: 'SeeIcon',
-  props: {
-    name: { type: String, default: '' },
-    size: { type: [String, Number], default: '' },
-    color: { type: String, default: '' }
-  },
-  setup: (props) => () => h('text', { class: 'see-icon-stub' }, props.name || '')
-})
-
-const mountAvatar = (props: Record<string, unknown> = {}) =>
-  mount(SeeAvatar, {
-    props,
-    global: { stubs: { 'see-icon': SeeIconStub } }
-  })
+const mountAvatar = (props: Record<string, unknown> = {}) => mount(SeeAvatar, { props })
 
 describe('SeeAvatar', () => {
   it('renders image when src provided', () => {
@@ -59,8 +44,8 @@ describe('SeeAvatar', () => {
     expect(wrapper.find('.see-avatar__text').exists()).toBe(true)
   })
 
-  it('renders icon placeholder when no src/text', () => {
+  it('renders the icon placeholder without global component registration', () => {
     const wrapper = mountAvatar({})
-    expect(wrapper.find('.see-icon-stub').exists()).toBe(true)
+    expect(wrapper.get('.see-avatar__icon .see-icon__text').text()).toBe('👤')
   })
 })

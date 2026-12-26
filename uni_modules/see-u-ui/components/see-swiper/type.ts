@@ -62,7 +62,7 @@ export interface SeeSwiperProps {
   activeColor?: string
   /**
    * 指示器默认颜色
-   * @default 'rgba(255,255,255,0.5)'
+   * @default 'var(--see-swiper-indicator-color)'
    */
   inactiveColor?: string
   /**

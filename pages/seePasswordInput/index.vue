@@ -7,6 +7,7 @@
       <text class="title">{{ t('passwordInput.demo.plain') }}</text>
       <see-password-input v-model="value2" :is-mask="false" />
     </view>
+    <see-toast />
   </see-config>
 </template>
 
@@ -20,7 +21,7 @@ useNavbarI18n('navbar.seePasswordInput')
 const value1 = ref('')
 const value2 = ref('')
 
-const onComplete = (v: string) => toast.success(t('passwordInput.demo.toastComplete') + v)
+const onComplete = () => toast.success(t('passwordInput.demo.toastComplete'))
 </script>
 
 <style lang="scss" scoped>

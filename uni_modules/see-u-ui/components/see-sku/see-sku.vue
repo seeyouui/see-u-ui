@@ -200,33 +200,24 @@ watch(
   { immediate: true, deep: true }
 )
 
-const getSpecIds = ({ specs }: SeeSkuListItem): Array<string | number> => {
-  if (Array.isArray(specs)) return specs
+const getSpecIds = ({ specs }: SeeSkuListItem): string[] => {
+  if (Array.isArray(specs)) return specs.map(String)
   return safeSkuTree.value.map((tree, index) => {
     const key = tree.key || tree.name
-    return specs[key] ?? specs['s' + (index + 1)]
+    return String(specs[key] ?? specs['s' + (index + 1)])
   })
 }
 
-const matchesPartial = (item: SeeSkuListItem, draft: Array<string | number | null>) => {
-  const ids = getSpecIds(item)
-  for (let i = 0; i < draft.length; i++) {
-    const picked = draft[i]
-    if (picked === null || picked === undefined || picked === '') continue
-    if (String(ids[i]) !== String(picked)) return false
-  }
-  return true
-}
+const isBlank = (id: string | number | null | undefined) => id === null || id === undefined || id === ''
+const selectedIds = computed(() => selected.value.map((id) => (isBlank(id) ? null : String(id))))
+const skuRows = computed(() => safeSkuList.value.map((item) => ({ item, ids: getSpecIds(item) })))
+const stockedRows = computed(() => skuRows.value.filter(({ item }) => item.stock > 0))
 
 const matchedSku = computed<SeeSkuListItem | null>(() => {
-  if (!safeSkuTree.value.length) return null
-  if (selected.value.some((v) => v === null || v === undefined || v === '')) return null
-  return (
-    safeSkuList.value.find((item) => {
-      const ids = getSpecIds(item)
-      return ids.every((id, index) => String(id) === String(selected.value[index]))
-    }) || null
-  )
+  const picked = selectedIds.value
+  if (!picked.length || picked.includes(null)) return null
+  // 完整匹配保留列表顺序，即使首个匹配项已售罄。
+  return skuRows.value.find(({ ids }) => ids.every((id, index) => id === String(picked[index])))?.item ?? null
 })
 
 const isComplete = computed(() => !!matchedSku.value)
@@ -300,15 +291,31 @@ const selectedTip = computed(() => {
 
 const isSelected = (treeIndex: number, id: string | number) => String(selected.value[treeIndex]) === String(id)
 
+/** 某个选项可选，当且仅当有货的 SKU 满足其余维度的所有已选值。 */
+const availableIds = computed(() => {
+  const picked = selectedIds.value
+  const choices = safeSkuTree.value.map(() => new Set<string>())
+  stockedRows.value.forEach(({ ids }) => {
+    let mismatch = -1
+    for (let i = 0; i < picked.length; i++) {
+      if (picked[i] === null || picked[i] === String(ids[i])) continue
+      // 两处不匹配时，单独切换任一规格都无法命中此 SKU。
+      if (mismatch !== -1) return
+      mismatch = i
+    }
+    if (mismatch !== -1) {
+      choices[mismatch].add(String(ids[mismatch]))
+    } else {
+      for (let i = 0; i < choices.length; i++) choices[i].add(String(ids[i]))
+    }
+  })
+  return choices
+})
+
 const isValueDisabled = (treeIndex: number, value: SeeSkuTreeValue) => {
   if (value.isDisabled) return true
-  const draft = selected.value.slice()
-  draft[treeIndex] = value.id
-  const candidates = safeSkuList.value.filter((item) => matchesPartial(item, draft))
-  if (!candidates.length) return true
-  const hasStock = candidates.some((item) => item.stock > 0)
-  if (!hasStock && props.isHideSoldout) return true
-  return !hasStock
+  const choices = availableIds.value[treeIndex]
+  return isBlank(value.id) ? choices.size === 0 : !choices.has(String(value.id))
 }
 
 const buildDetail = (): SeeSkuSelectedDetail => ({

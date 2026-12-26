@@ -17,6 +17,10 @@ const meta: ComponentMeta = {
     {
       title: '带标题与描述',
       code: '<see-action-sheet v-model:show="show" title="标题" description="这是一段描述文字" :actions="actions" @on-cancel="onCancel" />'
+    },
+    {
+      title: '展示禁用选项',
+      code: `<see-action-sheet v-model:show="show" :actions="[{ name: '查看详情' }, { name: '分享', isDisabled: true }]" />`
     }
   ]
 }

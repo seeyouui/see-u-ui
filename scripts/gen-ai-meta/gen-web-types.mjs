@@ -20,46 +20,15 @@ function toKebab(name) {
   return name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 }
 
-// 从 description 中拆出 @default（支持引号内空格）；优先用 registry 的 default 字段
-function splitDefault(desc) {
-  if (!desc) return { def: undefined, text: '' }
-  const idx = desc.indexOf('@default')
-  if (idx < 0) return { def: undefined, text: desc.trim() }
-  const before = desc.slice(0, idx).trim()
-  let rest = desc.slice(idx + '@default'.length).trim()
-  let def
-  if (rest.startsWith("'") || rest.startsWith('"')) {
-    const q = rest[0]
-    let i = 1
-    while (i < rest.length) {
-      if (rest[i] === '\\') {
-        i += 2
-        continue
-      }
-      if (rest[i] === q) break
-      i++
-    }
-    def = rest.slice(0, i + 1)
-    rest = rest.slice(i + 1).trim()
-  } else {
-    const m = rest.match(/^(\S+)/)
-    def = m ? m[1] : undefined
-    rest = m ? rest.slice(m[1].length).trim() : ''
-  }
-  const text = [before, rest].filter(Boolean).join(' ').trim()
-  return { def, text }
-}
-
+// 默认值和说明已经由注册表生成器统一解析。
 function mapProp(p) {
-  const split = splitDefault(p.description)
-  const def = p.default !== undefined && p.default !== null ? p.default : split.def
-  const text = p.default !== undefined && p.default !== null ? p.description || '' : split.text
+  const { description: text, default: def } = p
   const attr = {
     name: p.name,
     value: { kind: 'expression', type: p.type }
   }
   if (text) attr.description = text
-  if (def !== undefined) attr.default = def
+  if (def != null) attr.default = def
   if (p.required) attr.required = true
   return attr
 }

@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { nextTick, reactive } from 'vue'
 import SeeSku from '@/uni_modules/see-u-ui/components/see-sku/see-sku.vue'
 
 const skuTree = [
@@ -67,6 +67,39 @@ describe('SeeSku (MP-WEIXIN)', () => {
     const values = w.findAll('.see-sku__value')
     expect(values[3].classes()).toContain('see-sku__value--disabled')
     expect(values[3].attributes('tabindex')).toBe('-1')
+  })
+
+  it('三维规格仅开放其余两项匹配且有货的选项，补货和清空时同步更新', async () => {
+    const rows = reactive([
+      { id: 1, price: 10, stock: 2, specs: ['c1', 's1', 0] },
+      { id: 2, price: 12, stock: 0, specs: ['c1', 's2', 0] },
+      { id: 3, price: 11, stock: 3, specs: ['c2', 's2', 1] }
+    ])
+    const w = mountSku({
+      skuTree: [
+        ...skuTree,
+        {
+          name: '版型',
+          values: [
+            { id: '0', name: '常规' },
+            { id: 1, name: '宽松' }
+          ]
+        }
+      ],
+      skuList: rows,
+      modelValue: ['c1', 's1', '0']
+    })
+    const values = w.findAll('.see-sku__value')
+    const enabled = () => values.map((el) => el.attributes('tabindex') === '0')
+    expect(enabled()).toEqual([true, false, true, false, true, false])
+    rows[1].stock = 1
+    await nextTick()
+    expect(enabled()).toEqual([true, false, true, true, true, false])
+    await values[3].trigger('tap')
+    expect(w.emitted('onSelect')?.at(-1)?.[0]).toMatchObject({ selected: ['c1', 's2', '0'], sku: { id: 2 } })
+    await w.setProps({ modelValue: [] })
+    expect(enabled()).toEqual([true, true, true, true, true, true])
+    w.unmount()
   })
 
   it('skuTree、skuList、goods 无效或含 null 项时不报错', () => {

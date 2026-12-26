@@ -14,8 +14,8 @@ const meta: ComponentMeta = {
       code: "<see-avatar-group :avatars=\"[{ text: 'A' }, { text: 'B' }, { src: 'https://www.seeuui.cn/logo.png' }]\" />"
     },
     {
-      title: '限制数量',
-      code: '<see-avatar-group :max="3" :avatars="list" />'
+      title: '显示两个头像和 +2 徽标',
+      code: `<see-avatar-group :max="3" :avatars="[{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }]" />`
     }
   ]
 }

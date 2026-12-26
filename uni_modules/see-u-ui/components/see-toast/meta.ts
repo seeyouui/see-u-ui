@@ -13,7 +13,15 @@ const meta: ComponentMeta = {
   examples: [
     {
       title: '命令式调用',
-      code: "import { toast } from '@/uni_modules/see-u-ui'\ntoast.success('保存成功')\ntoast.loading('加载中...')\ntoast.show({ message: '自定义提示', type: 'info', position: 'top' })"
+      code: `<script setup lang="ts">
+import { toast } from '@/uni_modules/see-u-ui'
+const showMessage = () => toast.show({ message: '保存成功', type: 'success', position: 'top' })
+</script>
+
+<template>
+  <see-toast />
+  <see-button title="保存" @click="showMessage" />
+</template>`
     },
     {
       title: '组件式调用',

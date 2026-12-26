@@ -35,6 +35,7 @@
       <see-button :title="t('actionSheet.demo.noCancelBtn')" type="primary" is-ripple @click="show5 = true" />
       <see-action-sheet v-model:show="show5" :actions="basicActions" :is-show-cancel-btn="false" @on-select="onSelect" />
     </view>
+    <see-toast />
   </see-config>
 </template>
 

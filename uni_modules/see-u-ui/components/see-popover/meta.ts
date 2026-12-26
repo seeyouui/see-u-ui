@@ -16,7 +16,7 @@ const meta: ComponentMeta = {
     },
     {
       title: '带标题与箭头',
-      code: '<see-popover v-model:show="show" position="top" title="提示" :is-show-arrow="true">\n  <text>悬浮查看</text>\n  <template #content><text>详细说明内容</text></template>\n</see-popover>'
+      code: '<see-popover v-model:show="show" position="top" title="提示" :is-show-arrow="true">\n  <text>点击查看</text>\n  <template #content><text>详细说明内容</text></template>\n</see-popover>'
     }
   ]
 }

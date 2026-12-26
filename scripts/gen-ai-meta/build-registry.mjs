@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import url from 'node:url'
-import { parseProps, parseEmits, parseSlots, readIfExists, collectTypeAliases, inlineAliases } from './parse.mjs'
+import { parseComponent, parseSlots, readIfExists, collectTypeAliases, inlineAliases } from './parse.mjs'
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '../..')
@@ -49,11 +49,10 @@ async function main() {
 
     const name = (meta && meta.name) || pascal
     const propsIface = name + 'Props'
-    let props = parseProps(vueSrc, typeSrc, propsIface, dir)
+    const api = parseComponent(vueSrc, typeSrc, propsIface, dir)
     // 内联联合字面量别名（type.ts + vue 两处别名合并），提升 AI 对合法取值的识别
     const aliases = { ...collectTypeAliases(typeSrc), ...collectTypeAliases(vueSrc) }
-    props = inlineAliases(props, aliases)
-    const emits = parseEmits(vueSrc)
+    const props = inlineAliases(api.props, aliases)
     const slots = parseSlots(vueSrc)
     if (props.length === 0) report.noProps.push(slug)
 
@@ -66,7 +65,7 @@ async function main() {
       description: (meta && meta.description) || '',
       docUrl: (meta && meta.docUrl) || '',
       props,
-      emits,
+      emits: api.emits,
       slots,
       examples: (meta && meta.examples) || [],
       related: (meta && meta.related) || []

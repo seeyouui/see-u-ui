@@ -19,7 +19,13 @@ export function createApp() {
   const app = createSSRApp(App)
   // Demo pages use *.demo.* copy; keep it out of production built-ins.
   const i18n = createI18n({ messages: demoMessages })
+  // #ifdef H5
+  // easycom keeps each demo's components in the route that uses them.
+  app.use(i18n)
+  // #endif
+  // #ifndef H5
   app.use(SeeYouUI, { i18n })
+  // #endif
   return {
     app
   }

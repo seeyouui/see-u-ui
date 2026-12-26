@@ -20,19 +20,21 @@
         />
       </view>
       <view
-        v-if="overflowCount > 0"
+        v-if="overflowBadge"
         class="see-avatar-group__item see-avatar-group__overflow"
         :style="itemStyle(visibleAvatars.length)"
         @tap.stop="onItemClick(-1, null)"
       >
         <see-avatar
-          :text="'+' + overflowCount"
+          :text="overflowBadge.text"
           :size="size"
           :shape="shape"
           :bg-color="overflowBgColor"
           :color="overflowTextColor"
           aria-label="more avatars"
-        />
+        >
+          <text class="see-avatar__text" :style="overflowBadge.style">{{ overflowBadge.text }}</text>
+        </see-avatar>
       </view>
     </slot>
   </view>
@@ -51,6 +53,7 @@
  * @event {Function} onClick 点击头像或溢出徽标
  */
 import { computed } from 'vue'
+import SeeAvatar from '../see-avatar/see-avatar.vue'
 import type { AvatarGroupItem, SeeAvatarGroupEmits, SeeAvatarGroupProps } from './type'
 
 defineOptions({ name: 'SeeAvatarGroup' })
@@ -72,15 +75,17 @@ const emit = defineEmits<SeeAvatarGroupEmits>()
 
 const list = computed(() => props.avatars || [])
 
-const overflowCount = computed(() => {
-  const max = Math.max(1, props.max || 1)
-  return Math.max(0, list.value.length - max)
-})
-
 const visibleAvatars = computed(() => {
   const max = Math.max(1, props.max || 1)
-  if (overflowCount.value > 0) return list.value.slice(0, max - 1)
-  return list.value.slice(0, max)
+  return list.value.length > max ? list.value.slice(0, max - 1) : list.value
+})
+
+const overflowBadge = computed(() => {
+  const hidden = list.value.length - visibleAvatars.value.length
+  if (!hidden) return null
+  // 数字徽标不走姓名缩写，多位数字按头像尺寸等比缩小。
+  const text = '+' + hidden
+  return { text, style: { fontSize: Math.min(1, 3 / text.length) + 'em' } }
 })
 
 const spacingValue = computed(() => {
@@ -114,5 +119,10 @@ const onItemClick = (index: number, item: AvatarGroupItem | null) => {
   display: inline-flex;
   position: relative;
   overflow: hidden;
+}
+
+.see-avatar__text {
+  line-height: 1;
+  font-weight: 600;
 }
 </style>
