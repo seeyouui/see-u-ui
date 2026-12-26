@@ -17,6 +17,10 @@ const meta: ComponentMeta = {
     {
       title: '样式注入与图片预览',
       code: '<see-parse :content="html" :tagStyle="{ p: \'color: #666\', img: \'max-width: 100%\' }" :previewImage="true" @on-img-tap="onImgTap" @on-link-tap="onLinkTap" />'
+    },
+    {
+      title: '小程序通过 tag-style 给原生富文本里的段落设置间距',
+      code: `<see-parse content="<p>第一段</p><p>第二段</p>" :tag-style="{ p: 'margin: 8px 0' }" />`
     }
   ]
 }

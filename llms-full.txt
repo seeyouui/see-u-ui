@@ -5155,6 +5155,9 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```html
 <see-parse :content="html" :tagStyle="{ p: 'color: #666', img: 'max-width: 100%' }" :previewImage="true" @on-img-tap="onImgTap" @on-link-tap="onLinkTap" />
 ```
+```html
+<see-parse content="<p>第一段</p><p>第二段</p>" :tag-style="{ p: 'margin: 8px 0' }" />
+```
 
 ## 业务组件
 

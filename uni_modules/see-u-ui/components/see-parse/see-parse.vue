@@ -293,6 +293,7 @@ onMounted(() => {
     display: block;
     width: 100%;
 
+    /* #ifdef H5 */
     &--h5 {
       /* H5 v-html 模式下，部分常见标签的兜底样式（scoped 下需配合深度选择器） */
       :deep(img) {
@@ -346,6 +347,7 @@ onMounted(() => {
         margin: 12px 0;
       }
     }
+    /* #endif */
   }
 }
 </style>
