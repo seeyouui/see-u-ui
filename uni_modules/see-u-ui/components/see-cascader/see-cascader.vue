@@ -143,6 +143,7 @@
  * @property {String}   separator             触发区选中文本分隔符（默认 ' / '）
  * @property {Boolean}  isCloseOnSelectLeaf   选中叶子后是否自动确认关闭（默认 true）
  */
+import { navigationIndex, focusIndexed } from '../../utils/shared/option-navigation'
 import { ref, computed, watch, inject, nextTick, onBeforeUnmount } from 'vue'
 import { formKey } from '../../utils/shared/form-keys'
 import { useI18n } from '../../locale'
@@ -725,19 +726,10 @@ const tabIndex = (index: number) => {
   return index === focusableIndex.value ? 0 : -1
 }
 
-function getRootEl(): HTMLElement | null {
-  const raw = rootRef.value as { $el?: HTMLElement } | HTMLElement | null
-  if (!raw) return null
-  return ('$el' in raw ? raw.$el : (raw as HTMLElement)) || null
-}
-
-function focusBySelector(selector: string, index: number): void {
+function focusByClass(className: string, index: number): void {
   nextTick(() => {
     if (isUnmounted) return
-    const root = getRootEl()
-    const items = root && root.querySelectorAll ? root.querySelectorAll(selector) : null
-    const el = items ? (Array.from(items).find((n) => n.getAttribute('data-index') === String(index)) as HTMLElement | undefined) : undefined
-    if (el && typeof el.focus === 'function') el.focus()
+    focusIndexed(rootRef.value, className, index)
   })
 }
 
@@ -759,30 +751,12 @@ function handleOptionKeydown(e: KeyboardEvent, index: number): void {
     }
     return
   }
-  const enabled = list.map((_, i) => i).filter((i) => !isOptionDisabled(i))
-  if (enabled.length === 0) return
-  const current = enabled.indexOf(index)
-  let target: number | undefined
-  switch (e.key) {
-    case 'ArrowDown':
-      target = enabled[(Math.max(current, 0) + 1) % enabled.length]
-      break
-    case 'ArrowUp':
-      target = enabled[(Math.max(current, 0) - 1 + enabled.length) % enabled.length]
-      break
-    case 'Home':
-      target = enabled[0]
-      break
-    case 'End':
-      target = enabled[enabled.length - 1]
-      break
-    default:
-      return
-  }
+  const target = navigationIndex(e.key, list, index, (_, i) => isOptionDisabled(i), 'vertical')
+  if (target === undefined) return
   e.preventDefault?.()
-  if (target === undefined || target === index) return
+  if (target === index) return
   // 方向键只移动焦点，不改变选中项
-  focusBySelector('.see-cascader__option', target)
+  focusByClass('see-cascader__option', target)
   // #endif
 }
 
@@ -817,7 +791,7 @@ function handleTabKeydown(e: KeyboardEvent, index: number): void {
   e.preventDefault?.()
   if (target === index) return
   handleTabClick(target)
-  focusBySelector('.see-cascader__tab', target)
+  focusByClass('see-cascader__tab', target)
   // #endif
 }
 

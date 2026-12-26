@@ -158,6 +158,8 @@ const handleComplete = () => {
 </script>
 
 <style lang="scss" scoped>
+@import '../_demo.scss';
+
 .gap-12 {
   width: 100%;
   height: 12px;
@@ -170,16 +172,7 @@ const handleComplete = () => {
   display: flex;
   justify-content: space-between;
 }
-.container {
-  width: 100vw;
-  overflow: hidden;
-  padding: 12px;
-  box-sizing: border-box;
-
-  .title {
-    font-size: 18px;
-    color: #999;
-  }
+@include demo-container {
   .content {
     margin-top: 6px;
     margin-bottom: 24px;

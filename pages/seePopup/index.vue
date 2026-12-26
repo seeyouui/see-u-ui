@@ -100,15 +100,9 @@ const show8 = ref(false)
 </script>
 
 <style lang="scss" scoped>
-.title {
-  display: block;
-  padding: 20rpx 30rpx;
-  font-size: 28rpx;
-  color: var(--see-tips-color);
-}
-.demo-content {
-  padding: 0 30rpx 30rpx;
-}
+@import '../_demo.scss';
+
+@include demo-section;
 .popup-content {
   padding: 60rpx 30rpx;
   display: flex;

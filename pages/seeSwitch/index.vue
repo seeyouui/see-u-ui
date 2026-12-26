@@ -73,16 +73,9 @@ const val6 = ref(true)
 </script>
 
 <style lang="scss" scoped>
-.container {
-  width: 100vw;
-  overflow: hidden;
-  padding: 12px;
-  box-sizing: border-box;
+@import '../_demo.scss';
 
-  .title {
-    font-size: 18px;
-    color: #999;
-  }
+@include demo-container {
   .content {
     margin-top: 12px;
     margin-bottom: 24px;
@@ -94,10 +87,7 @@ const val6 = ref(true)
   }
 }
 
-.info {
-  font-size: 12px;
-  color: #999;
-}
+@include demo-info;
 
 .ml-12 {
   margin-left: 12px;

@@ -30,6 +30,7 @@
 </template>
 
 <script lang="ts" setup>
+import { navigationIndex, focusIndexed } from '../../utils/shared/option-navigation'
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import type { SubsectionOption, SeeSubsectionProps, SeeSubsectionEmits } from './type'
 
@@ -153,11 +154,7 @@ const tabIndex = (index: number) => {
 const focusItem = (index: number) => {
   nextTick(() => {
     if (isUnmounted) return
-    const raw = rootRef.value as { $el?: HTMLElement } | HTMLElement | null
-    const root = raw && '$el' in raw ? raw.$el : (raw as HTMLElement | null)
-    const items = root && root.querySelectorAll ? root.querySelectorAll('.see-subsection__item') : null
-    const el = items ? (Array.from(items).find((n) => n.getAttribute('data-index') === String(index)) as HTMLElement | undefined) : undefined
-    if (el && typeof el.focus === 'function') el.focus()
+    focusIndexed(rootRef.value, 'see-subsection__item', index)
   })
 }
 
@@ -172,30 +169,9 @@ const handleKeydown = (e: KeyboardEvent, index: number) => {
     handleClick(list[index])
     return
   }
-  const enabled = visibleIndexes.value.filter((i) => !isItemDisabled(i))
-  if (enabled.length === 0) return
-  const current = enabled.indexOf(index)
-  let target: number | undefined
-  switch (key) {
-    case 'ArrowRight':
-    case 'ArrowDown':
-      target = enabled[(Math.max(current, 0) + 1) % enabled.length]
-      break
-    case 'ArrowLeft':
-    case 'ArrowUp':
-      target = enabled[(Math.max(current, 0) - 1 + enabled.length) % enabled.length]
-      break
-    case 'Home':
-      target = enabled[0]
-      break
-    case 'End':
-      target = enabled[enabled.length - 1]
-      break
-    default:
-      return
-  }
-  e.preventDefault?.()
+  const target = navigationIndex(e.key, list, index, (_, i) => isItemDisabled(i))
   if (target === undefined) return
+  e.preventDefault?.()
   handleClick(list[target])
   focusItem(target)
   // #endif

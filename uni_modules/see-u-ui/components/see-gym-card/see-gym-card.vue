@@ -261,24 +261,9 @@ defineExpose<SeeGymCardExpose>({
 </script>
 
 <style lang="scss" scoped>
-.see-gym-card {
-  padding: 24rpx;
-  border-radius: 20rpx;
-  background: var(--see-bg-color, #fff);
-  box-shadow: var(--see-card-shadow, 0 2rpx 12rpx rgba(0, 0, 0, 0.06));
-  box-sizing: border-box;
-}
+@import '../../utils/shared/_record-card.scss';
 
-.see-gym-card--disabled {
-  opacity: 0.55;
-}
-
-.see-gym-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
-}
+@include see-card-frame('.see-gym-card');
 
 .see-gym-card__title-wrap {
   display: flex;
@@ -298,23 +283,11 @@ defineExpose<SeeGymCardExpose>({
 }
 
 .see-gym-card__plan {
-  overflow: hidden;
-  flex-shrink: 0;
-  max-width: 40%;
-  padding: 2rpx 12rpx;
-  border-radius: 6rpx;
-  font-size: 22rpx;
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-badge;
 }
 
 .see-gym-card__status {
-  flex-shrink: 0;
-  padding: 4rpx 14rpx;
-  border-radius: 8rpx;
-  font-size: 22rpx;
+  @include see-card-status;
   color: var(--see-tips-color, #86909c);
   background: var(--see-bg-color-secondary, #f2f3f5);
 }
@@ -340,32 +313,7 @@ defineExpose<SeeGymCardExpose>({
   background: var(--see-error-light, #ffece8);
 }
 
-.see-gym-card__no-row {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  margin-top: 12rpx;
-}
-
-.see-gym-card__no {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: var(--see-content-color, #4e5969);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.see-gym-card__copy {
-  flex-shrink: 0;
-  padding: 2rpx 12rpx;
-  border: 1rpx solid var(--see-border-three-color, #c9cdd4);
-  border-radius: 6rpx;
-}
-
-.see-gym-card__copy-text {
-  font-size: 20rpx;
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-number('.see-gym-card');
 
 .see-gym-card__meta-row {
   display: flex;
@@ -386,11 +334,7 @@ defineExpose<SeeGymCardExpose>({
 }
 
 .see-gym-card__meta-text {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: var(--see-content-color, #4e5969);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-text;
 }
 
 .see-gym-card__coach-row,
@@ -400,10 +344,7 @@ defineExpose<SeeGymCardExpose>({
 
 .see-gym-card__coach,
 .see-gym-card__location {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  min-width: 0;
+  @include see-card-field;
 }
 
 .see-gym-card__location .see-gym-card__label {
@@ -412,10 +353,7 @@ defineExpose<SeeGymCardExpose>({
 
 .see-gym-card__period,
 .see-gym-card__remaining {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  min-width: 0;
+  @include see-card-field;
 }
 
 .see-gym-card__remaining .see-gym-card__label {
@@ -433,29 +371,7 @@ defineExpose<SeeGymCardExpose>({
   color: var(--see-tips-color, #86909c);
 }
 
-.see-gym-card__footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 16rpx;
-  margin-top: 20rpx;
-}
-
-.see-gym-card__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 140rpx;
-  padding: 10rpx 28rpx;
-  border: 1rpx solid var(--see-primary, #165dff);
-  border-radius: 999rpx;
-  background: var(--see-bg-color, #fff);
-  box-sizing: border-box;
-}
-
-.see-gym-card__button-text {
-  font-size: 26rpx;
-  color: var(--see-primary, #165dff);
-}
+@include see-card-actions('.see-gym-card');
 
 .see-gym-card__button--detail,
 .see-gym-card__button--report {
@@ -467,20 +383,5 @@ defineExpose<SeeGymCardExpose>({
   color: var(--see-content-color, #4e5969);
 }
 
-.see-gym-card__button--primary {
-  background: var(--see-primary, #165dff);
-}
-
-.see-gym-card__button-text--primary {
-  color: #fff;
-}
-
-.see-gym-card__button--disabled {
-  border-color: var(--see-border-four-color, #e5e6eb);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
-
-.see-gym-card__button--disabled .see-gym-card__button-text {
-  color: var(--see-light-color, #c9cdd4);
-}
+@include see-card-button-states('.see-gym-card');
 </style>

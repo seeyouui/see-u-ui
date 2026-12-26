@@ -44,6 +44,51 @@ const areaList: AreaList = {
 }
 
 describe('area-utils', () => {
+  it('enumerates city and county tables once, preserves entry order and keeps repeated prefixes independent', () => {
+    let cities = 0
+    let counties = 0
+    const source: AreaList = {
+      province_list: { '990000': '海外', '110000': '北京市', '11-copy': '同前缀' },
+      city_list: {
+        '990200': '乙',
+        get '110100'() {
+          cities++
+          return '北京'
+        },
+        '990100': '甲'
+      },
+      county_list: {
+        '110105': '朝阳',
+        get '110101'() {
+          counties++
+          return '东城'
+        }
+      }
+    }
+    const [beijing, overseas, copy] = areaListToOptions(source)
+    expect(beijing.children[0].children.map((item) => item.text)).toEqual(['东城', '朝阳'])
+    expect(overseas.children.map((item) => item.text)).toEqual(['甲', '乙'])
+    expect(overseas.children[0].children).toEqual([])
+    expect(copy.children).toEqual(beijing.children)
+    expect(copy.children[0].children[0]).not.toBe(beijing.children[0].children[0])
+    expect([cities, counties]).toEqual([1, 1])
+    const two = areaListToOptions(source, 2)
+    expect(two[0].children[0].children).toBeUndefined()
+    expect(counties).toBe(1)
+  })
+
+  it('matches short or empty prefixes and treats special own keys as ordinary codes', () => {
+    const source = {
+      province_list: { '1': 'short', '': 'all', ['__proto__']: 'special' },
+      city_list: { '11': 'city', __city: 'special city' },
+      county_list: { '110001': 'district', __ci01: 'special district' }
+    }
+    const [short, all, special] = areaListToOptions(source)
+    expect(short.children[0].children).toEqual([{ text: 'district', value: '110001' }])
+    expect(all.children.map((city) => city.value)).toEqual(['11', '__city'])
+    expect(special.children[0].children[0].value).toBe('__ci01')
+  })
+
   it('converts areaList to tree and normalizes selection', () => {
     const opts = areaListToOptions(areaList, 3)
     const zhejiang = opts.find((o) => o.text === '浙江省')
@@ -144,6 +189,25 @@ describe('SeeArea regressions', () => {
     expect(wrapper.findAll('.see-area__column').map((c) => c.attributes('role'))).toEqual(['listbox', 'listbox', 'listbox'])
     expect(wrapper.findAll('.see-area__item').map((i) => i.attributes('tabindex'))).toEqual(['0', '-1', '0', '-1', '0', '-1'])
     expect(wrapper.findAll('.see-area__item').map((i) => i.attributes('aria-selected'))).toEqual(['true', 'false', 'true', 'false', 'true', 'false'])
+    wrapper.unmount()
+  })
+
+  it('locates a selected district once per column, skipping disabled and duplicate codes', async () => {
+    let firstReads = 0
+    const districts = Array.from({ length: 24 }, (_, index) => ({
+      text: String(index),
+      disabled: index === 21,
+      get value() {
+        if (index === 0) firstReads++
+        return Math.min(index, 21)
+      }
+    }))
+    const options = [{ text: 'P', value: 1, children: [{ text: 'C', value: 2, children: districts }] }]
+    const wrapper = mountFixed({ options, modelValue: [1, 2, '0'] })
+    firstReads = 0
+    await wrapper.get('[data-col="2"][data-index="23"]').trigger('tap')
+    expect(wrapper.get('[data-col="2"][tabindex="0"]').attributes('data-index')).toBe('22')
+    expect(firstReads).toBeLessThan(districts.length)
     wrapper.unmount()
   })
 

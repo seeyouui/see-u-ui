@@ -86,16 +86,9 @@ const onButtonClick = (payload: any) => {
 </script>
 
 <style lang="scss" scoped>
-.container {
-  width: 100vw;
-  overflow: hidden;
-  padding: 12px;
-  box-sizing: border-box;
+@import '../_demo.scss';
 
-  .title {
-    font-size: 18px;
-    color: #999;
-  }
+@include demo-container {
   .content {
     margin-top: 12px;
     margin-bottom: 24px;

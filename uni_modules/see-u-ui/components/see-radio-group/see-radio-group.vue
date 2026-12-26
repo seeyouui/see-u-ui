@@ -104,6 +104,12 @@ const updateValue = (label: string | number | boolean) => {
 /** 已注册的子 Radio（按注册顺序） */
 const items = shallowReactive<RadioGroupItem[]>([])
 
+// 每组只查找一次焦点目标，保持注册顺序和同值选项的优先级。
+const focusTarget = computed(() => {
+  const value = props.modelValue
+  return items.find((item) => item.label === value && !item.isUnavailable()) || items.find((item) => !item.isUnavailable())
+})
+
 const register = (item: RadioGroupItem) => {
   if (!items.includes(item)) items.push(item)
 }
@@ -115,6 +121,9 @@ const unregister = (item: RadioGroupItem) => {
 
 /** 向子组件提供上下文 */
 provide(radioGroupKey, {
+  get focusTarget() {
+    return focusTarget.value
+  },
   get modelValue() {
     return props.modelValue
   },

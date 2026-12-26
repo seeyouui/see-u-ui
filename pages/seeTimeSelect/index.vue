@@ -48,17 +48,9 @@ const time4 = ref('09:00')
 </script>
 
 <style lang="scss" scoped>
-.page {
-  min-height: 100vh;
-  padding: 24rpx;
-  background: var(--see-bg-color);
-}
-.title {
-  display: block;
-  margin: 28rpx 0 12rpx;
-  font-size: 28rpx;
-  color: var(--see-tips-color);
-}
+@import '../_demo.scss';
+
+@include demo-page(12rpx);
 .card {
   padding: 24rpx;
   border: 1px solid var(--see-border-four-color);

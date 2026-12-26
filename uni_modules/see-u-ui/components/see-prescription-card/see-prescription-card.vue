@@ -250,24 +250,9 @@ defineExpose<SeePrescriptionCardExpose>({
 </script>
 
 <style lang="scss" scoped>
-.see-prescription-card {
-  padding: 24rpx;
-  border-radius: 20rpx;
-  background: var(--see-bg-color, #fff);
-  box-shadow: var(--see-card-shadow, 0 2rpx 12rpx rgba(0, 0, 0, 0.06));
-  box-sizing: border-box;
-}
+@import '../../utils/shared/_record-card.scss';
 
-.see-prescription-card--disabled {
-  opacity: 0.55;
-}
-
-.see-prescription-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
-}
+@include see-card-frame('.see-prescription-card');
 
 .see-prescription-card__title-wrap {
   display: flex;
@@ -287,23 +272,11 @@ defineExpose<SeePrescriptionCardExpose>({
 }
 
 .see-prescription-card__department {
-  overflow: hidden;
-  flex-shrink: 0;
-  max-width: 40%;
-  padding: 2rpx 12rpx;
-  border-radius: 6rpx;
-  font-size: 22rpx;
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-badge;
 }
 
 .see-prescription-card__status {
-  flex-shrink: 0;
-  padding: 4rpx 14rpx;
-  border-radius: 8rpx;
-  font-size: 22rpx;
+  @include see-card-status;
   color: var(--see-tips-color, #86909c);
   background: var(--see-bg-color-secondary, #f2f3f5);
 }
@@ -328,32 +301,7 @@ defineExpose<SeePrescriptionCardExpose>({
   background: var(--see-error-light, #ffece8);
 }
 
-.see-prescription-card__no-row {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  margin-top: 12rpx;
-}
-
-.see-prescription-card__no {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: var(--see-content-color, #4e5969);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.see-prescription-card__copy {
-  flex-shrink: 0;
-  padding: 2rpx 12rpx;
-  border: 1rpx solid var(--see-border-three-color, #c9cdd4);
-  border-radius: 6rpx;
-}
-
-.see-prescription-card__copy-text {
-  font-size: 20rpx;
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-number('.see-prescription-card');
 
 .see-prescription-card__meta-row {
   display: flex;
@@ -374,11 +322,7 @@ defineExpose<SeePrescriptionCardExpose>({
 }
 
 .see-prescription-card__meta-text {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: var(--see-content-color, #4e5969);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-text;
 }
 
 .see-prescription-card__date-row {
@@ -387,10 +331,7 @@ defineExpose<SeePrescriptionCardExpose>({
 
 .see-prescription-card__issue,
 .see-prescription-card__expiry {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  min-width: 0;
+  @include see-card-field;
 }
 
 .see-prescription-card__expiry .see-prescription-card__label {
@@ -424,29 +365,7 @@ defineExpose<SeePrescriptionCardExpose>({
   color: var(--see-error, #f53f3f);
 }
 
-.see-prescription-card__footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 16rpx;
-  margin-top: 20rpx;
-}
-
-.see-prescription-card__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 140rpx;
-  padding: 10rpx 28rpx;
-  border: 1rpx solid var(--see-primary, #165dff);
-  border-radius: 999rpx;
-  background: var(--see-bg-color, #fff);
-  box-sizing: border-box;
-}
-
-.see-prescription-card__button-text {
-  font-size: 26rpx;
-  color: var(--see-primary, #165dff);
-}
+@include see-card-actions('.see-prescription-card');
 
 .see-prescription-card__button--detail {
   border-color: var(--see-border-three-color, #c9cdd4);
@@ -456,20 +375,5 @@ defineExpose<SeePrescriptionCardExpose>({
   color: var(--see-content-color, #4e5969);
 }
 
-.see-prescription-card__button--primary {
-  background: var(--see-primary, #165dff);
-}
-
-.see-prescription-card__button-text--primary {
-  color: #fff;
-}
-
-.see-prescription-card__button--disabled {
-  border-color: var(--see-border-four-color, #e5e6eb);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
-
-.see-prescription-card__button--disabled .see-prescription-card__button-text {
-  color: var(--see-light-color, #c9cdd4);
-}
+@include see-card-button-states('.see-prescription-card');
 </style>

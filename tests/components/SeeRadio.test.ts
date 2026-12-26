@@ -1,8 +1,10 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { h, nextTick } from 'vue'
+import { h, inject, nextTick, onMounted, ref, shallowReactive } from 'vue'
 import SeeRadio from '../../uni_modules/see-u-ui/components/see-radio/see-radio.vue'
 import SeeRadioGroup from '../../uni_modules/see-u-ui/components/see-radio-group/see-radio-group.vue'
+import type { RadioGroupItem } from '../../uni_modules/see-u-ui/components/see-radio/type'
+import { radioGroupKey } from '../../uni_modules/see-u-ui/utils/shared/form-keys'
 
 describe('SeeRadio', () => {
   it('renders radio role', () => {
@@ -95,6 +97,75 @@ describe('SeeRadio keyboard, focus and form state', () => {
     await g.setProps({ modelValue: '' })
     await nextTick()
     expect(g.findAll('.see-radio').map((i) => i.attributes('tabindex'))).toEqual(['0', '-1', '-1', '-1'])
+  })
+
+  it('looks up the tab stop once per group when the selection changes', async () => {
+    let reads = 0
+    const probe = {
+      setup() {
+        const group = inject(radioGroupKey)
+        onMounted(() =>
+          group.register({
+            get label() {
+              reads++
+              return 'unavailable'
+            },
+            isUnavailable: () => true,
+            focus: () => {}
+          })
+        )
+        return () => null
+      }
+    }
+    const g = group({ modelValue: 0 }, [h(probe), ...Array.from({ length: 25 }, (_, label) => h(SeeRadio, { label }))])
+    await nextTick()
+    reads = 0
+    await g.setProps({ modelValue: 24 })
+    expect(g.find('[tabindex="0"]').attributes('aria-label')).toBe('24')
+    expect(reads).toBe(1)
+    g.unmount()
+  })
+
+  it('keeps registration order across slot moves and tracks disabled, renamed and removed duplicate labels', async () => {
+    const rows = ref([
+      { key: 'first', label: -0, isDisabled: true },
+      { key: 'second', label: 0, isDisabled: false },
+      { key: 'third', label: 0, isDisabled: false },
+      { key: 'nan', label: NaN, isDisabled: false }
+    ])
+    const g = mount(SeeRadioGroup, {
+      props: { modelValue: 0 },
+      slots: { default: () => rows.value.map((row) => h(SeeRadio, { ...row }, () => row.key)) }
+    })
+    const check = async (target: string) => {
+      await nextTick()
+      expect(g.findAll('[tabindex="0"]').map((node) => node.text())).toEqual([target])
+    }
+    await check('second')
+    rows.value.reverse()
+    await check('second')
+    rows.value[3].isDisabled = false
+    await check('first')
+    rows.value[3].label = 1
+    await check('second')
+    rows.value.splice(2, 1)
+    await check('third')
+    await g.setProps({ modelValue: NaN })
+    await check('first')
+    expect(g.find('[aria-checked="true"]').exists()).toBe(false)
+    await g.find('[tabindex="0"]').trigger('keydown', { key: 'ArrowRight' })
+    expect(g.emitted('update:modelValue')).toEqual([[0]])
+    g.unmount()
+  })
+
+  it('supports a group context that only exposes the original item list', async () => {
+    const items = shallowReactive<RadioGroupItem[]>([])
+    const legacy = { modelValue: 'b', items, register: (item: RadioGroupItem) => items.push(item) }
+    const host = { render: () => ['a', 'b'].map((label) => h(SeeRadio, { label })) }
+    const w = mount(host, { global: { provide: { [radioGroupKey]: legacy } } })
+    await nextTick()
+    expect(w.findAll('.see-radio').map((r) => r.attributes('tabindex'))).toEqual(['-1', '0'])
+    w.unmount()
   })
 
   it('selects with Enter and Space on H5 and prevents the default Space scroll', async () => {

@@ -56,28 +56,7 @@ const shipOptions: CheckButtonOption[] = [
 </script>
 
 <style lang="scss" scoped>
-.page {
-  min-height: 100vh;
-  padding: 24rpx;
-  background: var(--see-bg-color);
-}
-.title {
-  display: block;
-  margin: 28rpx 0 12rpx;
-  font-size: 28rpx;
-  color: var(--see-tips-color);
-}
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 16rpx;
-  padding: 24rpx;
-  border: 1px solid var(--see-border-four-color);
-  border-radius: 16rpx;
-  background: var(--see-bg-color-secondary, #f7f8fa);
-}
-.hint {
-  font-size: 24rpx;
-  color: var(--see-tips-color);
-}
+@import '../_demo.scss';
+
+@include demo-form-page;
 </style>

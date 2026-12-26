@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-26T12:17:10.611Z",
+  "generatedAt": "2026-12-26T12:45:04.235Z",
   "total": 213,
   "withMeta": 213,
   "components": [
@@ -1482,8 +1482,8 @@
           "code": "<see-area v-model:show=\"show\" v-model=\"codes\" :options=\"options\" @on-confirm=\"onConfirm\" />"
         },
         {
-          "title": "Vant areaList",
-          "code": "<see-area v-model:show=\"show\" :area-list=\"areaList\" :columns-num=\"3\" />"
+          "title": "按地区码前缀关联省市区，确认后更新 codes",
+          "code": "<see-area v-model:show=\"show\" v-model=\"codes\" :area-list=\"areaList\" :columns-num=\"3\" @on-confirm=\"onConfirm\" />"
         }
       ],
       "related": []
@@ -4772,6 +4772,10 @@
         {
           "title": "单选 + inset",
           "code": "<see-check-list v-model=\"city\" :multiple=\"false\" is-inset title=\"城市\" :options=\"cities\" />"
+        },
+        {
+          "title": "H5 方向键跳过禁用项，按空格键切换勾选",
+          "code": "<see-check-list v-model=\"checked\" title=\"水果\" :options=\"[\n  { value: 1, title: '苹果' },\n  { value: 2, title: '香蕉', isDisabled: true },\n  { value: 3, title: '橙子' }\n]\" />"
         }
       ],
       "related": ["SeeCell", "SeeCellGroup", "SeeCheckbox", "SeeRadio"]
@@ -18877,6 +18881,10 @@
         {
           "title": "配合 radio-group 使用",
           "code": "<see-radio-group v-model=\"selected\">\n  <see-radio label=\"a\">选项一</see-radio>\n  <see-radio label=\"b\">选项二</see-radio>\n</see-radio-group>"
+        },
+        {
+          "title": "独立使用数字选项值，delivery 绑定数字",
+          "code": "<see-radio v-model=\"delivery\" :label=\"1\">标准配送</see-radio>\n<see-radio v-model=\"delivery\" :label=\"3\">门店自提</see-radio>"
         }
       ],
       "related": []
@@ -18964,6 +18972,10 @@
         {
           "title": "基本使用",
           "code": "<see-radio-group v-model=\"selected\" @on-change=\"handleChange\">\n  <see-radio label=\"a\">选项一</see-radio>\n  <see-radio label=\"b\">选项二</see-radio>\n</see-radio-group>"
+        },
+        {
+          "title": "H5 方向键跳过禁用项并选中下一项",
+          "code": "<see-radio-group v-model=\"delivery\">\n  <see-radio :label=\"1\">标准配送</see-radio>\n  <see-radio :label=\"2\" is-disabled>加急配送</see-radio>\n  <see-radio :label=\"3\">门店自提</see-radio>\n</see-radio-group>"
         }
       ],
       "related": []
@@ -25682,6 +25694,10 @@
         {
           "title": "多选",
           "code": "<see-tree-select v-model=\"activeIds\" :items=\"items\" :is-multiple=\"true\" :max=\"3\" />"
+        },
+        {
+          "title": "跨分类最多选两个城市，activeIds 绑定 ID 数组",
+          "code": "<see-tree-select v-model=\"activeIds\" v-model:main-active-index=\"mainIndex\" is-multiple :max=\"2\" :items=\"[\n  { title: '浙江', children: [{ id: 1, title: '杭州' }, { id: 2, title: '温州', isDisabled: true }, { id: '01', title: '宁波' }] },\n  { title: '江苏', children: [{ id: 5, title: '南京' }] }\n]\" />"
         }
       ],
       "related": []

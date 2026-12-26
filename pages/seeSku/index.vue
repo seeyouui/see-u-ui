@@ -162,18 +162,9 @@ const onOverlimit = (type: 'min' | 'max') => {
 </script>
 
 <style lang="scss" scoped>
-.page {
-  min-height: 100vh;
-  padding: 24rpx 0 80rpx;
-  background: var(--see-bg-color-secondary, #f7f8fa);
-  box-sizing: border-box;
-}
-.title {
-  display: block;
-  margin: 24rpx 24rpx 16rpx;
-  font-size: 28rpx;
-  color: var(--see-tips-color);
-}
+@import '../_demo.scss';
+
+@include demo-inset-page;
 .demo-card {
   margin: 0 24rpx;
   padding: 24rpx;

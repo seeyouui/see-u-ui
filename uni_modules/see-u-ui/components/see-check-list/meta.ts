@@ -17,6 +17,16 @@ const meta: ComponentMeta = {
     {
       title: '单选 + inset',
       code: '<see-check-list v-model="city" :multiple="false" is-inset title="城市" :options="cities" />'
+    },
+    {
+      title: 'H5 方向键跳过禁用项，按空格键切换勾选',
+      code: [
+        '<see-check-list v-model="checked" title="水果" :options="[',
+        "  { value: 1, title: '苹果' },",
+        "  { value: 2, title: '香蕉', isDisabled: true },",
+        "  { value: 3, title: '橙子' }",
+        ']" />'
+      ].join('\n')
     }
   ]
 }

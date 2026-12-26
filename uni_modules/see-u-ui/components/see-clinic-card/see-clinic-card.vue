@@ -295,24 +295,9 @@ defineExpose<SeeClinicCardExpose>({
 </script>
 
 <style lang="scss" scoped>
-.see-clinic-card {
-  padding: 24rpx;
-  border-radius: 20rpx;
-  background: var(--see-bg-color, #fff);
-  box-shadow: var(--see-card-shadow, 0 2rpx 12rpx rgba(0, 0, 0, 0.06));
-  box-sizing: border-box;
-}
+@import '../../utils/shared/_record-card.scss';
 
-.see-clinic-card--disabled {
-  opacity: 0.55;
-}
-
-.see-clinic-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
-}
+@include see-card-frame('.see-clinic-card');
 
 .see-clinic-card__hospital-wrap {
   display: flex;
@@ -332,23 +317,11 @@ defineExpose<SeeClinicCardExpose>({
 }
 
 .see-clinic-card__department {
-  overflow: hidden;
-  flex-shrink: 0;
-  max-width: 40%;
-  padding: 2rpx 12rpx;
-  border-radius: 6rpx;
-  font-size: 22rpx;
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-badge;
 }
 
 .see-clinic-card__status {
-  flex-shrink: 0;
-  padding: 4rpx 14rpx;
-  border-radius: 8rpx;
-  font-size: 22rpx;
+  @include see-card-status;
   color: var(--see-tips-color, #86909c);
   background: var(--see-bg-color-secondary, #f2f3f5);
 }
@@ -378,32 +351,7 @@ defineExpose<SeeClinicCardExpose>({
   background: var(--see-error-light, #ffece8);
 }
 
-.see-clinic-card__no-row {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  margin-top: 12rpx;
-}
-
-.see-clinic-card__no {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: var(--see-content-color, #4e5969);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.see-clinic-card__copy {
-  flex-shrink: 0;
-  padding: 2rpx 12rpx;
-  border: 1rpx solid var(--see-border-three-color, #c9cdd4);
-  border-radius: 6rpx;
-}
-
-.see-clinic-card__copy-text {
-  font-size: 20rpx;
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-number('.see-clinic-card');
 
 .see-clinic-card__meta-row {
   display: flex;
@@ -440,19 +388,11 @@ defineExpose<SeeClinicCardExpose>({
 }
 
 .see-clinic-card__doctor-title {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: var(--see-content-color, #4e5969);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-text;
 }
 
 .see-clinic-card__meta-text {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: var(--see-content-color, #4e5969);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-text;
 }
 
 .see-clinic-card__time-row {
@@ -461,10 +401,7 @@ defineExpose<SeeClinicCardExpose>({
 
 .see-clinic-card__time,
 .see-clinic-card__room {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  min-width: 0;
+  @include see-card-field;
 }
 
 .see-clinic-card__room .see-clinic-card__label {
@@ -477,29 +414,7 @@ defineExpose<SeeClinicCardExpose>({
   color: var(--see-error, #f53f3f);
 }
 
-.see-clinic-card__footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 16rpx;
-  margin-top: 20rpx;
-}
-
-.see-clinic-card__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 140rpx;
-  padding: 10rpx 28rpx;
-  border: 1rpx solid var(--see-primary, #165dff);
-  border-radius: 999rpx;
-  background: var(--see-bg-color, #fff);
-  box-sizing: border-box;
-}
-
-.see-clinic-card__button-text {
-  font-size: 26rpx;
-  color: var(--see-primary, #165dff);
-}
+@include see-card-actions('.see-clinic-card');
 
 .see-clinic-card__button--detail,
 .see-clinic-card__button--cancel {
@@ -511,20 +426,5 @@ defineExpose<SeeClinicCardExpose>({
   color: var(--see-content-color, #4e5969);
 }
 
-.see-clinic-card__button--primary {
-  background: var(--see-primary, #165dff);
-}
-
-.see-clinic-card__button-text--primary {
-  color: #fff;
-}
-
-.see-clinic-card__button--disabled {
-  border-color: var(--see-border-four-color, #e5e6eb);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
-
-.see-clinic-card__button--disabled .see-clinic-card__button-text {
-  color: var(--see-light-color, #c9cdd4);
-}
+@include see-card-button-states('.see-clinic-card');
 </style>

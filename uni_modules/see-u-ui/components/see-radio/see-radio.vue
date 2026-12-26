@@ -37,6 +37,8 @@
  * @property {String}                      checkedColor 选中时颜色
  * @property {String}                      name       表单字段名
  */
+import { navigationIndex } from '../../utils/shared/option-navigation'
+import { resolveElement } from '../../utils/shared/element'
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { formKey, radioGroupKey } from '../../utils/shared/form-keys'
 import type { RadioEmits, RadioGroupItem } from './type'
@@ -108,6 +110,8 @@ const isUnavailable = computed(() => mergedDisabled.value || mergedReadonly.valu
 const tabIndex = computed(() => {
   if (isUnavailable.value) return -1
   if (!radioGroup || !radioGroup.items) return 0
+  if ('focusTarget' in radioGroup) return radioGroup.focusTarget === selfItem ? 0 : -1
+  // 兼容仅提供 items 的旧版 RadioGroup。
   const items = radioGroup.items
   const checked = items.find((item) => item.label === radioGroup.modelValue && !item.isUnavailable())
   const target = checked || items.find((item) => !item.isUnavailable())
@@ -216,32 +220,12 @@ const handleKeydown = (e: KeyboardEvent) => {
     return
   }
   if (!radioGroup || !radioGroup.items || isUnavailable.value) return
-  const enabled = radioGroup.items.filter((item) => !item.isUnavailable())
-  if (enabled.length === 0) return
-  const current = enabled.indexOf(selfItem)
-  let target: RadioGroupItem | undefined
-  switch (key) {
-    case 'ArrowRight':
-    case 'ArrowDown':
-      target = enabled[(Math.max(current, 0) + 1) % enabled.length]
-      break
-    case 'ArrowLeft':
-    case 'ArrowUp':
-      target = enabled[(Math.max(current, 0) - 1 + enabled.length) % enabled.length]
-      break
-    case 'Home':
-      target = enabled[0]
-      break
-    case 'End':
-      target = enabled[enabled.length - 1]
-      break
-    default:
-      return
-  }
+  const items = radioGroup.items
+  const index = navigationIndex(key, items, items.indexOf(selfItem), (item) => item.isUnavailable())
+  if (index === undefined) return
   e.preventDefault?.()
-  if (!target) return
-  selectItem(target)
-  const next = target
+  const next = items[index]
+  selectItem(next)
   nextTick(() => {
     if (!isUnmounted) next.focus()
   })
@@ -256,9 +240,7 @@ const selfItem: RadioGroupItem = {
   isUnavailable: () => isUnavailable.value,
   focus: () => {
     // #ifdef H5
-    const raw = rootRef.value as { $el?: HTMLElement } | HTMLElement | null
-    const el = raw && '$el' in raw ? raw.$el : (raw as HTMLElement | null)
-    if (el && typeof el.focus === 'function') el.focus()
+    resolveElement(rootRef.value)?.focus()
     // #endif
   }
 }

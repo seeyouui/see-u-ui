@@ -753,6 +753,13 @@
 ```html
 <see-check-list v-model="city" :multiple="false" is-inset title="城市" :options="cities" />
 ```
+```html
+<see-check-list v-model="checked" title="水果" :options="[
+  { value: 1, title: '苹果' },
+  { value: 2, title: '香蕉', isDisabled: true },
+  { value: 3, title: '橙子' }
+]" />
+```
 
 ### [Checkbox 复选框](https://www.seeuui.cn/components/checkbox/) `<see-checkbox>`
 
@@ -1352,6 +1359,10 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
   <see-radio label="b">选项二</see-radio>
 </see-radio-group>
 ```
+```html
+<see-radio v-model="delivery" :label="1">标准配送</see-radio>
+<see-radio v-model="delivery" :label="3">门店自提</see-radio>
+```
 
 ### [Radio 单选框](https://www.seeuui.cn/components/radio/) `<see-radio-group>`
 
@@ -1377,6 +1388,13 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 <see-radio-group v-model="selected" @on-change="handleChange">
   <see-radio label="a">选项一</see-radio>
   <see-radio label="b">选项二</see-radio>
+</see-radio-group>
+```
+```html
+<see-radio-group v-model="delivery">
+  <see-radio :label="1">标准配送</see-radio>
+  <see-radio :label="2" is-disabled>加急配送</see-radio>
+  <see-radio :label="3">门店自提</see-radio>
 </see-radio-group>
 ```
 
@@ -4648,6 +4666,12 @@ const showMessage = () => toast.show({ message: '保存成功', type: 'success',
 ```html
 <see-tree-select v-model="activeIds" :items="items" :is-multiple="true" :max="3" />
 ```
+```html
+<see-tree-select v-model="activeIds" v-model:main-active-index="mainIndex" is-multiple :max="2" :items="[
+  { title: '浙江', children: [{ id: 1, title: '杭州' }, { id: 2, title: '温州', isDisabled: true }, { id: '01', title: '宁波' }] },
+  { title: '江苏', children: [{ id: 5, title: '南京' }] }
+]" />
+```
 
 ## 内容解析
 
@@ -4886,7 +4910,7 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 <see-area v-model:show="show" v-model="codes" :options="options" @on-confirm="onConfirm" />
 ```
 ```html
-<see-area v-model:show="show" :area-list="areaList" :columns-num="3" />
+<see-area v-model:show="show" v-model="codes" :area-list="areaList" :columns-num="3" @on-confirm="onConfirm" />
 ```
 
 ### [AssetCard 资产卡片](https://www.seeuui.cn/components/asset-card/) `<see-asset-card>`

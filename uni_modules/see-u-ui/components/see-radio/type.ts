@@ -79,6 +79,8 @@ export interface RadioGroupContext {
   unregister?: (item: RadioGroupItem) => void
   /** 已注册的子 Radio 列表（按注册顺序） */
   items?: RadioGroupItem[]
+  /** 组内唯一的 Tab 焦点目标；旧版上下文不提供此字段 */
+  readonly focusTarget?: RadioGroupItem
 }
 
 /** 注册到 RadioGroup 的子 Radio */

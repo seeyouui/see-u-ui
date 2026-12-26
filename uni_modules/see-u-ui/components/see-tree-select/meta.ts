@@ -16,6 +16,15 @@ const meta: ComponentMeta = {
     {
       title: '多选',
       code: '<see-tree-select v-model="activeIds" :items="items" :is-multiple="true" :max="3" />'
+    },
+    {
+      title: '跨分类最多选两个城市，activeIds 绑定 ID 数组',
+      code: [
+        '<see-tree-select v-model="activeIds" v-model:main-active-index="mainIndex" is-multiple :max="2" :items="[',
+        "  { title: '浙江', children: [{ id: 1, title: '杭州' }, { id: 2, title: '温州', isDisabled: true }, { id: '01', title: '宁波' }] },",
+        "  { title: '江苏', children: [{ id: 5, title: '南京' }] }",
+        ']" />'
+      ].join('\n')
     }
   ]
 }
