@@ -94,7 +94,7 @@ export function createApp() {
 
 ### 5. 按需引入（Tree-Shaking）
 
-具名导入不会再强制拉全量组件：`import { SeeButton } from 'see-u-ui'`。Vite 可用 `import { SeeYouUIResolver } from 'see-u-ui/resolver'` 配合 unplugin-vue-components。详情见文档「配置」。
+使用 `import { SeeButton } from 'see-u-ui'` 具名导入组件。使用本地源码时，在 Vite 配置文件中通过相对路径导入解析器，例如 `./uni_modules/see-u-ui/resolver`。从最新源码构建的 npm 开发包可从 `see-u-ui/resolver` 导入 `SeeYouUIResolver`。已发布的 `1.3.3` 不含解析器，建议使用 easycom。详见[配置指南](https://www.seeuui.cn/config)。
 
 ### 6. 使用
 

@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { compileScript, parse } from 'vue/compiler-sfc'
+import { camelize, capitalize } from 'vue'
 import ts from 'typescript'
 import { parseEmits, parseProps } from '../../scripts/gen-ai-meta/parse.mjs'
+import { SeeYouUIResolver } from '../../uni_modules/see-u-ui/resolver'
 
 // In setup(), local variables can shadow prop names in the bindings map.
 function runtimeProps(content) {
@@ -19,6 +21,26 @@ function runtimeProps(content) {
 }
 
 describe('component API metadata', () => {
+  it('uses public export names in the registry and resolves every tag to its Vue file', () => {
+    const { components } = JSON.parse(readFileSync('scripts/gen-ai-meta/registry.json', 'utf8'))
+    const file = 'uni_modules/see-u-ui/component-exports.ts'
+    const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest)
+    const names = new Set()
+    for (const statement of source.statements) {
+      if (!ts.isExportDeclaration(statement) || !statement.exportClause || !ts.isNamedExports(statement.exportClause)) continue
+      for (const item of statement.exportClause.elements) names.add(item.name.text)
+    }
+    const resolver = SeeYouUIResolver()
+    const tags = new Set(components.map((item) => item.tag))
+    for (const { tag, name, related } of components) {
+      expect(names.has(name), name).toBe(true)
+      for (const ref of related) expect(tags.has(ref) || names.has(ref), `${tag} → ${ref}`).toBe(true)
+      const from = `see-u-ui/src/components/${tag}/${tag}.vue`
+      expect(resolver.resolve(name), tag).toEqual({ from })
+      expect(resolver.resolve(capitalize(camelize(tag))), tag).toEqual({ from })
+    }
+  })
+
   it('reads static defaults, keeps documented i18n fallbacks and never evaluates code', () => {
     const props = parseProps(`withDefaults(defineProps<{
       mode?: string

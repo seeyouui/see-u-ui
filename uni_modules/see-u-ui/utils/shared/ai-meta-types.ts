@@ -35,6 +35,6 @@ export interface ComponentMeta {
   docUrl?: string
   /** 至少一个典型示例，AI 生成代码时直接参考 */
   examples: ComponentExample[]
-  /** 相关组件标签（如 see-button 关联 see-icon） */
+  /** 相关组件的导出名或标签（如 see-button 关联 see-icon） */
   related?: string[]
 }

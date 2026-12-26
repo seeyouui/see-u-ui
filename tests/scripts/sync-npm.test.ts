@@ -27,6 +27,16 @@ function fixture() {
 }
 
 describe('npm source projection', () => {
+  it('preserves compiled resolver entry points when patching an older npm mirror', () => {
+    const { npm } = fixture()
+    const target = join(npm, 'package.json')
+    const resolver = { import: './dist/resolver.js', require: './dist/resolver.cjs' }
+    writeFileSync(target, JSON.stringify({ exports: { './resolver': resolver } }))
+    const result = spawnSync(process.execPath, ['scripts/patch-npm-package-json.mjs', target], { encoding: 'utf8' })
+    expect(result.status, result.stderr).toBe(0)
+    expect(JSON.parse(readFileSync(target, 'utf8')).exports['./resolver']).toEqual(resolver)
+  })
+
   it('updates content even when size and timestamp match, and prunes removed files', () => {
     const { src, dest, sync } = fixture()
     const time = new Date(0)

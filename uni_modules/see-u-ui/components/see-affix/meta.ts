@@ -8,7 +8,7 @@ const meta: ComponentMeta = {
   category: '导航组件',
   description: '将元素固钉在视口顶部或底部：支持 offsetTop / offsetBottom、容器边界与 scroll-view 联动，适合导航条与底栏。',
   docUrl: '/components/affix/',
-  related: ['SeeSticky', 'SeeBacktop', 'SeeNavbar', 'SeeFixedNav'],
+  related: ['SeeSticky', 'SeeBackTop', 'SeeNavbar', 'SeeFixedNav'],
   examples: [
     {
       title: '吸顶',

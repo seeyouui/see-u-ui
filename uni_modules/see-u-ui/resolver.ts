@@ -25,7 +25,8 @@ export interface SeeYouUIResolverOptions {
 }
 
 /** Components whose SFC does not live at see-{kebab}/see-{kebab}.vue */
-const NESTED_COMPONENT_FILES: Record<string, string> = {
+const COMPONENT_FILE_OVERRIDES: Record<string, string> = {
+  SeeBackTop: 'see-backtop/see-backtop.vue',
   SeeLayoutItem: 'see-layout/see-layout-item.vue',
   SeeGridItem: 'see-grid/see-grid-item.vue',
   SeeCollapseItem: 'see-collapse/see-collapse-item.vue',
@@ -48,9 +49,9 @@ export function resolveSeeYouUIComponent(name: string, options: SeeYouUIResolver
   const uniModules = options.uniModules === true
   const packageName = options.packageName ?? (uniModules ? '@/uni_modules/see-u-ui' : 'see-u-ui/src')
 
-  const nested = NESTED_COMPONENT_FILES[name]
+  const override = COMPONENT_FILE_OVERRIDES[name]
   const kebab = seeNameToKebab(name)
-  const from = nested ? packageName + '/components/' + nested : packageName + '/components/see-' + kebab + '/see-' + kebab + '.vue'
+  const from = override ? packageName + '/components/' + override : packageName + '/components/see-' + kebab + '/see-' + kebab + '.vue'
 
   return { name, from }
 }
@@ -62,7 +63,11 @@ export function resolveSeeYouUIComponent(name: string, options: SeeYouUIResolver
 export function SeeYouUIResolver(options: SeeYouUIResolverOptions = {}) {
   return {
     type: 'component' as const,
-    resolve: (name: string) => resolveSeeYouUIComponent(name, options)
+    resolve(name: string): { from: string } | undefined {
+      const component = resolveSeeYouUIComponent(name, options)
+      // SFCs export their component as default. Supplying name requests a named import.
+      return component && { from: component.from }
+    }
   }
 }
 
