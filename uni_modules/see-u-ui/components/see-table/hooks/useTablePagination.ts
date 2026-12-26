@@ -9,7 +9,7 @@ export interface UseTablePaginationOptions<T = unknown> {
   /** 原始数据（可能经过排序） */
   data: Ref<T[]>
   /** 分页配置 */
-  pagination: Ref<false | SeeTablePagination>
+  pagination: Ref<false | SeeTablePagination | undefined>
   /** 分页变更事件 */
   onPageChange: (data: { current: number; pageSize: number }) => void
 }

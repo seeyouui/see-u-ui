@@ -44,7 +44,7 @@
 
     <text class="title">{{ t('swipeAction.demo.list') }}</text>
     <view class="demo-content">
-      <see-swipe-action v-for="item in list" :key="item.id" :right-actions="deleteActions" @on-click="(action) => onDeleteItem(item, action)">
+      <see-swipe-action v-for="item in list" :key="item.id" :right-actions="deleteActions" @on-click="onDeleteItem(item, $event)">
         <see-cell :title="item.title" />
       </see-swipe-action>
     </view>

@@ -1,9 +1,68 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { nextTick, reactive } from 'vue'
 import SeeAutoComplete from '../../uni_modules/see-u-ui/components/see-auto-complete/see-auto-complete.vue'
 
 describe('SeeAutoComplete', () => {
+  it('skips unloaded options and updates when an earlier match arrives', async () => {
+    const options = reactive(new Array<string>(1000))
+    options[10] = 'Clay'
+    options[900] = 'Cloud'
+    const wrapper = mount(SeeAutoComplete, { props: { options, modelValue: 'cl', maxSuggestions: 2 } })
+    await wrapper.get('.see-auto-complete__input').trigger('focus')
+    const texts = () => wrapper.findAll('.see-auto-complete__option').map((item) => item.text())
+    expect(texts()).toEqual(['Clay', 'Cloud'])
+    options[1] = 'Cliff'
+    await nextTick()
+    expect(texts()).toEqual(['Cliff', 'Clay'])
+    wrapper.unmount()
+  })
+
+  it('stops after enough local matches and resumes when earlier matches change', async () => {
+    let tailReads = 0
+    const first = reactive({ value: 'first', label: 'Ka' })
+    const options = [
+      'skip',
+      first,
+      { value: 'KA-2', label: 'Second', isDisabled: true },
+      {
+        get value() {
+          tailReads++
+          return 'ka-3'
+        }
+      }
+    ]
+    const wrapper = mount(SeeAutoComplete, { props: { modelValue: ' ka ', maxSuggestions: 2 } })
+    // mount() inspects nested initial props for refs. Count reads from the component only.
+    await wrapper.setProps({ options })
+    await wrapper.get('.see-auto-complete__input').trigger('focus')
+    const texts = () => wrapper.findAll('.see-auto-complete__option').map((item) => item.text())
+    expect(texts()).toEqual(['Ka', 'Second'])
+    expect(tailReads).toBe(0)
+    first.label = 'skip'
+    await nextTick()
+    expect(texts()).toEqual(['Second', 'ka-3'])
+    await wrapper.setProps({ isFilterLocal: false, maxSuggestions: 1.5 })
+    expect(texts()).toEqual(['skip'])
+    await wrapper.setProps({ maxSuggestions: 0.5 })
+    expect(texts()).toEqual([])
+    await wrapper.setProps({ maxSuggestions: 0 })
+    expect(texts()).toEqual(['skip', 'skip', 'Second', 'ka-3'])
+    wrapper.unmount()
+  })
+
+  it('can expand a capped remote response without refetching or filtering it locally', async () => {
+    const fetchSuggestions = vi.fn(() => ['First', 'Second'])
+    const wrapper = mount(SeeAutoComplete, { props: { modelValue: 'query', fetchSuggestions, debounce: 0, maxSuggestions: 1 } })
+    await wrapper.get('.see-auto-complete__input').trigger('focus')
+    await nextTick()
+    expect(wrapper.findAll('.see-auto-complete__option')).toHaveLength(1)
+    await wrapper.setProps({ maxSuggestions: -1 })
+    expect(wrapper.findAll('.see-auto-complete__option')).toHaveLength(2)
+    expect(fetchSuggestions).toHaveBeenCalledTimes(1)
+    wrapper.unmount()
+  })
+
   it('filters local options, highlights match, and emits onSelect on tap', async () => {
     const wrapper = mount(SeeAutoComplete, {
       props: {

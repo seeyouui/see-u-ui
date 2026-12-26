@@ -17,6 +17,10 @@ const meta: ComponentMeta = {
     {
       title: '异步防抖联想',
       code: '<see-auto-complete v-model="keyword" :fetch-suggestions="fetchRemote" :debounce="200" />'
+    },
+    {
+      title: '大列表按原顺序显示前 10 个匹配项',
+      code: '<see-auto-complete v-model="keyword" :options="options" :max-suggestions="10" />'
     }
   ]
 }

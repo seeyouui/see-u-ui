@@ -153,7 +153,7 @@ function onFieldInput(key: 'name' | 'tel', event: Event) {
   emitChange()
 }
 
-function onDefaultChange(checked: boolean) {
+function onDefaultChange(checked: boolean | string | number) {
   inner.isDefault = !!checked
   emitChange()
 }

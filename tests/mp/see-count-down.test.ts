@@ -19,6 +19,18 @@ describe('SeeCountDown (MP-WEIXIN)', () => {
     expect(w.attributes('role')).toBe('timer')
   })
 
+  it('向默认插槽传入完整的剩余时间和格式化文本', () => {
+    const w = mount(SeeCountDown, {
+      props: { time: 93784567, autoStart: false, showDays: true, millisecond: true },
+      slots: {
+        default:
+          '<template #default="s">{{ s.days }}/{{ s.hours }}/{{ s.minutes }}/{{ s.seconds }}/{{ s.milliseconds }}/{{ s.total }}/{{ s.formatted }}</template>'
+      }
+    })
+    expect(w.text()).toBe('1/2/3/4/567/93784567/01:02:03:04.567')
+    w.unmount()
+  })
+
   it('start / pause / reset 控制计时，卸载后清除定时器', async () => {
     const w = mount(SeeCountDown, { props: { time: 10000, autoStart: false } })
     const vm = w.vm as unknown as VM

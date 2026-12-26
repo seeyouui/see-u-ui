@@ -1,0 +1,53 @@
+name: Pin SeeYouUI source
+
+on:
+  workflow_call:
+    inputs:
+      repository:
+        required: true
+        type: string
+      directory:
+        required: true
+        type: string
+    secrets:
+      token:
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pin-${{ inputs.repository }}
+  cancel-in-progress: false
+
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: seeyouui/${{ inputs.repository }}
+          ref: main
+          token: ${{ secrets.token }}
+
+      - name: Update the source commit without copying files
+        env:
+          DIRECTORY: ${{ inputs.directory }}
+        run: |
+          set -euo pipefail
+          if [[ ! -f .gitmodules ]]; then
+            echo "The first pin is installed by the consumer's migration PR."
+            exit 0
+          fi
+          test "$(git config -f .gitmodules --get submodule.see-u-ui.path)" = "$DIRECTORY"
+          test "$(git config -f .gitmodules --get submodule.see-u-ui.url)" = "https://github.com/seeyouui/see-u-ui.git"
+          test "$(git ls-tree HEAD -- "$DIRECTORY" | cut -d ' ' -f1)" = 160000
+          latest=$(git ls-remote --exit-code https://github.com/seeyouui/see-u-ui.git refs/heads/main | cut -f1)
+          # A queued job may have been overtaken by another change on main.
+          # Pin the current tip even when that change did not match the npm path filter.
+          test -n "$latest"
+          git update-index --cacheinfo "160000,$latest,$DIRECTORY"
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="GitHub Action Bot" -c user.email="action@github.com" \
+            commit -m "chore: pin SeeYouUI to $latest"
+          git push origin HEAD:main

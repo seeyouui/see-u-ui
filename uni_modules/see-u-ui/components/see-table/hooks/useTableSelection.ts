@@ -84,11 +84,15 @@ export function useTableSelection<T = unknown>(options: UseTableSelectionOptions
     return selectedKeySet.value.has(getRowKey(row, rowIndex))
   }
 
+  const updateSelection = (keys: Array<string | number>, rows: T[]) => {
+    if (!isControlled.value) innerSelectedKeys.value = keys
+    options.onSelectionChange(keys, rows)
+  }
+
   /** 切换某行选中状态 */
   const toggleRow = (row: T, rowIndex: number) => {
     const key = getRowKey(row, rowIndex)
-    const oldKeys = [...currentKeys.value]
-    const set = new Set(oldKeys)
+    const set = new Set(currentKeys.value)
 
     if (set.has(key)) {
       set.delete(key)
@@ -96,44 +100,30 @@ export function useTableSelection<T = unknown>(options: UseTableSelectionOptions
       set.add(key)
     }
 
-    const newKeys = Array.from(set)
-    const newRows = options.data.value.filter((r, i) => set.has(getRowKey(r, i)))
-
-    if (!isControlled.value) {
-      innerSelectedKeys.value = newKeys
-    }
-
-    options.onSelectionChange(newKeys, newRows)
+    const rows = options.data.value.filter((r, i) => set.has(getRowKey(r, i)))
+    updateSelection(Array.from(set), rows)
   }
 
   /** 切换全选 */
   const toggleAll = () => {
     const keys = allDataKeys.value
-    const set = selectedKeySet.value
-    const allSelected = keys.length > 0 && keys.every((k) => set.has(k))
-
-    let newKeys: Array<string | number>
-    if (allSelected) {
+    if (isAllSelected.value) {
       // 取消全选：移除当前数据页的所有 key
       const removeSet = new Set(keys)
-      newKeys = currentKeys.value.filter((k) => !removeSet.has(k))
-    } else {
-      // 全选：合并当前数据页的所有 key
-      const merged = new Set(currentKeys.value)
-      keys.forEach((k) => merged.add(k))
-      newKeys = Array.from(merged)
+      const retainedKeys = currentKeys.value.filter((k) => !removeSet.has(k))
+      updateSelection(retainedKeys, [])
+      return
     }
 
-    const newRows = options.data.value.filter((r, i) => {
-      const rk = getRowKey(r, i)
-      return new Set(newKeys).has(rk)
+    // key 保留跨页选择，行按当前页顺序返回。forEach 与原先的 filter 一样跳过稀疏数组的空位。
+    const data = options.data.value
+    const rows: T[] = []
+    const merged = new Set(currentKeys.value)
+    keys.forEach((key, index) => {
+      merged.add(key)
+      rows.push(data[index])
     })
-
-    if (!isControlled.value) {
-      innerSelectedKeys.value = newKeys
-    }
-
-    options.onSelectionChange(newKeys, newRows)
+    updateSelection(Array.from(merged), rows)
   }
 
   return {

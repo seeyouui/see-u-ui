@@ -57,8 +57,10 @@
     "typecheck": "vue-tsc --noEmit -p tsconfig.typecheck.json",
     "typecheck:all": "vue-tsc --noEmit -p tsconfig.pages-tests.json",
     "perf:size": "node scripts/perf/bench-size.mjs",
-    "perf:mount": "SEE_PERF=1 vitest run scripts/perf/bench-mount.test.ts",
-    "perf:bench": "pnpm perf:size && pnpm perf:mount"
+    "perf:mount": "node scripts/perf/bench-mount.mjs",
+    "perf:bench": "pnpm perf:size && pnpm perf:mount",
+    "perf:interactions": "node scripts/perf/bench-mount.mjs interactions",
+    "perf:utils": "node --experimental-strip-types scripts/perf/bench-utils.mjs"
   },
   "config": {
     "commitizen": {

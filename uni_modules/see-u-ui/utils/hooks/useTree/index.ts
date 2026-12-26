@@ -1,4 +1,4 @@
-import { ref, computed } from 'vue'
+import { ref, computed, isReactive, isShallow, toRaw, type ComputedRef, type Ref } from 'vue'
 
 /**
  * 树节点
@@ -47,10 +47,10 @@ export interface UseTreeOptions {
  * useTree 返回值
  */
 export interface UseTreeReturn {
-  flatNodes: ReturnType<typeof ref<FlatNode[]>>
-  expandedKeys: ReturnType<typeof ref<Set<string | number>>>
-  checkedKeys: ReturnType<typeof ref<Set<string | number>>>
-  selectedKey: ReturnType<typeof ref<string | number | null>>
+  flatNodes: ComputedRef<FlatNode[]>
+  expandedKeys: Ref<Set<string | number>>
+  checkedKeys: Ref<Set<string | number>>
+  selectedKey: Ref<string | number | null>
   toggleExpand: (key: string | number) => void
   toggleCheck: (key: string | number) => void
   selectNode: (key: string | number) => void
@@ -81,140 +81,84 @@ export function useTree(options: UseTreeOptions): UseTreeReturn {
   const filterQuery = ref('')
   const loadingKeys = ref(new Set<string | number>())
 
-  /**
-   * 深拷贝树节点，避免对外部 props.data 数组的 mutation 操作（splice/Object.assign）污染源数据。
-   * 仅在做写入操作（appendNode/removeNode/updateNode/loadChildren）时调用。
-   */
-  const cloneTree = (nodes: TreeNode[]): TreeNode[] => {
-    return nodes.map((n) => {
-      const cloned: TreeNode = { ...n }
-      const children = (n as any)[childrenField]
-      if (Array.isArray(children)) {
-        ;(cloned as any)[childrenField] = cloneTree(children)
+  type Key = string | number
+  type Visit = (node: TreeNode, children: TreeNode[], level: number) => 'skip' | 'stop' | void
+  const empty: TreeNode[] = []
+  const getNodeKey = (node: TreeNode): Key => node[keyField]
+  const matches = (node: TreeNode, query: string) =>
+    String(node[labelField] ?? '')
+      .toLowerCase()
+      .includes(query)
+
+  /** 先序遍历，skip 跳过当前子树，stop 提前结束并返回 false。 */
+  const traverse = (root: TreeNode[], visit: Visit): boolean => {
+    const stack = [{ nodes: root, cursor: root[Symbol.iterator]() }]
+    const path = new Set([root])
+    while (stack.length) {
+      const level = stack.length - 1
+      const frame = stack[level]
+      const next = frame.cursor.next()
+      if (next.done) {
+        path.delete(frame.nodes)
+        stack.pop()
+        continue
       }
-      return cloned
-    })
-  }
-
-  /**
-   * 获取节点的 key
-   */
-  const getNodeKey = (node: TreeNode): string | number => {
-    return (node as any)[keyField]
-  }
-
-  /**
-   * 获取节点的子节点
-   */
-  const getNodeChildren = (node: TreeNode): TreeNode[] => {
-    return (node as any)[childrenField] || []
-  }
-
-  /**
-   * 判断节点是否有子节点
-   */
-  const hasChildren = (node: TreeNode): boolean => {
-    const children = getNodeChildren(node)
-    return children.length > 0 || (isLazy && node.isLeaf !== true)
-  }
-
-  /**
-   * 判断节点是否为叶子节点
-   */
-  const isLeaf = (node: TreeNode): boolean => {
-    if (node.isLeaf === true) return true
-    const children = getNodeChildren(node)
-    return children.length === 0 && !isLazy
-  }
-
-  /**
-   * 节点自身或其任一后代是否命中查询（用于搜索时保留祖先路径可见）
-   */
-  const matchesQuery = (node: TreeNode, query: string): boolean => {
-    const label = String((node as any)[labelField] ?? '').toLowerCase()
-    if (label.includes(query)) return true
-    const children = getNodeChildren(node)
-    for (const child of children) {
-      if (matchesQuery(child, query)) return true
+      const children: TreeNode[] = next.value[childrenField] || empty
+      const action = visit(next.value, children, level)
+      if (action === 'stop') return false
+      if (action === 'skip' || !children.length) continue
+      if (path.has(children)) throw new RangeError('Circular tree data')
+      path.add(children)
+      stack.push({ nodes: children, cursor: children[Symbol.iterator]() })
     }
-    return false
+    return true
   }
 
-  /**
-   * 扁平化树形数据（按需：只递归展开节点的子节点）
-   */
-  const flattenTree = (nodes: TreeNode[], level: number = 0, parentKey: string | number | null = null): FlatNode[] => {
+  /** 展开分支只访问一次，命中时标记尚未可见的祖先。折叠分支只查到首个匹配。 */
+  const flatNodes = computed(() => {
     const result: FlatNode[] = []
+    const parents: FlatNode[] = []
+    const parentKeys: Key[] = []
     const query = filterQuery.value ? filterQuery.value.toLowerCase() : ''
-
-    for (const node of nodes) {
+    const expanded = expandedKeys.value
+    const checked = checkedKeys.value
+    const loading = loadingKeys.value.size ? loadingKeys.value : null
+    traverse(data.value || [], (node, children, level) => {
       const key = getNodeKey(node)
-      const children = getNodeChildren(node)
-      const nodeIsLeaf = isLeaf(node)
-      const nodeHasChildren = hasChildren(node)
-      const expanded = expandedKeys.value.has(key)
-      const checked = checkedKeys.value.has(key)
-      const loading = loadingKeys.value.has(key)
-
-      // 搜索过滤：命中节点及其祖先路径均可见（防御非字符串 label）
-      let visible = true
-      if (query) {
-        visible = matchesQuery(node, query)
-      }
-
-      result.push({
+      const row: FlatNode = {
         node,
         level,
-        parentKey,
-        expanded,
-        isLeaf: nodeIsLeaf,
-        hasChildren: nodeHasChildren,
-        visible,
-        checked,
+        parentKey: level ? parentKeys[level - 1] : null,
+        expanded: expanded.has(key),
+        isLeaf: node.isLeaf === true || (children.length === 0 && !isLazy),
+        hasChildren: children.length > 0 || (isLazy && node.isLeaf !== true),
+        visible: !query || matches(node, query),
+        checked: checked.has(key),
         indeterminate: false,
-        loading
-      })
-
-      // 如果展开且有子节点，递归扁平化子节点
-      if (expanded && children.length > 0) {
-        result.push(...flattenTree(children, level + 1, key))
+        loading: loading?.has(key) ?? false
       }
-    }
-
+      result.push(row)
+      if (!row.visible && !row.expanded && children.length) {
+        row.visible = !traverse(children, (child) => (matches(child, query) ? 'stop' : undefined))
+      }
+      if (query && row.visible) {
+        for (let i = level - 1; i >= 0 && !parents[i].visible; i--) parents[i].visible = true
+      }
+      if (!row.expanded) return 'skip'
+      parents[level] = row
+      parentKeys[level] = key
+    })
     return result
-  }
-
-  /**
-   * 扁平化节点列表
-   */
-  const flatNodes = computed(() => {
-    return flattenTree(data.value || [])
   })
 
-  /**
-   * 切换展开/折叠
-   */
-  const toggleExpand = (key: string | number) => {
-    if (expandedKeys.value.has(key)) {
-      expandedKeys.value.delete(key)
-    } else {
-      expandedKeys.value.add(key)
-    }
-    // 触发响应式更新
-    expandedKeys.value = new Set(expandedKeys.value)
+  const toggle = (keys: Ref<Set<Key>>, key: Key) => {
+    if (keys.value.has(key)) keys.value.delete(key)
+    else keys.value.add(key)
+    keys.value = new Set(keys.value)
   }
 
-  /**
-   * 切换选中状态
-   */
-  const toggleCheck = (key: string | number) => {
-    if (checkedKeys.value.has(key)) {
-      checkedKeys.value.delete(key)
-    } else {
-      checkedKeys.value.add(key)
-    }
-    checkedKeys.value = new Set(checkedKeys.value)
-  }
+  const toggleExpand = (key: Key) => toggle(expandedKeys, key)
+  const toggleCheck = (key: Key) => toggle(checkedKeys, key)
 
   /**
    * 选择节点（单选模式）
@@ -223,22 +167,11 @@ export function useTree(options: UseTreeOptions): UseTreeReturn {
     selectedKey.value = key
   }
 
-  /**
-   * 展开所有节点
-   */
   const expandAll = () => {
-    const keys = new Set<string | number>()
-    const addKeys = (nodes: TreeNode[]) => {
-      for (const node of nodes) {
-        const key = getNodeKey(node)
-        const children = getNodeChildren(node)
-        if (children.length > 0) {
-          keys.add(key)
-          addKeys(children)
-        }
-      }
-    }
-    addKeys(data.value || [])
+    const keys = new Set<Key>()
+    traverse(data.value || [], (node, children) => {
+      if (children.length) keys.add(getNodeKey(node))
+    })
     expandedKeys.value = keys
   }
 
@@ -259,70 +192,102 @@ export function useTree(options: UseTreeOptions): UseTreeReturn {
     const q = query ? query.toLowerCase() : ''
     if (!q) return
 
-    // 收集所有命中节点的祖先 key
-    const ancestorsToExpand = new Set<string | number>(expandedKeys.value)
-    const walk = (nodes: TreeNode[], ancestors: (string | number)[]) => {
-      for (const node of nodes) {
-        const label = String((node as any)[labelField] ?? '').toLowerCase()
-        if (label.includes(q)) {
-          ancestors.forEach((k) => ancestorsToExpand.add(k))
-        }
-        const children = getNodeChildren(node)
-        if (children.length > 0) {
-          walk(children, [...ancestors, getNodeKey(node)])
-        }
+    // recorded 指向当前路径尚未加入集合的第一个祖先，保持父到子的插入顺序。
+    const keys = new Set(expandedKeys.value)
+    const ancestors: Key[] = []
+    let recorded = 0
+    traverse(data.value || [], (node, children, level) => {
+      recorded = Math.min(recorded, level)
+      if (matches(node, q)) {
+        while (recorded < level) keys.add(ancestors[recorded++])
       }
-    }
-    walk(data.value || [], [])
-    expandedKeys.value = ancestorsToExpand
+      if (children.length) ancestors[level] = getNodeKey(node)
+    })
+    expandedKeys.value = keys
   }
 
-  /**
-   * 懒加载子节点
-   */
-  const loadChildren = (key: string | number, children: TreeNode[]) => {
-    loadingKeys.value.delete(key)
-    loadingKeys.value = new Set(loadingKeys.value)
+  type Entry = { node: TreeNode; order: number }
+  type Index = { entries: Map<Key, Entry>; current: () => boolean }
+  const selections = new WeakMap<TreeNode[], { size: number; index: ComputedRef<Index | null> | null }>()
 
-    // 在副本上写入，避免污染外部 props.data
-    const cloned = cloneTree(data.value || [])
-    const findAndAddChildren = (nodes: TreeNode[]): boolean => {
-      for (const node of nodes) {
-        if (getNodeKey(node) === key) {
-          ;(node as any)[childrenField] = children
-          return true
-        }
-        const nodeChildren = getNodeChildren(node)
-        if (nodeChildren.length > 0 && findAndAddChildren(nodeChildren)) {
-          return true
-        }
+  /** 只索引深响应且 key 唯一的树，保留原始结构以识别绕过代理的写入。 */
+  const buildIndex = (root: TreeNode[]): Index | null => {
+    const deep = (value: object) => isReactive(value) && !isShallow(value)
+    if (isShallow(data) || !deep(root)) return null
+    const entries = new Map<Key, Entry>()
+    const rows: { raw: TreeNode; key: Key; children: unknown }[] = []
+    const branches: { list: TreeNode[]; order: TreeNode[] }[] = []
+    const remember = (nodes: TreeNode[]) => {
+      const list = toRaw(nodes)
+      for (const item of list) {
+        const raw = toRaw(item)
+        const key = Object.getOwnPropertyDescriptor(raw, keyField)?.value
+        const children = Object.getOwnPropertyDescriptor(raw, childrenField)
+        // getter、自动解包的 ref 和继承字段由正常遍历求值。
+        if (typeof key !== 'string' && typeof key !== 'number') return false
+        if (children ? !('value' in children) : childrenField in raw) return false
+        if (children?.value != null && !Array.isArray(children.value)) return false
+        rows.push({ raw, key, children: children?.value })
       }
-      return false
+      branches.push({ list, order: list.slice() })
+      return true
     }
+    if (!remember(root)) return null
+    const valid = traverse(root, (node, children) => {
+      if (!deep(node) || (children !== empty && (!deep(children) || !remember(children)))) return 'stop'
+      const key = getNodeKey(node)
+      if (entries.has(key)) return 'stop'
+      entries.set(key, { node, order: entries.size })
+    })
+    if (!valid) return null
 
-    findAndAddChildren(cloned)
-    data.value = cloned
-    expandedKeys.value.add(key)
-    expandedKeys.value = new Set(expandedKeys.value)
+    // 仅核对已命中项无法发现新增、重复或换序的 key。原始数组与字段检查不重复建立 Vue 依赖。
+    const current = () => {
+      for (let j = 0; j < branches.length; j++) {
+        const { list, order } = branches[j]
+        if (list.length !== order.length) return false
+        for (let i = 0; i < list.length; i++) if (list[i] !== order[i]) return false
+      }
+      for (let i = 0; i < rows.length; i++) {
+        const { raw, key, children } = rows[i]
+        if (raw[keyField] !== key || raw[childrenField] !== children) return false
+      }
+      return true
+    }
+    return { entries, current }
   }
 
-  /**
-   * 获取选中的节点
-   */
   const getCheckedNodes = (): TreeNode[] => {
-    const result: TreeNode[] = []
-    const findChecked = (nodes: TreeNode[]) => {
-      for (const node of nodes) {
-        if (checkedKeys.value.has(getNodeKey(node))) {
-          result.push(node)
+    const checked = checkedKeys.value
+    const count = checked.size
+    if (!count) return []
+    const root = data.value || []
+    const cached = selections.get(root)
+    if (cached?.index && count * 2 < cached.size) {
+      const index = cached.index.value
+      if (index?.current()) {
+        const entries: Entry[] = []
+        for (const key of checked) {
+          const entry = index.entries.get(key)
+          if (entry) entries.push(entry)
         }
-        const children = getNodeChildren(node)
-        if (children.length > 0) {
-          findChecked(children)
-        }
+        return entries.sort((a, b) => a.order - b.order).map((entry) => entry.node)
       }
+      // 此数据源不能依赖代理失效通知。释放快照，后续直接读取，直到更换根数组。
+      cached.index = null
     }
-    findChecked(data.value || [])
+
+    // 首次或大批量读取直接遍历，避免索引构建和全选排序的额外开销。
+    // 上方读取 size 已订阅 Set 的增删和清空，本轮只读原集合，避免逐项建立依赖。
+    const keys = toRaw(checked)
+    const result: TreeNode[] = []
+    let size = 0
+    traverse(root, (node) => {
+      size++
+      if (keys.has(getNodeKey(node))) result.push(node)
+    })
+    if (cached) cached.size = size
+    else selections.set(root, { size, index: computed(() => buildIndex(data.value || [])) })
     return result
   }
 
@@ -340,81 +305,54 @@ export function useTree(options: UseTreeOptions): UseTreeReturn {
     expandedKeys.value = new Set(keys)
   }
 
-  /**
-   * 添加节点
-   */
-  const appendNode = (parentKey: string | number | null, node: TreeNode) => {
-    // 在副本上写入，避免污染外部 props.data
-    const cloned = cloneTree(data.value || [])
-    if (parentKey === null) {
-      cloned.push(node)
-    } else {
-      const findAndAppend = (nodes: TreeNode[]): boolean => {
-        for (const n of nodes) {
-          if (getNodeKey(n) === parentKey) {
-            if (!(n as any)[childrenField]) {
-              ;(n as any)[childrenField] = []
-            }
-            ;(n as any)[childrenField].push(node)
-            return true
-          }
-          const children = getNodeChildren(n)
-          if (children.length > 0 && findAndAppend(children)) {
-            return true
-          }
-        }
-        return false
+  /** 复制整棵树时定位首个匹配，复制完成后再修改，保留插入对象的引用。 */
+  const rootKey = Symbol('root')
+  const editTree = (key: Key | typeof rootKey, edit: (siblings: TreeNode[], index: number) => void) => {
+    const roots: TreeNode[] = []
+    const levels = [roots]
+    let target = key === rootKey ? roots : undefined
+    let index = -1
+    traverse(data.value || [], (node, children, level) => {
+      const siblings = levels[level]
+      const copy = { ...node }
+      if (!target && getNodeKey(copy) === key) {
+        target = siblings
+        index = siblings.length
       }
-      findAndAppend(cloned)
-    }
-    data.value = cloned
+      siblings.push(copy)
+      if (!Array.isArray(children)) return 'skip'
+      if (children !== empty) {
+        levels[level + 1] = []
+        copy[childrenField] = levels[level + 1]
+      }
+    })
+    if (target) edit(target, index)
+    data.value = roots
   }
 
-  /**
-   * 移除节点
-   */
-  const removeNode = (key: string | number) => {
-    // 在副本上写入，避免污染外部 props.data
-    const cloned = cloneTree(data.value || [])
-    const findAndRemove = (nodes: TreeNode[]): boolean => {
-      for (let i = 0; i < nodes.length; i++) {
-        if (getNodeKey(nodes[i]) === key) {
-          nodes.splice(i, 1)
-          return true
-        }
-        const children = getNodeChildren(nodes[i])
-        if (children.length > 0 && findAndRemove(children)) {
-          return true
-        }
-      }
-      return false
-    }
-    findAndRemove(cloned)
-    data.value = cloned
+  const loadChildren = (key: Key, children: TreeNode[]) => {
+    loadingKeys.value.delete(key)
+    loadingKeys.value = new Set(loadingKeys.value)
+    editTree(key, (siblings, index) => {
+      siblings[index][childrenField] = children
+    })
+    expandedKeys.value.add(key)
+    expandedKeys.value = new Set(expandedKeys.value)
   }
 
-  /**
-   * 更新节点
-   */
-  const updateNode = (key: string | number, updateData: Partial<TreeNode>) => {
-    // 在副本上写入，避免污染外部 props.data
-    const cloned = cloneTree(data.value || [])
-    const findAndUpdate = (nodes: TreeNode[]): boolean => {
-      for (const node of nodes) {
-        if (getNodeKey(node) === key) {
-          Object.assign(node, updateData)
-          return true
-        }
-        const children = getNodeChildren(node)
-        if (children.length > 0 && findAndUpdate(children)) {
-          return true
-        }
+  const appendNode = (parentKey: Key | null, node: TreeNode) => {
+    editTree(parentKey === null ? rootKey : parentKey, (siblings, index) => {
+      if (parentKey === null) siblings.push(node)
+      else {
+        const parent = siblings[index]
+        if (!parent[childrenField]) parent[childrenField] = []
+        parent[childrenField].push(node)
       }
-      return false
-    }
-    findAndUpdate(cloned)
-    data.value = cloned
+    })
   }
+
+  const removeNode = (key: Key) => editTree(key, (siblings, index) => siblings.splice(index, 1))
+  const updateNode = (key: Key, updateData: Partial<TreeNode>) => editTree(key, (siblings, index) => Object.assign(siblings[index], updateData))
 
   return {
     flatNodes,

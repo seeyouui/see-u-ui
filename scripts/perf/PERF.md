@@ -1,4 +1,40 @@
-# SeeYouUI Performance Baseline
+# SeeYouUI performance measurements
+
+## 2026-12-26 interaction measurements
+
+Compared with `e15cf60` on Windows x64, Node 24.11.1 and Vue 3.5.26. The two checkouts used the same benchmark files, locked dependencies and data. Each Node result is the median of seven samples after warm-up. Times are milliseconds per operation or batch as indicated.
+
+| Operation                                                                   |   Before |  After | Speedup |
+| --------------------------------------------------------------------------- | -------: | -----: | ------: |
+| Virtual table, select 1,000 rows                                            |   33.178 |  2.328 |   14.3× |
+| Virtual table, select 5,000 rows                                            | 1328.814 |  4.442 |  299.1× |
+| Autocomplete, first 10 matches in 10,000 options                            |   32.807 |  1.315 |   24.9× |
+| Autocomplete, no match in 10,000 options                                    |   30.478 |  5.307 |    5.7× |
+| Tree, 64 reactive summaries over 10,100 nodes, including setup and disposal |  692.688 | 28.137 |   24.6× |
+| Same 64 summaries after setup                                               |  617.403 |  3.004 |  205.5× |
+| Tree, three searches over 10,100 nodes                                      |  105.633 | 81.397 |    1.3× |
+| Chain of 1,000 nodes, match and miss                                        |  754.474 |  6.412 |  117.7× |
+| Format 10,000 different amounts                                             |  220.287 |  8.031 |   27.4× |
+
+The table and autocomplete tests mount real components in jsdom. They time the event or prop update through the Vue DOM flush. Fixtures and assertions are outside the timed region. Tree and currency tests exercise the hooks directly. Repeated sparse checked-node reads use an additional index. The raw tree is still scanned to catch key changes and reordering. Direct lookups on a 10,100-node fixture retained about 7 MiB more than a first read. Replacing or releasing the tree allows the cache to be collected.
+
+In a separate Chrome production H5 test, three runs of the 5,000-row select-all case took 803.8 → 5.3, 1428.4 → 11.5 and 1041.9 → 8.1 ms through synchronous layout. Each pair compares medians over seven samples alternating the order of the two revisions after two warm-ups. The test verifies selected keys, row order, header state and deselection after each click. It excludes painting and network latency. Results depend on the device and workload. Other operations, including normal mounting, have different costs.
+
+### Reproduce
+
+Use Node 22.18+ or 24 and run `pnpm install --frozen-lockfile`. For comparisons, copy the same runner and benchmark files into the older checkout and install its locked dependencies.
+
+```sh
+pnpm perf:interactions
+pnpm perf:utils
+# Run the same commands on the older checkout without editing its package.json
+node scripts/perf/bench-mount.mjs interactions
+node --experimental-strip-types scripts/perf/bench-utils.mjs
+```
+
+The [CLI repository](https://github.com/seeyouui/see-u-ui-cli#浏览器交互对照) provides the H5 comparison page via `pnpm perf:h5`. The source size script counts all public entry files together, including `component-exports.ts`. Set `SEE_PERF_OUT` to a scratch directory to keep the historical mount and size JSON files unchanged.
+
+## Historical baseline
 
 Generated: 2026-12-12 ~10:27 Asia/Shanghai (UTC+8); locale row refreshed after P8 (~11:45)
 Repo HEAD at measurement: after SeeIndicator merge (490995b, registry 146); P8 locale strip applied
@@ -16,7 +52,7 @@ pnpm perf:mount
 pnpm perf:bench
 ```
 
-> `SEE_PERF=1` is required for mount benches (vitest excludes `scripts/perf/**` in normal CI).
+> The mount and interaction runners set `SEE_PERF=1`. Normal CI excludes `scripts/perf/**`.
 
 ## Size baseline (source proxy)
 

@@ -9,7 +9,8 @@ import { ROOT, resolveNpmRoot } from './resolve-roots.mjs'
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
 const PKG_DIR = path.join(ROOT, 'uni_modules/see-u-ui')
 // npm src/: SEE_UI_NPM_ROOT → sibling ../see-u-ui-npm → legacy Windows path；仅在存在时写入
-const NPM_SRC = path.join(resolveNpmRoot(), 'src')
+const npmRoot = resolveNpmRoot()
+const NPM_SRC = path.join(npmRoot, 'src')
 const SITE = 'https://www.seeuui.cn'
 
 const reg = JSON.parse(fs.readFileSync(path.join(__dirname, 'registry.json'), 'utf8'))
@@ -103,9 +104,9 @@ const json = JSON.stringify(webTypes, null, 2) + '\n'
 // 目标1：uni_modules 包（HBuilderX 场景 + src 镜像源）
 const out = path.join(PKG_DIR, 'web-types.json')
 fs.writeFileSync(out, json)
-// 目标2：npm 发布根 src/（IDE 补全实际触达路径，发布根 package.json 注册 ./src/web-types.json）
+// Legacy source mirrors only. Pinned npm checkouts materialize the entire tree at once.
 const written = [out]
-if (fs.existsSync(NPM_SRC)) {
+if (fs.existsSync(NPM_SRC) && !fs.existsSync(path.join(npmRoot, '.gitmodules')) && !fs.existsSync(path.join(npmRoot, '.see-u-ui-src.sha256'))) {
   const npmOut = path.join(NPM_SRC, 'web-types.json')
   fs.writeFileSync(npmOut, json)
   written.push(npmOut)

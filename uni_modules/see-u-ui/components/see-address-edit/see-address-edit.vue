@@ -234,7 +234,7 @@ function onFieldInput(key: 'name' | 'tel' | 'addressDetail' | 'postalCode', even
   emitChange()
 }
 
-function onDefaultChange(checked: boolean) {
+function onDefaultChange(checked: boolean | string | number) {
   inner.isDefault = !!checked
   emitChange()
 }

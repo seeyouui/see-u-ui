@@ -1,22 +1,12 @@
 <script setup>
-import { watch, onMounted, onUnmounted, nextTick, ref } from 'vue'
+import { watch, onMounted, onUnmounted, ref } from 'vue'
 import { onLaunch, onShow, onHide } from '@dcloudio/uni-app'
 import { useI18n, applyThemeColorOnLaunch } from '@/uni_modules/see-u-ui'
 
-const { t, locale, setLocale } = useI18n()
+const { locale, setLocale } = useI18n()
 
 /** 防止 parent → iframe 消息触发的变更再回传给 parent（避免死循环） */
 const fromParent = ref(false)
-
-// ==================== tabBar ====================
-
-const updateTabBar = () => {
-  uni.setTabBarItem({ index: 0, text: t('tabbar.components') })
-  uni.setTabBarItem({ index: 1, text: t('tabbar.config') })
-}
-
-onMounted(() => nextTick(updateTabBar))
-watch(locale, () => nextTick(updateTabBar))
 
 // ==================== parent ↔ iframe 双向通信 ====================
 
@@ -79,8 +69,6 @@ onLaunch(() => {
   // 在最早期复原自定义主题色，避免颜色闪烁
   applyThemeColorOnLaunch()
 
-  updateTabBar()
-
   // #ifdef APP
   plus.nativeUI.setUIStyle('auto')
   // #endif
@@ -117,7 +105,6 @@ onLaunch(() => {
 
 onShow(() => {
   console.log('App Show')
-  updateTabBar()
 })
 
 onHide(() => {

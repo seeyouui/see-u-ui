@@ -105,7 +105,7 @@ function genLlmsFull() {
         L.push('**示例**')
         L.push('')
         for (const ex of c.examples) {
-          L.push('```html')
+          L.push(ex.code.trimStart().startsWith('{') ? '```json' : '```html')
           L.push(ex.code)
           L.push('```')
         }

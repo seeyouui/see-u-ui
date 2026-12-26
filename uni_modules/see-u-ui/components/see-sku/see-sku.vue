@@ -200,11 +200,11 @@ watch(
   { immediate: true, deep: true }
 )
 
-const getSpecIds = (item: SeeSkuListItem): Array<string | number> => {
-  if (Array.isArray(item.specs)) return item.specs
+const getSpecIds = ({ specs }: SeeSkuListItem): Array<string | number> => {
+  if (Array.isArray(specs)) return specs
   return safeSkuTree.value.map((tree, index) => {
     const key = tree.key || tree.name
-    return item.specs[key] ?? item.specs['s' + (index + 1)]
+    return specs[key] ?? specs['s' + (index + 1)]
   })
 }
 

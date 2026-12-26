@@ -1,6 +1,6 @@
 /**
  * Patches see-u-ui-npm root package.json with tree-shaking DX fields.
- * Invoked by .github/workflows/sync-deploy.yml after rsync of uni_modules -> src/.
+ * Standalone helper for older npm mirrors. The pinned wrapper maintains its manifest directly.
  *
  * Usage: node scripts/patch-npm-package-json.mjs <path-to-npm-package.json>
  */
@@ -14,13 +14,7 @@ if (!target) {
 
 const data = JSON.parse(readFileSync(target, 'utf8'))
 
-data.sideEffects = [
-  '**/*.css',
-  '**/*.scss',
-  './src/theme.scss',
-  './src/index.scss',
-  './src/variables.scss'
-]
+data.sideEffects = ['**/*.css', '**/*.scss', './src/theme.scss', './src/index.scss', './src/variables.scss']
 
 const exportsField = data.exports && typeof data.exports === 'object' ? { ...data.exports } : {}
 const root = exportsField['.'] || {

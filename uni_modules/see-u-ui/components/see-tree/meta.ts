@@ -17,6 +17,10 @@ const meta: ComponentMeta = {
     {
       title: '可勾选级联',
       code: '<template>\n  <see-tree\n    v-model="checkedKeys"\n    :data="data"\n    :is-checkable="true"\n    select-mode="check-cascade"\n    :is-filterable="true"\n    @on-check-change="onCheckChange"\n  />\n</template>'
+    },
+    {
+      title: '大树搜索。匹配已加载节点并显示祖先路径，虚拟滚动只渲染可视区域',
+      code: '<see-tree :data="data" key-field="id" label-field="label" is-filterable is-virtual :virtual-height="400" :node-height="40" />'
     }
   ]
 }

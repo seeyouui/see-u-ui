@@ -278,7 +278,9 @@ describe('perf mount baseline', () => {
       samples
     }
 
-    const outPath = path.resolve(__dirname, 'mount-baseline.json')
+    const outDir = process.env.SEE_PERF_OUT || __dirname
+    fs.mkdirSync(outDir, { recursive: true })
+    const outPath = path.resolve(outDir, 'mount-baseline.json')
     fs.writeFileSync(outPath, JSON.stringify(out, null, 2) + String.fromCharCode(10))
     // also print table
     console.log('=== mount baseline ===')

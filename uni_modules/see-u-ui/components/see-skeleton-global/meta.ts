@@ -11,7 +11,7 @@ const meta: ComponentMeta = {
   docUrl: '/components/skeleton-global/',
   examples: [
     {
-      title: '基本使用',
+      title: '组件与 useSkeletonGlobal 从同一份组件库引入，确保共享显隐状态',
       code: '<template>\n  <see-skeleton-global />\n  <view class="content">页面内容</view>\n</template>\n\n<script setup>\nimport { useSkeletonGlobal } from \'@/uni_modules/see-u-ui\'\nconst { show, hide } = useSkeletonGlobal()\nshow()\n// 数据加载完成后调用 hide()\n</script>'
     },
     {

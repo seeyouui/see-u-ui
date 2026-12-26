@@ -17,6 +17,10 @@ const meta: ComponentMeta = {
     {
       title: '金额与数字滚动',
       code: '<see-text :text="1299.99" mode="price" :isCountUp="true"></see-text>\n<see-text text="13800138000" mode="phone" type="primary"></see-text>'
+    },
+    {
+      title: '列表金额按两位小数截断并分组，显示 1,234.56',
+      code: '<see-text :text="1234.567" mode="price" />'
     }
   ]
 }

@@ -273,10 +273,8 @@ const wrapperStyle = computed(() => {
 })
 
 /** 输入框内部样式 */
-const innerStyle = computed<Record<string, string | number>>(() => {
-  const style: Record<string, string | number> = {
-    ...props.inputStyle
-  }
+const innerStyle = computed(() => {
+  const style = { ...props.inputStyle }
   if (!props.isAutoHeight) {
     style.height = `${normalizedRows.value * ROW_LINE_HEIGHT}px`
   }

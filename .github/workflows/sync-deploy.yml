@@ -1,51 +1,21 @@
-name: Sync SeeYouUI to NPM # 工作流名称，显示在 Actions 面板中
+name: Sync SeeYouUI to NPM
 
-# 1. 触发条件配置
 on:
   push:
-    branches: [main] # 当 main 分支有代码推送时触发（如果是 master 请修改）
-    paths: # 路径过滤器：只有当以下文件夹发生变化时才触发，避免改了 README 也触发同步
-      - "uni_modules/see-u-ui/**"
-      # - '你的其他源码目录/**'
+    branches: [main]
+    paths:
+      - 'uni_modules/see-u-ui/**'
+      - 'scripts/sync-npm.mjs'
+      - '.github/workflows/sync-*.yml'
+
+permissions:
+  contents: read
 
 jobs:
-  sync-code:
-    runs-on: ubuntu-latest # 使用 GitHub 提供的最新 Linux 环境运行
-
-    steps:
-      - name: Checkout Source Repo (Uniapp)
-        uses: actions/checkout@v4
-        with:
-          path: source-repo
-
-      - name: Checkout Target Repo (NPM Package)
-        uses: actions/checkout@v4
-        with:
-          repository: seeyouui/see-u-ui-npm
-          token: ${{ secrets.TARGET_REPO_TOKEN }}
-          path: target-repo
-          ref: main
-
-      - name: Sync Files via Rsync
-        run: |
-          echo "开始同步文件..."
-          rsync -av --delete source-repo/uni_modules/see-u-ui/ target-repo/src/
-          echo "文件同步完成，准备检查变更..."
-
-      - name: Patch NPM package.json tree-shaking fields
-        run: node source-repo/scripts/patch-npm-package-json.mjs target-repo/package.json
-
-      - name: Commit and Push
-        working-directory: target-repo
-        run: |
-          git config user.name "GitHub Action Bot"
-          git config user.email "action@github.com"
-          git add .
-          if git diff --staged --quiet; then
-            echo "检测到没有文件发生变化，跳过提交步骤。"
-          else
-            echo "检测到文件变更，正在提交..."
-            TZ='Asia/Shanghai' git commit -m "同步了：SeeYouUI 到 see-u-ui-npm $(date +'%Y-%m-%d %H:%M:%S')"
-            git push origin main
-            echo "推送成功！"
-          fi
+  sync:
+    uses: ./.github/workflows/sync-source.yml
+    with:
+      repository: see-u-ui-npm
+      directory: upstream
+    secrets:
+      token: ${{ secrets.TARGET_REPO_TOKEN }}

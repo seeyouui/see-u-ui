@@ -112,6 +112,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useDemoTabBar } from '../useDemoTabBar'
 import { ref, computed, onMounted } from 'vue'
 import { useThemeColor, useTheme, useI18n, useNavbarI18n, isValidHex, DEFAULT_COLORS, useSkeletonGlobal } from '@/uni_modules/see-u-ui'
 import type { ThemeColorToken } from '@/uni_modules/see-u-ui'
@@ -125,6 +126,7 @@ const { customColors, setColor, resetColor, resetAll } = useThemeColor()
 // 国际化切换
 const { t, locale, setLocale } = useI18n()
 useNavbarI18n('navbar.config')
+useDemoTabBar(locale, t)
 
 // 全局骨架屏演示
 const { show, hide } = useSkeletonGlobal()

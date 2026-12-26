@@ -135,7 +135,7 @@ globalId++
 const rippleTop = ref(0)
 const rippleLeft = ref(0)
 const active = ref(false)
-const field = ref<any>({})
+const field = ref<Partial<ClientRectData>>({})
 const seeButtonId = 'seeButton_' + globalId
 let isUnmounted = false
 
@@ -192,14 +192,17 @@ const onClick = (e: unknown) => {
   emit('click', e)
 }
 
+const readDetailPoint = (detail: TouchEvent['detail']) =>
+  typeof detail?.clientX === 'number' ? { x: detail.clientX, y: detail.clientY || 0 } : { x: 0, y: 0 }
+
 /**
  * @title 从触摸事件中安全读取触点坐标
  * @description 空 touches / changedTouches / detail 时回退为 0，避免 MP-WEIXIN 空数组解包抛错
  */
-const readTouchPoint = (te: TouchEvent & { clientX?: number; clientY?: number; detail?: { clientX?: number; clientY?: number } }) => {
+const readTouchPoint = (te: TouchEvent) => {
   // #ifdef H5
   if (typeof te.clientX === 'number') {
-    return { x: te.clientX, y: (te.clientY as number) || 0 }
+    return { x: te.clientX, y: te.clientY || 0 }
   }
   if (te.changedTouches && te.changedTouches[0]) {
     return { x: te.changedTouches[0].clientX, y: te.changedTouches[0].clientY }
@@ -218,12 +221,6 @@ const readTouchPoint = (te: TouchEvent & { clientX?: number; clientY?: number; d
   }
   // #endif
 
-  // #ifdef MP-ALIPAY
-  if (te.detail && typeof te.detail.clientX === 'number') {
-    return { x: te.detail.clientX, y: te.detail.clientY || 0 }
-  }
-  // #endif
-
   // #ifndef MP-BAIDU
   // #ifndef MP-ALIPAY
   // 微信等：优先 touches，其次 changedTouches，再 detail，全部缺失则 0
@@ -233,10 +230,8 @@ const readTouchPoint = (te: TouchEvent & { clientX?: number; clientY?: number; d
   if (te.changedTouches && te.changedTouches[0]) {
     return { x: te.changedTouches[0].clientX, y: te.changedTouches[0].clientY }
   }
-  if (te.detail && typeof te.detail.clientX === 'number') {
-    return { x: te.detail.clientX, y: te.detail.clientY || 0 }
-  }
   // #endif
+  return readDetailPoint(te.detail)
   // #endif
   return { x: 0, y: 0 }
   // #endif
@@ -255,19 +250,18 @@ const readTouchPoint = (te: TouchEvent & { clientX?: number; clientY?: number; d
  * @param {TouchEvent} e 触摸事件
  */
 const activeWaves = (e: TouchEvent | PointerEvent | MouseEvent | Event) => {
-  const te = e as TouchEvent & { clientX?: number; clientY?: number; detail?: { clientX?: number; clientY?: number } }
-  getClientRect().then((data: ClientRectData) => {
+  getClientRect().then((data) => {
     if (isUnmounted || !data?.height) return
 
-    data.finalWidth = data.height > data.width ? data.height : data.width
+    data.finalWidth = Math.max(data.height, data.width ?? 0)
     if (!data.finalWidth) return
 
     field.value = data
 
-    const { x: touchesX, y: touchesY } = readTouchPoint(te)
+    const { x: touchesX, y: touchesY } = readTouchPoint(e as TouchEvent)
 
-    rippleTop.value = touchesY - data.top - data.finalWidth / 2
-    rippleLeft.value = touchesX - data.left - data.finalWidth / 2
+    rippleTop.value = touchesY - (data.top ?? 0) - data.finalWidth / 2
+    rippleLeft.value = touchesX - (data.left ?? 0) - data.finalWidth / 2
 
     nextTick(() => {
       if (!isUnmounted) active.value = true
@@ -279,12 +273,12 @@ const activeWaves = (e: TouchEvent | PointerEvent | MouseEvent | Event) => {
  * @title 获取按钮 DOM 位置与尺寸
  * @description Promise 包装的 uni.createSelectorQuery，用于获取按钮位置。
  *
- * @returns {Promise<ClientRectData>} 按钮的位置信息
+ * @returns {Promise<Partial<ClientRectData> | null>} 按钮的位置信息
  */
 const getClientRect = () => {
-  return new Promise((resolve) => {
+  return new Promise<Partial<ClientRectData> | null>((resolve) => {
     if (isUnmounted) {
-      resolve(null as unknown as ClientRectData)
+      resolve(null)
       return
     }
     const query = createScopedSelectorQuery(instance)
@@ -293,7 +287,7 @@ const getClientRect = () => {
     query
       .select(id)
       .boundingClientRect((data) => {
-        resolve(data)
+        resolve(Array.isArray(data) ? (data[0] ?? null) : data)
       })
       .exec()
   })

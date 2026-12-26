@@ -5,6 +5,8 @@
       "^see-layout-item$": "@/uni_modules/see-u-ui/components/see-layout/see-layout-item.vue",
       "^see-grid-item$": "@/uni_modules/see-u-ui/components/see-grid/see-grid-item.vue",
       "^see-collapse-item$": "@/uni_modules/see-u-ui/components/see-collapse/see-collapse-item.vue",
+      "^see-goods-action-icon$": "@/uni_modules/see-u-ui/components/see-goods-action/see-goods-action-icon.vue",
+      "^see-goods-action-button$": "@/uni_modules/see-u-ui/components/see-goods-action/see-goods-action-button.vue",
       "^see-(.*)": "@/uni_modules/see-u-ui/components/see-$1/see-$1.vue"
     }
   },
@@ -1119,7 +1121,6 @@
         "navigationBarTitleText": "ContactCard 联系人卡片"
       }
     },
-    ,
     {
       "path": "pages/seeContactEdit/index",
       "style": {

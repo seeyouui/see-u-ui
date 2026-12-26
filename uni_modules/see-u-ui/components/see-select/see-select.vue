@@ -288,6 +288,11 @@ const vKey = computed(() => props.valueKey || 'value')
 /** 标签键名 */
 const lKey = computed(() => props.labelKey || 'label')
 
+// 自定义键只在读取处解析，调用方的选项类型不需要声明字符串索引。
+type KeyedOption = SelectOption & Record<string, unknown>
+const optionValue = (option: SelectOption) => (option as KeyedOption)[vKey.value] as SelectOption['value']
+const optionLabel = (option: SelectOption) => (option as KeyedOption)[lKey.value]
+
 /** 翻译回退：占位符 */
 const resolvedPlaceholder = computed(() => props.placeholder || t('select.placeholder'))
 
@@ -343,7 +348,7 @@ const flatOptions = computed<SelectOption[]>(() => {
 const flatOptionsMap = computed(() => {
   const map = new Map<string | number, SelectOption>()
   for (const opt of flatOptions.value) {
-    map.set(opt[vKey.value], opt)
+    map.set(optionValue(opt), opt)
   }
   return map
 })
@@ -359,7 +364,7 @@ const filteredOptions = computed<SelectOption[]>(() => {
   const filterFn = props.filterMethod
     ? (opt: SelectOption) => props.filterMethod!(query, opt)
     : (opt: SelectOption) => {
-        const label = String(opt[lKey.value] ?? '').toLowerCase()
+        const label = String(optionLabel(opt) ?? '').toLowerCase()
         return label.includes(query)
       }
 
@@ -453,7 +458,7 @@ const selectedTags = computed(() => {
   if (!props.isMultiple) return []
   return selectedValues.value.map((val) => {
     const opt = flatOptionsMap.value.get(val)
-    return opt ? { value: val, label: String(opt[lKey.value]) } : { value: val, label: String(val) }
+    return opt ? { value: val, label: String(optionLabel(opt)) } : { value: val, label: String(val) }
   })
 })
 
@@ -479,7 +484,7 @@ const displayText = computed(() => {
   if (selectedValues.value.length === 0) return ''
   const val = selectedValues.value[0]
   const opt = flatOptionsMap.value.get(val)
-  return opt ? String(opt[lKey.value]) : String(val)
+  return opt ? String(optionLabel(opt)) : String(val)
 })
 
 /** 是否显示清除按钮 */
@@ -594,7 +599,7 @@ function focusSearchInput(): void {
 function handleSelect(option: SelectOption): void {
   if (option.isDisabled || mergedDisabled.value || mergedReadonly.value) return
 
-  const value = option[vKey.value]
+  const value = optionValue(option)
 
   if (props.isMultiple) {
     const currentValues = [...selectedValues.value]

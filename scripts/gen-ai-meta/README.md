@@ -22,6 +22,7 @@
 | `pnpm ai:registry`  | 仅解析组件 → `registry.json` + `report.json` + `metrics.txt` |
 | `pnpm ai:artifacts` | 从 registry 生成 llms.txt / llms-full.txt / AGENTS.md 等     |
 | `pnpm ai:drafts`    | 为**缺 meta.ts** 的新组件生成草稿（新增组件时用）            |
+| `pnpm ai:sync-npm`  | 将当前组件源码同步到本地 npm 工作区，用于联调                |
 
 ## 产物
 
@@ -44,7 +45,8 @@
 - `SEE_UI_DOC_ROOT`：文档仓库根（写入 `docs/public/llms*.txt`、读 sidebar / 组件文档）。未设置时依次尝试：
   1. 与本库同级的 `../see-u-ui-doc`
   2. 历史 Windows 路径 `E:/000seeuui/see-u-ui-doc`（仅当目录存在）
-- `SEE_UI_NPM_ROOT`：npm 发布仓库根（写入 `src/web-types.json`）。未设置时依次尝试 `../see-u-ui-npm` 与历史路径。
+- `pnpm ai:sync-npm` 默认同步到同级的 `../see-u-ui-npm`，可用 `SEE_UI_NPM_ROOT` 指向其他 npm 工作区。请在组件库中编辑源码。若目标 `src/` 有本地修改，同步会停止。
+- npm 仓库通过 `upstream` 子模块固定主库提交，构建时从该提交生成包含 `web-types.json` 的完整 `src/`。旧版镜像仍支持单独写入 `src/web-types.json`。
 - 目标目录不存在时生成器会跳过写入（不再凭空创建盘符路径）。
 
 ## 技术说明

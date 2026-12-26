@@ -9,28 +9,8 @@ export interface CurrencyOptions {
   useGrouping?: boolean // 是否千分位
 }
 
-/**
- * 辅助函数：不四舍五入，直接截断数字
- * @param value 数字或数字字符串
- * @param decimals 保留位数
- */
-function truncateToDecimals(value: number | string, decimals: number): number {
-  const str = value.toString()
-  const pointIndex = str.indexOf('.')
-
-  // 如果没有小数点，直接返回数字
-  if (pointIndex === -1) {
-    return Number(str)
-  }
-
-  // 截取字符串：整数部分 + 小数点 + 需要的小数位数
-  // 例如: 12.349 (decimals=2) -> "12.34"
-  // 即使原数字是 12.3 (decimals=2)，截取后是 "12.3"，转回数字仍是 12.3，
-  // 后续交给 Intl 补零变成 12.30
-  const truncatedStr = str.substring(0, pointIndex + 1 + decimals)
-
-  return Number(truncatedStr)
-}
+// 仅复用标准精度与分组对应的格式化器，不缓存用户的金额或符号。
+const formatters = new Map<string, Intl.NumberFormat>()
 
 /**
  * 纯函数：格式化金额
@@ -42,17 +22,22 @@ export function formatCurrency(value: number | string, options: CurrencyOptions 
 
   if (Number.isNaN(rawNum)) return ''
 
-  // --- 关键修改：先进行截断处理，再传给 Intl ---
-  const truncatedNum = truncateToDecimals(rawNum, decimals)
+  // 保留按字符串截断、再由 Intl 补零的规则，兼容没有 roundingMode 的平台。
+  const str = rawNum.toString()
+  const point = str.indexOf('.')
+  const truncatedNum = Number(point < 0 ? str : str.substring(0, point + 1 + decimals))
 
-  const formatter = new Intl.NumberFormat('en-US', {
-    style: 'decimal',
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-    useGrouping: useGrouping
-    // 注意：不依赖 Intl 的 roundingMode，因为兼容性还不是 100% 全覆盖，
-    // 手动截断最稳妥。
-  })
+  const key = Number.isInteger(decimals) && decimals >= 0 && decimals <= 20 && typeof useGrouping === 'boolean' ? `${decimals}/${useGrouping}` : ''
+  let formatter = formatters.get(key)
+  if (!formatter) {
+    formatter = new Intl.NumberFormat('en-US', {
+      style: 'decimal',
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+      useGrouping
+    })
+    if (key) formatters.set(key, formatter)
+  }
 
   const formatted = formatter.format(truncatedNum)
 

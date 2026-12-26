@@ -126,10 +126,7 @@ const rootStyle = computed(() => ({
   fontSize: props.fontSize
 }))
 
-const slotScope = computed(() => ({
-  ...countdown.current.value,
-  formatted: formatted.value
-}))
+const current = countdown.current
 
 const start = () => {
   countdown.start()
@@ -164,7 +161,17 @@ defineExpose({
 
 <template>
   <view :class="rootClasses" :style="rootStyle" role="timer" :aria-label="resolvedAriaLabel" :aria-live="ariaLive" aria-atomic="true">
-    <slot v-bind="slotScope">{{ formatted }}</slot>
+    <slot
+      :days="current.days"
+      :hours="current.hours"
+      :minutes="current.minutes"
+      :seconds="current.seconds"
+      :milliseconds="current.milliseconds"
+      :total="current.total"
+      :formatted="formatted"
+    >
+      {{ formatted }}
+    </slot>
   </view>
 </template>
 

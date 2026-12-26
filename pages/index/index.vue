@@ -34,10 +34,12 @@
 </template>
 
 <script lang="ts" setup>
+import { useDemoTabBar } from '../useDemoTabBar'
 import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
 
 const { t, locale } = useI18n()
 useNavbarI18n('navbar.index')
+useDemoTabBar(locale, t)
 
 const list = [
   {

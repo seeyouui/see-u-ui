@@ -19,7 +19,7 @@ export interface UseTableSortOptions<T = unknown> {
   /** 行唯一标识字段或函数 */
   rowKey: Ref<string | ((row: T, index: number) => string | number)>
   /** 排序变更事件 */
-  onSortChange: (data: SeeTableSortChange) => void
+  onSortChange: (data: SeeTableSortChange<T>) => void
 }
 
 export interface UseTableSortReturn<T = unknown> {
