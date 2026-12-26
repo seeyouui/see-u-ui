@@ -83,6 +83,7 @@
  * @description 按步长生成 HH:mm 选项，底部弹层点选；适合预约/排班
  * @tutorial https://www.seeuui.cn/components/time-select/
  */
+import { navigationIndex, focusIndexed } from '../../utils/shared/option-navigation'
 import { computed, inject, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { formKey } from '../../utils/shared/form-keys'
 import type { FormContext } from '../../utils/shared/form-types'
@@ -225,19 +226,10 @@ const optionTabIndex = (index: number) => {
   return index === focusableIndex.value ? 0 : -1
 }
 
-const getPanel = (): HTMLElement | null => {
-  const raw = panelRef.value as { $el?: HTMLElement } | HTMLElement | null
-  const el = raw && '$el' in raw ? raw.$el : (raw as HTMLElement | null)
-  return el && typeof el.querySelectorAll === 'function' ? el : null
-}
-
 const focusOption = (index: number) => {
   nextTick(() => {
     if (isUnmounted) return
-    const panel = getPanel()
-    const items = panel ? Array.from(panel.querySelectorAll('.see-time-select__option')) : []
-    const el = items.find((n) => n.getAttribute('data-index') === String(index)) as HTMLElement | undefined
-    if (el && typeof el.focus === 'function') el.focus()
+    focusIndexed(panelRef.value, 'see-time-select__option', index)
   })
 }
 
@@ -296,28 +288,11 @@ const handleOptionKeydown = (e: KeyboardEvent, index: number) => {
     handleSelect(list[index])
     return
   }
-  const enabled = list.map((_, i) => i).filter((i) => !list[i].isDisabled)
-  if (!enabled.length) return
-  const current = enabled.indexOf(index)
-  let target: number | undefined
-  switch (e.key) {
-    case 'ArrowDown':
-    case 'ArrowRight':
-      target = enabled[(current + 1) % enabled.length]
-      break
-    case 'ArrowUp':
-    case 'ArrowLeft':
-      target = enabled[(current - 1 + enabled.length) % enabled.length]
-      break
-    case 'Home':
-      target = enabled[0]
-      break
-    case 'End':
-      target = enabled[enabled.length - 1]
-      break
-    default:
-      return
-  }
+  // 时间范围刚缩短时，旧行的按键仍从最后一个可用时间开始循环。
+  const current = list[index] ? index : navigationIndex('End', list, index, (item) => item.isDisabled)
+  if (current === undefined) return
+  const target = navigationIndex(e.key, list, current, (item) => item.isDisabled)
+  if (target === undefined) return
   e.preventDefault?.()
   focusOption(target)
   // #endif

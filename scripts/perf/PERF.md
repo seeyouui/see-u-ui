@@ -20,6 +20,20 @@ The table and autocomplete tests mount real components in jsdom. They time the e
 
 In a separate Chrome production H5 test, three runs of the 5,000-row select-all case took 803.8 → 5.3, 1428.4 → 11.5 and 1041.9 → 8.1 ms through synchronous layout. Each pair compares medians over seven samples alternating the order of the two revisions after two warm-ups. The test verifies selected keys, row order, header state and deselection after each click. It excludes painting and network latency. Results depend on the device and workload. Other operations, including normal mounting, have different costs.
 
+### Choice controls
+
+For the radio and category controls we ran six pairs of separate Vitest processes against the same baseline, alternating launch order. The numbers below are medians of the six process results. Each process discards two warm-ups and measures seven updates.
+
+| Vue Test Utils / jsdom scenario                        | Before (ms) | After (ms) |
+| ------------------------------------------------------ | ----------: | ---------: |
+| Switch between the last two of 10 radios               |       0.829 |      0.842 |
+| Switch between the last two of 300 radios              |      74.154 |      3.123 |
+| Toggle a category item, 20 visible and 10 selected     |       0.721 |      0.609 |
+| Toggle a category item, 200 visible and 500 selected   |      11.998 |      2.036 |
+| Mount the area picker with 2 provinces and 8 districts |       2.741 |      2.577 |
+
+The area picker test mounts a fresh instance with a reactive `areaList` and checks the three tab stops. A separate seven-sample run with 34 provinces, 340 cities and 2,890 districts took 753.301 → 10.837 ms. The larger stress fixture with 544 cities and 6,528 districts took 3056.849 → 24.877 ms. These synthetic mount times include the test wrapper and Vue's DOM update. They exclude fixture generation, checks, teardown, layout and painting. A small list may see no benefit.
+
 ### Reproduce
 
 Use Node 22.18+ or 24 and run `pnpm install --frozen-lockfile`. For comparisons, copy the same runner and benchmark files into the older checkout and install its locked dependencies.
@@ -32,7 +46,7 @@ node scripts/perf/bench-mount.mjs interactions
 node --experimental-strip-types scripts/perf/bench-utils.mjs
 ```
 
-The [CLI repository](https://github.com/seeyouui/see-u-ui-cli#浏览器交互对照) provides the H5 comparison page via `pnpm perf:h5`. The source size script counts all public entry files together, including `component-exports.ts`. Set `SEE_PERF_OUT` to a scratch directory to keep the historical mount and size JSON files unchanged.
+The [CLI repository](https://github.com/seeyouui/see-u-ui-cli#浏览器交互对照) provides production H5 comparisons for table selection (`pnpm perf:h5`), SKU updates (`pnpm run perf:h5 sku`) and mounting the area picker (`pnpm run perf:h5 area`). The source size script counts all public entry files together, including `component-exports.ts`. Set `SEE_PERF_OUT` to a scratch directory to keep the historical mount and size JSON files unchanged.
 
 ## Historical baseline
 

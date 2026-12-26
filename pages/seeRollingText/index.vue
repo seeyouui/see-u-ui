@@ -24,18 +24,9 @@ const replay = () => {
 </script>
 
 <style lang="scss" scoped>
-.page {
-  min-height: 100vh;
-  padding: 24rpx;
-  background: var(--see-bg-color);
-  box-sizing: border-box;
-}
-.title {
-  display: block;
-  margin: 28rpx 0 16rpx;
-  font-size: 28rpx;
-  color: var(--see-tips-color);
-}
+@import '../_demo.scss';
+
+@include demo-page($border-box: true);
 .demo-card {
   padding: 48rpx 24rpx;
   margin-bottom: 24rpx;

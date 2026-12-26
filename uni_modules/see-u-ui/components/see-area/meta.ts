@@ -14,8 +14,8 @@ const meta: ComponentMeta = {
       code: '<see-area v-model:show="show" v-model="codes" :options="options" @on-confirm="onConfirm" />'
     },
     {
-      title: 'Vant areaList',
-      code: '<see-area v-model:show="show" :area-list="areaList" :columns-num="3" />'
+      title: '按地区码前缀关联省市区，确认后更新 codes',
+      code: '<see-area v-model:show="show" v-model="codes" :area-list="areaList" :columns-num="3" @on-confirm="onConfirm" />'
     }
   ]
 }

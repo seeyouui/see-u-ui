@@ -111,30 +111,7 @@ const tableHtml = ref(t('parse.content.table'))
 </script>
 
 <style lang="scss" scoped>
-.gap-12 {
-  width: 100%;
-  height: 12px;
-}
-.flex-sb {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-}
-.container {
-  width: 100vw;
-  overflow: hidden;
-  padding: 12px;
-  box-sizing: border-box;
+@import '../_demo.scss';
 
-  .title {
-    font-size: 18px;
-    color: #999;
-  }
-  .content {
-    margin-top: 6px;
-    margin-bottom: 24px;
-    display: block;
-  }
-}
+@include demo-rich-text;
 </style>

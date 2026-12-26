@@ -30,29 +30,7 @@ const onSubmit = () => {
 </script>
 
 <style lang="scss" scoped>
-.page {
-  min-height: 100vh;
-  padding: 24rpx;
-  padding-bottom: 200rpx;
-  background: var(--see-bg-color);
-  box-sizing: border-box;
-}
-.title {
-  display: block;
-  margin: 28rpx 0 16rpx;
-  font-size: 28rpx;
-  color: var(--see-tips-color);
-}
-.demo-card {
-  padding: 24rpx;
-  background: var(--see-bg-color-secondary, #fff);
-  border-radius: 16rpx;
-}
-.hint {
-  font-size: 26rpx;
-  color: var(--see-text-color);
-}
-.spacer {
-  height: 40vh;
-}
+@import '../_demo.scss';
+
+@include demo-bottom-bar;
 </style>

@@ -33,17 +33,9 @@ const optionsWithDisabled = computed(() => [...options.value, { value: 'cold', l
 </script>
 
 <style lang="scss" scoped>
-.page {
-  min-height: 100vh;
-  padding: 24rpx 0;
-  background: var(--see-bg-color-secondary, #f7f8fa);
-}
-.title {
-  display: block;
-  margin: 28rpx 24rpx 12rpx;
-  font-size: 28rpx;
-  color: var(--see-tips-color);
-}
+@import '../_demo.scss';
+
+@include demo-full-width-page;
 .hint {
   display: block;
   margin: 12rpx 24rpx 0;

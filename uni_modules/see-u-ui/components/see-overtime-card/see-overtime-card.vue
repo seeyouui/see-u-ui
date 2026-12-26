@@ -223,40 +223,16 @@ defineExpose<SeeOvertimeCardExpose>({
 </script>
 
 <style lang="scss" scoped>
-.see-overtime-card {
-  padding: 24rpx;
-  border-radius: 20rpx;
-  background: var(--see-bg-color, #fff);
-  box-shadow: var(--see-card-shadow, 0 2rpx 12rpx rgba(0, 0, 0, 0.06));
-  box-sizing: border-box;
-}
+@import '../../utils/shared/_record-card.scss';
 
-.see-overtime-card--disabled {
-  opacity: 0.55;
-}
-
-.see-overtime-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
-}
+@include see-card-frame('.see-overtime-card');
 
 .see-overtime-card__title {
-  overflow: hidden;
-  flex: 1;
-  font-size: 32rpx;
-  font-weight: 600;
-  color: var(--see-main-color, #1d2129);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-title;
 }
 
 .see-overtime-card__status {
-  flex-shrink: 0;
-  padding: 4rpx 14rpx;
-  border-radius: 8rpx;
-  font-size: 22rpx;
+  @include see-card-status;
   color: var(--see-warning-dark, #ff7d00);
   background: var(--see-warning-light, #fff7e8);
 }
@@ -276,38 +252,10 @@ defineExpose<SeeOvertimeCardExpose>({
   background: var(--see-bg-color-secondary, #f2f3f5);
 }
 
-.see-overtime-card__no-row {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  margin-top: 12rpx;
-}
-
-.see-overtime-card__no {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: var(--see-content-color, #4e5969);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.see-overtime-card__copy {
-  flex-shrink: 0;
-  padding: 2rpx 12rpx;
-  border: 1rpx solid var(--see-border-three-color, #c9cdd4);
-  border-radius: 6rpx;
-}
-
-.see-overtime-card__copy-text {
-  font-size: 20rpx;
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-number('.see-overtime-card');
 
 .see-overtime-card__meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
+  @include see-card-row;
 }
 
 .see-overtime-card__applicant {
@@ -323,17 +271,11 @@ defineExpose<SeeOvertimeCardExpose>({
 }
 
 .see-overtime-card__label {
-  flex-shrink: 0;
-  font-size: 24rpx;
-  color: var(--see-tips-color, #86909c);
+  @include see-card-label;
 }
 
 .see-overtime-card__meta-text {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: var(--see-content-color, #4e5969);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-text;
 }
 
 .see-overtime-card__compensation .see-overtime-card__compensation-text {
@@ -341,93 +283,22 @@ defineExpose<SeeOvertimeCardExpose>({
 }
 
 .see-overtime-card__time {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
-  margin-top: 16rpx;
-  padding: 16rpx 20rpx;
-  border-radius: 12rpx;
-  background: var(--see-bg-color-secondary, #f7f8fa);
+  @include see-card-time-panel;
 }
 
-.see-overtime-card__time-col {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 6rpx;
-  min-width: 0;
-}
-
-.see-overtime-card__time-col--end {
-  align-items: flex-end;
-  text-align: right;
-}
+@include see-card-time-columns('.see-overtime-card');
 
 .see-overtime-card__time-text {
-  overflow: hidden;
-  max-width: 100%;
-  font-size: 26rpx;
-  font-weight: 600;
-  color: var(--see-main-color, #1d2129);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-time-text;
 }
 
-.see-overtime-card__duration {
-  display: flex;
-  flex-shrink: 0;
-  flex-direction: column;
-  align-items: center;
-  gap: 6rpx;
-  max-width: 40%;
-}
-
-.see-overtime-card__duration-text {
-  font-size: 22rpx;
-  color: var(--see-primary, #165dff);
-}
-
-.see-overtime-card__duration-line {
-  width: 80rpx;
-  height: 2rpx;
-  background: var(--see-border-three-color, #c9cdd4);
-}
+@include see-card-duration('.see-overtime-card');
 
 .see-overtime-card__reason {
-  display: -webkit-box;
-  overflow: hidden;
-  margin-top: 16rpx;
-  font-size: 24rpx;
-  line-height: 36rpx;
-  color: var(--see-content-color, #4e5969);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  @include see-card-description;
 }
 
-.see-overtime-card__footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 16rpx;
-  margin-top: 20rpx;
-}
-
-.see-overtime-card__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 140rpx;
-  padding: 10rpx 28rpx;
-  border: 1rpx solid var(--see-primary, #165dff);
-  border-radius: 999rpx;
-  background: var(--see-bg-color, #fff);
-  box-sizing: border-box;
-}
-
-.see-overtime-card__button-text {
-  font-size: 26rpx;
-  color: var(--see-primary, #165dff);
-}
+@include see-card-actions('.see-overtime-card');
 
 .see-overtime-card__button--withdraw,
 .see-overtime-card__button--reject {
@@ -439,20 +310,5 @@ defineExpose<SeeOvertimeCardExpose>({
   color: var(--see-content-color, #4e5969);
 }
 
-.see-overtime-card__button--primary {
-  background: var(--see-primary, #165dff);
-}
-
-.see-overtime-card__button-text--primary {
-  color: #fff;
-}
-
-.see-overtime-card__button--disabled {
-  border-color: var(--see-border-four-color, #e5e6eb);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
-
-.see-overtime-card__button--disabled .see-overtime-card__button-text {
-  color: var(--see-light-color, #c9cdd4);
-}
+@include see-card-button-states('.see-overtime-card');
 </style>

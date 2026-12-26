@@ -55,6 +55,7 @@
  * @event {Function} onChange 选中变化
  * @event {Function} onDisabledClick 点击禁用项
  */
+import { navigationIndex, focusIndexed } from '../../utils/shared/option-navigation'
 import { computed, inject, nextTick, onBeforeUnmount, ref } from 'vue'
 import { formKey } from '../../utils/shared/form-keys'
 import type { FormContext } from '../../utils/shared/form-types'
@@ -172,11 +173,7 @@ const tabIndex = (index: number) => {
 const focusItem = (index: number) => {
   nextTick(() => {
     if (isUnmounted) return
-    const raw = rootRef.value as { $el?: HTMLElement } | HTMLElement | null
-    const root = raw && '$el' in raw ? raw.$el : (raw as HTMLElement | null)
-    const items = root && root.querySelectorAll ? Array.from(root.querySelectorAll('.see-cell')) : []
-    const el = items.find((n) => n.getAttribute('data-index') === String(index)) as HTMLElement | undefined
-    if (el && typeof el.focus === 'function') el.focus()
+    focusIndexed(rootRef.value, 'see-cell', index)
   })
 }
 
@@ -194,30 +191,10 @@ const handleKeydown = (e: KeyboardEvent, index: number) => {
     return
   }
   if (isLocked.value) return
-  const enabled = list.map((_, i) => i).filter((i) => !list[i].isDisabled)
-  if (enabled.length === 0) return
-  const current = enabled.indexOf(index)
-  let target: number | undefined
-  switch (key) {
-    case 'ArrowDown':
-    case 'ArrowRight':
-      target = enabled[(Math.max(current, 0) + 1) % enabled.length]
-      break
-    case 'ArrowUp':
-    case 'ArrowLeft':
-      target = enabled[(Math.max(current, 0) - 1 + enabled.length) % enabled.length]
-      break
-    case 'Home':
-      target = enabled[0]
-      break
-    case 'End':
-      target = enabled[enabled.length - 1]
-      break
-    default:
-      return
-  }
+  const target = navigationIndex(e.key, list, index, (item) => item.isDisabled)
+  if (target === undefined) return
   e.preventDefault?.()
-  if (target === undefined || target === index) return
+  if (target === index) return
   // 方向键只移动焦点，不改变选中项
   focusItem(target)
   // #endif

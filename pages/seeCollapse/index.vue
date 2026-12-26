@@ -86,15 +86,9 @@ const active5 = ref<string[]>([])
 </script>
 
 <style lang="scss" scoped>
-.title {
-  display: block;
-  padding: 20rpx 30rpx;
-  font-size: 28rpx;
-  color: var(--see-tips-color);
-}
-.demo-content {
-  padding: 0 30rpx 30rpx;
-}
+@import '../_demo.scss';
+
+@include demo-section;
 .collapse-text {
   font-size: 26rpx;
   color: var(--see-content-color);

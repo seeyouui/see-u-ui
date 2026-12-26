@@ -175,6 +175,20 @@ describe('SeeTimeSelect keyboard, a11y and edge cases', () => {
     w.unmount()
   })
 
+  it('keeps the last enabled time as the starting point if the active row disappears', async () => {
+    const w = mountTimeSelect({ start: '09:00', end: '12:00', step: 30, modelValue: '11:30' })
+    ;(w.vm as any).open()
+    await nextTick()
+    const previous = w.findAll('.see-time-select__option')[5].element
+    await w.setProps({ end: '10:30', maxTime: '10:00' })
+    const rows = w.findAll('.see-time-select__option')
+    await key(previous, 'ArrowDown')
+    expect(document.activeElement).toBe(rows[0].element)
+    await key(previous, 'ArrowUp')
+    expect(document.activeElement).toBe(rows[1].element)
+    w.unmount()
+  })
+
   it('closes the panel with Escape and cancels with Enter on the cancel button', async () => {
     const w = mountTimeSelect()
     ;(w.vm as any).open()

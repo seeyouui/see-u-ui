@@ -247,24 +247,9 @@ defineExpose<SeeVisitorCardExpose>({
 </script>
 
 <style lang="scss" scoped>
-.see-visitor-card {
-  padding: 24rpx;
-  border-radius: 20rpx;
-  background: var(--see-bg-color, #fff);
-  box-shadow: var(--see-card-shadow, 0 2rpx 12rpx rgba(0, 0, 0, 0.06));
-  box-sizing: border-box;
-}
+@import '../../utils/shared/_record-card.scss';
 
-.see-visitor-card--disabled {
-  opacity: 0.55;
-}
-
-.see-visitor-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
-}
+@include see-card-frame('.see-visitor-card');
 
 .see-visitor-card__name-wrap {
   display: flex;
@@ -284,20 +269,11 @@ defineExpose<SeeVisitorCardExpose>({
 }
 
 .see-visitor-card__name {
-  overflow: hidden;
-  flex: 1;
-  font-size: 32rpx;
-  font-weight: 600;
-  color: var(--see-main-color, #1d2129);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-title;
 }
 
 .see-visitor-card__status {
-  flex-shrink: 0;
-  padding: 4rpx 14rpx;
-  border-radius: 8rpx;
-  font-size: 22rpx;
+  @include see-card-status;
   color: var(--see-warning-dark, #ff7d00);
   background: var(--see-warning-light, #fff7e8);
 }
@@ -319,89 +295,26 @@ defineExpose<SeeVisitorCardExpose>({
   background: var(--see-bg-color-secondary, #f2f3f5);
 }
 
-.see-visitor-card__no-row {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  margin-top: 12rpx;
-}
-
-.see-visitor-card__no {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: var(--see-content-color, #4e5969);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.see-visitor-card__copy {
-  flex-shrink: 0;
-  padding: 2rpx 12rpx;
-  border: 1rpx solid var(--see-border-three-color, #c9cdd4);
-  border-radius: 6rpx;
-}
-
-.see-visitor-card__copy-text {
-  font-size: 20rpx;
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-number('.see-visitor-card');
 
 .see-visitor-card__meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
+  @include see-card-row;
   margin-top: 12rpx;
 }
 
 .see-visitor-card__label {
-  flex-shrink: 0;
-  font-size: 24rpx;
-  color: var(--see-tips-color, #86909c);
+  @include see-card-label;
 }
 
 .see-visitor-card__meta-text {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: var(--see-content-color, #4e5969);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-text;
 }
 
 .see-visitor-card__purpose {
-  display: -webkit-box;
-  overflow: hidden;
-  margin-top: 16rpx;
-  font-size: 24rpx;
-  line-height: 36rpx;
-  color: var(--see-content-color, #4e5969);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  @include see-card-description;
 }
 
-.see-visitor-card__footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 16rpx;
-  margin-top: 20rpx;
-}
-
-.see-visitor-card__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 140rpx;
-  padding: 10rpx 28rpx;
-  border: 1rpx solid var(--see-primary, #165dff);
-  border-radius: 999rpx;
-  background: var(--see-bg-color, #fff);
-  box-sizing: border-box;
-}
-
-.see-visitor-card__button-text {
-  font-size: 26rpx;
-  color: var(--see-primary, #165dff);
-}
+@include see-card-actions('.see-visitor-card');
 
 .see-visitor-card__button--cancel,
 .see-visitor-card__button--reject {
@@ -413,20 +326,5 @@ defineExpose<SeeVisitorCardExpose>({
   color: var(--see-content-color, #4e5969);
 }
 
-.see-visitor-card__button--primary {
-  background: var(--see-primary, #165dff);
-}
-
-.see-visitor-card__button-text--primary {
-  color: #fff;
-}
-
-.see-visitor-card__button--disabled {
-  border-color: var(--see-border-four-color, #e5e6eb);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
-
-.see-visitor-card__button--disabled .see-visitor-card__button-text {
-  color: var(--see-light-color, #c9cdd4);
-}
+@include see-card-button-states('.see-visitor-card');
 </style>

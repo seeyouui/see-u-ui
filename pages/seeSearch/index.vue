@@ -90,29 +90,11 @@ const val9 = ref('')
 </script>
 
 <style lang="scss" scoped>
-.container {
-  width: 100vw;
-  overflow: hidden;
-  padding: 12px;
-  box-sizing: border-box;
+@import '../_demo.scss';
 
-  .title {
-    font-size: 18px;
-    color: #999;
-  }
-  .content {
-    margin-top: 12px;
-    margin-bottom: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-}
+@include demo-controls;
 
-.info {
-  font-size: 12px;
-  color: #999;
-}
+@include demo-info;
 
 .slot-text {
   font-size: 14px;

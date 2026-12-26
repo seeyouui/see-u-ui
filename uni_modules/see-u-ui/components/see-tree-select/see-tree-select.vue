@@ -17,25 +17,25 @@
       role="listbox"
       :aria-multiselectable="isMultiple ? 'true' : 'false'"
     >
-      <template v-for="(child, index) in currentChildren" :key="index">
+      <template v-for="(option, index) in renderOptions()" :key="index">
         <view
-          v-if="!isPlaceholder(child)"
+          v-if="!isPlaceholder(option.child)"
           class="see-tree-select__item"
           :class="{
-            'see-tree-select__item--active': isChildActive(child.id),
-            'see-tree-select__item--disabled': child.isDisabled
+            'see-tree-select__item--active': option.active,
+            'see-tree-select__item--disabled': option.child.isDisabled
           }"
           role="option"
-          :aria-selected="isChildActive(child.id) ? 'true' : 'false'"
-          :aria-disabled="child.isDisabled ? 'true' : 'false'"
-          :aria-label="child.title"
+          :aria-selected="option.active ? 'true' : 'false'"
+          :aria-disabled="option.child.isDisabled ? 'true' : 'false'"
+          :aria-label="option.child.title"
           :data-index="index"
-          :tabindex="tabIndex(index)"
-          @tap="onItemClick(child)"
+          :tabindex="option.tabIndex"
+          @tap="onItemClick(option.child)"
           @keydown="handleKeydown($event, index)"
         >
-          <text class="see-tree-select__item-title" :style="itemTitleStyle(child)">{{ child.title }}</text>
-          <text v-if="isChildActive(child.id)" class="see-tree-select__check" :style="checkStyle">✓</text>
+          <text class="see-tree-select__item-title" :style="option.active ? checkStyle : {}">{{ option.child.title }}</text>
+          <text v-if="option.active" class="see-tree-select__check" :style="checkStyle">✓</text>
         </view>
       </template>
       <view v-if="!currentChildren.length" class="see-tree-select__empty">
@@ -62,6 +62,7 @@
  * @event {Function} onClickItem 点击选项
  * @event {Function} onChange 选中变化
  */
+import { navigationIndex, focusIndexed } from '../../utils/shared/option-navigation'
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import SeeSidebar from '../see-sidebar/see-sidebar.vue'
 import type { SidebarItem } from '../see-sidebar/type'
@@ -92,7 +93,7 @@ const CHILD_PLACEHOLDER = { title: '', id: '', isDisabled: true } as TreeSelectC
 
 // items 非数组（null / 字符串 / 对象等）时按空列表处理；null / 非对象的分类替换为禁用占位，保持后续索引不变
 const normalizedItems = computed<TreeSelectItem[]>(() =>
-  Array.isArray(props.items) ? props.items.map((item) => (item && typeof item === 'object' ? item : NAV_PLACEHOLDER)) : []
+  Array.isArray(props.items) ? Array.from(props.items, (item) => (item && typeof item === 'object' ? item : NAV_PLACEHOLDER)) : []
 )
 
 const rootStyle = computed(() => ({
@@ -124,7 +125,7 @@ const currentChildren = computed<TreeSelectChild[]>(() => {
   // children 非数组（如字符串、对象）时按空列表处理，避免按字符或键渲染
   if (!Array.isArray(children)) return []
   // null / 非对象的选项保留原索引但隐藏
-  return children.map((child) => (child && typeof child === 'object' ? child : CHILD_PLACEHOLDER))
+  return Array.from(children, (child) => (child && typeof child === 'object' ? child : CHILD_PLACEHOLDER))
 })
 
 const isPlaceholder = (child: TreeSelectChild) => child === CHILD_PLACEHOLDER
@@ -139,17 +140,7 @@ const activeIds = computed<Array<string | number>>(() => {
   return [val]
 })
 
-// 数字与数字字符串形式的 id 视为同一选项（如 1 与 '1'）
-const isChildActive = (id: string | number) => activeIds.value.some((v) => v === id || String(v) === String(id))
-
-const resolvedActiveColor = computed(() => props.activeColor || 'var(--see-primary, #2979ff)')
-
-const itemTitleStyle = (child: TreeSelectChild) => {
-  if (!isChildActive(child.id)) return {}
-  return { color: resolvedActiveColor.value }
-}
-
-const checkStyle = computed(() => ({ color: resolvedActiveColor.value }))
+const checkStyle = computed(() => ({ color: props.activeColor || 'var(--see-primary, #2979ff)' }))
 
 const onNavChange = (value: string | number) => {
   const index = typeof value === 'number' ? value : Number(value)
@@ -169,9 +160,9 @@ const onItemClick = (child: TreeSelectChild) => {
 
   let next: Array<string | number>
   if (props.isMultiple) {
-    const exists = isChildActive(child.id)
-    if (exists) {
-      next = activeIds.value.filter((id) => !(id === child.id || String(id) === String(child.id)))
+    const matches = (id: string | number) => id === child.id || String(id) === String(child.id)
+    if (activeIds.value.some(matches)) {
+      next = activeIds.value.filter((id) => !matches(id))
     } else {
       if (props.max > 0 && activeIds.value.length >= props.max) {
         emit('onClickItem', child, activeIds.value)
@@ -195,27 +186,31 @@ const isChildDisabled = (index: number) => {
   return !child || isPlaceholder(child) || !!child.isDisabled
 }
 
-/** roving tabindex：第一个选中且可用的选项，否则第一个可用选项 */
-const focusableIndex = computed(() => {
-  const list = currentChildren.value
-  const selected = list.findIndex((child, i) => !isChildDisabled(i) && isChildActive(child.id))
-  if (selected !== -1) return selected
-  return list.findIndex((_, i) => !isChildDisabled(i))
-})
-
-const tabIndex = (index: number) => {
-  if (isChildDisabled(index)) return -1
-  return index === focusableIndex.value ? 0 : -1
+/** 每次渲染只遍历一次选中值。数字与对应的字符串等价，保留原始 child 和下标用于事件及键盘导航。 */
+const renderOptions = () => {
+  const children = currentChildren.value
+  if (!children.length) return []
+  const selected = new Set<string>()
+  activeIds.value.forEach((id) => selected.add(String(id)))
+  let first = -1
+  let checked = -1
+  const options = children.map((child, index) => {
+    const active = selected.has(String(child.id))
+    if (!child.isDisabled) {
+      if (first < 0) first = index
+      if (active && checked < 0) checked = index
+    }
+    return { child, active, tabIndex: -1 }
+  })
+  const target = checked < 0 ? first : checked
+  if (target >= 0) options[target].tabIndex = 0
+  return options
 }
 
 const focusItem = (index: number) => {
   nextTick(() => {
     if (isUnmounted) return
-    const raw = rootRef.value as { $el?: HTMLElement } | HTMLElement | null
-    const root = raw && '$el' in raw ? raw.$el : (raw as HTMLElement | null)
-    const items = root && root.querySelectorAll ? root.querySelectorAll('.see-tree-select__item') : null
-    const el = items ? (Array.from(items).find((n) => n.getAttribute('data-index') === String(index)) as HTMLElement | undefined) : undefined
-    if (el && typeof el.focus === 'function') el.focus()
+    focusIndexed(rootRef.value, 'see-tree-select__item', index)
   })
 }
 
@@ -230,30 +225,10 @@ const handleKeydown = (e: KeyboardEvent, index: number) => {
     onItemClick(list[index])
     return
   }
-  const enabled = list.map((_, i) => i).filter((i) => !isChildDisabled(i))
-  if (enabled.length === 0) return
-  const current = enabled.indexOf(index)
-  let target: number | undefined
-  switch (key) {
-    case 'ArrowDown':
-    case 'ArrowRight':
-      target = enabled[(Math.max(current, 0) + 1) % enabled.length]
-      break
-    case 'ArrowUp':
-    case 'ArrowLeft':
-      target = enabled[(Math.max(current, 0) - 1 + enabled.length) % enabled.length]
-      break
-    case 'Home':
-      target = enabled[0]
-      break
-    case 'End':
-      target = enabled[enabled.length - 1]
-      break
-    default:
-      return
-  }
+  const target = navigationIndex(e.key, list, index, (_, i) => isChildDisabled(i))
+  if (target === undefined) return
   e.preventDefault?.()
-  if (target === undefined || target === index) return
+  if (target === index) return
   // 方向键只移动焦点，不改变选中项
   focusItem(target)
   // #endif

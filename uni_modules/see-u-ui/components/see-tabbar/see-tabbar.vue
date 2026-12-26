@@ -25,6 +25,7 @@
           :aria-selected="modelValue === tab.name ? 'true' : 'false'"
           :aria-disabled="tab.isDisabled ? 'true' : 'false'"
           :aria-label="tab.text || String(tab.name)"
+          :data-index="index"
           :tabindex="tabIndex(tab)"
           @tap="handleTabClick(tab, index)"
           @keydown="handleKeydown($event, tab, index)"
@@ -63,6 +64,7 @@
 </template>
 
 <script lang="ts" setup>
+import { navigationIndex, focusIndexed } from '../../utils/shared/option-navigation'
 import { ref, computed, nextTick, onBeforeUnmount, onMounted, watch } from 'vue'
 import type { TabbarItem, SeeTabbarProps, SeeTabbarEmits, SeeTabbarExpose } from './type'
 
@@ -206,11 +208,7 @@ const tabIndex = (tab: TabbarItem) => {
 const focusTab = (index: number) => {
   nextTick(() => {
     if (isUnmounted) return
-    const raw = contentRef.value as { $el?: HTMLElement } | HTMLElement | null
-    const root = raw && '$el' in raw ? raw.$el : (raw as HTMLElement | null)
-    const items = root && root.querySelectorAll ? root.querySelectorAll('.see-tabbar__item') : null
-    const el = items ? (items[index] as HTMLElement | undefined) : undefined
-    if (el && typeof el.focus === 'function') el.focus()
+    focusIndexed(contentRef.value, 'see-tabbar__item', index)
   })
 }
 
@@ -225,30 +223,9 @@ const handleKeydown = (e: KeyboardEvent, tab: TabbarItem, index: number) => {
     return
   }
   const tabs = internalTabs.value
-  const enabled = tabs.map((t, i) => i).filter((i) => !tabs[i].isDisabled)
-  if (enabled.length === 0) return
-  const current = enabled.indexOf(index)
-  let target: number | undefined
-  switch (key) {
-    case 'ArrowRight':
-    case 'ArrowDown':
-      target = enabled[(Math.max(current, 0) + 1) % enabled.length]
-      break
-    case 'ArrowLeft':
-    case 'ArrowUp':
-      target = enabled[(Math.max(current, 0) - 1 + enabled.length) % enabled.length]
-      break
-    case 'Home':
-      target = enabled[0]
-      break
-    case 'End':
-      target = enabled[enabled.length - 1]
-      break
-    default:
-      return
-  }
-  e.preventDefault?.()
+  const target = navigationIndex(e.key, tabs, index, (tab) => tab.isDisabled)
   if (target === undefined) return
+  e.preventDefault?.()
   handleTabClick(tabs[target], target)
   focusTab(target)
   // #endif

@@ -51,22 +51,10 @@ const onClick = (payload: { item: BreadcrumbItem; index: number }) => {
 </script>
 
 <style lang="scss" scoped>
-.page {
-  min-height: 100vh;
-  padding: 24rpx;
-  background: var(--see-bg-color);
-}
-.title {
-  display: block;
-  margin: 28rpx 0 16rpx;
-  font-size: 28rpx;
-  color: var(--see-tips-color);
-}
-.demo-card {
-  padding: 24rpx;
-  background: var(--see-bg-color-secondary, #fff);
-  border-radius: 16rpx;
-}
+@import '../_demo.scss';
+
+@include demo-page;
+@include demo-card;
 .col {
   display: flex;
   flex-direction: column;

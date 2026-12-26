@@ -21,9 +21,9 @@
         </text>
       </view>
       <view class="see-area__columns" :style="{ height: columnsHeight }">
-        <scroll-view v-for="(col, colIndex) in columns" :key="colIndex" class="see-area__column" scroll-y :show-scrollbar="false" role="listbox">
+        <scroll-view v-for="(col, colIndex) in renderCols()" :key="colIndex" class="see-area__column" scroll-y :show-scrollbar="false" role="listbox">
           <view
-            v-for="(option, optionIndex) in col"
+            v-for="(option, optionIndex) in col.options"
             :key="String(option.value)"
             class="see-area__item"
             :class="{
@@ -35,7 +35,7 @@
             :aria-disabled="option.disabled ? 'true' : undefined"
             :data-col="colIndex"
             :data-index="optionIndex"
-            :tabindex="tabIndex(colIndex, optionIndex, option)"
+            :tabindex="optionIndex === col.focusIndex ? 0 : -1"
             @tap="selectOption(colIndex, option)"
             @keydown="handleOptionKeydown($event, colIndex, optionIndex)"
           >
@@ -53,6 +53,7 @@
  * @description 底部弹出的省市区选择器，支持 Vant areaList 或树形 options，可选 2/3 列
  * @tutorial https://www.seeuui.cn/components/area/
  */
+import { navigationIndex, focusIndexed } from '../../utils/shared/option-navigation'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import SeePopup from '../see-popup/see-popup.vue'
 import type { SeeAreaProps, SeeAreaEmits, AreaOption, AreaResult, AreaList } from './type'
@@ -171,25 +172,19 @@ const handleCancel = () => {
 
 const isActivationKey = (e: KeyboardEvent) => e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'
 
-/** roving tabindex：每列中选中且可用的选项，否则该列第一个可用选项 */
-const tabIndex = (colIndex: number, optionIndex: number, option: AreaOption) => {
-  if (option.disabled) return -1
-  const col = columns.value[colIndex] || []
-  let target = col.findIndex((o) => !o.disabled && String(innerValue.value[colIndex]) === String(o.value))
-  if (target === -1) target = col.findIndex((o) => !o.disabled)
-  return optionIndex === target ? 0 : -1
-}
+/** 每列只定位一次焦点，优先选中且可用的选项，否则为该列第一个可用选项。 */
+const renderCols = () =>
+  columns.value.map((options, index) => {
+    const code = String(innerValue.value[index])
+    const selected = options.findIndex((item) => !item.disabled && String(item.value) === code)
+    const focusIndex = selected === -1 ? options.findIndex((item) => !item.disabled) : selected
+    return { options, focusIndex }
+  })
 
 const focusOption = (colIndex: number, optionIndex: number) => {
   nextTick(() => {
     if (isUnmounted) return
-    const raw = rootRef.value as { $el?: HTMLElement } | HTMLElement | null
-    const root = raw && '$el' in raw ? raw.$el : (raw as HTMLElement | null)
-    const items = root && root.querySelectorAll ? Array.from(root.querySelectorAll('.see-area__item')) : []
-    const el = items.find((n) => n.getAttribute('data-col') === String(colIndex) && n.getAttribute('data-index') === String(optionIndex)) as
-      | HTMLElement
-      | undefined
-    if (el && typeof el.focus === 'function') el.focus()
+    focusIndexed(rootRef.value, 'see-area__item', optionIndex, colIndex)
   })
 }
 
@@ -226,28 +221,10 @@ const handleOptionKeydown = (e: KeyboardEvent, colIndex: number, optionIndex: nu
     selectOption(colIndex, option)
     return
   }
-  const enabled = col.map((_, i) => i).filter((i) => !col[i].disabled)
-  if (enabled.length === 0) return
-  const current = enabled.indexOf(optionIndex)
-  let target: number | undefined
-  switch (e.key) {
-    case 'ArrowDown':
-      target = enabled[(Math.max(current, 0) + 1) % enabled.length]
-      break
-    case 'ArrowUp':
-      target = enabled[(Math.max(current, 0) - 1 + enabled.length) % enabled.length]
-      break
-    case 'Home':
-      target = enabled[0]
-      break
-    case 'End':
-      target = enabled[enabled.length - 1]
-      break
-    default:
-      return
-  }
+  const target = navigationIndex(e.key, col, optionIndex, (item) => item.disabled, 'vertical')
+  if (target === undefined) return
   e.preventDefault?.()
-  if (target === undefined || target === optionIndex) return
+  if (target === optionIndex) return
   // 方向键只移动焦点，不改变选中项
   focusOption(colIndex, target)
   // #endif

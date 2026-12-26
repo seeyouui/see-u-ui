@@ -43,21 +43,7 @@ const last = ref('')
 </script>
 
 <style lang="scss" scoped>
-.page {
-  min-height: 100vh;
-  padding: 24rpx;
-  background: var(--see-bg-color-secondary, #f7f8fa);
-}
-.title {
-  display: block;
-  margin: 28rpx 0 12rpx;
-  font-size: 28rpx;
-  color: var(--see-tips-color);
-}
-.hint {
-  display: block;
-  margin-top: 24rpx;
-  font-size: 24rpx;
-  color: var(--see-tips-color);
-}
+@import '../_demo.scss';
+
+@include demo-card-list($with-gap: false);
 </style>

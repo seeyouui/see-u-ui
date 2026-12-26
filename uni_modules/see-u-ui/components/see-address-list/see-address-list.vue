@@ -97,6 +97,7 @@
  * @description 收货地址列表，支持选中、默认标签、不可配送分组、编辑与新增
  * @tutorial https://www.seeuui.cn/components/address-list/
  */
+import { navigationIndex, focusIndexed } from '../../utils/shared/option-navigation'
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import type { SeeAddressListProps, SeeAddressListEmits, AddressListItem } from './type'
 
@@ -190,11 +191,7 @@ const onButtonKeydown = (e: KeyboardEvent, handler: () => void) => {
 const focusItem = (index: number) => {
   nextTick(() => {
     if (isUnmounted) return
-    const raw = rootRef.value as { $el?: HTMLElement } | HTMLElement | null
-    const root = raw && '$el' in raw ? raw.$el : (raw as HTMLElement | null)
-    const items = root && root.querySelectorAll ? Array.from(root.querySelectorAll('.see-address-list__item[data-index]')) : []
-    const target = items.find((n) => n.getAttribute('data-index') === String(index)) as HTMLElement | undefined
-    if (target && typeof target.focus === 'function') target.focus()
+    focusIndexed(rootRef.value, 'see-address-list__item', index)
   })
 }
 
@@ -210,30 +207,10 @@ const handleItemKeydown = (e: KeyboardEvent, item: AddressListItem, index: numbe
   }
   if (fromDisabled) return
   const list = safeList.value
-  const enabled = list.map((_, i) => i).filter((i) => !list[i].isDisabled)
-  if (enabled.length === 0) return
-  const current = enabled.indexOf(index)
-  let target: number | undefined
-  switch (e.key) {
-    case 'ArrowDown':
-    case 'ArrowRight':
-      target = enabled[(Math.max(current, 0) + 1) % enabled.length]
-      break
-    case 'ArrowUp':
-    case 'ArrowLeft':
-      target = enabled[(Math.max(current, 0) - 1 + enabled.length) % enabled.length]
-      break
-    case 'Home':
-      target = enabled[0]
-      break
-    case 'End':
-      target = enabled[enabled.length - 1]
-      break
-    default:
-      return
-  }
+  const target = navigationIndex(e.key, list, index, (item) => item.isDisabled)
+  if (target === undefined) return
   e.preventDefault?.()
-  if (target === undefined || target === index) return
+  if (target === index) return
   // 方向键只移动焦点，不改变选中项
   focusItem(target)
   // #endif

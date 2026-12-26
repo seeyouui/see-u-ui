@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { nextTick, reactive } from 'vue'
 import SeeTreeSelect from '../../uni_modules/see-u-ui/components/see-tree-select/see-tree-select.vue'
 
 const items = [
@@ -181,6 +181,20 @@ describe('SeeTreeSelect keyboard, a11y and edge cases', () => {
     expect(itemsOf(n)[0].text()).toContain('ok')
   })
 
+  it('preserves the original navigation and option indexes for sparse arrays', async () => {
+    const children = new Array(3)
+    children[2] = { id: 'z', title: 'Last' }
+    const items = new Array(2)
+    items[1] = { title: 'Group', children }
+    const w = mount(SeeTreeSelect, { props: { items, mainActiveIndex: 1 } })
+    const [row] = itemsOf(w)
+    expect(itemsOf(w)).toHaveLength(1)
+    expect(row.attributes('data-index')).toBe('2')
+    expect(row.attributes('tabindex')).toBe('0')
+    await row.trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('update:modelValue')).toEqual([['z']])
+  })
+
   it('falls back to the first navigation when mainActiveIndex is NaN and floors a fractional index', () => {
     const nan = mount(SeeTreeSelect, { props: { items: data, mainActiveIndex: NaN } })
     expect(itemsOf(nan)).toHaveLength(4)
@@ -195,6 +209,52 @@ describe('SeeTreeSelect keyboard, a11y and edge cases', () => {
     const m = mount(SeeTreeSelect, { props: { items: data, modelValue: ['1'], isMultiple: true } })
     await itemsOf(m)[0].trigger('tap')
     expect(m.emitted('update:modelValue')?.[0]).toEqual([[]])
+  })
+
+  it('reads a multi-selection once per render even when no visible option is active', async () => {
+    let reads = 0
+    const selected = reactive(Array.from({ length: 30 }, (_, i) => 100 + i))
+    Object.defineProperty(selected, 0, {
+      get() {
+        reads++
+        return 100
+      }
+    })
+    const w = mount(SeeTreeSelect, { props: { items: data, modelValue: selected, isMultiple: true } })
+    reads = 0
+    selected.push(500)
+    await nextTick()
+    expect(itemsOf(w).every((node) => node.attributes('aria-selected') === 'false')).toBe(true)
+    expect(reads).toBe(1)
+  })
+
+  it('preserves string equivalence, sparse holes, disabled rows and duplicate removal for keyboard selection', async () => {
+    const children = [0, '0', NaN, 'NaN', 'undefined', '01'].map((id, index) => ({ id, title: String(id), isDisabled: index === 0 }))
+    const selected = Array<string | number>(1)
+    selected.push(-0, '0', NaN, 'NaN', 1)
+    const w = mount(SeeTreeSelect, { props: { items: [{ title: 'IDs', children }], isMultiple: true, modelValue: selected } })
+    const rows = itemsOf(w)
+    expect(rows.map((row) => row.attributes('aria-selected'))).toEqual(['true', 'true', 'true', 'true', 'false', 'false'])
+    expect(rows.map((row) => row.attributes('tabindex'))).toEqual(['-1', '0', '-1', '-1', '-1', '-1'])
+    await rows[0].trigger('tap')
+    await rows[1].trigger('keydown', { key: 'Enter' })
+    await rows[2].trigger('keydown', { key: ' ' })
+    expect(w.emitted('update:modelValue')).toEqual([[[NaN, 'NaN', 1]], [[-0, '0', 1]]])
+    expect(w.emitted('onChange')).toEqual(w.emitted('update:modelValue'))
+  })
+
+  it('reads live ids on tap and refreshes display after in-place edits, including raw writes', async () => {
+    const raw = [2, 3]
+    const selected = reactive(raw)
+    const w = mount(SeeTreeSelect, { props: { items: data, isMultiple: true, modelValue: selected } })
+    selected[1] = 4
+    await nextTick()
+    expect(w.find('[role="option"][tabindex="0"]').text()).toContain('SX')
+    raw[1] = 1
+    await itemsOf(w)[0].trigger('tap')
+    expect(w.emitted('update:modelValue')).toEqual([[[2]]])
+    await w.setProps({ items: [...data] })
+    expect(itemsOf(w).map((row) => row.attributes('aria-selected'))).toEqual(['true', 'true', 'false', 'false'])
   })
 
   it('shows only the first value as selected when single mode receives an array', () => {

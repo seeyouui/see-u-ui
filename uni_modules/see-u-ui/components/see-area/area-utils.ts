@@ -1,27 +1,36 @@
 import type { AreaList, AreaOption } from './type'
 
+/** 保留 Object.entries 的顺序。短编码（含空字符串）仍按原始前缀匹配。 */
+function byPrefix(source: Record<string, string>, width: 2 | 4) {
+  const entries = Object.entries(source || {})
+  const groups = new Map<string, typeof entries>()
+  for (const entry of entries) {
+    const prefix = entry[0].slice(0, width)
+    const group = groups.get(prefix)
+    if (group) group.push(entry)
+    else groups.set(prefix, [entry])
+  }
+  return (code: string) => (code.length < width ? entries.filter(([key]) => key.startsWith(code)) : groups.get(code.slice(0, width)) || [])
+}
+
 /** 将 Vant areaList 转为树 */
 export function areaListToOptions(areaList: AreaList, columnsNum: 2 | 3 = 3): AreaOption[] {
-  const provinces: AreaOption[] = []
-  const provinceEntries = Object.entries(areaList.province_list || {})
-  for (const [pCode, pName] of provinceEntries) {
-    const province: AreaOption = { text: pName, value: pCode, children: [] }
-    const cityPrefix = String(pCode).slice(0, 2)
-    for (const [cCode, cName] of Object.entries(areaList.city_list || {})) {
-      if (!String(cCode).startsWith(cityPrefix)) continue
-      const city: AreaOption = { text: cName, value: cCode, children: columnsNum === 3 ? [] : undefined }
+  const provinces = Object.entries(areaList.province_list || {})
+  if (!provinces.length) return []
+  const cities = byPrefix(areaList.city_list, 2)
+  let counties: ReturnType<typeof byPrefix> | undefined
+  return provinces.map(([value, text]) => ({
+    text,
+    value,
+    children: cities(value).map(([cityCode, cityName]) => {
+      const city: AreaOption = { text: cityName, value: cityCode, children: undefined }
       if (columnsNum === 3) {
-        const countyPrefix = String(cCode).slice(0, 4)
-        for (const [dCode, dName] of Object.entries(areaList.county_list || {})) {
-          if (!String(dCode).startsWith(countyPrefix)) continue
-          city.children!.push({ text: dName, value: dCode })
-        }
+        counties ??= byPrefix(areaList.county_list, 4)
+        city.children = counties(cityCode).map(([value, text]) => ({ text, value }))
       }
-      province.children!.push(city)
-    }
-    provinces.push(province)
-  }
-  return provinces
+      return city
+    })
+  }))
 }
 
 export function findOptionPath(options: AreaOption[], codes: (string | number)[]): AreaOption[] {
