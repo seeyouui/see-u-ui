@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeCountDown from '@/uni_modules/see-u-ui/components/see-count-down/see-count-down.vue'
 import SeeCountTo from '@/uni_modules/see-u-ui/components/see-count-to/see-count-to.vue'
 
@@ -9,13 +9,11 @@ describe('SeeCountDown regressions', () => {
 
   // Issue 12: time prop change should reset countdown
   it('changing time prop resets the countdown', async () => {
-    const wrapper = mount(SeeCountDown, {
-      props: {
-        time: 10000,
-        autoStart: true,
-        millisecond: false,
-        interval: 1000
-      }
+    const wrapper = mountWithProps(SeeCountDown, {
+      time: 10000,
+      autoStart: true,
+      millisecond: false,
+      interval: 1000
     })
 
     vi.advanceTimersByTime(2000)
@@ -36,13 +34,11 @@ describe('SeeCountDown regressions', () => {
     const now = Date.now()
     vi.setSystemTime(now)
 
-    const wrapper = mount(SeeCountDown, {
-      props: {
-        time: 0,
-        endTime: now + 30000,
-        autoStart: true,
-        interval: 1000
-      }
+    const wrapper = mountWithProps(SeeCountDown, {
+      time: 0,
+      endTime: now + 30000,
+      autoStart: true,
+      interval: 1000
     })
 
     vi.advanceTimersByTime(2000)
@@ -66,16 +62,14 @@ describe('SeeCountTo regressions', () => {
 
   // Issue 14b: prefix/suffix display should use props directly
   it('prefix and suffix are displayed from props, not from hook displayValue', () => {
-    const wrapper = mount(SeeCountTo, {
-      props: {
-        startVal: 0,
-        endVal: 100,
-        duration: 100,
-        autoplay: true,
-        prefix: '¥',
-        suffix: '%',
-        decimals: 0
-      }
+    const wrapper = mountWithProps(SeeCountTo, {
+      startVal: 0,
+      endVal: 100,
+      duration: 100,
+      autoplay: true,
+      prefix: '¥',
+      suffix: '%',
+      decimals: 0
     })
 
     vi.advanceTimersByTime(200)
@@ -88,16 +82,14 @@ describe('SeeCountTo regressions', () => {
 
   // Issue 14b: prefix and suffix are rendered in separate slots from the number
   it('prefix and suffix are rendered in dedicated slots', () => {
-    const wrapper = mount(SeeCountTo, {
-      props: {
-        startVal: 0,
-        endVal: 50,
-        duration: 100,
-        autoplay: true,
-        prefix: '¥',
-        suffix: '%',
-        decimals: 0
-      }
+    const wrapper = mountWithProps(SeeCountTo, {
+      startVal: 0,
+      endVal: 50,
+      duration: 100,
+      autoplay: true,
+      prefix: '¥',
+      suffix: '%',
+      decimals: 0
     })
 
     // Even before animation completes, prefix and suffix slots should render
@@ -112,14 +104,12 @@ describe('SeeCountTo regressions', () => {
 
   // Issue 12: changing decimals prop updates display
   it('changing decimals prop updates the displayed format', async () => {
-    const wrapper = mount(SeeCountTo, {
-      props: {
-        startVal: 0,
-        endVal: 100,
-        duration: 100,
-        autoplay: true,
-        decimals: 0
-      }
+    const wrapper = mountWithProps(SeeCountTo, {
+      startVal: 0,
+      endVal: 100,
+      duration: 100,
+      autoplay: true,
+      decimals: 0
     })
 
     vi.advanceTimersByTime(200)

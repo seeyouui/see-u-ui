@@ -1,12 +1,10 @@
 import { describe, it, expect } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeSlideVerify from '../../uni_modules/see-u-ui/components/see-slide-verify/see-slide-verify.vue'
 
 describe('SeeSlideVerify', () => {
   it('verifies when dragged past threshold via touch and emits onSuccess', async () => {
-    const wrapper = mount(SeeSlideVerify, {
-      props: { modelValue: false, trackWidth: 300, sliderWidth: 50, threshold: 0.9 }
-    })
+    const wrapper = mountWithProps(SeeSlideVerify, { modelValue: false, trackWidth: 300, sliderWidth: 50, threshold: 0.9 })
     const slider = wrapper.find('.see-slide-verify__slider')
     await slider.trigger('touchstart', { touches: [{ clientX: 0 }] })
     expect(wrapper.emitted('onStart')).toHaveLength(1)
@@ -21,9 +19,7 @@ describe('SeeSlideVerify', () => {
   })
 
   it('snaps back and emits onFail when released before threshold', async () => {
-    const wrapper = mount(SeeSlideVerify, {
-      props: { modelValue: false, trackWidth: 300, sliderWidth: 50 }
-    })
+    const wrapper = mountWithProps(SeeSlideVerify, { modelValue: false, trackWidth: 300, sliderWidth: 50 })
     const slider = wrapper.find('.see-slide-verify__slider')
     await slider.trigger('touchstart', { touches: [{ clientX: 10 }] })
     await slider.trigger('touchmove', { touches: [{ clientX: 25 }] })
@@ -34,9 +30,7 @@ describe('SeeSlideVerify', () => {
   })
 
   it('supports exposed reset() and keyboard Enter on H5', async () => {
-    const wrapper = mount(SeeSlideVerify, {
-      props: { modelValue: false, trackWidth: 260, sliderWidth: 40 }
-    })
+    const wrapper = mountWithProps(SeeSlideVerify, { modelValue: false, trackWidth: 260, sliderWidth: 40 })
     await wrapper.find('.see-slide-verify').trigger('keydown', { key: 'Enter' })
     expect(wrapper.emitted('update:modelValue')?.[0]?.[0]).toBe(true)
 
@@ -47,9 +41,7 @@ describe('SeeSlideVerify', () => {
   })
 
   it('ignores drag when disabled', async () => {
-    const wrapper = mount(SeeSlideVerify, {
-      props: { modelValue: false, isDisabled: true, trackWidth: 300, sliderWidth: 50 }
-    })
+    const wrapper = mountWithProps(SeeSlideVerify, { modelValue: false, isDisabled: true, trackWidth: 300, sliderWidth: 50 })
     const slider = wrapper.find('.see-slide-verify__slider')
     await slider.trigger('touchstart', { touches: [{ clientX: 0 }] })
     await slider.trigger('touchmove', { touches: [{ clientX: 300 }] })

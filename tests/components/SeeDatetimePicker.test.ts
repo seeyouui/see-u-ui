@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import { nextTick } from 'vue'
 import SeeDatetimePicker from '../../uni_modules/see-u-ui/components/see-datetime-picker/see-datetime-picker.vue'
 
@@ -12,38 +13,32 @@ describe('SeeDatetimePicker', () => {
   })
 
   it('renders placeholder when empty', () => {
-    const wrapper = mount(SeeDatetimePicker, {
-      props: { placeholder: '请选择日期', type: 'date' }
-    })
+    const wrapper = mountWithProps(SeeDatetimePicker, { placeholder: '请选择日期', type: 'date' })
     expect(wrapper.text()).toContain('请选择日期')
   })
 
   it('shows formatted value for date modelValue', () => {
-    const wrapper = mount(SeeDatetimePicker, {
-      props: { type: 'date', modelValue: new Date(2024, 0, 15) }
-    })
+    const wrapper = mountWithProps(SeeDatetimePicker, { type: 'date', modelValue: new Date(2024, 0, 15) })
     const text = wrapper.text()
     expect(text.includes('2024') || text.includes('01') || text.includes('15')).toBe(true)
   })
 
   it('opens popup on click', async () => {
-    const wrapper = mount(SeeDatetimePicker, { props: { type: 'date' } })
+    const wrapper = mountWithProps(SeeDatetimePicker, { type: 'date' })
     await wrapper.find('.see-datetime-picker').trigger('click')
     await nextTick()
     expect(wrapper.find('.see-datetime-picker__overlay').exists()).toBe(true)
   })
 
   it('does not open when disabled', async () => {
-    const wrapper = mount(SeeDatetimePicker, {
-      props: { type: 'date', isDisabled: true }
-    })
+    const wrapper = mountWithProps(SeeDatetimePicker, { type: 'date', isDisabled: true })
     await wrapper.find('.see-datetime-picker').trigger('click')
     await nextTick()
     expect(wrapper.find('.see-datetime-picker__overlay').exists()).toBe(false)
   })
 
   it('cancel emits onCancel', async () => {
-    const wrapper = mount(SeeDatetimePicker, { props: { type: 'date' } })
+    const wrapper = mountWithProps(SeeDatetimePicker, { type: 'date' })
     await wrapper.find('.see-datetime-picker').trigger('click')
     await nextTick()
     await wrapper.find('.see-datetime-picker__toolbar-btn--cancel').trigger('click')
@@ -51,9 +46,7 @@ describe('SeeDatetimePicker', () => {
   })
 
   it('confirm emits update:modelValue and onConfirm', async () => {
-    const wrapper = mount(SeeDatetimePicker, {
-      props: { type: 'date', modelValue: new Date(2024, 5, 1) }
-    })
+    const wrapper = mountWithProps(SeeDatetimePicker, { type: 'date', modelValue: new Date(2024, 5, 1) })
     await wrapper.find('.see-datetime-picker').trigger('click')
     await nextTick()
     vi.advanceTimersByTime(50)
@@ -64,14 +57,14 @@ describe('SeeDatetimePicker', () => {
   })
 
   it('exposes open/close', () => {
-    const wrapper = mount(SeeDatetimePicker, { props: { type: 'time' } })
+    const wrapper = mountWithProps(SeeDatetimePicker, { type: 'time' })
     const vm = wrapper.vm as any
     expect(typeof vm.open).toBe('function')
     expect(typeof vm.close).toBe('function')
   })
 
   it('applies size class', () => {
-    const wrapper = mount(SeeDatetimePicker, { props: { type: 'date', size: 'small' } })
+    const wrapper = mountWithProps(SeeDatetimePicker, { type: 'date', size: 'small' })
     expect(wrapper.find('.see-datetime-picker').classes()).toContain('see-datetime-picker--small')
   })
 })
@@ -109,7 +102,7 @@ describe('SeeDatetimePicker keyboard, a11y and date edge cases', () => {
   }
 
   it('gives the trigger button semantics, aria-expanded and a tabindex', async () => {
-    const w = mount(SeeDatetimePicker, { props: { type: 'date' } })
+    const w = mountWithProps(SeeDatetimePicker, { type: 'date' })
     const trigger = w.find('.see-datetime-picker')
     expect(trigger.attributes('role')).toBe('button')
     expect(trigger.attributes('tabindex')).toBe('0')
@@ -124,15 +117,15 @@ describe('SeeDatetimePicker keyboard, a11y and date edge cases', () => {
   })
 
   it('removes a disabled or readonly trigger from the tab order', () => {
-    const a = mount(SeeDatetimePicker, { props: { isDisabled: true } })
+    const a = mountWithProps(SeeDatetimePicker, { isDisabled: true })
     expect(a.find('.see-datetime-picker').attributes('tabindex')).toBe('-1')
     expect(a.find('.see-datetime-picker').attributes('aria-disabled')).toBe('true')
-    const b = mount(SeeDatetimePicker, { props: { isReadonly: true } })
+    const b = mountWithProps(SeeDatetimePicker, { isReadonly: true })
     expect(b.find('.see-datetime-picker').attributes('tabindex')).toBe('-1')
   })
 
   it('opens with Enter or Space on the trigger and ignores repeated keydown', async () => {
-    const w = mount(SeeDatetimePicker, { props: { type: 'date' } })
+    const w = mountWithProps(SeeDatetimePicker, { type: 'date' })
     await fire(w.find('.see-datetime-picker'), 'Enter', true)
     expect(w.find('.see-datetime-picker__popup').exists()).toBe(false)
     const ev = await fire(w.find('.see-datetime-picker'), ' ')
@@ -142,7 +135,7 @@ describe('SeeDatetimePicker keyboard, a11y and date edge cases', () => {
   })
 
   it('does not open a disabled trigger from the keyboard', async () => {
-    const w = mount(SeeDatetimePicker, { props: { isDisabled: true } })
+    const w = mountWithProps(SeeDatetimePicker, { isDisabled: true })
     await fire(w.find('.see-datetime-picker'), 'Enter')
     expect(w.find('.see-datetime-picker__popup').exists()).toBe(false)
   })

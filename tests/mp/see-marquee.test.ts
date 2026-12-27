@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { nextTick } from 'vue'
-import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeMarquee from '../../uni_modules/see-u-ui/components/see-marquee/see-marquee.vue'
 
 describe('SeeMarquee (MP-WEIXIN)', () => {
@@ -40,9 +40,7 @@ describe('SeeMarquee (MP-WEIXIN)', () => {
   })
 
   it('delay 后取消 paused 且 aria-live 为 polite', async () => {
-    const wrapper = mount(SeeMarquee, {
-      props: { text: '跑马灯', isForceScroll: true, delay: 80 }
-    })
+    const wrapper = mountWithProps(SeeMarquee, { text: '跑马灯', isForceScroll: true, delay: 80 })
     await nextTick()
     expect(wrapper.classes()).toContain('see-marquee--paused')
     await vi.advanceTimersByTimeAsync(200)
@@ -53,9 +51,7 @@ describe('SeeMarquee (MP-WEIXIN)', () => {
   })
 
   it('卸载后推进 delay/measure 定时器不抛错', async () => {
-    const wrapper = mount(SeeMarquee, {
-      props: { text: '卸载', isForceScroll: true, delay: 120 }
-    })
+    const wrapper = mountWithProps(SeeMarquee, { text: '卸载', isForceScroll: true, delay: 120 })
     await nextTick()
     wrapper.unmount()
     expect(() => {
@@ -64,9 +60,7 @@ describe('SeeMarquee (MP-WEIXIN)', () => {
   })
 
   it('text 变更后卸载可取消 measureTimer', async () => {
-    const wrapper = mount(SeeMarquee, {
-      props: { text: '一', isForceScroll: true, delay: 0 }
-    })
+    const wrapper = mountWithProps(SeeMarquee, { text: '一', isForceScroll: true, delay: 0 })
     await nextTick()
     await vi.advanceTimersByTimeAsync(100)
     await wrapper.setProps({ text: '二', direction: 'right' })
@@ -78,9 +72,7 @@ describe('SeeMarquee (MP-WEIXIN)', () => {
   })
 
   it('isPaused 为 true 时带 paused class，aria-live 为 off', async () => {
-    const wrapper = mount(SeeMarquee, {
-      props: { text: '暂停', isForceScroll: true, isPaused: true }
-    })
+    const wrapper = mountWithProps(SeeMarquee, { text: '暂停', isForceScroll: true, isPaused: true })
     await nextTick()
     expect(wrapper.classes()).toContain('see-marquee--paused')
     expect(wrapper.attributes('aria-live')).toBe('off')

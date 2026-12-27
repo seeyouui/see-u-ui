@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import { nextTick } from 'vue'
 import SeeScratchCard from '../../uni_modules/see-u-ui/components/see-scratch-card/see-scratch-card.vue'
 
@@ -13,9 +14,7 @@ describe('SeeScratchCard', () => {
   // ============================================================
 
   it('基础渲染', () => {
-    const wrapper = mount(SeeScratchCard, {
-      props: { coverText: '刮一刮' }
-    })
+    const wrapper = mountWithProps(SeeScratchCard, { coverText: '刮一刮' })
     expect(wrapper.find('.see-scratch-card').exists()).toBe(true)
   })
 
@@ -46,9 +45,7 @@ describe('SeeScratchCard', () => {
   })
 
   it('传入 canvasId 时使用指定值', () => {
-    const wrapper = mount(SeeScratchCard, {
-      props: { canvasId: 'my-scratch' }
-    })
+    const wrapper = mountWithProps(SeeScratchCard, { canvasId: 'my-scratch' })
     const c = wrapper.find('canvas')
     // canvas-id（小程序）或 id（H5）至少一个匹配
     const id = c.attributes('canvas-id') || c.attributes('id')
@@ -60,9 +57,7 @@ describe('SeeScratchCard', () => {
   // ============================================================
 
   it('width / height 数值时拼接单位', () => {
-    const wrapper = mount(SeeScratchCard, {
-      props: { width: 500, height: 300 }
-    })
+    const wrapper = mountWithProps(SeeScratchCard, { width: 500, height: 300 })
     // jsdom 会丢弃 rpx 单位声明，但真实 uni-app 环境正常渲染
     const root = wrapper.find('.see-scratch-card')
     expect(root.exists()).toBe(true)
@@ -70,9 +65,7 @@ describe('SeeScratchCard', () => {
   })
 
   it('width / height 字符串时直接使用', () => {
-    const wrapper = mount(SeeScratchCard, {
-      props: { width: '300px', height: '150px' }
-    })
+    const wrapper = mountWithProps(SeeScratchCard, { width: '300px', height: '150px' })
     const root = wrapper.find('.see-scratch-card')
     const style = root.attributes('style') || ''
     expect(style).toContain('300px')
@@ -91,9 +84,7 @@ describe('SeeScratchCard', () => {
   })
 
   it('调用 reveal 后触发 onComplete', async () => {
-    const wrapper = mount(SeeScratchCard, {
-      props: { threshold: 50 }
-    })
+    const wrapper = mountWithProps(SeeScratchCard, { threshold: 50 })
     await nextTick()
     const vm = wrapper.vm as unknown as { reveal: () => void }
     vm.reveal()
@@ -126,16 +117,12 @@ describe('SeeScratchCard', () => {
   // ============================================================
 
   it('isDisabled 时添加 disabled 类', () => {
-    const wrapper = mount(SeeScratchCard, {
-      props: { isDisabled: true }
-    })
+    const wrapper = mountWithProps(SeeScratchCard, { isDisabled: true })
     expect(wrapper.find('.see-scratch-card--disabled').exists()).toBe(true)
   })
 
   it('isDisabled 时 touchstart 不触发 onStart', async () => {
-    const wrapper = mount(SeeScratchCard, {
-      props: { isDisabled: true }
-    })
+    const wrapper = mountWithProps(SeeScratchCard, { isDisabled: true })
     await wrapper.find('canvas').trigger('touchstart', {
       touches: [{ clientX: 10, clientY: 10 }]
     })
@@ -158,9 +145,7 @@ describe('SeeScratchCard', () => {
   // ============================================================
 
   it('autoReveal=false 时达到阈值不自动添加 revealed 类', async () => {
-    const wrapper = mount(SeeScratchCard, {
-      props: { autoReveal: false, threshold: 50 }
-    })
+    const wrapper = mountWithProps(SeeScratchCard, { autoReveal: false, threshold: 50 })
     // 直接调用 reveal 仍可手动揭晓
     const vm = wrapper.vm as unknown as { reveal: () => void }
     vm.reveal()

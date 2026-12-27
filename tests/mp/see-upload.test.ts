@@ -4,16 +4,14 @@
  */
 import { describe, it, expect, vi } from 'vitest'
 import { nextTick } from 'vue'
-import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeUpload from '../../uni_modules/see-u-ui/components/see-upload/see-upload.vue'
 
 describe('SeeUpload (MP-WEIXIN)', () => {
   it('渲染删除/上传按钮的无障碍属性', () => {
-    const wrapper = mount(SeeUpload, {
-      props: {
-        uploadText: '上传图片',
-        modelValue: [{ id: '1', url: 'https://www.seeuui.cn/logo.png', status: 'done', type: 'image/png' }]
-      }
+    const wrapper = mountWithProps(SeeUpload, {
+      uploadText: '上传图片',
+      modelValue: [{ id: '1', url: 'https://www.seeuui.cn/logo.png', status: 'done', type: 'image/png' }]
     })
     expect(wrapper.find('.see-upload__add').attributes('role')).toBe('button')
     expect(wrapper.find('.see-upload__add').attributes('aria-label')).toBe('上传图片')
@@ -25,7 +23,7 @@ describe('SeeUpload (MP-WEIXIN)', () => {
       opts.fail?.({ errMsg: 'chooseImage:fail cancel' })
     })
 
-    const wrapper = mount(SeeUpload, { props: { accept: 'image' } })
+    const wrapper = mountWithProps(SeeUpload, { accept: 'image' })
     await (wrapper.vm as any).chooseFile()
     await nextTick()
     expect(wrapper.emitted('onError')).toBeUndefined()
@@ -50,7 +48,7 @@ describe('SeeUpload (MP-WEIXIN)', () => {
     })
     ;(uni as any).chooseMedia = chooseMedia
 
-    const wrapper = mount(SeeUpload, { props: { accept: 'media', isMultiple: true, maxCount: 9 } })
+    const wrapper = mountWithProps(SeeUpload, { accept: 'media', isMultiple: true, maxCount: 9 })
     await (wrapper.vm as any).chooseFile()
     await nextTick()
 
@@ -76,7 +74,7 @@ describe('SeeUpload (MP-WEIXIN)', () => {
       ).catch(() => undefined)
     })
 
-    const wrapper = mount(SeeUpload, { props: { accept: 'image', isCompress: true } })
+    const wrapper = mountWithProps(SeeUpload, { accept: 'image', isCompress: true })
     await (wrapper.vm as any).chooseFile()
     await nextTick()
 
@@ -91,11 +89,9 @@ describe('SeeUpload (MP-WEIXIN)', () => {
     ;(uni as any).chooseImage = chooseImage
     ;(uni as any).chooseMedia = chooseMedia
 
-    const wrapper = mount(SeeUpload, {
-      props: {
-        maxCount: 1,
-        modelValue: [{ id: '1', url: 'wxfile://done.png', status: 'done', type: 'image/png' }]
-      }
+    const wrapper = mountWithProps(SeeUpload, {
+      maxCount: 1,
+      modelValue: [{ id: '1', url: 'wxfile://done.png', status: 'done', type: 'image/png' }]
     })
     await (wrapper.vm as any).chooseFile()
     expect(chooseImage).not.toHaveBeenCalled()
@@ -115,7 +111,7 @@ describe('SeeUpload (MP-WEIXIN)', () => {
     const uploadFn = vi.fn(async () => {
       throw new Error('network down')
     })
-    const wrapper = mount(SeeUpload, { props: { accept: 'image', upload: uploadFn } })
+    const wrapper = mountWithProps(SeeUpload, { accept: 'image', upload: uploadFn })
     await (wrapper.vm as any).chooseFile()
     await nextTick()
 
@@ -126,13 +122,11 @@ describe('SeeUpload (MP-WEIXIN)', () => {
   })
 
   it('进度条宽度对 NaN/越界 progress 钳制到 0-100', () => {
-    const wrapper = mount(SeeUpload, {
-      props: {
-        modelValue: [
-          { id: '1', url: 'wxfile://a.png', status: 'uploading', type: 'image/png', progress: 150 },
-          { id: '2', url: 'wxfile://b.png', status: 'uploading', type: 'image/png', progress: Number.NaN }
-        ]
-      }
+    const wrapper = mountWithProps(SeeUpload, {
+      modelValue: [
+        { id: '1', url: 'wxfile://a.png', status: 'uploading', type: 'image/png', progress: 150 },
+        { id: '2', url: 'wxfile://b.png', status: 'uploading', type: 'image/png', progress: Number.NaN }
+      ]
     })
     const bars = wrapper.findAll('.see-upload__progress-bar')
     expect(bars[0].attributes('style')).toContain('width: 100%')

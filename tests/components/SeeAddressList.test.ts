@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeAddressList from '../../uni_modules/see-u-ui/components/see-address-list/see-address-list.vue'
 import type { AddressListItem } from '../../uni_modules/see-u-ui/components/see-address-list/type'
 
@@ -13,9 +14,7 @@ const disabled: AddressListItem[] = [{ id: 3, name: '王五', tel: '13200000000'
 
 describe('SeeAddressList', () => {
   it('renders list, default tag and a11y list role', () => {
-    const wrapper = mount(SeeAddressList, {
-      props: { modelValue: 1, list: sample }
-    })
+    const wrapper = mountWithProps(SeeAddressList, { modelValue: 1, list: sample })
     expect(wrapper.find('.see-address-list').attributes('role')).toBe('list')
     expect(wrapper.text()).toContain('张三')
     expect(wrapper.text()).toContain('默认')
@@ -23,18 +22,14 @@ describe('SeeAddressList', () => {
   })
 
   it('emits update:modelValue and onSelect when switching', async () => {
-    const wrapper = mount(SeeAddressList, {
-      props: { modelValue: 1, list: sample }
-    })
+    const wrapper = mountWithProps(SeeAddressList, { modelValue: 1, list: sample })
     await wrapper.findAll('.see-address-list__item')[1].trigger('tap')
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([2])
     expect(wrapper.emitted('onSelect')?.[0]?.[0]).toMatchObject({ id: 2 })
   })
 
   it('emits onEdit and onAdd', async () => {
-    const wrapper = mount(SeeAddressList, {
-      props: { modelValue: 1, list: sample }
-    })
+    const wrapper = mountWithProps(SeeAddressList, { modelValue: 1, list: sample })
     await wrapper.find('.see-address-list__edit').trigger('tap')
     expect(wrapper.emitted('onEdit')?.[0]?.[0]).toMatchObject({ id: 1 })
     await wrapper.find('.see-address-list__add').trigger('tap')
@@ -42,9 +37,7 @@ describe('SeeAddressList', () => {
   })
 
   it('shows disabled group and does not select disabled items', async () => {
-    const wrapper = mount(SeeAddressList, {
-      props: { modelValue: 1, list: sample, disabledList: disabled }
-    })
+    const wrapper = mountWithProps(SeeAddressList, { modelValue: 1, list: sample, disabledList: disabled })
     expect(wrapper.text()).toContain('超出配送范围')
     expect(wrapper.text()).toContain('王五')
     const before = wrapper.emitted('update:modelValue')?.length || 0
@@ -77,24 +70,24 @@ describe('SeeAddressList regressions', () => {
   }
 
   it('gives items a roving tabindex and removes disabled items from the tab order', () => {
-    const w = mount(SeeAddressList, { props: { modelValue: 3, list: three, disabledList: disabled } })
+    const w = mountWithProps(SeeAddressList, { modelValue: 3, list: three, disabledList: disabled })
     const items = w.findAll('.see-address-list__item')
     expect(items.slice(0, 3).map((c) => c.attributes('tabindex'))).toEqual(['-1', '-1', '0'])
     expect(items[1].attributes('aria-disabled')).toBe('true')
     expect(items[3].attributes('tabindex')).toBe('-1')
-    const first = mount(SeeAddressList, { props: { modelValue: '', list: three } })
+    const first = mountWithProps(SeeAddressList, { modelValue: '', list: three })
     expect(first.findAll('.see-address-list__item').map((c) => c.attributes('tabindex'))).toEqual(['0', '-1', '-1'])
   })
 
   it('makes edit and add buttons focusable', () => {
-    const w = mount(SeeAddressList, { props: { list: sample, disabledList: disabled } })
+    const w = mountWithProps(SeeAddressList, { list: sample, disabledList: disabled })
     for (const edit of w.findAll('.see-address-list__edit')) expect(edit.attributes('tabindex')).toBe('0')
     expect(w.find('.see-address-list__add').attributes('tabindex')).toBe('0')
     expect(w.find('.see-address-list__add').attributes('role')).toBe('button')
   })
 
   it('selects an item with Enter or Space and prevents the Space default', async () => {
-    const w = mount(SeeAddressList, { props: { modelValue: 1, list: sample } })
+    const w = mountWithProps(SeeAddressList, { modelValue: 1, list: sample })
     const second = w.findAll('.see-address-list__item')[1].element
     await pressKey(second, 'Enter')
     expect(w.emitted('update:modelValue')?.[0]).toEqual([2])
@@ -104,7 +97,7 @@ describe('SeeAddressList regressions', () => {
   })
 
   it('ignores repeated activation keys on items and buttons', async () => {
-    const w = mount(SeeAddressList, { props: { modelValue: 1, list: sample } })
+    const w = mountWithProps(SeeAddressList, { modelValue: 1, list: sample })
     await pressKey(w.findAll('.see-address-list__item')[1].element, 'Enter', { repeat: true })
     await pressKey(w.find('.see-address-list__add').element, ' ', { repeat: true })
     await pressKey(w.find('.see-address-list__edit').element, 'Enter', { repeat: true })
@@ -118,7 +111,7 @@ describe('SeeAddressList regressions', () => {
   })
 
   it('edits and adds with Enter or Space without selecting the row', async () => {
-    const w = mount(SeeAddressList, { props: { modelValue: 2, list: sample } })
+    const w = mountWithProps(SeeAddressList, { modelValue: 2, list: sample })
     await pressKey(w.findAll('.see-address-list__edit')[0].element, 'Enter')
     expect(w.emitted('onEdit')?.[0]?.[0]).toMatchObject({ id: 1 })
     const ev = await pressKey(w.find('.see-address-list__add').element, ' ')
@@ -145,7 +138,7 @@ describe('SeeAddressList regressions', () => {
   })
 
   it('does not select a disabled item from the disabled group with the keyboard', async () => {
-    const w = mount(SeeAddressList, { props: { modelValue: 1, list: sample, disabledList: disabled } })
+    const w = mountWithProps(SeeAddressList, { modelValue: 1, list: sample, disabledList: disabled })
     const d = w.findAll('.see-address-list__item')[2]
     await pressKey(d.element, 'Enter')
     expect(w.emitted('onClickItem')).toHaveLength(1)

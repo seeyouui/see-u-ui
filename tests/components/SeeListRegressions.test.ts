@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeList from '@/uni_modules/see-u-ui/components/see-list/see-list.vue'
 import SeeVirtualList from '@/uni_modules/see-u-ui/components/see-virtual-list/see-virtual-list.vue'
 
@@ -24,12 +25,10 @@ describe('SeeList regressions', () => {
 
   // Issue 10: default empty text also renders once
   it('default empty text renders once when no custom slot provided', () => {
-    const wrapper = mount(SeeList, {
-      props: {
-        list: [],
-        loading: false,
-        error: false
-      }
+    const wrapper = mountWithProps(SeeList, {
+      list: [],
+      loading: false,
+      error: false
     })
 
     const statusBlocks = wrapper.findAll('.see-list__status')
@@ -58,11 +57,9 @@ describe('SeeList regressions', () => {
 
   // Issue 11: offset prop binds to lower-threshold
   it('offset prop is bound to scroll-view lower-threshold', () => {
-    const wrapper = mount(SeeList, {
-      props: {
-        list: ['item1', 'item2'],
-        offset: 200
-      }
+    const wrapper = mountWithProps(SeeList, {
+      list: ['item1', 'item2'],
+      offset: 200
     })
 
     const scrollView = wrapper.find('.see-list__scroll')
@@ -72,10 +69,8 @@ describe('SeeList regressions', () => {
 
   // Issue 11: default offset is 50
   it('default offset of 50 is bound to lower-threshold', () => {
-    const wrapper = mount(SeeList, {
-      props: {
-        list: ['item1']
-      }
+    const wrapper = mountWithProps(SeeList, {
+      list: ['item1']
     })
 
     const scrollView = wrapper.find('.see-list__scroll')
@@ -88,14 +83,12 @@ describe('SeeVirtualList regressions', () => {
   // Issue 5: horizontal mode uses scrollLeft not scrollTop
   it('horizontal mode passes scrollLeft as offset to virtual window', async () => {
     const list = Array.from({ length: 100 }, (_, i) => ({ id: i, name: `Item ${i}` }))
-    const wrapper = mount(SeeVirtualList, {
-      props: {
-        list,
-        itemHeight: 40,
-        height: 200,
-        horizontal: true,
-        keyField: 'id'
-      }
+    const wrapper = mountWithProps(SeeVirtualList, {
+      list,
+      itemHeight: 40,
+      height: 200,
+      horizontal: true,
+      keyField: 'id'
     })
 
     const scrollView = wrapper.find('.see-virtual-list__scroll')
@@ -114,14 +107,12 @@ describe('SeeVirtualList regressions', () => {
   // Issue 11: lowerThreshold and upperThreshold are bound
   it('lowerThreshold and upperThreshold are bound to scroll-view', () => {
     const list = Array.from({ length: 50 }, (_, i) => i)
-    const wrapper = mount(SeeVirtualList, {
-      props: {
-        list,
-        itemHeight: 40,
-        height: 200,
-        lowerThreshold: 100,
-        upperThreshold: 80
-      }
+    const wrapper = mountWithProps(SeeVirtualList, {
+      list,
+      itemHeight: 40,
+      height: 200,
+      lowerThreshold: 100,
+      upperThreshold: 80
     })
 
     const scrollView = wrapper.find('.see-virtual-list__scroll')
@@ -133,12 +124,10 @@ describe('SeeVirtualList regressions', () => {
   // Issue 11: default thresholds are 50
   it('default thresholds are 50', () => {
     const list = Array.from({ length: 50 }, (_, i) => i)
-    const wrapper = mount(SeeVirtualList, {
-      props: {
-        list,
-        itemHeight: 40,
-        height: 200
-      }
+    const wrapper = mountWithProps(SeeVirtualList, {
+      list,
+      itemHeight: 40,
+      height: 200
     })
 
     const scrollView = wrapper.find('.see-virtual-list__scroll')

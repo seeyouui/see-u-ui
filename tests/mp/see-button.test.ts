@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { nextTick } from 'vue'
-import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeButton from '../../uni_modules/see-u-ui/components/see-button/see-button.vue'
 
 describe('SeeButton (MP-WEIXIN)', () => {
@@ -13,9 +13,7 @@ describe('SeeButton (MP-WEIXIN)', () => {
   })
 
   it('渲染 aria-busy / aria-disabled / aria-label 无障碍属性', async () => {
-    const wrapper = mount(SeeButton, {
-      props: { title: '提交', loading: true, isDisabled: false }
-    })
+    const wrapper = mountWithProps(SeeButton, { title: '提交', loading: true, isDisabled: false })
     const button = wrapper.find('button')
     expect(button.attributes('aria-busy')).toBe('true')
     expect(button.attributes('aria-disabled')).toBe('true')
@@ -23,9 +21,7 @@ describe('SeeButton (MP-WEIXIN)', () => {
   })
 
   it('空 touches 的 touchstart 不抛错且仍可启动水波纹', async () => {
-    const wrapper = mount(SeeButton, {
-      props: { title: '涟漪', isRipple: true }
-    })
+    const wrapper = mountWithProps(SeeButton, { title: '涟漪', isRipple: true })
     await expect(wrapper.find('.see-button').trigger('touchstart', { touches: [], changedTouches: [] })).resolves.not.toThrow()
     await nextTick()
     await nextTick()
@@ -36,18 +32,14 @@ describe('SeeButton (MP-WEIXIN)', () => {
   it('isDisabled / loading 时不触发 click，且不查询节点做水波纹', async () => {
     const querySpy = vi.spyOn(uni, 'createSelectorQuery')
 
-    const disabled = mount(SeeButton, {
-      props: { title: '禁用', isDisabled: true, isRipple: true }
-    })
+    const disabled = mountWithProps(SeeButton, { title: '禁用', isDisabled: true, isRipple: true })
     await disabled.find('button').trigger('click')
     await disabled.find('.see-button').trigger('touchstart', {
       touches: [{ clientX: 10, clientY: 10 }]
     })
     expect(disabled.emitted('click')).toBeUndefined()
 
-    const loading = mount(SeeButton, {
-      props: { title: '加载', loading: true, isRipple: true }
-    })
+    const loading = mountWithProps(SeeButton, { title: '加载', loading: true, isRipple: true })
     await loading.find('button').trigger('click')
     await loading.find('.see-button').trigger('touchstart', {
       touches: [{ clientX: 10, clientY: 10 }]
@@ -56,7 +48,7 @@ describe('SeeButton (MP-WEIXIN)', () => {
 
     // 禁用/loading 的 touchstart 应跳过 getClientRect
     const callsAfterGuarded = querySpy.mock.calls.length
-    const normal = mount(SeeButton, { props: { title: '正常', isRipple: true } })
+    const normal = mountWithProps(SeeButton, { title: '正常', isRipple: true })
     await normal.find('.see-button').trigger('touchstart', {
       touches: [{ clientX: 12, clientY: 18 }]
     })
@@ -65,7 +57,7 @@ describe('SeeButton (MP-WEIXIN)', () => {
   })
 
   it('changedTouches 兜底可计算水波纹坐标', async () => {
-    const wrapper = mount(SeeButton, { props: { title: '触点', isRipple: true } })
+    const wrapper = mountWithProps(SeeButton, { title: '触点', isRipple: true })
     await wrapper.find('.see-button').trigger('touchstart', {
       touches: [],
       changedTouches: [{ clientX: 40, clientY: 60 }]
@@ -85,7 +77,7 @@ describe('SeeButton (MP-WEIXIN)', () => {
       return query
     })
     vi.mocked(uni.createSelectorQuery).mockReturnValueOnce(query)
-    const wrapper = mount(SeeButton, { props: { isRipple: true } })
+    const wrapper = mountWithProps(SeeButton, { isRipple: true })
     await wrapper.find('.see-button').trigger('touchstart', { touches: [{ clientX: 70, clientY: 55 }] })
     await nextTick()
     await nextTick()
@@ -114,7 +106,7 @@ describe('SeeButton (MP-WEIXIN)', () => {
       }
     } as any)
 
-    const wrapper = mount(SeeButton, { props: { title: '卸载', isRipple: true } })
+    const wrapper = mountWithProps(SeeButton, { title: '卸载', isRipple: true })
     await wrapper.find('.see-button').trigger('touchstart', {
       touches: [{ clientX: 5, clientY: 5 }]
     })
