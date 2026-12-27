@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-27T16:36:35.156Z",
+  "generatedAt": "2026-12-27T17:21:32.585Z",
   "total": 213,
   "withMeta": 213,
   "components": [
@@ -4073,6 +4073,10 @@
         {
           "title": "懒加载子选项",
           "code": "<see-cascader v-model=\"value\" :options=\"options\" is-lazy :lazy-load=\"loadChildren\" />"
+        },
+        {
+          "title": "回显已选路径。给 path 赋新的路径数组，选择叶子后按确认再提交整条路径",
+          "code": "<see-cascader v-model=\"path\" :options=\"regions\" :is-close-on-select-leaf=\"false\" @on-confirm=\"onConfirm\" />"
         }
       ],
       "related": []
@@ -9181,6 +9185,10 @@
         {
           "title": "多选分组",
           "code": "<see-filter :show=\"true\" :groups=\"multiGroups\" />"
+        },
+        {
+          "title": "重置只清空草稿并触发 onReset。确认后更新 values 并触发 onConfirm，多选数组会保留当前选项以外的值",
+          "code": "<see-filter v-model:show=\"show\" v-model=\"values\" :groups=\"groups\" @on-reset=\"onReset\" @on-confirm=\"onConfirm\" />"
         }
       ],
       "related": []
@@ -20619,6 +20627,10 @@
         {
           "title": "折叠多选标签。显示前两项，+N 表示其余已选项，绑定值保留全部选项",
           "code": "<see-select v-model=\"ids\" :options=\"options\" is-multiple :max-tag-count=\"2\" />"
+        },
+        {
+          "title": "移除单个标签。点击可编辑标签上的 × 后，ids 更新为剩余值，onRemoveTag 收到移除的值",
+          "code": "<see-select v-model=\"ids\" :options=\"options\" is-multiple @on-remove-tag=\"onRemove\" />"
         }
       ],
       "related": []

@@ -8,6 +8,10 @@ export default defineMeta('see-cascader', {
   examples: [
     ['基本使用', '<see-cascader v-model="value" :options="options" @on-confirm="handleConfirm" />'],
     ['可清空与自定义分隔符', '<see-cascader v-model="value" :options="options" is-clearable separator=" > " />'],
-    ['懒加载子选项', '<see-cascader v-model="value" :options="options" is-lazy :lazy-load="loadChildren" />']
+    ['懒加载子选项', '<see-cascader v-model="value" :options="options" is-lazy :lazy-load="loadChildren" />'],
+    [
+      '回显已选路径。给 path 赋新的路径数组，选择叶子后按确认再提交整条路径',
+      '<see-cascader v-model="path" :options="regions" :is-close-on-select-leaf="false" @on-confirm="onConfirm" />'
+    ]
   ]
 })
