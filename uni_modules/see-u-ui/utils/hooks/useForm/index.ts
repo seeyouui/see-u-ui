@@ -6,7 +6,7 @@
 import { ref, provide, reactive, toRaw } from 'vue'
 import type { FormRule, FormItemInstance, FormContext, ValidateResult } from '../../shared/form-types'
 import { formKey } from '../../shared/form-keys'
-import { sameFieldRules, validateForm } from '../../shared/validate'
+import { sameFieldInput, validateForm } from '../../shared/validate'
 
 export interface UseFormOptions {
   /** 表单数据模型 */
@@ -106,9 +106,7 @@ export function useForm(options: UseFormOptions) {
       const name = field.field
       // 全量校验不标记无规则字段，局部校验只更新请求的字段。
       if (requested ? !requested.has(name) : !getRules(name).length) return
-      // 父组件可能只替换了其他字段，保留当前值及规则未变的校验结果。
-      if (model !== formContext.model && !Object.is(model[name], formContext.model[name])) return
-      if (!sameFieldRules(rules, formContext.rules, name)) return
+      if (!sameFieldInput(formContext, name, model, rules)) return
       const message = firstError.get(name)
       field.validateStatus = message === undefined ? 'success' : 'error'
       field.validateMessage = message ?? ''

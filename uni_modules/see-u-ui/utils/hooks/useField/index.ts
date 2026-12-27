@@ -5,7 +5,7 @@
 import { ref, inject, onMounted, onBeforeUnmount, computed } from 'vue'
 import type { FormRule, ValidateStatus, FormItemInstance, ValidateResult } from '../../shared/form-types'
 import { formKey } from '../../shared/form-keys'
-import { sameFieldRules, validateField as runValidate } from '../../shared/validate'
+import { sameFieldInput, validateField as runValidate } from '../../shared/validate'
 
 export interface UseFieldOptions {
   /** 字段名 */
@@ -113,8 +113,7 @@ export function useField(options: UseFieldOptions) {
       }
 
       // 表单整体替换后，旧请求只结束自身的校验状态，不覆盖新结果。
-      const changed = model !== form?.model && !Object.is(model?.[field], form?.model[field])
-      if (changed || (inheritedRules && form && !sameFieldRules(inheritedRules, form.rules, field))) {
+      if (form && !sameFieldInput(form, field, model, inheritedRules)) {
         if (validateStatus.value === 'validating') clearValidate()
         return result
       }

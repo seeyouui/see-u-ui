@@ -117,6 +117,28 @@ describe('SeeForm', () => {
     wrapper.unmount()
   })
 
+  it.each([true, false])('compares array members after a model rerender (unchanged: %s)', async (same) => {
+    const rules = { name: { trigger: 'blur' as const, min: 2, message: 'two tags' } }
+    const wrapper = mount(SeeForm, { props: { model: { name: ['a'] }, rules }, slots: nameSlot })
+    const pending = wrapper.vm.validate()
+    await wrapper.setProps({ model: { name: [same ? 'a' : 'b'] } })
+    expect((await pending).valid).toBe(false)
+    await nextTick()
+    expect(wrapper.find('[role="alert"]').exists()).toBe(same)
+    wrapper.unmount()
+  })
+
+  it.each(['g', 'y'])('retains errors when a %s pattern advances its cursor during validation', async (flags) => {
+    const rules = () => ({ name: [{ pattern: new RegExp('^[a-z]+$', flags) }, { len: 8, message: 'needs 8 characters' }] })
+    const wrapper = mount(SeeForm, { props: { model: { name: 'alice' }, rules: rules() }, slots: nameSlot })
+    const pending = wrapper.vm.validate()
+    await wrapper.setProps({ rules: rules() })
+    expect((await pending).valid).toBe(false)
+    await nextTick()
+    expect(wrapper.get('[role="alert"]').text()).toBe('needs 8 characters')
+    wrapper.unmount()
+  })
+
   it('keeps the error for an unchanged field when another field gets a different rule', async () => {
     const rule = { required: true, message: 'Name required' }
     const wrapper = mount(SeeForm, { props: { model: { name: '' }, rules: { name: rule } }, slots: nameSlot })

@@ -2,21 +2,26 @@
  * SeeYouUI 表单体系 - 验证引擎
  * @description 轻量级表单验证工具，支持同步/异步校验、内置规则、自定义校验器
  */
-import type { FormRule, ValidateError, ValidateResult } from './form-types'
+import type { FormContext, FormRule, ValidateError, ValidateResult } from './form-types'
 
-type Rules = Record<string, FormRule | FormRule[]>
-
-function sameOption(a: unknown, b: unknown): boolean {
+function sameValue(a: unknown, b: unknown): boolean {
   if (Object.is(a, b)) return true
   if (Array.isArray(a) && Array.isArray(b)) {
-    return a.length === b.length && a.every((value, i) => Object.is(value, b[i]))
+    if (a.length !== b.length) return false
+    for (let i = 0; i < a.length; i++) {
+      if (!Object.is(a[i], b[i])) return false
+    }
+    return true
   }
-  return a instanceof RegExp && b instanceof RegExp && a.source === b.source && a.flags === b.flags && a.lastIndex === b.lastIndex
+  // test() 会改变全局和粘连正则的 lastIndex，但规则本身不变。
+  return a instanceof RegExp && b instanceof RegExp && a.source === b.source && a.flags === b.flags
 }
 
-/** 父组件重渲染可能重新创建内联规则。只比较当前字段，函数和枚举成员仍按引用比较。 */
-export function sameFieldRules(before: Rules, after: Rules, name: string): boolean {
-  if (before === after || before[name] === after[name]) return true
+/** 父组件重渲染可能重建内联数据和规则。只比较当前字段，函数和枚举成员仍按引用比较。 */
+export function sameFieldInput(form: FormContext, name: string, model?: FormContext['model'], before?: FormContext['rules']): boolean {
+  if (model !== form.model && !sameValue(model?.[name], form.model[name])) return false
+  const after = form.rules
+  if (!before || before === after || before[name] === after[name]) return true
   const list = (rule?: FormRule | FormRule[]) => (Array.isArray(rule) ? rule : rule ? [rule] : [])
   const left = list(before[name])
   const right = list(after[name])
@@ -26,7 +31,7 @@ export function sameFieldRules(before: Rules, after: Rules, name: string): boole
       const next = right[i]!
       if (rule === next) return true
       const keys = Object.keys(rule) as (keyof FormRule)[]
-      return keys.length === Object.keys(next).length && keys.every((key) => sameOption(rule[key], next[key]))
+      return keys.length === Object.keys(next).length && keys.every((key) => sameValue(rule[key], next[key]))
     })
   )
 }
