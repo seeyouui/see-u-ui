@@ -1,13 +1,7 @@
-const zhCN = {
-  'wallet.demo.basic': '基础用法',
-  'wallet.demo.hidden': '默认隐藏金额（深色主题）',
-  'wallet.demo.simple': '仅余额，无操作按钮'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'wallet.demo.basic': 'Basic usage',
-  'wallet.demo.hidden': 'Hidden by default (dark theme)',
-  'wallet.demo.simple': 'Balance only, no action buttons'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'wallet.demo.basic': ['基础用法', 'Basic usage'],
+  'wallet.demo.hidden': ['默认隐藏金额（深色主题）', 'Hidden by default (dark theme)'],
+  'wallet.demo.simple': ['仅余额，无操作按钮', 'Balance only, no action buttons']
+})

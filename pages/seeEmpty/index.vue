@@ -79,11 +79,11 @@
 </template>
 
 <script lang="ts" setup>
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/empty'
 import SeeEmpty from '@/uni_modules/see-u-ui/components/see-empty/see-empty.vue'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeEmpty')
+const { t } = useDemoI18n('navbar.seeEmpty', pageMessages)
 
 const onRetry = () => {
   uni.showToast({ title: t('empty.demo.retrying'), icon: 'none' })

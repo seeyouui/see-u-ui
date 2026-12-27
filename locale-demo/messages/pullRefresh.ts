@@ -1,16 +1,8 @@
-/** Demo-only locale keys for pullRefresh.ts (not in production aggregators). */
-const zhCN = {
-  'pullRefresh.demo.basic': '基础用法',
-  'pullRefresh.demo.hint': '在页面顶部下拉即可刷新列表',
-  'pullRefresh.demo.list': '列表示例',
-  'pullRefresh.demo.success': '刷新成功'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'pullRefresh.demo.basic': 'Basic Usage',
-  'pullRefresh.demo.hint': 'Pull down from the top to refresh the list',
-  'pullRefresh.demo.list': 'List Demo',
-  'pullRefresh.demo.success': 'Refreshed'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'pullRefresh.demo.basic': ['基础用法', 'Basic Usage'],
+  'pullRefresh.demo.hint': ['在页面顶部下拉即可刷新列表', 'Pull down from the top to refresh the list'],
+  'pullRefresh.demo.list': ['列表示例', 'List Demo'],
+  'pullRefresh.demo.success': ['刷新成功', 'Refreshed']
+})

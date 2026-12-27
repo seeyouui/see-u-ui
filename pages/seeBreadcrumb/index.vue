@@ -28,11 +28,11 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/breadcrumb'
 import type { BreadcrumbItem } from '@/uni_modules/see-u-ui'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeBreadcrumb')
+const { t } = useDemoI18n('navbar.seeBreadcrumb', pageMessages)
 
 const basicItems = ref<BreadcrumbItem[]>([{ text: '首页', to: '/pages/index/index' }, { text: '组件' }, { text: 'Breadcrumb' }])
 

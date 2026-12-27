@@ -22,10 +22,10 @@
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/sidebar'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeSidebar')
+const { t } = useDemoI18n('navbar.seeSidebar', pageMessages)
 
 const active = ref(0)
 const active2 = ref('hot')

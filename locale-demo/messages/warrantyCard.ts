@@ -1,13 +1,7 @@
-const zhCN = {
-  'warrantyCard.demo.basic': '基础用法（保障中）',
-  'warrantyCard.demo.states': '即将到期 / 已过期 / 售后中',
-  'warrantyCard.demo.disabled': '禁用'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'warrantyCard.demo.basic': 'Basic usage (active)',
-  'warrantyCard.demo.states': 'Expiring soon / expired / in service',
-  'warrantyCard.demo.disabled': 'Disabled'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'warrantyCard.demo.basic': ['基础用法（保障中）', 'Basic usage (active)'],
+  'warrantyCard.demo.states': ['即将到期 / 已过期 / 售后中', 'Expiring soon / expired / in service'],
+  'warrantyCard.demo.disabled': ['禁用', 'Disabled']
+})

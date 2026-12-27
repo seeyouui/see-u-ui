@@ -39,11 +39,11 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/waterfall'
 import type { WaterfallItem } from '@/uni_modules/see-u-ui/components/see-waterfall/type'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeWaterfall')
+const { t } = useDemoI18n('navbar.seeWaterfall', pageMessages)
 
 const basicList: WaterfallItem[] = [
   { id: 1, title: t('waterfall.demo.item1'), image: 'https://picsum.photos/300/200?random=1', height: 200 },

@@ -159,10 +159,10 @@
 </template>
 
 <script lang="ts" setup>
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/color'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.color')
+const { t } = useDemoI18n('navbar.color', pageMessages)
 </script>
 
 <style lang="scss" scoped>

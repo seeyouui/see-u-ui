@@ -15,10 +15,10 @@
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/delivery'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeDelivery')
+const { t } = useDemoI18n('navbar.seeDelivery', pageMessages)
 
 const delivery = ref<string | number>('express')
 const delivery2 = ref<string | number>('city')

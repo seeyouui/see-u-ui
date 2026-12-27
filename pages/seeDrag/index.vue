@@ -32,11 +32,11 @@
 </template>
 
 <script lang="ts" setup>
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/drag'
 import type { DragOffset } from '@/uni_modules/see-u-ui'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeDrag')
+const { t } = useDemoI18n('navbar.seeDrag', pageMessages)
 
 const onEnd = (offset: DragOffset) => {
   console.log('drag end', offset)

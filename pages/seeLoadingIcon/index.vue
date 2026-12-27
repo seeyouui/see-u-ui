@@ -93,9 +93,9 @@
 </template>
 
 <script lang="ts" setup>
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
-const { t } = useI18n()
-useNavbarI18n('navbar.seeLoadingIcon')
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/loadingIcon'
+const { t } = useDemoI18n('navbar.seeLoadingIcon', pageMessages)
 </script>
 
 <style lang="scss" scoped>

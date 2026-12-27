@@ -54,11 +54,12 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { toast, useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { toast } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/swipeAction'
 import type { SwipeActionItem } from '@/uni_modules/see-u-ui'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeSwipeAction')
+const { t } = useDemoI18n('navbar.seeSwipeAction', pageMessages)
 
 const deleteActions: SwipeActionItem[] = [{ text: t('swipeAction.demo.delete'), style: 'danger' }]
 

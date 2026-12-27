@@ -135,9 +135,10 @@
 </template>
 
 <script lang="ts" setup>
-import { useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/icon'
 
-useNavbarI18n('navbar.icon')
+useDemoI18n('navbar.icon', pageMessages)
 
 const handleIconClick = () => {
   uni.showToast({

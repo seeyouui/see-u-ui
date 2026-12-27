@@ -1,15 +1,8 @@
-const zhCN = {
-  'cartBar.demo.basic': '基础用法',
-  'cartBar.demo.edit': '编辑模式',
-  'cartBar.demo.empty': '未选择商品（结算禁用）',
-  'cartBar.demo.last': '最近操作'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'cartBar.demo.basic': 'Basic',
-  'cartBar.demo.edit': 'Edit mode',
-  'cartBar.demo.empty': 'Nothing selected (checkout disabled)',
-  'cartBar.demo.last': 'Last action'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'cartBar.demo.basic': ['基础用法', 'Basic'],
+  'cartBar.demo.edit': ['编辑模式', 'Edit mode'],
+  'cartBar.demo.empty': ['未选择商品（结算禁用）', 'Nothing selected (checkout disabled)'],
+  'cartBar.demo.last': ['最近操作', 'Last action']
+})

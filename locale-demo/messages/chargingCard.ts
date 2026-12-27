@@ -1,15 +1,8 @@
-const zhCN = {
-  'chargingCard.demo.basic': '基础用法（充电中）',
-  'chargingCard.demo.idle': '空闲（预约 / 开始充电）',
-  'chargingCard.demo.states': '已完成 / 故障 / 已预约',
-  'chargingCard.demo.disabled': '禁用'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'chargingCard.demo.basic': 'Basic usage (charging)',
-  'chargingCard.demo.idle': 'Idle (reserve / start)',
-  'chargingCard.demo.states': 'Completed / fault / reserved',
-  'chargingCard.demo.disabled': 'Disabled'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'chargingCard.demo.basic': ['基础用法（充电中）', 'Basic usage (charging)'],
+  'chargingCard.demo.idle': ['空闲（预约 / 开始充电）', 'Idle (reserve / start)'],
+  'chargingCard.demo.states': ['已完成 / 故障 / 已预约', 'Completed / fault / reserved'],
+  'chargingCard.demo.disabled': ['禁用', 'Disabled']
+})

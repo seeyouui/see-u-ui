@@ -1,15 +1,8 @@
-const zhCN = {
-  'rentCard.demo.basic': '基础用法（履约中）',
-  'rentCard.demo.due': '即将到期 / 已逾期',
-  'rentCard.demo.states': '续租中 / 已结束',
-  'rentCard.demo.disabled': '禁用'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'rentCard.demo.basic': 'Basic usage (active)',
-  'rentCard.demo.due': 'Due soon / overdue',
-  'rentCard.demo.states': 'Renewing / ended',
-  'rentCard.demo.disabled': 'Disabled'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'rentCard.demo.basic': ['基础用法（履约中）', 'Basic usage (active)'],
+  'rentCard.demo.due': ['即将到期 / 已逾期', 'Due soon / overdue'],
+  'rentCard.demo.states': ['续租中 / 已结束', 'Renewing / ended'],
+  'rentCard.demo.disabled': ['禁用', 'Disabled']
+})

@@ -17,11 +17,12 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n, toast } from '@/uni_modules/see-u-ui'
+import { toast } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/contactEdit'
 import type { ContactEditInfo } from '@/uni_modules/see-u-ui/components/see-contact-edit/type'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeContactEdit')
+const { t } = useDemoI18n('navbar.seeContactEdit', pageMessages)
 
 const basic = ref<ContactEditInfo>({ name: '张三', tel: '13800138000', isDefault: true })
 const withDelete = ref<ContactEditInfo>({ id: 1, name: '李四', tel: '13900139000' })

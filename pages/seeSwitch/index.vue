@@ -57,10 +57,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/switch'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeSwitch')
+const { t } = useDemoI18n('navbar.seeSwitch', pageMessages)
 
 const activeVal = ref(t('switch.demo.on'))
 const inactiveVal = ref(t('switch.demo.off'))

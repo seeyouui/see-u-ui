@@ -80,11 +80,12 @@
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
-import { useI18n, useNavbarI18n, toast } from '@/uni_modules/see-u-ui'
+import { toast } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/productCard'
 import type { SeeSkuSelectedDetail, SeeSkuTreeItem, SeeSkuListItem } from '@/uni_modules/see-u-ui'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeProductCard')
+const { t } = useDemoI18n('navbar.seeProductCard', pageMessages)
 
 const showSku = ref(false)
 const selected = ref<Array<string | number | null>>([])

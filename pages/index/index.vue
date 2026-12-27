@@ -35,10 +35,10 @@
 
 <script lang="ts" setup>
 import { useDemoTabBar } from '../useDemoTabBar'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/home'
 
-const { t, locale } = useI18n()
-useNavbarI18n('navbar.index')
+const { t, locale } = useDemoI18n('navbar.index', pageMessages)
 useDemoTabBar(locale, t)
 
 const list = [

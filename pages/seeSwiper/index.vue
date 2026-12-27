@@ -51,9 +51,9 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
-const { t } = useI18n()
-useNavbarI18n('navbar.seeSwiper')
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/swiper'
+const { t } = useDemoI18n('navbar.seeSwiper', pageMessages)
 
 const basicList = ref([
   {

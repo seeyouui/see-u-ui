@@ -68,10 +68,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/numberBox'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeNumberBox')
+const { t } = useDemoI18n('navbar.seeNumberBox', pageMessages)
 
 const val1 = ref(1)
 const val2 = ref(0)

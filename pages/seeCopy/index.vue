@@ -56,10 +56,11 @@
 </template>
 
 <script lang="ts" setup>
-import { seeCopy as clipboard, useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { seeCopy as clipboard } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/copy'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeCopy')
+const { t } = useDemoI18n('navbar.seeCopy', pageMessages)
 
 const handleCopy = () => clipboard.copy(t('copy.demo.imperativeText'), { toastMessage: t('copy.demo.copySuccess') })
 </script>

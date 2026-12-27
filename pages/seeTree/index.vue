@@ -27,11 +27,11 @@
 </template>
 
 <script lang="ts" setup>
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/tree'
 import SeeTree from '@/uni_modules/see-u-ui/components/see-tree/see-tree.vue'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeTree')
+const { t } = useDemoI18n('navbar.seeTree', pageMessages)
 
 const basicData = [
   {

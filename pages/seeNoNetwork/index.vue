@@ -41,9 +41,9 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
-const { t } = useI18n()
-useNavbarI18n('navbar.seeNoNetwork')
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/noNetwork'
+const { t } = useDemoI18n('navbar.seeNoNetwork', pageMessages)
 
 const showBasic = ref(false)
 const showCustom = ref(false)

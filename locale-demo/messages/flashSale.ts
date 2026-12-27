@@ -1,13 +1,7 @@
-const zhCN = {
-  'flashSale.demo.basic': '基础用法（进行中）',
-  'flashSale.demo.upcoming': '即将开始',
-  'flashSale.demo.states': '已抢光 / 已结束'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'flashSale.demo.basic': 'Basic usage (ongoing)',
-  'flashSale.demo.upcoming': 'Coming soon',
-  'flashSale.demo.states': 'Sold out / ended'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'flashSale.demo.basic': ['基础用法（进行中）', 'Basic usage (ongoing)'],
+  'flashSale.demo.upcoming': ['即将开始', 'Coming soon'],
+  'flashSale.demo.states': ['已抢光 / 已结束', 'Sold out / ended']
+})

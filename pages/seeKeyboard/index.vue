@@ -120,10 +120,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/keyboard'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeKeyboard')
+const { t } = useDemoI18n('navbar.seeKeyboard', pageMessages)
 
 /* ========== 数字键盘 ========== */
 const showNumber = ref(false)

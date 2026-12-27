@@ -1,13 +1,7 @@
-const zhCN = {
-  'payButton.demo.basic': '基础用法',
-  'payButton.demo.custom': '自定义文案',
-  'payButton.demo.last': '最近提交金额'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'payButton.demo.basic': 'Basic',
-  'payButton.demo.custom': 'Custom labels',
-  'payButton.demo.last': 'Last submitted'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'payButton.demo.basic': ['基础用法', 'Basic'],
+  'payButton.demo.custom': ['自定义文案', 'Custom labels'],
+  'payButton.demo.last': ['最近提交金额', 'Last submitted']
+})

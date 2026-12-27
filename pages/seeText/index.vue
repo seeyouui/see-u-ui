@@ -108,10 +108,10 @@
 
 <script lang="ts" setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/text'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.text')
+const { t } = useDemoI18n('navbar.text', pageMessages)
 
 const currentTime = ref(new Date())
 let timer: ReturnType<typeof setInterval> | null = null

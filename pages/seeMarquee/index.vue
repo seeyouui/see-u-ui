@@ -40,10 +40,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/marquee'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeMarquee')
+const { t } = useDemoI18n('navbar.seeMarquee', pageMessages)
 
 const paused = ref(false)
 </script>

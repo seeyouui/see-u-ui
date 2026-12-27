@@ -18,10 +18,10 @@
 
 <script lang="ts" setup>
 import { ref, computed } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/checkList'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeCheckList')
+const { t } = useDemoI18n('navbar.seeCheckList', pageMessages)
 
 const multi = ref<(string | number)[]>([1])
 const city = ref<string | number>('sh')

@@ -1,20 +1,9 @@
-/**
- * SeeSendCode demo-only locale keys
- */
-const zhCN = {
-  'sendCode.demo.basic': '基础用法',
-  'sendCode.demo.button': '按钮外观',
-  'sendCode.demo.manual': '手动开始倒计时',
-  'sendCode.demo.disabled': '禁用状态',
-  'sendCode.demo.start': '模拟发送成功后开始'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'sendCode.demo.basic': 'Basic usage',
-  'sendCode.demo.button': 'Button variant',
-  'sendCode.demo.manual': 'Manual start',
-  'sendCode.demo.disabled': 'Disabled',
-  'sendCode.demo.start': 'Start after mock send'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'sendCode.demo.basic': ['基础用法', 'Basic usage'],
+  'sendCode.demo.button': ['按钮外观', 'Button variant'],
+  'sendCode.demo.manual': ['手动开始倒计时', 'Manual start'],
+  'sendCode.demo.disabled': ['禁用状态', 'Disabled'],
+  'sendCode.demo.start': ['模拟发送成功后开始', 'Start after mock send']
+})

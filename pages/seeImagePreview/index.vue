@@ -20,10 +20,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/imagePreview'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeImagePreview')
+const { t } = useDemoI18n('navbar.seeImagePreview', pageMessages)
 
 const images = [
   'https://www.seeuui.cn/logo.png',

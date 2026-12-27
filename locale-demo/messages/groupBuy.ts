@@ -1,13 +1,7 @@
-const zhCN = {
-  'groupBuy.demo.basic': '基础用法（进行中）',
-  'groupBuy.demo.avatars': '成员头像',
-  'groupBuy.demo.states': '已成团 / 拼团失败 / 已结束'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'groupBuy.demo.basic': 'Basic usage (ongoing)',
-  'groupBuy.demo.avatars': 'Member avatars',
-  'groupBuy.demo.states': 'Formed / failed / ended'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'groupBuy.demo.basic': ['基础用法（进行中）', 'Basic usage (ongoing)'],
+  'groupBuy.demo.avatars': ['成员头像', 'Member avatars'],
+  'groupBuy.demo.states': ['已成团 / 拼团失败 / 已结束', 'Formed / failed / ended']
+})

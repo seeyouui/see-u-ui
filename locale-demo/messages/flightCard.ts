@@ -1,13 +1,7 @@
-const zhCN = {
-  'flightCard.demo.basic': '基础用法（计划）',
-  'flightCard.demo.states': '登机中 / 延误 / 已取消',
-  'flightCard.demo.disabled': '禁用'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'flightCard.demo.basic': 'Basic usage (scheduled)',
-  'flightCard.demo.states': 'Boarding / delayed / cancelled',
-  'flightCard.demo.disabled': 'Disabled'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'flightCard.demo.basic': ['基础用法（计划）', 'Basic usage (scheduled)'],
+  'flightCard.demo.states': ['登机中 / 延误 / 已取消', 'Boarding / delayed / cancelled'],
+  'flightCard.demo.disabled': ['禁用', 'Disabled']
+})

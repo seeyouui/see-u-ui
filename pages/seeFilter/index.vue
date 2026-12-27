@@ -14,11 +14,11 @@
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/filter'
 import type { FilterGroup, FilterValues } from '@/uni_modules/see-u-ui/components/see-filter/type'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeFilter')
+const { t } = useDemoI18n('navbar.seeFilter', pageMessages)
 
 const show = ref(false)
 const values = ref<FilterValues>({})

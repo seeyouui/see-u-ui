@@ -1,15 +1,8 @@
-const zhCN = {
-  'gymCard.demo.basic': '基础用法（生效中）',
-  'gymCard.demo.booked': '已预约 / 已签到',
-  'gymCard.demo.states': '已完成 / 已过期 / 已冻结',
-  'gymCard.demo.disabled': '禁用'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'gymCard.demo.basic': 'Basic usage (active)',
-  'gymCard.demo.booked': 'Booked / checked in',
-  'gymCard.demo.states': 'Completed / expired / frozen',
-  'gymCard.demo.disabled': 'Disabled'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'gymCard.demo.basic': ['基础用法（生效中）', 'Basic usage (active)'],
+  'gymCard.demo.booked': ['已预约 / 已签到', 'Booked / checked in'],
+  'gymCard.demo.states': ['已完成 / 已过期 / 已冻结', 'Completed / expired / frozen'],
+  'gymCard.demo.disabled': ['禁用', 'Disabled']
+})

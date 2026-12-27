@@ -23,11 +23,11 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/checkButton'
 import type { CheckButtonOption } from '@/uni_modules/see-u-ui'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeCheckButton')
+const { t } = useDemoI18n('navbar.seeCheckButton', pageMessages)
 
 const single = ref<string | number | undefined>('m')
 const multi = ref<Array<string | number>>(['vue'])

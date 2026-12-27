@@ -1,15 +1,8 @@
-/** Demo-only locale keys for breadcrumb.ts. */
-export default {
-  'zh-CN': {
-    'breadcrumb.demo.basic': '基础用法',
-    'breadcrumb.demo.separator': '自定义分隔符',
-    'breadcrumb.demo.collapse': '中间折叠',
-    'breadcrumb.demo.sizes': '尺寸'
-  },
-  en: {
-    'breadcrumb.demo.basic': 'Basic',
-    'breadcrumb.demo.separator': 'Custom separator',
-    'breadcrumb.demo.collapse': 'Collapse',
-    'breadcrumb.demo.sizes': 'Sizes'
-  }
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
+
+export default defineMessages({
+  'breadcrumb.demo.basic': ['基础用法', 'Basic'],
+  'breadcrumb.demo.separator': ['自定义分隔符', 'Custom separator'],
+  'breadcrumb.demo.collapse': ['中间折叠', 'Collapse'],
+  'breadcrumb.demo.sizes': ['尺寸', 'Sizes']
+})

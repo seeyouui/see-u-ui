@@ -1,20 +1,10 @@
-/** Demo-only locale keys for couponList.ts (not in production aggregators). */
-const zhCN = {
-  'couponList.demo.basic': '基础用法',
-  'couponList.demo.enabled': '可使用',
-  'couponList.demo.disabled': '不可用',
-  'couponList.demo.empty': '暂无优惠券',
-  'couponList.demo.toastChange': '已选择：',
-  'couponList.demo.toastClear': '已取消选择'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'couponList.demo.basic': 'Basic Usage',
-  'couponList.demo.enabled': 'Available',
-  'couponList.demo.disabled': 'Unavailable',
-  'couponList.demo.empty': 'No coupons',
-  'couponList.demo.toastChange': 'Selected: ',
-  'couponList.demo.toastClear': 'Selection cleared'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'couponList.demo.basic': ['基础用法', 'Basic Usage'],
+  'couponList.demo.enabled': ['可使用', 'Available'],
+  'couponList.demo.disabled': ['不可用', 'Unavailable'],
+  'couponList.demo.empty': ['暂无优惠券', 'No coupons'],
+  'couponList.demo.toastChange': ['已选择：', 'Selected: '],
+  'couponList.demo.toastClear': ['已取消选择', 'Selection cleared']
+})

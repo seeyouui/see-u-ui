@@ -95,11 +95,11 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/upload'
 import type { UploadFileItem } from '../../uni_modules/see-u-ui/components/see-upload/type'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeUpload')
+const { t } = useDemoI18n('navbar.seeUpload', pageMessages)
 
 const imageList = ref<UploadFileItem[]>([])
 const multiImageList = ref<UploadFileItem[]>([])

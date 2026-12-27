@@ -23,9 +23,9 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
-const { t } = useI18n()
-useNavbarI18n('navbar.seeSortButton')
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/sortButton'
+const { t } = useDemoI18n('navbar.seeSortButton', pageMessages)
 
 const price = ref<'' | 'asc' | 'desc'>('')
 const sales = ref<'' | 'asc' | 'desc'>('')

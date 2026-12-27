@@ -41,11 +41,12 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { toast, useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { toast } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/actionSheet'
 import type { ActionSheetAction } from '@/uni_modules/see-u-ui'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeActionSheet')
+const { t } = useDemoI18n('navbar.seeActionSheet', pageMessages)
 
 const show1 = ref(false)
 const show2 = ref(false)

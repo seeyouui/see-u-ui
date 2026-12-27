@@ -107,10 +107,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/radio'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeRadio')
+const { t } = useDemoI18n('navbar.seeRadio', pageMessages)
 
 const basicValue = ref('apple')
 const inlineValue = ref('a')

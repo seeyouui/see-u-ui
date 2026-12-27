@@ -1,15 +1,8 @@
-/** Demo-only locale keys for price.ts. */
-export default {
-  'zh-CN': {
-    'price.demo.basic': '基础用法',
-    'price.demo.origin': '划线原价',
-    'price.demo.usd': '美元大号',
-    'price.demo.sizes': '尺寸'
-  },
-  en: {
-    'price.demo.basic': 'Basic',
-    'price.demo.origin': 'Origin price',
-    'price.demo.usd': 'USD large',
-    'price.demo.sizes': 'Sizes'
-  }
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
+
+export default defineMessages({
+  'price.demo.basic': ['基础用法', 'Basic'],
+  'price.demo.origin': ['划线原价', 'Origin price'],
+  'price.demo.usd': ['美元大号', 'USD large'],
+  'price.demo.sizes': ['尺寸', 'Sizes']
+})

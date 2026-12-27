@@ -25,11 +25,12 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n, toast } from '@/uni_modules/see-u-ui'
+import { toast } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/contactCard'
 import type { ContactEditInfo } from '@/uni_modules/see-u-ui/components/see-contact-edit/type'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeContactCard')
+const { t } = useDemoI18n('navbar.seeContactCard', pageMessages)
 
 const showEdit = ref(false)
 const contact = ref<ContactEditInfo>({ name: '张三', tel: '13000000000', isDefault: true })

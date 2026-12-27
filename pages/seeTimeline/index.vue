@@ -21,11 +21,11 @@
 
 <script lang="ts" setup>
 import { computed } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/timeline'
 import type { TimelineItem } from '@/uni_modules/see-u-ui'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeTimeline')
+const { t } = useDemoI18n('navbar.seeTimeline', pageMessages)
 
 const items = computed<TimelineItem[]>(() => [
   { title: t('timeline.demo.order'), time: '10:00', content: t('timeline.demo.orderDesc') },

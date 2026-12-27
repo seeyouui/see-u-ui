@@ -27,11 +27,11 @@
 </template>
 
 <script lang="ts" setup>
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/indexList'
 import SeeIndexList from '@/uni_modules/see-u-ui/components/see-index-list/see-index-list.vue'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeIndexList')
+const { t } = useDemoI18n('navbar.seeIndexList', pageMessages)
 
 const basicData = [
   { index: 'A', name: 'Alice' },

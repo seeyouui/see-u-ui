@@ -23,11 +23,11 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/slideVerify'
 import type { SeeSlideVerifyExpose } from '@/uni_modules/see-u-ui'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeSlideVerify')
+const { t } = useDemoI18n('navbar.seeSlideVerify', pageMessages)
 
 const verifyRef = ref<SeeSlideVerifyExpose | null>(null)
 const verified1 = ref(false)

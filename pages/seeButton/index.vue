@@ -63,10 +63,10 @@
 </template>
 
 <script lang="ts" setup>
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/button'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.button')
+const { t } = useDemoI18n('navbar.button', pageMessages)
 
 const customStyle = {
   width: '200px',

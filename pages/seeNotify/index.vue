@@ -35,10 +35,11 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { notify, useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { notify } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/notify'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeNotify')
+const { t } = useDemoI18n('navbar.seeNotify', pageMessages)
 
 const show1 = ref(false)
 

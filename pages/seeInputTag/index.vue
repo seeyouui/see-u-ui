@@ -29,10 +29,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/inputTag'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeInputTag')
+const { t } = useDemoI18n('navbar.seeInputTag', pageMessages)
 
 const tags1 = ref(['Vue', 'uni-app'])
 const tags2 = ref(['Vue3'])

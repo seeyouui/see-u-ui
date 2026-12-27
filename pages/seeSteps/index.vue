@@ -49,11 +49,11 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/steps'
 import SeeSteps from '@/uni_modules/see-u-ui/components/see-steps/see-steps.vue'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeSteps')
+const { t } = useDemoI18n('navbar.seeSteps', pageMessages)
 
 const current1 = ref(1)
 const current2 = ref(1)

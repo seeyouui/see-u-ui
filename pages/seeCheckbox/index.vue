@@ -106,10 +106,10 @@
 
 <script lang="ts" setup>
 import { ref, computed } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/checkbox'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeCheckbox')
+const { t } = useDemoI18n('navbar.seeCheckbox', pageMessages)
 
 // 基础用法
 const basicChecked = ref(false)

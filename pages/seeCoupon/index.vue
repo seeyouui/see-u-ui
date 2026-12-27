@@ -69,10 +69,10 @@
 </template>
 
 <script lang="ts" setup>
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/coupon'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeCoupon')
+const { t } = useDemoI18n('navbar.seeCoupon', pageMessages)
 
 const onCardClick = (payload: any) => {
   uni.showToast({ title: `${t('coupon.demo.cardClicked')}${payload.amount}`, icon: 'none' })

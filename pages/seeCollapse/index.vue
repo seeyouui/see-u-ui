@@ -73,10 +73,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/collapse'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeCollapse')
+const { t } = useDemoI18n('navbar.seeCollapse', pageMessages)
 
 const active1 = ref<string[]>([])
 const active2 = ref<string[]>([])

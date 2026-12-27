@@ -52,10 +52,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/contractCard'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeContractCard')
+const { t } = useDemoI18n('navbar.seeContractCard', pageMessages)
 
 const last = ref('')
 

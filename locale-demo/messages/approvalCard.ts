@@ -1,13 +1,7 @@
-const zhCN = {
-  'approvalCard.demo.basic': '基础用法（待审批）',
-  'approvalCard.demo.states': '已通过 / 已驳回 / 已撤回',
-  'approvalCard.demo.disabled': '禁用'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'approvalCard.demo.basic': 'Basic usage (pending)',
-  'approvalCard.demo.states': 'Approved / rejected / withdrawn',
-  'approvalCard.demo.disabled': 'Disabled'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'approvalCard.demo.basic': ['基础用法（待审批）', 'Basic usage (pending)'],
+  'approvalCard.demo.states': ['已通过 / 已驳回 / 已撤回', 'Approved / rejected / withdrawn'],
+  'approvalCard.demo.disabled': ['禁用', 'Disabled']
+})

@@ -1,17 +1,9 @@
-const zhCN = {
-  'vehicleCard.demo.basic': '基础用法（可预约）',
-  'vehicleCard.demo.inUse': '使用中（上报异常 / 还车）',
-  'vehicleCard.demo.reserved': '已预约（取消预约）',
-  'vehicleCard.demo.states': '维修中 / 离线',
-  'vehicleCard.demo.disabled': '禁用'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'vehicleCard.demo.basic': 'Basic usage (available)',
-  'vehicleCard.demo.inUse': 'In use (report issue / return)',
-  'vehicleCard.demo.reserved': 'Reserved (cancel reservation)',
-  'vehicleCard.demo.states': 'Maintenance / offline',
-  'vehicleCard.demo.disabled': 'Disabled'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'vehicleCard.demo.basic': ['基础用法（可预约）', 'Basic usage (available)'],
+  'vehicleCard.demo.inUse': ['使用中（上报异常 / 还车）', 'In use (report issue / return)'],
+  'vehicleCard.demo.reserved': ['已预约（取消预约）', 'Reserved (cancel reservation)'],
+  'vehicleCard.demo.states': ['维修中 / 离线', 'Maintenance / offline'],
+  'vehicleCard.demo.disabled': ['禁用', 'Disabled']
+})
