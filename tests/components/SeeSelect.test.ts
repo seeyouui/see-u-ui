@@ -86,6 +86,79 @@ describe('SeeSelect', () => {
     wrapper.unmount()
   })
 
+  it('reads a large selection once for grouped rows and updates checks after an in-place edit', async () => {
+    const children = Array.from({ length: 100 }, (_, value) => ({ value, label: 'item ' + value }))
+    const values = Array.from({ length: 80 }, (_, i) => i * 2)
+    const first = vi.fn(() => 0)
+    Object.defineProperty(values, 0, { get: first })
+    const modelValue = reactive(values)
+    const wrapper = mount(SeeSelect, {
+      props: { options: [{ value: 'group', label: 'Group', children }], isMultiple: true, maxTagCount: 0, modelValue }
+    })
+    first.mockClear()
+    await wrapper.get('.see-select__trigger').trigger('click')
+    expect(first).toHaveBeenCalledTimes(1)
+    const selected = () => wrapper.findAll('.see-select__option.is-selected').map((row) => row.text())
+    expect(selected()).toEqual(children.filter(({ value }) => value % 2 === 0).map(({ label }) => label))
+    modelValue[1] = 1
+    await nextTick()
+    expect(selected().slice(0, 3)).toEqual(['item 0', 'item 1', 'item 4'])
+    await wrapper.findAll('.see-select__option')[1].trigger('click')
+    expect(wrapper.emitted('onChange')).toEqual([[values.filter((value) => value !== 1)]])
+    wrapper.unmount()
+  })
+
+  it('stops scanning saved values once all remote results are checked', async () => {
+    const values = Array.from({ length: 1000 }, (_, i) => i)
+    const last = vi.fn(() => 999)
+    Object.defineProperty(values, 999, { get: last })
+    const children = Array.from({ length: 40 }, (_, value) => ({ value, label: String(value) }))
+    const wrapper = mount(SeeSelect, {
+      props: { options: [{ value: 'group', label: 'Group', children }], isRemote: true, isMultiple: true, maxTagCount: 0, modelValue: values }
+    })
+    last.mockClear()
+    await wrapper.get('.see-select__trigger').trigger('click')
+    expect(wrapper.findAll('.see-select__option.is-selected')).toHaveLength(40)
+    expect(last).not.toHaveBeenCalled()
+    wrapper.unmount()
+  })
+
+  it.each([true, false])('uses custom keys for labels, checks and clicks (grouped=%s)', async (grouped) => {
+    const children = Array.from({ length: 80 }, (_, i) => ({ value: i + 100, label: 'plain ' + i, code: i, title: 'city ' + i }))
+    const ids = children.slice(0, 40).map((item) => item.code)
+    const wrapper = mount(SeeSelect, {
+      props: {
+        options: grouped ? [{ value: 'g', label: 'Cities', children }] : children,
+        valueKey: 'code',
+        labelKey: 'title',
+        isFilterable: true,
+        isMultiple: true,
+        maxTagCount: 1,
+        modelValue: ids
+      }
+    })
+    await wrapper.get('.see-select__trigger').trigger('click')
+    if (grouped) expect(wrapper.get('.see-select__group-title').text()).toBe('Cities')
+    expect(wrapper.get('.see-select__tag').text()).toContain('city 0')
+    const rows = wrapper.findAll('.see-select__option')
+    expect(rows[0].text()).toBe('city 0')
+    expect(rows.filter((row) => row.classes().includes('is-selected'))).toHaveLength(Math.min(rows.length, ids.length))
+    await rows[0].trigger('click')
+    expect(wrapper.emitted('update:modelValue')).toEqual([[ids.slice(1)]])
+    const search = async (value: string) => {
+      wrapper.get('.see-select__search-input').element.dispatchEvent(new CustomEvent('input', { detail: { value } }))
+      await nextTick()
+    }
+    await search('city 20')
+    expect(wrapper.findAll('.see-select__option').map((row) => row.text())).toEqual(['city 20'])
+    await search('')
+    await wrapper.setProps({ labelKey: 'label', valueKey: 'value', modelValue: [100] })
+    expect(wrapper.get('.see-select__option.is-selected').text()).toBe('plain 0')
+    await wrapper.setProps({ labelKey: 'missing', valueKey: 'missing' })
+    expect(wrapper.get('.see-select__option.is-selected').text()).toBe('plain 0')
+    wrapper.unmount()
+  })
+
   it('does not open when disabled', async () => {
     const wrapper = mount(SeeSelect, { props: { options, isDisabled: true } })
     await wrapper.find('.see-select__trigger').trigger('click')

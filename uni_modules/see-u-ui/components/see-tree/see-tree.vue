@@ -56,7 +56,7 @@
     >
       <view class="see-tree__virtual-track" :style="virtualTrackStyle">
         <view
-          v-for="flatNode in virtualRows"
+          v-for="flatNode in virtualRows()"
           :key="getNodeKey(flatNode.node)"
           class="see-tree__node"
           :class="nodeClass(flatNode)"
@@ -77,12 +77,12 @@
             v-if="isCheckable"
             class="see-tree__checkbox"
             :class="{
-              'see-tree__checkbox--checked': isVirtualChecked(flatNode),
+              'see-tree__checkbox--checked': flatNode.checked,
               'see-tree__checkbox--indeterminate': flatNode.indeterminate
             }"
             @tap.stop="handleToggleCheck(flatNode)"
           >
-            <text v-if="isVirtualChecked(flatNode)" class="see-tree__checkbox-icon">✓</text>
+            <text v-if="flatNode.checked" class="see-tree__checkbox-icon">✓</text>
             <text v-else-if="flatNode.indeterminate" class="see-tree__checkbox-icon">-</text>
           </view>
           <view class="see-tree__content">
@@ -157,7 +157,7 @@ watch(
 const {
   flatNodes,
   visibleFlatNodes,
-  isVirtualChecked,
+  projectVirtualRow,
   checkedKeys,
   selectedKey,
   toggleExpand,
@@ -226,7 +226,9 @@ const treeVirtual = useVirtualWindow({
   scrollOffset: virtualScrollOffset
 })
 
-const virtualRows = computed(() => visibleFlatNodes.value.slice(treeVirtual.startIndex.value, treeVirtual.endIndex.value))
+const windowRows = computed(() => visibleFlatNodes.value.slice(treeVirtual.startIndex.value, treeVirtual.endIndex.value))
+// 其他属性触发重渲染时，也要读取原对象上绕过代理改写的主键。
+const virtualRows = () => windowRows.value.map(projectVirtualRow)
 
 const virtualTrackStyle = computed(() => ({
   paddingTop: treeVirtual.translateOffset.value + 'px',

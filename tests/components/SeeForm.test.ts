@@ -1,6 +1,8 @@
 import { describe, it, expect, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
-import { h, nextTick, reactive } from 'vue'
+import { h, inject, nextTick, reactive, toRaw } from 'vue'
+import { formKey } from '../../uni_modules/see-u-ui/utils/shared/form-keys'
+import type { FormContext, FormItemInstance } from '../../uni_modules/see-u-ui/utils/shared/form-types'
 import SeeForm from '../../uni_modules/see-u-ui/components/see-form/see-form.vue'
 import SeeFormItem from '../../uni_modules/see-u-ui/components/see-form-item/see-form-item.vue'
 import { useForm } from '../../uni_modules/see-u-ui/utils/hooks/useForm'
@@ -177,6 +179,71 @@ describe('SeeForm', () => {
     expect(wrapper.find('[role="alert"]').exists()).toBe(false)
     expect(wrapper.get('.see-form-item').classes()).toContain('is-success')
     wrapper.unmount()
+  })
+
+  it('keeps the public field list mutable, including edits through raw references', () => {
+    let form!: ReturnType<typeof useForm>
+    const host = mount({
+      setup() {
+        form = useForm({ model: {} })
+        return () => null
+      }
+    })
+    const item = (field: string): FormItemInstance => ({
+      field,
+      validateStatus: '',
+      validateMessage: '',
+      validate: form.validate,
+      resetField: form.resetFields,
+      clearValidate: form.clearValidate
+    })
+    const { addField } = form.formContext
+    addField(item('first'))
+    toRaw(form.fields.value)[0].field = 'second'
+    addField(item('first'))
+    addField(item('second'))
+    expect(form.fields.value.map((x) => x.field)).toEqual(['second', 'first'])
+    form.fields.value = [item('third')]
+    addField(item('second'))
+    expect(form.fields.value.map((x) => x.field)).toEqual(['third', 'second'])
+    host.unmount()
+  })
+
+  it('respects renamed custom fields and registers a new duplicate after the first unmounts', async () => {
+    let form!: FormContext
+    const probe = {
+      setup() {
+        form = inject(formKey)!
+        return () => null
+      }
+    }
+    const ids = reactive([1])
+    const host = mount(SeeForm, {
+      props: { model: { name: '', city: '' }, rules: { name: { required: true, message: 'Name' }, city: { required: true, message: 'City' } } },
+      slots: { default: () => [h(probe), ...ids.map((key) => h(SeeFormItem, { key, field: key < 3 ? 'name' : 'city' }))] }
+    })
+    const custom: FormItemInstance = {
+      field: 'old',
+      validateStatus: '',
+      validateMessage: '',
+      validate: host.vm.validate,
+      resetField: host.vm.resetFields,
+      clearValidate: host.vm.clearValidate
+    }
+    form.addField(custom)
+    custom.field = 'city'
+    ids.push(2, 3)
+    await nextTick()
+    await host.vm.validate()
+    expect(host.findAll('[role="alert"]').map((node) => node.text())).toEqual(['Name'])
+    expect(custom.validateMessage).toBe('City')
+    ids.splice(0, 2)
+    await nextTick()
+    ids.push(1)
+    await nextTick()
+    await host.vm.validate()
+    expect(host.get('[role="alert"]').text()).toBe('Name')
+    host.unmount()
   })
 
   it('indexes errors once and shows the first message without discarding duplicate targets', async () => {

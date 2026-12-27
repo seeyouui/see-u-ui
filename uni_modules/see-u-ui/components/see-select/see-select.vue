@@ -63,50 +63,50 @@
       <scroll-view v-else-if="displayOptions.length > 0" class="see-select__list" scroll-y :show-scrollbar="false" @scroll="handleOptionListScroll">
         <view v-if="isOptionVirtual" class="see-select__virtual-track" :style="optionVirtualTrackStyle">
           <view
-            v-for="item in virtualOptions"
-            :key="item.value"
+            v-for="row in optionRows(virtualOptions)"
+            :key="row.value"
             class="see-select__option"
             :class="{
-              'is-selected': isSelected(item.value),
-              'is-disabled': item.isDisabled
+              'is-selected': row.selected,
+              'is-disabled': row.item.isDisabled
             }"
             :style="optionVirtualItemStyle"
-            @click="handleSelect(item)"
+            @click="handleSelect(row.item)"
           >
             <view v-if="props.isMultiple" class="see-select__checkbox">
-              <text v-if="isSelected(item.value)" class="see-select__checkbox-icon see-select-icon-check"></text>
+              <text v-if="row.selected" class="see-select__checkbox-icon see-select-icon-check"></text>
             </view>
             <view class="see-select__option-content">
-              <slot :option="item">
-                <text class="see-select__option-text">{{ item.label }}</text>
+              <slot :option="row.item">
+                <text class="see-select__option-text">{{ optionLabel(row.item) }}</text>
               </slot>
             </view>
-            <text v-if="!props.isMultiple && isSelected(item.value)" class="see-select__option-check see-select-icon-check"></text>
+            <text v-if="!props.isMultiple && row.selected" class="see-select__option-check see-select-icon-check"></text>
           </view>
         </view>
         <template v-else>
-          <template v-for="item in displayOptions" :key="item.value">
-            <view v-if="item.isGroup" class="see-select__group">
-              <text class="see-select__group-title">{{ item.label }}</text>
+          <template v-for="row in optionRows(displayOptions)" :key="row.value">
+            <view v-if="row.item.isGroup" class="see-select__group">
+              <text class="see-select__group-title">{{ optionLabel(row.item) }}</text>
             </view>
             <view
               v-else
               class="see-select__option"
               :class="{
-                'is-selected': isSelected(item.value),
-                'is-disabled': item.isDisabled
+                'is-selected': row.selected,
+                'is-disabled': row.item.isDisabled
               }"
-              @click="handleSelect(item)"
+              @click="handleSelect(row.item)"
             >
               <view v-if="props.isMultiple" class="see-select__checkbox">
-                <text v-if="isSelected(item.value)" class="see-select__checkbox-icon see-select-icon-check"></text>
+                <text v-if="row.selected" class="see-select__checkbox-icon see-select-icon-check"></text>
               </view>
               <view class="see-select__option-content">
-                <slot :option="item">
-                  <text class="see-select__option-text">{{ item.label }}</text>
+                <slot :option="row.item">
+                  <text class="see-select__option-text">{{ optionLabel(row.item) }}</text>
                 </slot>
               </view>
-              <text v-if="!props.isMultiple && isSelected(item.value)" class="see-select__option-check see-select-icon-check"></text>
+              <text v-if="!props.isMultiple && row.selected" class="see-select__option-check see-select-icon-check"></text>
             </view>
           </template>
         </template>
@@ -234,8 +234,8 @@ const lKey = computed(() => props.labelKey || 'label')
 
 // 自定义键只在读取处解析，调用方的选项类型不需要声明字符串索引。
 type KeyedOption = SelectOption & Record<string, unknown>
-const optionValue = (option: SelectOption) => (option as KeyedOption)[vKey.value] as SelectOption['value']
-const optionLabel = (option: SelectOption) => (option as KeyedOption)[lKey.value]
+const optionValue = (option: SelectOption) => ((option as KeyedOption)[vKey.value] ?? option.value) as SelectOption['value']
+const optionLabel = (option: SelectOption) => (option as KeyedOption)[lKey.value] ?? option.label
 
 /** 翻译回退：占位符 */
 const resolvedPlaceholder = computed(() => props.placeholder || t('select.placeholder'))
@@ -575,11 +575,24 @@ function handleSearchConfirm(): void {
   // 搜索确认时的回调，可根据需要扩展
 }
 
-/**
- * @title 判断选项是否被选中
- */
-function isSelected(value: string | number): boolean {
-  return selectedValues.value.includes(value)
+/** 每次渲染只计算一次每行的选中状态，插槽仍接收原始选项。 */
+function optionRows(options: DisplayOption[]) {
+  const values = selectedValues.value
+  const rows = options.map((item) => ({ item, value: optionValue(item), selected: false }))
+  // 小列表和虚拟窗口直接查找。分组多选只索引本次展示的选项，全部命中后提前结束。
+  let missing: Set<string | number> | undefined
+  if (values.length > 32 && rows.length > 32) {
+    missing = new Set()
+    for (const { item, value } of rows) if (!item.isGroup) missing.add(value)
+    for (const value of values) {
+      missing.delete(value)
+      if (!missing.size) break
+    }
+  }
+  for (const row of rows) {
+    row.selected = !row.item.isGroup && (missing ? !missing.has(row.value) : values.includes(row.value))
+  }
+  return rows
 }
 
 /** ---------- 生命周期 ---------- */

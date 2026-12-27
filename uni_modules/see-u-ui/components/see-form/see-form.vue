@@ -12,6 +12,7 @@
  */
 import { computed, watch, onBeforeUnmount } from 'vue'
 import { useForm } from '../../utils/hooks/useForm'
+import { discardFieldIndex, indexComponentFields } from '../../utils/shared/field-registration'
 import type { SeeFormProps, FormInstance, ValidateResult } from './type'
 
 defineOptions({ name: 'SeeForm' })
@@ -35,7 +36,18 @@ const props = withDefaults(defineProps<SeeFormProps>(), {
   size: 'default'
 })
 
-const { validate: runValidate, fields, formContext, ...methods } = useForm(props)
+function setupForm() {
+  const { fields, ...form } = useForm(props)
+  const { addField } = form.formContext
+  indexComponentFields(addField, fields)
+  onBeforeUnmount(() => {
+    discardFieldIndex(addField)
+    fields.value = []
+  })
+  return form
+}
+
+const { validate: runValidate, formContext, ...methods } = setupForm()
 
 // 字段自行跟踪响应式值。只同步顶层引用，避免每次输入遍历整个表单。
 watch(
@@ -46,11 +58,6 @@ watch(
     Object.assign(formContext.props, settings)
   }
 )
-
-/** ---------- 组件卸载时清理字段列表 ---------- */
-onBeforeUnmount(() => {
-  fields.value = []
-})
 
 /** ---------- computed ---------- */
 

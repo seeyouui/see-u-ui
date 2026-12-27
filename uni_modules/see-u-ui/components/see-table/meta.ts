@@ -15,7 +15,7 @@ export default defineMeta('see-table', {
       '<see-table :columns="columns" :data="rows" row-key="id" selectable virtual :height="400" :row-height="40" @on-selection-change="onSelectionChange" />'
     ],
     [
-      '受控选择。父组件在 onSelectionChange 中回写键，传入空数组可清空选择',
+      '受控选择。父组件在 onSelectionChange 中回写键，传入空数组可清空选择。优先用普通 id 字段，使用 getter 时也要保证行键稳定',
       '<see-table :columns="columns" :data="rows" row-key="id" selectable virtual :height="400" :selected-keys="selectedKeys" @on-selection-change="keys => selectedKeys = keys" />'
     ]
   ]

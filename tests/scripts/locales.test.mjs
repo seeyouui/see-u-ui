@@ -26,6 +26,18 @@ function collect(groups) {
 }
 
 describe('locale isolation', () => {
+  it('lists every component route once and keeps gallery-specific labels', async () => {
+    const { default: sections } = await import('../../pages/index/catalog')
+    const { pages } = JSON.parse(readFileSync('pages.json', 'utf8').replace(/^\s*\/\/.*$/gm, ''))
+    const routes = pages.filter(({ path }) => path.startsWith('pages/see')).map(({ path }) => '/' + path)
+    const entries = sections.flatMap((section) => section.componentsList)
+    expect(entries.map(({ url }) => url).sort()).toEqual(routes.sort())
+    for (const { titleKey } of sections) expect(legacyMessages.en[titleKey]).toBeTruthy()
+    for (const { title, en } of entries) expect(title.startsWith(en + ' '), en).toBe(true)
+    expect(entries.find(({ en }) => en === 'Color').title).toBe('Color 色彩')
+    expect(entries.find(({ en }) => en === 'Select').title).toBe('Select 经典下拉框')
+  })
+
   it('preserves the standalone full demo dictionary without importing it from the app', () => {
     expect(legacyMessages).toEqual(collect(demo))
     expect(readFileSync('main.js', 'utf8')).toContain("from '@/locale-demo/runtime'")
