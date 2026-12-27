@@ -63,7 +63,7 @@ export function useDragGesture(props: { readonly isDisabled?: boolean }, onClick
     moved = false
   }
 
-  function delta(event: TouchEvent) {
+  function delta(event: TouchEvent): Point | undefined {
     const point = touchPoint(event)
     if (!point) return
     point.x -= startX
