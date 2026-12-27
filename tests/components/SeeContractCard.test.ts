@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeContractCard from '../../uni_modules/see-u-ui/components/see-contract-card/see-contract-card.vue'
 
 const base = {
@@ -12,12 +13,9 @@ const base = {
   status: 'active' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { expectDisabledAction, expectCopy, expectAria } = setupCardChecks('see-contract-card', (props) =>
+  mount(SeeContractCard, { props: { ...base, ...props } })
+)
 
 describe('SeeContractCard', () => {
   it('renders name, contract no, party, term and amount', () => {
@@ -83,21 +81,7 @@ describe('SeeContractCard', () => {
   })
 
   it('copies contract no and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeContractCard, { props: base })
-    await wrapper.find('.see-contract-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('HT202612250001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['HT202612250001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeContractCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-contract-card__copy').exists()).toBe(false)
-    const custom = mount(SeeContractCard, { props: { ...base, copyText: '复制编号' } })
-    expect(custom.find('.see-contract-card__copy-text').text()).toBe('复制编号')
+    await expectCopy('HT202612250001', '复制编号')
   })
 
   it('action button emits status without onClick; card tap emits onClick', async () => {
@@ -129,21 +113,7 @@ describe('SeeContractCard', () => {
     expect(custom.find('.see-contract-card__button-text').text()).toBe('下载合同')
     const hidden = mount(SeeContractCard, { props: { ...base, isShowButton: false } })
     expect(hidden.find('.see-contract-card__button').exists()).toBe(false)
-    const wrapper = mount(SeeContractCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-contract-card--disabled')
-    expect(wrapper.find('.see-contract-card__copy').exists()).toBe(false)
-    expect(wrapper.find('.see-contract-card__button').attributes('aria-disabled')).toBe('true')
-    await wrapper.find('.see-contract-card__button').trigger('tap')
-    expect(wrapper.emitted('onAction')).toBeUndefined()
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    const aria = mount(SeeContractCard, { props: { ...base, ariaLabel: '我的合同' } })
-    expect(aria.attributes('aria-label')).toBe('我的合同')
-    const auto = mount(SeeContractCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Contract 软件服务合同 HT202612250001 Active')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-contract-card__button').attributes('role')).toBe('button')
+    await expectDisabledAction()
+    expectAria('我的合同', 'Contract 软件服务合同 HT202612250001 Active')
   })
 })

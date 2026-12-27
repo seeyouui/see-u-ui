@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeDeviceCard from '../../uni_modules/see-u-ui/components/see-device-card/see-device-card.vue'
 
 const base = {
@@ -14,12 +15,9 @@ const base = {
   status: 'online' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { expectDisabledActions, expectCopy, expectAria } = setupCardChecks('see-device-card', (props) =>
+  mount(SeeDeviceCard, { props: { ...base, ...props } })
+)
 
 describe('SeeDeviceCard', () => {
   it('renders name, device id, location, model, firmware, levels and last active', () => {
@@ -74,23 +72,7 @@ describe('SeeDeviceCard', () => {
   })
 
   it('copies device id and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeDeviceCard, { props: base })
-    await wrapper.find('.see-device-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('AC-20261225001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['AC-20261225001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeDeviceCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-device-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeDeviceCard, { props: { ...base, copyText: '复制 ID' } })
-    expect(custom.find('.see-device-card__copy-text').text()).toBe('复制 ID')
+    await expectCopy('AC-20261225001', '复制 ID')
   })
 
   it('online and standby show toggle and control; card tap emits onClick', async () => {
@@ -176,39 +158,12 @@ describe('SeeDeviceCard', () => {
   })
 
   it('disabled blocks click, copy and actions; aria label resolves', async () => {
-    const wrapper = mount(SeeDeviceCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-device-card--disabled')
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    const buttons = wrapper.findAll('.see-device-card__button')
-    await buttons[0].trigger('tap')
-    await buttons[1].trigger('tap')
-    const vm = wrapper.vm as any
-    vm.toggle()
-    vm.control()
-    vm.copy()
-    expect(wrapper.emitted('onToggle')).toBeUndefined()
-    expect(wrapper.emitted('onControl')).toBeUndefined()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    expect(wrapper.find('.see-device-card__copy').exists()).toBe(false)
-    const offline = mount(SeeDeviceCard, { props: { ...base, status: 'offline', isDisabled: true } })
-    const offButtons = offline.findAll('.see-device-card__button')
-    await offButtons[0].trigger('tap')
-    await offButtons[1].trigger('tap')
-    ;(offline.vm as any).reconnect()
-    ;(offline.vm as any).diagnose()
-    expect(offline.emitted('onReconnect')).toBeUndefined()
-    expect(offline.emitted('onDiagnose')).toBeUndefined()
-    const upgrading = mount(SeeDeviceCard, { props: { ...base, status: 'upgrading', isDisabled: true } })
-    await upgrading.find('.see-device-card__button').trigger('tap')
-    expect(upgrading.emitted('onDetail')).toBeUndefined()
-    const aria = mount(SeeDeviceCard, { props: { ...base, ariaLabel: '我的设备' } })
-    expect(aria.attributes('aria-label')).toBe('我的设备')
-    const auto = mount(SeeDeviceCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Device 客厅空调 AC-20261225001 Online')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-device-card__button').attributes('role')).toBe('button')
-    expect(auto.find('.see-device-card__copy').attributes('role')).toBe('button')
+    await expectDisabledActions((status) => mount(SeeDeviceCard, { props: { ...base, status, isDisabled: true } }), {
+      buttons: { online: 2, offline: 2, fault: 2, upgrading: 1, standby: 2 },
+      methods: ['toggle', 'control', 'reconnect', 'diagnose'],
+      events: ['onToggle', 'onControl', 'onReconnect', 'onDiagnose', 'onDetail']
+    })
+    const auto = expectAria('我的设备', 'Device 客厅空调 AC-20261225001 Online')
     expect(auto.find('.see-device-card__level-bar').attributes('role')).toBe('progressbar')
   })
 })

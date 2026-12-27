@@ -45,39 +45,18 @@
       <text class="see-meeting-card__label">{{ t('meetingCard.attendees') }}</text>
       <text class="see-meeting-card__meta-text">{{ attendeeText }}</text>
     </view>
-    <view v-if="showActions" class="see-meeting-card__footer">
+    <view v-if="isShowActions" class="see-meeting-card__footer">
       <view
-        v-if="isUpcoming"
-        class="see-meeting-card__button see-meeting-card__button--cancel"
-        :class="{ 'see-meeting-card__button--disabled': isDisabled }"
-        role="button"
-        :aria-disabled="isDisabled"
-        :aria-label="resolvedCancel"
-        @tap.stop="handleCancel"
-      >
-        <text class="see-meeting-card__button-text see-meeting-card__button-text--cancel">{{ resolvedCancel }}</text>
-      </view>
-      <view
-        v-if="isUpcoming || isOngoing"
-        class="see-meeting-card__button see-meeting-card__button--primary"
-        :class="{ 'see-meeting-card__button--disabled': isDisabled }"
-        role="button"
-        :aria-disabled="isDisabled"
-        :aria-label="resolvedJoin"
-        @tap.stop="handleJoin"
-      >
-        <text class="see-meeting-card__button-text see-meeting-card__button-text--primary">{{ resolvedJoin }}</text>
-      </view>
-      <view
-        v-else
+        v-for="button in buttons"
+        :key="button.id"
         class="see-meeting-card__button"
-        :class="{ 'see-meeting-card__button--disabled': isDisabled }"
+        :class="[button.buttonClass, { 'see-meeting-card__button--disabled': isDisabled }]"
         role="button"
         :aria-disabled="isDisabled"
-        :aria-label="resolvedDetail"
-        @tap.stop="handleDetail"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
       >
-        <text class="see-meeting-card__button-text">{{ resolvedDetail }}</text>
+        <text class="see-meeting-card__button-text" :class="button.textClass">{{ button.label }}</text>
       </view>
     </view>
   </view>
@@ -90,8 +69,8 @@
  * @tutorial https://www.seeuui.cn/components/meeting-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { MeetingCardStatus, SeeMeetingCardEmits, SeeMeetingCardExpose, SeeMeetingCardProps } from './type'
+import { useRecordCard, useCardCopy } from '../../utils/shared/record-card'
+import type { SeeMeetingCardEmits, SeeMeetingCardExpose, SeeMeetingCardProps } from './type'
 
 defineOptions({ name: 'SeeMeetingCard' })
 
@@ -117,27 +96,9 @@ const props = withDefaults(defineProps<SeeMeetingCardProps>(), {
 })
 
 const emit = defineEmits<SeeMeetingCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: MeetingCardStatus[] = ['upcoming', 'ongoing', 'ended', 'canceled']
-
-const resolvedStatus = computed<MeetingCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'upcoming'))
-
-const isUpcoming = computed(() => resolvedStatus.value === 'upcoming')
-
-const isOngoing = computed(() => resolvedStatus.value === 'ongoing')
-
-const showActions = computed(() => props.isShowActions)
-
-const statusText = computed(() => {
-  const map: Record<MeetingCardStatus, string> = {
-    upcoming: 'meetingCard.statusUpcoming',
-    ongoing: 'meetingCard.statusOngoing',
-    ended: 'meetingCard.statusEnded',
-    canceled: 'meetingCard.statusCanceled'
-  }
-  return t(map[resolvedStatus.value])
-})
+const card = useRecordCard(props, emit, 'meetingCard', ['upcoming', 'ongoing', 'ended', 'canceled'])
+const { t, resolvedStatus, statusText, handleClick } = card
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'meetingNo', () => t('meetingCard.copy'))
 
 const locationText = computed(() => {
   if (props.location) return props.location
@@ -154,56 +115,31 @@ const attendeeText = computed(() => {
   return String(count)
 })
 
-const resolvedJoin = computed(() => props.joinText || (props.isOnline ? t('meetingCard.join') : t('meetingCard.checkIn')))
-
-const resolvedCancel = computed(() => props.cancelText || t('meetingCard.cancel'))
-
-const resolvedDetail = computed(() => props.detailText || t('meetingCard.detail'))
-
-const resolvedCopy = computed(() => props.copyText || t('meetingCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.meetingNo && !props.isDisabled)
-
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('meetingCard.title'), props.title, props.meetingNo, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleJoin = () => {
-  if (props.isDisabled || !(isUpcoming.value || isOngoing.value)) return
-  emit('onJoin', resolvedStatus.value)
-}
-
-const handleCancel = () => {
-  if (props.isDisabled || !isUpcoming.value) return
-  emit('onCancel')
-}
-
-const handleDetail = () => {
-  if (props.isDisabled || isUpcoming.value || isOngoing.value) return
-  emit('onDetail', resolvedStatus.value)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const no = String(props.meetingNo)
-  uni.setClipboardData({
-    data: no,
-    success: () => emit('onCopy', no)
-  })
-}
+const { buttons, run } = card.useActions(
+  {
+    join: (status) => emit('onJoin', status),
+    cancel: () => emit('onCancel'),
+    detail: (status) => emit('onDetail', status)
+  },
+  (status) => {
+    if (status === 'upcoming') return ['cancel', ['join', 'primary']]
+    if (status === 'ongoing') return [['join', 'primary']]
+    return [['detail', 'plain']]
+  },
+  { join: () => (props.isOnline ? 'join' : 'checkIn') }
+)
 
 defineExpose<SeeMeetingCardExpose>({
   get status() {
     return resolvedStatus.value
   },
-  join: handleJoin,
-  cancel: handleCancel,
+  join: () => run('join'),
+  cancel: () => run('cancel'),
   copy: handleCopy
 })
 </script>
@@ -211,46 +147,20 @@ defineExpose<SeeMeetingCardExpose>({
 <style lang="scss" scoped>
 @import '../../utils/shared/_record-card.scss';
 
-@include see-card-frame('.see-meeting-card');
+@include see-card-frame('.see-meeting-card', $title: title);
 
-.see-meeting-card__title {
-  @include see-card-title;
-}
-
-.see-meeting-card__status {
-  @include see-card-status;
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-meeting-card--ongoing .see-meeting-card__status {
-  color: var(--see-success-dark, #00b42a);
-  background: var(--see-success-light, #e8ffea);
-}
-
-.see-meeting-card--ended .see-meeting-card__status,
-.see-meeting-card--canceled .see-meeting-card__status {
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
+@include see-card-statuses(
+  '.see-meeting-card',
+  primary,
+  (
+    ongoing: success,
+    ended canceled: muted
+  )
+);
 
 @include see-card-number('.see-meeting-card');
 
-.see-meeting-card__time {
-  @include see-card-row;
-  margin-top: 20rpx;
-  padding: 16rpx 20rpx;
-  border-radius: 12rpx;
-  background: var(--see-bg-color-secondary, #f7f8fa);
-}
-
-@include see-card-time-columns('.see-meeting-card');
-
-.see-meeting-card__time-text {
-  @include see-card-time-text;
-}
-
-@include see-card-duration('.see-meeting-card');
+@include see-card-time('.see-meeting-card', 20rpx);
 
 .see-meeting-card__meta-row {
   @include see-card-row;
@@ -282,15 +192,7 @@ defineExpose<SeeMeetingCardExpose>({
   @include see-card-text;
 }
 
-@include see-card-actions('.see-meeting-card');
-
-.see-meeting-card__button--cancel {
-  border-color: var(--see-border-three-color, #c9cdd4);
-}
-
-.see-meeting-card__button-text--cancel {
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-actions('.see-meeting-card', cancel);
 
 @include see-card-button-states('.see-meeting-card');
 </style>

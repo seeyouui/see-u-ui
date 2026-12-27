@@ -44,28 +44,18 @@
         <text class="see-rent-card__due-text">{{ dueDate }}</text>
       </view>
     </view>
-    <view v-if="showActions" class="see-rent-card__footer">
+    <view v-if="isShowActions" class="see-rent-card__footer">
       <view
-        v-if="showDetail"
-        class="see-rent-card__button see-rent-card__button--detail"
-        :class="{ 'see-rent-card__button--disabled': isDisabled }"
+        v-for="button in buttons"
+        :key="button.id"
+        class="see-rent-card__button"
+        :class="[button.buttonClass, { 'see-rent-card__button--disabled': isDisabled }]"
         role="button"
         :aria-disabled="isDisabled"
-        :aria-label="resolvedDetail"
-        @tap.stop="handleDetail"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
       >
-        <text class="see-rent-card__button-text see-rent-card__button-text--detail">{{ resolvedDetail }}</text>
-      </view>
-      <view
-        v-if="primaryAction"
-        class="see-rent-card__button see-rent-card__button--primary"
-        :class="{ 'see-rent-card__button--disabled': isDisabled }"
-        role="button"
-        :aria-disabled="isDisabled"
-        :aria-label="primaryLabel"
-        @tap.stop="handlePrimary"
-      >
-        <text class="see-rent-card__button-text see-rent-card__button-text--primary">{{ primaryLabel }}</text>
+        <text class="see-rent-card__button-text" :class="button.textClass">{{ button.label }}</text>
       </view>
     </view>
   </view>
@@ -78,8 +68,9 @@
  * @tutorial https://www.seeuui.cn/components/rent-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { RentCardStatus, SeeRentCardEmits, SeeRentCardExpose, SeeRentCardProps } from './type'
+import { useRecordCard, useCardCopy } from '../../utils/shared/record-card'
+import { cardDecimals, toAmount } from '../../utils/shared/card-values'
+import type { SeeRentCardEmits, SeeRentCardExpose, SeeRentCardProps } from './type'
 
 defineOptions({ name: 'SeeRentCard' })
 
@@ -105,100 +96,31 @@ const props = withDefaults(defineProps<SeeRentCardProps>(), {
 })
 
 const emit = defineEmits<SeeRentCardEmits>()
-const { t } = useI18n()
+const card = useRecordCard(props, emit, 'rentCard', ['active', 'dueSoon', 'overdue', 'renewing', 'ended'])
+const { t, resolvedStatus, statusText, handleClick } = card
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'contractNo', () => t('rentCard.copy'))
 
-const STATUSES: RentCardStatus[] = ['active', 'dueSoon', 'overdue', 'renewing', 'ended']
+const rentValue = computed(() => toAmount(props.rent))
 
-const resolvedStatus = computed<RentCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'active'))
-
-const showActions = computed(() => props.isShowActions)
-
-const rentValue = computed(() => {
-  const n = Number(props.rent)
-  if (!Number.isFinite(n)) return 0
-  return Math.max(0, n)
-})
-
-const decimalsValue = computed(() => {
-  const n = Number(props.decimals)
-  if (!Number.isFinite(n)) return 2
-  return Math.min(4, Math.max(0, Math.floor(n)))
-})
-
-const rentText = computed(() => rentValue.value.toFixed(decimalsValue.value))
-
-const statusText = computed(() => {
-  const map: Record<RentCardStatus, string> = {
-    active: 'rentCard.statusActive',
-    dueSoon: 'rentCard.statusDueSoon',
-    overdue: 'rentCard.statusOverdue',
-    renewing: 'rentCard.statusRenewing',
-    ended: 'rentCard.statusEnded'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedPay = computed(() => props.payText || t('rentCard.pay'))
-
-const resolvedRenew = computed(() => props.renewText || t('rentCard.renew'))
-
-const resolvedDetail = computed(() => props.detailText || t('rentCard.detail'))
-
-const resolvedCopy = computed(() => props.copyText || t('rentCard.copy'))
-
-const primaryAction = computed<'pay' | 'renew' | ''>(() => {
-  const s = resolvedStatus.value
-  if (s === 'dueSoon' || s === 'overdue') return 'pay'
-  if (s === 'active' || s === 'renewing') return 'renew'
-  return ''
-})
-
-const primaryLabel = computed(() => (primaryAction.value === 'pay' ? resolvedPay.value : resolvedRenew.value))
-
-const showDetail = computed(() => true)
-
-const canCopy = computed(() => props.isCopyable && !!props.contractNo && !props.isDisabled)
+const rentText = computed(() => rentValue.value.toFixed(cardDecimals(props.decimals)))
 
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('rentCard.title'), props.title, props.contractNo, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handlePay = () => {
-  const s = resolvedStatus.value
-  if (props.isDisabled || (s !== 'dueSoon' && s !== 'overdue')) return
-  emit('onPay', s)
-}
-
-const handleRenew = () => {
-  const s = resolvedStatus.value
-  if (props.isDisabled || (s !== 'active' && s !== 'renewing')) return
-  emit('onRenew', s)
-}
-
-const handleDetail = () => {
-  if (props.isDisabled) return
-  emit('onDetail', resolvedStatus.value)
-}
-
-const handlePrimary = () => {
-  if (primaryAction.value === 'pay') return handlePay()
-  if (primaryAction.value === 'renew') return handleRenew()
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const code = String(props.contractNo)
-  uni.setClipboardData({
-    data: code,
-    success: () => emit('onCopy', code)
-  })
-}
+const { buttons, run } = card.useActions(
+  {
+    pay: (status) => emit('onPay', status),
+    renew: (status) => emit('onRenew', status),
+    detail: (status) => emit('onDetail', status)
+  },
+  (status) => {
+    if (status === 'dueSoon' || status === 'overdue') return ['detail', ['pay', 'primary']]
+    if (status === 'active' || status === 'renewing') return ['detail', ['renew', 'primary']]
+    return ['detail']
+  }
+)
 
 defineExpose<SeeRentCardExpose>({
   get status() {
@@ -210,9 +132,9 @@ defineExpose<SeeRentCardExpose>({
   get rentText() {
     return rentText.value
   },
-  pay: handlePay,
-  renew: handleRenew,
-  detail: handleDetail,
+  pay: () => run('pay'),
+  renew: () => run('renew'),
+  detail: () => run('detail'),
   copy: handleCopy
 })
 </script>
@@ -233,27 +155,15 @@ defineExpose<SeeRentCardExpose>({
   white-space: nowrap;
 }
 
-.see-rent-card__status {
-  @include see-card-status;
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
-
-.see-rent-card--active .see-rent-card__status {
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-rent-card--dueSoon .see-rent-card__status,
-.see-rent-card--renewing .see-rent-card__status {
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
-
-.see-rent-card--overdue .see-rent-card__status {
-  color: var(--see-error-dark, #f53f3f);
-  background: var(--see-error-light, #ffece8);
-}
+@include see-card-statuses(
+  '.see-rent-card',
+  muted,
+  (
+    active: primary,
+    dueSoon renewing: warning,
+    overdue: danger
+  )
+);
 
 @include see-card-number('.see-rent-card');
 
@@ -301,21 +211,10 @@ defineExpose<SeeRentCardExpose>({
   color: var(--see-tips-color, #86909c);
 }
 
-.see-rent-card__meta-row {
-  @include see-card-row;
-  margin-top: 16rpx;
-}
-
-.see-rent-card__party-row {
-  margin-top: 20rpx;
-}
-
-.see-rent-card__label {
-  @include see-card-label;
-}
-
-.see-rent-card__meta-text {
-  @include see-card-text;
+@include see-card-meta-rows('.see-rent-card', 16rpx) {
+  .see-rent-card__party-row {
+    margin-top: 20rpx;
+  }
 }
 
 .see-rent-card__landlord,
@@ -343,15 +242,7 @@ defineExpose<SeeRentCardExpose>({
   color: var(--see-tips-color, #86909c);
 }
 
-@include see-card-actions('.see-rent-card');
-
-.see-rent-card__button--detail {
-  border-color: var(--see-border-three-color, #c9cdd4);
-}
-
-.see-rent-card__button-text--detail {
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-actions('.see-rent-card', detail);
 
 @include see-card-button-states('.see-rent-card');
 </style>

@@ -34,50 +34,18 @@
       </view>
     </view>
     <text v-if="note" class="see-attendance-card__note">{{ t('attendanceCard.note') }}：{{ note }}</text>
-    <view v-if="showActions" class="see-attendance-card__footer">
-      <template v-if="needsAppeal">
-        <view
-          class="see-attendance-card__button see-attendance-card__button--supplement"
-          :class="{ 'see-attendance-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedSupplement"
-          @tap.stop="handleSupplement"
-        >
-          <text class="see-attendance-card__button-text see-attendance-card__button-text--supplement">{{ resolvedSupplement }}</text>
-        </view>
-        <view
-          class="see-attendance-card__button see-attendance-card__button--primary"
-          :class="{ 'see-attendance-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedAppeal"
-          @tap.stop="handleAppeal"
-        >
-          <text class="see-attendance-card__button-text see-attendance-card__button-text--primary">{{ resolvedAppeal }}</text>
-        </view>
-      </template>
+    <view v-if="isShowActions" class="see-attendance-card__footer">
       <view
-        v-else-if="isPending"
-        class="see-attendance-card__button see-attendance-card__button--primary"
-        :class="{ 'see-attendance-card__button--disabled': isDisabled }"
-        role="button"
-        :aria-disabled="isDisabled"
-        :aria-label="pendingActionText"
-        @tap.stop="handlePendingAction"
-      >
-        <text class="see-attendance-card__button-text see-attendance-card__button-text--primary">{{ pendingActionText }}</text>
-      </view>
-      <view
-        v-else
+        v-for="button in buttons"
+        :key="button.id"
         class="see-attendance-card__button"
-        :class="{ 'see-attendance-card__button--disabled': isDisabled }"
+        :class="[button.buttonClass, { 'see-attendance-card__button--disabled': isDisabled }]"
         role="button"
         :aria-disabled="isDisabled"
-        :aria-label="resolvedDetail"
-        @tap.stop="handleDetail"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
       >
-        <text class="see-attendance-card__button-text">{{ resolvedDetail }}</text>
+        <text class="see-attendance-card__button-text" :class="button.textClass">{{ button.label }}</text>
       </view>
     </view>
   </view>
@@ -90,8 +58,8 @@
  * @tutorial https://www.seeuui.cn/components/attendance-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { AttendanceCardStatus, SeeAttendanceCardEmits, SeeAttendanceCardExpose, SeeAttendanceCardProps } from './type'
+import { useRecordCard } from '../../utils/shared/record-card'
+import type { SeeAttendanceCardEmits, SeeAttendanceCardExpose, SeeAttendanceCardProps } from './type'
 
 defineOptions({ name: 'SeeAttendanceCard' })
 
@@ -114,129 +82,56 @@ const props = withDefaults(defineProps<SeeAttendanceCardProps>(), {
 })
 
 const emit = defineEmits<SeeAttendanceCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: AttendanceCardStatus[] = ['pending', 'normal', 'late', 'early', 'absent', 'leave']
-
-const resolvedStatus = computed<AttendanceCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'pending'))
-
-const isPending = computed(() => resolvedStatus.value === 'pending')
-
-const needsAppeal = computed(() => ['late', 'early', 'absent'].includes(resolvedStatus.value))
-
-const needsClockIn = computed(() => !props.clockInTime)
-
-const showActions = computed(() => props.isShowActions)
-
-const statusText = computed(() => {
-  const map: Record<AttendanceCardStatus, string> = {
-    pending: 'attendanceCard.statusPending',
-    normal: 'attendanceCard.statusNormal',
-    late: 'attendanceCard.statusLate',
-    early: 'attendanceCard.statusEarly',
-    absent: 'attendanceCard.statusAbsent',
-    leave: 'attendanceCard.statusLeave'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const pendingActionText = computed(() =>
-  needsClockIn.value ? props.clockInText || t('attendanceCard.clockInAction') : props.clockOutText || t('attendanceCard.clockOutAction')
-)
-
-const resolvedSupplement = computed(() => props.supplementText || t('attendanceCard.supplement'))
-
-const resolvedAppeal = computed(() => props.appealText || t('attendanceCard.appeal'))
-
-const resolvedDetail = computed(() => props.detailText || t('attendanceCard.detail'))
+const card = useRecordCard(props, emit, 'attendanceCard', ['pending', 'normal', 'late', 'early', 'absent', 'leave'])
+const { t, resolvedStatus, statusText, handleClick } = card
 
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('attendanceCard.title'), props.title, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handlePendingAction = () => {
-  if (props.isDisabled || !isPending.value) return
-  if (needsClockIn.value) emit('onClockIn')
-  else emit('onClockOut')
-}
-
-const handleClockIn = () => {
-  if (props.isDisabled || !isPending.value || !needsClockIn.value) return
-  emit('onClockIn')
-}
-
-const handleClockOut = () => {
-  if (props.isDisabled || !isPending.value || needsClockIn.value) return
-  emit('onClockOut')
-}
-
-const handleSupplement = () => {
-  if (props.isDisabled || !needsAppeal.value) return
-  emit('onSupplement', resolvedStatus.value)
-}
-
-const handleAppeal = () => {
-  if (props.isDisabled || !needsAppeal.value) return
-  emit('onAppeal', resolvedStatus.value)
-}
-
-const handleDetail = () => {
-  if (props.isDisabled || isPending.value || needsAppeal.value) return
-  emit('onDetail', resolvedStatus.value)
-}
+const { buttons, run } = card.useActions(
+  {
+    clockIn: () => emit('onClockIn'),
+    clockOut: () => emit('onClockOut'),
+    supplement: (status) => emit('onSupplement', status),
+    appeal: (status) => emit('onAppeal', status),
+    detail: (status) => emit('onDetail', status)
+  },
+  (status) => {
+    if (status === 'pending') return [[props.clockInTime ? 'clockOut' : 'clockIn', 'primary']]
+    if (status === 'late' || status === 'early' || status === 'absent') return ['supplement', ['appeal', 'primary']]
+    return [['detail', 'plain']]
+  },
+  { clockIn: () => 'clockInAction', clockOut: () => 'clockOutAction' }
+)
 
 defineExpose<SeeAttendanceCardExpose>({
   get status() {
     return resolvedStatus.value
   },
-  clockIn: handleClockIn,
-  clockOut: handleClockOut,
-  supplement: handleSupplement,
-  appeal: handleAppeal
+  clockIn: () => run('clockIn'),
+  clockOut: () => run('clockOut'),
+  supplement: () => run('supplement'),
+  appeal: () => run('appeal')
 })
 </script>
 
 <style lang="scss" scoped>
 @import '../../utils/shared/_record-card.scss';
 
-@include see-card-frame('.see-attendance-card');
+@include see-card-frame('.see-attendance-card', $title: title);
 
-.see-attendance-card__title {
-  @include see-card-title;
-}
-
-.see-attendance-card__status {
-  @include see-card-status;
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-attendance-card--normal .see-attendance-card__status {
-  color: var(--see-success-dark, #00b42a);
-  background: var(--see-success-light, #e8ffea);
-}
-
-.see-attendance-card--late .see-attendance-card__status,
-.see-attendance-card--early .see-attendance-card__status {
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
-
-.see-attendance-card--absent .see-attendance-card__status {
-  color: var(--see-error-dark, #f53f3f);
-  background: var(--see-error-light, #ffece8);
-}
-
-.see-attendance-card--leave .see-attendance-card__status {
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
+@include see-card-statuses(
+  '.see-attendance-card',
+  primary,
+  (
+    normal: success,
+    late early: warning,
+    absent: danger,
+    leave: muted
+  )
+);
 
 .see-attendance-card__location {
   display: flex;
@@ -249,32 +144,12 @@ defineExpose<SeeAttendanceCardExpose>({
   @include see-card-text;
 }
 
-.see-attendance-card__time {
-  @include see-card-row;
-  margin-top: 20rpx;
-  padding: 16rpx 20rpx;
-  border-radius: 12rpx;
-  background: var(--see-bg-color-secondary, #f7f8fa);
+@include see-card-time('.see-attendance-card', 20rpx, $size: 32rpx) {
+  .see-attendance-card__time-text--late,
+  .see-attendance-card__time-text--early {
+    color: var(--see-warning-dark, #ff7d00);
+  }
 }
-
-@include see-card-time-columns('.see-attendance-card');
-
-.see-attendance-card__time-text {
-  overflow: hidden;
-  max-width: 100%;
-  font-size: 32rpx;
-  font-weight: 600;
-  color: var(--see-main-color, #1d2129);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.see-attendance-card__time-text--late,
-.see-attendance-card__time-text--early {
-  color: var(--see-warning-dark, #ff7d00);
-}
-
-@include see-card-duration('.see-attendance-card');
 
 .see-attendance-card__label {
   @include see-card-label;
@@ -284,15 +159,7 @@ defineExpose<SeeAttendanceCardExpose>({
   @include see-card-description;
 }
 
-@include see-card-actions('.see-attendance-card');
-
-.see-attendance-card__button--supplement {
-  border-color: var(--see-border-three-color, #c9cdd4);
-}
-
-.see-attendance-card__button-text--supplement {
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-actions('.see-attendance-card', supplement);
 
 @include see-card-button-states('.see-attendance-card');
 </style>

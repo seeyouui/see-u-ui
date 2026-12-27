@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeGymCard from '../../uni_modules/see-u-ui/components/see-gym-card/see-gym-card.vue'
 
 const base = {
@@ -14,12 +15,9 @@ const base = {
   status: 'active' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { expectDisabledActions, expectCopy, expectAria } = setupCardChecks('see-gym-card', (props) =>
+  mount(SeeGymCard, { props: { ...base, ...props } })
+)
 
 const buttonsOf = (wrapper: ReturnType<typeof mount>) => wrapper.findAll('.see-gym-card__button-text').map((n) => n.text())
 
@@ -71,23 +69,7 @@ describe('SeeGymCard', () => {
   })
 
   it('copies card code and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeGymCard, { props: base })
-    await wrapper.find('.see-gym-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('GYM2026120001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['GYM2026120001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeGymCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-gym-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeGymCard, { props: { ...base, copyText: '复制卡号' } })
-    expect(custom.find('.see-gym-card__copy-text').text()).toBe('复制卡号')
+    await expectCopy('GYM2026120001', '复制卡号')
   })
 
   it('active shows detail and book; card tap emits onClick', async () => {
@@ -206,41 +188,12 @@ describe('SeeGymCard', () => {
   })
 
   it('disabled blocks click, copy and actions; aria label resolves', async () => {
-    const wrapper = mount(SeeGymCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-gym-card--disabled')
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    for (const b of wrapper.findAll('.see-gym-card__button')) await b.trigger('tap')
-    const vm = wrapper.vm as any
-    vm.book()
-    vm.detail()
-    vm.copy()
-    expect(wrapper.emitted('onBook')).toBeUndefined()
-    expect(wrapper.emitted('onDetail')).toBeUndefined()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    expect(wrapper.find('.see-gym-card__copy').exists()).toBe(false)
-    const cases: Array<[string, string[]]> = [
-      ['booked', ['cancel', 'checkIn']],
-      ['expired', ['detail', 'renew']],
-      ['frozen', ['detail', 'unfreeze']],
-      ['checkedIn', ['detail', 'review']],
-      ['completed', ['detail', 'review']]
-    ]
-    for (const [status, methods] of cases) {
-      const w = mount(SeeGymCard, { props: { ...base, status: status as any, isDisabled: true } })
-      for (const b of w.findAll('.see-gym-card__button')) await b.trigger('tap')
-      for (const m of methods) (w.vm as any)[m]()
-      for (const ev of ['onCancel', 'onCheckIn', 'onRenew', 'onUnfreeze', 'onReview', 'onDetail', 'onBook']) {
-        expect(w.emitted(ev)).toBeUndefined()
-      }
-    }
-    const aria = mount(SeeGymCard, { props: { ...base, ariaLabel: '我的健身卡' } })
-    expect(aria.attributes('aria-label')).toBe('我的健身卡')
-    const auto = mount(SeeGymCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Gym card 星动健身（科技园店） GYM2026120001 Active')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-gym-card__button').attributes('role')).toBe('button')
+    await expectDisabledActions((status) => mount(SeeGymCard, { props: { ...base, status, isDisabled: true } }), {
+      buttons: { active: 2, booked: 2, checkedIn: 2, completed: 2, expired: 2, frozen: 2 },
+      methods: ['book', 'cancel', 'checkIn', 'renew', 'unfreeze', 'review', 'detail'],
+      events: ['onBook', 'onCancel', 'onCheckIn', 'onRenew', 'onUnfreeze', 'onReview', 'onDetail']
+    })
+    const auto = expectAria('我的健身卡', 'Gym card 星动健身（科技园店） GYM2026120001 Active')
     expect(auto.find('.see-gym-card__button').attributes('aria-disabled')).toBe('false')
-    expect(auto.find('.see-gym-card__copy').attributes('role')).toBe('button')
   })
 })

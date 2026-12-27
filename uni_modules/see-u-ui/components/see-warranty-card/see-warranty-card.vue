@@ -60,8 +60,9 @@
  * @tutorial https://www.seeuui.cn/components/warranty-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { WarrantyCardStatus, SeeWarrantyCardEmits, SeeWarrantyCardExpose, SeeWarrantyCardProps } from './type'
+import { useSingleActionCard, useCardCopy } from '../../utils/shared/record-card'
+import { toCount } from '../../utils/shared/card-values'
+import type { SeeWarrantyCardEmits, SeeWarrantyCardExpose, SeeWarrantyCardProps } from './type'
 
 defineOptions({ name: 'SeeWarrantyCard' })
 
@@ -84,17 +85,13 @@ const props = withDefaults(defineProps<SeeWarrantyCardProps>(), {
 })
 
 const emit = defineEmits<SeeWarrantyCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: WarrantyCardStatus[] = ['active', 'expiring', 'expired', 'claimed']
-
-const resolvedStatus = computed<WarrantyCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'active'))
-
-const toCount = (value: unknown) => {
-  const n = Number(value)
-  if (!Number.isFinite(n)) return 0
-  return Math.max(0, Math.floor(n))
-}
+const { t, resolvedStatus, statusText, handleClick, resolvedButton, handleAction } = useSingleActionCard(props, emit, 'warrantyCard', 'active', {
+  active: 'service',
+  expiring: 'renew',
+  expired: 'rebuy',
+  claimed: 'progress'
+})
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'warrantyNo', () => t('warrantyCard.copy'))
 
 const totalValue = computed(() => toCount(props.totalDays))
 
@@ -111,54 +108,10 @@ const percentValue = computed(() => {
 
 const remainingText = computed(() => t('warrantyCard.remaining').replace('{count}', String(remainingValue.value)))
 
-const statusText = computed(() => {
-  const map: Record<WarrantyCardStatus, string> = {
-    active: 'warrantyCard.statusActive',
-    expiring: 'warrantyCard.statusExpiring',
-    expired: 'warrantyCard.statusExpired',
-    claimed: 'warrantyCard.statusClaimed'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedButton = computed(() => {
-  if (props.buttonText) return props.buttonText
-  const map: Record<WarrantyCardStatus, string> = {
-    active: 'warrantyCard.service',
-    expiring: 'warrantyCard.renew',
-    expired: 'warrantyCard.rebuy',
-    claimed: 'warrantyCard.progress'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedCopy = computed(() => props.copyText || t('warrantyCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.warrantyNo && !props.isDisabled)
-
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('warrantyCard.title'), props.name, props.warrantyNo, statusText.value].filter(Boolean).join(' ')
 })
-
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleAction = () => {
-  if (props.isDisabled) return
-  emit('onAction', resolvedStatus.value)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const no = String(props.warrantyNo)
-  uni.setClipboardData({
-    data: no,
-    success: () => emit('onCopy', no)
-  })
-}
 
 defineExpose<SeeWarrantyCardExpose>({
   get status() {
@@ -175,16 +128,9 @@ defineExpose<SeeWarrantyCardExpose>({
 </script>
 
 <style lang="scss" scoped>
-.see-warranty-card {
-  padding: 24rpx;
-  border-radius: 20rpx;
-  background: #fff;
-  box-sizing: border-box;
-}
+@import '../../utils/shared/_record-card.scss';
 
-.see-warranty-card--disabled {
-  opacity: 0.55;
-}
+@include see-card-frame('.see-warranty-card', $themed: false, $header: false);
 
 .see-warranty-card__header {
   display: flex;
@@ -208,71 +154,25 @@ defineExpose<SeeWarrantyCardExpose>({
 }
 
 .see-warranty-card__title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
+  @include see-card-row;
 }
 
 .see-warranty-card__name {
-  overflow: hidden;
-  flex: 1;
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #1d2129;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-title($themed: false);
 }
 
-.see-warranty-card__status {
-  flex-shrink: 0;
-  padding: 4rpx 14rpx;
-  border-radius: 8rpx;
-  font-size: 22rpx;
-  color: #00b42a;
-  background: #e8ffea;
-}
+@include see-card-statuses(
+  '.see-warranty-card',
+  success,
+  (
+    expiring: warning,
+    claimed: primary,
+    expired: muted
+  ),
+  $themed: false
+);
 
-.see-warranty-card--expiring .see-warranty-card__status {
-  color: #ff7d00;
-  background: #fff7e8;
-}
-
-.see-warranty-card--claimed .see-warranty-card__status {
-  color: #165dff;
-  background: #e8f3ff;
-}
-
-.see-warranty-card--expired .see-warranty-card__status {
-  color: #86909c;
-  background: #f2f3f5;
-}
-
-.see-warranty-card__no-row {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-}
-
-.see-warranty-card__no {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: #4e5969;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.see-warranty-card__copy {
-  flex-shrink: 0;
-  padding: 2rpx 12rpx;
-  border: 1rpx solid #c9cdd4;
-  border-radius: 6rpx;
-}
-
-.see-warranty-card__copy-text {
-  font-size: 20rpx;
-  color: #4e5969;
-}
+@include see-card-number('.see-warranty-card', $themed: false, $spacing: null);
 
 .see-warranty-card__coverage {
   overflow: hidden;
@@ -358,38 +258,5 @@ defineExpose<SeeWarrantyCardExpose>({
   margin-top: 20rpx;
 }
 
-.see-warranty-card__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 140rpx;
-  padding: 10rpx 28rpx;
-  border: 1rpx solid #165dff;
-  border-radius: 999rpx;
-  background: #fff;
-  box-sizing: border-box;
-}
-
-.see-warranty-card__button-text {
-  font-size: 26rpx;
-  color: #165dff;
-}
-
-.see-warranty-card--expiring .see-warranty-card__button {
-  border-color: #ff7d00;
-  background: #ff7d00;
-}
-
-.see-warranty-card--expiring .see-warranty-card__button-text {
-  color: #fff;
-}
-
-.see-warranty-card__button--disabled {
-  border-color: #e5e6eb;
-  background: #f2f3f5;
-}
-
-.see-warranty-card__button--disabled .see-warranty-card__button-text {
-  color: #c9cdd4;
-}
+@include see-card-single-action('.see-warranty-card', expiring, $border: #ff7d00);
 </style>

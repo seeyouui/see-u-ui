@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeExamCard from '../../uni_modules/see-u-ui/components/see-exam-card/see-exam-card.vue'
 
 const base = {
@@ -14,12 +15,9 @@ const base = {
   status: 'upcoming' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { expectDisabledActions, expectCopy, expectAria } = setupCardChecks('see-exam-card', (props) =>
+  mount(SeeExamCard, { props: { ...base, ...props } })
+)
 
 const buttonsOf = (wrapper: ReturnType<typeof mount>) => wrapper.findAll('.see-exam-card__button-text').map((n) => n.text())
 
@@ -76,23 +74,7 @@ describe('SeeExamCard', () => {
   })
 
   it('copies exam code and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeExamCard, { props: base })
-    await wrapper.find('.see-exam-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('EX20261226001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['EX20261226001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeExamCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-exam-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeExamCard, { props: { ...base, copyText: '复制编号' } })
-    expect(custom.find('.see-exam-card__copy-text').text()).toBe('复制编号')
+    await expectCopy('EX20261226001', '复制编号')
   })
 
   it('upcoming shows detail and remind; card tap emits onClick', async () => {
@@ -215,38 +197,11 @@ describe('SeeExamCard', () => {
   })
 
   it('disabled blocks click, copy and actions; aria label resolves', async () => {
-    const wrapper = mount(SeeExamCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-exam-card--disabled')
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    for (const b of wrapper.findAll('.see-exam-card__button')) await b.trigger('tap')
-    const vm = wrapper.vm as any
-    vm.remind()
-    vm.detail()
-    vm.copy()
-    expect(wrapper.emitted('onRemind')).toBeUndefined()
-    expect(wrapper.emitted('onDetail')).toBeUndefined()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    expect(wrapper.find('.see-exam-card__copy').exists()).toBe(false)
-    const cases: Array<[string, string[]]> = [
-      ['ongoing', ['enter']],
-      ['passed', ['report']],
-      ['grading', ['detail']],
-      ['failed', ['report', 'retake']],
-      ['missed', ['detail', 'retake']]
-    ]
-    for (const [status, methods] of cases) {
-      const w = mount(SeeExamCard, { props: { ...base, status: status as any, isDisabled: true } })
-      for (const b of w.findAll('.see-exam-card__button')) await b.trigger('tap')
-      for (const m of methods) (w.vm as any)[m]()
-      for (const ev of ['onEnter', 'onReport', 'onDetail', 'onRetake', 'onRemind']) expect(w.emitted(ev)).toBeUndefined()
-    }
-    const aria = mount(SeeExamCard, { props: { ...base, ariaLabel: '我的考试' } })
-    expect(aria.attributes('aria-label')).toBe('我的考试')
-    const auto = mount(SeeExamCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Exam 前端开发工程师认证 EX20261226001 Upcoming')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-exam-card__button').attributes('role')).toBe('button')
-    expect(auto.find('.see-exam-card__copy').attributes('role')).toBe('button')
+    await expectDisabledActions((status) => mount(SeeExamCard, { props: { ...base, status, isDisabled: true } }), {
+      buttons: { upcoming: 2, ongoing: 1, grading: 1, passed: 1, failed: 2, missed: 2 },
+      methods: ['enter', 'remind', 'report', 'retake', 'detail'],
+      events: ['onEnter', 'onRemind', 'onReport', 'onRetake', 'onDetail']
+    })
+    expectAria('我的考试', 'Exam 前端开发工程师认证 EX20261226001 Upcoming')
   })
 })

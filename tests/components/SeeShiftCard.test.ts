@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeShiftCard from '../../uni_modules/see-u-ui/components/see-shift-card/see-shift-card.vue'
 
 const base = {
@@ -16,12 +17,9 @@ const base = {
   status: 'upcoming' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { expectDisabledActions, expectCopy, expectAria } = setupCardChecks('see-shift-card', (props) =>
+  mount(SeeShiftCard, { props: { ...base, ...props } })
+)
 
 describe('SeeShiftCard', () => {
   it('renders title, shift code, date, times, location, assignee and note', () => {
@@ -60,23 +58,7 @@ describe('SeeShiftCard', () => {
   })
 
   it('copies shift code and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeShiftCard, { props: base })
-    await wrapper.find('.see-shift-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('SH20261228001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['SH20261228001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeShiftCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-shift-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeShiftCard, { props: { ...base, copyText: '复制编号' } })
-    expect(custom.find('.see-shift-card__copy-text').text()).toBe('复制编号')
+    await expectCopy('SH20261228001', '复制编号')
   })
 
   it('upcoming shows request change and swap buttons with status; card tap emits onClick', async () => {
@@ -156,36 +138,11 @@ describe('SeeShiftCard', () => {
   })
 
   it('disabled blocks click, copy and actions; aria label resolves', async () => {
-    const wrapper = mount(SeeShiftCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-shift-card--disabled')
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    const buttons = wrapper.findAll('.see-shift-card__button')
-    await buttons[0].trigger('tap')
-    await buttons[1].trigger('tap')
-    const vm = wrapper.vm as any
-    vm.swap()
-    vm.requestChange()
-    vm.copy()
-    expect(wrapper.emitted('onSwap')).toBeUndefined()
-    expect(wrapper.emitted('onRequestChange')).toBeUndefined()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    expect(wrapper.find('.see-shift-card__copy').exists()).toBe(false)
-    const duty = mount(SeeShiftCard, { props: { ...base, status: 'onDuty', isDisabled: true } })
-    await duty.findAll('.see-shift-card__button')[1].trigger('tap')
-    ;(duty.vm as any).checkIn()
-    ;(duty.vm as any).handoff()
-    expect(duty.emitted('onCheckIn')).toBeUndefined()
-    expect(duty.emitted('onHandoff')).toBeUndefined()
-    const done = mount(SeeShiftCard, { props: { ...base, status: 'completed', isDisabled: true } })
-    await done.find('.see-shift-card__button').trigger('tap')
-    expect(done.emitted('onDetail')).toBeUndefined()
-    const aria = mount(SeeShiftCard, { props: { ...base, ariaLabel: '我的班次' } })
-    expect(aria.attributes('aria-label')).toBe('我的班次')
-    const auto = mount(SeeShiftCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Shift 早班 SH20261228001 2026-12-28 周一 Upcoming')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-shift-card__button').attributes('role')).toBe('button')
-    expect(auto.find('.see-shift-card__copy').attributes('role')).toBe('button')
+    await expectDisabledActions((status) => mount(SeeShiftCard, { props: { ...base, status, isDisabled: true } }), {
+      buttons: { upcoming: 2, onDuty: 2, completed: 1, swapped: 1, off: 1 },
+      methods: ['swap', 'requestChange', 'checkIn', 'handoff'],
+      events: ['onSwap', 'onRequestChange', 'onCheckIn', 'onHandoff', 'onDetail']
+    })
+    expectAria('我的班次', 'Shift 早班 SH20261228001 2026-12-28 周一 Upcoming')
   })
 })

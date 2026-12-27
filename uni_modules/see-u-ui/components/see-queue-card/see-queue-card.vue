@@ -60,6 +60,7 @@
  */
 import { computed } from 'vue'
 import { useI18n } from '../../locale'
+import { toCount } from '../../utils/shared/card-values'
 import type { QueueCardStatus, SeeQueueCardEmits, SeeQueueCardExpose, SeeQueueCardProps } from './type'
 
 defineOptions({ name: 'SeeQueueCard' })
@@ -88,12 +89,6 @@ const { t } = useI18n()
 const STATUSES: QueueCardStatus[] = ['waiting', 'called', 'passed', 'done']
 
 const resolvedStatus = computed<QueueCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'waiting'))
-
-const toCount = (value: unknown) => {
-  const n = Number(value)
-  if (!Number.isFinite(n)) return 0
-  return Math.max(0, Math.floor(n))
-}
 
 const aheadCount = computed(() => toCount(props.ahead))
 const waitCount = computed(() => toCount(props.waitMinutes))

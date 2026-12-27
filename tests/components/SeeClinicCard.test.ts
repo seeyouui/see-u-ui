@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeClinicCard from '../../uni_modules/see-u-ui/components/see-clinic-card/see-clinic-card.vue'
 
 const base = {
@@ -15,12 +16,9 @@ const base = {
   status: 'booked' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { expectDisabledActions, expectCopy, expectAria } = setupCardChecks('see-clinic-card', (props) =>
+  mount(SeeClinicCard, { props: { ...base, ...props } })
+)
 
 const buttonsOf = (wrapper: ReturnType<typeof mount>) => wrapper.findAll('.see-clinic-card__button-text').map((n) => n.text())
 
@@ -74,23 +72,7 @@ describe('SeeClinicCard', () => {
   })
 
   it('copies queue number and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeClinicCard, { props: base })
-    await wrapper.find('.see-clinic-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('A012')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['A012']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeClinicCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-clinic-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeClinicCard, { props: { ...base, copyText: '复制号码' } })
-    expect(custom.find('.see-clinic-card__copy-text').text()).toBe('复制号码')
+    await expectCopy('A012', '复制号码')
   })
 
   it('booked shows cancel and check-in; card tap emits onClick', async () => {
@@ -200,40 +182,11 @@ describe('SeeClinicCard', () => {
   })
 
   it('disabled blocks click, copy and actions; aria label resolves', async () => {
-    const wrapper = mount(SeeClinicCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-clinic-card--disabled')
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    for (const b of wrapper.findAll('.see-clinic-card__button')) await b.trigger('tap')
-    const vm = wrapper.vm as any
-    vm.cancel()
-    vm.checkIn()
-    vm.copy()
-    expect(wrapper.emitted('onCancel')).toBeUndefined()
-    expect(wrapper.emitted('onCheckIn')).toBeUndefined()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    expect(wrapper.find('.see-clinic-card__copy').exists()).toBe(false)
-    const cases: Array<[string, string[]]> = [
-      ['waiting', ['viewQueue']],
-      ['completed', ['rebook', 'report']],
-      ['canceled', ['rebook']],
-      ['missed', ['rebook']]
-    ]
-    for (const [status, methods] of cases) {
-      const w = mount(SeeClinicCard, { props: { ...base, status: status as any, isDisabled: true } })
-      for (const b of w.findAll('.see-clinic-card__button')) await b.trigger('tap')
-      for (const m of methods) (w.vm as any)[m]()
-      for (const ev of ['onViewQueue', 'onRebook', 'onReport', 'onDetail']) expect(w.emitted(ev)).toBeUndefined()
-    }
-    const progress = mount(SeeClinicCard, { props: { ...base, status: 'inProgress', isDisabled: true } })
-    await progress.find('.see-clinic-card__button').trigger('tap')
-    expect(progress.emitted('onDetail')).toBeUndefined()
-    const aria = mount(SeeClinicCard, { props: { ...base, ariaLabel: '我的挂号' } })
-    expect(aria.attributes('aria-label')).toBe('我的挂号')
-    const auto = mount(SeeClinicCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Clinic 市第一人民医院 心血管内科 A012 Booked')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-clinic-card__button').attributes('role')).toBe('button')
-    expect(auto.find('.see-clinic-card__copy').attributes('role')).toBe('button')
+    await expectDisabledActions((status) => mount(SeeClinicCard, { props: { ...base, status, isDisabled: true } }), {
+      buttons: { booked: 2, waiting: 1, inProgress: 1, completed: 2, canceled: 2, missed: 2 },
+      methods: ['cancel', 'checkIn', 'viewQueue', 'report', 'rebook'],
+      events: ['onCancel', 'onCheckIn', 'onViewQueue', 'onDetail', 'onReport', 'onRebook']
+    })
+    expectAria('我的挂号', 'Clinic 市第一人民医院 心血管内科 A012 Booked')
   })
 })

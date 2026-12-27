@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeBillCard from '../../uni_modules/see-u-ui/components/see-bill-card/see-bill-card.vue'
 
 const base = {
@@ -10,12 +11,9 @@ const base = {
   dueDate: '2027-01-10'
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { expectDisabledAction, expectCopy, expectAria } = setupCardChecks('see-bill-card', (props) =>
+  mount(SeeBillCard, { props: { ...base, ...props } })
+)
 
 describe('SeeBillCard', () => {
   it('renders title, bill no, amount, period and due date', () => {
@@ -80,21 +78,7 @@ describe('SeeBillCard', () => {
   })
 
   it('copies bill no and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeBillCard, { props: base })
-    await wrapper.find('.see-bill-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('BILL202612250001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['BILL202612250001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeBillCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-bill-card__copy').exists()).toBe(false)
-    const custom = mount(SeeBillCard, { props: { ...base, copyText: '复制单号' } })
-    expect(custom.find('.see-bill-card__copy-text').text()).toBe('复制单号')
+    await expectCopy('BILL202612250001', '复制单号')
   })
 
   it('action button emits status without onClick; card tap emits onClick', async () => {
@@ -126,21 +110,7 @@ describe('SeeBillCard', () => {
     expect(custom.find('.see-bill-card__button-text').text()).toBe('联系客服')
     const hidden = mount(SeeBillCard, { props: { ...base, isShowButton: false } })
     expect(hidden.find('.see-bill-card__button').exists()).toBe(false)
-    const wrapper = mount(SeeBillCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-bill-card--disabled')
-    expect(wrapper.find('.see-bill-card__copy').exists()).toBe(false)
-    expect(wrapper.find('.see-bill-card__button').attributes('aria-disabled')).toBe('true')
-    await wrapper.find('.see-bill-card__button').trigger('tap')
-    expect(wrapper.emitted('onAction')).toBeUndefined()
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    const aria = mount(SeeBillCard, { props: { ...base, ariaLabel: '我的账单' } })
-    expect(aria.attributes('aria-label')).toBe('我的账单')
-    const auto = mount(SeeBillCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Bill 12 月电费账单 BILL202612250001 Unpaid')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-bill-card__button').attributes('role')).toBe('button')
+    await expectDisabledAction()
+    expectAria('我的账单', 'Bill 12 月电费账单 BILL202612250001 Unpaid')
   })
 })

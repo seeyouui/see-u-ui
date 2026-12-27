@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeInsuranceCard from '../../uni_modules/see-u-ui/components/see-insurance-card/see-insurance-card.vue'
 
 const base = {
@@ -14,12 +15,9 @@ const base = {
   status: 'active' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { expectDisabledAction, expectCopy, expectAria } = setupCardChecks('see-insurance-card', (props) =>
+  mount(SeeInsuranceCard, { props: { ...base, ...props } })
+)
 
 describe('SeeInsuranceCard', () => {
   it('renders name, policy no, insured, period, coverage, premium and days left', () => {
@@ -98,23 +96,7 @@ describe('SeeInsuranceCard', () => {
   })
 
   it('copies policy no and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeInsuranceCard, { props: base })
-    await wrapper.find('.see-insurance-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('P202612250001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['P202612250001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeInsuranceCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-insurance-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeInsuranceCard, { props: { ...base, copyText: '复制保单号' } })
-    expect(custom.find('.see-insurance-card__copy-text').text()).toBe('复制保单号')
+    await expectCopy('P202612250001', '复制保单号')
   })
 
   it('action button emits status without onClick; card tap emits onClick', async () => {
@@ -147,21 +129,7 @@ describe('SeeInsuranceCard', () => {
     const hidden = mount(SeeInsuranceCard, { props: { ...base, isShowButton: false } })
     expect(hidden.find('.see-insurance-card__button').exists()).toBe(false)
     expect(hidden.find('.see-insurance-card__days').exists()).toBe(true)
-    const wrapper = mount(SeeInsuranceCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-insurance-card--disabled')
-    expect(wrapper.find('.see-insurance-card__copy').exists()).toBe(false)
-    expect(wrapper.find('.see-insurance-card__button').attributes('aria-disabled')).toBe('true')
-    await wrapper.find('.see-insurance-card__button').trigger('tap')
-    expect(wrapper.emitted('onAction')).toBeUndefined()
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    const aria = mount(SeeInsuranceCard, { props: { ...base, ariaLabel: '我的保单' } })
-    expect(aria.attributes('aria-label')).toBe('我的保单')
-    const auto = mount(SeeInsuranceCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Policy 综合意外险 P202612250001 Active')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-insurance-card__button').attributes('role')).toBe('button')
+    await expectDisabledAction()
+    expectAria('我的保单', 'Policy 综合意外险 P202612250001 Active')
   })
 })

@@ -44,95 +44,19 @@
       <text class="see-clinic-card__label">{{ t('clinicCard.fee') }}</text>
       <text class="see-clinic-card__fee-text">{{ feeText }}</text>
     </view>
-    <view v-if="showActions" class="see-clinic-card__footer">
-      <template v-if="resolvedStatus === 'booked'">
-        <view
-          class="see-clinic-card__button see-clinic-card__button--cancel"
-          :class="{ 'see-clinic-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedCancel"
-          @tap.stop="handleCancel"
-        >
-          <text class="see-clinic-card__button-text see-clinic-card__button-text--cancel">{{ resolvedCancel }}</text>
-        </view>
-        <view
-          class="see-clinic-card__button see-clinic-card__button--primary"
-          :class="{ 'see-clinic-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedCheckIn"
-          @tap.stop="handleCheckIn"
-        >
-          <text class="see-clinic-card__button-text see-clinic-card__button-text--primary">{{ resolvedCheckIn }}</text>
-        </view>
-      </template>
+    <view v-if="isShowActions" class="see-clinic-card__footer">
       <view
-        v-else-if="resolvedStatus === 'waiting'"
-        class="see-clinic-card__button see-clinic-card__button--primary"
-        :class="{ 'see-clinic-card__button--disabled': isDisabled }"
+        v-for="button in buttons"
+        :key="button.id"
+        class="see-clinic-card__button"
+        :class="[button.buttonClass, { 'see-clinic-card__button--disabled': isDisabled }]"
         role="button"
         :aria-disabled="isDisabled"
-        :aria-label="resolvedViewQueue"
-        @tap.stop="handleViewQueue"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
       >
-        <text class="see-clinic-card__button-text see-clinic-card__button-text--primary">{{ resolvedViewQueue }}</text>
+        <text class="see-clinic-card__button-text" :class="button.textClass">{{ button.label }}</text>
       </view>
-      <view
-        v-else-if="resolvedStatus === 'inProgress'"
-        class="see-clinic-card__button see-clinic-card__button--detail"
-        :class="{ 'see-clinic-card__button--disabled': isDisabled }"
-        role="button"
-        :aria-disabled="isDisabled"
-        :aria-label="resolvedDetail"
-        @tap.stop="handleDetail"
-      >
-        <text class="see-clinic-card__button-text see-clinic-card__button-text--detail">{{ resolvedDetail }}</text>
-      </view>
-      <template v-else-if="resolvedStatus === 'completed'">
-        <view
-          class="see-clinic-card__button see-clinic-card__button--rebook"
-          :class="{ 'see-clinic-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedRebook"
-          @tap.stop="handleRebook"
-        >
-          <text class="see-clinic-card__button-text see-clinic-card__button-text--rebook">{{ resolvedRebook }}</text>
-        </view>
-        <view
-          class="see-clinic-card__button see-clinic-card__button--primary"
-          :class="{ 'see-clinic-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedReport"
-          @tap.stop="handleReport"
-        >
-          <text class="see-clinic-card__button-text see-clinic-card__button-text--primary">{{ resolvedReport }}</text>
-        </view>
-      </template>
-      <template v-else>
-        <view
-          class="see-clinic-card__button see-clinic-card__button--detail"
-          :class="{ 'see-clinic-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedDetail"
-          @tap.stop="handleDetail"
-        >
-          <text class="see-clinic-card__button-text see-clinic-card__button-text--detail">{{ resolvedDetail }}</text>
-        </view>
-        <view
-          class="see-clinic-card__button see-clinic-card__button--primary"
-          :class="{ 'see-clinic-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedRebook"
-          @tap.stop="handleRebook"
-        >
-          <text class="see-clinic-card__button-text see-clinic-card__button-text--primary">{{ resolvedRebook }}</text>
-        </view>
-      </template>
     </view>
   </view>
 </template>
@@ -144,8 +68,9 @@
  * @tutorial https://www.seeuui.cn/components/clinic-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { ClinicCardStatus, SeeClinicCardEmits, SeeClinicCardExpose, SeeClinicCardProps } from './type'
+import { useRecordCard, useCardCopy } from '../../utils/shared/record-card'
+import { formatCardValue } from '../../utils/shared/card-values'
+import type { SeeClinicCardEmits, SeeClinicCardExpose, SeeClinicCardProps } from './type'
 
 defineOptions({ name: 'SeeClinicCard' })
 
@@ -175,121 +100,44 @@ const props = withDefaults(defineProps<SeeClinicCardProps>(), {
 })
 
 const emit = defineEmits<SeeClinicCardEmits>()
-const { t } = useI18n()
+const card = useRecordCard(props, emit, 'clinicCard', ['booked', 'waiting', 'inProgress', 'completed', 'canceled', 'missed'])
+const { t, resolvedStatus, statusText, handleClick } = card
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'queueNo', () => t('clinicCard.copy'))
 
-const STATUSES: ClinicCardStatus[] = ['booked', 'waiting', 'inProgress', 'completed', 'canceled', 'missed']
-
-const resolvedStatus = computed<ClinicCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'booked'))
-
-const showActions = computed(() => props.isShowActions)
-
-const isPresent = (v: unknown) => v !== '' && v !== null && v !== undefined && !(typeof v === 'number' && !Number.isFinite(v))
-
-const parseNumber = (v: unknown): number | null => {
-  if (typeof v === 'number') return Number.isFinite(v) ? v : null
-  if (typeof v !== 'string') return null
-  const text = v.trim()
-  if (!text) return null
-  const num = Number(text)
-  return Number.isFinite(num) ? num : null
-}
-
-const feeText = computed(() => {
-  const v = props.fee
-  if (!isPresent(v)) return ''
-  const num = parseNumber(v)
-  if (num !== null) return num < 0 ? '' : props.currency + num.toFixed(2)
-  return typeof v === 'string' ? v.trim() : ''
-})
-
-const statusText = computed(() => {
-  const map: Record<ClinicCardStatus, string> = {
-    booked: 'clinicCard.statusBooked',
-    waiting: 'clinicCard.statusWaiting',
-    inProgress: 'clinicCard.statusInProgress',
-    completed: 'clinicCard.statusCompleted',
-    canceled: 'clinicCard.statusCanceled',
-    missed: 'clinicCard.statusMissed'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedCancel = computed(() => props.cancelText || t('clinicCard.cancel'))
-
-const resolvedCheckIn = computed(() => props.checkInText || t('clinicCard.checkIn'))
-
-const resolvedViewQueue = computed(() => props.viewQueueText || t('clinicCard.viewQueue'))
-
-const resolvedDetail = computed(() => props.detailText || t('clinicCard.detail'))
-
-const resolvedReport = computed(() => props.reportText || t('clinicCard.report'))
-
-const resolvedRebook = computed(() => props.rebookText || t('clinicCard.rebook'))
-
-const resolvedCopy = computed(() => props.copyText || t('clinicCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.queueNo && !props.isDisabled)
+const feeText = computed(() => formatCardValue(props.fee, (n) => props.currency + n.toFixed(2)))
 
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('clinicCard.title'), props.hospital, props.department, props.queueNo, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleCancel = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'booked') return
-  emit('onCancel', resolvedStatus.value)
-}
-
-const handleCheckIn = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'booked') return
-  emit('onCheckIn', resolvedStatus.value)
-}
-
-const handleViewQueue = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'waiting') return
-  emit('onViewQueue', resolvedStatus.value)
-}
-
-const handleDetail = () => {
-  const s = resolvedStatus.value
-  if (props.isDisabled || (s !== 'inProgress' && s !== 'canceled' && s !== 'missed')) return
-  emit('onDetail', s)
-}
-
-const handleReport = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'completed') return
-  emit('onReport', resolvedStatus.value)
-}
-
-const handleRebook = () => {
-  const s = resolvedStatus.value
-  if (props.isDisabled || (s !== 'completed' && s !== 'canceled' && s !== 'missed')) return
-  emit('onRebook', s)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const code = String(props.queueNo)
-  uni.setClipboardData({
-    data: code,
-    success: () => emit('onCopy', code)
-  })
-}
+const { buttons, run } = card.useActions(
+  {
+    cancel: (status) => emit('onCancel', status),
+    checkIn: (status) => emit('onCheckIn', status),
+    viewQueue: (status) => emit('onViewQueue', status),
+    detail: (status) => emit('onDetail', status),
+    report: (status) => emit('onReport', status),
+    rebook: (status) => emit('onRebook', status)
+  },
+  (status) => {
+    if (status === 'booked') return ['cancel', ['checkIn', 'primary']]
+    if (status === 'waiting') return [['viewQueue', 'primary']]
+    if (status === 'inProgress') return ['detail']
+    if (status === 'completed') return ['rebook', ['report', 'primary']]
+    return ['detail', ['rebook', 'primary']]
+  }
+)
 
 defineExpose<SeeClinicCardExpose>({
   get status() {
     return resolvedStatus.value
   },
-  cancel: handleCancel,
-  checkIn: handleCheckIn,
-  viewQueue: handleViewQueue,
-  report: handleReport,
-  rebook: handleRebook,
+  cancel: () => run('cancel'),
+  checkIn: () => run('checkIn'),
+  viewQueue: () => run('viewQueue'),
+  report: () => run('report'),
+  rebook: () => run('rebook'),
   copy: handleCopy
 })
 </script>
@@ -308,48 +156,24 @@ defineExpose<SeeClinicCardExpose>({
 }
 
 .see-clinic-card__hospital {
-  overflow: hidden;
-  font-size: 32rpx;
-  font-weight: 600;
-  color: var(--see-main-color, #1d2129);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-title($flex: false);
 }
 
 .see-clinic-card__department {
   @include see-card-badge;
 }
 
-.see-clinic-card__status {
-  @include see-card-status;
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
-
-.see-clinic-card--booked .see-clinic-card__status {
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-clinic-card--waiting .see-clinic-card__status {
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
-
-.see-clinic-card--inProgress .see-clinic-card__status {
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-clinic-card--completed .see-clinic-card__status {
-  color: var(--see-success-dark, #00b42a);
-  background: var(--see-success-light, #e8ffea);
-}
-
-.see-clinic-card--missed .see-clinic-card__status {
-  color: var(--see-error-dark, #f53f3f);
-  background: var(--see-error-light, #ffece8);
-}
+@include see-card-statuses(
+  '.see-clinic-card',
+  muted,
+  (
+    booked: primary,
+    waiting: warning,
+    inProgress: primary,
+    completed: success,
+    missed: danger
+  )
+);
 
 @include see-card-number('.see-clinic-card');
 
@@ -414,17 +238,7 @@ defineExpose<SeeClinicCardExpose>({
   color: var(--see-error, #f53f3f);
 }
 
-@include see-card-actions('.see-clinic-card');
-
-.see-clinic-card__button--detail,
-.see-clinic-card__button--cancel {
-  border-color: var(--see-border-three-color, #c9cdd4);
-}
-
-.see-clinic-card__button-text--detail,
-.see-clinic-card__button-text--cancel {
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-actions('.see-clinic-card', detail cancel);
 
 @include see-card-button-states('.see-clinic-card');
 </style>

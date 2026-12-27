@@ -58,8 +58,9 @@
  * @tutorial https://www.seeuui.cn/components/bill-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { BillCardStatus, SeeBillCardEmits, SeeBillCardExpose, SeeBillCardProps } from './type'
+import { useSingleActionCard, useCardCopy } from '../../utils/shared/record-card'
+import { cardDecimals, toAmount, toCount } from '../../utils/shared/card-values'
+import type { SeeBillCardEmits, SeeBillCardExpose, SeeBillCardProps } from './type'
 
 defineOptions({ name: 'SeeBillCard' })
 
@@ -82,31 +83,17 @@ const props = withDefaults(defineProps<SeeBillCardProps>(), {
 })
 
 const emit = defineEmits<SeeBillCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: BillCardStatus[] = ['unpaid', 'paid', 'overdue', 'refunded']
-
-const resolvedStatus = computed<BillCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'unpaid'))
-
-const toCount = (value: unknown) => {
-  const n = Number(value)
-  if (!Number.isFinite(n)) return 0
-  return Math.max(0, Math.floor(n))
-}
-
-const amountValue = computed(() => {
-  const n = Number(props.amount)
-  if (!Number.isFinite(n)) return 0
-  return Math.max(0, n)
+const { t, resolvedStatus, statusText, handleClick, resolvedButton, handleAction } = useSingleActionCard(props, emit, 'billCard', 'unpaid', {
+  unpaid: 'pay',
+  paid: 'detail',
+  overdue: 'payNow',
+  refunded: 'refund'
 })
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'billNo', () => t('billCard.copy'))
 
-const decimalsValue = computed(() => {
-  const n = Number(props.decimals)
-  if (!Number.isFinite(n)) return 2
-  return Math.min(4, Math.max(0, Math.floor(n)))
-})
+const amountValue = computed(() => toAmount(props.amount))
 
-const amountText = computed(() => amountValue.value.toFixed(decimalsValue.value))
+const amountText = computed(() => amountValue.value.toFixed(cardDecimals(props.decimals)))
 
 const overdueValue = computed(() => toCount(props.overdueDays))
 
@@ -114,54 +101,10 @@ const showOverdue = computed(() => resolvedStatus.value === 'overdue' && overdue
 
 const overdueText = computed(() => t('billCard.overdue').replace('{count}', String(overdueValue.value)))
 
-const statusText = computed(() => {
-  const map: Record<BillCardStatus, string> = {
-    unpaid: 'billCard.statusUnpaid',
-    paid: 'billCard.statusPaid',
-    overdue: 'billCard.statusOverdue',
-    refunded: 'billCard.statusRefunded'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedButton = computed(() => {
-  if (props.buttonText) return props.buttonText
-  const map: Record<BillCardStatus, string> = {
-    unpaid: 'billCard.pay',
-    paid: 'billCard.detail',
-    overdue: 'billCard.payNow',
-    refunded: 'billCard.refund'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedCopy = computed(() => props.copyText || t('billCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.billNo && !props.isDisabled)
-
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('billCard.title'), props.title, props.billNo, statusText.value].filter(Boolean).join(' ')
 })
-
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleAction = () => {
-  if (props.isDisabled) return
-  emit('onAction', resolvedStatus.value)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const no = String(props.billNo)
-  uni.setClipboardData({
-    data: no,
-    success: () => emit('onCopy', no)
-  })
-}
 
 defineExpose<SeeBillCardExpose>({
   get status() {
@@ -178,84 +121,22 @@ defineExpose<SeeBillCardExpose>({
 </script>
 
 <style lang="scss" scoped>
-.see-bill-card {
-  padding: 24rpx;
-  border-radius: 20rpx;
-  background: #fff;
-  box-sizing: border-box;
-}
+@import '../../utils/shared/_record-card.scss';
 
-.see-bill-card--disabled {
-  opacity: 0.55;
-}
+@include see-card-frame('.see-bill-card', $themed: false, $title: title);
 
-.see-bill-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
-}
+@include see-card-statuses(
+  '.see-bill-card',
+  warning,
+  (
+    paid: success,
+    overdue: danger,
+    refunded: muted
+  ),
+  $themed: false
+);
 
-.see-bill-card__title {
-  overflow: hidden;
-  flex: 1;
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #1d2129;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.see-bill-card__status {
-  flex-shrink: 0;
-  padding: 4rpx 14rpx;
-  border-radius: 8rpx;
-  font-size: 22rpx;
-  color: #ff7d00;
-  background: #fff7e8;
-}
-
-.see-bill-card--paid .see-bill-card__status {
-  color: #00b42a;
-  background: #e8ffea;
-}
-
-.see-bill-card--overdue .see-bill-card__status {
-  color: #f53f3f;
-  background: #ffece8;
-}
-
-.see-bill-card--refunded .see-bill-card__status {
-  color: #86909c;
-  background: #f2f3f5;
-}
-
-.see-bill-card__no-row {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  margin-top: 12rpx;
-}
-
-.see-bill-card__no {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: #4e5969;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.see-bill-card__copy {
-  flex-shrink: 0;
-  padding: 2rpx 12rpx;
-  border: 1rpx solid #c9cdd4;
-  border-radius: 6rpx;
-}
-
-.see-bill-card__copy-text {
-  font-size: 20rpx;
-  color: #4e5969;
-}
+@include see-card-number('.see-bill-card', $themed: false);
 
 .see-bill-card__amount-row {
   display: flex;
@@ -290,36 +171,7 @@ defineExpose<SeeBillCardExpose>({
   color: #f53f3f;
 }
 
-.see-bill-card__meta {
-  display: flex;
-  flex-direction: column;
-  gap: 8rpx;
-  margin-top: 20rpx;
-  padding: 16rpx 20rpx;
-  border-radius: 12rpx;
-  background: #f7f8fa;
-}
-
-.see-bill-card__meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
-}
-
-.see-bill-card__label {
-  flex-shrink: 0;
-  font-size: 24rpx;
-  color: #86909c;
-}
-
-.see-bill-card__meta-text {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: #4e5969;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+@include see-card-meta-panel('.see-bill-card');
 
 .see-bill-card__overdue {
   font-size: 24rpx;
@@ -332,22 +184,7 @@ defineExpose<SeeBillCardExpose>({
   margin-top: 20rpx;
 }
 
-.see-bill-card__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 140rpx;
-  padding: 10rpx 28rpx;
-  border: 1rpx solid #165dff;
-  border-radius: 999rpx;
-  background: #165dff;
-  box-sizing: border-box;
-}
-
-.see-bill-card__button-text {
-  font-size: 26rpx;
-  color: #fff;
-}
+@include see-card-buttons('.see-bill-card', $themed: false, $filled: true);
 
 .see-bill-card--overdue .see-bill-card__button {
   border-color: #f53f3f;
@@ -364,12 +201,5 @@ defineExpose<SeeBillCardExpose>({
   color: #165dff;
 }
 
-.see-bill-card__button--disabled {
-  border-color: #e5e6eb;
-  background: #f2f3f5;
-}
-
-.see-bill-card__button--disabled .see-bill-card__button-text {
-  color: #c9cdd4;
-}
+@include see-card-disabled('.see-bill-card', $themed: false);
 </style>

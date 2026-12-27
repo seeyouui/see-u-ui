@@ -58,8 +58,9 @@
  * @tutorial https://www.seeuui.cn/components/contract-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { ContractCardStatus, SeeContractCardEmits, SeeContractCardExpose, SeeContractCardProps } from './type'
+import { useSingleActionCard, useCardCopy } from '../../utils/shared/record-card'
+import { cardDecimals, toAmount } from '../../utils/shared/card-values'
+import type { SeeContractCardEmits, SeeContractCardExpose, SeeContractCardProps } from './type'
 
 defineOptions({ name: 'SeeContractCard' })
 
@@ -83,25 +84,18 @@ const props = withDefaults(defineProps<SeeContractCardProps>(), {
 })
 
 const emit = defineEmits<SeeContractCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: ContractCardStatus[] = ['draft', 'pending', 'active', 'expired', 'terminated']
-
-const resolvedStatus = computed<ContractCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'draft'))
-
-const amountValue = computed(() => {
-  const n = Number(props.amount)
-  if (!Number.isFinite(n)) return 0
-  return Math.max(0, n)
+const { t, resolvedStatus, statusText, handleClick, resolvedButton, handleAction } = useSingleActionCard(props, emit, 'contractCard', 'draft', {
+  draft: 'edit',
+  pending: 'sign',
+  active: 'view',
+  expired: 'renew',
+  terminated: 'detail'
 })
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'contractNo', () => t('contractCard.copy'))
 
-const decimalsValue = computed(() => {
-  const n = Number(props.decimals)
-  if (!Number.isFinite(n)) return 2
-  return Math.min(4, Math.max(0, Math.floor(n)))
-})
+const amountValue = computed(() => toAmount(props.amount))
 
-const amountText = computed(() => amountValue.value.toFixed(decimalsValue.value))
+const amountText = computed(() => amountValue.value.toFixed(cardDecimals(props.decimals)))
 
 const showAmount = computed(() => amountValue.value > 0)
 
@@ -115,56 +109,10 @@ const showProgress = computed(() => resolvedStatus.value === 'pending')
 
 const progressText = computed(() => t('contractCard.signProgress').replace('{percent}', String(progressValue.value)))
 
-const statusText = computed(() => {
-  const map: Record<ContractCardStatus, string> = {
-    draft: 'contractCard.statusDraft',
-    pending: 'contractCard.statusPending',
-    active: 'contractCard.statusActive',
-    expired: 'contractCard.statusExpired',
-    terminated: 'contractCard.statusTerminated'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedButton = computed(() => {
-  if (props.buttonText) return props.buttonText
-  const map: Record<ContractCardStatus, string> = {
-    draft: 'contractCard.edit',
-    pending: 'contractCard.sign',
-    active: 'contractCard.view',
-    expired: 'contractCard.renew',
-    terminated: 'contractCard.detail'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedCopy = computed(() => props.copyText || t('contractCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.contractNo && !props.isDisabled)
-
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('contractCard.title'), props.name, props.contractNo, statusText.value].filter(Boolean).join(' ')
 })
-
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleAction = () => {
-  if (props.isDisabled) return
-  emit('onAction', resolvedStatus.value)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const no = String(props.contractNo)
-  uni.setClipboardData({
-    data: no,
-    success: () => emit('onCopy', no)
-  })
-}
 
 defineExpose<SeeContractCardExpose>({
   get status() {
@@ -181,115 +129,24 @@ defineExpose<SeeContractCardExpose>({
 </script>
 
 <style lang="scss" scoped>
-.see-contract-card {
-  padding: 24rpx;
-  border-radius: 20rpx;
-  background: #fff;
-  box-sizing: border-box;
-}
+@import '../../utils/shared/_record-card.scss';
 
-.see-contract-card--disabled {
-  opacity: 0.55;
-}
+@include see-card-frame('.see-contract-card', $themed: false, $title: name);
 
-.see-contract-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
-}
+@include see-card-statuses(
+  '.see-contract-card',
+  muted,
+  (
+    pending: warning,
+    active: success,
+    terminated: danger
+  ),
+  $themed: false
+);
 
-.see-contract-card__name {
-  overflow: hidden;
-  flex: 1;
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #1d2129;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+@include see-card-number('.see-contract-card', $themed: false);
 
-.see-contract-card__status {
-  flex-shrink: 0;
-  padding: 4rpx 14rpx;
-  border-radius: 8rpx;
-  font-size: 22rpx;
-  color: #86909c;
-  background: #f2f3f5;
-}
-
-.see-contract-card--pending .see-contract-card__status {
-  color: #ff7d00;
-  background: #fff7e8;
-}
-
-.see-contract-card--active .see-contract-card__status {
-  color: #00b42a;
-  background: #e8ffea;
-}
-
-.see-contract-card--terminated .see-contract-card__status {
-  color: #f53f3f;
-  background: #ffece8;
-}
-
-.see-contract-card__no-row {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  margin-top: 12rpx;
-}
-
-.see-contract-card__no {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: #4e5969;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.see-contract-card__copy {
-  flex-shrink: 0;
-  padding: 2rpx 12rpx;
-  border: 1rpx solid #c9cdd4;
-  border-radius: 6rpx;
-}
-
-.see-contract-card__copy-text {
-  font-size: 20rpx;
-  color: #4e5969;
-}
-
-.see-contract-card__meta {
-  display: flex;
-  flex-direction: column;
-  gap: 8rpx;
-  margin-top: 20rpx;
-  padding: 16rpx 20rpx;
-  border-radius: 12rpx;
-  background: #f7f8fa;
-}
-
-.see-contract-card__meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
-}
-
-.see-contract-card__label {
-  flex-shrink: 0;
-  font-size: 24rpx;
-  color: #86909c;
-}
-
-.see-contract-card__meta-text {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: #4e5969;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+@include see-card-meta-panel('.see-contract-card');
 
 .see-contract-card__amount {
   font-size: 28rpx;
@@ -330,37 +187,5 @@ defineExpose<SeeContractCardExpose>({
   margin-top: 20rpx;
 }
 
-.see-contract-card__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 140rpx;
-  padding: 10rpx 28rpx;
-  border: 1rpx solid #165dff;
-  border-radius: 999rpx;
-  background: #fff;
-  box-sizing: border-box;
-}
-
-.see-contract-card__button-text {
-  font-size: 26rpx;
-  color: #165dff;
-}
-
-.see-contract-card--pending .see-contract-card__button {
-  background: #165dff;
-}
-
-.see-contract-card--pending .see-contract-card__button-text {
-  color: #fff;
-}
-
-.see-contract-card__button--disabled {
-  border-color: #e5e6eb;
-  background: #f2f3f5;
-}
-
-.see-contract-card__button--disabled .see-contract-card__button-text {
-  color: #c9cdd4;
-}
+@include see-card-single-action('.see-contract-card', pending);
 </style>

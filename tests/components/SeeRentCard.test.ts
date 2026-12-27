@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeRentCard from '../../uni_modules/see-u-ui/components/see-rent-card/see-rent-card.vue'
 
 const base = {
@@ -13,12 +14,9 @@ const base = {
   status: 'active' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { expectDisabledActions, expectCopy, expectAria } = setupCardChecks('see-rent-card', (props) =>
+  mount(SeeRentCard, { props: { ...base, ...props } })
+)
 
 const buttonsOf = (wrapper: ReturnType<typeof mount>) => wrapper.findAll('.see-rent-card__button-text').map((n) => n.text())
 
@@ -74,23 +72,7 @@ describe('SeeRentCard', () => {
   })
 
   it('copies contract number and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeRentCard, { props: base })
-    await wrapper.find('.see-rent-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('HT2026120001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['HT2026120001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeRentCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-rent-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeRentCard, { props: { ...base, copyText: '复制合同' } })
-    expect(custom.find('.see-rent-card__copy-text').text()).toBe('复制合同')
+    await expectCopy('HT2026120001', '复制合同')
   })
 
   it('active and renewing show detail and renew; card tap emits onClick', async () => {
@@ -175,34 +157,12 @@ describe('SeeRentCard', () => {
   })
 
   it('disabled blocks click, copy and actions; aria label resolves', async () => {
-    const wrapper = mount(SeeRentCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-rent-card--disabled')
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    for (const b of wrapper.findAll('.see-rent-card__button')) await b.trigger('tap')
-    const vm = wrapper.vm as any
-    vm.renew()
-    vm.detail()
-    vm.copy()
-    expect(wrapper.emitted('onRenew')).toBeUndefined()
-    expect(wrapper.emitted('onDetail')).toBeUndefined()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    expect(wrapper.find('.see-rent-card__copy').exists()).toBe(false)
-    for (const status of ['dueSoon', 'overdue', 'renewing', 'ended'] as const) {
-      const w = mount(SeeRentCard, { props: { ...base, status, isDisabled: true } })
-      for (const b of w.findAll('.see-rent-card__button')) await b.trigger('tap')
-      ;(w.vm as any).pay()
-      ;(w.vm as any).renew()
-      ;(w.vm as any).detail()
-      for (const ev of ['onPay', 'onRenew', 'onDetail']) expect(w.emitted(ev)).toBeUndefined()
-    }
-    const aria = mount(SeeRentCard, { props: { ...base, ariaLabel: '我的租约' } })
-    expect(aria.attributes('aria-label')).toBe('我的租约')
-    const auto = mount(SeeRentCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Rent card 阳光花园 3 栋 1202 HT2026120001 Active')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-rent-card__button').attributes('role')).toBe('button')
+    await expectDisabledActions((status) => mount(SeeRentCard, { props: { ...base, status, isDisabled: true } }), {
+      buttons: { active: 2, dueSoon: 2, overdue: 2, renewing: 2, ended: 1 },
+      methods: ['pay', 'renew', 'detail'],
+      events: ['onPay', 'onRenew', 'onDetail']
+    })
+    const auto = expectAria('我的租约', 'Rent card 阳光花园 3 栋 1202 HT2026120001 Active')
     expect(auto.find('.see-rent-card__button').attributes('aria-disabled')).toBe('false')
-    expect(auto.find('.see-rent-card__copy').attributes('role')).toBe('button')
   })
 })

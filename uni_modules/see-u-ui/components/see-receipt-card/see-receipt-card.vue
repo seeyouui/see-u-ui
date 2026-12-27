@@ -50,8 +50,9 @@
  * @tutorial https://www.seeuui.cn/components/receipt-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { ReceiptCardItem, ReceiptCardStatus, SeeReceiptCardEmits, SeeReceiptCardExpose, SeeReceiptCardProps } from './type'
+import { useSingleActionCard } from '../../utils/shared/record-card'
+import { cardDecimals, toAmount } from '../../utils/shared/card-values'
+import type { ReceiptCardItem, SeeReceiptCardEmits, SeeReceiptCardExpose, SeeReceiptCardProps } from './type'
 
 defineOptions({ name: 'SeeReceiptCard' })
 
@@ -71,11 +72,18 @@ const props = withDefaults(defineProps<SeeReceiptCardProps>(), {
 })
 
 const emit = defineEmits<SeeReceiptCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: ReceiptCardStatus[] = ['pending', 'issued', 'void']
-
-const resolvedStatus = computed<ReceiptCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'issued'))
+const { t, resolvedStatus, statusText, handleClick, resolvedButton, handleAction, canAct } = useSingleActionCard(
+  props,
+  emit,
+  'receiptCard',
+  'issued',
+  {
+    pending: 'pending',
+    issued: 'issued',
+    void: 'void'
+  },
+  ['void']
+)
 
 const toText = (value: unknown) => (value === null || value === undefined ? '' : String(value))
 
@@ -87,53 +95,12 @@ const validItems = computed<ReceiptCardItem[]>(() => {
     .filter((item) => item.label !== '' || item.value !== '')
 })
 
-const resolvedDecimals = computed(() => {
-  const n = Number(props.decimals)
-  if (!Number.isFinite(n)) return 2
-  return Math.min(4, Math.max(0, Math.floor(n)))
-})
-
-const amountText = computed(() => {
-  const n = Number(props.amount)
-  const value = Number.isFinite(n) ? Math.max(0, n) : 0
-  return value.toFixed(resolvedDecimals.value)
-})
-
-const statusText = computed(() => {
-  const map: Record<ReceiptCardStatus, string> = {
-    pending: 'receiptCard.statusPending',
-    issued: 'receiptCard.statusIssued',
-    void: 'receiptCard.statusVoid'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedButton = computed(() => {
-  if (props.buttonText) return props.buttonText
-  const map: Record<ReceiptCardStatus, string> = {
-    pending: 'receiptCard.pending',
-    issued: 'receiptCard.issued',
-    void: 'receiptCard.void'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const canAct = computed(() => !props.isDisabled && resolvedStatus.value !== 'void')
+const amountText = computed(() => toAmount(props.amount).toFixed(cardDecimals(props.decimals)))
 
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('receiptCard.title'), props.merchant, props.receiptNo, statusText.value].filter(Boolean).join(' ')
 })
-
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleAction = () => {
-  if (!canAct.value) return
-  emit('onAction', resolvedStatus.value)
-}
 
 defineExpose<SeeReceiptCardExpose>({
   get status() {
@@ -149,60 +116,32 @@ defineExpose<SeeReceiptCardExpose>({
 </script>
 
 <style lang="scss" scoped>
-.see-receipt-card {
-  padding: 24rpx;
-  border-radius: 20rpx;
-  background: #fff;
-  box-sizing: border-box;
-}
+@import '../../utils/shared/_record-card.scss';
 
-.see-receipt-card--disabled {
-  opacity: 0.55;
-}
+@include see-card-frame('.see-receipt-card', $themed: false, $header: false);
 
 .see-receipt-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
+  @include see-card-row;
   padding-bottom: 16rpx;
   border-bottom: 1rpx dashed #e5e6eb;
 }
 
 .see-receipt-card__merchant {
-  overflow: hidden;
-  flex: 1;
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #1d2129;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-title($themed: false);
 }
 
-.see-receipt-card__status {
-  flex-shrink: 0;
-  padding: 4rpx 14rpx;
-  border-radius: 8rpx;
-  font-size: 22rpx;
-  color: #00b42a;
-  background: #e8ffea;
-}
-
-.see-receipt-card--pending .see-receipt-card__status {
-  color: #ff7d00;
-  background: #fff7e8;
-}
-
-.see-receipt-card--void .see-receipt-card__status {
-  color: #86909c;
-  background: #f2f3f5;
-}
+@include see-card-statuses(
+  '.see-receipt-card',
+  success,
+  (
+    pending: warning,
+    void: muted
+  ),
+  $themed: false
+);
 
 .see-receipt-card__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
+  @include see-card-row;
   margin-top: 12rpx;
 }
 
@@ -257,38 +196,5 @@ defineExpose<SeeReceiptCardExpose>({
   margin-top: 20rpx;
 }
 
-.see-receipt-card__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 140rpx;
-  padding: 10rpx 28rpx;
-  border: 1rpx solid #165dff;
-  border-radius: 999rpx;
-  background: #fff;
-  box-sizing: border-box;
-}
-
-.see-receipt-card__button-text {
-  font-size: 26rpx;
-  color: #165dff;
-}
-
-.see-receipt-card--pending .see-receipt-card__button {
-  border-color: #165dff;
-  background: #165dff;
-}
-
-.see-receipt-card--pending .see-receipt-card__button-text {
-  color: #fff;
-}
-
-.see-receipt-card__button--disabled {
-  border-color: #e5e6eb;
-  background: #f2f3f5;
-}
-
-.see-receipt-card__button--disabled .see-receipt-card__button-text {
-  color: #c9cdd4;
-}
+@include see-card-single-action('.see-receipt-card', pending, $border: #165dff);
 </style>

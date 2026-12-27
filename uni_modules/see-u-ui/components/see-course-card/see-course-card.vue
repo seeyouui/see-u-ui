@@ -44,73 +44,19 @@
         <view class="see-course-card__progress-fill" :style="{ width: progressPercent + '%' }" />
       </view>
     </view>
-    <view v-if="showActions" class="see-course-card__footer">
+    <view v-if="isShowActions" class="see-course-card__footer">
       <view
-        v-if="resolvedStatus === 'notStarted'"
-        class="see-course-card__button see-course-card__button--primary"
-        :class="{ 'see-course-card__button--disabled': isDisabled }"
+        v-for="button in buttons"
+        :key="button.id"
+        class="see-course-card__button"
+        :class="[button.buttonClass, { 'see-course-card__button--disabled': isDisabled }]"
         role="button"
         :aria-disabled="isDisabled"
-        :aria-label="resolvedStart"
-        @tap.stop="handleStart"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
       >
-        <text class="see-course-card__button-text see-course-card__button-text--primary">{{ resolvedStart }}</text>
+        <text class="see-course-card__button-text" :class="button.textClass">{{ button.label }}</text>
       </view>
-      <view
-        v-else-if="resolvedStatus === 'learning'"
-        class="see-course-card__button see-course-card__button--primary"
-        :class="{ 'see-course-card__button--disabled': isDisabled }"
-        role="button"
-        :aria-disabled="isDisabled"
-        :aria-label="resolvedContinue"
-        @tap.stop="handleContinue"
-      >
-        <text class="see-course-card__button-text see-course-card__button-text--primary">{{ resolvedContinue }}</text>
-      </view>
-      <template v-else-if="resolvedStatus === 'completed'">
-        <view
-          class="see-course-card__button see-course-card__button--review"
-          :class="{ 'see-course-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedReview"
-          @tap.stop="handleReview"
-        >
-          <text class="see-course-card__button-text see-course-card__button-text--review">{{ resolvedReview }}</text>
-        </view>
-        <view
-          class="see-course-card__button see-course-card__button--primary"
-          :class="{ 'see-course-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedCertificate"
-          @tap.stop="handleCertificate"
-        >
-          <text class="see-course-card__button-text see-course-card__button-text--primary">{{ resolvedCertificate }}</text>
-        </view>
-      </template>
-      <template v-else>
-        <view
-          class="see-course-card__button see-course-card__button--detail"
-          :class="{ 'see-course-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedDetail"
-          @tap.stop="handleDetail"
-        >
-          <text class="see-course-card__button-text see-course-card__button-text--detail">{{ resolvedDetail }}</text>
-        </view>
-        <view
-          class="see-course-card__button see-course-card__button--primary"
-          :class="{ 'see-course-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedRenew"
-          @tap.stop="handleRenew"
-        >
-          <text class="see-course-card__button-text see-course-card__button-text--primary">{{ resolvedRenew }}</text>
-        </view>
-      </template>
     </view>
   </view>
 </template>
@@ -122,8 +68,9 @@
  * @tutorial https://www.seeuui.cn/components/course-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { CourseCardStatus, SeeCourseCardEmits, SeeCourseCardExpose, SeeCourseCardProps } from './type'
+import { useRecordCard, useCardCopy } from '../../utils/shared/record-card'
+import { parseNumber } from '../../utils/shared/card-values'
+import type { SeeCourseCardEmits, SeeCourseCardExpose, SeeCourseCardProps } from './type'
 
 defineOptions({ name: 'SeeCourseCard' })
 
@@ -151,22 +98,9 @@ const props = withDefaults(defineProps<SeeCourseCardProps>(), {
 })
 
 const emit = defineEmits<SeeCourseCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: CourseCardStatus[] = ['notStarted', 'learning', 'completed', 'expired']
-
-const resolvedStatus = computed<CourseCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'notStarted'))
-
-const showActions = computed(() => props.isShowActions)
-
-const parseNumber = (v: unknown): number | null => {
-  if (typeof v === 'number') return Number.isFinite(v) ? v : null
-  if (typeof v !== 'string') return null
-  const text = v.trim()
-  if (!text) return null
-  const num = Number(text)
-  return Number.isFinite(num) ? num : null
-}
+const card = useRecordCard(props, emit, 'courseCard', ['notStarted', 'learning', 'completed', 'expired'])
+const { t, resolvedStatus, statusText, handleClick } = card
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'courseCode', () => t('courseCard.copy'))
 
 const totalValue = computed<number | null>(() => {
   const num = parseNumber(props.totalLessons)
@@ -188,80 +122,27 @@ const showProgress = computed(() => props.isShowProgress && totalValue.value !==
 
 const lessonsText = computed(() => completedValue.value + ' / ' + totalValue.value + ' ' + t('courseCard.lessonUnit'))
 
-const statusText = computed(() => {
-  const map: Record<CourseCardStatus, string> = {
-    notStarted: 'courseCard.statusNotStarted',
-    learning: 'courseCard.statusLearning',
-    completed: 'courseCard.statusCompleted',
-    expired: 'courseCard.statusExpired'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedStart = computed(() => props.startText || t('courseCard.start'))
-
-const resolvedContinue = computed(() => props.continueText || t('courseCard.continue'))
-
-const resolvedReview = computed(() => props.reviewText || t('courseCard.review'))
-
-const resolvedCertificate = computed(() => props.certificateText || t('courseCard.certificate'))
-
-const resolvedRenew = computed(() => props.renewText || t('courseCard.renew'))
-
-const resolvedDetail = computed(() => props.detailText || t('courseCard.detail'))
-
-const resolvedCopy = computed(() => props.copyText || t('courseCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.courseCode && !props.isDisabled)
-
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('courseCard.title'), props.title, props.courseCode, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleStart = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'notStarted') return
-  emit('onStart', resolvedStatus.value)
-}
-
-const handleContinue = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'learning') return
-  emit('onContinue', resolvedStatus.value)
-}
-
-const handleReview = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'completed') return
-  emit('onReview', resolvedStatus.value)
-}
-
-const handleCertificate = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'completed') return
-  emit('onCertificate', resolvedStatus.value)
-}
-
-const handleRenew = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'expired') return
-  emit('onRenew', resolvedStatus.value)
-}
-
-const handleDetail = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'expired') return
-  emit('onDetail', resolvedStatus.value)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const code = String(props.courseCode)
-  uni.setClipboardData({
-    data: code,
-    success: () => emit('onCopy', code)
-  })
-}
+const { buttons, run } = card.useActions(
+  {
+    start: (status) => emit('onStart', status),
+    continue: (status) => emit('onContinue', status),
+    review: (status) => emit('onReview', status),
+    certificate: (status) => emit('onCertificate', status),
+    renew: (status) => emit('onRenew', status),
+    detail: (status) => emit('onDetail', status)
+  },
+  (status) => {
+    if (status === 'notStarted') return [['start', 'primary']]
+    if (status === 'learning') return [['continue', 'primary']]
+    if (status === 'completed') return ['review', ['certificate', 'primary']]
+    return ['detail', ['renew', 'primary']]
+  }
+)
 
 defineExpose<SeeCourseCardExpose>({
   get status() {
@@ -270,11 +151,11 @@ defineExpose<SeeCourseCardExpose>({
   get progress() {
     return progressPercent.value
   },
-  start: handleStart,
-  continue: handleContinue,
-  review: handleReview,
-  certificate: handleCertificate,
-  renew: handleRenew,
+  start: () => run('start'),
+  continue: () => run('continue'),
+  review: () => run('review'),
+  certificate: () => run('certificate'),
+  renew: () => run('renew'),
   copy: handleCopy
 })
 </script>
@@ -282,54 +163,28 @@ defineExpose<SeeCourseCardExpose>({
 <style lang="scss" scoped>
 @import '../../utils/shared/_record-card.scss';
 
-@include see-card-frame('.see-course-card');
+@include see-card-frame('.see-course-card', $title: title);
 
-.see-course-card__title {
-  @include see-card-title;
-}
-
-.see-course-card__status {
-  @include see-card-status;
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
-
-.see-course-card--learning .see-course-card__status {
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-course-card--completed .see-course-card__status {
-  color: var(--see-success-dark, #00b42a);
-  background: var(--see-success-light, #e8ffea);
-}
-
-.see-course-card--expired .see-course-card__status {
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
+@include see-card-statuses(
+  '.see-course-card',
+  muted,
+  (
+    learning: primary,
+    completed: success,
+    expired: warning
+  )
+);
 
 @include see-card-number('.see-course-card');
 
-.see-course-card__meta-row {
-  @include see-card-row;
-  margin-top: 16rpx;
-}
+@include see-card-meta-rows('.see-course-card', 16rpx) {
+  .see-course-card__info {
+    margin-top: 20rpx;
+  }
 
-.see-course-card__info {
-  margin-top: 20rpx;
-}
-
-.see-course-card__instructor {
-  @include see-card-field;
-}
-
-.see-course-card__label {
-  @include see-card-label;
-}
-
-.see-course-card__meta-text {
-  @include see-card-text;
+  .see-course-card__instructor {
+    @include see-card-field;
+  }
 }
 
 .see-course-card__category {
@@ -401,17 +256,7 @@ defineExpose<SeeCourseCardExpose>({
   color: var(--see-tips-color, #86909c);
 }
 
-@include see-card-actions('.see-course-card');
-
-.see-course-card__button--review,
-.see-course-card__button--detail {
-  border-color: var(--see-border-three-color, #c9cdd4);
-}
-
-.see-course-card__button-text--review,
-.see-course-card__button-text--detail {
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-actions('.see-course-card', review detail);
 
 @include see-card-button-states('.see-course-card');
 </style>

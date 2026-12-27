@@ -74,61 +74,18 @@
       <text class="see-device-card__label">{{ t('deviceCard.lastActive') }}</text>
       <text class="see-device-card__meta-text">{{ lastActive }}</text>
     </view>
-    <view v-if="showActions" class="see-device-card__footer">
-      <template v-if="isControllable">
-        <view
-          class="see-device-card__button see-device-card__button--toggle"
-          :class="{ 'see-device-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedToggle"
-          @tap.stop="handleToggle"
-        >
-          <text class="see-device-card__button-text see-device-card__button-text--toggle">{{ resolvedToggle }}</text>
-        </view>
-        <view
-          class="see-device-card__button see-device-card__button--primary"
-          :class="{ 'see-device-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedControl"
-          @tap.stop="handleControl"
-        >
-          <text class="see-device-card__button-text see-device-card__button-text--primary">{{ resolvedControl }}</text>
-        </view>
-      </template>
-      <template v-else-if="isRecoverable">
-        <view
-          class="see-device-card__button see-device-card__button--diagnose"
-          :class="{ 'see-device-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedDiagnose"
-          @tap.stop="handleDiagnose"
-        >
-          <text class="see-device-card__button-text see-device-card__button-text--diagnose">{{ resolvedDiagnose }}</text>
-        </view>
-        <view
-          class="see-device-card__button see-device-card__button--primary"
-          :class="{ 'see-device-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedReconnect"
-          @tap.stop="handleReconnect"
-        >
-          <text class="see-device-card__button-text see-device-card__button-text--primary">{{ resolvedReconnect }}</text>
-        </view>
-      </template>
+    <view v-if="isShowActions" class="see-device-card__footer">
       <view
-        v-else
+        v-for="button in buttons"
+        :key="button.id"
         class="see-device-card__button"
-        :class="{ 'see-device-card__button--disabled': isDisabled }"
+        :class="[button.buttonClass, { 'see-device-card__button--disabled': isDisabled }]"
         role="button"
         :aria-disabled="isDisabled"
-        :aria-label="resolvedDetail"
-        @tap.stop="handleDetail"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
       >
-        <text class="see-device-card__button-text">{{ resolvedDetail }}</text>
+        <text class="see-device-card__button-text" :class="button.textClass">{{ button.label }}</text>
       </view>
     </view>
   </view>
@@ -141,8 +98,9 @@
  * @tutorial https://www.seeuui.cn/components/device-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { DeviceCardStatus, SeeDeviceCardEmits, SeeDeviceCardExpose, SeeDeviceCardProps } from './type'
+import { useRecordCard, useCardCopy } from '../../utils/shared/record-card'
+import { clampPercent, hasLevel } from '../../utils/shared/card-values'
+import type { SeeDeviceCardEmits, SeeDeviceCardExpose, SeeDeviceCardProps } from './type'
 
 defineOptions({ name: 'SeeDeviceCard' })
 
@@ -169,38 +127,13 @@ const props = withDefaults(defineProps<SeeDeviceCardProps>(), {
 })
 
 const emit = defineEmits<SeeDeviceCardEmits>()
-const { t } = useI18n()
+const card = useRecordCard(props, emit, 'deviceCard', ['online', 'offline', 'fault', 'upgrading', 'standby'])
+const { t, resolvedStatus, statusText, handleClick } = card
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'deviceId', () => t('deviceCard.copy'))
 
-const STATUSES: DeviceCardStatus[] = ['online', 'offline', 'fault', 'upgrading', 'standby']
+const hasBattery = computed(() => hasLevel(props.battery))
 
-const resolvedStatus = computed<DeviceCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'online'))
-
-const isControllable = computed(() => resolvedStatus.value === 'online' || resolvedStatus.value === 'standby')
-
-const isRecoverable = computed(() => resolvedStatus.value === 'offline' || resolvedStatus.value === 'fault')
-
-const showActions = computed(() => props.isShowActions)
-
-const isPresent = (v: unknown) => v !== '' && v !== null && v !== undefined && !(typeof v === 'number' && !Number.isFinite(v))
-
-const parseNumber = (v: unknown): number | null => {
-  if (typeof v === 'number') return Number.isFinite(v) ? v : null
-  if (typeof v !== 'string') return null
-  const text = v.trim()
-  if (!text) return null
-  const num = Number(text)
-  return Number.isFinite(num) ? num : null
-}
-
-const clampPercent = (v: unknown): number | null => {
-  const num = parseNumber(v)
-  if (num === null) return null
-  return Math.round(Math.min(100, Math.max(0, num)))
-}
-
-const hasBattery = computed(() => isPresent(props.battery) && String(props.battery).trim() !== '')
-
-const hasSignal = computed(() => isPresent(props.signal) && String(props.signal).trim() !== '')
+const hasSignal = computed(() => hasLevel(props.signal))
 
 const batteryPercent = computed(() => clampPercent(props.battery))
 
@@ -210,83 +143,34 @@ const batteryText = computed(() => (batteryPercent.value !== null ? batteryPerce
 
 const signalText = computed(() => (signalPercent.value !== null ? signalPercent.value + '%' : String(props.signal).trim()))
 
-const statusText = computed(() => {
-  const map: Record<DeviceCardStatus, string> = {
-    online: 'deviceCard.statusOnline',
-    offline: 'deviceCard.statusOffline',
-    fault: 'deviceCard.statusFault',
-    upgrading: 'deviceCard.statusUpgrading',
-    standby: 'deviceCard.statusStandby'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedToggle = computed(() => props.toggleText || t('deviceCard.toggle'))
-
-const resolvedControl = computed(() => props.controlText || t('deviceCard.control'))
-
-const resolvedReconnect = computed(() => props.reconnectText || t('deviceCard.reconnect'))
-
-const resolvedDiagnose = computed(() => props.diagnoseText || t('deviceCard.diagnose'))
-
-const resolvedDetail = computed(() => props.detailText || t('deviceCard.detail'))
-
-const resolvedCopy = computed(() => props.copyText || t('deviceCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.deviceId && !props.isDisabled)
-
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('deviceCard.title'), props.name, props.deviceId, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleToggle = () => {
-  if (props.isDisabled || !isControllable.value) return
-  emit('onToggle', resolvedStatus.value)
-}
-
-const handleControl = () => {
-  if (props.isDisabled || !isControllable.value) return
-  emit('onControl', resolvedStatus.value)
-}
-
-const handleReconnect = () => {
-  if (props.isDisabled || !isRecoverable.value) return
-  emit('onReconnect', resolvedStatus.value)
-}
-
-const handleDiagnose = () => {
-  if (props.isDisabled || !isRecoverable.value) return
-  emit('onDiagnose', resolvedStatus.value)
-}
-
-const handleDetail = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'upgrading') return
-  emit('onDetail', resolvedStatus.value)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const id = String(props.deviceId)
-  uni.setClipboardData({
-    data: id,
-    success: () => emit('onCopy', id)
-  })
-}
+const { buttons, run } = card.useActions(
+  {
+    toggle: (status) => emit('onToggle', status),
+    control: (status) => emit('onControl', status),
+    reconnect: (status) => emit('onReconnect', status),
+    diagnose: (status) => emit('onDiagnose', status),
+    detail: (status) => emit('onDetail', status)
+  },
+  (status) => {
+    if (status === 'online' || status === 'standby') return ['toggle', ['control', 'primary']]
+    if (status === 'offline' || status === 'fault') return ['diagnose', ['reconnect', 'primary']]
+    return [['detail', 'plain']]
+  }
+)
 
 defineExpose<SeeDeviceCardExpose>({
   get status() {
     return resolvedStatus.value
   },
-  toggle: handleToggle,
-  control: handleControl,
-  reconnect: handleReconnect,
-  diagnose: handleDiagnose,
+  toggle: () => run('toggle'),
+  control: () => run('control'),
+  reconnect: () => run('reconnect'),
+  diagnose: () => run('diagnose'),
   copy: handleCopy
 })
 </script>
@@ -294,55 +178,25 @@ defineExpose<SeeDeviceCardExpose>({
 <style lang="scss" scoped>
 @import '../../utils/shared/_record-card.scss';
 
-@include see-card-frame('.see-device-card');
+@include see-card-frame('.see-device-card', $title: title);
 
-.see-device-card__title {
-  @include see-card-title;
-}
-
-.see-device-card__status {
-  @include see-card-status;
-  color: var(--see-success-dark, #00b42a);
-  background: var(--see-success-light, #e8ffea);
-}
-
-.see-device-card--offline .see-device-card__status {
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
-
-.see-device-card--fault .see-device-card__status {
-  color: var(--see-error-dark, #f53f3f);
-  background: var(--see-error-light, #ffece8);
-}
-
-.see-device-card--upgrading .see-device-card__status {
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-device-card--standby .see-device-card__status {
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
+@include see-card-statuses(
+  '.see-device-card',
+  success,
+  (
+    offline: muted,
+    fault: danger,
+    upgrading: primary,
+    standby: warning
+  )
+);
 
 @include see-card-number('.see-device-card');
 
-.see-device-card__meta-row {
-  @include see-card-row;
-  margin-top: 16rpx;
-}
-
-.see-device-card__location {
-  margin-top: 20rpx;
-}
-
-.see-device-card__label {
-  @include see-card-label;
-}
-
-.see-device-card__meta-text {
-  @include see-card-text;
+@include see-card-meta-rows('.see-device-card', 16rpx) {
+  .see-device-card__location {
+    margin-top: 20rpx;
+  }
 }
 
 .see-device-card__level {
@@ -383,17 +237,7 @@ defineExpose<SeeDeviceCardExpose>({
   text-align: right;
 }
 
-@include see-card-actions('.see-device-card');
-
-.see-device-card__button--toggle,
-.see-device-card__button--diagnose {
-  border-color: var(--see-border-three-color, #c9cdd4);
-}
-
-.see-device-card__button-text--toggle,
-.see-device-card__button-text--diagnose {
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-actions('.see-device-card', toggle diagnose);
 
 @include see-card-button-states('.see-device-card');
 </style>

@@ -36,50 +36,18 @@
       <text class="see-parcel-card__label">{{ t('parcelCard.overdueTime') }}</text>
       <text class="see-parcel-card__meta-text">{{ overdueTime }}</text>
     </view>
-    <view v-if="showActions" class="see-parcel-card__footer">
-      <template v-if="isPickupReady">
-        <view
-          class="see-parcel-card__button see-parcel-card__button--show-code"
-          :class="{ 'see-parcel-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedShowCode"
-          @tap.stop="handleShowCode"
-        >
-          <text class="see-parcel-card__button-text">{{ resolvedShowCode }}</text>
-        </view>
-        <view
-          class="see-parcel-card__button see-parcel-card__button--primary"
-          :class="{ 'see-parcel-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedPickup"
-          @tap.stop="handlePickup"
-        >
-          <text class="see-parcel-card__button-text see-parcel-card__button-text--primary">{{ resolvedPickup }}</text>
-        </view>
-      </template>
+    <view v-if="isShowActions" class="see-parcel-card__footer">
       <view
-        v-else-if="isInTransit"
-        class="see-parcel-card__button see-parcel-card__button--primary"
-        :class="{ 'see-parcel-card__button--disabled': isDisabled }"
-        role="button"
-        :aria-disabled="isDisabled"
-        :aria-label="resolvedTrack"
-        @tap.stop="handleTrack"
-      >
-        <text class="see-parcel-card__button-text see-parcel-card__button-text--primary">{{ resolvedTrack }}</text>
-      </view>
-      <view
-        v-else
+        v-for="button in buttons"
+        :key="button.id"
         class="see-parcel-card__button"
-        :class="{ 'see-parcel-card__button--disabled': isDisabled }"
+        :class="[button.buttonClass, { 'see-parcel-card__button--disabled': isDisabled }]"
         role="button"
         :aria-disabled="isDisabled"
-        :aria-label="resolvedDetail"
-        @tap.stop="handleDetail"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
       >
-        <text class="see-parcel-card__button-text">{{ resolvedDetail }}</text>
+        <text class="see-parcel-card__button-text" :class="button.textClass">{{ button.label }}</text>
       </view>
     </view>
   </view>
@@ -92,8 +60,8 @@
  * @tutorial https://www.seeuui.cn/components/parcel-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { ParcelCardStatus, SeeParcelCardEmits, SeeParcelCardExpose, SeeParcelCardProps } from './type'
+import { useRecordCard, useCardCopy } from '../../utils/shared/record-card'
+import type { SeeParcelCardEmits, SeeParcelCardExpose, SeeParcelCardProps } from './type'
 
 defineOptions({ name: 'SeeParcelCard' })
 
@@ -118,89 +86,40 @@ const props = withDefaults(defineProps<SeeParcelCardProps>(), {
 })
 
 const emit = defineEmits<SeeParcelCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: ParcelCardStatus[] = ['inTransit', 'arrived', 'pickedUp', 'overdue', 'returned']
-
-const resolvedStatus = computed<ParcelCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'inTransit'))
-
-const isInTransit = computed(() => resolvedStatus.value === 'inTransit')
-
-const isPickupReady = computed(() => resolvedStatus.value === 'arrived' || resolvedStatus.value === 'overdue')
-
-const isFinished = computed(() => !isInTransit.value && !isPickupReady.value)
-
-const showActions = computed(() => props.isShowActions)
-
-const statusText = computed(() => {
-  const map: Record<ParcelCardStatus, string> = {
-    inTransit: 'parcelCard.statusInTransit',
-    arrived: 'parcelCard.statusArrived',
-    pickedUp: 'parcelCard.statusPickedUp',
-    overdue: 'parcelCard.statusOverdue',
-    returned: 'parcelCard.statusReturned'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedTrack = computed(() => props.trackText || t('parcelCard.track'))
-
-const resolvedPickup = computed(() => props.pickupText || t('parcelCard.pickup'))
-
-const resolvedShowCode = computed(() => props.showCodeText || t('parcelCard.showCode'))
-
-const resolvedDetail = computed(() => props.detailText || t('parcelCard.detail'))
-
-const resolvedCopy = computed(() => props.copyText || t('parcelCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.trackingNo && !props.isDisabled)
+const card = useRecordCard(props, emit, 'parcelCard', ['inTransit', 'arrived', 'pickedUp', 'overdue', 'returned'])
+const { t, resolvedStatus, statusText, handleClick } = card
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'trackingNo', () => t('parcelCard.copy'))
 
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('parcelCard.title'), props.courier, props.trackingNo, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleTrack = () => {
-  if (props.isDisabled || !isInTransit.value) return
-  emit('onTrack', resolvedStatus.value)
-}
-
-const handlePickup = () => {
-  if (props.isDisabled || !isPickupReady.value) return
-  emit('onPickup', resolvedStatus.value)
-}
-
-const handleShowCode = () => {
-  if (props.isDisabled || !isPickupReady.value) return
-  emit('onShowCode', resolvedStatus.value)
-}
-
-const handleDetail = () => {
-  if (props.isDisabled || !isFinished.value) return
-  emit('onDetail', resolvedStatus.value)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const no = String(props.trackingNo)
-  uni.setClipboardData({
-    data: no,
-    success: () => emit('onCopy', no)
-  })
-}
+const { buttons, run } = card.useActions(
+  {
+    track: (status) => emit('onTrack', status),
+    pickup: (status) => emit('onPickup', status),
+    showCode: (status) => emit('onShowCode', status),
+    detail: (status) => emit('onDetail', status)
+  },
+  (status) => {
+    if (status === 'arrived' || status === 'overdue')
+      return [
+        ['showCode', 'button-only'],
+        ['pickup', 'primary']
+      ]
+    if (status === 'inTransit') return [['track', 'primary']]
+    return [['detail', 'plain']]
+  }
+)
 
 defineExpose<SeeParcelCardExpose>({
   get status() {
     return resolvedStatus.value
   },
-  track: handleTrack,
-  pickup: handlePickup,
-  showCode: handleShowCode,
+  track: () => run('track'),
+  pickup: () => run('pickup'),
+  showCode: () => run('showCode'),
   copy: handleCopy
 })
 </script>
@@ -208,48 +127,21 @@ defineExpose<SeeParcelCardExpose>({
 <style lang="scss" scoped>
 @import '../../utils/shared/_record-card.scss';
 
-@include see-card-frame('.see-parcel-card');
+@include see-card-frame('.see-parcel-card', $title: name);
 
-.see-parcel-card__name {
-  @include see-card-title;
-}
-
-.see-parcel-card__status {
-  @include see-card-status;
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-parcel-card--arrived .see-parcel-card__status {
-  color: var(--see-success-dark, #00b42a);
-  background: var(--see-success-light, #e8ffea);
-}
-
-.see-parcel-card--overdue .see-parcel-card__status {
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
-
-.see-parcel-card--pickedUp .see-parcel-card__status,
-.see-parcel-card--returned .see-parcel-card__status {
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
+@include see-card-statuses(
+  '.see-parcel-card',
+  primary,
+  (
+    arrived: success,
+    overdue: warning,
+    pickedUp returned: muted
+  )
+);
 
 @include see-card-number('.see-parcel-card');
 
-.see-parcel-card__meta-row {
-  @include see-card-row;
-  margin-top: 12rpx;
-}
-
-.see-parcel-card__label {
-  @include see-card-label;
-}
-
-.see-parcel-card__meta-text {
-  @include see-card-text;
-}
+@include see-card-meta-rows('.see-parcel-card');
 
 .see-parcel-card__pickup-code {
   font-size: 30rpx;

@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeWorkOrderCard from '../../uni_modules/see-u-ui/components/see-work-order-card/see-work-order-card.vue'
 
 const base = {
@@ -15,12 +16,9 @@ const base = {
   status: 'open' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { expectDisabledActions, expectCopy, expectAria } = setupCardChecks('see-work-order-card', (props) =>
+  mount(SeeWorkOrderCard, { props: { ...base, ...props } })
+)
 
 describe('SeeWorkOrderCard', () => {
   it('renders title, order no, priority, category, reporter, assignee, times and description', () => {
@@ -68,23 +66,7 @@ describe('SeeWorkOrderCard', () => {
   })
 
   it('copies order no and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeWorkOrderCard, { props: base })
-    await wrapper.find('.see-work-order-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('WO202612250001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['WO202612250001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeWorkOrderCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-work-order-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeWorkOrderCard, { props: { ...base, copyText: '复制编号' } })
-    expect(custom.find('.see-work-order-card__copy-text').text()).toBe('复制编号')
+    await expectCopy('WO202612250001', '复制编号')
   })
 
   it('open shows accept and start buttons; card tap emits onClick', async () => {
@@ -171,41 +153,11 @@ describe('SeeWorkOrderCard', () => {
   })
 
   it('disabled blocks click, copy and actions; aria label resolves', async () => {
-    const wrapper = mount(SeeWorkOrderCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-work-order-card--disabled')
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    const buttons = wrapper.findAll('.see-work-order-card__button')
-    await buttons[0].trigger('tap')
-    await buttons[1].trigger('tap')
-    ;(wrapper.vm as any).accept()
-    ;(wrapper.vm as any).start()
-    ;(wrapper.vm as any).copy()
-    expect(wrapper.emitted('onAccept')).toBeUndefined()
-    expect(wrapper.emitted('onStart')).toBeUndefined()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    expect(wrapper.find('.see-work-order-card__copy').exists()).toBe(false)
-    const dp = mount(SeeWorkOrderCard, { props: { ...base, status: 'processing', isDisabled: true } })
-    const pb = dp.findAll('.see-work-order-card__button')
-    await pb[0].trigger('tap')
-    await pb[1].trigger('tap')
-    ;(dp.vm as any).resolve()
-    ;(dp.vm as any).complete()
-    expect(dp.emitted('onResolve')).toBeUndefined()
-    expect(dp.emitted('onComplete')).toBeUndefined()
-    const df = mount(SeeWorkOrderCard, { props: { ...base, status: 'closed', isDisabled: true } })
-    const fb = df.findAll('.see-work-order-card__button')
-    await fb[0].trigger('tap')
-    await fb[1].trigger('tap')
-    ;(df.vm as any).reopen()
-    expect(df.emitted('onDetail')).toBeUndefined()
-    expect(df.emitted('onReopen')).toBeUndefined()
-    const aria = mount(SeeWorkOrderCard, { props: { ...base, ariaLabel: '我的工单' } })
-    expect(aria.attributes('aria-label')).toBe('我的工单')
-    const auto = mount(SeeWorkOrderCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Work order 打印机无法连接网络 WO202612250001 High Open')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-work-order-card__button').attributes('role')).toBe('button')
-    expect(auto.find('.see-work-order-card__copy').attributes('role')).toBe('button')
+    await expectDisabledActions((status) => mount(SeeWorkOrderCard, { props: { ...base, status, isDisabled: true } }), {
+      buttons: { open: 2, processing: 2, resolved: 2, closed: 2, canceled: 2 },
+      methods: ['accept', 'start', 'resolve', 'complete', 'reopen'],
+      events: ['onAccept', 'onStart', 'onResolve', 'onComplete', 'onDetail', 'onReopen']
+    })
+    expectAria('我的工单', 'Work order 打印机无法连接网络 WO202612250001 High Open')
   })
 })

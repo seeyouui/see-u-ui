@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeApprovalCard from '../../uni_modules/see-u-ui/components/see-approval-card/see-approval-card.vue'
 
 const base = {
@@ -12,12 +13,9 @@ const base = {
   status: 'pending' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { setClipboardData, expectCopy, expectAria } = setupCardChecks('see-approval-card', (props) =>
+  mount(SeeApprovalCard, { props: { ...base, ...props } })
+)
 
 describe('SeeApprovalCard', () => {
   it('renders title, approval no, applicant, time, amount and reason', () => {
@@ -73,23 +71,7 @@ describe('SeeApprovalCard', () => {
   })
 
   it('copies approval no and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeApprovalCard, { props: base })
-    await wrapper.find('.see-approval-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('SP202612250001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['SP202612250001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeApprovalCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-approval-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeApprovalCard, { props: { ...base, copyText: '复制单号' } })
-    expect(custom.find('.see-approval-card__copy-text').text()).toBe('复制单号')
+    await expectCopy('SP202612250001', '复制单号')
   })
 
   it('approve and reject emit without onClick; card tap emits onClick', async () => {
@@ -159,11 +141,6 @@ describe('SeeApprovalCard', () => {
     const disabledApproved = mount(SeeApprovalCard, { props: { ...base, status: 'approved', isDisabled: true } })
     await disabledApproved.find('.see-approval-card__button').trigger('tap')
     expect(disabledApproved.emitted('onDetail')).toBeUndefined()
-    const aria = mount(SeeApprovalCard, { props: { ...base, ariaLabel: '我的审批' } })
-    expect(aria.attributes('aria-label')).toBe('我的审批')
-    const auto = mount(SeeApprovalCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Approval 差旅费报销 SP202612250001 Pending')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-approval-card__button').attributes('role')).toBe('button')
+    expectAria('我的审批', 'Approval 差旅费报销 SP202612250001 Pending')
   })
 })

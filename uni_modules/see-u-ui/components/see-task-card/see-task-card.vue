@@ -43,6 +43,7 @@
  */
 import { computed } from 'vue'
 import { useI18n } from '../../locale'
+import { toCount } from '../../utils/shared/card-values'
 import type { SeeTaskCardEmits, SeeTaskCardExpose, SeeTaskCardProps, TaskCardStatus } from './type'
 
 defineOptions({ name: 'SeeTaskCard' })
@@ -66,12 +67,6 @@ const { t } = useI18n()
 const STATUSES: TaskCardStatus[] = ['todo', 'doing', 'claimable', 'claimed']
 
 const resolvedStatus = computed<TaskCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'todo'))
-
-const toCount = (value: unknown) => {
-  const n = Number(value)
-  if (!Number.isFinite(n)) return 0
-  return Math.max(0, Math.floor(n))
-}
 
 const currentCount = computed(() => toCount(props.current))
 const targetCount = computed(() => toCount(props.target))

@@ -70,8 +70,9 @@
  * @tutorial https://www.seeuui.cn/components/train-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { TrainCardStatus, SeeTrainCardEmits, SeeTrainCardExpose, SeeTrainCardProps } from './type'
+import { useSingleActionCard } from '../../utils/shared/record-card'
+import { cardDecimals, toAmount } from '../../utils/shared/card-values'
+import type { SeeTrainCardEmits, SeeTrainCardExpose, SeeTrainCardProps } from './type'
 
 defineOptions({ name: 'SeeTrainCard' })
 
@@ -101,11 +102,20 @@ const props = withDefaults(defineProps<SeeTrainCardProps>(), {
 })
 
 const emit = defineEmits<SeeTrainCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: TrainCardStatus[] = ['pending', 'ticketed', 'departed', 'arrived', 'refunded']
-
-const resolvedStatus = computed<TrainCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'ticketed'))
+const { t, resolvedStatus, statusText, handleClick, resolvedButton, handleAction, canAct } = useSingleActionCard(
+  props,
+  emit,
+  'trainCard',
+  'ticketed',
+  {
+    pending: 'pay',
+    ticketed: 'detail',
+    departed: 'trip',
+    arrived: 'rebook',
+    refunded: 'refunded'
+  },
+  ['refunded']
+)
 
 const metaItems = computed(() => {
   const list = [
@@ -118,57 +128,12 @@ const metaItems = computed(() => {
   return list.filter((item) => !!item.value)
 })
 
-const resolvedDecimals = computed(() => {
-  const n = Number(props.decimals)
-  if (!Number.isFinite(n)) return 2
-  return Math.min(4, Math.max(0, Math.floor(n)))
-})
-
-const priceText = computed(() => {
-  const n = Number(props.price)
-  const value = Number.isFinite(n) ? Math.max(0, n) : 0
-  return value.toFixed(resolvedDecimals.value)
-})
-
-const statusText = computed(() => {
-  const map: Record<TrainCardStatus, string> = {
-    pending: 'trainCard.statusPending',
-    ticketed: 'trainCard.statusTicketed',
-    departed: 'trainCard.statusDeparted',
-    arrived: 'trainCard.statusArrived',
-    refunded: 'trainCard.statusRefunded'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedButton = computed(() => {
-  if (props.buttonText) return props.buttonText
-  const map: Record<TrainCardStatus, string> = {
-    pending: 'trainCard.pay',
-    ticketed: 'trainCard.detail',
-    departed: 'trainCard.trip',
-    arrived: 'trainCard.rebook',
-    refunded: 'trainCard.refunded'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const canAct = computed(() => !props.isDisabled && resolvedStatus.value !== 'refunded')
+const priceText = computed(() => toAmount(props.price).toFixed(cardDecimals(props.decimals)))
 
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('trainCard.title'), props.trainNo, props.fromStation, props.toStation, statusText.value].filter(Boolean).join(' ')
 })
-
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleAction = () => {
-  if (!canAct.value) return
-  emit('onAction', resolvedStatus.value)
-}
 
 defineExpose<SeeTrainCardExpose>({
   get status() {
@@ -181,23 +146,9 @@ defineExpose<SeeTrainCardExpose>({
 </script>
 
 <style lang="scss" scoped>
-.see-train-card {
-  padding: 24rpx;
-  border-radius: 20rpx;
-  background: #fff;
-  box-sizing: border-box;
-}
+@import '../../utils/shared/_record-card.scss';
 
-.see-train-card--disabled {
-  opacity: 0.55;
-}
-
-.see-train-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
-}
+@include see-card-frame('.see-train-card', $themed: false);
 
 .see-train-card__train {
   display: flex;
@@ -224,30 +175,16 @@ defineExpose<SeeTrainCardExpose>({
   color: #4e5969;
 }
 
-.see-train-card__status {
-  flex-shrink: 0;
-  padding: 4rpx 14rpx;
-  border-radius: 8rpx;
-  font-size: 22rpx;
-  color: #00b42a;
-  background: #e8ffea;
-}
-
-.see-train-card--pending .see-train-card__status {
-  color: #ff7d00;
-  background: #fff7e8;
-}
-
-.see-train-card--departed .see-train-card__status {
-  color: #165dff;
-  background: #e8f3ff;
-}
-
-.see-train-card--arrived .see-train-card__status,
-.see-train-card--refunded .see-train-card__status {
-  color: #86909c;
-  background: #f2f3f5;
-}
+@include see-card-statuses(
+  '.see-train-card',
+  success,
+  (
+    pending: warning,
+    departed: primary,
+    arrived refunded: muted
+  ),
+  $themed: false
+);
 
 .see-train-card__date {
   margin-top: 8rpx;
@@ -397,37 +334,5 @@ defineExpose<SeeTrainCardExpose>({
   text-decoration: line-through;
 }
 
-.see-train-card__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 140rpx;
-  padding: 10rpx 28rpx;
-  border: 1rpx solid #165dff;
-  border-radius: 999rpx;
-  background: #fff;
-  box-sizing: border-box;
-}
-
-.see-train-card__button-text {
-  font-size: 26rpx;
-  color: #165dff;
-}
-
-.see-train-card--pending .see-train-card__button {
-  background: #165dff;
-}
-
-.see-train-card--pending .see-train-card__button-text {
-  color: #fff;
-}
-
-.see-train-card__button--disabled {
-  border-color: #e5e6eb;
-  background: #f2f3f5;
-}
-
-.see-train-card__button--disabled .see-train-card__button-text {
-  color: #c9cdd4;
-}
+@include see-card-single-action('.see-train-card', pending);
 </style>

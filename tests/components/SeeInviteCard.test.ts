@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { useCardClipboard } from './cardChecks'
 import SeeInviteCard from '../../uni_modules/see-u-ui/components/see-invite-card/see-invite-card.vue'
 
 const base = {
@@ -11,12 +12,7 @@ const base = {
   target: 5
 }
 
-const clipboard = vi.fn((options: { data: string; success?: () => void }) => options.success?.())
-
-beforeEach(() => {
-  clipboard.mockClear()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData: clipboard }
-})
+const clipboard = useCardClipboard()
 
 describe('SeeInviteCard', () => {
   it('renders title, code, reward, stats and progress', () => {
@@ -66,7 +62,10 @@ describe('SeeInviteCard', () => {
     const wrapper = mount(SeeInviteCard, { props: base })
     await wrapper.find('.see-invite-card__copy').trigger('tap')
     expect(clipboard).toHaveBeenCalledTimes(1)
-    expect(clipboard.mock.calls[0][0].data).toBe('SEE2026')
+    const request = clipboard.mock.calls[0][0]
+    expect(request.data).toBe('SEE2026')
+    expect(wrapper.emitted('onCopy')).toBeUndefined()
+    request.success?.({ errMsg: 'setClipboardData:ok' })
     expect(wrapper.emitted('onCopy')).toEqual([['SEE2026']])
     expect(wrapper.emitted('onClick')).toBeUndefined()
     await wrapper.find('.see-invite-card__button').trigger('tap')

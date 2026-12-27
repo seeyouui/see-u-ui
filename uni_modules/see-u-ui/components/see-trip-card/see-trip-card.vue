@@ -56,50 +56,18 @@
       <text class="see-trip-card__budget-text">{{ budget }}</text>
     </view>
     <text v-if="reason" class="see-trip-card__reason">{{ t('tripCard.reason') }}：{{ reason }}</text>
-    <view v-if="showActions" class="see-trip-card__footer">
-      <template v-if="isPending && isApprover">
-        <view
-          class="see-trip-card__button see-trip-card__button--reject"
-          :class="{ 'see-trip-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedReject"
-          @tap.stop="handleReject"
-        >
-          <text class="see-trip-card__button-text see-trip-card__button-text--reject">{{ resolvedReject }}</text>
-        </view>
-        <view
-          class="see-trip-card__button see-trip-card__button--primary"
-          :class="{ 'see-trip-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedApprove"
-          @tap.stop="handleApprove"
-        >
-          <text class="see-trip-card__button-text see-trip-card__button-text--primary">{{ resolvedApprove }}</text>
-        </view>
-      </template>
+    <view v-if="isShowActions" class="see-trip-card__footer">
       <view
-        v-else-if="isPending"
-        class="see-trip-card__button see-trip-card__button--withdraw"
-        :class="{ 'see-trip-card__button--disabled': isDisabled }"
-        role="button"
-        :aria-disabled="isDisabled"
-        :aria-label="resolvedWithdraw"
-        @tap.stop="handleWithdraw"
-      >
-        <text class="see-trip-card__button-text see-trip-card__button-text--withdraw">{{ resolvedWithdraw }}</text>
-      </view>
-      <view
-        v-else
+        v-for="button in buttons"
+        :key="button.id"
         class="see-trip-card__button"
-        :class="{ 'see-trip-card__button--disabled': isDisabled }"
+        :class="[button.buttonClass, { 'see-trip-card__button--disabled': isDisabled }]"
         role="button"
         :aria-disabled="isDisabled"
-        :aria-label="resolvedDetail"
-        @tap.stop="handleDetail"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
       >
-        <text class="see-trip-card__button-text">{{ resolvedDetail }}</text>
+        <text class="see-trip-card__button-text" :class="button.textClass">{{ button.label }}</text>
       </view>
     </view>
   </view>
@@ -112,8 +80,8 @@
  * @tutorial https://www.seeuui.cn/components/trip-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { SeeTripCardEmits, SeeTripCardExpose, SeeTripCardProps, TripCardStatus } from './type'
+import { useRecordCard, useCardCopy } from '../../utils/shared/record-card'
+import type { SeeTripCardEmits, SeeTripCardExpose, SeeTripCardProps } from './type'
 
 defineOptions({ name: 'SeeTripCard' })
 
@@ -143,86 +111,35 @@ const props = withDefaults(defineProps<SeeTripCardProps>(), {
 })
 
 const emit = defineEmits<SeeTripCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: TripCardStatus[] = ['pending', 'approved', 'rejected', 'ongoing', 'completed', 'canceled']
-
-const resolvedStatus = computed<TripCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'pending'))
-
-const isPending = computed(() => resolvedStatus.value === 'pending')
-
-const showActions = computed(() => props.isShowActions)
-
-const statusText = computed(() => {
-  const map: Record<TripCardStatus, string> = {
-    pending: 'tripCard.statusPending',
-    approved: 'tripCard.statusApproved',
-    rejected: 'tripCard.statusRejected',
-    ongoing: 'tripCard.statusOngoing',
-    completed: 'tripCard.statusCompleted',
-    canceled: 'tripCard.statusCanceled'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedWithdraw = computed(() => props.withdrawText || t('tripCard.withdraw'))
-
-const resolvedApprove = computed(() => props.approveText || t('tripCard.approve'))
-
-const resolvedReject = computed(() => props.rejectText || t('tripCard.reject'))
-
-const resolvedDetail = computed(() => props.detailText || t('tripCard.detail'))
-
-const resolvedCopy = computed(() => props.copyText || t('tripCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.tripNo && !props.isDisabled)
+const card = useRecordCard(props, emit, 'tripCard', ['pending', 'approved', 'rejected', 'ongoing', 'completed', 'canceled'])
+const { t, resolvedStatus, statusText, handleClick } = card
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'tripNo', () => t('tripCard.copy'))
 
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('tripCard.title'), props.title, props.tripNo, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleWithdraw = () => {
-  if (props.isDisabled || !isPending.value || props.isApprover) return
-  emit('onWithdraw')
-}
-
-const handleApprove = () => {
-  if (props.isDisabled || !isPending.value || !props.isApprover) return
-  emit('onApprove')
-}
-
-const handleReject = () => {
-  if (props.isDisabled || !isPending.value || !props.isApprover) return
-  emit('onReject')
-}
-
-const handleDetail = () => {
-  if (props.isDisabled || isPending.value) return
-  emit('onDetail', resolvedStatus.value)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const no = String(props.tripNo)
-  uni.setClipboardData({
-    data: no,
-    success: () => emit('onCopy', no)
-  })
-}
+const { buttons, run } = card.useActions(
+  {
+    withdraw: () => emit('onWithdraw'),
+    approve: () => emit('onApprove'),
+    reject: () => emit('onReject'),
+    detail: (status) => emit('onDetail', status)
+  },
+  (status) => {
+    if (status !== 'pending') return [['detail', 'plain']]
+    return props.isApprover ? ['reject', ['approve', 'primary']] : ['withdraw']
+  }
+)
 
 defineExpose<SeeTripCardExpose>({
   get status() {
     return resolvedStatus.value
   },
-  withdraw: handleWithdraw,
-  approve: handleApprove,
-  reject: handleReject,
+  withdraw: () => run('withdraw'),
+  approve: () => run('approve'),
+  reject: () => run('reject'),
   copy: handleCopy
 })
 </script>
@@ -230,56 +147,16 @@ defineExpose<SeeTripCardExpose>({
 <style lang="scss" scoped>
 @import '../../utils/shared/_record-card.scss';
 
-@include see-card-frame('.see-trip-card');
+@include see-card-frame('.see-trip-card', $title: title);
 
-.see-trip-card__title {
-  @include see-card-title;
-}
-
-.see-trip-card__status {
-  @include see-card-status;
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
-
-.see-trip-card--approved .see-trip-card__status,
-.see-trip-card--completed .see-trip-card__status {
-  color: var(--see-success-dark, #00b42a);
-  background: var(--see-success-light, #e8ffea);
-}
-
-.see-trip-card--ongoing .see-trip-card__status {
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-trip-card--rejected .see-trip-card__status {
-  color: var(--see-error-dark, #f53f3f);
-  background: var(--see-error-light, #ffece8);
-}
-
-.see-trip-card--canceled .see-trip-card__status {
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
+@include see-card-statuses('.see-trip-card', warning, (approved completed: success, ongoing: primary, rejected: danger, canceled: muted));
 
 @include see-card-number('.see-trip-card');
 
-.see-trip-card__meta-row {
-  @include see-card-row;
-  margin-top: 12rpx;
-}
-
-.see-trip-card__applicant {
-  margin-top: 20rpx;
-}
-
-.see-trip-card__label {
-  @include see-card-label;
-}
-
-.see-trip-card__meta-text {
-  @include see-card-text;
+@include see-card-meta-rows('.see-trip-card') {
+  .see-trip-card__applicant {
+    margin-top: 20rpx;
+  }
 }
 
 .see-trip-card__budget-text {
@@ -310,13 +187,7 @@ defineExpose<SeeTripCardExpose>({
 }
 
 .see-trip-card__city-text {
-  overflow: hidden;
-  max-width: 100%;
-  font-size: 34rpx;
-  font-weight: 600;
-  color: var(--see-main-color, #1d2129);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-time-text(34rpx);
 }
 
 .see-trip-card__route-arrow {
@@ -328,33 +199,13 @@ defineExpose<SeeTripCardExpose>({
   color: var(--see-primary, #165dff);
 }
 
-.see-trip-card__time {
-  @include see-card-time-panel;
-}
-
-@include see-card-time-columns('.see-trip-card');
-
-.see-trip-card__time-text {
-  @include see-card-time-text;
-}
-
-@include see-card-duration('.see-trip-card');
+@include see-card-time('.see-trip-card');
 
 .see-trip-card__reason {
   @include see-card-description;
 }
 
-@include see-card-actions('.see-trip-card');
-
-.see-trip-card__button--withdraw,
-.see-trip-card__button--reject {
-  border-color: var(--see-border-three-color, #c9cdd4);
-}
-
-.see-trip-card__button-text--withdraw,
-.see-trip-card__button-text--reject {
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-actions('.see-trip-card', withdraw reject);
 
 @include see-card-button-states('.see-trip-card');
 </style>

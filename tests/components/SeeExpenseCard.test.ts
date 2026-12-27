@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeExpenseCard from '../../uni_modules/see-u-ui/components/see-expense-card/see-expense-card.vue'
 
 const base = {
@@ -14,12 +15,9 @@ const base = {
   status: 'draft' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { setClipboardData, expectCopy, expectAria } = setupCardChecks('see-expense-card', (props) =>
+  mount(SeeExpenseCard, { props: { ...base, ...props } })
+)
 
 describe('SeeExpenseCard', () => {
   it('renders title, expense no, applicant, category, date, amount, item count and note', () => {
@@ -86,23 +84,7 @@ describe('SeeExpenseCard', () => {
   })
 
   it('copies expense no and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeExpenseCard, { props: base })
-    await wrapper.find('.see-expense-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('BX202612250001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['BX202612250001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeExpenseCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-expense-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeExpenseCard, { props: { ...base, copyText: '复制单号' } })
-    expect(custom.find('.see-expense-card__copy-text').text()).toBe('复制单号')
+    await expectCopy('BX202612250001', '复制单号')
   })
 
   it('draft edit and submit emit without onClick; card tap emits onClick', async () => {
@@ -186,12 +168,6 @@ describe('SeeExpenseCard', () => {
     await drb[1].trigger('tap')
     expect(disabledRejected.emitted('onDetail')).toBeUndefined()
     expect(disabledRejected.emitted('onEdit')).toBeUndefined()
-    const aria = mount(SeeExpenseCard, { props: { ...base, ariaLabel: '我的报销' } })
-    expect(aria.attributes('aria-label')).toBe('我的报销')
-    const auto = mount(SeeExpenseCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Expense 上海出差报销 BX202612250001 Draft')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-expense-card__button').attributes('role')).toBe('button')
-    expect(auto.find('.see-expense-card__copy').attributes('role')).toBe('button')
+    expectAria('我的报销', 'Expense 上海出差报销 BX202612250001 Draft')
   })
 })

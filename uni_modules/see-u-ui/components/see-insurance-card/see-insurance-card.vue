@@ -61,8 +61,9 @@
  * @tutorial https://www.seeuui.cn/components/insurance-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { InsuranceCardStatus, SeeInsuranceCardEmits, SeeInsuranceCardExpose, SeeInsuranceCardProps } from './type'
+import { useSingleActionCard, useCardCopy } from '../../utils/shared/record-card'
+import { cardDecimals, toAmount } from '../../utils/shared/card-values'
+import type { SeeInsuranceCardEmits, SeeInsuranceCardExpose, SeeInsuranceCardProps } from './type'
 
 defineOptions({ name: 'SeeInsuranceCard' })
 
@@ -87,31 +88,21 @@ const props = withDefaults(defineProps<SeeInsuranceCardProps>(), {
 })
 
 const emit = defineEmits<SeeInsuranceCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: InsuranceCardStatus[] = ['pending', 'active', 'expired', 'surrendered']
-
-const resolvedStatus = computed<InsuranceCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'pending'))
-
-const toAmount = (value: number | string) => {
-  const n = Number(value)
-  if (!Number.isFinite(n)) return 0
-  return Math.max(0, n)
-}
+const { t, resolvedStatus, statusText, handleClick, resolvedButton, handleAction } = useSingleActionCard(props, emit, 'insuranceCard', 'pending', {
+  pending: 'view',
+  active: 'claim',
+  expired: 'renew',
+  surrendered: 'detail'
+})
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'policyNo', () => t('insuranceCard.copy'))
 
 const coverageValue = computed(() => toAmount(props.coverage))
 
 const premiumValue = computed(() => toAmount(props.premium))
 
-const decimalsValue = computed(() => {
-  const n = Number(props.decimals)
-  if (!Number.isFinite(n)) return 2
-  return Math.min(4, Math.max(0, Math.floor(n)))
-})
+const coverageText = computed(() => coverageValue.value.toFixed(cardDecimals(props.decimals)))
 
-const coverageText = computed(() => coverageValue.value.toFixed(decimalsValue.value))
-
-const premiumText = computed(() => premiumValue.value.toFixed(decimalsValue.value))
+const premiumText = computed(() => premiumValue.value.toFixed(cardDecimals(props.decimals)))
 
 const showCoverage = computed(() => coverageValue.value > 0)
 
@@ -127,54 +118,10 @@ const showDaysLeft = computed(() => resolvedStatus.value === 'active' && daysLef
 
 const daysLeftText = computed(() => t('insuranceCard.daysLeft').replace('{days}', String(daysLeftValue.value)))
 
-const statusText = computed(() => {
-  const map: Record<InsuranceCardStatus, string> = {
-    pending: 'insuranceCard.statusPending',
-    active: 'insuranceCard.statusActive',
-    expired: 'insuranceCard.statusExpired',
-    surrendered: 'insuranceCard.statusSurrendered'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedButton = computed(() => {
-  if (props.buttonText) return props.buttonText
-  const map: Record<InsuranceCardStatus, string> = {
-    pending: 'insuranceCard.view',
-    active: 'insuranceCard.claim',
-    expired: 'insuranceCard.renew',
-    surrendered: 'insuranceCard.detail'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedCopy = computed(() => props.copyText || t('insuranceCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.policyNo && !props.isDisabled)
-
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('insuranceCard.title'), props.policyName, props.policyNo, statusText.value].filter(Boolean).join(' ')
 })
-
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleAction = () => {
-  if (props.isDisabled) return
-  emit('onAction', resolvedStatus.value)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const no = String(props.policyNo)
-  uni.setClipboardData({
-    data: no,
-    success: () => emit('onCopy', no)
-  })
-}
 
 defineExpose<SeeInsuranceCardExpose>({
   get status() {
@@ -194,115 +141,24 @@ defineExpose<SeeInsuranceCardExpose>({
 </script>
 
 <style lang="scss" scoped>
-.see-insurance-card {
-  padding: 24rpx;
-  border-radius: 20rpx;
-  background: #fff;
-  box-sizing: border-box;
-}
+@import '../../utils/shared/_record-card.scss';
 
-.see-insurance-card--disabled {
-  opacity: 0.55;
-}
+@include see-card-frame('.see-insurance-card', $themed: false, $title: name);
 
-.see-insurance-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
-}
+@include see-card-statuses(
+  '.see-insurance-card',
+  muted,
+  (
+    pending: warning,
+    active: success,
+    surrendered: danger
+  ),
+  $themed: false
+);
 
-.see-insurance-card__name {
-  overflow: hidden;
-  flex: 1;
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #1d2129;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+@include see-card-number('.see-insurance-card', $themed: false);
 
-.see-insurance-card__status {
-  flex-shrink: 0;
-  padding: 4rpx 14rpx;
-  border-radius: 8rpx;
-  font-size: 22rpx;
-  color: #86909c;
-  background: #f2f3f5;
-}
-
-.see-insurance-card--pending .see-insurance-card__status {
-  color: #ff7d00;
-  background: #fff7e8;
-}
-
-.see-insurance-card--active .see-insurance-card__status {
-  color: #00b42a;
-  background: #e8ffea;
-}
-
-.see-insurance-card--surrendered .see-insurance-card__status {
-  color: #f53f3f;
-  background: #ffece8;
-}
-
-.see-insurance-card__no-row {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  margin-top: 12rpx;
-}
-
-.see-insurance-card__no {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: #4e5969;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.see-insurance-card__copy {
-  flex-shrink: 0;
-  padding: 2rpx 12rpx;
-  border: 1rpx solid #c9cdd4;
-  border-radius: 6rpx;
-}
-
-.see-insurance-card__copy-text {
-  font-size: 20rpx;
-  color: #4e5969;
-}
-
-.see-insurance-card__meta {
-  display: flex;
-  flex-direction: column;
-  gap: 8rpx;
-  margin-top: 20rpx;
-  padding: 16rpx 20rpx;
-  border-radius: 12rpx;
-  background: #f7f8fa;
-}
-
-.see-insurance-card__meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
-}
-
-.see-insurance-card__label {
-  flex-shrink: 0;
-  font-size: 24rpx;
-  color: #86909c;
-}
-
-.see-insurance-card__meta-text {
-  overflow: hidden;
-  font-size: 24rpx;
-  color: #4e5969;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+@include see-card-meta-panel('.see-insurance-card');
 
 .see-insurance-card__amounts {
   display: flex;
@@ -324,10 +180,7 @@ defineExpose<SeeInsuranceCardExpose>({
 }
 
 .see-insurance-card__footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
+  @include see-card-row;
   margin-top: 20rpx;
 }
 
@@ -341,38 +194,5 @@ defineExpose<SeeInsuranceCardExpose>({
   color: #ff7d00;
 }
 
-.see-insurance-card__button {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  min-width: 140rpx;
-  padding: 10rpx 28rpx;
-  border: 1rpx solid #165dff;
-  border-radius: 999rpx;
-  background: #fff;
-  box-sizing: border-box;
-}
-
-.see-insurance-card__button-text {
-  font-size: 26rpx;
-  color: #165dff;
-}
-
-.see-insurance-card--active .see-insurance-card__button {
-  background: #165dff;
-}
-
-.see-insurance-card--active .see-insurance-card__button-text {
-  color: #fff;
-}
-
-.see-insurance-card__button--disabled {
-  border-color: #e5e6eb;
-  background: #f2f3f5;
-}
-
-.see-insurance-card__button--disabled .see-insurance-card__button-text {
-  color: #c9cdd4;
-}
+@include see-card-single-action('.see-insurance-card', active, $fixed: true);
 </style>
