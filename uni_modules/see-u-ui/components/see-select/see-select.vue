@@ -578,12 +578,21 @@ function handleSearchConfirm(): void {
 /** 每次渲染只计算一次每行的选中状态，插槽仍接收原始选项。 */
 function optionRows(options: DisplayOption[]) {
   const values = selectedValues.value
-  // 小列表和虚拟窗口直接查找，分组大列表在本次渲染内共享索引。
-  const set = values.length > 32 && options.length > 32 ? new Set(values) : null
-  return options.map((item) => {
-    const value = item.value
-    return { item, value, selected: !item.isGroup && (set ? set.has(value) : values.includes(value)) }
-  })
+  const rows = options.map((item) => ({ item, value: item.value, selected: false }))
+  // 小列表和虚拟窗口直接查找。分组多选只索引本次展示的选项，全部命中后提前结束。
+  let missing: Set<string | number> | undefined
+  if (values.length > 32 && rows.length > 32) {
+    missing = new Set()
+    for (const { item, value } of rows) if (!item.isGroup) missing.add(value)
+    for (const value of values) {
+      missing.delete(value)
+      if (!missing.size) break
+    }
+  }
+  for (const row of rows) {
+    row.selected = !row.item.isGroup && (missing ? !missing.has(row.value) : values.includes(row.value))
+  }
+  return rows
 }
 
 /** ---------- 生命周期 ---------- */

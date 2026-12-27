@@ -108,6 +108,21 @@ describe('SeeSelect', () => {
     wrapper.unmount()
   })
 
+  it('stops scanning saved values once all remote results are checked', async () => {
+    const values = Array.from({ length: 1000 }, (_, i) => i)
+    const last = vi.fn(() => 999)
+    Object.defineProperty(values, 999, { get: last })
+    const children = Array.from({ length: 40 }, (_, value) => ({ value, label: String(value) }))
+    const wrapper = mount(SeeSelect, {
+      props: { options: [{ value: 'group', label: 'Group', children }], isRemote: true, isMultiple: true, maxTagCount: 0, modelValue: values }
+    })
+    last.mockClear()
+    await wrapper.get('.see-select__trigger').trigger('click')
+    expect(wrapper.findAll('.see-select__option.is-selected')).toHaveLength(40)
+    expect(last).not.toHaveBeenCalled()
+    wrapper.unmount()
+  })
+
   it('does not open when disabled', async () => {
     const wrapper = mount(SeeSelect, { props: { options, isDisabled: true } })
     await wrapper.find('.see-select__trigger').trigger('click')
