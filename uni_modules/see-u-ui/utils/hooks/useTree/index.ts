@@ -76,13 +76,22 @@ export function useTree(options: UseTreeOptions): UseTreeReturn {
   return createTree(options)
 }
 
-/** 虚拟窗口按需补齐勾选状态，独立使用 useTree 时仍返回完整的节点快照。 */
+/** 虚拟窗口按需补齐行状态，独立使用 useTree 时仍返回完整的节点快照。 */
 export function useTreeView(options: UseTreeOptions, isVirtual: () => boolean) {
   const tree = createTree(options, isVirtual)
-  const { keyField = 'id' } = options
+  const { keyField = 'id', childrenField = 'children', isLazy } = options
   const visibleFlatNodes = computed(() => tree.flatNodes.value.filter((row) => row.visible))
   const isVirtualChecked = (row: FlatNode) => tree.checkedKeys.value.has(row.node[keyField])
-  return { ...tree, visibleFlatNodes, isVirtualChecked }
+  const projectVirtualRow = (row: FlatNode): FlatNode => {
+    const key = row.node[keyField]
+    const result = { ...row, checked: tree.checkedKeys.value.has(key), expanded: tree.expandedKeys.value.has(key) }
+    if (isLazy && !(childrenField in row.node)) {
+      result.isLeaf = row.node.isLeaf === true
+      result.hasChildren = !result.isLeaf
+    }
+    return result
+  }
+  return { ...tree, visibleFlatNodes, isVirtualChecked, projectVirtualRow }
 }
 
 function createTree(options: UseTreeOptions, isVirtual?: () => boolean): UseTreeReturn {
@@ -144,39 +153,46 @@ function createTree(options: UseTreeOptions, isVirtual?: () => boolean): UseTree
           if (raw === order) raw = order.slice()
           raw[i] = node
         }
+        // 无子树的节点不影响可见范围。虚拟窗口只需在渲染时补齐本行状态。
+        if (view && !(childrenField in node)) continue
         const key = Object.getOwnPropertyDescriptor(node, keyField)?.value
         const children = Object.getOwnPropertyDescriptor(node, childrenField)
         // getter、自动解包的 ref 和继承字段由正常遍历求值。
         if (typeof key !== 'string' && typeof key !== 'number') return false
         if (children ? !('value' in children) : childrenField in node) return false
         if (children?.value != null && !Array.isArray(children.value)) return false
-        const leaf = view ? Object.getOwnPropertyDescriptor(node, 'isLeaf') : undefined
-        if (view && (leaf ? !('value' in leaf) : 'isLeaf' in node)) return false
-        keys.push(key)
-        // 普通叶节点只记录主键，避免每个节点再创建一个对象。
-        if (children || leaf) shape[i] = { children: children?.value, leaf: leaf?.value, count: view ? children?.value?.length : undefined }
+        const leaf = view && children ? Object.getOwnPropertyDescriptor(node, 'isLeaf') : undefined
+        if (view && children && (leaf ? !('value' in leaf) || typeof leaf.value === 'object' : 'isLeaf' in node)) return false
+        keys[i] = key
+        if (children) shape[i] = { children: children?.value, leaf: leaf?.value, count: view ? children?.value?.length : undefined }
       }
       branches.push({ list, order, raw, keys, shape })
       return true
+    }
+    const sameField = (node: TreeNode, field: string, value: unknown) => {
+      const prop = Object.getOwnPropertyDescriptor(node, field)
+      return prop ? 'value' in prop && prop.value === value : value === undefined && !(field in node)
     }
     const current = () => {
       for (let j = 0; j < branches.length; j++) {
         const { list, order, raw, keys, shape } = branches[j]
         if (list.length !== order.length) return false
-        if (!shape.length) {
-          // 同层全为普通叶子时，不必逐项查询稀疏的结构信息。
+        if (view && !shape.length) {
           for (let i = 0; i < list.length; i++) {
-            const node = raw[i]
-            if (list[i] !== order[i] || node[keyField] !== keys[i] || node[childrenField] !== undefined || (view && node.isLeaf !== undefined))
-              return false
+            if (list[i] !== order[i] || childrenField in raw[i]) return false
           }
           continue
         }
         for (let i = 0; i < list.length; i++) {
           const node = raw[i]
           const saved = shape[i]
-          if (list[i] !== order[i] || node[keyField] !== keys[i] || node[childrenField] !== saved?.children) return false
-          if (view && (node.isLeaf !== saved?.leaf || saved?.children?.length !== saved?.count)) return false
+          if (list[i] !== order[i]) return false
+          if (view && !saved) {
+            if (childrenField in node) return false
+            continue
+          }
+          if (Object.getOwnPropertyDescriptor(node, keyField)?.value !== keys[i] || !sameField(node, childrenField, saved?.children)) return false
+          if (view && saved && (!sameField(node, 'isLeaf', saved?.leaf) || saved?.children?.length !== saved?.count)) return false
         }
       }
       return true

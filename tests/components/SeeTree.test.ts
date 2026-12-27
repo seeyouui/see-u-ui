@@ -309,6 +309,63 @@ describe('SeeTree', () => {
     }
   )
 
+  it('虚拟树响应原对象上新增的主键和子树访问器', async () => {
+    const leaf = { id: 2, label: '叶' }
+    const data = reactive([{ id: 1, label: '根', children: [leaf] }])
+    const wrapper = mountWithProps(SeeTree, { data, isVirtual: true, isCheckable: true })
+    wrapper.vm.setExpandedKeys([1, 3])
+    await nextTick()
+    Object.defineProperty(leaf, 'id', {
+      get() {
+        return isReactive(this) ? 3 : 2
+      }
+    })
+    await wrapper.setProps({ modelValue: [3] })
+    expect(wrapper.findAll('.see-tree__node')[1].classes()).toContain('see-tree__node--expanded')
+    const children = [{ id: 4, label: '孙节点' }]
+    Object.defineProperty(leaf, 'children', {
+      get() {
+        return isReactive(this) ? children : undefined
+      }
+    })
+    await wrapper.get('.see-tree__checkbox').trigger('tap')
+    expect(wrapper.text()).toContain('孙节点')
+    wrapper.unmount()
+  })
+
+  it('已建立的勾选索引能发现新访问器返回的匹配节点', () => {
+    const data = Array.from({ length: 5 }, (_, id) => ({ id, label: String(id) }))
+    const wrapper = mountWithProps(SeeTree, { data, isVirtual: true, isCheckable: true, modelValue: [9] })
+    const read = () => wrapper.vm.getCheckedNodes().map((node) => node.label)
+    expect(read()).toEqual([])
+    expect(read()).toEqual([])
+    Object.defineProperty(data[3], 'id', {
+      get() {
+        return isReactive(this) ? 9 : 3
+      }
+    })
+    expect(read()).toEqual(['3'])
+    wrapper.unmount()
+  })
+
+  it('更新缩进或相邻标签时，虚拟树按原对象上的最新主键刷新勾选状态', async () => {
+    const children = Array.from({ length: 140 }, (_, id) => ({ id, label: String(id) }))
+    const data = reactive([{ id: -1, label: '根', children }])
+    const wrapper = mountWithProps(SeeTree, { data, isVirtual: true, isCheckable: true, modelValue: [5] })
+    wrapper.vm.expandAll()
+    await nextTick()
+    const checked = () => wrapper.find('.see-tree__checkbox--checked').exists()
+    expect(checked()).toBe(true)
+    children[5].id = 800
+    await wrapper.setProps({ indent: 32 })
+    expect(checked()).toBe(false)
+    children[5].id = 5
+    data[0].children[0].label = '同级'
+    await nextTick()
+    expect(checked()).toBe(true)
+    wrapper.unmount()
+  })
+
   it('勾选事件中可立即滚动到新加入虚拟树的子节点', async () => {
     const children = Array.from({ length: 100 }, (_, id) => ({ id, label: String(id) }))
     const data = [{ id: -1, label: '根', children }]
