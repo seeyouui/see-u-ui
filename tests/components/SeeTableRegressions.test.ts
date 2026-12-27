@@ -174,6 +174,35 @@ describe('SeeTable regressions', () => {
     wrapper.unmount()
   })
 
+  it('only resolves the selected indexes when no row key is configured', async () => {
+    let visits = 0
+    const rows = Array.from({ length: 200 }, (_, id) => ({ id, name: 'Row ' + id, age: id }))
+    const data = reactive(
+      new Proxy(rows, {
+        get(target, key, receiver) {
+          if (key === '180') visits++
+          return Reflect.get(target, key, receiver)
+        },
+        has(target, key) {
+          if (key === '180') visits++
+          return Reflect.has(target, key)
+        }
+      })
+    )
+    const wrapper = mount(SeeTable, {
+      props: { data, columns: simpleColumns, height: 200, selectable: true, defaultSelectedKeys: [199, '1', 999] }
+    })
+    rows.reverse()
+    visits = 0
+    await wrapper.get('.see-table__row .see-table__checkbox').trigger('tap')
+    expect(visits).toBe(0)
+    expect(wrapper.emitted('onSelectionChange')![0]).toEqual([
+      [199, '1', 999, 0],
+      [data[0], data[199]]
+    ])
+    wrapper.unmount()
+  })
+
   it('uses current rows when the original array changes outside the Vue proxy', async () => {
     const raw = Array.from({ length: 200 }, (_, id) => ({ id, name: 'Row ' + id, age: id }))
     const wrapper = mount(SeeTable, {

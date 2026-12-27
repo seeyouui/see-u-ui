@@ -50,12 +50,14 @@ export function useTableSelection<T = unknown>(options: UseTableSelectionOptions
 
   const getRowKey = useTableRowKey(options.rowKey)
 
+  type Key = string | number
   const minIndexedRows = 128
 
   // 当前数据的所有 key
   const dataKeys = computed(() => {
     const data = options.data.value
-    const indexable = data.length >= minIndexedRows && isReactive(data) && !isShallow(data) && typeof options.rowKey.value !== 'function'
+    const field = options.rowKey.value
+    const indexable = field && typeof field === 'string' && data.length >= minIndexedRows && isReactive(data) && !isShallow(data)
     // 在生成主键时记录行引用，以识别第一次勾选之前绕过代理的替换。
     const order = indexable ? new Array<T>(data.length) : null
     const keys = data.map((row, i) => {
@@ -69,10 +71,24 @@ export function useTableSelection<T = unknown>(options: UseTableSelectionOptions
   const positions = computed(() => {
     const { keys, order } = dataKeys.value
     const field = options.rowKey.value
-    if (!order || typeof field === 'function') return null
     const data = options.data.value
     const raw = toRaw(data)
-    const index = new Map<string | number, number>()
+    // 默认键就是行下标，无需为整张表建 Map 或读取未选中的行。
+    if (!field) {
+      const find = (key: Key) => (typeof key === 'number' && keys[key] === key ? key : undefined)
+      const current = (selected: Set<Key>) => {
+        if (raw.length !== keys.length) return false
+        for (const key of selected) {
+          if (typeof key !== 'number' || !Number.isInteger(key) || key < 0 || key >= raw.length) continue
+          const slot = Object.getOwnPropertyDescriptor(raw, key)
+          if (!slot || !('value' in slot) || find(key) === undefined) return false
+        }
+        return true
+      }
+      return { find, current }
+    }
+    if (!order || typeof field === 'function') return null
+    const index = new Map<Key, number>()
     for (let i = 0; i < keys.length; i++) {
       if (!(i in keys)) return null
       index.set(keys[i], i)
@@ -86,9 +102,7 @@ export function useTableSelection<T = unknown>(options: UseTableSelectionOptions
           // 数组槽位或行字段可在索引建立后变成访问器。接收者或行引用变化时交还 Vue 逐行求值。
           const row = raw[i]
           if (row !== order[i] || Reflect.get(raw, i, data) !== row) return false
-          if (field) {
-            if (row == null || Object.getOwnPropertyDescriptor(row, field)?.value !== keys[i]) return false
-          } else if (!(i in raw)) return false
+          if (row == null || Object.getOwnPropertyDescriptor(row, field)?.value !== keys[i]) return false
         }
       } catch {
         // 访问器可能只接受特定的 this。回到原 filter 路径，由它决定是否应抛错。
@@ -96,12 +110,12 @@ export function useTableSelection<T = unknown>(options: UseTableSelectionOptions
       }
       return true
     }
-    return { index, current }
+    return { find: (key: Key) => index.get(key), current }
   })
 
   const sparseIndex = (size: number) => {
     const length = options.data.value.length
-    return length >= minIndexedRows && size > 0 && size * 4 < length ? positions.value : null
+    return (length >= minIndexedRows || !options.rowKey.value) && size > 0 && size * 4 < length ? positions.value : null
   }
 
   // 是否全选
@@ -118,9 +132,9 @@ export function useTableSelection<T = unknown>(options: UseTableSelectionOptions
     if (keys.length === 0) return false
     const set = selectedKeySet.value
     if (!set.size) return false
-    const index = sparseIndex(set.size)?.index
-    if (index) {
-      for (const key of set) if (index.has(key)) return true
+    const find = sparseIndex(set.size)?.find
+    if (find) {
+      for (const key of set) if (find(key) !== undefined) return true
       return false
     }
     const selectedCount = keys.filter((k) => set.has(k)).length
@@ -144,11 +158,11 @@ export function useTableSelection<T = unknown>(options: UseTableSelectionOptions
 
     const data = options.data.value
     const cache = sparseIndex(set.size)
-    if (cache?.current()) {
+    if (cache?.current(set)) {
       // key 保持选择顺序，事件中的行按当前显示顺序返回，不包含跨页 key。
       const matches: number[] = []
       for (const k of set) {
-        const i = cache.index.get(k)
+        const i = cache.find(k)
         if (i !== undefined) matches.push(i)
       }
       updateSelection(
