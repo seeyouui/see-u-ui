@@ -4,6 +4,33 @@
  */
 import type { FormRule, ValidateError, ValidateResult } from './form-types'
 
+type Rules = Record<string, FormRule | FormRule[]>
+
+function sameOption(a: unknown, b: unknown): boolean {
+  if (Object.is(a, b)) return true
+  if (Array.isArray(a) && Array.isArray(b)) {
+    return a.length === b.length && a.every((value, i) => Object.is(value, b[i]))
+  }
+  return a instanceof RegExp && b instanceof RegExp && a.source === b.source && a.flags === b.flags && a.lastIndex === b.lastIndex
+}
+
+/** 父组件重渲染可能重新创建内联规则。只比较当前字段，函数和枚举成员仍按引用比较。 */
+export function sameFieldRules(before: Rules, after: Rules, name: string): boolean {
+  if (before === after || before[name] === after[name]) return true
+  const list = (rule?: FormRule | FormRule[]) => (Array.isArray(rule) ? rule : rule ? [rule] : [])
+  const left = list(before[name])
+  const right = list(after[name])
+  return (
+    left.length === right.length &&
+    left.every((rule, i) => {
+      const next = right[i]!
+      if (rule === next) return true
+      const keys = Object.keys(rule) as (keyof FormRule)[]
+      return keys.length === Object.keys(next).length && keys.every((key) => sameOption(rule[key], next[key]))
+    })
+  )
+}
+
 /**
  * 获取值的类型
  */

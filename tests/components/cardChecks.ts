@@ -80,7 +80,7 @@ export function setupCardChecks(name: string, mountCard: MountCard) {
   }
 
   const expectDisabledAction = () =>
-    expectDisabledActions(() => mountCard({ isDisabled: true }), { buttons: { default: 1 }, methods: [], events: ['onAction'] })
+    expectDisabledActions<'default', never>(() => mountCard({ isDisabled: true }), { buttons: { default: 1 }, methods: [], events: ['onAction'] })
 
   return { setClipboardData, expectCopy, expectAria, expectDisabledAction, expectDisabledActions }
 }

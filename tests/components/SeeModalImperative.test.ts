@@ -3,11 +3,12 @@ import { mount, type VueWrapper } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { modal, SeeModal } from '@/uni_modules/see-u-ui/components/see-modal'
 import { SeeToast, toast } from '@/uni_modules/see-u-ui/components/see-toast'
-import { t, useI18n } from '@/uni_modules/see-u-ui/locale'
+import { t } from '@/uni_modules/see-u-ui/locale'
 import type { ModalResult } from '@/uni_modules/see-u-ui/components/see-modal/type'
 
 // 演示页只引入所用的真实组件与 API，跳过导航栏原生调用。
-vi.mock('@/uni_modules/see-u-ui', () => ({ modal, toast, useI18n, useNavbarI18n: () => {} }))
+vi.mock('@/uni_modules/see-u-ui', () => ({ modal, toast }))
+vi.mock('@/uni_modules/see-u-ui/utils/hooks/useNavbarI18n', () => ({ useNavbarI18n: () => {} }))
 
 function observe(promise: Promise<ModalResult>) {
   const results: ModalResult[] = []

@@ -80,6 +80,54 @@ describe('SeeForm', () => {
     wrapper.unmount()
   })
 
+  it.each(['validate', 'validateField', 'change'])('keeps pending %s errors when a parent recreates equivalent rules', async (method) => {
+    const { rule, finish } = deferredRule()
+    const model = reactive({ name: 'initial' })
+    const wrapper = mount(SeeForm, { props: { model, rules: { name: [rule] } }, slots: nameSlot })
+    const pending = method === 'validate' ? wrapper.vm.validate() : method === 'validateField' ? wrapper.vm.validateField('name') : undefined
+    if (!pending) model.name = 'changed'
+    await nextTick()
+    await wrapper.setProps({ isDisabled: true, rules: { name: [{ ...rule }], other: { required: true } } })
+    finish('still invalid')
+    if (pending) expect((await pending).valid).toBe(false)
+    await flushPromises()
+    expect(wrapper.get('[role="alert"]').text()).toBe('still invalid')
+    wrapper.unmount()
+  })
+
+  it.each(['model', 'inline', 'enum', 'pattern', 'trigger'])('checks the actual field when the parent replaces %s', async (kind) => {
+    const { rule, finish } = deferredRule()
+    const rules = (next = false) => ({
+      name: [
+        {
+          ...rule,
+          trigger: [next && kind === 'trigger' ? ('blur' as const) : ('change' as const)],
+          enum: ['alice', next && kind === 'enum' ? 'jane' : 'bob'],
+          pattern: next && kind === 'pattern' ? /^alice$/ : /^[a-z]+$/i
+        }
+      ]
+    })
+    const wrapper = mount(SeeForm, { props: { model: { name: 'alice' }, rules: rules() }, slots: nameSlot })
+    const pending = wrapper.vm.validate()
+    await wrapper.setProps(kind === 'model' ? { model: { name: 'alice', age: 27 } } : { rules: rules(true) })
+    finish('unavailable')
+    expect((await pending).valid).toBe(false)
+    await nextTick()
+    expect(wrapper.find('[role="alert"]').exists()).toBe(kind === 'model' || kind === 'inline')
+    wrapper.unmount()
+  })
+
+  it('keeps the error for an unchanged field when another field gets a different rule', async () => {
+    const rule = { required: true, message: 'Name required' }
+    const wrapper = mount(SeeForm, { props: { model: { name: '' }, rules: { name: rule } }, slots: nameSlot })
+    const pending = wrapper.vm.validate()
+    await wrapper.setProps({ rules: { name: rule, age: { min: 18 } }, isDisabled: true })
+    expect((await pending).valid).toBe(false)
+    await nextTick()
+    expect(wrapper.get('[role="alert"]').text()).toBe('Name required')
+    wrapper.unmount()
+  })
+
   it.each(['model', 'rules'])('does not write old errors after replacing %s', async (changed) => {
     const { rule, finish } = deferredRule()
     const rules = { name: { asyncValidator: async (value: unknown) => (value === 'old' ? rule.asyncValidator() : true) } }

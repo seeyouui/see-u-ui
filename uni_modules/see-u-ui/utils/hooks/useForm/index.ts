@@ -6,7 +6,7 @@
 import { ref, provide, reactive, toRaw } from 'vue'
 import type { FormRule, FormItemInstance, FormContext, ValidateResult } from '../../shared/form-types'
 import { formKey } from '../../shared/form-keys'
-import { validateForm } from '../../shared/validate'
+import { sameFieldRules, validateForm } from '../../shared/validate'
 
 export interface UseFormOptions {
   /** 表单数据模型 */
@@ -97,9 +97,6 @@ export function useForm(options: UseFormOptions) {
   const runValidation = async (targets?: string[]): Promise<ValidateResult> => {
     const { model, rules } = formContext
     const result = await validateForm(options.model, options.rules || {}, targets)
-    // 等待期间表单整体换过数据或规则，保留此次返回值，避免污染当前字段。
-    if (model !== formContext.model || rules !== formContext.rules) return result
-
     const firstError = new Map<string, string>()
     for (const { field, message } of result.errors) {
       if (!firstError.has(field)) firstError.set(field, message)
@@ -109,6 +106,9 @@ export function useForm(options: UseFormOptions) {
       const name = field.field
       // 全量校验不标记无规则字段，局部校验只更新请求的字段。
       if (requested ? !requested.has(name) : !getRules(name).length) return
+      // 父组件可能只替换了其他字段，保留当前值及规则未变的校验结果。
+      if (model !== formContext.model && !Object.is(model[name], formContext.model[name])) return
+      if (!sameFieldRules(rules, formContext.rules, name)) return
       const message = firstError.get(name)
       field.validateStatus = message === undefined ? 'success' : 'error'
       field.validateMessage = message ?? ''
