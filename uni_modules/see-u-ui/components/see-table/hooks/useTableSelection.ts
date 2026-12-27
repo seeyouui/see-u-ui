@@ -78,10 +78,15 @@ export function useTableSelection<T = unknown>(options: UseTableSelectionOptions
       const find = (key: Key) => (typeof key === 'number' && keys[key] === key ? key : undefined)
       const current = (selected: Set<Key>) => {
         if (raw.length !== keys.length) return false
-        for (const key of selected) {
-          if (typeof key !== 'number' || !Number.isInteger(key) || key < 0 || key >= raw.length) continue
-          const slot = Object.getOwnPropertyDescriptor(raw, key)
-          if (!slot || !('value' in slot) || find(key) === undefined) return false
+        try {
+          for (const key of selected) {
+            if (typeof key !== 'number' || !Number.isInteger(key) || key < 0 || key >= raw.length) continue
+            // 自定义代理可能按接收者返回不同的行。此时用和展示列表一致的 filter 读取。
+            const slot = Object.getOwnPropertyDescriptor(raw, key)
+            if (!slot || !('value' in slot) || find(key) === undefined || raw[key] !== Reflect.get(raw, key, data)) return false
+          }
+        } catch {
+          return false
         }
         return true
       }
