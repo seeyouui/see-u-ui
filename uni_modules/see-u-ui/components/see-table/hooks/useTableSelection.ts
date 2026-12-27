@@ -2,7 +2,8 @@
  * useTableSelection
  * @description 表格行选择逻辑：多选、全选、受控/非受控、半选状态
  */
-import { computed, ref, type Ref } from 'vue'
+import { computed, isReactive, isShallow, ref, toRaw, type Ref } from 'vue'
+import { toggleRowKey, useTableRowKey } from './useTableRowKey'
 
 export interface UseTableSelectionOptions<T = unknown> {
   /** 当前展示数据（可能经过排序/分页） */
@@ -47,20 +48,42 @@ export function useTableSelection<T = unknown>(options: UseTableSelectionOptions
   // 选中 key 集合
   const selectedKeySet = computed(() => new Set(currentKeys.value))
 
-  // 获取行的 key
-  const getRowKey = (row: T, index: number): string | number => {
-    const rk = options.rowKey.value
-    if (typeof rk === 'function') return rk(row, index)
-    if (rk && typeof row === 'object' && row !== null) {
-      return ((row as Record<string, unknown>)[rk] as string | number) ?? index
-    }
-    return index
-  }
+  const getRowKey = useTableRowKey(options.rowKey)
 
   // 当前数据的所有 key
   const allDataKeys = computed(() => {
     return options.data.value.map((row, index) => getRowKey(row, index))
   })
+
+  // 仅在大表稀疏选择时按需建立索引。稀疏数组和重复 key 保留逐行选择语义。
+  const positions = computed(() => {
+    const data = options.data.value
+    const field = options.rowKey.value
+    if (!isReactive(data) || isShallow(data) || typeof field === 'function') return null
+    const raw = toRaw(data)
+    const index = new Map<string | number, number>()
+    const keys = allDataKeys.value
+    for (let i = 0; i < keys.length; i++) {
+      if (!(i in keys) || index.has(keys[i])) return null
+      // getter、原型字段和自动解包的 ref 仍通过代理取值。
+      if (field && (raw[i] == null || Object.getOwnPropertyDescriptor(raw[i], field)?.value !== keys[i])) return null
+      index.set(keys[i], i)
+    }
+    // 外部可能保留原始数组并绕过 Vue 调换行、增删或修改主键。
+    const current = () => {
+      if (raw.length !== keys.length) return false
+      for (let i = 0; i < raw.length; i++) {
+        if (field ? (raw[i] as Record<string, unknown>)?.[field] !== keys[i] : !(i in raw)) return false
+      }
+      return true
+    }
+    return { index, current }
+  })
+
+  const sparseIndex = (size: number) => {
+    const length = options.data.value.length
+    return length >= 128 && size > 0 && size * 4 < length ? positions.value : null
+  }
 
   // 是否全选
   const isAllSelected = computed(() => {
@@ -75,6 +98,12 @@ export function useTableSelection<T = unknown>(options: UseTableSelectionOptions
     const keys = allDataKeys.value
     if (keys.length === 0) return false
     const set = selectedKeySet.value
+    if (!set.size) return false
+    const index = sparseIndex(set.size)?.index
+    if (index) {
+      for (const key of set) if (index.has(key)) return true
+      return false
+    }
     const selectedCount = keys.filter((k) => set.has(k)).length
     return selectedCount > 0 && selectedCount < keys.length
   })
@@ -92,15 +121,24 @@ export function useTableSelection<T = unknown>(options: UseTableSelectionOptions
   /** 切换某行选中状态 */
   const toggleRow = (row: T, rowIndex: number) => {
     const key = getRowKey(row, rowIndex)
-    const set = new Set(currentKeys.value)
+    const set = toggleRowKey(currentKeys.value, key)
 
-    if (set.has(key)) {
-      set.delete(key)
-    } else {
-      set.add(key)
+    const data = options.data.value
+    const cache = sparseIndex(set.size)
+    if (cache?.current()) {
+      // key 保持选择顺序，事件中的行按当前显示顺序返回，不包含跨页 key。
+      const matches: number[] = []
+      for (const k of set) {
+        const i = cache.index.get(k)
+        if (i !== undefined) matches.push(i)
+      }
+      updateSelection(
+        Array.from(set),
+        matches.sort((a, b) => a - b).map((i) => data[i])
+      )
+      return
     }
-
-    const rows = options.data.value.filter((r, i) => set.has(getRowKey(r, i)))
+    const rows = set.size ? data.filter((r, i) => set.has(getRowKey(r, i))) : []
     updateSelection(Array.from(set), rows)
   }
 

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { nextTick } from 'vue'
+import { h, isReactive, nextTick, reactive, ref } from 'vue'
 import { mount } from '@vue/test-utils'
 import SeeTable from '@/uni_modules/see-u-ui/components/see-table/see-table.vue'
 
@@ -27,6 +27,147 @@ const simpleColumns = [
 ]
 
 describe('SeeTable regressions', () => {
+  it('honors kebab-case key bindings, including an empty array, until the parent accepts a change', async () => {
+    const keys = ref<number[]>([2])
+    const columns = [{ key: 'expand', title: '', type: 'expand' as const }, ...simpleColumns]
+    const wrapper = mount({
+      render: () =>
+        h(SeeTable, {
+          data: simpleData,
+          columns,
+          rowKey: 'id',
+          selectable: true,
+          expandable: true,
+          defaultSelectedKeys: [3],
+          'selected-keys': keys.value,
+          'expanded-keys': keys.value
+        })
+    })
+    const rows = () => wrapper.findAll('.see-table__row')
+    expect(rows()[1].find('.see-table__checkbox--checked').exists()).toBe(true)
+    expect(rows()[1].find('.see-table__expand-arrow--expanded').exists()).toBe(true)
+    const table = wrapper.getComponent(SeeTable)
+    await rows()[0].get('.see-table__checkbox').trigger('tap')
+    await rows()[0].get('.see-table__expand-icon').trigger('tap')
+    expect(table.emitted('onSelectionChange')![0]).toEqual([[2, 1], simpleData.slice(0, 2)])
+    expect(table.emitted('onExpandChange')![0]).toEqual([[2, 1], simpleData[0]])
+    expect(rows()[0].find('.see-table__checkbox--checked').exists()).toBe(false)
+    expect(rows()[0].find('.see-table__expand-arrow--expanded').exists()).toBe(false)
+    keys.value = []
+    await nextTick()
+    await rows()[0].get('.see-table__checkbox').trigger('tap')
+    await rows()[0].get('.see-table__expand-icon').trigger('tap')
+    expect(wrapper.find('.see-table__checkbox--checked, .see-table__expand-row').exists()).toBe(false)
+    wrapper.unmount()
+  })
+
+  it('shares the leaf columns between the header, body and selection column', () => {
+    let reads = 0
+    const children = [{ key: 'pick', title: '', type: 'selection' as const }, ...simpleColumns]
+    const columns = [
+      Object.defineProperty({ key: 'group', title: 'Group' }, 'children', {
+        get() {
+          reads++
+          return children
+        }
+      })
+    ]
+    const wrapper = mount(SeeTable, { props: { data: simpleData, columns } })
+    expect(wrapper.findAll('.see-table__row .see-table__checkbox')).toHaveLength(simpleData.length)
+    expect(wrapper.get('.see-table__header').text()).toContain('Group')
+    // One pass each for depth, header rows and leaf columns.
+    expect(reads).toBeLessThanOrEqual(3)
+    wrapper.unmount()
+  })
+
+  it('reuses virtual row keys for sparse selection and follows reactive edits, duplicate keys and sorting', async () => {
+    let reads = 0
+    const raw = Array.from({ length: 250 }, (_, id) => ({ id, name: 'Row ' + id, age: id }))
+    raw[249] = new Proxy(raw[249], {
+      get(row, field, receiver) {
+        if (field === 'id' && isReactive(receiver)) reads++
+        return Reflect.get(row, field, receiver)
+      }
+    })
+    const data = reactive(raw)
+    const wrapper = mount(SeeTable, {
+      props: { data, columns: simpleColumns, rowKey: 'id', height: 200, selectable: true, defaultSelectedKeys: ['other', 249] }
+    })
+    const select = () => wrapper.get('.see-table__row .see-table__checkbox').trigger('tap')
+    const last = () => wrapper.emitted<[Array<number | string>, TestRow[]]>('onSelectionChange')!.at(-1)!
+    expect(reads).toBeGreaterThan(0)
+    reads = 0
+    await select()
+    expect(reads).toBe(0)
+    expect(last()[0]).toEqual(['other', 249, 0])
+    expect(last()[1][0]).toBe(data[0])
+    expect(last()[1][1]).toBe(data[249])
+    data[90].id = 249
+    await select()
+    expect(last()).toEqual([
+      ['other', 249],
+      [data[90], data[249]]
+    ])
+    data[90].id = 90
+    data.reverse()
+    await nextTick()
+    await select()
+    expect(last()).toEqual([['other'], []])
+    expect(wrapper.get('.see-table__header .see-table__checkbox').classes()).not.toContain('see-table__checkbox--indeterminate')
+    wrapper.unmount()
+  })
+
+  it('uses current rows when the original array changes outside the Vue proxy', async () => {
+    const raw = Array.from({ length: 200 }, (_, id) => ({ id, name: 'Row ' + id, age: id }))
+    const wrapper = mount(SeeTable, {
+      props: { data: reactive(raw), columns: simpleColumns, rowKey: 'id', height: 200, selectable: true, defaultSelectedKeys: [199] }
+    })
+    raw[199].id = 999
+    raw[180].id = 199
+    await wrapper.get('.see-table__row .see-table__checkbox').trigger('tap')
+    expect(wrapper.emitted('onSelectionChange')![0]).toEqual([
+      [199, 0],
+      [raw[0], raw[180]]
+    ])
+    wrapper.unmount()
+  })
+
+  it.each([false, true])('keeps virtual indexes and original rows for slots and events (tree=%s)', async (tree) => {
+    const rows = Array.from({ length: 100 }, (_, id) => ({ id, name: 'Row ' + id, age: id }))
+    const data = tree ? [{ ...rows[0], children: rows.slice(1) }] : rows
+    const columns = [{ key: 'pick', title: '', type: 'selection' as const, width: 45 }, ...simpleColumns]
+    const wrapper = mount(SeeTable, {
+      props: { data, columns, tree, defaultExpandAll: true, rowKey: 'id', height: 200, virtual: true, rowHeight: 40 },
+      slots: { 'cell-name': ({ row, rowIndex, value }) => (row as TestRow).id + '/' + rowIndex + '/' + value }
+    })
+    wrapper.get('.see-table__wrapper').element.dispatchEvent(new CustomEvent('scroll', { detail: { scrollTop: 2000 } }))
+    await nextTick()
+    const row = wrapper.get('.see-table__row')
+    expect(row.text()).toContain('45/45/Row 45')
+    expect(row.get('.see-table__cell--selection').attributes('style')).toContain('45px')
+    await row.get('.see-table__checkbox').trigger('tap')
+    expect(wrapper.emitted('onSelectionChange')![0]).toEqual([[45], [rows[45]]])
+    await row.get('.see-table__cell:not(.see-table__cell--selection)').trigger('tap')
+    expect(wrapper.emitted('onCellClick')![0]).toEqual([rows[45], columns[1], 45])
+    expect(wrapper.emitted('onRowClick')).toBeUndefined()
+    await row.trigger('tap')
+    expect(wrapper.emitted('onRowClick')![0]).toEqual([rows[45], 45])
+    wrapper.unmount()
+  })
+
+  it('preserves cell state during selection and remounts it when switching table modes', async () => {
+    const Cell = { setup: vi.fn(() => () => h('span', 'cell')) }
+    const wrapper = mount(SeeTable, {
+      props: { data: simpleData.slice(0, 1), columns: simpleColumns, rowKey: 'id', selectable: true },
+      slots: { 'cell-name': () => h(Cell) }
+    })
+    await wrapper.get('.see-table__row .see-table__checkbox').trigger('tap')
+    expect(Cell.setup).toHaveBeenCalledTimes(1)
+    await wrapper.setProps({ tree: true })
+    expect(Cell.setup).toHaveBeenCalledTimes(2)
+    wrapper.unmount()
+  })
+
   it('only emits loaded rows from a partially populated virtual table', async () => {
     const data = new Array<TestRow>(1000)
     data[10] = simpleData[0]

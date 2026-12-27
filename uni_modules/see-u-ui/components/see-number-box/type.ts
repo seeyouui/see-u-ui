@@ -25,7 +25,7 @@ export interface NumberBoxProps {
   decimalLength?: number
   /** 尺寸 */
   size?: NumberBoxSize
-  /** 输入框宽度，默认 60 */
+  /** 输入框宽度，单位 rpx，默认 60 */
   inputWidth?: number
   /** 是否异步模式（外部控制值） */
   isAsync?: boolean

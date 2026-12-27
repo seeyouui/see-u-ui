@@ -3,6 +3,7 @@
  * @description 表格展开行逻辑：受控/非受控、toggle 展开/收起
  */
 import { computed, ref, type Ref } from 'vue'
+import { toggleRowKey, useTableRowKey } from './useTableRowKey'
 
 export interface UseTableExpandOptions<T = unknown> {
   /** 行唯一标识字段或函数 */
@@ -37,15 +38,7 @@ export function useTableExpand<T = unknown>(options: UseTableExpandOptions<T>): 
   // 展开 key 集合
   const expandedKeySet = computed(() => new Set(currentKeys.value))
 
-  // 获取行的 key
-  const getRowKey = (row: T, index: number): string | number => {
-    const rk = options.rowKey.value
-    if (typeof rk === 'function') return rk(row, index)
-    if (rk && typeof row === 'object' && row !== null) {
-      return ((row as Record<string, unknown>)[rk] as string | number) ?? index
-    }
-    return index
-  }
+  const getRowKey = useTableRowKey(options.rowKey)
 
   /** 判断某行是否展开 */
   const isRowExpanded = (row: T, rowIndex: number): boolean => {
@@ -55,21 +48,8 @@ export function useTableExpand<T = unknown>(options: UseTableExpandOptions<T>): 
   /** 切换某行展开状态 */
   const toggleExpand = (row: T, rowIndex: number) => {
     const key = getRowKey(row, rowIndex)
-    const oldKeys = [...currentKeys.value]
-    const set = new Set(oldKeys)
-
-    if (set.has(key)) {
-      set.delete(key)
-    } else {
-      set.add(key)
-    }
-
-    const newKeys = Array.from(set)
-
-    if (!isControlled.value) {
-      innerExpandedKeys.value = newKeys
-    }
-
+    const newKeys = Array.from(toggleRowKey(currentKeys.value, key))
+    if (!isControlled.value) innerExpandedKeys.value = newKeys
     options.onExpandChange(newKeys, row)
   }
 

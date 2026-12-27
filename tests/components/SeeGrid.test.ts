@@ -1,6 +1,7 @@
 import { h, nextTick } from 'vue'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeGrid from '../../uni_modules/see-u-ui/components/see-grid/see-grid.vue'
 import SeeGridItem from '../../uni_modules/see-u-ui/components/see-grid/see-grid-item.vue'
 
@@ -32,25 +33,19 @@ describe('SeeGrid 组件测试', () => {
 
   describe('样式', () => {
     it('应该应用 gap', () => {
-      const wrapper = mount(SeeGrid, {
-        props: { gap: 16 }
-      })
+      const wrapper = mountWithProps(SeeGrid, { gap: 16 })
       const style = wrapper.find('.see-grid').attributes('style')
       expect(style).toContain('gap: 16rpx')
     })
 
     it('应该应用字符串 gap', () => {
-      const wrapper = mount(SeeGrid, {
-        props: { gap: '20rpx' }
-      })
+      const wrapper = mountWithProps(SeeGrid, { gap: '20rpx' })
       const style = wrapper.find('.see-grid').attributes('style')
       expect(style).toContain('gap: 20rpx')
     })
 
     it('border=true 应该添加边框', () => {
-      const wrapper = mount(SeeGrid, {
-        props: { border: true }
-      })
+      const wrapper = mountWithProps(SeeGrid, { border: true })
       expect(wrapper.find('.see-grid--border').exists()).toBe(true)
       const style = wrapper.find('.see-grid').attributes('style')
       expect(style).toContain('border-top')
@@ -60,9 +55,7 @@ describe('SeeGrid 组件测试', () => {
 
   describe('CSS 类名', () => {
     it('isSquare=true 应该添加 square 类', () => {
-      const wrapper = mount(SeeGrid, {
-        props: { isSquare: true }
-      })
+      const wrapper = mountWithProps(SeeGrid, { isSquare: true })
       expect(wrapper.find('.see-grid--square').exists()).toBe(true)
     })
   })
@@ -83,23 +76,17 @@ describe('SeeGridItem 组件测试', () => {
 
   describe('Props', () => {
     it('应该渲染 icon', () => {
-      const wrapper = mount(SeeGridItem, {
-        props: { icon: '📱' }
-      })
+      const wrapper = mountWithProps(SeeGridItem, { icon: '📱' })
       expect(wrapper.find('.see-grid-item__icon').text()).toBe('📱')
     })
 
     it('应该渲染 text', () => {
-      const wrapper = mount(SeeGridItem, {
-        props: { text: '宫格项' }
-      })
+      const wrapper = mountWithProps(SeeGridItem, { text: '宫格项' })
       expect(wrapper.find('.see-grid-item__text').text()).toBe('宫格项')
     })
 
     it('应该应用自定义 iconSize', () => {
-      const wrapper = mount(SeeGridItem, {
-        props: { icon: '📱', iconSize: '60rpx' }
-      })
+      const wrapper = mountWithProps(SeeGridItem, { icon: '📱', iconSize: '60rpx' })
       const icon = wrapper.find('.see-grid-item__icon')
       expect(icon.attributes('style')).toContain('font-size: 60rpx')
     })
@@ -107,9 +94,7 @@ describe('SeeGridItem 组件测试', () => {
 
   describe('事件', () => {
     it('点击应该触发 onClick 事件', async () => {
-      const wrapper = mount(SeeGridItem, {
-        props: { index: 2 }
-      })
+      const wrapper = mountWithProps(SeeGridItem, { index: 2 })
       await wrapper.find('.see-grid-item').trigger('click')
       expect(wrapper.emitted('onClick')).toBeTruthy()
       expect(wrapper.emitted('onClick')![0]).toEqual([2])
@@ -197,7 +182,7 @@ describe('SeeGrid keyboard, a11y and columns edge cases', () => {
   })
 
   it('falls back to 4 columns for a standalone item with invalid columns', () => {
-    const w = mount(SeeGridItem, { props: { text: 'a' } })
+    const w = mountWithProps(SeeGridItem, { text: 'a' })
     expect(/width:\s*([^;]+)/.exec(w.attributes('style') || '')?.[1]).toBe('25%')
   })
 })

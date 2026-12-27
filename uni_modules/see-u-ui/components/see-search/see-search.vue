@@ -72,58 +72,28 @@ import { ref, computed, nextTick, onBeforeUnmount, inject } from 'vue'
 import { useI18n } from '../../locale'
 import { useField } from '../../utils/hooks/useField'
 import { formKey } from '../../utils/shared/form-keys'
-import type { SearchShape, SearchSize, SeeSearchExpose } from './type'
+import type { SeeSearchProps, SeeSearchExpose } from './type'
 
 defineOptions({ name: 'SeeSearch' })
 
 const { t } = useI18n()
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    /** 绑定值 */
-    modelValue?: string
-    /** 占位符 */
-    placeholder?: string
-    /** 是否禁用 */
-    isDisabled?: boolean
-    /** 是否只读 */
-    isReadonly?: boolean
-    /** 是否显示清除按钮 */
-    isClearable?: boolean
-    /** 是否显示右侧操作按钮 */
-    isShowAction?: boolean
-    /** 操作按钮文字 */
-    actionText?: string
-    /** 是否自动聚焦 */
-    isFocus?: boolean
-    /** 搜索框形状 */
-    shape?: SearchShape
-    /** 尺寸 */
-    size?: SearchSize
-    /** 是否显示边框 */
-    isBorder?: boolean
-    /** 搜索框背景色 */
-    bgColor?: string
-    /** 表单字段名 */
-    name?: string
-  }>(),
-  {
-    modelValue: '',
-    placeholder: '',
-    isDisabled: false,
-    isReadonly: false,
-    isClearable: true,
-    isShowAction: false,
-    actionText: '',
-    isFocus: false,
-    shape: 'round',
-    size: 'default',
-    isBorder: false,
-    bgColor: '',
-    name: ''
-  }
-)
+const props = withDefaults(defineProps<SeeSearchProps>(), {
+  modelValue: '',
+  placeholder: '',
+  isDisabled: false,
+  isReadonly: false,
+  isClearable: true,
+  isShowAction: false,
+  actionText: '',
+  isFocus: false,
+  shape: 'round',
+  size: 'default',
+  isBorder: false,
+  bgColor: '',
+  name: ''
+})
 
 /** ---------- emits ---------- */
 const emit = defineEmits<{

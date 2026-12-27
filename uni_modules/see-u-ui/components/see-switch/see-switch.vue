@@ -61,50 +61,24 @@
  */
 import { computed, inject, onBeforeUnmount } from 'vue'
 import { formKey } from '../../utils/shared/form-keys'
-import type { SeeSwitchInstance } from './type'
+import type { SwitchProps, SeeSwitchInstance } from './type'
 
 defineOptions({ name: 'SeeSwitch' })
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    /** 绑定值 */
-    modelValue?: boolean | string | number
-    /** 是否禁用 */
-    isDisabled?: boolean
-    /** 是否只读 */
-    isReadonly?: boolean
-    /** 尺寸 */
-    size?: 'small' | 'default' | 'large'
-    /** 选中时背景色 */
-    activeColor?: string
-    /** 未选中时背景色 */
-    inactiveColor?: string
-    /** 选中时的值 */
-    activeValue?: boolean | string | number
-    /** 未选中时的值 */
-    inactiveValue?: boolean | string | number
-    /** 选中时的文字描述 */
-    activeText?: string
-    /** 未选中时的文字描述 */
-    inactiveText?: string
-    /** 表单字段名 */
-    name?: string
-  }>(),
-  {
-    modelValue: false,
-    isDisabled: false,
-    isReadonly: false,
-    size: 'default',
-    activeColor: '',
-    inactiveColor: '',
-    activeValue: true,
-    inactiveValue: false,
-    activeText: '',
-    inactiveText: '',
-    name: ''
-  }
-)
+const props = withDefaults(defineProps<SwitchProps>(), {
+  modelValue: false,
+  isDisabled: false,
+  isReadonly: false,
+  size: 'default',
+  activeColor: '',
+  inactiveColor: '',
+  activeValue: true,
+  inactiveValue: false,
+  activeText: '',
+  inactiveText: '',
+  name: ''
+})
 
 /** ---------- emits ---------- */
 const emit = defineEmits<{

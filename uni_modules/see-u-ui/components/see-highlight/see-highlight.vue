@@ -50,8 +50,7 @@ const props = withDefaults(defineProps<SeeHighlightProps>(), {
 
 const emit = defineEmits<SeeHighlightEmits>()
 
-const ESCAPE_RE_SPECIALS = new Set(['.', '*', '+', '?', '^', '$', '{', '}', '(', ')', '|', '[', ']', '\\'])
-const escapeRegExp = (s: string) => [...s].map((ch) => (ESCAPE_RE_SPECIALS.has(ch) ? '\\' + ch : ch)).join('')
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 const keywordList = computed(() => {
   const raw = props.keywords
@@ -59,36 +58,31 @@ const keywordList = computed(() => {
   return list.map((k) => String(k)).filter((k) => k.length > 0)
 })
 
-const segments = computed((): HighlightSegment[] => {
-  const source = props.sourceString || ''
+// 正则按原词序分片。自定义正则命中的文本仍须等于某个原词才标记为高亮。
+const matcher = computed(() => {
   const keys = keywordList.value
-  if (!source || !keys.length) {
-    return source ? [{ text: source, isHighlight: false, index: -1 }] : []
-  }
-
-  const prepared = keys.map((k) => (props.isAutoEscape ? escapeRegExp(k) : k)).filter(Boolean)
-  if (!prepared.length) return [{ text: source, isHighlight: false, index: -1 }]
-
-  const flags = props.isCaseSensitive ? 'g' : 'gi'
+  const prepared = props.isAutoEscape ? keys.map(escapeRegExp) : keys
+  const sensitive = props.isCaseSensitive
   let re: RegExp
   try {
-    re = new RegExp('(' + prepared.join('|') + ')', flags)
+    re = new RegExp('(' + prepared.join('|') + ')', sensitive ? 'g' : 'gi')
   } catch {
-    return [{ text: source, isHighlight: false, index: -1 }]
+    return null
   }
+  const words = new Set(sensitive ? keys : keys.map((key) => key.toLowerCase()))
+  return { re, words, sensitive }
+})
 
-  const parts2 = source.split(re)
+const segments = computed((): HighlightSegment[] => {
+  const source = props.sourceString || ''
+  const pattern = keywordList.value.length && source ? matcher.value : null
+  if (!pattern) return source ? [{ text: source, isHighlight: false, index: -1 }] : []
   const out: HighlightSegment[] = []
-  let hi = 0
-  for (const part of parts2) {
-    if (!part) continue
-    const matched = keys.some((k) => (props.isCaseSensitive ? part === k : part.toLowerCase() === k.toLowerCase()))
-    if (matched) {
-      out.push({ text: part, isHighlight: true, index: hi })
-      hi += 1
-    } else {
-      out.push({ text: part, isHighlight: false, index: -1 })
-    }
+  let index = 0
+  for (const text of source.split(pattern.re)) {
+    if (!text) continue
+    const isHighlight = pattern.words.has(pattern.sensitive ? text : text.toLowerCase())
+    out.push({ text, isHighlight, index: isHighlight ? index++ : -1 })
   }
   return out.length ? out : [{ text: source, isHighlight: false, index: -1 }]
 })

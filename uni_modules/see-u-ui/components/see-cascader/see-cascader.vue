@@ -147,98 +147,39 @@ import { navigationIndex, focusIndexed } from '../../utils/shared/option-navigat
 import { ref, computed, watch, inject, nextTick, onBeforeUnmount } from 'vue'
 import { formKey } from '../../utils/shared/form-keys'
 import { useI18n } from '../../locale'
-import type { CascaderOption, CascaderNode, CascaderPanel, CascaderTab, CascaderSize } from './type'
+import type { SeeCascaderProps, SeeCascaderEmits, CascaderOption, CascaderNode, CascaderPanel, CascaderTab } from './type'
 
 defineOptions({ name: 'SeeCascader' })
 
 const { t } = useI18n()
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    /** 选中值路径数组（v-model） */
-    modelValue?: (string | number)[]
-    /** 选项数据（树形结构） */
-    options?: CascaderOption[]
-    /** 占位符 */
-    placeholder?: string
-    /** 是否禁用 */
-    isDisabled?: boolean
-    /** 是否只读 */
-    isReadonly?: boolean
-    /** 是否显示 toolbar */
-    isShowToolbar?: boolean
-    /** toolbar 标题 */
-    toolbarTitle?: string
-    /** 确认按钮文字 */
-    confirmText?: string
-    /** 取消按钮文字 */
-    cancelText?: string
-    /** 值键名 */
-    valueKey?: string
-    /** 标签键名 */
-    labelKey?: string
-    /** 子选项键名 */
-    childrenKey?: string
-    /** 是否懒加载子选项 */
-    isLazy?: boolean
-    /** 懒加载函数 */
-    lazyLoad?: (node: CascaderOption) => Promise<CascaderOption[]>
-    /** 尺寸 */
-    size?: CascaderSize
-    /** 是否显示边框 */
-    isBorder?: boolean
-    /** 表单字段名 */
-    name?: string
-    /** 是否显示标签页 */
-    isShowTab?: boolean
-    /** 是否显示清除按钮 */
-    isClearable?: boolean
-    /** 触发区选中文本分隔符 */
-    separator?: string
-    /** 选中叶子节点后是否自动确认并关闭 */
-    isCloseOnSelectLeaf?: boolean
-  }>(),
-  {
-    modelValue: () => [],
-    options: () => [],
-    placeholder: '',
-    isDisabled: false,
-    isReadonly: false,
-    isShowToolbar: true,
-    toolbarTitle: '',
-    confirmText: '',
-    cancelText: '',
-    valueKey: 'value',
-    labelKey: 'text',
-    childrenKey: 'children',
-    isLazy: false,
-    lazyLoad: undefined,
-    size: 'default',
-    isBorder: true,
-    name: '',
-    isShowTab: true,
-    isClearable: false,
-    separator: ' / ',
-    isCloseOnSelectLeaf: true
-  }
-)
+const props = withDefaults(defineProps<SeeCascaderProps>(), {
+  modelValue: () => [],
+  options: () => [],
+  placeholder: '',
+  isDisabled: false,
+  isReadonly: false,
+  isShowToolbar: true,
+  toolbarTitle: '',
+  confirmText: '',
+  cancelText: '',
+  valueKey: 'value',
+  labelKey: 'text',
+  childrenKey: 'children',
+  isLazy: false,
+  lazyLoad: undefined,
+  size: 'default',
+  isBorder: true,
+  name: '',
+  isShowTab: true,
+  isClearable: false,
+  separator: ' / ',
+  isCloseOnSelectLeaf: true
+})
 
 /** ---------- emits ---------- */
-const emit = defineEmits<{
-  /** 值变化时触发 */
-  (e: 'onChange', value: (string | number)[]): void
-  /** 确认时触发 */
-  (e: 'onConfirm', value: (string | number)[]): void
-  /** 取消时触发 */
-  (e: 'onCancel'): void
-  /** 清除时触发 */
-  (e: 'onClear'): void
-  /** 切换层级 tab 时触发 */
-  (e: 'onTabChange', index: number): void
-  /** v-model 更新 */
-  (e: 'update:modelValue', value: (string | number)[]): void
-}>()
+const emit = defineEmits<SeeCascaderEmits>()
 
 /** ---------- inject ---------- */
 const formContext = inject(formKey, null)

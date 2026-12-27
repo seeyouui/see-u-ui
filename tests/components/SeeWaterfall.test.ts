@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import { nextTick } from 'vue'
 import SeeWaterfall from '../../uni_modules/see-u-ui/components/see-waterfall/see-waterfall.vue'
 
@@ -17,9 +18,7 @@ describe('SeeWaterfall 组件测试', () => {
 
   describe('基本渲染', () => {
     it('应该能够正常渲染', () => {
-      const wrapper = mount(SeeWaterfall, {
-        props: { list: mockList }
-      })
+      const wrapper = mountWithProps(SeeWaterfall, { list: mockList })
       expect(wrapper.exists()).toBe(true)
       expect(wrapper.find('.see-waterfall').exists()).toBe(true)
     })
@@ -33,17 +32,13 @@ describe('SeeWaterfall 组件测试', () => {
 
   describe('默认 2 列', () => {
     it('默认应该渲染 2 列', () => {
-      const wrapper = mount(SeeWaterfall, {
-        props: { list: mockList }
-      })
+      const wrapper = mountWithProps(SeeWaterfall, { list: mockList })
       const columns = wrapper.findAll('.see-waterfall__column')
       expect(columns).toHaveLength(2)
     })
 
     it('默认列间距应该是 16rpx', () => {
-      const wrapper = mount(SeeWaterfall, {
-        props: { list: mockList }
-      })
+      const wrapper = mountWithProps(SeeWaterfall, { list: mockList })
       const style = wrapper.find('.see-waterfall__columns').attributes('style')
       expect(style).toContain('gap: 16rpx')
     })
@@ -51,9 +46,7 @@ describe('SeeWaterfall 组件测试', () => {
 
   describe('columns=3 渲染 3 列', () => {
     it('columns=3 时应该渲染 3 列', () => {
-      const wrapper = mount(SeeWaterfall, {
-        props: { list: mockList, columns: 3 }
-      })
+      const wrapper = mountWithProps(SeeWaterfall, { list: mockList, columns: 3 })
       const columns = wrapper.findAll('.see-waterfall__column')
       expect(columns).toHaveLength(3)
     })
@@ -61,9 +54,7 @@ describe('SeeWaterfall 组件测试', () => {
 
   describe('列表数据分配', () => {
     it('2 列时应按索引轮询分配数据', () => {
-      const wrapper = mount(SeeWaterfall, {
-        props: { list: mockList, columns: 2 }
-      })
+      const wrapper = mountWithProps(SeeWaterfall, { list: mockList, columns: 2 })
       const columns = wrapper.findAll('.see-waterfall__column')
       expect(columns[0].findAll('.see-waterfall__item')).toHaveLength(2)
       expect(columns[1].findAll('.see-waterfall__item')).toHaveLength(2)
@@ -77,9 +68,7 @@ describe('SeeWaterfall 组件测试', () => {
         { id: 4, title: 'D' },
         { id: 5, title: 'E' }
       ]
-      const wrapper = mount(SeeWaterfall, {
-        props: { list, columns: 3 }
-      })
+      const wrapper = mountWithProps(SeeWaterfall, { list, columns: 3 })
       const columns = wrapper.findAll('.see-waterfall__column')
       expect(columns[0].findAll('.see-waterfall__item')).toHaveLength(2)
       expect(columns[1].findAll('.see-waterfall__item')).toHaveLength(2)
@@ -87,17 +76,13 @@ describe('SeeWaterfall 组件测试', () => {
     })
 
     it('应正确渲染项的标题', () => {
-      const wrapper = mount(SeeWaterfall, {
-        props: { list: mockList, columns: 2 }
-      })
+      const wrapper = mountWithProps(SeeWaterfall, { list: mockList, columns: 2 })
       const titles = wrapper.findAll('.see-waterfall__title')
       expect(titles[0].text()).toBe('Item 1')
     })
 
     it('应正确渲染项的图片', () => {
-      const wrapper = mount(SeeWaterfall, {
-        props: { list: mockList, columns: 2 }
-      })
+      const wrapper = mountWithProps(SeeWaterfall, { list: mockList, columns: 2 })
       const images = wrapper.findAll('.see-waterfall__image')
       expect(images[0].attributes('src')).toBe('/img/1.jpg')
     })
@@ -118,16 +103,12 @@ describe('SeeWaterfall 组件测试', () => {
 
   describe('加载更多', () => {
     it('hasMore=false 时不显示 footer', () => {
-      const wrapper = mount(SeeWaterfall, {
-        props: { list: mockList, hasMore: false }
-      })
+      const wrapper = mountWithProps(SeeWaterfall, { list: mockList, hasMore: false })
       expect(wrapper.find('.see-waterfall__footer').exists()).toBe(false)
     })
 
     it('hasMore=true 时显示 footer', () => {
-      const wrapper = mount(SeeWaterfall, {
-        props: { list: mockList, hasMore: true }
-      })
+      const wrapper = mountWithProps(SeeWaterfall, { list: mockList, hasMore: true })
       expect(wrapper.find('.see-waterfall__footer').exists()).toBe(true)
     })
 
@@ -145,9 +126,7 @@ describe('SeeWaterfall 组件测试', () => {
 
   describe('onClick 事件', () => {
     it('点击项应该触发 onClick 事件', async () => {
-      const wrapper = mount(SeeWaterfall, {
-        props: { list: mockList }
-      })
+      const wrapper = mountWithProps(SeeWaterfall, { list: mockList })
       const firstItem = wrapper.find('.see-waterfall__item')
       await firstItem.trigger('click')
       expect(wrapper.emitted('onClick')).toBeTruthy()
@@ -155,9 +134,7 @@ describe('SeeWaterfall 组件测试', () => {
     })
 
     it('onClick 回调应包含正确的 item 和全局 index', async () => {
-      const wrapper = mount(SeeWaterfall, {
-        props: { list: mockList, columns: 2 }
-      })
+      const wrapper = mountWithProps(SeeWaterfall, { list: mockList, columns: 2 })
       const columns = wrapper.findAll('.see-waterfall__column')
       const secondColFirstItem = columns[1].find('.see-waterfall__item')
       await secondColFirstItem.trigger('click')
@@ -175,9 +152,7 @@ describe('SeeWaterfall 组件测试', () => {
         { id: 3, title: 'C', height: 100 },
         { id: 4, title: 'D', height: 100 }
       ]
-      const wrapper = mount(SeeWaterfall, {
-        props: { list, columns: 2, distribute: 'shortest' }
-      })
+      const wrapper = mountWithProps(SeeWaterfall, { list, columns: 2, distribute: 'shortest' })
       const columns = wrapper.findAll('.see-waterfall__column')
       expect(columns[0].findAll('.see-waterfall__item')).toHaveLength(1)
       expect(columns[1].findAll('.see-waterfall__item')).toHaveLength(3)
@@ -185,18 +160,14 @@ describe('SeeWaterfall 组件测试', () => {
     })
 
     it('应暴露 resetLoading', () => {
-      const wrapper = mount(SeeWaterfall, {
-        props: { list: mockList, hasMore: true }
-      })
+      const wrapper = mountWithProps(SeeWaterfall, { list: mockList, hasMore: true })
       expect(typeof (wrapper.vm as any).resetLoading).toBe('function')
     })
   })
 
   describe('Props', () => {
     it('应该支持自定义 gap', () => {
-      const wrapper = mount(SeeWaterfall, {
-        props: { list: mockList, gap: '20rpx' }
-      })
+      const wrapper = mountWithProps(SeeWaterfall, { list: mockList, gap: '20rpx' })
       const style = wrapper.find('.see-waterfall__columns').attributes('style')
       expect(style).toContain('gap: 20rpx')
     })
@@ -248,7 +219,7 @@ describe('SeeWaterfall observer lifecycle', () => {
   })
 
   it('observes the footer and emits onLoadMore once while it stays visible', async () => {
-    const w = mount(SeeWaterfall, { props: { hasMore: true, list: [{ id: 1 }] } })
+    const w = mountWithProps(SeeWaterfall, { hasMore: true, list: [{ id: 1 }] })
     await settle()
     expect(created).toHaveLength(1)
     expect(created[0].relativeToViewport).toHaveBeenCalledWith({ bottom: 100 })
@@ -260,14 +231,14 @@ describe('SeeWaterfall observer lifecycle', () => {
   })
 
   it('does not create an observer when unmounted before the pending setup runs', async () => {
-    const w = mount(SeeWaterfall, { props: { hasMore: true } })
+    const w = mountWithProps(SeeWaterfall, { hasMore: true })
     w.unmount()
     await settle()
     expect(created).toHaveLength(0)
   })
 
   it('does not create an observer when hasMore turns false before the pending setup runs', async () => {
-    const w = mount(SeeWaterfall, { props: { hasMore: false } })
+    const w = mountWithProps(SeeWaterfall, { hasMore: false })
     await settle()
     await w.setProps({ hasMore: true })
     await w.setProps({ hasMore: false })
@@ -277,7 +248,7 @@ describe('SeeWaterfall observer lifecycle', () => {
   })
 
   it('keeps only one live observer when rebuilt twice before render', async () => {
-    const w = mount(SeeWaterfall, { props: { hasMore: true, list: [{ id: 1 }] } })
+    const w = mountWithProps(SeeWaterfall, { hasMore: true, list: [{ id: 1 }] })
     await settle()
     const vm = w.vm as unknown as { resetLoading: () => void }
     vm.resetLoading()
@@ -289,7 +260,7 @@ describe('SeeWaterfall observer lifecycle', () => {
   })
 
   it('ignores callbacks from a replaced observer', async () => {
-    const w = mount(SeeWaterfall, { props: { hasMore: true, list: [{ id: 1 }] } })
+    const w = mountWithProps(SeeWaterfall, { hasMore: true, list: [{ id: 1 }] })
     await settle()
     const first = created[0]
     await w.setProps({ list: [{ id: 1 }, { id: 2 }] })
@@ -303,7 +274,7 @@ describe('SeeWaterfall observer lifecycle', () => {
   })
 
   it('ignores callbacks after unmount and tolerates an empty callback payload', async () => {
-    const w = mount(SeeWaterfall, { props: { hasMore: true } })
+    const w = mountWithProps(SeeWaterfall, { hasMore: true })
     await settle()
     const o = created[0]
     expect(() => o.cb?.(undefined)).not.toThrow()
@@ -335,22 +306,22 @@ describe('SeeWaterfall columns and list edge cases', () => {
   const counts = (w: ReturnType<typeof mount>) => w.findAll('.see-waterfall__column').map((c) => c.findAll('.see-waterfall__item').length)
 
   it('floors a fractional column count instead of throwing', () => {
-    const w = mount(SeeWaterfall, { props: { list, columns: 2.5 } })
+    const w = mountWithProps(SeeWaterfall, { list, columns: 2.5 })
     expect(counts(w)).toEqual([3, 2])
   })
 
   it('falls back to 2 columns for non-finite column counts', () => {
-    expect(counts(mount(SeeWaterfall, { props: { list, columns: Infinity } }))).toEqual([3, 2])
-    expect(counts(mount(SeeWaterfall, { props: { list, columns: NaN } }))).toEqual([3, 2])
+    expect(counts(mountWithProps(SeeWaterfall, { list, columns: Infinity }))).toEqual([3, 2])
+    expect(counts(mountWithProps(SeeWaterfall, { list, columns: NaN }))).toEqual([3, 2])
   })
 
   it('uses a single column when columns is below 1', () => {
-    expect(counts(mount(SeeWaterfall, { props: { list, columns: 0 } }))).toEqual([5])
-    expect(counts(mount(SeeWaterfall, { props: { list, columns: -2, distribute: 'shortest' } }))).toEqual([5])
+    expect(counts(mountWithProps(SeeWaterfall, { list, columns: 0 }))).toEqual([5])
+    expect(counts(mountWithProps(SeeWaterfall, { list, columns: -2, distribute: 'shortest' }))).toEqual([5])
   })
 
   it('renders an empty container when list is not an array', async () => {
-    const w = mount(SeeWaterfall, { props: { list: null as any, hasMore: true } })
+    const w = mountWithProps(SeeWaterfall, { list: null as any, hasMore: true })
     expect(w.findAll('.see-waterfall__item')).toHaveLength(0)
     await w.setProps({ list: undefined as any })
     expect(w.findAll('.see-waterfall__column')).toHaveLength(2)

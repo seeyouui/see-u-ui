@@ -4,6 +4,7 @@
  */
 import { computed, ref, type Ref } from 'vue'
 import type { SeeTableColumn } from '../type'
+import { parseColumnWidth } from './useTableColumns'
 import { useVirtualWindow } from '../../../utils/hooks/useVirtualWindow'
 
 export interface UseTableVirtualOptions {
@@ -51,14 +52,6 @@ export interface UseTableVirtualReturn {
 /** 解析 Ref 或原始值 */
 const resolve = <T>(val: Ref<T> | T): T => {
   return (val as Ref<T>)?.value ?? (val as T)
-}
-
-/** 将列宽度值解析为数字（px） */
-function parseColumnWidth(val?: string | number): number {
-  if (val === undefined || val === null) return 0
-  if (typeof val === 'number') return val
-  const num = parseInt(val, 10)
-  return isNaN(num) ? 0 : num
 }
 
 export function useTableVirtual(options: UseTableVirtualOptions): UseTableVirtualReturn {

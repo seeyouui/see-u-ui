@@ -63,67 +63,28 @@
  */
 import { computed, inject, nextTick, onBeforeUnmount, ref } from 'vue'
 import { formKey } from '../../utils/shared/form-keys'
-import type { CodeKeyboard, CodeSize, CodeType, FormContext, SeeCodeInstance } from './type'
+import type { SeeCodeProps, SeeCodeEmits, FormContext, SeeCodeInstance } from './type'
 
 defineOptions({ name: 'SeeCode' })
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    /** 绑定值（v-model） */
-    modelValue?: string
-    /** 验证码长度 */
-    length?: number
-    /** 是否自动聚焦 */
-    isFocus?: boolean
-    /** 是否禁用 */
-    isDisabled?: boolean
-    /** 是否只读 */
-    isReadonly?: boolean
-    /** 尺寸 */
-    size?: CodeSize
-    /** 显示类型：方框/底线/下划线 */
-    type?: CodeType
-    /** 输入时是否遮罩（显示为圆点） */
-    isMask?: boolean
-    /** 格子间距，单位 rpx */
-    gap?: number
-    /** 表单字段名 */
-    name?: string
-    /** 键盘类型 */
-    keyboard?: CodeKeyboard
-    /** 是否显示光标闪烁动画 */
-    isCursor?: boolean
-  }>(),
-  {
-    modelValue: '',
-    length: 4,
-    isFocus: true,
-    isDisabled: false,
-    isReadonly: false,
-    size: 'default',
-    type: 'box',
-    isMask: false,
-    gap: 10,
-    name: '',
-    keyboard: 'number',
-    isCursor: false
-  }
-)
+const props = withDefaults(defineProps<SeeCodeProps>(), {
+  modelValue: '',
+  length: 4,
+  isFocus: true,
+  isDisabled: false,
+  isReadonly: false,
+  size: 'default',
+  type: 'box',
+  isMask: false,
+  gap: 10,
+  name: '',
+  keyboard: 'number',
+  isCursor: false
+})
 
 /** ---------- emits ---------- */
-const emit = defineEmits<{
-  /** 值变化时触发 */
-  (e: 'onChange', value: string): void
-  /** 输入完成时触发（达到指定长度） */
-  (e: 'onComplete', value: string): void
-  /** 聚焦时触发 */
-  (e: 'onFocus'): void
-  /** 失焦时触发 */
-  (e: 'onBlur'): void
-  /** v-model 更新 */
-  (e: 'update:modelValue', value: string): void
-}>()
+const emit = defineEmits<SeeCodeEmits>()
 
 /** ---------- inject ---------- */
 const formContext = inject<FormContext | null>(formKey, null)

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { nextTick, reactive } from 'vue'
 import SeeIndexList from '../../uni_modules/see-u-ui/components/see-index-list/see-index-list.vue'
 
 const mockData = [
@@ -255,6 +255,50 @@ describe('SeeIndexList', () => {
     expect(items).toBeGreaterThan(0)
     expect(items).toBeLessThan(200)
     expect(wrapper.find('.see-index-list__virtual-track').exists()).toBe(true)
+  })
+
+  it('按分组定位可视行，更新姓名无需读取屏外姓名，搜索仍覆盖全部数据', async () => {
+    const data = reactive(Array.from({ length: 600 }, (_, i) => ({ index: i < 300 ? 'A' : 'B', name: 'N' + i })))
+    const distant = vi.fn(() => 'Last')
+    // Avoid Vue Test Utils reading the getter in its own Object.values() prop scan.
+    Object.defineProperty(data[599], 'name', { get: distant, enumerable: false, configurable: true })
+    const wrapper = mount(SeeIndexList, { props: { data, height: 220, isVirtual: true, isShowSearch: true } })
+    const track = () => wrapper.get('.see-index-list__virtual-track')
+    const sticky = () => wrapper.get('.see-index-list__header--virtual-float').text()
+    const scroll = (scrollTop: number) => {
+      wrapper.get('.see-index-list__scroll').element.dispatchEvent(new CustomEvent('scroll', { detail: { scrollTop } }))
+      return nextTick()
+    }
+    expect(distant).not.toHaveBeenCalled()
+    const original = wrapper.get('[aria-label="N1"]').element
+    data[1].name = 'Updated'
+    await nextTick()
+    expect(track().text()).toContain('Updated')
+    expect(wrapper.get('[aria-label="Updated"]').element).toBe(original)
+    expect(distant).not.toHaveBeenCalled()
+    const boundary = 28 + 300 * 44
+    await scroll(boundary - 0.25)
+    expect(sticky()).toBe('A')
+    await scroll(boundary)
+    expect(sticky()).toBe('B')
+    expect(track().attributes('style')).toContain('padding-top: ' + (boundary - 6 * 44) + 'px')
+    const button = wrapper.get('[aria-label="N300"]')
+    await button.trigger('tap')
+    expect(wrapper.emitted('onSelect')?.[0]?.[0]).toBe(data[300])
+    expect(distant).not.toHaveBeenCalled()
+    await wrapper.get('input').setValue('last')
+    expect(track().text()).toBe('BLast')
+    expect(track().attributes('style')).toContain('min-height: 72px')
+    await wrapper.get('[aria-label="Last"]').trigger('tap')
+    expect(wrapper.emitted('onSelect')?.[1]?.[0]).toBe(data[599])
+    wrapper.unmount()
+  })
+
+  it('自定义索引字段可包含对象原型同名的分组', () => {
+    const data = ['constructor', '__proto__', 'toString'].map((group) => ({ group, index: '', name: 'Name ' + group }))
+    const wrapper = mount(SeeIndexList, { props: { data, indexKey: 'group', isVirtual: true } })
+    expect(wrapper.findAll('.see-index-list__item')).toHaveLength(3)
+    wrapper.unmount()
   })
 
   it('isVirtual 吸顶浮动标题存在', () => {

@@ -71,9 +71,9 @@ export type { FormContext } from '../../utils/shared/form-types'
 
 /** SeeCascader Props */
 export interface SeeCascaderProps {
-  /** 选中值路径数组 */
+  /** 选中值路径数组（v-model） */
   modelValue?: (string | number)[]
-  /** 选项数据 */
+  /** 选项数据（树形结构） */
   options?: CascaderOption[]
   /** 占位符 */
   placeholder?: string

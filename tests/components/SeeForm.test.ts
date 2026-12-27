@@ -1,8 +1,19 @@
-import { describe, it, expect } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { describe, it, expect, vi } from 'vitest'
+import { flushPromises, mount } from '@vue/test-utils'
 import { h, nextTick, reactive } from 'vue'
 import SeeForm from '../../uni_modules/see-u-ui/components/see-form/see-form.vue'
 import SeeFormItem from '../../uni_modules/see-u-ui/components/see-form-item/see-form-item.vue'
+import { useForm } from '../../uni_modules/see-u-ui/utils/hooks/useForm'
+
+const nameSlot = { default: () => h(SeeFormItem, { field: 'name' }) }
+
+function deferredRule() {
+  let finish!: (message: string) => void
+  const pending = new Promise<string>((resolve) => {
+    finish = resolve
+  })
+  return { finish, rule: { asyncValidator: () => pending } }
+}
 
 describe('SeeForm', () => {
   it('renders role=form and size/label classes', () => {
@@ -17,50 +28,137 @@ describe('SeeForm', () => {
 
   it('exposes validate / resetFields / clearValidate', () => {
     const wrapper = mount(SeeForm, { props: { model: { name: '' } } })
-    const vm = wrapper.vm as any
+    const vm = wrapper.vm
     expect(typeof vm.validate).toBe('function')
     expect(typeof vm.resetFields).toBe('function')
     expect(typeof vm.clearValidate).toBe('function')
   })
 
-  it('validate fails required empty field and emits validate', async () => {
-    const model = reactive({ name: '' })
-    const wrapper = mount(SeeForm, {
-      props: {
-        model,
-        rules: { name: [{ required: true, message: '必填' }] }
-      },
-      slots: {
-        default: () => h(SeeFormItem, { label: '姓名', field: 'name' }, () => 'x')
-      },
-      global: { components: { SeeFormItem } }
+  it('validates the changed field without traversing unrelated data on every edit', async () => {
+    const read = vi.fn(() => 'other')
+    const model = reactive({
+      name: 'Mike',
+      get unrelated() {
+        return read()
+      }
     })
-    const result = await (wrapper.vm as any).validate()
-    expect(result.valid === false || result === false || result?.valid === false).toBeTruthy()
-    // emit may be boolean or ValidateResult depending on implementation
-    expect(wrapper.emitted('validate')).toBeTruthy()
+    const wrapper = mount(SeeForm, {
+      props: { model, rules: { name: { required: true, message: '必填' } } },
+      slots: nameSlot
+    })
+    read.mockClear()
+    model.name = ''
+    await flushPromises()
+    expect(wrapper.get('[role="alert"]').text()).toBe('必填')
+    const failed = await wrapper.vm.validate()
+    expect(failed.valid).toBe(false)
+    expect(wrapper.emitted('validate')).toEqual([[failed]])
+    model.name = 'Alice'
+    await flushPromises()
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+    expect((await wrapper.vm.validate()).valid).toBe(true)
+    expect(read).not.toHaveBeenCalled()
+    wrapper.unmount()
   })
 
-  it('validate passes when required field filled', async () => {
-    const model = reactive({ name: 'Mike' })
-    const wrapper = mount(SeeForm, {
-      props: {
-        model,
-        rules: { name: [{ required: true, message: '必填' }] }
-      },
-      slots: {
-        default: () => h(SeeFormItem, { label: '姓名', field: 'name' }, () => 'x')
-      },
-      global: { components: { SeeFormItem } }
+  it('uses replaced model and rules, preserving the initial reset snapshot and per-field state', async () => {
+    const initial = { name: 'Mike' }
+    const model = reactive({ name: '' })
+    const rules = reactive({ name: { required: true, message: 'new' } })
+    const wrapper = mount(SeeForm, { props: { model: initial }, slots: nameSlot })
+    await wrapper.setProps({ model, rules, size: 'large', isReadonly: true })
+    expect((await wrapper.vm.validate()).errors[0]?.message).toBe('new')
+    expect(wrapper.get('.see-form-item').classes()).toEqual(expect.arrayContaining(['see-form-item--large', 'is-readonly']))
+    rules.name.message = 'changed'
+    await wrapper.vm.validateField('name')
+    expect(wrapper.get('[role="alert"]').text()).toBe('changed')
+    wrapper.vm.setFieldsValue({ name: 'test' })
+    expect(wrapper.vm.getFieldsValue()).toEqual({ name: 'test' })
+    expect(initial.name).toBe('Mike')
+    wrapper.vm.resetFields()
+    expect(model.name).toBe('Mike')
+    wrapper.unmount()
+  })
+
+  it.each(['model', 'rules'])('does not write old errors after replacing %s', async (changed) => {
+    const { rule, finish } = deferredRule()
+    const rules = { name: { asyncValidator: async (value: unknown) => (value === 'old' ? rule.asyncValidator() : true) } }
+    const wrapper = mount(SeeForm, { props: { model: { name: 'old' }, rules }, slots: nameSlot })
+    const previous = changed === 'model' ? wrapper.vm.validate() : wrapper.vm.validateField('name')
+    await wrapper.setProps(changed === 'model' ? { model: { name: 'new' } } : { rules: { name: { required: true } } })
+    const current = await wrapper.vm.validate()
+    expect(current.valid).toBe(true)
+    finish('stale')
+    const obsolete = await previous
+    expect(obsolete.errors[0].message).toBe('stale')
+    expect(wrapper.emitted('validate')).toEqual(changed === 'model' ? [[current], [obsolete]] : [[current]])
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+    expect(wrapper.get('.see-form-item').classes()).toContain('is-success')
+    wrapper.unmount()
+  })
+
+  it('indexes errors once and shows the first message without discarding duplicate targets', async () => {
+    let calls = 0
+    const fieldName = vi.fn(() => 'id')
+    let form!: ReturnType<typeof useForm>
+    const wrapper = mount({
+      setup() {
+        form = useForm({ model: { id: 'x' }, rules: { id: { asyncValidator: async () => 'error ' + ++calls } } })
+        form.formContext.addField({
+          get field() {
+            return fieldName()
+          },
+          validateStatus: '',
+          validateMessage: '',
+          validate: form.validate,
+          resetField: form.resetFields,
+          clearValidate: form.clearValidate
+        })
+        return () => null
+      }
     })
-    const result = await (wrapper.vm as any).validate()
-    const ok = result === true || result?.valid === true || result?.valid !== false
-    // If fields registry empty, validate may still succeed vacuously — assert no throw + emit
-    expect(wrapper.emitted('validate') || ok).toBeTruthy()
+    fieldName.mockClear()
+    const result = await form.validateField(['id', 'id'])
+    expect(result.errors.map((error) => error.message)).toEqual(['error 1', 'error 2'])
+    expect(form.fields.value[0].validateMessage).toBe('error 1')
+    expect(fieldName).toHaveBeenCalledTimes(1)
+    await form.validateField('other')
+    expect(form.fields.value[0].validateStatus).toBe('error')
+    wrapper.unmount()
   })
 })
 
 describe('SeeFormItem', () => {
+  it.each(['idle', 'clear', 'reset', 'validated', 'validating'])('ignores an old change validator after replacing rules (%s)', async (state) => {
+    const old = deferredRule()
+    const latest = deferredRule()
+    const model = reactive({ name: 'initial' })
+    const wrapper = mount(SeeForm, { props: { model, rules: { name: old.rule } }, slots: nameSlot })
+    const item = wrapper.get('.see-form-item')
+    model.name = 'pending'
+    await nextTick()
+    expect(item.classes()).toContain('is-validating')
+    const rule = state === 'validating' ? latest.rule : { required: true }
+    await wrapper.setProps({ rules: { name: rule } })
+    if (state === 'clear') wrapper.vm.clearValidate()
+    if (state === 'reset') wrapper.vm.resetFields()
+    if (state === 'validated') await wrapper.vm.validate()
+    if (state === 'validating') model.name = 'new'
+    await flushPromises()
+    old.finish('stale')
+    await flushPromises()
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+    if (state === 'validating') {
+      expect(item.classes()).toContain('is-validating')
+      latest.finish('latest')
+      await flushPromises()
+      expect(wrapper.get('[role="alert"]').text()).toBe('latest')
+    }
+    expect(item.classes()).not.toContain('is-validating')
+    expect(item.classes().includes('is-success')).toBe(state === 'validated' || state === 'reset')
+    wrapper.unmount()
+  })
+
   it('renders label and required asterisk', () => {
     const wrapper = mount(SeeForm, {
       props: { model: { name: '' }, isRequiredAsterisk: true },

@@ -71,64 +71,30 @@ import { computed, inject, ref, watch } from 'vue'
 import { useI18n } from '../../locale'
 import { useField } from '../../utils/hooks/useField'
 import { formKey } from '../../utils/shared/form-keys'
-import type { ConfirmType, FormContext, TextareaSize, TextareaInputEvent, TextareaKeyboardEvent, TextareaLineChangeEvent } from './type'
+import type { TextareaProps, FormContext, TextareaInputEvent, TextareaKeyboardEvent, TextareaLineChangeEvent } from './type'
 
 defineOptions({ name: 'SeeTextarea' })
 
 const { t } = useI18n()
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    /** 绑定值（v-model） */
-    modelValue?: string
-    /** 占位符 */
-    placeholder?: string
-    /** 是否禁用 */
-    isDisabled?: boolean
-    /** 是否只读 */
-    isReadonly?: boolean
-    /** 最大输入长度（-1 表示不限制） */
-    maxlength?: number
-    /** 是否显示字数统计 */
-    isShowWordLimit?: boolean
-    /** 行数 */
-    rows?: number
-    /** 是否自动增高 */
-    isAutoHeight?: boolean
-    /** 是否显示边框 */
-    isBorder?: boolean
-    /** 是否自动聚焦 */
-    isFocus?: boolean
-    /** 是否显示清除按钮 */
-    isClearable?: boolean
-    /** 尺寸 */
-    size?: TextareaSize
-    /** 表单字段名 */
-    name?: string
-    /** 自定义输入框样式 */
-    inputStyle?: import('vue').CSSProperties
-    /** 键盘右下角按钮文字 */
-    confirmType?: ConfirmType
-  }>(),
-  {
-    modelValue: '',
-    placeholder: '',
-    isDisabled: false,
-    isReadonly: false,
-    maxlength: -1,
-    isShowWordLimit: false,
-    rows: 3,
-    isAutoHeight: false,
-    isBorder: true,
-    isFocus: false,
-    isClearable: false,
-    size: 'default',
-    name: '',
-    inputStyle: () => ({}),
-    confirmType: 'return'
-  }
-)
+const props = withDefaults(defineProps<TextareaProps>(), {
+  modelValue: '',
+  placeholder: '',
+  isDisabled: false,
+  isReadonly: false,
+  maxlength: -1,
+  isShowWordLimit: false,
+  rows: 3,
+  isAutoHeight: false,
+  isBorder: true,
+  isFocus: false,
+  isClearable: false,
+  size: 'default',
+  name: '',
+  inputStyle: () => ({}),
+  confirmType: 'return'
+})
 
 /** ---------- emits ---------- */
 const emit = defineEmits<{

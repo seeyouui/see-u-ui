@@ -98,6 +98,8 @@ export function useField(options: UseFieldOptions) {
 
     // 使用 generation token 防止竞态条件
     const gen = ++validateGeneration
+    const model = form?.model
+    const inheritedRules = options.rules ? undefined : form?.rules
 
     isValidating.value = true
     validateStatus.value = 'validating'
@@ -110,6 +112,12 @@ export function useField(options: UseFieldOptions) {
         return { valid: true, errors: [] }
       }
 
+      // 表单整体替换后，旧请求只结束自身的校验状态，不覆盖新结果。
+      if (model !== form?.model || (inheritedRules && inheritedRules !== form?.rules)) {
+        if (validateStatus.value === 'validating') clearValidate()
+        return result
+      }
+
       if (result.valid) {
         validateStatus.value = 'success'
         validateMessage.value = ''
@@ -120,7 +128,7 @@ export function useField(options: UseFieldOptions) {
 
       return result
     } finally {
-      isValidating.value = false
+      if (gen === validateGeneration) isValidating.value = false
     }
   }
 

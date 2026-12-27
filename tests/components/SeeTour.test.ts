@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import { nextTick } from 'vue'
 import SeeTour from '../../uni_modules/see-u-ui/components/see-tour/see-tour.vue'
 import type { SeeTourExpose } from '../../uni_modules/see-u-ui/components/see-tour/type'
@@ -54,19 +55,19 @@ describe('SeeTour', () => {
   })
 
   it('renders nothing when closed', () => {
-    const wrapper = mount(SeeTour, { props: { modelValue: false, steps } })
+    const wrapper = mountWithProps(SeeTour, { modelValue: false, steps })
     expect(wrapper.find('.see-tour').exists()).toBe(false)
   })
 
   it('shows panel content for current step', async () => {
-    const wrapper = mount(SeeTour, { props: { modelValue: true, steps, current: 0 } })
+    const wrapper = mountWithProps(SeeTour, { modelValue: true, steps, current: 0 })
     await flush()
     expect(wrapper.text()).toContain('one')
     expect(wrapper.text()).toContain('1 / 3')
   })
 
   it('next advances and finish closes', async () => {
-    const wrapper = mount(SeeTour, { props: { modelValue: true, steps } })
+    const wrapper = mountWithProps(SeeTour, { modelValue: true, steps })
     await flush()
     const exposed = wrapper.vm as unknown as SeeTourExpose
     exposed.next()
@@ -82,7 +83,7 @@ describe('SeeTour', () => {
   })
 
   it('prev goes backward', async () => {
-    const wrapper = mount(SeeTour, { props: { modelValue: true, steps, current: 1 } })
+    const wrapper = mountWithProps(SeeTour, { modelValue: true, steps, current: 1 })
     await flush()
     const exposed = wrapper.vm as unknown as SeeTourExpose
     exposed.prev()
@@ -92,7 +93,7 @@ describe('SeeTour', () => {
   })
 
   it('skip closes and emits', async () => {
-    const wrapper = mount(SeeTour, { props: { modelValue: true, steps } })
+    const wrapper = mountWithProps(SeeTour, { modelValue: true, steps })
     await flush()
     const exposed = wrapper.vm as unknown as SeeTourExpose
     exposed.skip()
@@ -102,9 +103,7 @@ describe('SeeTour', () => {
   })
 
   it('mask tap next when enabled', async () => {
-    const wrapper = mount(SeeTour, {
-      props: { modelValue: true, steps, isClickMaskNext: true }
-    })
+    const wrapper = mountWithProps(SeeTour, { modelValue: true, steps, isClickMaskNext: true })
     await flush()
     await wrapper.find('.see-tour__mask-tap').trigger('tap')
     await flush()
@@ -113,9 +112,7 @@ describe('SeeTour', () => {
 
   it('missingStrategy=center keeps panel without highlight and emits onMissing', async () => {
     vi.stubGlobal('uni', makeUni(null))
-    const wrapper = mount(SeeTour, {
-      props: { modelValue: true, steps, missingStrategy: 'center' }
-    })
+    const wrapper = mountWithProps(SeeTour, { modelValue: true, steps, missingStrategy: 'center' })
     await flush()
     await flush()
     expect(wrapper.emitted('onMissing')?.[0]?.[0]).toMatchObject({
@@ -154,9 +151,7 @@ describe('SeeTour', () => {
     }
     vi.stubGlobal('uni', uniApi)
 
-    const wrapper = mount(SeeTour, {
-      props: { modelValue: true, steps, missingStrategy: 'skip' }
-    })
+    const wrapper = mountWithProps(SeeTour, { modelValue: true, steps, missingStrategy: 'skip' })
     await flush()
     await flush()
     expect(wrapper.emitted('onMissing')).toBeTruthy()
@@ -165,9 +160,7 @@ describe('SeeTour', () => {
 
   it('missingStrategy=finish closes tour', async () => {
     vi.stubGlobal('uni', makeUni(null))
-    const wrapper = mount(SeeTour, {
-      props: { modelValue: true, steps, missingStrategy: 'finish' }
-    })
+    const wrapper = mountWithProps(SeeTour, { modelValue: true, steps, missingStrategy: 'finish' })
     await flush()
     await flush()
     expect(wrapper.emitted('onMissing')).toBeTruthy()
@@ -178,9 +171,7 @@ describe('SeeTour', () => {
   it('scrolls into view when target is off-screen', async () => {
     const uniApi = makeUni({ left: 20, top: 800, width: 100, height: 40 })
     vi.stubGlobal('uni', uniApi)
-    const wrapper = mount(SeeTour, {
-      props: { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 10 }
-    })
+    const wrapper = mountWithProps(SeeTour, { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 10 })
     await flush()
     await new Promise((r) => setTimeout(r, 40))
     await flush()
@@ -200,7 +191,7 @@ describe('SeeTour', () => {
   })
 
   it('expose.refresh remeasures', async () => {
-    const wrapper = mount(SeeTour, { props: { modelValue: true, steps } })
+    const wrapper = mountWithProps(SeeTour, { modelValue: true, steps })
     await flush()
     const exposed = wrapper.vm as unknown as SeeTourExpose
     expect(typeof exposed.refresh).toBe('function')
@@ -210,9 +201,7 @@ describe('SeeTour', () => {
   })
 
   it('exposes dialog a11y attributes', async () => {
-    const wrapper = mount(SeeTour, {
-      props: { modelValue: true, steps, ariaLabel: '页面引导', ariaActionsLabel: '步骤操作' }
-    })
+    const wrapper = mountWithProps(SeeTour, { modelValue: true, steps, ariaLabel: '页面引导', ariaActionsLabel: '步骤操作' })
     await flush()
     const root = wrapper.find('.see-tour')
     expect(root.attributes('role')).toBe('dialog')
@@ -227,9 +216,7 @@ describe('SeeTour', () => {
     vi.useFakeTimers()
     const uniApi = makeUni({ left: 20, top: 800, width: 100, height: 40 })
     vi.stubGlobal('uni', uniApi)
-    const wrapper = mount(SeeTour, {
-      props: { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 200 }
-    })
+    const wrapper = mountWithProps(SeeTour, { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 200 })
     await flush()
     expect(uniApi.pageScrollTo).toHaveBeenCalledTimes(1)
     // pageScrollTo 立即触发了 success/complete，不应残留兜底定时器
@@ -242,9 +229,7 @@ describe('SeeTour', () => {
       ...makeUni({ left: 20, top: 800, width: 100, height: 40 }),
       pageScrollTo: silentScroll
     })
-    const wrapper2 = mount(SeeTour, {
-      props: { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 200 }
-    })
+    const wrapper2 = mountWithProps(SeeTour, { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 200 })
     await flush()
     expect(silentScroll).toHaveBeenCalledTimes(1)
     expect(vi.getTimerCount()).toBe(1)
@@ -288,9 +273,7 @@ describe('SeeTour', () => {
     }
     vi.stubGlobal('uni', uniApi)
 
-    const wrapper = mount(SeeTour, {
-      props: { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 200 }
-    })
+    const wrapper = mountWithProps(SeeTour, { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 200 })
     await flush()
     expect(pendingScrollComplete).toBeTypeOf('function')
     const finishStep0Scroll = pendingScrollComplete!
@@ -331,9 +314,7 @@ describe('SeeTour', () => {
         return api
       }
     })
-    const wrapper = mount(SeeTour, {
-      props: { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 50 }
-    })
+    const wrapper = mountWithProps(SeeTour, { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 50 })
     await flush()
     expect(pageScrollTo).toHaveBeenCalledTimes(1)
     const calledTop = pageScrollTo.mock.calls[0][0].scrollTop

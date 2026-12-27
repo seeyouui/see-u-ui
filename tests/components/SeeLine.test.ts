@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeLine from '../../uni_modules/see-u-ui/components/see-line/see-line.vue'
 
 describe('SeeLine 组件测试', () => {
@@ -39,25 +40,19 @@ describe('SeeLine 组件测试', () => {
     })
 
     it('direction=vertical 应该渲染为垂直线', () => {
-      const wrapper = mount(SeeLine, {
-        props: { direction: 'vertical' }
-      })
+      const wrapper = mountWithProps(SeeLine, { direction: 'vertical' })
       expect(wrapper.find('.see-line--vertical').exists()).toBe(true)
     })
 
     it('水平线应该有正确的宽度和高度', () => {
-      const wrapper = mount(SeeLine, {
-        props: { length: '80%', size: '2px' }
-      })
+      const wrapper = mountWithProps(SeeLine, { length: '80%', size: '2px' })
       const style = wrapper.find('.see-line').attributes('style')
       expect(style).toContain('width: 80%')
       expect(style).toContain('height: 2px')
     })
 
     it('垂直线应该有正确的宽度和高度', () => {
-      const wrapper = mount(SeeLine, {
-        props: { direction: 'vertical', length: '50px', size: '2px' }
-      })
+      const wrapper = mountWithProps(SeeLine, { direction: 'vertical', length: '50px', size: '2px' })
       const style = wrapper.find('.see-line').attributes('style')
       expect(style).toContain('width: 2px')
       expect(style).toContain('height: 50px')
@@ -66,49 +61,37 @@ describe('SeeLine 组件测试', () => {
 
   describe('虚线样式', () => {
     it('isDashed=false 时不应该有 dashed 类', () => {
-      const wrapper = mount(SeeLine, {
-        props: { isDashed: false }
-      })
+      const wrapper = mountWithProps(SeeLine, { isDashed: false })
       expect(wrapper.find('.see-line--dashed').exists()).toBe(false)
     })
 
     it('isDashed=true 时应该有 dashed 类', () => {
-      const wrapper = mount(SeeLine, {
-        props: { isDashed: true }
-      })
+      const wrapper = mountWithProps(SeeLine, { isDashed: true })
       expect(wrapper.find('.see-line--dashed').exists()).toBe(true)
     })
   })
 
   describe('自定义样式', () => {
     it('应该应用自定义颜色', () => {
-      const wrapper = mount(SeeLine, {
-        props: { color: '#ff0000' }
-      })
+      const wrapper = mountWithProps(SeeLine, { color: '#ff0000' })
       const style = wrapper.find('.see-line').attributes('style')
       expect(style).toContain('background-color: rgb(255, 0, 0)')
     })
 
     it('应该应用自定义外边距', () => {
-      const wrapper = mount(SeeLine, {
-        props: { margin: '10px 0' }
-      })
+      const wrapper = mountWithProps(SeeLine, { margin: '10px 0' })
       const style = wrapper.find('.see-line').attributes('style')
       expect(style).toContain('margin: 10px 0px')
     })
 
     it('应该应用自定义长度', () => {
-      const wrapper = mount(SeeLine, {
-        props: { length: '50%' }
-      })
+      const wrapper = mountWithProps(SeeLine, { length: '50%' })
       const style = wrapper.find('.see-line').attributes('style')
       expect(style).toContain('width: 50%')
     })
 
     it('应该应用自定义粗细', () => {
-      const wrapper = mount(SeeLine, {
-        props: { size: '4px' }
-      })
+      const wrapper = mountWithProps(SeeLine, { size: '4px' })
       const style = wrapper.find('.see-line').attributes('style')
       expect(style).toContain('height: 4px')
     })
@@ -124,7 +107,7 @@ describe('SeeLine 组件测试', () => {
       const horizontal = mount(SeeLine)
       expect(horizontal.find('.see-line--horizontal').exists()).toBe(true)
 
-      const vertical = mount(SeeLine, { props: { direction: 'vertical' } })
+      const vertical = mountWithProps(SeeLine, { direction: 'vertical' })
       expect(vertical.find('.see-line--vertical').exists()).toBe(true)
     })
   })

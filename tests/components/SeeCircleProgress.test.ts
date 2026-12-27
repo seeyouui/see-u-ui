@@ -1,10 +1,11 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeCircleProgress from '../../uni_modules/see-u-ui/components/see-circle-progress/see-circle-progress.vue'
 
 describe('SeeCircleProgress', () => {
   it('exposes progressbar semantics and percentage text', () => {
-    const wrapper = mount(SeeCircleProgress, { props: { percentage: 42 } })
+    const wrapper = mountWithProps(SeeCircleProgress, { percentage: 42 })
     const root = wrapper.find('.see-circle-progress')
     expect(root.attributes('role')).toBe('progressbar')
     expect(root.attributes('aria-valuenow')).toBe('42')
@@ -12,25 +13,21 @@ describe('SeeCircleProgress', () => {
   })
 
   it('clamps percentage and respects max', async () => {
-    const wrapper = mount(SeeCircleProgress, { props: { percentage: 150, max: 100 } })
+    const wrapper = mountWithProps(SeeCircleProgress, { percentage: 150, max: 100 })
     expect(wrapper.find('.see-circle-progress').attributes('aria-valuenow')).toBe('100')
     await wrapper.setProps({ percentage: 50, max: 200 })
     expect(wrapper.find('.see-circle-progress').attributes('aria-valuenow')).toBe('25')
   })
 
   it('applies status class and custom size', () => {
-    const wrapper = mount(SeeCircleProgress, {
-      props: { percentage: 80, status: 'success', size: '200rpx' }
-    })
+    const wrapper = mountWithProps(SeeCircleProgress, { percentage: 80, status: 'success', size: '200rpx' })
     expect(wrapper.find('.see-circle-progress').classes()).toContain('see-circle-progress--success')
     expect(wrapper.find('.see-circle-progress').attributes('style') || '').toContain('200rpx')
   })
 
   it('emits onComplete when reaching 100', async () => {
     const onComplete = vi.fn()
-    const wrapper = mount(SeeCircleProgress, {
-      props: { percentage: 90, onOnComplete: onComplete }
-    })
+    const wrapper = mountWithProps(SeeCircleProgress, { percentage: 90, onOnComplete: onComplete })
     await wrapper.setProps({ percentage: 100 })
     expect(wrapper.emitted('onComplete')?.length || 0).toBeGreaterThanOrEqual(1)
   })
@@ -46,13 +43,11 @@ describe('SeeCircleProgress', () => {
   })
 
   it('applies fillColor / textColor / textSize', () => {
-    const wrapper = mount(SeeCircleProgress, {
-      props: {
-        percentage: 50,
-        fillColor: '#fff7e6',
-        textColor: '#e6a23c',
-        textSize: '32rpx'
-      }
+    const wrapper = mountWithProps(SeeCircleProgress, {
+      percentage: 50,
+      fillColor: '#fff7e6',
+      textColor: '#e6a23c',
+      textSize: '32rpx'
     })
     const inner = wrapper.find('.see-circle-progress__inner')
     const innerStyle = inner.attributes('style') || ''
@@ -65,15 +60,11 @@ describe('SeeCircleProgress', () => {
   })
 
   it('rotates for startPosition and mirrors when counterclockwise', () => {
-    const wrapper = mount(SeeCircleProgress, {
-      props: { percentage: 40, startPosition: 'right' }
-    })
+    const wrapper = mountWithProps(SeeCircleProgress, { percentage: 40, startPosition: 'right' })
     const outer = wrapper.find('.see-circle-progress__outer')
     expect(outer.attributes('style') || '').toContain('rotate(90deg)')
 
-    const reverse = mount(SeeCircleProgress, {
-      props: { percentage: 40, clockwise: false, startPosition: 'bottom' }
-    })
+    const reverse = mountWithProps(SeeCircleProgress, { percentage: 40, clockwise: false, startPosition: 'bottom' })
     const revOuter = reverse.find('.see-circle-progress__outer')
     const style = revOuter.attributes('style') || ''
     expect(style).toContain('scaleX(-1)')
@@ -82,9 +73,7 @@ describe('SeeCircleProgress', () => {
   })
 
   it('uses inactive color class', () => {
-    const wrapper = mount(SeeCircleProgress, {
-      props: { percentage: 60, inactive: true }
-    })
+    const wrapper = mountWithProps(SeeCircleProgress, { percentage: 60, inactive: true })
     expect(wrapper.find('.see-circle-progress').classes()).toContain('is-inactive')
   })
 })

@@ -47,41 +47,21 @@
  */
 import { computed, inject, onBeforeUnmount, onMounted, watch } from 'vue'
 import { formKey, checkboxGroupKey } from '../../utils/shared/form-keys'
-import type { CheckboxSize } from './type'
+import type { CheckboxProps } from './type'
 
 defineOptions({ name: 'SeeCheckbox' })
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    /** 绑定值（v-model） */
-    modelValue?: boolean
-    /** 选中状态的值（用于 CheckboxGroup） */
-    label?: string | number | boolean
-    /** 是否禁用 */
-    isDisabled?: boolean
-    /** 半选状态（全选场景） */
-    isIndeterminate?: boolean
-    /** 尺寸 */
-    size?: CheckboxSize
-    /** 是否显示边框 */
-    isBorder?: boolean
-    /** 选中时颜色 */
-    checkedColor?: string
-    /** 表单字段名 */
-    name?: string
-  }>(),
-  {
-    modelValue: false,
-    label: undefined,
-    isDisabled: false,
-    isIndeterminate: false,
-    size: 'default',
-    isBorder: false,
-    checkedColor: '',
-    name: ''
-  }
-)
+const props = withDefaults(defineProps<CheckboxProps>(), {
+  modelValue: false,
+  label: undefined,
+  isDisabled: false,
+  isIndeterminate: false,
+  size: 'default',
+  isBorder: false,
+  checkedColor: '',
+  name: ''
+})
 
 /** ---------- emits ---------- */
 const emit = defineEmits<{
@@ -96,69 +76,31 @@ const checkboxGroup = inject(checkboxGroupKey, null)
 const formContext = inject(formKey, null)
 
 /** ---------- computed ---------- */
-/** 是否在 Group 中使用 */
-const isInGroup = computed(() => !!checkboxGroup)
-
 /** 当前是否选中 */
+let checkedLabel: CheckboxProps['label']
 const isChecked = computed(() => {
-  if (isInGroup.value && checkboxGroup && props.label !== undefined) {
-    const values = checkboxGroup.modelValue
-    return Array.isArray(values) && values.includes(props.label)
-  }
-  return props.modelValue
+  const label = props.label
+  const previous = checkedLabel
+  checkedLabel = label
+  if (!checkboxGroup || label === undefined) return props.modelValue
+  const hasValue = checkboxGroup.hasValue
+  if (typeof hasValue === 'function') return hasValue(label, !Object.is(previous, label))
+  const values = checkboxGroup.modelValue
+  return Array.isArray(values) && values.includes(label)
 })
 
-/** 实际禁用状态（考虑 Group 和 Form 联动） */
-const mergedDisabled = computed(() => {
-  return props.isDisabled || checkboxGroup?.isDisabled || formContext?.props?.isDisabled || false
-})
-
-/** 实际只读状态（考虑 Group 和 Form 联动） */
-const mergedReadonly = computed(() => {
-  return checkboxGroup?.isReadonly || formContext?.props?.isReadonly || false
-})
-
-/** 实际尺寸（考虑 Group 和 Form 联动） */
-const mergedSize = computed(() => {
-  return props.size || checkboxGroup?.size || formContext?.props?.size || 'default'
-})
-
-/** 实际边框状态（考虑 Group 联动） */
-const mergedBorder = computed(() => {
-  return props.isBorder || checkboxGroup?.isBorder || false
-})
-
-/** 实际选中颜色（考虑 Group 联动） */
-const mergedCheckedColor = computed(() => {
-  return props.checkedColor || checkboxGroup?.checkedColor || ''
-})
-
-/** 是否可点击（考虑 Group 的 max 限制） */
-const isClickable = computed(() => {
-  if (mergedDisabled.value || mergedReadonly.value) return false
-
-  if (isInGroup.value && checkboxGroup && props.label !== undefined) {
-    // 如果当前未选中，且已达到最大数量，则不可点击
-    if (!isChecked.value && checkboxGroup.max > 0) {
-      return checkboxGroup.modelValue.length < checkboxGroup.max
-    }
-    // 如果当前已选中，且已达到最小数量，则不可取消
-    if (isChecked.value && checkboxGroup.min > 0) {
-      return checkboxGroup.modelValue.length > checkboxGroup.min
-    }
-  }
-
-  return true
-})
+const mergedDisabled = computed(() => props.isDisabled || checkboxGroup?.isDisabled || formContext?.props?.isDisabled || false)
+const mergedReadonly = computed(() => checkboxGroup?.isReadonly || formContext?.props?.isReadonly || false)
 
 /** 复选框样式类 */
 const checkboxClasses = computed(() => {
-  const classes: string[] = [`see-checkbox--${mergedSize.value}`]
+  const size = props.size || checkboxGroup?.size || formContext?.props?.size || 'default'
+  const classes: string[] = [`see-checkbox--${size}`]
   if (isChecked.value) classes.push('is-checked')
   if (props.isIndeterminate && !isChecked.value) classes.push('is-indeterminate')
   if (mergedDisabled.value) classes.push('is-disabled')
   if (mergedReadonly.value) classes.push('is-readonly')
-  if (mergedBorder.value) classes.push('is-border')
+  if (props.isBorder || checkboxGroup?.isBorder) classes.push('is-border')
   return classes.join(' ')
 })
 
@@ -166,29 +108,21 @@ const checkboxClasses = computed(() => {
 const iconStyle = computed(() => {
   const style: Record<string, string> = {}
 
-  if (mergedCheckedColor.value) {
-    if (isChecked.value) {
-      style.backgroundColor = mergedCheckedColor.value
-      style.borderColor = mergedCheckedColor.value
-    } else if (props.isIndeterminate) {
-      style.borderColor = mergedCheckedColor.value
-    }
-  }
-
+  const color = props.checkedColor || checkboxGroup?.checkedColor
+  if (color && isChecked.value) style.backgroundColor = color
+  if (color && (isChecked.value || props.isIndeterminate)) style.borderColor = color
   return style
 })
 
 /** ---------- methods ---------- */
-/**
- * @title 处理点击事件
- * @description 切换复选框状态
- */
 let isUnmounted = false
 
 const handleClick = () => {
-  if (isUnmounted || !isClickable.value) return
+  if (isUnmounted || mergedDisabled.value || mergedReadonly.value) return
 
-  if (isInGroup.value && checkboxGroup && props.label !== undefined) {
+  if (checkboxGroup && props.label !== undefined) {
+    if (!isChecked.value && checkboxGroup.max > 0 && checkboxGroup.modelValue.length >= checkboxGroup.max) return
+    if (isChecked.value && checkboxGroup.min > 0 && checkboxGroup.modelValue.length <= checkboxGroup.min) return
     checkboxGroup.toggle(props.label)
   } else {
     const newValue = !props.modelValue
@@ -212,29 +146,25 @@ const handleKeydown = (e: KeyboardEvent) => {
 }
 
 /** ---------- lifecycle ---------- */
-const inGroupWithLabel = () => isInGroup.value && !!checkboxGroup && props.label !== undefined
+if (checkboxGroup) {
+  onMounted(() => {
+    if (props.label !== undefined) checkboxGroup.register(props.label)
+  })
 
-onMounted(() => {
-  if (inGroupWithLabel() && checkboxGroup) {
-    checkboxGroup.register(props.label as string | number | boolean)
-  }
-})
-
-// label 动态变化时，重新向 Group 注册，避免 checkAll 等仍使用旧 label
-watch(
-  () => props.label,
-  (next, prev) => {
-    if (!isInGroup.value || !checkboxGroup || isUnmounted) return
-    if (prev !== undefined) checkboxGroup.unregister(prev)
-    if (next !== undefined) checkboxGroup.register(next)
-  }
-)
+  // label 动态变化时，重新向 Group 注册，避免 checkAll 等仍使用旧 label
+  watch(
+    () => props.label,
+    (next, prev) => {
+      if (isUnmounted) return
+      if (prev !== undefined) checkboxGroup.unregister(prev)
+      if (next !== undefined) checkboxGroup.register(next)
+    }
+  )
+}
 
 onBeforeUnmount(() => {
   isUnmounted = true
-  if (inGroupWithLabel() && checkboxGroup) {
-    checkboxGroup.unregister(props.label as string | number | boolean)
-  }
+  if (props.label !== undefined) checkboxGroup?.unregister(props.label)
 })
 
 /** ---------- expose ---------- */
@@ -257,72 +187,30 @@ defineExpose({
   transition: opacity 0.2s ease;
 
   /* ---------- 尺寸 ---------- */
-  &--small {
-    .see-checkbox__icon {
-      width: 32rpx;
-      height: 32rpx;
-      border-radius: 6rpx;
-    }
+  @each $size, $icon, $radius, $line, $thickness, $width, $height, $stroke, $font in (small, 32rpx, 6rpx, 16rpx, 2rpx, 8rpx, 14rpx, 2rpx, 24rpx),
+    (default, 40rpx, 8rpx, 20rpx, 3rpx, 10rpx, 18rpx, 3rpx, 28rpx), (large, 48rpx, 10rpx, 24rpx, 4rpx, 12rpx, 22rpx, 3rpx, 32rpx)
+  {
+    &--#{$size} {
+      .see-checkbox__icon {
+        width: $icon;
+        height: $icon;
+        border-radius: $radius;
+      }
 
-    .see-checkbox__indeterminate-line {
-      width: 16rpx;
-      height: 2rpx;
-    }
+      .see-checkbox__indeterminate-line {
+        width: $line;
+        height: $thickness;
+      }
 
-    .see-checkbox__check-mark {
-      width: 8rpx;
-      height: 14rpx;
-      border-width: 2rpx;
-    }
+      .see-checkbox__check-mark {
+        width: $width;
+        height: $height;
+        border-width: $stroke;
+      }
 
-    .see-checkbox__label {
-      font-size: 24rpx;
-    }
-  }
-
-  &--default {
-    .see-checkbox__icon {
-      width: 40rpx;
-      height: 40rpx;
-      border-radius: 8rpx;
-    }
-
-    .see-checkbox__indeterminate-line {
-      width: 20rpx;
-      height: 3rpx;
-    }
-
-    .see-checkbox__check-mark {
-      width: 10rpx;
-      height: 18rpx;
-      border-width: 3rpx;
-    }
-
-    .see-checkbox__label {
-      font-size: 28rpx;
-    }
-  }
-
-  &--large {
-    .see-checkbox__icon {
-      width: 48rpx;
-      height: 48rpx;
-      border-radius: 10rpx;
-    }
-
-    .see-checkbox__indeterminate-line {
-      width: 24rpx;
-      height: 4rpx;
-    }
-
-    .see-checkbox__check-mark {
-      width: 12rpx;
-      height: 22rpx;
-      border-width: 3rpx;
-    }
-
-    .see-checkbox__label {
-      font-size: 32rpx;
+      .see-checkbox__label {
+        font-size: $font;
+      }
     }
   }
 

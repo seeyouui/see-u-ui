@@ -43,45 +43,22 @@
 import { computed, inject, watch } from 'vue'
 import { useField } from '../../utils/hooks/useField'
 import { formKey } from '../../utils/shared/form-keys'
-import type { FormRule, FormContext } from '../../utils/shared/form-types'
-import type { LabelPosition } from '../see-form/type'
+import type { SeeFormItemProps, FormRule, FormContext, LabelPosition } from '../see-form/type'
 
 defineOptions({ name: 'SeeFormItem' })
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    /** 标签文本 */
-    label?: string
-    /** 字段名（用于校验和重置） */
-    field?: string
-    /** 标签宽度（覆盖 Form 级别） */
-    labelWidth?: string | number
-    /** 标签位置（覆盖 Form 级别） */
-    labelPosition?: LabelPosition
-    /** 是否禁用 */
-    isDisabled?: boolean
-    /** 是否只读 */
-    isReadonly?: boolean
-    /** 该字段的校验规则（覆盖 Form 级别） */
-    rules?: FormRule | FormRule[]
-    /** 是否显示错误信息 */
-    isShowMessage?: boolean
-    /** 是否必填（覆盖自动检测） */
-    isRequired?: boolean
-  }>(),
-  {
-    label: '',
-    field: '',
-    labelWidth: undefined,
-    labelPosition: undefined,
-    isDisabled: false,
-    isReadonly: false,
-    rules: undefined,
-    isShowMessage: undefined,
-    isRequired: undefined
-  }
-)
+const props = withDefaults(defineProps<SeeFormItemProps>(), {
+  label: '',
+  field: '',
+  labelWidth: undefined,
+  labelPosition: undefined,
+  isDisabled: false,
+  isReadonly: false,
+  rules: undefined,
+  isShowMessage: undefined,
+  isRequired: undefined
+})
 
 /** ---------- inject ---------- */
 const form = inject<FormContext | null>(formKey, null)

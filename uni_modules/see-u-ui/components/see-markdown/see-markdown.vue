@@ -57,58 +57,33 @@
 import { computed, ref, watch, onMounted } from 'vue'
 import { markdownToHtml, stripMarkdown, extractMarkdownImages } from '../../utils/hooks/useMarkdownParser'
 import SeeParse from '../see-parse/see-parse.vue'
+import type { SeeMarkdownProps, SeeMarkdownEmits } from './type'
 
 defineOptions({
   name: 'SeeMarkdown'
 })
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    content?: string
-    breaks?: boolean
-    linkify?: boolean
-    gfm?: boolean
-    highlight?: (code: string, lang: string) => string
-    tagStyle?: Record<string, string>
-    selectable?: boolean
-    previewImage?: boolean
-    imageUrls?: string[]
-    emptyText?: string
-    lazyLoad?: boolean
-    containerClass?: string
-    containerStyle?: string | Record<string, string | number>
-    allowedTags?: string[]
-    allowedAttrs?: string[]
-  }>(),
-  {
-    content: '',
-    breaks: false,
-    linkify: true,
-    gfm: true,
-    highlight: undefined,
-    tagStyle: () => ({}),
-    selectable: false,
-    previewImage: true,
-    imageUrls: undefined,
-    emptyText: '',
-    lazyLoad: false,
-    containerClass: '',
-    containerStyle: '',
-    allowedTags: undefined,
-    allowedAttrs: undefined
-  }
-)
+const props = withDefaults(defineProps<SeeMarkdownProps>(), {
+  content: '',
+  breaks: false,
+  linkify: true,
+  gfm: true,
+  highlight: undefined,
+  tagStyle: () => ({}),
+  selectable: false,
+  previewImage: true,
+  imageUrls: undefined,
+  emptyText: '',
+  lazyLoad: false,
+  containerClass: '',
+  containerStyle: '',
+  allowedTags: undefined,
+  allowedAttrs: undefined
+})
 
 /** ---------- emits ---------- */
-const emit = defineEmits<{
-  (e: 'onLoad', html: string, nodes: any[]): void
-  (e: 'onError', err: Error): void
-  (e: 'onClick', event: any): void
-  (e: 'onLinkTap', href: string, event: any): void
-  (e: 'onImgTap', src: string, urls: string[], event: any): void
-  (e: 'onReady'): void
-}>()
+const emit = defineEmits<SeeMarkdownEmits>()
 
 /** ---------- 内部状态 ---------- */
 const parseRef = ref<any>(null)

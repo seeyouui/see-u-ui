@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import { h } from 'vue'
 import SeeGoodsAction from '../../uni_modules/see-u-ui/components/see-goods-action/see-goods-action.vue'
 import SeeGoodsActionIcon from '../../uni_modules/see-u-ui/components/see-goods-action/see-goods-action-icon.vue'
@@ -18,42 +19,30 @@ describe('SeeGoodsAction', () => {
   })
 
   it('icon emits onClick and shows badge / dot', async () => {
-    const withBadge = mount(SeeGoodsActionIcon, {
-      props: { icon: '🛒', text: '购物车', badge: 12 }
-    })
+    const withBadge = mountWithProps(SeeGoodsActionIcon, { icon: '🛒', text: '购物车', badge: 12 })
     expect(withBadge.find('.see-goods-action-icon__badge-text').text()).toBe('12')
     await withBadge.trigger('tap')
     expect(withBadge.emitted('onClick')).toBeTruthy()
 
-    const withDot = mount(SeeGoodsActionIcon, {
-      props: { icon: '⭐', text: '收藏', isDot: true }
-    })
+    const withDot = mountWithProps(SeeGoodsActionIcon, { icon: '⭐', text: '收藏', isDot: true })
     expect(withDot.find('.see-goods-action-icon__dot').exists()).toBe(true)
 
-    const disabled = mount(SeeGoodsActionIcon, {
-      props: { icon: '💬', text: '客服', isDisabled: true }
-    })
+    const disabled = mountWithProps(SeeGoodsActionIcon, { icon: '💬', text: '客服', isDisabled: true })
     await disabled.trigger('tap')
     expect(disabled.emitted('onClick')).toBeFalsy()
   })
 
   it('button emits onClick and respects disabled / loading', async () => {
-    const btn = mount(SeeGoodsActionButton, {
-      props: { text: '立即购买', type: 'error' }
-    })
+    const btn = mountWithProps(SeeGoodsActionButton, { text: '立即购买', type: 'error' })
     expect(btn.classes()).toContain('see-goods-action-button--error')
     await btn.trigger('tap')
     expect(btn.emitted('onClick')).toBeTruthy()
 
-    const disabled = mount(SeeGoodsActionButton, {
-      props: { text: '加入购物车', isDisabled: true }
-    })
+    const disabled = mountWithProps(SeeGoodsActionButton, { text: '加入购物车', isDisabled: true })
     await disabled.trigger('tap')
     expect(disabled.emitted('onClick')).toBeFalsy()
 
-    const loading = mount(SeeGoodsActionButton, {
-      props: { text: '提交', isLoading: true }
-    })
+    const loading = mountWithProps(SeeGoodsActionButton, { text: '提交', isLoading: true })
     expect(loading.text()).toContain('加载中')
     await loading.trigger('tap')
     expect(loading.emitted('onClick')).toBeFalsy()

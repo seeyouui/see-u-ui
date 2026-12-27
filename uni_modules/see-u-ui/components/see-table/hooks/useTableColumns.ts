@@ -50,21 +50,24 @@ function toWidth(val?: string | number): string | undefined {
   return val
 }
 
+/** 固定列偏移、虚拟列范围和表格总宽度使用相同的数值解析。 */
+export function parseColumnWidth(value?: string | number): number {
+  if (typeof value === 'number') return value
+  return parseInt(value || '', 10) || 0
+}
+
 /** 获取列的最大嵌套深度 */
 function getColumnDepth<T>(column: SeeTableColumn<T>): number {
-  if (!column.children || column.children.length === 0) return 1
-  return 1 + Math.max(...column.children.map(getColumnDepth))
+  const { children } = column
+  return children?.length ? 1 + Math.max(...children.map(getColumnDepth)) : 1
 }
 
 /** 递归收集所有叶子列 */
-function collectLeafColumns<T>(columns: SeeTableColumn<T>[]): SeeTableColumn<T>[] {
-  const result: SeeTableColumn<T>[] = []
+function collectLeafColumns<T>(columns: SeeTableColumn<T>[], result: SeeTableColumn<T>[] = []): SeeTableColumn<T>[] {
   for (const col of columns) {
-    if (col.children && col.children.length > 0) {
-      result.push(...collectLeafColumns(col.children))
-    } else {
-      result.push(col)
-    }
+    const { children } = col
+    if (children?.length) collectLeafColumns(children, result)
+    else result.push(col)
   }
   return result
 }
@@ -76,8 +79,9 @@ function buildHeaderRows<T>(columns: SeeTableColumn<T>[], maxDepth: number): See
   function walk(cols: SeeTableColumn<T>[], level: number) {
     for (const col of cols) {
       rows[level].push(col)
-      if (col.children && col.children.length > 0) {
-        walk(col.children, level + 1)
+      const { children } = col
+      if (children?.length) {
+        walk(children, level + 1)
       } else if (level < maxDepth - 1) {
         // 叶子列在更深层级也要占位（用于多级表头下方的行）
         for (let l = level + 1; l < maxDepth; l++) {
@@ -106,14 +110,6 @@ export function useTableColumns<T = unknown>(options: UseTableColumnsOptions<T>)
   const fixedRightColumns = computed(() => dataColumns.value.filter((col) => col.fixed === 'right'))
   const scrollableColumns = computed(() => dataColumns.value.filter((col) => col.fixed !== 'left' && col.fixed !== 'right'))
 
-  /** 解析列宽度为数字（px） */
-  const parseWidth = (val?: string | number): number => {
-    if (val === undefined || val === null) return 0
-    if (typeof val === 'number') return val
-    const num = parseInt(val, 10)
-    return isNaN(num) ? 0 : num
-  }
-
   /**
    * 计算左侧固定列的累计偏移量
    * 每列的 left = 前面所有 left-fixed 列的宽度之和 + 额外左固定列宽度
@@ -124,7 +120,7 @@ export function useTableColumns<T = unknown>(options: UseTableColumnsOptions<T>)
     let cumOffset = extraWidths.reduce((sum, w) => sum + w, 0)
     for (const col of fixedLeftColumns.value) {
       offsets.set(col.key, cumOffset)
-      cumOffset += parseWidth(col.width)
+      cumOffset += parseColumnWidth(col.width)
     }
     return offsets
   })
@@ -140,7 +136,7 @@ export function useTableColumns<T = unknown>(options: UseTableColumnsOptions<T>)
     // 从右往左累计
     for (let i = cols.length - 1; i >= 0; i--) {
       offsets.set(cols[i].key, cumOffset)
-      cumOffset += parseWidth(cols[i].width)
+      cumOffset += parseColumnWidth(cols[i].width)
     }
     return offsets
   })

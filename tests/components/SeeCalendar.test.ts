@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import { nextTick } from 'vue'
 import SeeCalendar from '../../uni_modules/see-u-ui/components/see-calendar/see-calendar.vue'
 
@@ -21,31 +22,23 @@ describe('SeeCalendar', () => {
   // ============================================================
 
   it('基础渲染', () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { defaultDate: ANCHOR }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { defaultDate: ANCHOR })
     expect(wrapper.find('.see-calendar').exists()).toBe(true)
   })
 
   it('渲染顶部标题与默认文案', () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { defaultDate: ANCHOR }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { defaultDate: ANCHOR })
     expect(wrapper.find('.see-calendar__header').exists()).toBe(true)
     expect(wrapper.text()).toContain('Date Selection')
   })
 
   it('isShowTitle=false 时不渲染标题', () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { defaultDate: ANCHOR, isShowTitle: false }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { defaultDate: ANCHOR, isShowTitle: false })
     expect(wrapper.find('.see-calendar__title').exists()).toBe(false)
   })
 
   it('渲染星期头（默认周日开始）', () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { defaultDate: ANCHOR }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { defaultDate: ANCHOR })
     const weekdays = wrapper.findAll('.see-calendar__weekday')
     expect(weekdays.length).toBe(7)
     expect(weekdays[0].text()).toBe('Su')
@@ -53,33 +46,25 @@ describe('SeeCalendar', () => {
   })
 
   it('firstDayOfWeek=1 时星期头从周一开始', () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { defaultDate: ANCHOR, firstDayOfWeek: 1 }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { defaultDate: ANCHOR, firstDayOfWeek: 1 })
     const weekdays = wrapper.findAll('.see-calendar__weekday')
     expect(weekdays[0].text()).toBe('Mo')
     expect(weekdays[6].text()).toBe('Su')
   })
 
   it('isShowSubtitle=false 时不渲染星期头', () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { defaultDate: ANCHOR, isShowSubtitle: false }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { defaultDate: ANCHOR, isShowSubtitle: false })
     expect(wrapper.find('.see-calendar__weekdays').exists()).toBe(false)
   })
 
   it('monthsCount 决定渲染的月份数', () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { defaultDate: ANCHOR, monthsCount: 3 }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { defaultDate: ANCHOR, monthsCount: 3 })
     const months = wrapper.findAll('.see-calendar__month')
     expect(months.length).toBe(3)
   })
 
   it('月份标题展示年月', () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { defaultDate: ANCHOR, monthsCount: 1 }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { defaultDate: ANCHOR, monthsCount: 1 })
     expect(wrapper.text()).toContain('2026')
     expect(wrapper.text()).toContain('6')
   })
@@ -89,9 +74,7 @@ describe('SeeCalendar', () => {
   // ============================================================
 
   it('单选：点击日期触发 onSelect', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { mode: 'single', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: false }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { mode: 'single', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: false })
     const days = wrapper.findAll('.see-calendar__day:not(.see-calendar__day--disabled):not(.see-calendar__day--placeholder)')
     expect(days.length).toBeGreaterThan(0)
     await days[10].trigger('tap')
@@ -99,9 +82,7 @@ describe('SeeCalendar', () => {
   })
 
   it('单选：选中后该日期带 selected 类', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { mode: 'single', defaultDate: ANCHOR, monthsCount: 1, modelValue: buildDate(2026, 6, 15) }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { mode: 'single', defaultDate: ANCHOR, monthsCount: 1, modelValue: buildDate(2026, 6, 15) })
     await nextTick()
     const selected = wrapper.find('.see-calendar__day--selected')
     expect(selected.exists()).toBe(true)
@@ -109,18 +90,14 @@ describe('SeeCalendar', () => {
   })
 
   it('单选：isShowConfirm=false 时点击立即触发 update:modelValue', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { mode: 'single', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: false }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { mode: 'single', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: false })
     const days = wrapper.findAll('.see-calendar__day:not(.see-calendar__day--disabled):not(.see-calendar__day--placeholder)')
     await days[5].trigger('tap')
     expect(wrapper.emitted('update:modelValue')).toBeTruthy()
   })
 
   it('单选：isShowConfirm=true 时点击日期不触发 update:modelValue，点击确认才触发', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { mode: 'single', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: true }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { mode: 'single', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: true })
     const days = wrapper.findAll('.see-calendar__day:not(.see-calendar__day--disabled):not(.see-calendar__day--placeholder)')
     await days[5].trigger('tap')
     // 选中态触发了 onSelect，但还未 confirm
@@ -139,9 +116,7 @@ describe('SeeCalendar', () => {
   // ============================================================
 
   it('多选：多次点击累加', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { mode: 'multiple', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: false }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { mode: 'multiple', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: false })
     const days = wrapper.findAll('.see-calendar__day:not(.see-calendar__day--disabled):not(.see-calendar__day--placeholder)')
     await days[2].trigger('tap')
     await days[5].trigger('tap')
@@ -154,9 +129,7 @@ describe('SeeCalendar', () => {
   })
 
   it('多选：再次点击已选日期则取消选中', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { mode: 'multiple', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: false }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { mode: 'multiple', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: false })
     const days = wrapper.findAll('.see-calendar__day:not(.see-calendar__day--disabled):not(.see-calendar__day--placeholder)')
     await days[5].trigger('tap')
     await days[5].trigger('tap')
@@ -166,17 +139,33 @@ describe('SeeCalendar', () => {
   })
 
   it('多选：modelValue 数组渲染多个 selected 类', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: {
-        mode: 'multiple',
-        defaultDate: ANCHOR,
-        monthsCount: 1,
-        modelValue: [buildDate(2026, 6, 10), buildDate(2026, 6, 12)]
-      }
+    const wrapper = mountWithProps(SeeCalendar, {
+      mode: 'multiple',
+      defaultDate: ANCHOR,
+      monthsCount: 1,
+      modelValue: [buildDate(2026, 6, 10), buildDate(2026, 6, 12)]
     })
     await nextTick()
     const selected = wrapper.findAll('.see-calendar__day--selected')
     expect(selected.length).toBe(2)
+  })
+
+  it('多选按本地日期匹配，同一轮渲染不逐格重复读取已选日期', async () => {
+    const wrapper = mountWithProps(SeeCalendar, { mode: 'multiple', monthsCount: 1, modelValue: [new Date(2026, 5, 10, 23)] })
+    const days = wrapper.findAll('[role="gridcell"]')
+    await days[19].trigger('tap')
+    const [first] = wrapper.emitted<[Date[]]>('onSelect')![0][0]
+    const read = vi.spyOn(first, 'getFullYear')
+    first.setDate(12)
+    first.setHours(23)
+    await wrapper.setProps({ rowHeight: 96 })
+    expect(days[9].attributes('aria-selected')).toBe('false')
+    expect(days[11].attributes('aria-selected')).toBe('true')
+    expect(days[11].classes()).toContain('see-calendar__day--selected')
+    expect(days[11].attributes('tabindex')).toBe('0')
+    expect(read.mock.calls.length).toBeLessThan(days.length)
+    read.mockRestore()
+    wrapper.unmount()
   })
 
   // ============================================================
@@ -184,9 +173,7 @@ describe('SeeCalendar', () => {
   // ============================================================
 
   it('范围：先点开始再点结束', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { mode: 'range', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: false }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { mode: 'range', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: false })
     const days = wrapper.findAll('.see-calendar__day:not(.see-calendar__day--disabled):not(.see-calendar__day--placeholder)')
     await days[5].trigger('tap')
     await days[10].trigger('tap')
@@ -197,13 +184,11 @@ describe('SeeCalendar', () => {
   })
 
   it('范围：选中起止后中间日期带 middle 类', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: {
-        mode: 'range',
-        defaultDate: ANCHOR,
-        monthsCount: 1,
-        modelValue: [buildDate(2026, 6, 10), buildDate(2026, 6, 15)]
-      }
+    const wrapper = mountWithProps(SeeCalendar, {
+      mode: 'range',
+      defaultDate: ANCHOR,
+      monthsCount: 1,
+      modelValue: [buildDate(2026, 6, 10), buildDate(2026, 6, 15)]
     })
     await nextTick()
     const middles = wrapper.findAll('.see-calendar__day--middle')
@@ -211,13 +196,11 @@ describe('SeeCalendar', () => {
   })
 
   it('范围：start 与 end 带对应类', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: {
-        mode: 'range',
-        defaultDate: ANCHOR,
-        monthsCount: 1,
-        modelValue: [buildDate(2026, 6, 10), buildDate(2026, 6, 15)]
-      }
+    const wrapper = mountWithProps(SeeCalendar, {
+      mode: 'range',
+      defaultDate: ANCHOR,
+      monthsCount: 1,
+      modelValue: [buildDate(2026, 6, 10), buildDate(2026, 6, 15)]
     })
     await nextTick()
     expect(wrapper.find('.see-calendar__day--start').exists()).toBe(true)
@@ -225,9 +208,7 @@ describe('SeeCalendar', () => {
   })
 
   it('范围：超过 maxRange 触发 onOverRange', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { mode: 'range', defaultDate: ANCHOR, monthsCount: 1, maxRange: 3, isShowConfirm: false }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { mode: 'range', defaultDate: ANCHOR, monthsCount: 1, maxRange: 3, isShowConfirm: false })
     const days = wrapper.findAll('.see-calendar__day:not(.see-calendar__day--disabled):not(.see-calendar__day--placeholder)')
     await days[5].trigger('tap') // start
     await days[12].trigger('tap') // 跨越 7 天，超过 maxRange=3
@@ -235,9 +216,7 @@ describe('SeeCalendar', () => {
   })
 
   it('范围：allowSameDay=false 时同一天会被视作起点（重置）', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { mode: 'range', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: false, allowSameDay: false }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { mode: 'range', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: false, allowSameDay: false })
     const days = wrapper.findAll('.see-calendar__day:not(.see-calendar__day--disabled):not(.see-calendar__day--placeholder)')
     await days[5].trigger('tap')
     await days[5].trigger('tap')
@@ -248,9 +227,7 @@ describe('SeeCalendar', () => {
   })
 
   it('范围：allowSameDay=true 时允许同一天起止', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { mode: 'range', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: false, allowSameDay: true }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { mode: 'range', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: false, allowSameDay: true })
     const days = wrapper.findAll('.see-calendar__day:not(.see-calendar__day--disabled):not(.see-calendar__day--placeholder)')
     await days[5].trigger('tap')
     await days[5].trigger('tap')
@@ -265,28 +242,24 @@ describe('SeeCalendar', () => {
   // ============================================================
 
   it('minDate / maxDate 范围外日期禁用', () => {
-    const wrapper = mount(SeeCalendar, {
-      props: {
-        defaultDate: ANCHOR,
-        monthsCount: 1,
-        minDate: buildDate(2026, 6, 10),
-        maxDate: buildDate(2026, 6, 20)
-      }
+    const wrapper = mountWithProps(SeeCalendar, {
+      defaultDate: ANCHOR,
+      monthsCount: 1,
+      minDate: buildDate(2026, 6, 10),
+      maxDate: buildDate(2026, 6, 20)
     })
     const disabled = wrapper.findAll('.see-calendar__day--disabled')
     expect(disabled.length).toBeGreaterThan(0)
   })
 
   it('点击禁用日期不触发 onSelect 但触发 onClickDay', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: {
-        mode: 'single',
-        defaultDate: ANCHOR,
-        monthsCount: 1,
-        minDate: buildDate(2026, 6, 10),
-        maxDate: buildDate(2026, 6, 20),
-        isShowConfirm: false
-      }
+    const wrapper = mountWithProps(SeeCalendar, {
+      mode: 'single',
+      defaultDate: ANCHOR,
+      monthsCount: 1,
+      minDate: buildDate(2026, 6, 10),
+      maxDate: buildDate(2026, 6, 20),
+      isShowConfirm: false
     })
     const disabled = wrapper.findAll('.see-calendar__day--disabled')
     expect(disabled.length).toBeGreaterThan(0)
@@ -300,18 +273,16 @@ describe('SeeCalendar', () => {
   // ============================================================
 
   it('formatter 可以注入 topInfo / bottomInfo / className', () => {
-    const wrapper = mount(SeeCalendar, {
-      props: {
-        defaultDate: ANCHOR,
-        monthsCount: 1,
-        formatter: (day: any) => {
-          if (day.date && day.date.getDate() === 1) {
-            day.topInfo = '初一'
-            day.bottomInfo = '休'
-            day.className = 'see-test-holiday'
-          }
-          return day
+    const wrapper = mountWithProps(SeeCalendar, {
+      defaultDate: ANCHOR,
+      monthsCount: 1,
+      formatter: (day: any) => {
+        if (day.date && day.date.getDate() === 1) {
+          day.topInfo = '初一'
+          day.bottomInfo = '休'
+          day.className = 'see-test-holiday'
         }
+        return day
       }
     })
     expect(wrapper.text()).toContain('初一')
@@ -320,18 +291,16 @@ describe('SeeCalendar', () => {
   })
 
   it('formatter 可以将日期标记为禁用', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: {
-        mode: 'single',
-        defaultDate: ANCHOR,
-        monthsCount: 1,
-        isShowConfirm: false,
-        formatter: (day: any) => {
-          if (day.date && day.date.getDate() === 15) {
-            day.isDisabled = true
-          }
-          return day
+    const wrapper = mountWithProps(SeeCalendar, {
+      mode: 'single',
+      defaultDate: ANCHOR,
+      monthsCount: 1,
+      isShowConfirm: false,
+      formatter: (day: any) => {
+        if (day.date && day.date.getDate() === 15) {
+          day.isDisabled = true
         }
+        return day
       }
     })
     const disabled = wrapper.findAll('.see-calendar__day--disabled')
@@ -345,9 +314,7 @@ describe('SeeCalendar', () => {
   // ============================================================
 
   it('isReadonly=true 时点击不触发选中', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { mode: 'single', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: false, isReadonly: true }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { mode: 'single', defaultDate: ANCHOR, monthsCount: 1, isShowConfirm: false, isReadonly: true })
     const days = wrapper.findAll('.see-calendar__day:not(.see-calendar__day--disabled):not(.see-calendar__day--placeholder)')
     await days[5].trigger('tap')
     expect(wrapper.emitted('onSelect')).toBeFalsy()
@@ -359,37 +326,29 @@ describe('SeeCalendar', () => {
   // ============================================================
 
   it('无 modelValue 且无 defaultDate 时不崩溃', () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { monthsCount: 1 }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { monthsCount: 1 })
     expect(wrapper.find('.see-calendar').exists()).toBe(true)
   })
 
   it('modelValue 为字符串日期可正常解析', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { mode: 'single', defaultDate: ANCHOR, monthsCount: 1, modelValue: '2026-06-15' as any }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { mode: 'single', defaultDate: ANCHOR, monthsCount: 1, modelValue: '2026-06-15' as any })
     await nextTick()
     expect(wrapper.find('.see-calendar__day--selected').exists()).toBe(true)
   })
 
   it('modelValue 为时间戳可正常解析', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: {
-        mode: 'single',
-        defaultDate: ANCHOR,
-        monthsCount: 1,
-        modelValue: buildDate(2026, 6, 15).getTime() as any
-      }
+    const wrapper = mountWithProps(SeeCalendar, {
+      mode: 'single',
+      defaultDate: ANCHOR,
+      monthsCount: 1,
+      modelValue: buildDate(2026, 6, 15).getTime() as any
     })
     await nextTick()
     expect(wrapper.find('.see-calendar__day--selected').exists()).toBe(true)
   })
 
   it('空数组 modelValue（多选）不渲染选中态且不崩溃', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { mode: 'multiple', defaultDate: ANCHOR, monthsCount: 1, modelValue: [] as any }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { mode: 'multiple', defaultDate: ANCHOR, monthsCount: 1, modelValue: [] as any })
     await nextTick()
     expect(wrapper.findAll('.see-calendar__day--selected').length).toBe(0)
   })
@@ -399,16 +358,12 @@ describe('SeeCalendar', () => {
   // ============================================================
 
   it('自定义 title 渲染', () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { defaultDate: ANCHOR, title: '请选择出行日期' }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { defaultDate: ANCHOR, title: '请选择出行日期' })
     expect(wrapper.text()).toContain('请选择出行日期')
   })
 
   it('自定义 confirmText 渲染', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { defaultDate: ANCHOR, mode: 'single', confirmText: '提交', monthsCount: 1 }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { defaultDate: ANCHOR, mode: 'single', confirmText: '提交', monthsCount: 1 })
     // 必须先选中日期，按钮才会切到非 disabled 文案
     const days = wrapper.findAll('.see-calendar__day:not(.see-calendar__day--disabled):not(.see-calendar__day--placeholder)')
     await days[5].trigger('tap')
@@ -416,9 +371,7 @@ describe('SeeCalendar', () => {
   })
 
   it('confirmDisabledText 在未选中时展示', () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { defaultDate: ANCHOR, mode: 'single', confirmText: '提交', confirmDisabledText: '请先选日期' }
-    })
+    const wrapper = mountWithProps(SeeCalendar, { defaultDate: ANCHOR, mode: 'single', confirmText: '提交', confirmDisabledText: '请先选日期' })
     expect(wrapper.text()).toContain('请先选日期')
   })
 
@@ -427,13 +380,11 @@ describe('SeeCalendar', () => {
   // ============================================================
 
   it('范围：跨月份正确显示中间高亮', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: {
-        mode: 'range',
-        defaultDate: ANCHOR,
-        monthsCount: 3,
-        modelValue: [buildDate(2026, 6, 28), buildDate(2026, 7, 5)]
-      }
+    const wrapper = mountWithProps(SeeCalendar, {
+      mode: 'range',
+      defaultDate: ANCHOR,
+      monthsCount: 3,
+      modelValue: [buildDate(2026, 6, 28), buildDate(2026, 7, 5)]
     })
     await nextTick()
     expect(wrapper.find('.see-calendar__day--start').exists()).toBe(true)
@@ -446,13 +397,11 @@ describe('SeeCalendar', () => {
   // ============================================================
 
   it('范围：起止日期显示默认开始/结束底部文案', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: {
-        mode: 'range',
-        defaultDate: ANCHOR,
-        monthsCount: 1,
-        modelValue: [buildDate(2026, 6, 10), buildDate(2026, 6, 15)]
-      }
+    const wrapper = mountWithProps(SeeCalendar, {
+      mode: 'range',
+      defaultDate: ANCHOR,
+      monthsCount: 1,
+      modelValue: [buildDate(2026, 6, 10), buildDate(2026, 6, 15)]
     })
     await nextTick()
     const start = wrapper.find('.see-calendar__day--start')
@@ -464,15 +413,13 @@ describe('SeeCalendar', () => {
   })
 
   it('范围：自定义 startText / endText', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: {
-        mode: 'range',
-        defaultDate: ANCHOR,
-        monthsCount: 1,
-        startText: '入住',
-        endText: '离店',
-        modelValue: [buildDate(2026, 6, 10), buildDate(2026, 6, 12)]
-      }
+    const wrapper = mountWithProps(SeeCalendar, {
+      mode: 'range',
+      defaultDate: ANCHOR,
+      monthsCount: 1,
+      startText: '入住',
+      endText: '离店',
+      modelValue: [buildDate(2026, 6, 10), buildDate(2026, 6, 12)]
     })
     await nextTick()
     expect(wrapper.find('.see-calendar__day--start').text()).toContain('入住')
@@ -480,18 +427,16 @@ describe('SeeCalendar', () => {
   })
 
   it('范围：formatter bottomInfo 优先于起止文案', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: {
-        mode: 'range',
-        defaultDate: ANCHOR,
-        monthsCount: 1,
-        modelValue: [buildDate(2026, 6, 10), buildDate(2026, 6, 12)],
-        formatter: (day) => {
-          if (day.date && day.date.getDate() === 10) {
-            return { ...day, bottomInfo: '自定义' }
-          }
-          return day
+    const wrapper = mountWithProps(SeeCalendar, {
+      mode: 'range',
+      defaultDate: ANCHOR,
+      monthsCount: 1,
+      modelValue: [buildDate(2026, 6, 10), buildDate(2026, 6, 12)],
+      formatter: (day) => {
+        if (day.date && day.date.getDate() === 10) {
+          return { ...day, bottomInfo: '自定义' }
         }
+        return day
       }
     })
     await nextTick()
@@ -503,15 +448,13 @@ describe('SeeCalendar', () => {
     const showToast = vi.fn()
     // @ts-expect-error test stub
     globalThis.uni = { ...(globalThis.uni || {}), showToast }
-    const wrapper = mount(SeeCalendar, {
-      props: {
-        mode: 'range',
-        defaultDate: ANCHOR,
-        monthsCount: 1,
-        maxRange: 3,
-        isShowConfirm: false,
-        isShowRangePrompt: true
-      }
+    const wrapper = mountWithProps(SeeCalendar, {
+      mode: 'range',
+      defaultDate: ANCHOR,
+      monthsCount: 1,
+      maxRange: 3,
+      isShowConfirm: false,
+      isShowRangePrompt: true
     })
     const days = wrapper.findAll('.see-calendar__day:not(.see-calendar__day--disabled):not(.see-calendar__day--placeholder)')
     await days[0].trigger('tap')
@@ -523,13 +466,11 @@ describe('SeeCalendar', () => {
   })
 
   it('范围：仅选起点时副标题自动提示选结束日期', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: {
-        mode: 'range',
-        defaultDate: ANCHOR,
-        monthsCount: 1,
-        isShowConfirm: false
-      }
+    const wrapper = mountWithProps(SeeCalendar, {
+      mode: 'range',
+      defaultDate: ANCHOR,
+      monthsCount: 1,
+      isShowConfirm: false
     })
     expect(wrapper.find('.see-calendar__subtitle').exists()).toBe(false)
     const days = wrapper.findAll('.see-calendar__day:not(.see-calendar__day--disabled):not(.see-calendar__day--placeholder)')
@@ -544,14 +485,12 @@ describe('SeeCalendar', () => {
   })
 
   it('范围：显式 subtitle 覆盖自动提示', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: {
-        mode: 'range',
-        defaultDate: ANCHOR,
-        monthsCount: 1,
-        subtitle: '自定义副标题',
-        isShowConfirm: false
-      }
+    const wrapper = mountWithProps(SeeCalendar, {
+      mode: 'range',
+      defaultDate: ANCHOR,
+      monthsCount: 1,
+      subtitle: '自定义副标题',
+      isShowConfirm: false
     })
     expect(wrapper.find('.see-calendar__subtitle').text()).toBe('自定义副标题')
     const days = wrapper.findAll('.see-calendar__day:not(.see-calendar__day--disabled):not(.see-calendar__day--placeholder)')
@@ -560,8 +499,11 @@ describe('SeeCalendar', () => {
     expect(wrapper.find('.see-calendar__subtitle').text()).toBe('自定义副标题')
   })
   it('modelValue sync without deep watch stays fast under repeated setProps', async () => {
-    const wrapper = mount(SeeCalendar, {
-      props: { mode: 'multiple', defaultDate: ANCHOR, monthsCount: 1, modelValue: [buildDate(2026, 6, 10)] as any }
+    const wrapper = mountWithProps(SeeCalendar, {
+      mode: 'multiple',
+      defaultDate: ANCHOR,
+      monthsCount: 1,
+      modelValue: [buildDate(2026, 6, 10)] as any
     })
     const t0 = performance.now()
     for (let i = 0; i < 50; i++) {
@@ -588,7 +530,7 @@ describe('SeeCalendar keyboard, a11y and edge cases', () => {
   const base = { defaultDate: '2026-06-15', monthsCount: 1 }
 
   it('gives date cells gridcell semantics with aria-selected and aria-disabled', () => {
-    const w = mount(SeeCalendar, { props: { ...base, modelValue: '2026-06-03', minDate: '2026-06-02' } })
+    const w = mountWithProps(SeeCalendar, { ...base, modelValue: '2026-06-03', minDate: '2026-06-02' })
     expect(w.find('.see-calendar__days').attributes('role')).toBe('grid')
     const d3 = dayByText(w, '3')
     expect(d3.attributes('role')).toBe('gridcell')
@@ -601,21 +543,21 @@ describe('SeeCalendar keyboard, a11y and edge cases', () => {
   })
 
   it('uses a roving tabindex that starts at the selected date', () => {
-    const w = mount(SeeCalendar, { props: { ...base, modelValue: '2026-06-03' } })
+    const w = mountWithProps(SeeCalendar, { ...base, modelValue: '2026-06-03' })
     expect(dayByText(w, '3').attributes('tabindex')).toBe('0')
     expect(dayByText(w, '4').attributes('tabindex')).toBe('-1')
-    const none = mount(SeeCalendar, { props: { ...base } })
+    const none = mountWithProps(SeeCalendar, { ...base })
     expect(dayByText(none, '1').attributes('tabindex')).toBe('0')
   })
 
   it('marks every cell disabled and removes it from the tab order when readonly', () => {
-    const w = mount(SeeCalendar, { props: { ...base, isReadonly: true } })
+    const w = mountWithProps(SeeCalendar, { ...base, isReadonly: true })
     expect(daysOf(w).every((d) => d.attributes('tabindex') === '-1')).toBe(true)
     expect(dayByText(w, '5').attributes('aria-disabled')).toBe('true')
   })
 
   it('selects a date with Enter or Space and ignores repeated keydown', async () => {
-    const w = mount(SeeCalendar, { props: { ...base, isShowConfirm: false } })
+    const w = mountWithProps(SeeCalendar, { ...base, isShowConfirm: false })
     await dayByText(w, '5').trigger('keydown', { key: ' ', repeat: true })
     expect(w.emitted('onSelect')).toBeUndefined()
     await dayByText(w, '5').trigger('keydown', { key: 'Enter' })
@@ -626,7 +568,7 @@ describe('SeeCalendar keyboard, a11y and edge cases', () => {
   })
 
   it('ignores keyboard activation of disabled dates', async () => {
-    const w = mount(SeeCalendar, { props: { ...base, minDate: '2026-06-10' } })
+    const w = mountWithProps(SeeCalendar, { ...base, minDate: '2026-06-10' })
     await dayByText(w, '3').trigger('keydown', { key: 'Enter' })
     expect(w.emitted('onSelect')).toBeUndefined()
   })
@@ -652,13 +594,13 @@ describe('SeeCalendar keyboard, a11y and edge cases', () => {
   })
 
   it('gives the confirm button button semantics and confirms with Enter', async () => {
-    const w = mount(SeeCalendar, { props: { ...base, modelValue: '2026-06-03' } })
+    const w = mountWithProps(SeeCalendar, { ...base, modelValue: '2026-06-03' })
     const btn = w.find('.see-calendar__confirm')
     expect(btn.attributes('role')).toBe('button')
     expect(btn.attributes('tabindex')).toBe('0')
     await btn.trigger('keydown', { key: 'Enter' })
     expect(w.emitted('onConfirm')).toHaveLength(1)
-    const empty = mount(SeeCalendar, { props: { ...base } })
+    const empty = mountWithProps(SeeCalendar, { ...base })
     expect(empty.find('.see-calendar__confirm').attributes('aria-disabled')).toBe('true')
     expect(empty.find('.see-calendar__confirm').attributes('tabindex')).toBe('-1')
     await empty.find('.see-calendar__confirm').trigger('keydown', { key: 'Enter' })
@@ -667,26 +609,26 @@ describe('SeeCalendar keyboard, a11y and edge cases', () => {
 
   it('keeps rendering the default months when monthsCount is invalid', () => {
     for (const bad of [NaN, Infinity, 0, -2, null]) {
-      const w = mount(SeeCalendar, { props: { defaultDate: '2026-06-15', monthsCount: bad as any } })
+      const w = mountWithProps(SeeCalendar, { defaultDate: '2026-06-15', monthsCount: bad as any })
       expect(w.findAll('.see-calendar__month')).toHaveLength(6)
     }
-    const frac = mount(SeeCalendar, { props: { defaultDate: '2026-06-15', monthsCount: 2.5 } })
+    const frac = mountWithProps(SeeCalendar, { defaultDate: '2026-06-15', monthsCount: 2.5 })
     expect(frac.findAll('.see-calendar__month')).toHaveLength(2)
   })
 
   it('normalizes an out-of-range firstDayOfWeek', () => {
-    const w = mount(SeeCalendar, { props: { ...base, firstDayOfWeek: 9 as any } })
-    const tue = mount(SeeCalendar, { props: { ...base, firstDayOfWeek: 2 } })
+    const w = mountWithProps(SeeCalendar, { ...base, firstDayOfWeek: 9 as any })
+    const tue = mountWithProps(SeeCalendar, { ...base, firstDayOfWeek: 2 })
     const leading = (x: ReturnType<typeof mount>) => x.findAll('.see-calendar__day').findIndex((d) => d.find('.see-calendar__day-text').exists())
     expect(leading(w)).toBe(leading(tue))
     expect(w.findAll('.see-calendar__weekday').map((d) => d.text())).toEqual(tue.findAll('.see-calendar__weekday').map((d) => d.text()))
-    const neg = mount(SeeCalendar, { props: { ...base, firstDayOfWeek: -1 as any } })
-    const sat = mount(SeeCalendar, { props: { ...base, firstDayOfWeek: 6 } })
+    const neg = mountWithProps(SeeCalendar, { ...base, firstDayOfWeek: -1 as any })
+    const sat = mountWithProps(SeeCalendar, { ...base, firstDayOfWeek: 6 })
     expect(leading(neg)).toBe(leading(sat))
   })
 
   it('swaps minDate and maxDate when minDate is later than maxDate', async () => {
-    const w = mount(SeeCalendar, { props: { ...base, minDate: '2026-06-10', maxDate: '2026-06-05' } })
+    const w = mountWithProps(SeeCalendar, { ...base, minDate: '2026-06-10', maxDate: '2026-06-05' })
     expect(dayByText(w, '7').classes()).not.toContain('see-calendar__day--disabled')
     expect(dayByText(w, '4').classes()).toContain('see-calendar__day--disabled')
     expect(dayByText(w, '11').classes()).toContain('see-calendar__day--disabled')
@@ -695,23 +637,19 @@ describe('SeeCalendar keyboard, a11y and edge cases', () => {
   })
 
   it('keeps the default day when formatter returns null', () => {
-    const w = mount(SeeCalendar, { props: { ...base, formatter: (() => null) as any } })
+    const w = mountWithProps(SeeCalendar, { ...base, formatter: (() => null) as any })
     expect(dayByText(w, '15').exists()).toBe(true)
   })
 
   it('orders a reversed range modelValue so the middle days are highlighted', () => {
-    const w = mount(SeeCalendar, {
-      props: { ...base, mode: 'range', modelValue: ['2026-06-05', '2026-06-02'] }
-    })
+    const w = mountWithProps(SeeCalendar, { ...base, mode: 'range', modelValue: ['2026-06-05', '2026-06-02'] })
     expect(dayByText(w, '2').classes()).toContain('see-calendar__day--start')
     expect(dayByText(w, '3').classes()).toContain('see-calendar__day--middle')
     expect(dayByText(w, '5').classes()).toContain('see-calendar__day--end')
   })
 
   it('uses only the first two dates of a range modelValue with extra entries', () => {
-    const w = mount(SeeCalendar, {
-      props: { ...base, mode: 'range', modelValue: ['2026-06-02', '2026-06-04', '2026-06-20'] }
-    })
+    const w = mountWithProps(SeeCalendar, { ...base, mode: 'range', modelValue: ['2026-06-02', '2026-06-04', '2026-06-20'] })
     expect(dayByText(w, '20').classes()).not.toContain('see-calendar__day--end')
     expect(dayByText(w, '4').classes()).toContain('see-calendar__day--end')
   })

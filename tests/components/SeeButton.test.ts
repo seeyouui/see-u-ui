@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeButton from '../../uni_modules/see-u-ui/components/see-button/see-button.vue'
 
 describe('SeeButton 组件测试', () => {
@@ -20,10 +21,8 @@ describe('SeeButton 组件测试', () => {
     })
 
     it('应该显示标题文本', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          title: '测试按钮'
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        title: '测试按钮'
       })
       const text = wrapper.find('text')
       expect(text.exists()).toBe(true)
@@ -62,33 +61,25 @@ describe('SeeButton 组件测试', () => {
 
   describe('Size 属性', () => {
     it('应该应用 default size 类', () => {
-      const wrapper = mount(SeeButton, {
-        props: { size: 'default' }
-      })
+      const wrapper = mountWithProps(SeeButton, { size: 'default' })
       const view = wrapper.find('.see-button')
       expect(view.classes()).toContain('default')
     })
 
     it('应该应用 large size 类', () => {
-      const wrapper = mount(SeeButton, {
-        props: { size: 'large' }
-      })
+      const wrapper = mountWithProps(SeeButton, { size: 'large' })
       const view = wrapper.find('.see-button')
       expect(view.classes()).toContain('large')
     })
 
     it('应该应用 small size 类', () => {
-      const wrapper = mount(SeeButton, {
-        props: { size: 'small' }
-      })
+      const wrapper = mountWithProps(SeeButton, { size: 'small' })
       const view = wrapper.find('.see-button')
       expect(view.classes()).toContain('small')
     })
 
     it('应该应用 mini size 类', () => {
-      const wrapper = mount(SeeButton, {
-        props: { size: 'mini' }
-      })
+      const wrapper = mountWithProps(SeeButton, { size: 'mini' })
       const view = wrapper.find('.see-button')
       expect(view.classes()).toContain('mini')
     })
@@ -110,21 +101,17 @@ describe('SeeButton 组件测试', () => {
 
   describe('禁用状态', () => {
     it('应该在禁用时添加 disabled 类', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isDisabled: true,
-          type: 'info'
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        isDisabled: true,
+        type: 'info'
       })
       const button = wrapper.find('button')
       expect(button.classes()).toContain('disabled-info')
     })
 
     it('button 元素应该被禁用', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isDisabled: true
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        isDisabled: true
       })
       const button = wrapper.find('button')
       expect(button.attributes('disabled')).toBeDefined()
@@ -134,11 +121,9 @@ describe('SeeButton 组件测试', () => {
       const types = ['info', 'primary', 'error', 'warning', 'success'] as const
 
       types.forEach((type) => {
-        const wrapper = mount(SeeButton, {
-          props: {
-            isDisabled: true,
-            type
-          }
+        const wrapper = mountWithProps(SeeButton, {
+          isDisabled: true,
+          type
         })
         const button = wrapper.find('button')
         expect(button.classes()).toContain(`disabled-${type}`)
@@ -148,11 +133,9 @@ describe('SeeButton 组件测试', () => {
 
   describe('Hollow 属性', () => {
     it('应该在 hollow 模式下应用 hollow 类', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isHollow: true,
-          type: 'primary'
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        isHollow: true,
+        type: 'primary'
       })
       const button = wrapper.find('button')
       expect(button.classes()).toContain('hollow-primary')
@@ -162,11 +145,9 @@ describe('SeeButton 组件测试', () => {
       const types = ['info', 'primary', 'error', 'warning', 'success'] as const
 
       types.forEach((type) => {
-        const wrapper = mount(SeeButton, {
-          props: {
-            isHollow: true,
-            type
-          }
+        const wrapper = mountWithProps(SeeButton, {
+          isHollow: true,
+          type
         })
         const button = wrapper.find('button')
         expect(button.classes()).toContain(`hollow-${type}`)
@@ -176,33 +157,27 @@ describe('SeeButton 组件测试', () => {
 
   describe('Border 属性', () => {
     it('应该应用 border-1 类', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          border: 1,
-          type: 'info'
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        border: 1,
+        type: 'info'
       })
       const button = wrapper.find('button')
       expect(button.classes()).toContain('border-info-1')
     })
 
     it('应该应用 border-0 类', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          border: 0,
-          type: 'info'
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        border: 0,
+        type: 'info'
       })
       const button = wrapper.find('button')
       expect(button.classes()).toContain('border-info-0')
     })
 
     it('当 border 为 undefined 时应该使用默认值 1', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          type: 'info'
-          // border 未定义，应该使用默认值 1
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        type: 'info'
+        // border 未定义，应该使用默认值 1
       })
       const button = wrapper.find('button')
       expect(button.classes()).toContain('border-info-1')
@@ -211,12 +186,10 @@ describe('SeeButton 组件测试', () => {
 
   describe('自定义样式', () => {
     it('应该应用 customStyle', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          customStyle: {
-            backgroundColor: 'red',
-            padding: '10px'
-          }
+      const wrapper = mountWithProps(SeeButton, {
+        customStyle: {
+          backgroundColor: 'red',
+          padding: '10px'
         }
       })
       const view = wrapper.find('.see-button')
@@ -226,10 +199,8 @@ describe('SeeButton 组件测试', () => {
     })
 
     it('应该应用 radius', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          radius: 10
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        radius: 10
       })
       const view = wrapper.find('.see-button')
       const styles = view.attributes('style')
@@ -237,10 +208,8 @@ describe('SeeButton 组件测试', () => {
     })
 
     it('应该应用 color', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          color: '#ff0000'
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        color: '#ff0000'
       })
       const button = wrapper.find('button')
       const styles = button.attributes('style')
@@ -249,10 +218,8 @@ describe('SeeButton 组件测试', () => {
     })
 
     it('应该应用 textColor', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          textColor: '#00ff00'
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        textColor: '#00ff00'
       })
       const text = wrapper.find('text')
       const styles = text.attributes('style')
@@ -263,45 +230,37 @@ describe('SeeButton 组件测试', () => {
 
   describe('HoverClass 计算', () => {
     it('当启用水波纹时，hoverClass 应该是 none', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isRipple: true,
-          type: 'primary'
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        isRipple: true,
+        type: 'primary'
       })
       const button = wrapper.find('button')
       expect(button.attributes('hover-class')).toBe('none')
     })
 
     it('当提供自定义 hoverClass 时，应该使用自定义值', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          hoverClass: 'custom-hover',
-          isRipple: false
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        hoverClass: 'custom-hover',
+        isRipple: false
       })
       const button = wrapper.find('button')
       expect(button.attributes('hover-class')).toBe('custom-hover')
     })
 
     it('当 isHollow 为 true 时，应该使用 hollow hover class', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isHollow: true,
-          type: 'primary',
-          isRipple: false
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        isHollow: true,
+        type: 'primary',
+        isRipple: false
       })
       const button = wrapper.find('button')
       expect(button.attributes('hover-class')).toBe('button-hover-primary-hollow')
     })
 
     it('默认情况下应该使用普通 hover class', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          type: 'error',
-          isRipple: false
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        type: 'error',
+        isRipple: false
       })
       const button = wrapper.find('button')
       expect(button.attributes('hover-class')).toBe('button-hover-error')
@@ -310,30 +269,24 @@ describe('SeeButton 组件测试', () => {
 
   describe('水波纹效果', () => {
     it('当 isRipple 为 false 时，不应该显示水波纹元素', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isRipple: false
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        isRipple: false
       })
       const ripple = wrapper.find('.see-button-ripple')
       expect(ripple.exists()).toBe(false)
     })
 
     it('当 isRipple 为 true 时，应该显示水波纹元素', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isRipple: true
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        isRipple: true
       })
       const ripple = wrapper.find('.see-button-ripple')
       expect(ripple.exists()).toBe(true)
     })
 
     it('水波纹应该应用默认颜色', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isRipple: true
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        isRipple: true
       })
       const ripple = wrapper.find('.see-button-ripple')
       const styles = ripple.attributes('style')
@@ -342,11 +295,9 @@ describe('SeeButton 组件测试', () => {
     })
 
     it('水波纹应该应用自定义颜色', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isRipple: true,
-          rippleColor: 'rgba(255, 0, 0, 0.5)'
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        isRipple: true,
+        rippleColor: 'rgba(255, 0, 0, 0.5)'
       })
       const ripple = wrapper.find('.see-button-ripple')
       const styles = ripple.attributes('style')
@@ -354,12 +305,10 @@ describe('SeeButton 组件测试', () => {
     })
 
     it('水波纹应该应用自定义样式', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isRipple: true,
-          rippleStyle: {
-            opacity: '0.8'
-          }
+      const wrapper = mountWithProps(SeeButton, {
+        isRipple: true,
+        rippleStyle: {
+          opacity: '0.8'
         }
       })
       const ripple = wrapper.find('.see-button-ripple')
@@ -368,12 +317,10 @@ describe('SeeButton 组件测试', () => {
     })
 
     it('水波纹应该应用 rippleTime 和 maskTime', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isRipple: true,
-          rippleTime: 300,
-          maskTime: 600
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        isRipple: true,
+        rippleTime: 300,
+        maskTime: 600
       })
       const ripple = wrapper.find('.see-button-ripple')
       const styles = ripple.attributes('style')
@@ -397,10 +344,8 @@ describe('SeeButton 组件测试', () => {
     })
 
     it('禁用状态下不应该触发 onTap 事件', async () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isDisabled: true
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        isDisabled: true
       })
       const view = wrapper.find('.see-button')
 
@@ -416,10 +361,8 @@ describe('SeeButton 组件测试', () => {
 
   describe('水波纹动画触发', () => {
     it('点击时应该触发水波纹动画', async () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isRipple: true
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        isRipple: true
       })
 
       // Mock getClientRect 返回的数据
@@ -455,10 +398,8 @@ describe('SeeButton 组件测试', () => {
     })
 
     it('应该正确处理不同尺寸的按钮（height > width）', async () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isRipple: true
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        isRipple: true
       })
 
       // Mock 一个高度大于宽度的按钮
@@ -490,10 +431,8 @@ describe('SeeButton 组件测试', () => {
     })
 
     it('应该正确处理宽度大于高度的按钮（width > height）', async () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isRipple: true
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        isRipple: true
       })
 
       // Mock 一个宽度大于高度的按钮
@@ -525,10 +464,8 @@ describe('SeeButton 组件测试', () => {
     })
 
     it('当 data 没有 height 时应该提前返回', async () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isRipple: true
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        isRipple: true
       })
 
       // Mock 一个没有 height 的数据
@@ -559,10 +496,8 @@ describe('SeeButton 组件测试', () => {
     })
 
     it('当 finalWidth 为 0 时应该提前返回', async () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isRipple: true
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        isRipple: true
       })
 
       // Mock 一个 finalWidth 为 0 的情况（width 和 height 都为 0）
@@ -630,11 +565,9 @@ describe('SeeButton 组件测试', () => {
     })
 
     it('loading 时应该显示加载文案', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          title: '提交',
-          loading: true
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        title: '提交',
+        loading: true
       })
       const text = wrapper.find('text')
       // loading 时显示内置翻译的文案
@@ -644,33 +577,27 @@ describe('SeeButton 组件测试', () => {
     })
 
     it('loading 时应该显示自定义 loadingText', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          title: '提交',
-          loading: true,
-          loadingText: '请稍候...'
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        title: '提交',
+        loading: true,
+        loadingText: '请稍候...'
       })
       const text = wrapper.find('text')
       expect(text.text()).toBe('请稍候...')
     })
 
     it('loading 时按钮应该被禁用', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          loading: true
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        loading: true
       })
       const button = wrapper.find('button')
       expect(button.attributes('disabled')).toBeDefined()
     })
 
     it('非 loading 时应该显示 title', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          title: '提交',
-          loading: false
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        title: '提交',
+        loading: false
       })
       const text = wrapper.find('text')
       expect(text.text()).toBe('提交')
@@ -679,21 +606,19 @@ describe('SeeButton 组件测试', () => {
 
   describe('综合场景', () => {
     it('应该正确处理所有属性组合', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          title: '综合测试',
-          size: 'large',
-          type: 'primary',
-          color: '#ff0000',
-          textColor: '#ffffff',
-          isRipple: true,
-          isHollow: false,
-          isDisabled: false,
-          border: 1,
-          radius: 8,
-          customStyle: {
-            margin: '10px'
-          }
+      const wrapper = mountWithProps(SeeButton, {
+        title: '综合测试',
+        size: 'large',
+        type: 'primary',
+        color: '#ff0000',
+        textColor: '#ffffff',
+        isRipple: true,
+        isHollow: false,
+        isDisabled: false,
+        border: 1,
+        radius: 8,
+        customStyle: {
+          margin: '10px'
         }
       })
 
@@ -707,12 +632,10 @@ describe('SeeButton 组件测试', () => {
     })
 
     it('应该正确处理 hollow + disabled 组合', () => {
-      const wrapper = mount(SeeButton, {
-        props: {
-          isHollow: true,
-          isDisabled: true,
-          type: 'success'
-        }
+      const wrapper = mountWithProps(SeeButton, {
+        isHollow: true,
+        isDisabled: true,
+        type: 'success'
       })
 
       const button = wrapper.find('button')
@@ -725,23 +648,23 @@ describe('SeeButton 组件测试', () => {
   describe('水波纹守卫与无障碍回归', () => {
     it('isDisabled / loading 时 click 不触发，且 isRipple 时不查询节点', async () => {
       const querySpy = vi.spyOn(uni, 'createSelectorQuery')
-      const disabled = mount(SeeButton, { props: { title: '禁用', isDisabled: true, isRipple: true } })
+      const disabled = mountWithProps(SeeButton, { title: '禁用', isDisabled: true, isRipple: true })
       await disabled.find('button').trigger('click')
       await disabled.find('.see-button').trigger('click')
       expect(disabled.emitted('click')).toBeUndefined()
 
-      const loading = mount(SeeButton, { props: { title: '加载', loading: true, isRipple: true } })
+      const loading = mountWithProps(SeeButton, { title: '加载', loading: true, isRipple: true })
       await loading.find('button').trigger('click')
       expect(loading.emitted('click')).toBeUndefined()
 
       const before = querySpy.mock.calls.length
-      const normal = mount(SeeButton, { props: { title: '正常', isRipple: true } })
+      const normal = mountWithProps(SeeButton, { title: '正常', isRipple: true })
       await normal.find('.see-button').trigger('click', { clientX: 20, clientY: 30 })
       expect(querySpy.mock.calls.length).toBeGreaterThan(before)
     })
 
     it('loading 时 aria-busy=true 且 aria-disabled=true', () => {
-      const wrapper = mount(SeeButton, { props: { title: '保存', loading: true } })
+      const wrapper = mountWithProps(SeeButton, { title: '保存', loading: true })
       const button = wrapper.find('button')
       expect(button.attributes('aria-busy')).toBe('true')
       expect(button.attributes('aria-disabled')).toBe('true')

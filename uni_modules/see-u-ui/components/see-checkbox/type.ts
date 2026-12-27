@@ -67,6 +67,8 @@ export interface CheckboxGroupEmits {
 export interface CheckboxGroupContext {
   /** 当前选中的值数组 */
   modelValue: (string | number | boolean)[]
+  /** 共享选中状态查询，兼容只提供 modelValue 的自定义分组 */
+  hasValue?: (label: string | number | boolean, newLabel?: boolean) => boolean
   /** 是否禁用 */
   isDisabled: boolean
   /** 是否只读 */
