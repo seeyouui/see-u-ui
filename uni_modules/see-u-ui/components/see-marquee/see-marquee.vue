@@ -102,7 +102,7 @@ const needsScroll = computed(() => {
 
 const shouldDuplicate = computed(() => props.isLoop && needsScroll.value)
 
-const isEffectivelyPaused = computed(() => props.isPaused || isTouchPaused.value || !isPlaying.value || !needsScroll.value)
+const isEffectivelyPaused = computed(() => props.isPaused || (props.isPauseOnTouch && isTouchPaused.value) || !isPlaying.value || !needsScroll.value)
 
 // 测量的是带间距的完整内容块，正好是双份轨道位移的一半。
 const durationSec = computed(() => Math.max(contentSize.value / Math.max(props.speed, 1), 0.5))
@@ -182,7 +182,7 @@ function onTouchStart() {
 }
 
 function onTouchEnd() {
-  if (props.isPauseOnTouch) isTouchPaused.value = false
+  isTouchPaused.value = false
 }
 
 function measure() {
