@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { nextTick } from 'vue'
-import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeTransition from '../../uni_modules/see-u-ui/components/see-transition/see-transition.vue'
 
 describe('SeeTransition (MP-WEIXIN)', () => {
@@ -17,9 +17,7 @@ describe('SeeTransition (MP-WEIXIN)', () => {
   })
 
   it('进入动画结束后 emit onAfterEnter', async () => {
-    const wrapper = mount(SeeTransition, {
-      props: { show: false, duration: 200, isAppear: true }
-    })
+    const wrapper = mountWithProps(SeeTransition, { show: false, duration: 200, isAppear: true })
     await wrapper.setProps({ show: true })
     await nextTick()
     expect(wrapper.emitted('onBeforeEnter')).toBeTruthy()
@@ -30,9 +28,7 @@ describe('SeeTransition (MP-WEIXIN)', () => {
   })
 
   it('进入过程中关闭会打断并进入 leave', async () => {
-    const wrapper = mount(SeeTransition, {
-      props: { show: true, duration: 300, isAppear: true }
-    })
+    const wrapper = mountWithProps(SeeTransition, { show: true, duration: 300, isAppear: true })
     await nextTick()
     expect(wrapper.find('.see-tr-fade-enter-active').exists()).toBe(true)
     await wrapper.setProps({ show: false })
@@ -46,9 +42,7 @@ describe('SeeTransition (MP-WEIXIN)', () => {
   })
 
   it('进入动画中卸载会清理定时器，推进时间不抛错', async () => {
-    const wrapper = mount(SeeTransition, {
-      props: { show: true, duration: 300, isAppear: true }
-    })
+    const wrapper = mountWithProps(SeeTransition, { show: true, duration: 300, isAppear: true })
     await nextTick()
     expect(wrapper.emitted('onBeforeEnter')).toBeTruthy()
     expect(wrapper.find('.see-tr-fade-enter-active').exists()).toBe(true)
@@ -59,9 +53,7 @@ describe('SeeTransition (MP-WEIXIN)', () => {
   })
 
   it('离开动画中卸载会清理定时器，推进时间不抛错', async () => {
-    const wrapper = mount(SeeTransition, {
-      props: { show: true, duration: 200, isAppear: false }
-    })
+    const wrapper = mountWithProps(SeeTransition, { show: true, duration: 200, isAppear: false })
     await nextTick()
     await wrapper.setProps({ show: false })
     await nextTick()

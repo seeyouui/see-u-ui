@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import { nextTick, reactive } from 'vue'
 import SeeTreeSelect from '../../uni_modules/see-u-ui/components/see-tree-select/see-tree-select.vue'
 
@@ -27,9 +28,7 @@ describe('SeeTreeSelect', () => {
   })
 
   it('renders sidebar and children', async () => {
-    const wrapper = mount(SeeTreeSelect, {
-      props: { items, modelValue: 1, mainActiveIndex: 0 }
-    })
+    const wrapper = mountWithProps(SeeTreeSelect, { items, modelValue: 1, mainActiveIndex: 0 })
     await nextTick()
     expect(wrapper.find('.see-tree-select').exists()).toBe(true)
     expect(wrapper.find('.see-tree-select').attributes('role')).toBe('navigation')
@@ -40,9 +39,7 @@ describe('SeeTreeSelect', () => {
   })
 
   it('emits update:modelValue on single select', async () => {
-    const wrapper = mount(SeeTreeSelect, {
-      props: { items, modelValue: 1, mainActiveIndex: 0 }
-    })
+    const wrapper = mountWithProps(SeeTreeSelect, { items, modelValue: 1, mainActiveIndex: 0 })
     await nextTick()
     await wrapper.findAll('.see-tree-select__item')[1].trigger('tap')
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([2])
@@ -50,14 +47,12 @@ describe('SeeTreeSelect', () => {
   })
 
   it('supports multiple select with max', async () => {
-    const wrapper = mount(SeeTreeSelect, {
-      props: {
-        items,
-        modelValue: [1],
-        isMultiple: true,
-        max: 2,
-        mainActiveIndex: 0
-      }
+    const wrapper = mountWithProps(SeeTreeSelect, {
+      items,
+      modelValue: [1],
+      isMultiple: true,
+      max: 2,
+      mainActiveIndex: 0
     })
     await nextTick()
     await wrapper.findAll('.see-tree-select__item')[1].trigger('tap')
@@ -73,11 +68,9 @@ describe('SeeTreeSelect', () => {
   })
 
   it('shows empty state when no children', async () => {
-    const wrapper = mount(SeeTreeSelect, {
-      props: {
-        items: [{ title: '空', children: [] }],
-        mainActiveIndex: 0
-      }
+    const wrapper = mountWithProps(SeeTreeSelect, {
+      items: [{ title: '空', children: [] }],
+      mainActiveIndex: 0
     })
     await nextTick()
     expect(wrapper.find('.see-tree-select__empty').exists()).toBe(true)
@@ -100,24 +93,24 @@ describe('SeeTreeSelect keyboard, a11y and edge cases', () => {
   const itemsOf = (w: ReturnType<typeof mount>) => w.findAll('.see-tree-select__item')
 
   it('exposes listbox semantics on the right panel and aria-multiselectable', () => {
-    const w = mount(SeeTreeSelect, { props: { items: data, modelValue: 1 } })
+    const w = mountWithProps(SeeTreeSelect, { items: data, modelValue: 1 })
     expect(w.find('.see-tree-select__content').attributes('role')).toBe('listbox')
     expect(w.find('.see-tree-select__content').attributes('aria-multiselectable')).toBe('false')
-    const m = mount(SeeTreeSelect, { props: { items: data, modelValue: [1], isMultiple: true } })
+    const m = mountWithProps(SeeTreeSelect, { items: data, modelValue: [1], isMultiple: true })
     expect(m.find('.see-tree-select__content').attributes('aria-multiselectable')).toBe('true')
   })
 
   it('uses a roving tabindex and removes disabled options from the tab order', () => {
-    const w = mount(SeeTreeSelect, { props: { items: data, modelValue: 3 } })
+    const w = mountWithProps(SeeTreeSelect, { items: data, modelValue: 3 })
     expect(itemsOf(w).map((i) => i.attributes('tabindex'))).toEqual(['-1', '-1', '0', '-1'])
-    const none = mount(SeeTreeSelect, { props: { items: data } })
+    const none = mountWithProps(SeeTreeSelect, { items: data })
     expect(itemsOf(none).map((i) => i.attributes('tabindex'))).toEqual(['0', '-1', '-1', '-1'])
-    const dis = mount(SeeTreeSelect, { props: { items: data, modelValue: 2 } })
+    const dis = mountWithProps(SeeTreeSelect, { items: data, modelValue: 2 })
     expect(itemsOf(dis).map((i) => i.attributes('tabindex'))).toEqual(['0', '-1', '-1', '-1'])
   })
 
   it('selects an option with Enter or Space and ignores repeated keydown', async () => {
-    const w = mount(SeeTreeSelect, { props: { items: data, modelValue: 1 } })
+    const w = mountWithProps(SeeTreeSelect, { items: data, modelValue: 1 })
     await itemsOf(w)[2].trigger('keydown', { key: 'Enter' })
     expect(w.emitted('update:modelValue')?.[0]).toEqual([3])
     await itemsOf(w)[3].trigger('keydown', { key: ' ', repeat: true })
@@ -150,33 +143,31 @@ describe('SeeTreeSelect keyboard, a11y and edge cases', () => {
   })
 
   it('ignores keyboard activation of disabled options', async () => {
-    const w = mount(SeeTreeSelect, { props: { items: data, modelValue: 1 } })
+    const w = mountWithProps(SeeTreeSelect, { items: data, modelValue: 1 })
     await itemsOf(w)[1].trigger('keydown', { key: 'Enter' })
     expect(w.emitted('update:modelValue')).toBeUndefined()
   })
 
   it('renders no navigation and no options when items is not an array', () => {
     for (const bad of [null, 'abc', { a: 1 }]) {
-      const w = mount(SeeTreeSelect, { props: { items: bad as any } })
+      const w = mountWithProps(SeeTreeSelect, { items: bad as any })
       expect(w.findAll('.see-sidebar__item')).toHaveLength(0)
       expect(itemsOf(w)).toHaveLength(0)
     }
   })
 
   it('keeps rendering when a navigation entry is null and preserves indexes', () => {
-    const w = mount(SeeTreeSelect, { props: { items: [null, data[1]] as any, mainActiveIndex: 1 } })
+    const w = mountWithProps(SeeTreeSelect, { items: [null, data[1]] as any, mainActiveIndex: 1 })
     expect(w.findAll('.see-sidebar__item').length).toBeGreaterThanOrEqual(1)
     expect(itemsOf(w)).toHaveLength(1)
     expect(itemsOf(w)[0].text()).toContain('NJ')
   })
 
   it('treats non-array children as empty and hides null option entries', () => {
-    const w = mount(SeeTreeSelect, { props: { items: [{ title: 'x', children: 'abc' }] as any } })
+    const w = mountWithProps(SeeTreeSelect, { items: [{ title: 'x', children: 'abc' }] as any })
     expect(itemsOf(w)).toHaveLength(0)
     expect(w.find('.see-tree-select__empty').exists()).toBe(true)
-    const n = mount(SeeTreeSelect, {
-      props: { items: [{ title: 'x', children: [null, { id: 7, title: 'ok' }] }] as any }
-    })
+    const n = mountWithProps(SeeTreeSelect, { items: [{ title: 'x', children: [null, { id: 7, title: 'ok' }] }] as any })
     expect(itemsOf(n)).toHaveLength(1)
     expect(itemsOf(n)[0].text()).toContain('ok')
   })
@@ -186,7 +177,7 @@ describe('SeeTreeSelect keyboard, a11y and edge cases', () => {
     children[2] = { id: 'z', title: 'Last' }
     const items = new Array(2)
     items[1] = { title: 'Group', children }
-    const w = mount(SeeTreeSelect, { props: { items, mainActiveIndex: 1 } })
+    const w = mountWithProps(SeeTreeSelect, { items, mainActiveIndex: 1 })
     const [row] = itemsOf(w)
     expect(itemsOf(w)).toHaveLength(1)
     expect(row.attributes('data-index')).toBe('2')
@@ -196,17 +187,17 @@ describe('SeeTreeSelect keyboard, a11y and edge cases', () => {
   })
 
   it('falls back to the first navigation when mainActiveIndex is NaN and floors a fractional index', () => {
-    const nan = mount(SeeTreeSelect, { props: { items: data, mainActiveIndex: NaN } })
+    const nan = mountWithProps(SeeTreeSelect, { items: data, mainActiveIndex: NaN })
     expect(itemsOf(nan)).toHaveLength(4)
-    const frac = mount(SeeTreeSelect, { props: { items: data, mainActiveIndex: 1.5 } })
+    const frac = mountWithProps(SeeTreeSelect, { items: data, mainActiveIndex: 1.5 })
     expect(itemsOf(frac)).toHaveLength(1)
     expect(itemsOf(frac)[0].text()).toContain('NJ')
   })
 
   it('matches numeric and numeric-string ids', async () => {
-    const w = mount(SeeTreeSelect, { props: { items: data, modelValue: '1' } })
+    const w = mountWithProps(SeeTreeSelect, { items: data, modelValue: '1' })
     expect(itemsOf(w)[0].attributes('aria-selected')).toBe('true')
-    const m = mount(SeeTreeSelect, { props: { items: data, modelValue: ['1'], isMultiple: true } })
+    const m = mountWithProps(SeeTreeSelect, { items: data, modelValue: ['1'], isMultiple: true })
     await itemsOf(m)[0].trigger('tap')
     expect(m.emitted('update:modelValue')?.[0]).toEqual([[]])
   })
@@ -220,7 +211,7 @@ describe('SeeTreeSelect keyboard, a11y and edge cases', () => {
         return 100
       }
     })
-    const w = mount(SeeTreeSelect, { props: { items: data, modelValue: selected, isMultiple: true } })
+    const w = mountWithProps(SeeTreeSelect, { items: data, modelValue: selected, isMultiple: true })
     reads = 0
     selected.push(500)
     await nextTick()
@@ -232,7 +223,7 @@ describe('SeeTreeSelect keyboard, a11y and edge cases', () => {
     const children = [0, '0', NaN, 'NaN', 'undefined', '01'].map((id, index) => ({ id, title: String(id), isDisabled: index === 0 }))
     const selected = Array<string | number>(1)
     selected.push(-0, '0', NaN, 'NaN', 1)
-    const w = mount(SeeTreeSelect, { props: { items: [{ title: 'IDs', children }], isMultiple: true, modelValue: selected } })
+    const w = mountWithProps(SeeTreeSelect, { items: [{ title: 'IDs', children }], isMultiple: true, modelValue: selected })
     const rows = itemsOf(w)
     expect(rows.map((row) => row.attributes('aria-selected'))).toEqual(['true', 'true', 'true', 'true', 'false', 'false'])
     expect(rows.map((row) => row.attributes('tabindex'))).toEqual(['-1', '0', '-1', '-1', '-1', '-1'])
@@ -246,7 +237,7 @@ describe('SeeTreeSelect keyboard, a11y and edge cases', () => {
   it('reads live ids on tap and refreshes display after in-place edits, including raw writes', async () => {
     const raw = [2, 3]
     const selected = reactive(raw)
-    const w = mount(SeeTreeSelect, { props: { items: data, isMultiple: true, modelValue: selected } })
+    const w = mountWithProps(SeeTreeSelect, { items: data, isMultiple: true, modelValue: selected })
     selected[1] = 4
     await nextTick()
     expect(w.find('[role="option"][tabindex="0"]').text()).toContain('SX')
@@ -258,12 +249,12 @@ describe('SeeTreeSelect keyboard, a11y and edge cases', () => {
   })
 
   it('shows only the first value as selected when single mode receives an array', () => {
-    const w = mount(SeeTreeSelect, { props: { items: data, modelValue: [3, 1] as any } })
+    const w = mountWithProps(SeeTreeSelect, { items: data, modelValue: [3, 1] as any })
     expect(itemsOf(w).map((i) => i.attributes('aria-selected'))).toEqual(['false', 'false', 'true', 'false'])
   })
 
   it('does not add beyond max in multiple mode but still emits onClickItem', async () => {
-    const w = mount(SeeTreeSelect, { props: { items: data, modelValue: [1, 3], isMultiple: true, max: 2 } })
+    const w = mountWithProps(SeeTreeSelect, { items: data, modelValue: [1, 3], isMultiple: true, max: 2 })
     await itemsOf(w)[3].trigger('tap')
     expect(w.emitted('update:modelValue')).toBeUndefined()
     expect(w.emitted('onClickItem')?.[0]?.[1]).toEqual([1, 3])

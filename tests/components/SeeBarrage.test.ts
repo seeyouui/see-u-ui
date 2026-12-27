@@ -1,15 +1,14 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeBarrage from '../../uni_modules/see-u-ui/components/see-barrage/see-barrage.vue'
 
 describe('SeeBarrage', () => {
   it('renders list items into tracks', () => {
-    const wrapper = mount(SeeBarrage, {
-      props: {
-        list: [{ text: '你好' }, { text: 'SeeYouUI', color: '#3c9cff' }],
-        rows: 3,
-        autoPlay: true
-      }
+    const wrapper = mountWithProps(SeeBarrage, {
+      list: [{ text: '你好' }, { text: 'SeeYouUI', color: '#3c9cff' }],
+      rows: 3,
+      autoPlay: true
     })
     expect(wrapper.find('.see-barrage').attributes('role')).toBe('marquee')
     expect(wrapper.findAll('.see-barrage__item').length).toBe(2)
@@ -17,9 +16,7 @@ describe('SeeBarrage', () => {
   })
 
   it('exposes add to append barrage', async () => {
-    const wrapper = mount(SeeBarrage, {
-      props: { list: [], autoPlay: false }
-    })
+    const wrapper = mountWithProps(SeeBarrage, { list: [], autoPlay: false })
     const vm = wrapper.vm as unknown as { add: (item: string | { text: string; color?: string; speed?: number }) => void }
     vm.add('动态弹幕')
     await wrapper.vm.$nextTick()
@@ -30,9 +27,7 @@ describe('SeeBarrage', () => {
   })
 
   it('applies paused class when isPaused', () => {
-    const wrapper = mount(SeeBarrage, {
-      props: { list: [{ text: '暂停' }], isPaused: true }
-    })
+    const wrapper = mountWithProps(SeeBarrage, { list: [{ text: '暂停' }], isPaused: true })
     expect(wrapper.find('.see-barrage__item--paused').exists()).toBe(true)
   })
 })
@@ -54,7 +49,7 @@ describe('SeeBarrage regressions', () => {
   })
 
   it('ignores null or undefined add() arguments and accepts strings', async () => {
-    const wrapper = mount(SeeBarrage, { props: { autoPlay: false } })
+    const wrapper = mountWithProps(SeeBarrage, { autoPlay: false })
     const vm = wrapper.vm as any
     expect(() => vm.add(null)).not.toThrow()
     expect(() => vm.add(undefined)).not.toThrow()
@@ -97,12 +92,12 @@ describe('SeeBarrage regressions', () => {
       const wrapper = mount(SeeBarrage, { props: { list: [{ text: 'a', speed }] } as any })
       expect(styleOf(wrapper), String(speed)).toContain('animation-duration: 8000ms')
     }
-    const fast = mount(SeeBarrage, { props: { list: [{ text: 'a', speed: 2 }] } })
+    const fast = mountWithProps(SeeBarrage, { list: [{ text: 'a', speed: 2 }] })
     expect(styleOf(fast)).toContain('animation-duration: 4000ms')
   })
 
   it('pushes pending list items when autoPlay turns from false to true', async () => {
-    const wrapper = mount(SeeBarrage, { props: { autoPlay: false, list: [{ text: 'a' }, { text: 'b' }] } })
+    const wrapper = mountWithProps(SeeBarrage, { autoPlay: false, list: [{ text: 'a' }, { text: 'b' }] })
     expect(items(wrapper)).toHaveLength(0)
     await wrapper.setProps({ autoPlay: true })
     expect(items(wrapper).map((i) => i.text())).toEqual(['a', 'b'])
@@ -112,13 +107,11 @@ describe('SeeBarrage regressions', () => {
   })
 
   it('keeps duplicate ids independent when one item ends', async () => {
-    const wrapper = mount(SeeBarrage, {
-      props: {
-        list: [
-          { text: 'a', id: 1 },
-          { text: 'b', id: 1 }
-        ]
-      }
+    const wrapper = mountWithProps(SeeBarrage, {
+      list: [
+        { text: 'a', id: 1 },
+        { text: 'b', id: 1 }
+      ]
     })
     expect(items(wrapper)).toHaveLength(2)
     await items(wrapper)[0].trigger('animationend')
@@ -127,7 +120,7 @@ describe('SeeBarrage regressions', () => {
   })
 
   it('pauses and resumes via isPaused and removes an item on animation end', async () => {
-    const wrapper = mount(SeeBarrage, { props: { list: [{ text: 'a' }], isPaused: true } })
+    const wrapper = mountWithProps(SeeBarrage, { list: [{ text: 'a' }], isPaused: true })
     expect(items(wrapper)[0].classes()).toContain('see-barrage__item--paused')
     await wrapper.setProps({ isPaused: false })
     expect(items(wrapper)[0].classes()).not.toContain('see-barrage__item--paused')
@@ -137,7 +130,7 @@ describe('SeeBarrage regressions', () => {
   })
 
   it('ignores add() after unmount', () => {
-    const wrapper = mount(SeeBarrage, { props: { list: [{ text: 'a' }] } })
+    const wrapper = mountWithProps(SeeBarrage, { list: [{ text: 'a' }] })
     const vm = wrapper.vm as any
     wrapper.unmount()
     expect(() => vm.add('late')).not.toThrow()

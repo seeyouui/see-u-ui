@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import { nextTick } from 'vue'
 import SeeTextEllipsis from '../../uni_modules/see-u-ui/components/see-text-ellipsis/see-text-ellipsis.vue'
 import type { SeeTextEllipsisExpose } from '../../uni_modules/see-u-ui/components/see-text-ellipsis/type'
@@ -16,28 +16,26 @@ describe('SeeTextEllipsis', () => {
   })
 
   it('renders content', () => {
-    const wrapper = mount(SeeTextEllipsis, { props: { content: 'hello' } })
+    const wrapper = mountWithProps(SeeTextEllipsis, { content: 'hello' })
     expect(wrapper.text()).toContain('hello')
     expect(wrapper.find('.see-text-ellipsis').exists()).toBe(true)
   })
 
   it('applies line-clamp style when collapsed at end', () => {
-    const wrapper = mount(SeeTextEllipsis, { props: { content: LONG, rows: 2 } })
+    const wrapper = mountWithProps(SeeTextEllipsis, { content: LONG, rows: 2 })
     const style = wrapper.find('.see-text-ellipsis__content').attributes('style') || ''
     expect(style).toContain('line-clamp')
   })
 
   it('middle position truncates with dots when not expandable', () => {
-    const wrapper = mount(SeeTextEllipsis, {
-      props: { content: LONG, position: 'middle', isExpandable: false }
-    })
+    const wrapper = mountWithProps(SeeTextEllipsis, { content: LONG, position: 'middle', isExpandable: false })
     const text = wrapper.find('.see-text-ellipsis__content').text()
     expect(text).toContain('...')
     expect(text.length).toBeLessThan(LONG.length)
   })
 
   it('toggle expose expands and emits events', async () => {
-    const wrapper = mount(SeeTextEllipsis, { props: { content: LONG, rows: 1 } })
+    const wrapper = mountWithProps(SeeTextEllipsis, { content: LONG, rows: 1 })
     const exposed = wrapper.vm as unknown as SeeTextEllipsisExpose
     exposed.toggle(true)
     await nextTick()
@@ -52,25 +50,19 @@ describe('SeeTextEllipsis', () => {
   })
 
   it('hides action when isExpandable=false', () => {
-    const wrapper = mount(SeeTextEllipsis, {
-      props: { content: LONG, isExpandable: false }
-    })
+    const wrapper = mountWithProps(SeeTextEllipsis, { content: LONG, isExpandable: false })
     expect(wrapper.find('.see-text-ellipsis__action').exists()).toBe(false)
   })
 
   it('start position truncates with dots prefix', () => {
-    const wrapper = mount(SeeTextEllipsis, {
-      props: { content: LONG, position: 'start', isExpandable: false, dots: '…' }
-    })
+    const wrapper = mountWithProps(SeeTextEllipsis, { content: LONG, position: 'start', isExpandable: false, dots: '…' })
     const text = wrapper.find('.see-text-ellipsis__content').text()
     expect(text.startsWith('…')).toBe(true)
     expect(text.length).toBeLessThan(LONG.length)
   })
 
   it('respects customClass on root', () => {
-    const wrapper = mount(SeeTextEllipsis, {
-      props: { content: 'x', customClass: 'my-te' }
-    })
+    const wrapper = mountWithProps(SeeTextEllipsis, { content: 'x', customClass: 'my-te' })
     expect(wrapper.find('.see-text-ellipsis').classes()).toContain('my-te')
   })
 })

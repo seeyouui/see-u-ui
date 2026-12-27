@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeSwitch from '../../uni_modules/see-u-ui/components/see-switch/see-switch.vue'
 import SeeLoadingPage from '../../uni_modules/see-u-ui/components/see-loading-page/see-loading-page.vue'
 import SeeNoNetwork from '../../uni_modules/see-u-ui/components/see-no-network/see-no-network.vue'
@@ -9,7 +9,7 @@ import SeeButton from '../../uni_modules/see-u-ui/components/see-button/see-butt
 
 describe('a11y basics', () => {
   it('SeeSwitch exposes role=switch and aria-checked', async () => {
-    const wrapper = mount(SeeSwitch, { props: { modelValue: true } })
+    const wrapper = mountWithProps(SeeSwitch, { modelValue: true })
     const root = wrapper.find('.see-switch')
     expect(root.attributes('role')).toBe('switch')
     expect(root.attributes('aria-checked')).toBe('true')
@@ -18,9 +18,7 @@ describe('a11y basics', () => {
   })
 
   it('SeeLoadingPage mask is a polite status region while loading', () => {
-    const wrapper = mount(SeeLoadingPage, {
-      props: { loading: true, message: '加载中...' }
-    })
+    const wrapper = mountWithProps(SeeLoadingPage, { loading: true, message: '加载中...' })
     const mask = wrapper.find('.see-loading-page__mask')
     expect(mask.attributes('role')).toBe('status')
     expect(mask.attributes('aria-live')).toBe('polite')
@@ -28,9 +26,7 @@ describe('a11y basics', () => {
   })
 
   it('SeeNoNetwork is an alert with a labeled retry button', () => {
-    const wrapper = mount(SeeNoNetwork, {
-      props: { show: true, autoCheck: false, text: '断网了', retryText: '重试' }
-    })
+    const wrapper = mountWithProps(SeeNoNetwork, { show: true, autoCheck: false, text: '断网了', retryText: '重试' })
     const root = wrapper.find('.see-no-network')
     expect(root.attributes('role')).toBe('alert')
     expect(root.attributes('aria-label')).toBe('断网了')
@@ -40,23 +36,21 @@ describe('a11y basics', () => {
   })
 
   it('SeeEmpty is a status region; action is a button', () => {
-    const wrapper = mount(SeeEmpty, {
-      props: { title: '暂无数据', isShowAction: true, actionText: '刷新' }
-    })
+    const wrapper = mountWithProps(SeeEmpty, { title: '暂无数据', isShowAction: true, actionText: '刷新' })
     expect(wrapper.find('.see-empty').attributes('role')).toBe('status')
     expect(wrapper.find('.see-empty__action').attributes('role')).toBe('button')
     expect(wrapper.find('.see-empty__action').attributes('aria-label')).toBe('刷新')
   })
 
   it('SeeOverlay is presentation / aria-hidden', () => {
-    const wrapper = mount(SeeOverlay, { props: { show: true } })
+    const wrapper = mountWithProps(SeeOverlay, { show: true })
     const root = wrapper.find('.see-overlay')
     expect(root.attributes('role')).toBe('presentation')
     expect(root.attributes('aria-hidden')).toBe('true')
   })
 
   it('SeeButton sets aria-busy while loading', () => {
-    const wrapper = mount(SeeButton, { props: { title: '提交', loading: true } })
+    const wrapper = mountWithProps(SeeButton, { title: '提交', loading: true })
     const btn = wrapper.find('button')
     expect(btn.attributes('aria-busy')).toBe('true')
     expect(btn.attributes('aria-disabled')).toBe('true')

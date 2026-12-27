@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { nextTick } from 'vue'
-import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeImgCropper from '../../uni_modules/see-u-ui/components/see-img-cropper/see-img-cropper.vue'
 
 describe('SeeImgCropper (MP-WEIXIN)', () => {
@@ -49,9 +49,7 @@ describe('SeeImgCropper (MP-WEIXIN)', () => {
   })
 
   it('渲染 dialog 无障碍属性', async () => {
-    const wrapper = mount(SeeImgCropper, {
-      props: { show: true, src: 'https://cdn.example.com/a.png', ariaLabel: '裁剪头像' }
-    })
+    const wrapper = mountWithProps(SeeImgCropper, { show: true, src: 'https://cdn.example.com/a.png', ariaLabel: '裁剪头像' })
     await nextTick()
     vi.advanceTimersByTime(16)
     await nextTick()
@@ -62,9 +60,7 @@ describe('SeeImgCropper (MP-WEIXIN)', () => {
   })
 
   it('打开后 16ms 进入 show 态并 emit onOpen', async () => {
-    const wrapper = mount(SeeImgCropper, {
-      props: { show: false, src: 'https://cdn.example.com/a.png' }
-    })
+    const wrapper = mountWithProps(SeeImgCropper, { show: false, src: 'https://cdn.example.com/a.png' })
     await wrapper.setProps({ show: true })
     await nextTick()
     expect(wrapper.find('.see-img-cropper--show').exists()).toBe(false)
@@ -75,9 +71,7 @@ describe('SeeImgCropper (MP-WEIXIN)', () => {
   })
 
   it('open 后立即 close 取消入场定时器，show 类不回弹', async () => {
-    const wrapper = mount(SeeImgCropper, {
-      props: { show: false, src: 'https://cdn.example.com/a.png', duration: 200 }
-    })
+    const wrapper = mountWithProps(SeeImgCropper, { show: false, src: 'https://cdn.example.com/a.png', duration: 200 })
     await wrapper.setProps({ show: true })
     await nextTick()
     await wrapper.setProps({ show: false })
@@ -88,9 +82,7 @@ describe('SeeImgCropper (MP-WEIXIN)', () => {
   })
 
   it('卸载后清理定时器，推进时间不抛错', async () => {
-    const wrapper = mount(SeeImgCropper, {
-      props: { show: true, src: 'https://cdn.example.com/a.png', duration: 200 }
-    })
+    const wrapper = mountWithProps(SeeImgCropper, { show: true, src: 'https://cdn.example.com/a.png', duration: 200 })
     await nextTick()
     await wrapper.setProps({ show: false })
     await nextTick()

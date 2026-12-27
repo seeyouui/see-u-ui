@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import { nextTick } from 'vue'
 import SeeTable from '@/uni_modules/see-u-ui/components/see-table/see-table.vue'
 import type { SeeTableColumn } from '@/uni_modules/see-u-ui/components/see-table/type'
@@ -26,57 +26,43 @@ const testColumns: SeeTableColumn[] = [
 
 describe('SeeTable virtual height regression', () => {
   it('virtual + height as unitless numeric string "400" → wrapper must have height: 400px', () => {
-    const wrapper = mount(SeeTable, {
-      props: { data: largeData, columns: testColumns, virtual: true, rowHeight: 48, height: '400' }
-    })
+    const wrapper = mountWithProps(SeeTable, { data: largeData, columns: testColumns, virtual: true, rowHeight: 48, height: '400' })
     const style = wrapper.find('.see-table__wrapper').attributes('style') || ''
     expect(style).toMatch(/height:\s*400px/)
   })
 
   it('virtual + height as number 400 → wrapper must have height: 400px', () => {
-    const wrapper = mount(SeeTable, {
-      props: { data: largeData, columns: testColumns, virtual: true, rowHeight: 48, height: 400 }
-    })
+    const wrapper = mountWithProps(SeeTable, { data: largeData, columns: testColumns, virtual: true, rowHeight: 48, height: 400 })
     const style = wrapper.find('.see-table__wrapper').attributes('style') || ''
     expect(style).toMatch(/height:\s*400px/)
   })
 
   it('virtual + height as CSS string "400px" → wrapper must have height: 400px', () => {
-    const wrapper = mount(SeeTable, {
-      props: { data: largeData, columns: testColumns, virtual: true, rowHeight: 48, height: '400px' }
-    })
+    const wrapper = mountWithProps(SeeTable, { data: largeData, columns: testColumns, virtual: true, rowHeight: 48, height: '400px' })
     const style = wrapper.find('.see-table__wrapper').attributes('style') || ''
     expect(style).toMatch(/height:\s*400px/)
   })
 
   it('virtual + maxHeight unitless numeric string "400" → wrapper must have max-height: 400px', () => {
-    const wrapper = mount(SeeTable, {
-      props: { data: largeData, columns: testColumns, virtual: true, rowHeight: 48, maxHeight: '400' }
-    })
+    const wrapper = mountWithProps(SeeTable, { data: largeData, columns: testColumns, virtual: true, rowHeight: 48, maxHeight: '400' })
     const style = wrapper.find('.see-table__wrapper').attributes('style') || ''
     expect(style).toMatch(/max-height:\s*400px/)
   })
 
   it('non-virtual + height as unitless string "400" → wrapper must have height: 400px', () => {
-    const wrapper = mount(SeeTable, {
-      props: { data: largeData.slice(0, 5), columns: testColumns, height: '400' }
-    })
+    const wrapper = mountWithProps(SeeTable, { data: largeData.slice(0, 5), columns: testColumns, height: '400' })
     const style = wrapper.find('.see-table__wrapper').attributes('style') || ''
     expect(style).toMatch(/height:\s*400px/)
   })
 
   it('non-virtual + maxHeight as unitless string "400" → wrapper must have max-height: 400px', () => {
-    const wrapper = mount(SeeTable, {
-      props: { data: largeData.slice(0, 5), columns: testColumns, maxHeight: '400' }
-    })
+    const wrapper = mountWithProps(SeeTable, { data: largeData.slice(0, 5), columns: testColumns, maxHeight: '400' })
     const style = wrapper.find('.see-table__wrapper').attributes('style') || ''
     expect(style).toMatch(/max-height:\s*400px/)
   })
 
   it('scrolling the virtual table updates the rendered rows', async () => {
-    const wrapper = mount(SeeTable, {
-      props: { data: largeData, columns: testColumns, virtual: true, rowHeight: 48, height: 400 }
-    })
+    const wrapper = mountWithProps(SeeTable, { data: largeData, columns: testColumns, virtual: true, rowHeight: 48, height: 400 })
     expect(wrapper.findAll('.see-table__row')[0].text()).toContain('用户 1')
 
     const scrollWrapper = wrapper.find('.see-table__wrapper')
@@ -90,9 +76,7 @@ describe('SeeTable virtual height regression', () => {
   })
 
   it('scrolling near the bottom renders the last rows (not blank)', async () => {
-    const wrapper = mount(SeeTable, {
-      props: { data: largeData, columns: testColumns, virtual: true, rowHeight: 48, height: 400 }
-    })
+    const wrapper = mountWithProps(SeeTable, { data: largeData, columns: testColumns, virtual: true, rowHeight: 48, height: 400 })
     const scrollWrapper = wrapper.find('.see-table__wrapper')
     // 总高 1000 * 48 = 48000px，滚到底部
     const event = new CustomEvent('scroll', { detail: { scrollTop: 47600, scrollLeft: 0 } })

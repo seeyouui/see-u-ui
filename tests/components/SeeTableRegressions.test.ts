@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { h, isReactive, nextTick, reactive, ref } from 'vue'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeTable from '@/uni_modules/see-u-ui/components/see-table/see-table.vue'
 
 /**
@@ -72,7 +73,7 @@ describe('SeeTable regressions', () => {
         }
       })
     ]
-    const wrapper = mount(SeeTable, { props: { data: simpleData, columns } })
+    const wrapper = mountWithProps(SeeTable, { data: simpleData, columns })
     expect(wrapper.findAll('.see-table__row .see-table__checkbox')).toHaveLength(simpleData.length)
     expect(wrapper.get('.see-table__header').text()).toContain('Group')
     // One pass each for depth, header rows and leaf columns.
@@ -90,8 +91,13 @@ describe('SeeTable regressions', () => {
       }
     })
     const data = reactive(raw)
-    const wrapper = mount(SeeTable, {
-      props: { data, columns: simpleColumns, rowKey: 'id', height: 200, selectable: true, defaultSelectedKeys: ['other', 249] }
+    const wrapper = mountWithProps(SeeTable, {
+      data,
+      columns: simpleColumns,
+      rowKey: 'id',
+      height: 200,
+      selectable: true,
+      defaultSelectedKeys: ['other', 249]
     })
     const select = () => wrapper.get('.see-table__row .see-table__checkbox').trigger('tap')
     const last = () => wrapper.emitted<[Array<number | string>, TestRow[]]>('onSelectionChange')!.at(-1)!
@@ -120,8 +126,13 @@ describe('SeeTable regressions', () => {
   it('rechecks row keys replaced by getters after the selection index is built', async () => {
     const raw = Array.from({ length: 200 }, (_, id) => ({ id, name: 'Row ' + id, age: id }))
     const data = reactive(raw)
-    const wrapper = mount(SeeTable, {
-      props: { data, columns: simpleColumns, rowKey: 'id', height: 200, selectable: true, defaultSelectedKeys: [199] }
+    const wrapper = mountWithProps(SeeTable, {
+      data,
+      columns: simpleColumns,
+      rowKey: 'id',
+      height: 200,
+      selectable: true,
+      defaultSelectedKeys: [199]
     })
     Object.defineProperty(raw[180], 'id', {
       get() {
@@ -143,9 +154,7 @@ describe('SeeTable regressions', () => {
   it('honors a replacement row before the first sparse selection', async () => {
     const raw = Array.from({ length: 200 }, (_, id) => ({ id, name: 'Row ' + id, age: id }))
     const data = reactive(raw)
-    const wrapper = mount(SeeTable, {
-      props: { data, columns: simpleColumns, rowKey: 'id', height: 200, selectable: true }
-    })
+    const wrapper = mountWithProps(SeeTable, { data, columns: simpleColumns, rowKey: 'id', height: 200, selectable: true })
     raw[180] = new Proxy(raw[180], {
       get(row, key, receiver) {
         return key === 'id' && isReactive(receiver) ? 0 : Reflect.get(row, key, receiver)
@@ -159,8 +168,13 @@ describe('SeeTable regressions', () => {
   it('uses the current array receiver for indexed accessors', async () => {
     const raw = Array.from({ length: 200 }, (_, id) => ({ id, name: 'Row ' + id, age: id }))
     const data = reactive(raw)
-    const wrapper = mount(SeeTable, {
-      props: { data, columns: simpleColumns, rowKey: 'id', height: 200, selectable: true, defaultSelectedKeys: [199] }
+    const wrapper = mountWithProps(SeeTable, {
+      data,
+      columns: simpleColumns,
+      rowKey: 'id',
+      height: 200,
+      selectable: true,
+      defaultSelectedKeys: [199]
     })
     const original = raw[199]
     const replacement = { ...original, id: 999 }
@@ -189,9 +203,7 @@ describe('SeeTable regressions', () => {
         }
       })
     )
-    const wrapper = mount(SeeTable, {
-      props: { data, columns: simpleColumns, height: 200, selectable: true, defaultSelectedKeys: [199, '1', 999] }
-    })
+    const wrapper = mountWithProps(SeeTable, { data, columns: simpleColumns, height: 200, selectable: true, defaultSelectedKeys: [199, '1', 999] })
     rows.reverse()
     visits = 0
     await wrapper.get('.see-table__row .see-table__checkbox').trigger('tap')
@@ -213,9 +225,7 @@ describe('SeeTable regressions', () => {
         }
       })
     )
-    const wrapper = mount(SeeTable, {
-      props: { data, columns: simpleColumns, selectable: true, defaultSelectedKeys: [15] }
-    })
+    const wrapper = mountWithProps(SeeTable, { data, columns: simpleColumns, selectable: true, defaultSelectedKeys: [15] })
     await wrapper.get('.see-table__row .see-table__checkbox').trigger('tap')
     const [keys, selected] = wrapper.emitted<[number[], TestRow[]]>('onSelectionChange')![0]
     expect(keys).toEqual([15, 0])
@@ -226,8 +236,13 @@ describe('SeeTable regressions', () => {
 
   it('uses current rows when the original array changes outside the Vue proxy', async () => {
     const raw = Array.from({ length: 200 }, (_, id) => ({ id, name: 'Row ' + id, age: id }))
-    const wrapper = mount(SeeTable, {
-      props: { data: reactive(raw), columns: simpleColumns, rowKey: 'id', height: 200, selectable: true, defaultSelectedKeys: [199] }
+    const wrapper = mountWithProps(SeeTable, {
+      data: reactive(raw),
+      columns: simpleColumns,
+      rowKey: 'id',
+      height: 200,
+      selectable: true,
+      defaultSelectedKeys: [199]
     })
     raw[199].id = 999
     raw[180].id = 199
@@ -279,7 +294,7 @@ describe('SeeTable regressions', () => {
     const data = new Array<TestRow>(1000)
     data[10] = simpleData[0]
     data[900] = simpleData[1]
-    const wrapper = mount(SeeTable, { props: { data, columns: simpleColumns, height: 200, selectable: true } })
+    const wrapper = mountWithProps(SeeTable, { data, columns: simpleColumns, height: 200, selectable: true })
     const header = wrapper.get('.see-table__header .see-table__checkbox')
     await header.trigger('tap')
     expect(wrapper.emitted('onSelectionChange')![0]).toEqual([[10, 900], simpleData.slice(0, 2)])
@@ -295,8 +310,13 @@ describe('SeeTable regressions', () => {
       if (row.id === 249) tailReads++
       return row.id
     }
-    const wrapper = mount(SeeTable, {
-      props: { data, columns: simpleColumns, rowKey, height: 200, selectable: true, defaultSelectedKeys: ['other', 3] }
+    const wrapper = mountWithProps(SeeTable, {
+      data,
+      columns: simpleColumns,
+      rowKey,
+      height: 200,
+      selectable: true,
+      defaultSelectedKeys: ['other', 3]
     })
     const header = wrapper.get('.see-table__header .see-table__checkbox')
     expect(header.classes()).toContain('see-table__checkbox--indeterminate')
@@ -313,15 +333,13 @@ describe('SeeTable regressions', () => {
   })
 
   it('retains controlled off-page keys and emits only current-page rows in display order', async () => {
-    const wrapper = mount(SeeTable, {
-      props: {
-        data: simpleData,
-        columns: simpleColumns,
-        rowKey: 'id',
-        selectable: true,
-        selectedKeys: [3, 2],
-        pagination: { current: 1, pageSize: 2 }
-      }
+    const wrapper = mountWithProps(SeeTable, {
+      data: simpleData,
+      columns: simpleColumns,
+      rowKey: 'id',
+      selectable: true,
+      selectedKeys: [3, 2],
+      pagination: { current: 1, pageSize: 2 }
     })
     const header = wrapper.get('.see-table__header .see-table__checkbox')
     await header.trigger('tap')
@@ -337,14 +355,12 @@ describe('SeeTable regressions', () => {
   // Issue 2: global sortable=true should work
   it('global sortable=true makes all data columns sortable', () => {
     const onSortChange = vi.fn()
-    const wrapper = mount(SeeTable, {
-      props: {
-        data: simpleData,
-        columns: simpleColumns,
-        sortable: true,
-        rowKey: 'id',
-        onSortChange
-      }
+    const wrapper = mountWithProps(SeeTable, {
+      data: simpleData,
+      columns: simpleColumns,
+      sortable: true,
+      rowKey: 'id',
+      onSortChange
     })
 
     // Sort icon should appear for all data columns
@@ -364,13 +380,11 @@ describe('SeeTable regressions', () => {
 
   // Issue 2: sortable header has correct event binding
   it('sortable header cells have tap handler for sorting', () => {
-    const wrapper = mount(SeeTable, {
-      props: {
-        data: simpleData,
-        columns: simpleColumns,
-        sortable: true,
-        rowKey: 'id'
-      }
+    const wrapper = mountWithProps(SeeTable, {
+      data: simpleData,
+      columns: simpleColumns,
+      sortable: true,
+      rowKey: 'id'
     })
 
     // The header cell with sortable class should have the sort icon
@@ -390,14 +404,12 @@ describe('SeeTable regressions', () => {
       { key: 'name', title: 'Name', width: 120, sortable: false as const },
       { key: 'age', title: 'Age', width: 80 }
     ]
-    const wrapper = mount(SeeTable, {
-      props: {
-        data: simpleData,
-        columns,
-        sortable: true,
-        rowKey: 'id',
-        onSortChange
-      }
+    const wrapper = mountWithProps(SeeTable, {
+      data: simpleData,
+      columns,
+      sortable: true,
+      rowKey: 'id',
+      onSortChange
     })
 
     // Only the age column should be sortable
@@ -409,15 +421,13 @@ describe('SeeTable regressions', () => {
 
   // Issue 4: virtual=true should not disable scroll-x when virtualX=true
   it('virtual + virtualX enables both scroll-x and scroll-y', () => {
-    const wrapper = mount(SeeTable, {
-      props: {
-        data: simpleData,
-        columns: simpleColumns,
-        virtual: true,
-        virtualX: true,
-        height: 200,
-        rowKey: 'id'
-      }
+    const wrapper = mountWithProps(SeeTable, {
+      data: simpleData,
+      columns: simpleColumns,
+      virtual: true,
+      virtualX: true,
+      height: 200,
+      rowKey: 'id'
     })
 
     const scrollView = wrapper.find('.see-table__wrapper')
@@ -430,16 +440,14 @@ describe('SeeTable regressions', () => {
   it('onRangeChange is declared in emits', () => {
     const onRangeChange = vi.fn()
     const manyRows = Array.from({ length: 100 }, (_, i) => ({ id: i, name: `R${i}`, age: i }))
-    const wrapper = mount(SeeTable, {
-      props: {
-        data: manyRows,
-        columns: simpleColumns,
-        virtual: true,
-        height: 200,
-        rowKey: 'id',
-        rowHeight: 40,
-        onRangeChange
-      }
+    const wrapper = mountWithProps(SeeTable, {
+      data: manyRows,
+      columns: simpleColumns,
+      virtual: true,
+      height: 200,
+      rowKey: 'id',
+      rowHeight: 40,
+      onRangeChange
     })
 
     // The component should have virtual rows rendered
@@ -465,15 +473,13 @@ describe('SeeTable regressions', () => {
       { id: 1, name: 'Root1', age: 10, children: [{ id: 11, name: 'Child1', age: 1 }] },
       { id: 2, name: 'Root2', age: 20 }
     ]
-    const wrapper = mount(SeeTable, {
-      props: {
-        data: treeData,
-        columns: simpleColumns,
-        tree: true,
-        defaultExpandAll: true,
-        childrenField: 'children',
-        rowKey: 'id'
-      }
+    const wrapper = mountWithProps(SeeTable, {
+      data: treeData,
+      columns: simpleColumns,
+      tree: true,
+      defaultExpandAll: true,
+      childrenField: 'children',
+      rowKey: 'id'
     })
 
     // Should render all expanded rows (Root1, Child1, Root2)
@@ -484,14 +490,12 @@ describe('SeeTable regressions', () => {
 
   // Issue 8: selectedKeys=[] should be treated as controlled (empty selection)
   it('selectedKeys=[] renders selection UI with no rows checked', () => {
-    const wrapper = mount(SeeTable, {
-      props: {
-        data: simpleData,
-        columns: simpleColumns,
-        selectable: true,
-        selectedKeys: [],
-        rowKey: 'id'
-      }
+    const wrapper = mountWithProps(SeeTable, {
+      data: simpleData,
+      columns: simpleColumns,
+      selectable: true,
+      selectedKeys: [],
+      rowKey: 'id'
     })
 
     // Selection column should be rendered
@@ -510,15 +514,13 @@ describe('SeeTable regressions', () => {
 
   // Issue 8: controlled mode with selectedKeys=[] has correct checkbox state
   it('controlled mode with selectedKeys=[] has no checked checkboxes', () => {
-    const wrapper = mount(SeeTable, {
-      props: {
-        data: simpleData,
-        columns: simpleColumns,
-        selectable: true,
-        selectedKeys: [],
-        defaultSelectedKeys: [1, 2], // default should be ignored when selectedKeys is provided
-        rowKey: 'id'
-      }
+    const wrapper = mountWithProps(SeeTable, {
+      data: simpleData,
+      columns: simpleColumns,
+      selectable: true,
+      selectedKeys: [],
+      defaultSelectedKeys: [1, 2], // default should be ignored when selectedKeys is provided
+      rowKey: 'id'
     })
 
     // In controlled mode, selectedKeys=[] should override defaultSelectedKeys
@@ -535,15 +537,13 @@ describe('SeeTable regressions', () => {
       { key: 'name', title: 'Name', width: 120, type: 'expand' as const },
       { key: 'age', title: 'Age', width: 80 }
     ]
-    const wrapper = mount(SeeTable, {
-      props: {
-        data: simpleData,
-        columns: expandColumns,
-        expandable: true,
-        expandedKeys: [],
-        rowKey: 'id',
-        onExpandChange
-      }
+    const wrapper = mountWithProps(SeeTable, {
+      data: simpleData,
+      columns: expandColumns,
+      expandable: true,
+      expandedKeys: [],
+      rowKey: 'id',
+      onExpandChange
     })
 
     // No expand rows should be visible
@@ -558,9 +558,7 @@ describe('SeeTable regressions', () => {
       { key: 'id', title: 'ID', width: 80 },
       { key: 'name', title: 'Name', width: 120 }
     ]
-    const wrapper = mount(SeeTable, {
-      props: { data, columns, rowKey: 'id', height: 400, rowHeight: 40 }
-    })
+    const wrapper = mountWithProps(SeeTable, { data, columns, rowKey: 'id', height: 400, rowHeight: 40 })
     await nextTick()
     expect(wrapper.find('.see-table').classes()).toContain('see-table--virtual')
     const rows = wrapper.findAll('.see-table__row')
@@ -572,9 +570,7 @@ describe('SeeTable regressions', () => {
   it('keeps virtual off when explicitly false even with height + large data', async () => {
     const data = Array.from({ length: 120 }, (_, i) => ({ id: i, name: 'n' + i, age: 20 }))
     const columns = [{ key: 'id', title: 'ID', width: 80 }]
-    const wrapper = mount(SeeTable, {
-      props: { data, columns, rowKey: 'id', height: 400, virtual: false }
-    })
+    const wrapper = mountWithProps(SeeTable, { data, columns, rowKey: 'id', height: 400, virtual: false })
     await nextTick()
     expect(wrapper.find('.see-table').classes()).not.toContain('see-table--virtual')
     wrapper.unmount()
@@ -586,9 +582,7 @@ describe('SeeTable regressions', () => {
       { key: 'id', title: 'ID', width: 80 },
       { key: 'name', title: 'Name', width: 120 }
     ]
-    const wrapper = mount(SeeTable, {
-      props: { data, columns, rowKey: 'id', rowHeight: 40 }
-    })
+    const wrapper = mountWithProps(SeeTable, { data, columns, rowKey: 'id', rowHeight: 40 })
     await nextTick()
     expect(wrapper.find('.see-table').classes()).not.toContain('see-table--virtual')
     const rows = wrapper.findAll('.see-table__row')
@@ -602,9 +596,7 @@ describe('SeeTable regressions', () => {
   it('stays non-virtual below virtualThreshold without height', async () => {
     const data = Array.from({ length: 50 }, (_, i) => ({ id: i, name: 'n' + i, age: 20 }))
     const columns = [{ key: 'id', title: 'ID', width: 80 }]
-    const wrapper = mount(SeeTable, {
-      props: { data, columns, rowKey: 'id' }
-    })
+    const wrapper = mountWithProps(SeeTable, { data, columns, rowKey: 'id' })
     await nextTick()
     expect(wrapper.find('.see-table').classes()).not.toContain('see-table--virtual')
     wrapper.unmount()

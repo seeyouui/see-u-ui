@@ -8,6 +8,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { defineComponent, h, nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import { onPageScroll } from '@dcloudio/uni-app'
 import SeeSticky from '../../uni_modules/see-u-ui/components/see-sticky/see-sticky.vue'
 import SeeBackTop from '../../uni_modules/see-u-ui/components/see-backtop/see-backtop.vue'
@@ -83,7 +84,7 @@ describe('MP-WEIXIN 跨端分支', () => {
     })
 
     it('没有 requestAnimationFrame 时页面滚动不报错，并能进入吸顶状态', async () => {
-      const wrapper = mount(SeeSticky, { props: { offsetTop: 0 } })
+      const wrapper = mountWithProps(SeeSticky, { offsetTop: 0 })
       expect(() => triggerPageScroll(200)).not.toThrow()
       vi.advanceTimersByTime(20)
       await nextTick()
@@ -102,7 +103,7 @@ describe('MP-WEIXIN 跨端分支', () => {
 
   describe('SeeBackTop', () => {
     it('页面滚动超过阈值后显示', async () => {
-      const wrapper = mount(SeeBackTop, { props: { visibilityHeight: 200 } })
+      const wrapper = mountWithProps(SeeBackTop, { visibilityHeight: 200 })
       triggerPageScroll(300)
       await nextTick()
       expect(wrapper.find('.see-backtop').attributes('style') || '').not.toContain('display: none')
@@ -141,7 +142,7 @@ describe('MP-WEIXIN 跨端分支', () => {
         offNetworkStatusChange
       }
       const addSpy = vi.spyOn(window, 'addEventListener')
-      const wrapper = mount(SeeNoNetwork, { props: { autoCheck: true } })
+      const wrapper = mountWithProps(SeeNoNetwork, { autoCheck: true })
       await nextTick()
       expect(getNetworkType).toHaveBeenCalled()
       expect(onNetworkStatusChange).toHaveBeenCalled()
@@ -152,7 +153,7 @@ describe('MP-WEIXIN 跨端分支', () => {
     })
 
     it('重试按钮 tap 触发 onRetry', async () => {
-      const wrapper = mount(SeeNoNetwork, { props: { show: true, autoCheck: false } })
+      const wrapper = mountWithProps(SeeNoNetwork, { show: true, autoCheck: false })
       await wrapper.find('.see-no-network__retry').trigger('tap')
       expect(wrapper.emitted('onRetry')).toBeTruthy()
       expect(wrapper.emitted('onRetry')!.length).toBe(1)
@@ -161,9 +162,7 @@ describe('MP-WEIXIN 跨端分支', () => {
 
   describe('SeeLoadingPage', () => {
     it('isShowMessage=false 时不渲染提示文字', () => {
-      const wrapper = mount(SeeLoadingPage, {
-        props: { loading: true, isShowMessage: false, message: '加载中' }
-      })
+      const wrapper = mountWithProps(SeeLoadingPage, { loading: true, isShowMessage: false, message: '加载中' })
       expect(wrapper.find('.see-loading-page__message').exists()).toBe(false)
     })
   })
@@ -171,7 +170,7 @@ describe('MP-WEIXIN 跨端分支', () => {
   describe('SeeSkeletonGlobal', () => {
     it('rows 控制默认卡片数量', async () => {
       const { show, forceHide } = useSkeletonGlobal()
-      const wrapper = mount(SeeSkeletonGlobal, { props: { rows: 2 } })
+      const wrapper = mountWithProps(SeeSkeletonGlobal, { rows: 2 })
       show()
       await nextTick()
       expect(wrapper.findAll('.see-skeleton-global__card')).toHaveLength(2)
@@ -207,11 +206,9 @@ describe('MP-WEIXIN 跨端分支', () => {
       const hadShare = typeof nav?.share === 'function'
       const prevShare = nav?.share
       if (nav) delete nav.share
-      const wrapper = mount(SeeShareSheet, {
-        props: {
-          show: true,
-          options: [{ name: '微信', isNativeShare: true, share: { provider: 'weixin', url: 'https://seeuui.cn' } }]
-        }
+      const wrapper = mountWithProps(SeeShareSheet, {
+        show: true,
+        options: [{ name: '微信', isNativeShare: true, share: { provider: 'weixin', url: 'https://seeuui.cn' } }]
       })
       await wrapper.find('.see-share-sheet__option').trigger('tap')
       await nextTick()
@@ -290,9 +287,7 @@ describe('MP-WEIXIN 跨端分支', () => {
       }))
       ;(globalThis as any).uni = { ...uniApi, getSystemInfoSync }
 
-      const wrapper = mount(SeeFab, {
-        props: { isDraggable: true, isMagnet: true, magnetGap: 16, position: 'right-bottom' }
-      })
+      const wrapper = mountWithProps(SeeFab, { isDraggable: true, isMagnet: true, magnetGap: 16, position: 'right-bottom' })
       const el = wrapper.find('.see-fab').element as HTMLElement
       el.dispatchEvent(touchEvent('touchstart', [{ clientX: 300, clientY: 500 }]))
       el.dispatchEvent(touchEvent('touchmove', [{ clientX: 40, clientY: 480 }]))
@@ -311,12 +306,10 @@ describe('MP-WEIXIN 跨端分支', () => {
 
   describe('SeeScratchCard', () => {
     it('MP 分支可挂载：canvas-id 生效，coverColor 含 var() 不抛错', async () => {
-      const wrapper = mount(SeeScratchCard, {
-        props: {
-          canvasId: 'mp-scratch-r57',
-          coverColor: 'var(--see-fill-color, #b8b8b8)',
-          coverText: '刮开'
-        }
+      const wrapper = mountWithProps(SeeScratchCard, {
+        canvasId: 'mp-scratch-r57',
+        coverColor: 'var(--see-fill-color, #b8b8b8)',
+        coverText: '刮开'
       })
       await nextTick()
       const canvas = wrapper.find('canvas')
@@ -355,9 +348,7 @@ describe('MP-WEIXIN 跨端分支', () => {
         ...uniApi,
         getSystemInfoSync: () => ({ windowHeight: 667, screenHeight: 667 })
       }
-      const wrapper = mount(SeeFloatingPanel, {
-        props: { anchors: [100, 300], height: 100 }
-      })
+      const wrapper = mountWithProps(SeeFloatingPanel, { anchors: [100, 300], height: 100 })
       await nextTick()
       const header = wrapper.find('.see-floating-panel__header')
       await header.trigger('touchstart', { touches: [{ clientY: 500 }] })
@@ -405,7 +396,7 @@ describe('MP-WEIXIN 跨端分支', () => {
         getSystemInfoSync: () => ({ windowWidth: 375, windowHeight: 667 })
       }
 
-      const wrapper = mount(SeeTour, { props: { modelValue: true, steps, isScrollIntoView: false } })
+      const wrapper = mountWithProps(SeeTour, { modelValue: true, steps, isScrollIntoView: false })
       await nextTick()
       await Promise.resolve()
       await Promise.resolve()
@@ -446,9 +437,7 @@ describe('MP-WEIXIN 跨端分支', () => {
         getSystemInfoSync: () => ({ windowWidth: 375, windowHeight: 667 })
       }
 
-      const wrapper = mount(SeeTour, {
-        props: { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 10 }
-      })
+      const wrapper = mountWithProps(SeeTour, { modelValue: true, steps, isScrollIntoView: true, scrollDuration: 10 })
       await nextTick()
       await Promise.resolve()
       await vi.advanceTimersByTimeAsync(80)
@@ -549,13 +538,11 @@ describe('MP-WEIXIN 跨端分支', () => {
 
   describe('SeeFixedNav', () => {
     it('MP：可挂载导航项列表', async () => {
-      const wrapper = mount(SeeFixedNav, {
-        props: {
-          list: [
-            { id: 'home', text: 'Home', icon: 'H' },
-            { id: 'cart', text: 'Cart', icon: 'C' }
-          ]
-        }
+      const wrapper = mountWithProps(SeeFixedNav, {
+        list: [
+          { id: 'home', text: 'Home', icon: 'H' },
+          { id: 'cart', text: 'Cart', icon: 'C' }
+        ]
       })
       await nextTick()
       expect(wrapper.find('.see-fixed-nav').exists()).toBe(true)
@@ -565,9 +552,7 @@ describe('MP-WEIXIN 跨端分支', () => {
 
   describe('SeeStatistic', () => {
     it('MP：可挂载标题与千分位数值', async () => {
-      const wrapper = mount(SeeStatistic, {
-        props: { title: '活跃用户', value: 112893, precision: 0 }
-      })
+      const wrapper = mountWithProps(SeeStatistic, { title: '活跃用户', value: 112893, precision: 0 })
       await nextTick()
       expect(wrapper.find('.see-statistic').exists()).toBe(true)
       expect(wrapper.text()).toContain('活跃用户')
@@ -577,9 +562,7 @@ describe('MP-WEIXIN 跨端分支', () => {
     })
 
     it('MP：趋势与点击事件可用', async () => {
-      const wrapper = mount(SeeStatistic, {
-        props: { title: '访客', value: 100, trend: 'up', trendText: '12%' }
-      })
+      const wrapper = mountWithProps(SeeStatistic, { title: '访客', value: 100, trend: 'up', trendText: '12%' })
       await nextTick()
       expect(wrapper.find('.see-statistic__trend--up').exists()).toBe(true)
       await wrapper.trigger('tap')
@@ -598,10 +581,8 @@ describe('MP-WEIXIN 跨端分支', () => {
         redirectTo: vi.fn(),
         switchTab: vi.fn()
       }
-      const wrapper = mount(SeeBreadcrumb, {
-        props: {
-          items: [{ text: '首页', to: '/pages/index/index' }, { text: '详情' }]
-        }
+      const wrapper = mountWithProps(SeeBreadcrumb, {
+        items: [{ text: '首页', to: '/pages/index/index' }, { text: '详情' }]
       })
       await nextTick()
       expect(wrapper.find('.see-breadcrumb').exists()).toBe(true)
@@ -614,11 +595,9 @@ describe('MP-WEIXIN 跨端分支', () => {
     })
 
     it('MP：maxCount 折叠中间项', async () => {
-      const wrapper = mount(SeeBreadcrumb, {
-        props: {
-          maxCount: 4,
-          items: [{ text: '首页' }, { text: '1' }, { text: '2' }, { text: '3' }, { text: '4' }, { text: '当前' }]
-        }
+      const wrapper = mountWithProps(SeeBreadcrumb, {
+        maxCount: 4,
+        items: [{ text: '首页' }, { text: '1' }, { text: '2' }, { text: '3' }, { text: '4' }, { text: '当前' }]
       })
       await nextTick()
       expect(wrapper.text()).toContain('…')
@@ -630,13 +609,11 @@ describe('MP-WEIXIN 跨端分支', () => {
 
   describe('SeeAnchor', () => {
     it('MP：可挂载并默认激活首项', async () => {
-      const wrapper = mount(SeeAnchor, {
-        props: {
-          items: [
-            { href: '#intro', title: '简介' },
-            { href: 'api', title: 'API' }
-          ]
-        }
+      const wrapper = mountWithProps(SeeAnchor, {
+        items: [
+          { href: '#intro', title: '简介' },
+          { href: 'api', title: 'API' }
+        ]
       })
       await nextTick()
       expect(wrapper.find('.see-anchor').exists()).toBe(true)
@@ -649,13 +626,11 @@ describe('MP-WEIXIN 跨端分支', () => {
       const uniApi = (globalThis as any).uni
       const pageScrollTo = vi.fn()
       ;(globalThis as any).uni = { ...uniApi, pageScrollTo }
-      const wrapper = mount(SeeAnchor, {
-        props: {
-          items: [
-            { href: 'a', title: 'A' },
-            { href: 'b', title: 'B' }
-          ]
-        }
+      const wrapper = mountWithProps(SeeAnchor, {
+        items: [
+          { href: 'a', title: 'A' },
+          { href: 'b', title: 'B' }
+        ]
       })
       await nextTick()
       await wrapper.findAll('.see-anchor__item')[1].trigger('tap')
@@ -668,12 +643,10 @@ describe('MP-WEIXIN 跨端分支', () => {
     })
 
     it('MP：水平方向不渲染 ink', async () => {
-      const wrapper = mount(SeeAnchor, {
-        props: {
-          direction: 'horizontal',
-          isShowInk: true,
-          items: [{ href: 'a', title: 'A' }]
-        }
+      const wrapper = mountWithProps(SeeAnchor, {
+        direction: 'horizontal',
+        isShowInk: true,
+        items: [{ href: 'a', title: 'A' }]
       })
       await nextTick()
       expect(wrapper.classes()).toContain('see-anchor--horizontal')
@@ -684,7 +657,7 @@ describe('MP-WEIXIN 跨端分支', () => {
 
   describe('SeeEmpty', () => {
     it('MP：可挂载默认类型', async () => {
-      const wrapper = mount(SeeEmpty, { props: { type: 'default' } })
+      const wrapper = mountWithProps(SeeEmpty, { type: 'default' })
       await nextTick()
       expect(wrapper.find('.see-empty').exists()).toBe(true)
       expect(wrapper.attributes('role')).toBe('status')
@@ -692,9 +665,7 @@ describe('MP-WEIXIN 跨端分支', () => {
     })
 
     it('MP：image 属性渲染 image 节点', async () => {
-      const wrapper = mount(SeeEmpty, {
-        props: { image: 'https://www.seeuui.cn/logo.png', type: 'custom', title: 'Empty' }
-      })
+      const wrapper = mountWithProps(SeeEmpty, { image: 'https://www.seeuui.cn/logo.png', type: 'custom', title: 'Empty' })
       await nextTick()
       const img = wrapper.find('.see-empty__img')
       expect(img.exists()).toBe(true)
@@ -772,7 +743,7 @@ describe('MP-WEIXIN 跨端分支', () => {
 
   describe('SeeNavbar', () => {
     it('MP：可挂载标题与左侧返回', async () => {
-      const wrapper = mount(SeeNavbar, { props: { title: '详情', isFixed: false } })
+      const wrapper = mountWithProps(SeeNavbar, { title: '详情', isFixed: false })
       await nextTick()
       expect(wrapper.find('.see-navbar').exists()).toBe(true)
       expect(wrapper.text()).toContain('详情')
@@ -788,9 +759,7 @@ describe('MP-WEIXIN 跨端分支', () => {
         windowHeight: 667
       }))
       ;(globalThis as any).uni = { ...uniApi, getSystemInfoSync }
-      const wrapper = mount(SeeNavbar, {
-        props: { title: '安全区', isFixed: true, safeAreaInsetTop: true, placeholder: true }
-      })
+      const wrapper = mountWithProps(SeeNavbar, { title: '安全区', isFixed: true, safeAreaInsetTop: true, placeholder: true })
       await nextTick()
       expect(getSystemInfoSync).toHaveBeenCalled()
       const ph = wrapper.find('.see-navbar__placeholder')
@@ -802,7 +771,7 @@ describe('MP-WEIXIN 跨端分支', () => {
     })
 
     it('MP：点击左侧触发 onBack（非 history.back）', async () => {
-      const wrapper = mount(SeeNavbar, { props: { title: '页' } })
+      const wrapper = mountWithProps(SeeNavbar, { title: '页' })
       await nextTick()
       await wrapper.find('.see-navbar__left').trigger('tap')
       expect(wrapper.emitted('onLeftClick')).toBeTruthy()
@@ -829,7 +798,7 @@ describe('MP-WEIXIN 跨端分支', () => {
     })
 
     it('MP：inset 圆角卡片 class', async () => {
-      const wrapper = mount(SeeCellGroup, { props: { title: '账号', isInset: true } })
+      const wrapper = mountWithProps(SeeCellGroup, { title: '账号', isInset: true })
       await nextTick()
       expect(wrapper.classes()).toContain('see-cell-group--inset')
       wrapper.unmount()
@@ -864,7 +833,7 @@ describe('MP-WEIXIN 跨端分支', () => {
 
   describe('SeeBarcode', () => {
     it('MP: valid value renders SVG data-url image', async () => {
-      const wrapper = mount(SeeBarcode, { props: { value: 'MP-CODE-01' } })
+      const wrapper = mountWithProps(SeeBarcode, { value: 'MP-CODE-01' })
       await nextTick()
       const img = wrapper.find('.see-barcode__image')
       expect(img.exists()).toBe(true)
@@ -874,7 +843,7 @@ describe('MP-WEIXIN 跨端分支', () => {
     })
 
     it('MP: hides text when isShowText=false', async () => {
-      const wrapper = mount(SeeBarcode, { props: { value: 'HIDE', isShowText: false } })
+      const wrapper = mountWithProps(SeeBarcode, { value: 'HIDE', isShowText: false })
       await nextTick()
       expect(wrapper.find('.see-barcode__text').exists()).toBe(false)
       wrapper.unmount()
@@ -896,7 +865,7 @@ describe('MP-WEIXIN 跨端分支', () => {
     })
 
     it('MP: close button emits update:show false', async () => {
-      const wrapper = mount(SeeDrawer, { props: { show: true, title: '菜单' } })
+      const wrapper = mountWithProps(SeeDrawer, { show: true, title: '菜单' })
       await nextTick()
       await wrapper.find('.see-drawer__close').trigger('tap')
       expect(wrapper.emitted('update:show')?.some((a) => a[0] === false)).toBe(true)
@@ -906,9 +875,7 @@ describe('MP-WEIXIN 跨端分支', () => {
 
   describe('SeeDescriptions', () => {
     it('MP: renders title and items', async () => {
-      const wrapper = mount(SeeDescriptions, {
-        props: { title: '用户', items: [{ label: '姓名', value: '张三' }] }
-      })
+      const wrapper = mountWithProps(SeeDescriptions, { title: '用户', items: [{ label: '姓名', value: '张三' }] })
       await nextTick()
       expect(wrapper.find('.see-descriptions').exists()).toBe(true)
       expect(wrapper.text()).toContain('用户')
@@ -918,9 +885,7 @@ describe('MP-WEIXIN 跨端分支', () => {
     })
 
     it('MP: bordered vertical classes', async () => {
-      const wrapper = mount(SeeDescriptions, {
-        props: { items: [{ label: 'A', value: '1' }], bordered: true, layout: 'vertical' }
-      })
+      const wrapper = mountWithProps(SeeDescriptions, { items: [{ label: 'A', value: '1' }], bordered: true, layout: 'vertical' })
       await nextTick()
       const cls = wrapper.find('.see-descriptions').classes().join(' ')
       expect(cls).toContain('see-descriptions--bordered')
@@ -948,15 +913,13 @@ describe('MP-WEIXIN 跨端分支', () => {
 
   describe('SeeCheckList', () => {
     it('MP: renders options listbox', async () => {
-      const wrapper = mount(SeeCheckList, {
-        props: {
-          modelValue: ['a'],
-          multiple: true,
-          options: [
-            { value: 'a', title: '选项A' },
-            { value: 'b', title: '选项B' }
-          ]
-        }
+      const wrapper = mountWithProps(SeeCheckList, {
+        modelValue: ['a'],
+        multiple: true,
+        options: [
+          { value: 'a', title: '选项A' },
+          { value: 'b', title: '选项B' }
+        ]
       })
       await nextTick()
       expect(wrapper.find('.see-check-list').exists()).toBe(true)
@@ -968,9 +931,7 @@ describe('MP-WEIXIN 跨端分支', () => {
     })
 
     it('MP: inset passes to cell-group', async () => {
-      const wrapper = mount(SeeCheckList, {
-        props: { isInset: true, title: '分组', options: [{ value: 1, title: '一' }] }
-      })
+      const wrapper = mountWithProps(SeeCheckList, { isInset: true, title: '分组', options: [{ value: 1, title: '一' }] })
       await nextTick()
       expect(wrapper.find('.see-cell-group--inset').exists()).toBe(true)
       expect(wrapper.text()).toContain('分组')
@@ -981,7 +942,7 @@ describe('MP-WEIXIN 跨端分支', () => {
 
   describe('SeeFooter', () => {
     it('MP: renders copyright with contentinfo role', async () => {
-      const wrapper = mount(SeeFooter, { props: { copyright: '© 2026' } })
+      const wrapper = mountWithProps(SeeFooter, { copyright: '© 2026' })
       await nextTick()
       expect(wrapper.find('.see-footer').exists()).toBe(true)
       expect(wrapper.find('.see-footer').attributes('role')).toBe('contentinfo')
@@ -992,12 +953,10 @@ describe('MP-WEIXIN 跨端分支', () => {
     it('MP: fixed + safe-area classes and link emit', async () => {
       // @ts-expect-error uni mock
       globalThis.uni = { navigateTo: vi.fn(), setClipboardData: vi.fn() }
-      const wrapper = mount(SeeFooter, {
-        props: {
-          isFixed: true,
-          isSafeArea: true,
-          links: [{ text: '文档', url: '/pages/index/index' }]
-        }
+      const wrapper = mountWithProps(SeeFooter, {
+        isFixed: true,
+        isSafeArea: true,
+        links: [{ text: '文档', url: '/pages/index/index' }]
       })
       await nextTick()
       expect(wrapper.find('.see-footer').classes()).toContain('see-footer--fixed')

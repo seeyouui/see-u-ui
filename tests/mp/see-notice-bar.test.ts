@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { nextTick } from 'vue'
-import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeNoticeBar from '../../uni_modules/see-u-ui/components/see-notice-bar/see-notice-bar.vue'
 
 describe('SeeNoticeBar (MP-WEIXIN)', () => {
@@ -17,13 +17,11 @@ describe('SeeNoticeBar (MP-WEIXIN)', () => {
   })
 
   it('纵向 messages 按 verticalInterval 轮播', async () => {
-    const wrapper = mount(SeeNoticeBar, {
-      props: {
-        vertical: true,
-        messages: ['一', '二', '三'],
-        verticalInterval: 100,
-        isScrollable: false
-      }
+    const wrapper = mountWithProps(SeeNoticeBar, {
+      vertical: true,
+      messages: ['一', '二', '三'],
+      verticalInterval: 100,
+      isScrollable: false
     })
     await nextTick()
     expect(wrapper.text()).toContain('一')
@@ -36,14 +34,12 @@ describe('SeeNoticeBar (MP-WEIXIN)', () => {
   })
 
   it('pause 后 resume 不会叠加 vertical interval', async () => {
-    const wrapper = mount(SeeNoticeBar, {
-      props: {
-        vertical: true,
-        messages: ['A', 'B', 'C'],
-        verticalInterval: 100,
-        isPauseOnTouch: true,
-        isScrollable: false
-      }
+    const wrapper = mountWithProps(SeeNoticeBar, {
+      vertical: true,
+      messages: ['A', 'B', 'C'],
+      verticalInterval: 100,
+      isPauseOnTouch: true,
+      isScrollable: false
     })
     await nextTick()
     const root = wrapper.find('.see-notice-bar')
@@ -61,9 +57,7 @@ describe('SeeNoticeBar (MP-WEIXIN)', () => {
   })
 
   it('isScrollable delay 后开始播放，卸载清理 startTimer', async () => {
-    const wrapper = mount(SeeNoticeBar, {
-      props: { text: '滚动通知', isScrollable: true, delay: 200, vertical: false }
-    })
+    const wrapper = mountWithProps(SeeNoticeBar, { text: '滚动通知', isScrollable: true, delay: 200, vertical: false })
     await nextTick()
     expect(wrapper.find('.see-notice-bar--scrollable').exists() || wrapper.html().includes('see-notice-bar')).toBe(true)
     wrapper.unmount()
@@ -73,13 +67,11 @@ describe('SeeNoticeBar (MP-WEIXIN)', () => {
   })
 
   it('纵向轮播中卸载清理 interval，推进时间不抛错', async () => {
-    const wrapper = mount(SeeNoticeBar, {
-      props: {
-        vertical: true,
-        messages: ['x', 'y'],
-        verticalInterval: 50,
-        isScrollable: false
-      }
+    const wrapper = mountWithProps(SeeNoticeBar, {
+      vertical: true,
+      messages: ['x', 'y'],
+      verticalInterval: 50,
+      isScrollable: false
     })
     await nextTick()
     vi.advanceTimersByTime(50)
