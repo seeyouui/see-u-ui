@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-27T17:59:15.514Z",
+  "generatedAt": "2026-12-27T18:11:15.858Z",
   "total": 213,
   "withMeta": 213,
   "components": [
@@ -8094,6 +8094,10 @@
         {
           "title": "边界限制",
           "code": "<see-drag :boundary=\"{ top: 80, left: 16, right: 16, bottom: 80 }\"><view class=\"box\">Bound</view></see-drag>"
+        },
+        {
+          "title": "跟随拖动并在吸边后保存 { x, y }",
+          "code": "<see-drag v-model:offset=\"offset\" :is-attract=\"true\" @on-drag-end=\"save\"><view class=\"box\">拖我</view></see-drag>"
         }
       ],
       "related": []
@@ -9047,6 +9051,10 @@
         {
           "title": "左下角",
           "code": "<see-fab position=\"left-bottom\" icon=\"☎\" type=\"info\" />"
+        },
+        {
+          "title": "横向拖动并在吸边后保存四边距离",
+          "code": "<see-fab is-draggable drag-axis=\"x\" :is-magnet=\"true\" @on-drag-end=\"save\" />"
         }
       ],
       "related": []
@@ -9797,6 +9805,10 @@
         {
           "title": "受控偏移",
           "code": "<see-floating-bubble v-model:offset=\"offset\" @on-offset-change=\"onChange\" />"
+        },
+        {
+          "title": "左右吸边后保存 { x, y }",
+          "code": "<see-floating-bubble v-model:offset=\"offset\" magnetic=\"x\" @on-offset-change=\"save\" />"
         }
       ],
       "related": []

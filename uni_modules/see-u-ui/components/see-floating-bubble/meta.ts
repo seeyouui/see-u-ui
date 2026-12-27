@@ -7,6 +7,7 @@ export default defineMeta('see-floating-bubble', {
   examples: [
     ['基本使用', '<see-floating-bubble icon="💬" @on-click="onOpen" />'],
     ['仅纵向拖拽并吸顶/底', '<see-floating-bubble axis="y" magnetic="y" icon="☎" />'],
-    ['受控偏移', '<see-floating-bubble v-model:offset="offset" @on-offset-change="onChange" />']
+    ['受控偏移', '<see-floating-bubble v-model:offset="offset" @on-offset-change="onChange" />'],
+    ['左右吸边后保存 { x, y }', '<see-floating-bubble v-model:offset="offset" magnetic="x" @on-offset-change="save" />']
   ]
 })
