@@ -1,20 +1,18 @@
-import type { ComponentMeta } from '../../utils/shared/ai-meta-types'
+import { defineMeta } from '../../utils/shared/define-meta.mjs'
 
-/** SeeForm AI 元数据 */
-const meta: ComponentMeta = {
-  name: 'SeeForm',
-  tag: 'see-form',
+export default defineMeta('see-form', {
   title: '表单',
-  titleEn: 'Form',
   category: '表单组件',
   description: '表单容器,通过 model 绑定数据、rules 定义校验规则,统一管理内部 see-form-item 的标签位置、尺寸、禁用与整体校验/重置',
-  docUrl: '/components/form/',
   examples: [
-    {
-      title: '基本使用',
-      code: '<see-form :model="formData" :rules="rules" ref="formRef">\n  <see-form-item label="用户名" field="username">\n    <see-input v-model="formData.username" placeholder="请输入用户名" />\n  </see-form-item>\n</see-form>'
-    }
-  ]
-}
-
-export default meta
+    [
+      '基本使用',
+      '<see-form :model="formData" :rules="rules" ref="formRef">\n  <see-form-item label="用户名" field="username">\n    <see-input v-model="formData.username" placeholder="请输入用户名" />\n  </see-form-item>\n</see-form>'
+    ],
+    [
+      '按字段校验。formRef 是组件引用，validateField 返回的结果中 valid 表示是否通过',
+      '<see-form ref="formRef" :model="formData" :rules="rules">\n  <see-form-item label="邮箱" field="email">\n    <see-input v-model="formData.email" />\n  </see-form-item>\n  <see-button @click="formRef.validateField(\'email\')">校验邮箱</see-button>\n</see-form>'
+    ]
+  ],
+  related: ['see-form-item', 'see-input']
+})

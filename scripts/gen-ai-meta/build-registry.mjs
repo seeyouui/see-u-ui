@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import url from 'node:url'
+import { toPascal } from '../../uni_modules/see-u-ui/utils/shared/define-meta.mjs'
 import { parseComponent, parseSlots, readIfExists, collectTypeAliases, inlineAliases } from './parse.mjs'
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
@@ -11,13 +12,6 @@ const COMP_DIR = path.join(ROOT, 'uni_modules/see-u-ui/components')
 const OUT_DIR = __dirname
 
 const pkg = JSON.parse(readIfExists(path.join(ROOT, 'uni_modules/see-u-ui/package.json')) || '{}')
-
-function toPascal(slug) {
-  return slug
-    .split('-')
-    .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
-    .join('')
-}
 
 async function loadMeta(dir) {
   const metaPath = path.join(dir, 'meta.ts')
@@ -37,7 +31,6 @@ async function main() {
 
   for (const slug of slugs) {
     const dir = path.join(COMP_DIR, slug)
-    const pascal = toPascal(slug) // See-button -> Seebutton? 需 slug 已是 see-xxx
     const vuePath = path.join(dir, slug + '.vue')
     const vueSrc = readIfExists(vuePath)
     const typeSrc = readIfExists(path.join(dir, 'type.ts'))
@@ -47,7 +40,7 @@ async function main() {
     if (!meta) report.missingMeta.push(slug)
     else if (meta.__error) report.metaError.push({ slug, error: meta.__error })
 
-    const name = (meta && meta.name) || pascal
+    const name = (meta && meta.name) || toPascal(slug)
     const propsIface = name + 'Props'
     const api = parseComponent(vueSrc, typeSrc, propsIface, dir)
     // 内联联合字面量别名（type.ts + vue 两处别名合并），提升 AI 对合法取值的识别

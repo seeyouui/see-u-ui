@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-26T13:19:01.444Z",
+  "generatedAt": "2026-12-27T15:29:36.699Z",
   "total": 213,
   "withMeta": 213,
   "components": [
@@ -3401,7 +3401,7 @@
         {
           "name": "click",
           "payload": "event: unknown",
-          "description": ""
+          "description": "点击按钮时触发（禁用/loading 状态下不触发）"
         }
       ],
       "slots": ["default"],
@@ -3434,146 +3434,146 @@
           "name": "modelValue",
           "required": false,
           "type": "Date | string | number | Date[] | string[] | number[] | null | undefined | ''",
-          "description": "",
+          "description": "绑定值（v-model）：单选时为单个日期，多选/范围为数组",
           "default": "''"
         },
         {
           "name": "mode",
           "required": false,
           "type": "'single' | 'multiple' | 'range'",
-          "description": "",
+          "description": "选择模式：single 单选 / multiple 多选 / range 范围",
           "default": "'single'"
         },
         {
           "name": "minDate",
           "required": false,
           "type": "Date | string | number",
-          "description": "",
+          "description": "最小可选日期",
           "default": "''"
         },
         {
           "name": "maxDate",
           "required": false,
           "type": "Date | string | number",
-          "description": "",
+          "description": "最大可选日期",
           "default": "''"
         },
         {
           "name": "defaultDate",
           "required": false,
           "type": "Date | string | number",
-          "description": "",
+          "description": "默认展示月份（无 modelValue 时）",
           "default": "''"
         },
         {
           "name": "firstDayOfWeek",
           "required": false,
           "type": "FirstDayOfWeek",
-          "description": "",
+          "description": "一周起始日",
           "default": "0"
         },
         {
           "name": "formatter",
           "required": false,
           "type": "(day: CalendarDay) => CalendarDay",
-          "description": ""
+          "description": "自定义日期格子（可注入 topInfo / bottomInfo / className / isDisabled）"
         },
         {
           "name": "maxRange",
           "required": false,
           "type": "number",
-          "description": "",
+          "description": "范围模式最大可选天数（0 表示不限）",
           "default": "0"
         },
         {
           "name": "allowSameDay",
           "required": false,
           "type": "boolean",
-          "description": "",
+          "description": "范围模式允许起止为同一天",
           "default": "false"
         },
         {
           "name": "rowHeight",
           "required": false,
           "type": "number | string",
-          "description": "",
+          "description": "日期行高（rpx）",
           "default": "128"
         },
         {
           "name": "isShowMark",
           "required": false,
           "type": "boolean",
-          "description": "",
+          "description": "是否显示月份水印",
           "default": "true"
         },
         {
           "name": "isShowTitle",
           "required": false,
           "type": "boolean",
-          "description": "",
+          "description": "是否显示顶部标题",
           "default": "true"
         },
         {
           "name": "isShowSubtitle",
           "required": false,
           "type": "boolean",
-          "description": "",
+          "description": "是否显示星期标题",
           "default": "true"
         },
         {
           "name": "isReadonly",
           "required": false,
           "type": "boolean",
-          "description": "",
+          "description": "是否只读",
           "default": "false"
         },
         {
           "name": "name",
           "required": false,
           "type": "string",
-          "description": "",
+          "description": "表单字段名",
           "default": "''"
         },
         {
           "name": "title",
           "required": false,
           "type": "string",
-          "description": "",
+          "description": "顶部主标题",
           "default": "''"
         },
         {
           "name": "subtitle",
           "required": false,
           "type": "string",
-          "description": "",
+          "description": "顶部副标题；空时范围模式选完起点后自动提示「请选择结束日期」",
           "default": "''"
         },
         {
           "name": "confirmText",
           "required": false,
           "type": "string",
-          "description": "",
+          "description": "确认按钮文字",
           "default": "''"
         },
         {
           "name": "confirmDisabledText",
           "required": false,
           "type": "string",
-          "description": "",
+          "description": "范围未选完时按钮文字",
           "default": "''"
         },
         {
           "name": "isShowConfirm",
           "required": false,
           "type": "boolean",
-          "description": "",
+          "description": "是否显示底部确认按钮",
           "default": "true"
         },
         {
           "name": "monthsCount",
           "required": false,
           "type": "number",
-          "description": "",
+          "description": "渲染月份数量（向后）",
           "default": "6"
         },
         {
@@ -3609,32 +3609,32 @@
         {
           "name": "update:modelValue",
           "payload": "value: Date | Date[]",
-          "description": ""
+          "description": "v-model 更新（点击确认或单/多选立即触发）"
         },
         {
           "name": "onSelect",
           "payload": "value: Date | Date[]",
-          "description": ""
+          "description": "选中变化（实时）"
         },
         {
           "name": "onConfirm",
           "payload": "value: Date | Date[]",
-          "description": ""
+          "description": "点击确认按钮"
         },
         {
           "name": "onClickDay",
           "payload": "day: CalendarDay",
-          "description": ""
+          "description": "点击任意日期格子（包括禁用）"
         },
         {
           "name": "onOverRange",
           "payload": "",
-          "description": ""
+          "description": "范围选择超出 maxRange"
         },
         {
           "name": "onMonthShow",
           "payload": "info: { year: number; month: number }",
-          "description": ""
+          "description": "滚动到某月（保留接口）"
         }
       ],
       "slots": ["title", "subtitle", "footer"],
@@ -3646,6 +3646,10 @@
         {
           "title": "范围选择",
           "code": "<see-calendar v-model=\"range\" mode=\"range\" :max-range=\"7\" is-show-confirm />"
+        },
+        {
+          "title": "多选。days 为 Date 数组，同一本地自然日只标记一次",
+          "code": "<see-calendar v-model=\"days\" mode=\"multiple\" @on-confirm=\"handleConfirm\" />"
         }
       ],
       "related": []
@@ -4866,9 +4870,13 @@
         {
           "title": "配合 checkbox-group 多选",
           "code": "<see-checkbox-group v-model=\"list\">\n  <see-checkbox label=\"a\">选项A</see-checkbox>\n  <see-checkbox label=\"b\">选项B</see-checkbox>\n</see-checkbox-group>"
+        },
+        {
+          "title": "半选状态。全选框监听 onChange，通过组件引用更新复选框组",
+          "code": "<see-checkbox :model-value=\"all\" :is-indeterminate=\"partial\" @on-change=\"toggleAll\">全选</see-checkbox>"
         }
       ],
-      "related": []
+      "related": ["see-checkbox-group"]
     },
     {
       "name": "SeeCheckboxGroup",
@@ -4971,9 +4979,13 @@
         {
           "title": "限制最多可选",
           "code": "<see-checkbox-group v-model=\"list\" :max=\"2\">\n  <see-checkbox label=\"a\">A</see-checkbox>\n  <see-checkbox label=\"b\">B</see-checkbox>\n  <see-checkbox label=\"c\">C</see-checkbox>\n</see-checkbox-group>"
+        },
+        {
+          "title": "按注册顺序全选并遵守 max。通过组件引用调用 checkAll 与 uncheckAll",
+          "code": "<see-checkbox-group ref=\"groupRef\" v-model=\"ids\" :max=\"5\">\n  <see-checkbox v-for=\"item in options\" :key=\"item.id\" :label=\"item.id\">{{ item.name }}</see-checkbox>\n</see-checkbox-group>\n<see-button @click=\"groupRef.checkAll()\">全选</see-button>\n<see-button @click=\"groupRef.uncheckAll()\">取消全选</see-button>"
         }
       ],
-      "related": []
+      "related": ["see-checkbox"]
     },
     {
       "name": "SeeCircleProgress",
@@ -6676,12 +6688,12 @@
         {
           "name": "onClick",
           "payload": "payload: { amount?: string | number; status?: CouponStatus }",
-          "description": ""
+          "description": "点击整张卡片"
         },
         {
           "name": "onButtonClick",
           "payload": "payload: { amount?: string | number; status?: CouponStatus }",
-          "description": ""
+          "description": "点击按钮"
         }
       ],
       "slots": ["amount", "title", "description", "button", "stamp"],
@@ -10070,9 +10082,13 @@
         {
           "title": "基本使用",
           "code": "<see-form :model=\"formData\" :rules=\"rules\" ref=\"formRef\">\n  <see-form-item label=\"用户名\" field=\"username\">\n    <see-input v-model=\"formData.username\" placeholder=\"请输入用户名\" />\n  </see-form-item>\n</see-form>"
+        },
+        {
+          "title": "按字段校验。formRef 是组件引用，validateField 返回的结果中 valid 表示是否通过",
+          "code": "<see-form ref=\"formRef\" :model=\"formData\" :rules=\"rules\">\n  <see-form-item label=\"邮箱\" field=\"email\">\n    <see-input v-model=\"formData.email\" />\n  </see-form-item>\n  <see-button @click=\"formRef.validateField('email')\">校验邮箱</see-button>\n</see-form>"
         }
       ],
-      "related": []
+      "related": ["see-form-item", "see-input"]
     },
     {
       "name": "SeeFormItem",
@@ -10152,9 +10168,13 @@
         {
           "title": "自定义校验规则",
           "code": "<see-form-item label=\"手机号\" field=\"phone\" :rules=\"phoneRules\" is-required>\n  <see-input v-model=\"formData.phone\" />\n</see-form-item>"
+        },
+        {
+          "title": "根据字段变化校验。field 与表单 model 的顶层键相同",
+          "code": "<see-form-item field=\"email\" :rules=\"[{ required: true, message: '请输入邮箱', trigger: 'change' }]\">\n  <see-input v-model=\"formData.email\" />\n</see-form-item>"
         }
       ],
-      "related": []
+      "related": ["see-form"]
     },
     {
       "name": "SeeGiftCard",
@@ -10871,6 +10891,10 @@
         {
           "title": "多关键词",
           "code": "<see-highlight source-string=\"Vue3 + TypeScript + uni-app\" :keywords=\"['Vue3', 'uni-app']\" />"
+        },
+        {
+          "title": "多条搜索结果共用一份关键词。点击高亮片段可取得文本和从零开始的命中序号",
+          "code": "<see-highlight v-for=\"hit in hits\" :key=\"hit.id\" :source-string=\"hit.text\" :keywords=\"keywords\" @on-click-highlight=\"onMatch\" />"
         }
       ],
       "related": []
@@ -11644,7 +11668,7 @@
       "title": "索引列表",
       "titleEn": "IndexList",
       "category": "导航组件",
-      "description": "索引列表，将数据按索引字段分组展示，支持吸顶分组标题、右侧字母导航、搜索与拼音索引",
+      "description": "按 indexKey 指定的已有字段分组，支持吸顶标题、侧边导航、名称搜索和虚拟滚动。拼音首字母需在数据中提供",
       "docUrl": "/components/index-list/",
       "props": [
         {
@@ -11744,8 +11768,12 @@
           "code": "<template>\n  <see-index-list :data=\"data\" @on-select=\"onSelect\" />\n</template>"
         },
         {
-          "title": "带搜索与拼音索引",
-          "code": "<template>\n  <see-index-list\n    :data=\"data\"\n    :is-show-search=\"true\"\n    :is-pinyin=\"true\"\n    :is-sticky-header=\"true\"\n    @on-select=\"onSelect\"\n    @on-index-change=\"onIndexChange\"\n  />\n</template>"
+          "title": "按预先计算的首字母分组并搜索名称",
+          "code": "<template>\n  <see-index-list\n    :data=\"data\"\n    :is-show-search=\"true\"\n    index-key=\"firstLetter\"\n    :is-sticky-header=\"true\"\n    @on-select=\"onSelect\"\n    @on-index-change=\"onIndexChange\"\n  />\n</template>"
+        },
+        {
+          "title": "虚拟长列表。每条记录提供 name 和分组字段 index，点击返回原始记录",
+          "code": "<see-index-list :data=\"contacts\" is-virtual :height=\"400\" is-sticky-header @on-select=\"onSelect\" />"
         }
       ],
       "related": []
@@ -14154,134 +14182,134 @@
           "name": "content",
           "required": false,
           "type": "string",
-          "description": "",
+          "description": "Markdown 文本内容",
           "default": "''"
         },
         {
           "name": "breaks",
           "required": false,
           "type": "boolean",
-          "description": "",
+          "description": "段落内单换行是否转为 <br>（GFM 风格）",
           "default": "false"
         },
         {
           "name": "linkify",
           "required": false,
           "type": "boolean",
-          "description": "",
+          "description": "是否自动把裸 URL 转为链接",
           "default": "true"
         },
         {
           "name": "gfm",
           "required": false,
           "type": "boolean",
-          "description": "",
+          "description": "是否启用 GFM 扩展（表格 / 删除线 / 任务列表）",
           "default": "true"
         },
         {
           "name": "highlight",
           "required": false,
           "type": "(code: string, lang: string) => string",
-          "description": ""
+          "description": "代码块语法高亮回调；返回的 HTML 会原样嵌入到 <code> 内部"
         },
         {
           "name": "tagStyle",
           "required": false,
           "type": "Record<string, string>",
-          "description": "",
+          "description": "标签级样式注入：传递给底层 see-parse",
           "default": "{}"
         },
         {
           "name": "selectable",
           "required": false,
           "type": "boolean",
-          "description": "",
+          "description": "是否允许文本选中（rich-text 平台生效）",
           "default": "false"
         },
         {
           "name": "previewImage",
           "required": false,
           "type": "boolean",
-          "description": "",
+          "description": "是否启用图片点击预览",
           "default": "true"
         },
         {
           "name": "imageUrls",
           "required": false,
           "type": "string[]",
-          "description": ""
+          "description": "自定义预览图片列表；不传则从 content 自动收集"
         },
         {
           "name": "emptyText",
           "required": false,
           "type": "string",
-          "description": "",
+          "description": "空内容时显示的占位文本",
           "default": "''"
         },
         {
           "name": "lazyLoad",
           "required": false,
           "type": "boolean",
-          "description": "",
+          "description": "H5 模式下图片懒加载",
           "default": "false"
         },
         {
           "name": "containerClass",
           "required": false,
           "type": "string",
-          "description": "",
+          "description": "自定义根元素 class",
           "default": "''"
         },
         {
           "name": "containerStyle",
           "required": false,
           "type": "string | Record<string, string | number>",
-          "description": "",
+          "description": "自定义根元素 style",
           "default": "''"
         },
         {
           "name": "allowedTags",
           "required": false,
           "type": "string[]",
-          "description": ""
+          "description": "自定义允许的标签白名单（透传到 see-parse）"
         },
         {
           "name": "allowedAttrs",
           "required": false,
           "type": "string[]",
-          "description": ""
+          "description": "自定义允许的属性白名单（透传到 see-parse）"
         }
       ],
       "emits": [
         {
           "name": "onLoad",
           "payload": "html: string, nodes: any[]",
-          "description": ""
+          "description": "内容解析完成，回调 (html, nodes)"
         },
         {
           "name": "onError",
           "payload": "err: Error",
-          "description": ""
+          "description": "解析失败"
         },
         {
           "name": "onClick",
           "payload": "event: any",
-          "description": ""
+          "description": "点击根容器"
         },
         {
           "name": "onLinkTap",
           "payload": "href: string, event: any",
-          "description": ""
+          "description": "点击链接"
         },
         {
           "name": "onImgTap",
           "payload": "src: string, urls: string[], event: any",
-          "description": ""
+          "description": "点击图片"
         },
         {
           "name": "onReady",
           "payload": "",
-          "description": ""
+          "description": "组件挂载就绪"
         }
       ],
       "slots": [],
@@ -15541,7 +15569,7 @@
           "name": "inputWidth",
           "required": false,
           "type": "number",
-          "description": "输入框宽度，单位 rpx",
+          "description": "输入框宽度，单位 rpx，默认 60",
           "default": "60"
         },
         {
@@ -20124,17 +20152,17 @@
         {
           "name": "onStart",
           "payload": "",
-          "description": ""
+          "description": "第一次开始刮"
         },
         {
           "name": "onProgress",
           "payload": "percent: number",
-          "description": ""
+          "description": "刮开进度变化（百分比）"
         },
         {
           "name": "onComplete",
           "payload": "percent: number",
-          "description": ""
+          "description": "达到阈值时触发"
         }
       ],
       "slots": ["default"],
@@ -20509,7 +20537,7 @@
           "name": "isBorder",
           "required": false,
           "type": "boolean",
-          "description": "是否显示边框",
+          "description": "是否显示边框（默认 true）",
           "default": "true"
         },
         {
@@ -20523,14 +20551,14 @@
           "name": "valueKey",
           "required": false,
           "type": "string",
-          "description": "选项值的键名",
+          "description": "选项值的键名（默认 'value'）",
           "default": "'value'"
         },
         {
           "name": "labelKey",
           "required": false,
           "type": "string",
-          "description": "选项标签的键名",
+          "description": "选项标签的键名（默认 'label'）",
           "default": "'label'"
         }
       ],
@@ -20575,6 +20603,10 @@
         {
           "title": "多选可搜索",
           "code": "<see-select v-model=\"list\" :options=\"options\" is-multiple is-filterable is-clearable />"
+        },
+        {
+          "title": "折叠多选标签。显示前两项，+N 表示其余已选项，绑定值保留全部选项",
+          "code": "<see-select v-model=\"ids\" :options=\"options\" is-multiple :max-tag-count=\"2\" />"
         }
       ],
       "related": []
@@ -21752,7 +21784,7 @@
           "name": "modelValue",
           "required": false,
           "type": "number | number[]",
-          "description": "绑定值",
+          "description": "绑定值（v-model，支持范围选择时为 [min, max]）",
           "default": "0"
         },
         {
@@ -23525,15 +23557,19 @@
       "examples": [
         {
           "title": "基本使用",
-          "code": "<see-table :columns=\"columns\" :data=\"data\" rowKey=\"id\" :border=\"true\" :stripe=\"true\" />"
+          "code": "<see-table :columns=\"columns\" :data=\"data\" row-key=\"id\" :border=\"true\" :stripe=\"true\" />"
         },
         {
           "title": "可选择与排序",
-          "code": "<see-table\n  :columns=\"columns\"\n  :data=\"data\"\n  rowKey=\"id\"\n  :selectable=\"true\"\n  :sortable=\"true\"\n  @on-selection-change=\"onSelectionChange\"\n  @on-sort-change=\"onSortChange\"\n  @on-row-click=\"onRowClick\"\n/>"
+          "code": "<see-table\n  :columns=\"columns\"\n  :data=\"data\"\n  row-key=\"id\"\n  :selectable=\"true\"\n  :sortable=\"true\"\n  @on-selection-change=\"onSelectionChange\"\n  @on-sort-change=\"onSortChange\"\n  @on-row-click=\"onRowClick\"\n/>"
         },
         {
           "title": "虚拟滚动与全选。使用稳定且唯一的行键，事件返回跨页选中键和当前页选中行",
           "code": "<see-table :columns=\"columns\" :data=\"rows\" row-key=\"id\" selectable virtual :height=\"400\" :row-height=\"40\" @on-selection-change=\"onSelectionChange\" />"
+        },
+        {
+          "title": "受控选择。父组件在 onSelectionChange 中回写键，传入空数组可清空选择",
+          "code": "<see-table :columns=\"columns\" :data=\"rows\" row-key=\"id\" selectable virtual :height=\"400\" :selected-keys=\"selectedKeys\" @on-selection-change=\"keys => selectedKeys = keys\" />"
         }
       ],
       "related": []
@@ -25413,7 +25449,7 @@
       "title": "树形组件",
       "titleEn": "Tree",
       "category": "导航组件",
-      "description": "树形控件,展示层级数据,支持单选/多选/级联勾选、手风琴、连接线、搜索过滤、懒加载与虚拟滚动",
+      "description": "展示层级数据，支持单选、复选框、搜索过滤与虚拟滚动。勾选只切换目标节点，展开全部可通过组件实例调用 expandAll()",
       "docUrl": "/components/tree/",
       "props": [
         {
@@ -25582,12 +25618,16 @@
           "code": "<template>\n  <see-tree :data=\"data\" @on-node-click=\"onNodeClick\" />\n</template>"
         },
         {
-          "title": "可勾选级联",
-          "code": "<template>\n  <see-tree\n    v-model=\"checkedKeys\"\n    :data=\"data\"\n    :is-checkable=\"true\"\n    select-mode=\"check-cascade\"\n    :is-filterable=\"true\"\n    @on-check-change=\"onCheckChange\"\n  />\n</template>"
+          "title": "复选框与搜索",
+          "code": "<template>\n  <see-tree\n    v-model=\"checkedKeys\"\n    :data=\"data\"\n    :is-checkable=\"true\"\n    select-mode=\"multiple\"\n    :is-filterable=\"true\"\n    @on-check-change=\"onCheckChange\"\n  />\n</template>"
         },
         {
           "title": "大树搜索。匹配已加载节点并显示祖先路径，虚拟滚动只渲染可视区域",
           "code": "<see-tree :data=\"data\" key-field=\"id\" label-field=\"label\" is-filterable is-virtual :virtual-height=\"400\" :node-height=\"40\" />"
+        },
+        {
+          "title": "虚拟树勾选。使用全树唯一的键，checkedKeys 存放已勾选节点的键",
+          "code": "<see-tree v-model=\"checkedKeys\" :data=\"nodes\" key-field=\"id\" is-checkable is-virtual :virtual-height=\"400\" :node-height=\"44\" @on-check-change=\"onCheckChange\" />"
         }
       ],
       "related": []

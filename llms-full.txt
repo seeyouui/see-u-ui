@@ -187,7 +187,7 @@
 - `radius?: number = 4` 按钮圆角（px）
 
 **Events**
-- `click(event: unknown)`
+- `click(event: unknown)` 点击按钮时触发（禁用/loading 状态下不触发）
 
 **Slots**: `default`
 
@@ -239,6 +239,9 @@
 ```
 ```html
 <see-highlight source-string="Vue3 + TypeScript + uni-app" :keywords="['Vue3', 'uni-app']" />
+```
+```html
+<see-highlight v-for="hit in hits" :key="hit.id" :source-string="hit.text" :keywords="keywords" @on-click-highlight="onMatch" />
 ```
 
 ### [Icon 图标](https://www.seeuui.cn/components/icon/) `<see-icon>`
@@ -610,39 +613,39 @@
 日历,支持单选/多选/范围三种选择模式,可设最小最大日期、自定义格子文案、月份水印及底部确认按钮
 
 **Props**
-- `modelValue?: Date | string | number | Date[] | string[] | number[] | null | undefined | '' = ''`
-- `mode?: 'single' | 'multiple' | 'range' = 'single'`
-- `minDate?: Date | string | number = ''`
-- `maxDate?: Date | string | number = ''`
-- `defaultDate?: Date | string | number = ''`
-- `firstDayOfWeek?: FirstDayOfWeek = 0`
-- `formatter?: (day: CalendarDay) => CalendarDay`
-- `maxRange?: number = 0`
-- `allowSameDay?: boolean = false`
-- `rowHeight?: number | string = 128`
-- `isShowMark?: boolean = true`
-- `isShowTitle?: boolean = true`
-- `isShowSubtitle?: boolean = true`
-- `isReadonly?: boolean = false`
-- `name?: string = ''`
-- `title?: string = ''`
-- `subtitle?: string = ''`
-- `confirmText?: string = ''`
-- `confirmDisabledText?: string = ''`
-- `isShowConfirm?: boolean = true`
-- `monthsCount?: number = 6`
+- `modelValue?: Date | string | number | Date[] | string[] | number[] | null | undefined | '' = ''` 绑定值（v-model）：单选时为单个日期，多选/范围为数组
+- `mode?: 'single' | 'multiple' | 'range' = 'single'` 选择模式：single 单选 / multiple 多选 / range 范围
+- `minDate?: Date | string | number = ''` 最小可选日期
+- `maxDate?: Date | string | number = ''` 最大可选日期
+- `defaultDate?: Date | string | number = ''` 默认展示月份（无 modelValue 时）
+- `firstDayOfWeek?: FirstDayOfWeek = 0` 一周起始日
+- `formatter?: (day: CalendarDay) => CalendarDay` 自定义日期格子（可注入 topInfo / bottomInfo / className / isDisabled）
+- `maxRange?: number = 0` 范围模式最大可选天数（0 表示不限）
+- `allowSameDay?: boolean = false` 范围模式允许起止为同一天
+- `rowHeight?: number | string = 128` 日期行高（rpx）
+- `isShowMark?: boolean = true` 是否显示月份水印
+- `isShowTitle?: boolean = true` 是否显示顶部标题
+- `isShowSubtitle?: boolean = true` 是否显示星期标题
+- `isReadonly?: boolean = false` 是否只读
+- `name?: string = ''` 表单字段名
+- `title?: string = ''` 顶部主标题
+- `subtitle?: string = ''` 顶部副标题；空时范围模式选完起点后自动提示「请选择结束日期」
+- `confirmText?: string = ''` 确认按钮文字
+- `confirmDisabledText?: string = ''` 范围未选完时按钮文字
+- `isShowConfirm?: boolean = true` 是否显示底部确认按钮
+- `monthsCount?: number = 6` 渲染月份数量（向后）
 - `startText?: string = ''` 范围起点底部文案
 - `endText?: string = ''` 范围终点底部文案
 - `isShowRangePrompt?: boolean = true` 超出 maxRange 时是否弹出提示
 - `rangePrompt?: string = ''` 超出 maxRange 提示文案，{maxRange} 为占位
 
 **Events**
-- `update:modelValue(value: Date | Date[])`
-- `onSelect(value: Date | Date[])`
-- `onConfirm(value: Date | Date[])`
-- `onClickDay(day: CalendarDay)`
-- `onOverRange()`
-- `onMonthShow(info: { year: number; month: number })`
+- `update:modelValue(value: Date | Date[])` v-model 更新（点击确认或单/多选立即触发）
+- `onSelect(value: Date | Date[])` 选中变化（实时）
+- `onConfirm(value: Date | Date[])` 点击确认按钮
+- `onClickDay(day: CalendarDay)` 点击任意日期格子（包括禁用）
+- `onOverRange()` 范围选择超出 maxRange
+- `onMonthShow(info: { year: number; month: number })` 滚动到某月（保留接口）
 
 **Slots**: `title`, `subtitle`, `footer`
 
@@ -651,6 +654,9 @@
 ```
 ```html
 <see-calendar v-model="range" mode="range" :max-range="7" is-show-confirm />
+```
+```html
+<see-calendar v-model="days" mode="multiple" @on-confirm="handleConfirm" />
 ```
 
 ### [Cascader 级联选择器](https://www.seeuui.cn/components/cascader/) `<see-cascader>`
@@ -790,6 +796,9 @@
   <see-checkbox label="b">选项B</see-checkbox>
 </see-checkbox-group>
 ```
+```html
+<see-checkbox :model-value="all" :is-indeterminate="partial" @on-change="toggleAll">全选</see-checkbox>
+```
 
 ### [Checkbox 复选框](https://www.seeuui.cn/components/checkbox/) `<see-checkbox-group>`
 
@@ -825,6 +834,13 @@
   <see-checkbox label="b">B</see-checkbox>
   <see-checkbox label="c">C</see-checkbox>
 </see-checkbox-group>
+```
+```html
+<see-checkbox-group ref="groupRef" v-model="ids" :max="5">
+  <see-checkbox v-for="item in options" :key="item.id" :label="item.id">{{ item.name }}</see-checkbox>
+</see-checkbox-group>
+<see-button @click="groupRef.checkAll()">全选</see-button>
+<see-button @click="groupRef.uncheckAll()">取消全选</see-button>
 ```
 
 ### [Code 验证码输入框](https://www.seeuui.cn/components/code/) `<see-code>`
@@ -953,6 +969,14 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
   </see-form-item>
 </see-form>
 ```
+```html
+<see-form ref="formRef" :model="formData" :rules="rules">
+  <see-form-item label="邮箱" field="email">
+    <see-input v-model="formData.email" />
+  </see-form-item>
+  <see-button @click="formRef.validateField('email')">校验邮箱</see-button>
+</see-form>
+```
 
 ### [Form 表单](https://www.seeuui.cn/components/form/) `<see-form-item>`
 
@@ -979,6 +1003,11 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 ```html
 <see-form-item label="手机号" field="phone" :rules="phoneRules" is-required>
   <see-input v-model="formData.phone" />
+</see-form-item>
+```
+```html
+<see-form-item field="email" :rules="[{ required: true, message: '请输入邮箱', trigger: 'change' }]">
+  <see-input v-model="formData.email" />
 </see-form-item>
 ```
 
@@ -1188,7 +1217,7 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 - `isDisabledMinus?: boolean = false` 是否禁用减少按钮
 - `decimalLength?: number` 保留小数位数
 - `size?: 'small' | 'default' | 'large' = 'default'` 尺寸
-- `inputWidth?: number = 60` 输入框宽度，单位 rpx
+- `inputWidth?: number = 60` 输入框宽度，单位 rpx，默认 60
 - `isAsync?: boolean = false` 是否异步模式（外部控制值）
 - `name?: string = ''` 表单字段名
 
@@ -1485,10 +1514,10 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 - `loading?: boolean = false` 是否加载中
 - `size?: 'small' | 'default' | 'large' = 'default'` 尺寸
 - `maxTagCount?: number` 多选时最多显示标签数
-- `isBorder?: boolean = true` 是否显示边框
+- `isBorder?: boolean = true` 是否显示边框（默认 true）
 - `name?: string = ''` 表单字段名
-- `valueKey?: string = 'value'` 选项值的键名
-- `labelKey?: string = 'label'` 选项标签的键名
+- `valueKey?: string = 'value'` 选项值的键名（默认 'value'）
+- `labelKey?: string = 'label'` 选项标签的键名（默认 'label'）
 
 **Events**
 - `onChange(value: string | number | (string | number)[])` 值变化时触发
@@ -1505,6 +1534,9 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 ```
 ```html
 <see-select v-model="list" :options="options" is-multiple is-filterable is-clearable />
+```
+```html
+<see-select v-model="ids" :options="options" is-multiple :max-tag-count="2" />
 ```
 
 ### [SendCode 发送验证码](https://www.seeuui.cn/components/send-code/) `<see-send-code>`
@@ -1603,7 +1635,7 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 滑动选择器，拖动滑块选择数值，支持范围选择、垂直模式、步长刻度、值展示与自定义颜色
 
 **Props**
-- `modelValue?: number | number[] = 0` 绑定值
+- `modelValue?: number | number[] = 0` 绑定值（v-model，支持范围选择时为 [min, max]）
 - `min?: number = 0` 最小值
 - `max?: number = 100` 最大值
 - `step?: number = 1` 步长
@@ -2889,13 +2921,13 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 **Slots**: `loading`, `error`, `empty`, ``header-${column.key}``, ``cell-${column.key}``, `expand`, `footer`
 
 ```html
-<see-table :columns="columns" :data="data" rowKey="id" :border="true" :stripe="true" />
+<see-table :columns="columns" :data="data" row-key="id" :border="true" :stripe="true" />
 ```
 ```html
 <see-table
   :columns="columns"
   :data="data"
-  rowKey="id"
+  row-key="id"
   :selectable="true"
   :sortable="true"
   @on-selection-change="onSelectionChange"
@@ -2905,6 +2937,9 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 ```
 ```html
 <see-table :columns="columns" :data="rows" row-key="id" selectable virtual :height="400" :row-height="40" @on-selection-change="onSelectionChange" />
+```
+```html
+<see-table :columns="columns" :data="rows" row-key="id" selectable virtual :height="400" :selected-keys="selectedKeys" @on-selection-change="keys => selectedKeys = keys" />
 ```
 
 ### [Timeline 时间轴](https://www.seeuui.cn/components/timeline/) `<see-timeline>`
@@ -4160,7 +4195,7 @@ const showMessage = () => toast.show({ message: '保存成功', type: 'success',
 
 ### [IndexList 索引列表](https://www.seeuui.cn/components/index-list/) `<see-index-list>`
 
-索引列表，将数据按索引字段分组展示，支持吸顶分组标题、右侧字母导航、搜索与拼音索引
+按 indexKey 指定的已有字段分组，支持吸顶标题、侧边导航、名称搜索和虚拟滚动。拼音首字母需在数据中提供
 
 **Props**
 - `data?: IndexListItem[] = []` 数据列表
@@ -4189,12 +4224,15 @@ const showMessage = () => toast.show({ message: '保存成功', type: 'success',
   <see-index-list
     :data="data"
     :is-show-search="true"
-    :is-pinyin="true"
+    index-key="firstLetter"
     :is-sticky-header="true"
     @on-select="onSelect"
     @on-index-change="onIndexChange"
   />
 </template>
+```
+```html
+<see-index-list :data="contacts" is-virtual :height="400" is-sticky-header @on-select="onSelect" />
 ```
 
 ### [Navbar 自定义导航栏](https://www.seeuui.cn/components/navbar/) `<see-navbar>`
@@ -4588,7 +4626,7 @@ const showMessage = () => toast.show({ message: '保存成功', type: 'success',
 
 ### [Tree 树形组件](https://www.seeuui.cn/components/tree/) `<see-tree>`
 
-树形控件,展示层级数据,支持单选/多选/级联勾选、手风琴、连接线、搜索过滤、懒加载与虚拟滚动
+展示层级数据，支持单选、复选框、搜索过滤与虚拟滚动。勾选只切换目标节点，展开全部可通过组件实例调用 expandAll()
 
 **Props**
 - `data?: import('../../utils/hooks/useTree').TreeNode[] = []` 树形数据
@@ -4629,7 +4667,7 @@ const showMessage = () => toast.show({ message: '保存成功', type: 'success',
     v-model="checkedKeys"
     :data="data"
     :is-checkable="true"
-    select-mode="check-cascade"
+    select-mode="multiple"
     :is-filterable="true"
     @on-check-change="onCheckChange"
   />
@@ -4637,6 +4675,9 @@ const showMessage = () => toast.show({ message: '保存成功', type: 'success',
 ```
 ```html
 <see-tree :data="data" key-field="id" label-field="label" is-filterable is-virtual :virtual-height="400" :node-height="40" />
+```
+```html
+<see-tree v-model="checkedKeys" :data="nodes" key-field="id" is-checkable is-virtual :virtual-height="400" :node-height="44" @on-check-change="onCheckChange" />
 ```
 
 ### [TreeSelect 分类选择](https://www.seeuui.cn/components/tree-select/) `<see-tree-select>`
@@ -4680,29 +4721,29 @@ const showMessage = () => toast.show({ message: '保存成功', type: 'success',
 Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表格/删除线/任务列表、代码高亮、图片预览与链接点击
 
 **Props**
-- `content?: string = ''`
-- `breaks?: boolean = false`
-- `linkify?: boolean = true`
-- `gfm?: boolean = true`
-- `highlight?: (code: string, lang: string) => string`
-- `tagStyle?: Record<string, string> = {}`
-- `selectable?: boolean = false`
-- `previewImage?: boolean = true`
-- `imageUrls?: string[]`
-- `emptyText?: string = ''`
-- `lazyLoad?: boolean = false`
-- `containerClass?: string = ''`
-- `containerStyle?: string | Record<string, string | number> = ''`
-- `allowedTags?: string[]`
-- `allowedAttrs?: string[]`
+- `content?: string = ''` Markdown 文本内容
+- `breaks?: boolean = false` 段落内单换行是否转为 <br>（GFM 风格）
+- `linkify?: boolean = true` 是否自动把裸 URL 转为链接
+- `gfm?: boolean = true` 是否启用 GFM 扩展（表格 / 删除线 / 任务列表）
+- `highlight?: (code: string, lang: string) => string` 代码块语法高亮回调；返回的 HTML 会原样嵌入到 <code> 内部
+- `tagStyle?: Record<string, string> = {}` 标签级样式注入：传递给底层 see-parse
+- `selectable?: boolean = false` 是否允许文本选中（rich-text 平台生效）
+- `previewImage?: boolean = true` 是否启用图片点击预览
+- `imageUrls?: string[]` 自定义预览图片列表；不传则从 content 自动收集
+- `emptyText?: string = ''` 空内容时显示的占位文本
+- `lazyLoad?: boolean = false` H5 模式下图片懒加载
+- `containerClass?: string = ''` 自定义根元素 class
+- `containerStyle?: string | Record<string, string | number> = ''` 自定义根元素 style
+- `allowedTags?: string[]` 自定义允许的标签白名单（透传到 see-parse）
+- `allowedAttrs?: string[]` 自定义允许的属性白名单（透传到 see-parse）
 
 **Events**
-- `onLoad(html: string, nodes: any[])`
-- `onError(err: Error)`
-- `onClick(event: any)`
-- `onLinkTap(href: string, event: any)`
-- `onImgTap(src: string, urls: string[], event: any)`
-- `onReady()`
+- `onLoad(html: string, nodes: any[])` 内容解析完成，回调 (html, nodes)
+- `onError(err: Error)` 解析失败
+- `onClick(event: any)` 点击根容器
+- `onLinkTap(href: string, event: any)` 点击链接
+- `onImgTap(src: string, urls: string[], event: any)` 点击图片
+- `onReady()` 组件挂载就绪
 
 ```html
 <see-markdown :content="md" />
@@ -5363,8 +5404,8 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 - `tag?: string = ''` 右上角标签
 
 **Events**
-- `onClick(payload: { amount?: string | number; status?: CouponStatus })`
-- `onButtonClick(payload: { amount?: string | number; status?: CouponStatus })`
+- `onClick(payload: { amount?: string | number; status?: CouponStatus })` 点击整张卡片
+- `onButtonClick(payload: { amount?: string | number; status?: CouponStatus })` 点击按钮
 
 **Slots**: `amount`, `title`, `description`, `button`, `stamp`
 
@@ -6703,9 +6744,9 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 - `canvasId?: string = ''` Canvas ID（多实例时需唯一）
 
 **Events**
-- `onStart()`
-- `onProgress(percent: number)`
-- `onComplete(percent: number)`
+- `onStart()` 第一次开始刮
+- `onProgress(percent: number)` 刮开进度变化（百分比）
+- `onComplete(percent: number)` 达到阈值时触发
 
 **Slots**: `default`
 

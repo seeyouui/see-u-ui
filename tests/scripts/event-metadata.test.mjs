@@ -2,10 +2,11 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { compileScript, parse } from 'vue/compiler-sfc'
+import { compileScript, compileTemplate, parse } from 'vue/compiler-sfc'
 import { camelize, capitalize } from 'vue'
 import ts from 'typescript'
 import { parseEmits, parseProps } from '../../scripts/gen-ai-meta/parse.mjs'
+import { defineMeta } from '../../uni_modules/see-u-ui/utils/shared/define-meta.mjs'
 import { SeeYouUIResolver } from '../../uni_modules/see-u-ui/resolver'
 
 // In setup(), local variables can shadow prop names in the bindings map.
@@ -21,6 +22,34 @@ function runtimeProps(content) {
 }
 
 describe('component API metadata', () => {
+  it('keeps example order, shared docs and custom export names when expanding component metadata', () => {
+    const fields = {
+      title: '表单项',
+      category: '表单组件',
+      description: '表单内的输入项',
+      examples: [
+        ['示例', '<see-form-item />'],
+        ['示例', '<see-form-item field="email" />']
+      ]
+    }
+    expect(defineMeta('see-form-item', { ...fields, docs: 'form' })).toEqual({
+      ...fields,
+      tag: 'see-form-item',
+      name: 'SeeFormItem',
+      titleEn: 'Form',
+      docUrl: '/components/form/',
+      examples: [
+        { title: '示例', code: '<see-form-item />' },
+        { title: '示例', code: '<see-form-item field="email" />' }
+      ]
+    })
+    expect(defineMeta('see-backtop', { ...fields, name: 'SeeBackTop', related: ['see-icon'] })).toMatchObject({
+      titleEn: 'BackTop',
+      docUrl: '/components/backtop/',
+      related: ['see-icon']
+    })
+  })
+
   it('uses public export names in the registry and resolves every tag to its Vue file', () => {
     const { components } = JSON.parse(readFileSync('scripts/gen-ai-meta/registry.json', 'utf8'))
     const file = 'uni_modules/see-u-ui/component-exports.ts'
@@ -116,6 +145,24 @@ describe('component API metadata', () => {
     expect(parseEmits("defineEmits<{ (e?: 'onClick'): void }>()")).toEqual([{ name: 'onClick', payload: '', description: '' }])
     expect(parseEmits('interface E { onOpen: [] }\nconst emit = defineEmits<E>()')).toEqual([{ name: 'onOpen', payload: '', description: '' }])
     expect(parseEmits("defineEmits<{ (e: 'click', value: number): void }>()")[0].payload).toBe('value: number')
+  })
+
+  it('compiles the templates and setup scripts served to documentation and MCP clients', () => {
+    const { components } = JSON.parse(readFileSync('scripts/gen-ai-meta/registry.json', 'utf8'))
+    for (const { tag, examples } of components) {
+      expect(examples.length, tag).toBeGreaterThan(0)
+      for (const { title, code } of examples) {
+        const filename = tag + '.vue'
+        const label = tag + ' / ' + title
+        const source = /^\s*<(?:script\b|template>)/.test(code) ? code : '<template>' + code + '</template>'
+        const { descriptor, errors } = parse(source, { filename })
+        expect(errors, label).toEqual([])
+        if (descriptor.script || descriptor.scriptSetup) compileScript(descriptor, { id: tag })
+        expect(descriptor.template?.content, label).toBeTruthy()
+        const template = compileTemplate({ source: descriptor.template.content, filename, id: tag })
+        expect(template.errors, label).toEqual([])
+      }
+    }
   })
 
   it('includes the typed events in the distributed registry', () => {

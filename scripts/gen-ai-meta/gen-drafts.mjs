@@ -2,6 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import url from 'node:url'
+import { toPascal } from '../../uni_modules/see-u-ui/utils/shared/define-meta.mjs'
 import { extractSidebarMap } from './extract-sidebar.mjs'
 
 import { ROOT, resolveDocRoot } from './resolve-roots.mjs'
@@ -29,13 +30,6 @@ const FALLBACK_CAT = {
   config: '基础组件',
   badge: '基础组件',
   'navbar-mini': '导航组件'
-}
-
-function pascal(slug) {
-  return slug
-    .split('-')
-    .map((s) => s[0].toUpperCase() + s.slice(1))
-    .join('')
 }
 
 function readDoc(short) {
@@ -102,34 +96,27 @@ function main() {
     }
     const category = (sbInfo && sbInfo.category) || FALLBACK_CAT[short] || '未分类'
     if (category === '未分类') noCat.push(slug)
-    const titleEn = (sbInfo && sbInfo.en) || pascal(short).replace(/^See/, '')
+    const titleEn = sbInfo?.en || toPascal(docShort)
     const title = (sbInfo && sbInfo.zh) || short
 
     const docSrc = readDoc(docShort)
     const description = extractDesc(docSrc, `${title}组件`)
     const example = extractFirstExample(docSrc) || `<${slug} />`
 
-    const name = pascal(slug)
-    const content = `import type { ComponentMeta } from '../../utils/shared/ai-meta-types'
+    const fields = []
+    if (docShort !== short) fields.push('docs: ' + lit(docShort))
+    if (titleEn !== toPascal(docShort)) fields.push('titleEn: ' + lit(titleEn))
+    fields.push(
+      'title: ' + lit(title),
+      'category: ' + lit(category),
+      'description: ' + lit(description),
+      "examples: [['基本使用', " + lit(example) + ']]'
+    )
+    const content = `import { defineMeta } from '../../utils/shared/define-meta.mjs'
 
-/** ${name} AI 元数据（草稿：分组/标题来自文档 sidebar，描述/示例来自文档，建议人工精修） */
-const meta: ComponentMeta = {
-  name: ${lit(name)},
-  tag: ${lit(slug)},
-  title: ${lit(title)},
-  titleEn: ${lit(titleEn)},
-  category: ${lit(category)},
-  description: ${lit(description)},
-  docUrl: ${lit('/components/' + docShort + '/')},
-  examples: [
-    {
-      title: '基本使用',
-      code: ${lit(example)}
-    }
-  ]
-}
-
-export default meta
+export default defineMeta(${lit(slug)}, {
+  ${fields.join(',\n  ')}
+})
 `
     fs.writeFileSync(metaPath, content)
     created++

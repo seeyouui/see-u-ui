@@ -1,24 +1,18 @@
-import type { ComponentMeta } from '../../utils/shared/ai-meta-types'
+import { defineMeta } from '../../utils/shared/define-meta.mjs'
 
-/** SeeIndexList AI 元数据 */
-const meta: ComponentMeta = {
-  name: 'SeeIndexList',
-  tag: 'see-index-list',
+export default defineMeta('see-index-list', {
   title: '索引列表',
-  titleEn: 'IndexList',
   category: '导航组件',
-  description: '索引列表，将数据按索引字段分组展示，支持吸顶分组标题、右侧字母导航、搜索与拼音索引',
-  docUrl: '/components/index-list/',
+  description: '按 indexKey 指定的已有字段分组，支持吸顶标题、侧边导航、名称搜索和虚拟滚动。拼音首字母需在数据中提供',
   examples: [
-    {
-      title: '基本使用',
-      code: '<template>\n  <see-index-list :data="data" @on-select="onSelect" />\n</template>'
-    },
-    {
-      title: '带搜索与拼音索引',
-      code: '<template>\n  <see-index-list\n    :data="data"\n    :is-show-search="true"\n    :is-pinyin="true"\n    :is-sticky-header="true"\n    @on-select="onSelect"\n    @on-index-change="onIndexChange"\n  />\n</template>'
-    }
+    ['基本使用', '<template>\n  <see-index-list :data="data" @on-select="onSelect" />\n</template>'],
+    [
+      '按预先计算的首字母分组并搜索名称',
+      '<template>\n  <see-index-list\n    :data="data"\n    :is-show-search="true"\n    index-key="firstLetter"\n    :is-sticky-header="true"\n    @on-select="onSelect"\n    @on-index-change="onIndexChange"\n  />\n</template>'
+    ],
+    [
+      '虚拟长列表。每条记录提供 name 和分组字段 index，点击返回原始记录',
+      '<see-index-list :data="contacts" is-virtual :height="400" is-sticky-header @on-select="onSelect" />'
+    ]
   ]
-}
-
-export default meta
+})

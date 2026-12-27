@@ -3579,7 +3579,8 @@
           ],
           "events": [
             {
-              "name": "click"
+              "name": "click",
+              "description": "点击按钮时触发（禁用/loading 状态下不触发）"
             }
           ],
           "slots": [
@@ -3599,6 +3600,7 @@
                 "kind": "expression",
                 "type": "Date | string | number | Date[] | string[] | number[] | null | undefined | ''"
               },
+              "description": "绑定值（v-model）：单选时为单个日期，多选/范围为数组",
               "default": "''"
             },
             {
@@ -3607,6 +3609,7 @@
                 "kind": "expression",
                 "type": "'single' | 'multiple' | 'range'"
               },
+              "description": "选择模式：single 单选 / multiple 多选 / range 范围",
               "default": "'single'"
             },
             {
@@ -3615,6 +3618,7 @@
                 "kind": "expression",
                 "type": "Date | string | number"
               },
+              "description": "最小可选日期",
               "default": "''"
             },
             {
@@ -3623,6 +3627,7 @@
                 "kind": "expression",
                 "type": "Date | string | number"
               },
+              "description": "最大可选日期",
               "default": "''"
             },
             {
@@ -3631,6 +3636,7 @@
                 "kind": "expression",
                 "type": "Date | string | number"
               },
+              "description": "默认展示月份（无 modelValue 时）",
               "default": "''"
             },
             {
@@ -3639,6 +3645,7 @@
                 "kind": "expression",
                 "type": "FirstDayOfWeek"
               },
+              "description": "一周起始日",
               "default": "0"
             },
             {
@@ -3646,7 +3653,8 @@
               "value": {
                 "kind": "expression",
                 "type": "(day: CalendarDay) => CalendarDay"
-              }
+              },
+              "description": "自定义日期格子（可注入 topInfo / bottomInfo / className / isDisabled）"
             },
             {
               "name": "maxRange",
@@ -3654,6 +3662,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "范围模式最大可选天数（0 表示不限）",
               "default": "0"
             },
             {
@@ -3662,6 +3671,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "范围模式允许起止为同一天",
               "default": "false"
             },
             {
@@ -3670,6 +3680,7 @@
                 "kind": "expression",
                 "type": "number | string"
               },
+              "description": "日期行高（rpx）",
               "default": "128"
             },
             {
@@ -3678,6 +3689,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示月份水印",
               "default": "true"
             },
             {
@@ -3686,6 +3698,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示顶部标题",
               "default": "true"
             },
             {
@@ -3694,6 +3707,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示星期标题",
               "default": "true"
             },
             {
@@ -3702,6 +3716,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否只读",
               "default": "false"
             },
             {
@@ -3710,6 +3725,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "表单字段名",
               "default": "''"
             },
             {
@@ -3718,6 +3734,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "顶部主标题",
               "default": "''"
             },
             {
@@ -3726,6 +3743,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "顶部副标题；空时范围模式选完起点后自动提示「请选择结束日期」",
               "default": "''"
             },
             {
@@ -3734,6 +3752,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "确认按钮文字",
               "default": "''"
             },
             {
@@ -3742,6 +3761,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "范围未选完时按钮文字",
               "default": "''"
             },
             {
@@ -3750,6 +3770,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否显示底部确认按钮",
               "default": "true"
             },
             {
@@ -3758,6 +3779,7 @@
                 "kind": "expression",
                 "type": "number"
               },
+              "description": "渲染月份数量（向后）",
               "default": "6"
             },
             {
@@ -3799,22 +3821,28 @@
           ],
           "events": [
             {
-              "name": "update:model-value"
+              "name": "update:model-value",
+              "description": "v-model 更新（点击确认或单/多选立即触发）"
             },
             {
-              "name": "on-select"
+              "name": "on-select",
+              "description": "选中变化（实时）"
             },
             {
-              "name": "on-confirm"
+              "name": "on-confirm",
+              "description": "点击确认按钮"
             },
             {
-              "name": "on-click-day"
+              "name": "on-click-day",
+              "description": "点击任意日期格子（包括禁用）"
             },
             {
-              "name": "on-over-range"
+              "name": "on-over-range",
+              "description": "范围选择超出 maxRange"
             },
             {
-              "name": "on-month-show"
+              "name": "on-month-show",
+              "description": "滚动到某月（保留接口）"
             }
           ],
           "slots": [
@@ -6984,10 +7012,12 @@
           ],
           "events": [
             {
-              "name": "on-click"
+              "name": "on-click",
+              "description": "点击整张卡片"
             },
             {
-              "name": "on-button-click"
+              "name": "on-button-click",
+              "description": "点击按钮"
             }
           ],
           "slots": [
@@ -12288,7 +12318,7 @@
         },
         {
           "name": "see-index-list",
-          "description": "索引列表，将数据按索引字段分组展示，支持吸顶分组标题、右侧字母导航、搜索与拼音索引",
+          "description": "按 indexKey 指定的已有字段分组，支持吸顶标题、侧边导航、名称搜索和虚拟滚动。拼音首字母需在数据中提供",
           "doc-url": "https://www.seeuui.cn/components/index-list/",
           "attributes": [
             {
@@ -14908,6 +14938,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "Markdown 文本内容",
               "default": "''"
             },
             {
@@ -14916,6 +14947,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "段落内单换行是否转为 <br>（GFM 风格）",
               "default": "false"
             },
             {
@@ -14924,6 +14956,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否自动把裸 URL 转为链接",
               "default": "true"
             },
             {
@@ -14932,6 +14965,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否启用 GFM 扩展（表格 / 删除线 / 任务列表）",
               "default": "true"
             },
             {
@@ -14939,7 +14973,8 @@
               "value": {
                 "kind": "expression",
                 "type": "(code: string, lang: string) => string"
-              }
+              },
+              "description": "代码块语法高亮回调；返回的 HTML 会原样嵌入到 <code> 内部"
             },
             {
               "name": "tagStyle",
@@ -14947,6 +14982,7 @@
                 "kind": "expression",
                 "type": "Record<string, string>"
               },
+              "description": "标签级样式注入：传递给底层 see-parse",
               "default": "{}"
             },
             {
@@ -14955,6 +14991,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否允许文本选中（rich-text 平台生效）",
               "default": "false"
             },
             {
@@ -14963,6 +15000,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "是否启用图片点击预览",
               "default": "true"
             },
             {
@@ -14970,7 +15008,8 @@
               "value": {
                 "kind": "expression",
                 "type": "string[]"
-              }
+              },
+              "description": "自定义预览图片列表；不传则从 content 自动收集"
             },
             {
               "name": "emptyText",
@@ -14978,6 +15017,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "空内容时显示的占位文本",
               "default": "''"
             },
             {
@@ -14986,6 +15026,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
+              "description": "H5 模式下图片懒加载",
               "default": "false"
             },
             {
@@ -14994,6 +15035,7 @@
                 "kind": "expression",
                 "type": "string"
               },
+              "description": "自定义根元素 class",
               "default": "''"
             },
             {
@@ -15002,6 +15044,7 @@
                 "kind": "expression",
                 "type": "string | Record<string, string | number>"
               },
+              "description": "自定义根元素 style",
               "default": "''"
             },
             {
@@ -15009,34 +15052,42 @@
               "value": {
                 "kind": "expression",
                 "type": "string[]"
-              }
+              },
+              "description": "自定义允许的标签白名单（透传到 see-parse）"
             },
             {
               "name": "allowedAttrs",
               "value": {
                 "kind": "expression",
                 "type": "string[]"
-              }
+              },
+              "description": "自定义允许的属性白名单（透传到 see-parse）"
             }
           ],
           "events": [
             {
-              "name": "on-load"
+              "name": "on-load",
+              "description": "内容解析完成，回调 (html, nodes)"
             },
             {
-              "name": "on-error"
+              "name": "on-error",
+              "description": "解析失败"
             },
             {
-              "name": "on-click"
+              "name": "on-click",
+              "description": "点击根容器"
             },
             {
-              "name": "on-link-tap"
+              "name": "on-link-tap",
+              "description": "点击链接"
             },
             {
-              "name": "on-img-tap"
+              "name": "on-img-tap",
+              "description": "点击图片"
             },
             {
-              "name": "on-ready"
+              "name": "on-ready",
+              "description": "组件挂载就绪"
             }
           ],
           "slots": []
@@ -16396,7 +16447,7 @@
                 "kind": "expression",
                 "type": "number"
               },
-              "description": "输入框宽度，单位 rpx",
+              "description": "输入框宽度，单位 rpx，默认 60",
               "default": "60"
             },
             {
@@ -21235,13 +21286,16 @@
           ],
           "events": [
             {
-              "name": "on-start"
+              "name": "on-start",
+              "description": "第一次开始刮"
             },
             {
-              "name": "on-progress"
+              "name": "on-progress",
+              "description": "刮开进度变化（百分比）"
             },
             {
-              "name": "on-complete"
+              "name": "on-complete",
+              "description": "达到阈值时触发"
             }
           ],
           "slots": [
@@ -21647,7 +21701,7 @@
                 "kind": "expression",
                 "type": "boolean"
               },
-              "description": "是否显示边框",
+              "description": "是否显示边框（默认 true）",
               "default": "true"
             },
             {
@@ -21665,7 +21719,7 @@
                 "kind": "expression",
                 "type": "string"
               },
-              "description": "选项值的键名",
+              "description": "选项值的键名（默认 'value'）",
               "default": "'value'"
             },
             {
@@ -21674,7 +21728,7 @@
                 "kind": "expression",
                 "type": "string"
               },
-              "description": "选项标签的键名",
+              "description": "选项标签的键名（默认 'label'）",
               "default": "'label'"
             }
           ],
@@ -22926,7 +22980,7 @@
                 "kind": "expression",
                 "type": "number | number[]"
               },
-              "description": "绑定值",
+              "description": "绑定值（v-model，支持范围选择时为 [min, max]）",
               "default": "0"
             },
             {
@@ -26781,7 +26835,7 @@
         },
         {
           "name": "see-tree",
-          "description": "树形控件,展示层级数据,支持单选/多选/级联勾选、手风琴、连接线、搜索过滤、懒加载与虚拟滚动",
+          "description": "展示层级数据，支持单选、复选框、搜索过滤与虚拟滚动。勾选只切换目标节点，展开全部可通过组件实例调用 expandAll()",
           "doc-url": "https://www.seeuui.cn/components/tree/",
           "attributes": [
             {
