@@ -78,7 +78,7 @@
             </view>
             <view class="see-select__option-content">
               <slot :option="row.item">
-                <text class="see-select__option-text">{{ row.item.label }}</text>
+                <text class="see-select__option-text">{{ optionLabel(row.item) }}</text>
               </slot>
             </view>
             <text v-if="!props.isMultiple && row.selected" class="see-select__option-check see-select-icon-check"></text>
@@ -87,7 +87,7 @@
         <template v-else>
           <template v-for="row in optionRows(displayOptions)" :key="row.value">
             <view v-if="row.item.isGroup" class="see-select__group">
-              <text class="see-select__group-title">{{ row.item.label }}</text>
+              <text class="see-select__group-title">{{ optionLabel(row.item) }}</text>
             </view>
             <view
               v-else
@@ -103,7 +103,7 @@
               </view>
               <view class="see-select__option-content">
                 <slot :option="row.item">
-                  <text class="see-select__option-text">{{ row.item.label }}</text>
+                  <text class="see-select__option-text">{{ optionLabel(row.item) }}</text>
                 </slot>
               </view>
               <text v-if="!props.isMultiple && row.selected" class="see-select__option-check see-select-icon-check"></text>
@@ -234,8 +234,8 @@ const lKey = computed(() => props.labelKey || 'label')
 
 // 自定义键只在读取处解析，调用方的选项类型不需要声明字符串索引。
 type KeyedOption = SelectOption & Record<string, unknown>
-const optionValue = (option: SelectOption) => (option as KeyedOption)[vKey.value] as SelectOption['value']
-const optionLabel = (option: SelectOption) => (option as KeyedOption)[lKey.value]
+const optionValue = (option: SelectOption) => ((option as KeyedOption)[vKey.value] ?? option.value) as SelectOption['value']
+const optionLabel = (option: SelectOption) => (option as KeyedOption)[lKey.value] ?? option.label
 
 /** 翻译回退：占位符 */
 const resolvedPlaceholder = computed(() => props.placeholder || t('select.placeholder'))
@@ -578,7 +578,7 @@ function handleSearchConfirm(): void {
 /** 每次渲染只计算一次每行的选中状态，插槽仍接收原始选项。 */
 function optionRows(options: DisplayOption[]) {
   const values = selectedValues.value
-  const rows = options.map((item) => ({ item, value: item.value, selected: false }))
+  const rows = options.map((item) => ({ item, value: optionValue(item), selected: false }))
   // 小列表和虚拟窗口直接查找。分组多选只索引本次展示的选项，全部命中后提前结束。
   let missing: Set<string | number> | undefined
   if (values.length > 32 && rows.length > 32) {

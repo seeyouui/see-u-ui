@@ -8,6 +8,10 @@ export default defineMeta('see-select', {
     ['基本使用', '<see-select v-model="value" :options="options" placeholder="请选择" @on-change="handleChange" />'],
     ['多选可搜索', '<see-select v-model="list" :options="options" is-multiple is-filterable is-clearable />'],
     [
+      '自定义选项字段。用 code 判断选中状态并写入绑定数组，用 title 展示、搜索和显示标签，缺少自定义字段时回退到 value 和 label',
+      '<see-select v-model="codes" :options="cities" value-key="code" label-key="title" is-multiple is-filterable />'
+    ],
+    [
       '分组多选。groups 中的每组用 children 存放选项，ids 保存子选项的 value。折叠标签只限制显示数量',
       '<see-select v-model="ids" :options="groups" is-multiple :max-tag-count="2" />'
     ],
