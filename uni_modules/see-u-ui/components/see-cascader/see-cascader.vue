@@ -144,7 +144,7 @@
  * @property {Boolean}  isCloseOnSelectLeaf   选中叶子后是否自动确认关闭（默认 true）
  */
 import { navigationIndex, focusIndexed } from '../../utils/shared/option-navigation'
-import { ref, computed, watch, inject, nextTick, onBeforeUnmount } from 'vue'
+import { ref, toRaw, computed, watch, inject, nextTick, onBeforeUnmount } from 'vue'
 import { formKey } from '../../utils/shared/form-keys'
 import { useI18n } from '../../locale'
 import type { SeeCascaderProps, SeeCascaderEmits, CascaderOption, CascaderNode, CascaderPanel, CascaderTab } from './type'
@@ -237,9 +237,12 @@ const isInteractive = computed(() => {
 })
 
 /** 规范化后的选项数据：非数组按空列表处理，null / 非对象的选项会被过滤 */
+function isOption(item: unknown): item is CascaderOption {
+  return item !== null && typeof item === 'object'
+}
+
 function normalizeOptions(list: unknown): CascaderOption[] {
-  if (!Array.isArray(list)) return []
-  return list.filter((item) => item && typeof item === 'object') as CascaderOption[]
+  return Array.isArray(list) ? list.filter(isOption) : []
 }
 
 /** 规范化后的选中值路径：非数组的标量值视为单级路径 */
@@ -252,7 +255,7 @@ const valuePath = computed<(string | number)[]>(() => {
 
 /** 根节点选项列表 */
 const rootNodes = computed<CascaderNode[]>(() => {
-  return mapOptionsToNodes(props.options, 0)
+  return mapOptionsToNodes(normalizeOptions(props.options), 0, true)
 })
 
 /** 当前激活的面板 */
@@ -307,21 +310,30 @@ const isShowClear = computed(() => {
 
 /** ---------- methods ---------- */
 
+function hasChildOptions(children: unknown, cached: boolean): boolean {
+  if (!Array.isArray(children)) return false
+  // 缓存空路径的根面板时仍跟踪整个子列表，以便原地替换后刷新。
+  if (cached) return normalizeOptions(children).length > 0
+  // 只用原数组检查方法是否被覆盖。实际读取须保留 Vue 代理和 getter 的接收者。
+  let some: typeof Array.prototype.some | undefined
+  try {
+    const raw = toRaw(children)
+    if (raw.some === Array.prototype.some && raw.filter === Array.prototype.filter) some = children.some
+  } catch {
+    return normalizeOptions(children).length > 0
+  }
+  return typeof some === 'function' ? some.call(children, isOption) : normalizeOptions(children).length > 0
+}
+
 /**
  * 将选项列表映射为节点列表
  */
-function getOptionChildren(option: CascaderOption): CascaderOption[] | undefined {
-  const raw = option[cKey.value]
-  // 子选项非数组时按无子选项处理；null / 非对象的子选项会被过滤
-  return Array.isArray(raw) ? normalizeOptions(raw) : undefined
-}
-
-function mapOptionsToNodes(options: CascaderOption[] | unknown, level: number): CascaderNode[] {
-  return normalizeOptions(options).map((option) => {
+function mapOptionsToNodes(options: CascaderOption[], level: number, cached = false): CascaderNode[] {
+  return options.map((option) => {
     const value = option[vKey.value] ?? ''
     const text = option[lKey.value] ?? ''
-    const children = getOptionChildren(option)
-    const isLeaf = props.isLazy ? option.isLeaf !== false : !children || children.length === 0
+    const hasChildren = hasChildOptions(option[cKey.value], cached)
+    const isLeaf = props.isLazy ? option.isLeaf !== false : !hasChildren
 
     return {
       option,
@@ -335,84 +347,43 @@ function mapOptionsToNodes(options: CascaderOption[] | unknown, level: number): 
   })
 }
 
+function createPanel(level: number, nodes: CascaderNode[], isLoading = false): CascaderPanel {
+  return { level, nodes, selectedValue: undefined, selectedText: undefined, isLoading }
+}
+
 /**
  * 根据 modelValue 初始化面板
  */
 function initPanelsFromValue(): void {
   const path = valuePath.value
-  const options = normalizeOptions(props.options)
-  if (path.length === 0 || options.length === 0) {
-    panels.value = [
-      {
-        level: 0,
-        nodes: rootNodes.value,
-        selectedValue: undefined,
-        selectedText: undefined,
-        isLoading: false
-      }
-    ]
+  let options = path.length ? normalizeOptions(props.options) : []
+  if (!options.length) {
+    panels.value = [createPanel(0, rootNodes.value)]
     activeLevel.value = 0
     return
   }
 
-  const newPanels: CascaderPanel[] = []
-  let currentOptions: CascaderOption[] = options
+  const next: CascaderPanel[] = []
+  let expand = false
+  for (let level = 0; level < path.length; level++) {
+    const target = path[level]
+    const nodes = mapOptionsToNodes(options, level)
+    const matched = nodes.find((node) => node.value === target)
+    if (!matched) break
+    matched.isSelected = true
+    next.push({ level, nodes, selectedValue: target, selectedText: matched.text, isLoading: false })
 
-  for (let i = 0; i < path.length; i++) {
-    const targetValue = path[i]
-    const nodes = mapOptionsToNodes(currentOptions, i)
-
-    // 查找匹配的节点
-    const matchedIndex = nodes.findIndex((n) => n.value === targetValue)
-    if (matchedIndex === -1) {
-      // 值路径不匹配，停止
-      break
-    }
-
-    // 标记选中
-    nodes[matchedIndex].isSelected = true
-
-    newPanels.push({
-      level: i,
-      nodes,
-      selectedValue: targetValue,
-      selectedText: nodes[matchedIndex].text,
-      isLoading: false
-    })
-
-    const matchedOption = nodes[matchedIndex].option
-    const children = getOptionChildren(matchedOption)
-
-    if (children && children.length > 0) {
-      currentOptions = children
-    } else {
-      // 叶子节点或无子节点
-      break
-    }
+    options = normalizeOptions(matched.option[cKey.value])
+    expand = !matched.isLeaf
+    if (!options.length) break
   }
 
-  if (newPanels.length > 0) {
-    // 如果最后一个面板有选中值且有子选项，添加下一级空面板
-    const lastPanel = newPanels[newPanels.length - 1]
-    if (lastPanel.selectedValue != null) {
-      const lastNode = lastPanel.nodes.find((n) => n.isSelected)
-      if (lastNode && !lastNode.isLeaf) {
-        const children = getOptionChildren(lastNode.option)
-        if (children && children.length > 0) {
-          newPanels.push({
-            level: newPanels.length,
-            nodes: mapOptionsToNodes(children, newPanels.length),
-            selectedValue: undefined,
-            selectedText: undefined,
-            isLoading: false
-          })
-        }
-      }
-    }
-    activeLevel.value = newPanels.length - 1
+  if (expand && options.length) {
+    const level = next.length
+    next.push(createPanel(level, mapOptionsToNodes(options, level)))
   }
-
-  panels.value = newPanels
+  if (next.length) activeLevel.value = next.length - 1
+  panels.value = next
 }
 
 /**
@@ -495,16 +466,10 @@ function handleOptionClick(node: CascaderNode): void {
     loadChildren(node)
   } else {
     // 有子选项，进入下一级
-    const children = getOptionChildren(node.option)
-    if (children && children.length > 0) {
+    const children = normalizeOptions(node.option[cKey.value])
+    if (children.length) {
       const nextLevel = node.level + 1
-      panels.value.push({
-        level: nextLevel,
-        nodes: mapOptionsToNodes(children, nextLevel),
-        selectedValue: undefined,
-        selectedText: undefined,
-        isLoading: false
-      })
+      panels.value.push(createPanel(nextLevel, mapOptionsToNodes(children, nextLevel)))
       activeLevel.value = nextLevel
     }
   }
@@ -518,13 +483,7 @@ async function loadChildren(node: CascaderNode): Promise<void> {
 
   const nextLevel = node.level + 1
   // 添加加载中的面板
-  panels.value.push({
-    level: nextLevel,
-    nodes: [],
-    selectedValue: undefined,
-    selectedText: undefined,
-    isLoading: true
-  })
+  panels.value.push(createPanel(nextLevel, [], true))
   activeLevel.value = nextLevel
 
   try {
@@ -534,11 +493,8 @@ async function loadChildren(node: CascaderNode): Promise<void> {
     const targetPanel = panels.value[nextLevel]
     if (!targetPanel || !targetPanel.isLoading) return
     // 懒加载结果非数组时按空列表处理
-    const children = Array.isArray(loaded) ? loaded : []
-    if (targetPanel) {
-      targetPanel.nodes = mapOptionsToNodes(children || [], nextLevel)
-      targetPanel.isLoading = false
-    }
+    targetPanel.nodes = mapOptionsToNodes(normalizeOptions(loaded), nextLevel)
+    targetPanel.isLoading = false
   } catch (err) {
     // 加载失败，移除面板
     if (isUnmounted) return

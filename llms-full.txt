@@ -703,6 +703,9 @@
 ```html
 <see-cascader v-model="value" :options="options" is-lazy :lazy-load="loadChildren" />
 ```
+```html
+<see-cascader v-model="path" :options="regions" :is-close-on-select-leaf="false" @on-confirm="onConfirm" />
+```
 
 ### [CheckButton 可选按钮组](https://www.seeuui.cn/components/check-button/) `<see-check-button>`
 
@@ -1550,6 +1553,9 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 ```
 ```html
 <see-select v-model="ids" :options="options" is-multiple :max-tag-count="2" />
+```
+```html
+<see-select v-model="ids" :options="options" is-multiple @on-remove-tag="onRemove" />
 ```
 
 ### [SendCode 发送验证码](https://www.seeuui.cn/components/send-code/) `<see-send-code>`
@@ -5705,6 +5711,9 @@ Markdown 渲染组件，将 Markdown 文本解析为富文本，支持 GFM 表�
 ```
 ```html
 <see-filter :show="true" :groups="multiGroups" />
+```
+```html
+<see-filter v-model:show="show" v-model="values" :groups="groups" @on-reset="onReset" @on-confirm="onConfirm" />
 ```
 
 ### [FlashSale 秒杀](https://www.seeuui.cn/components/flash-sale/) `<see-flash-sale>`

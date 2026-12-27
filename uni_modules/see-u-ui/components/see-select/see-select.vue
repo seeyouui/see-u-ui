@@ -12,7 +12,7 @@
         <view v-for="tag in visibleTags" :key="tag.value" class="see-select__tag">
           <text class="see-select__tag-text">{{ tag.label }}</text>
           <view v-if="!mergedDisabled && !mergedReadonly" class="see-select__tag-close" @click.stop="handleRemoveTag(tag.value)">
-            <text class="see-select__tag-close-icon">\00D7</text>
+            <text class="see-select__tag-close-icon">×</text>
           </view>
         </view>
         <view v-if="overflowCount > 0" class="see-select__tag see-select__tag--overflow">
@@ -149,6 +149,7 @@
  */
 import { ref, computed, inject, nextTick, onBeforeUnmount, watch } from 'vue'
 import { useField } from '../../utils/hooks/useField'
+import { unselectedValues } from '../../utils/shared/option-selection'
 import { useVirtualWindow } from '../../utils/hooks/useVirtualWindow'
 import { formKey } from '../../utils/shared/form-keys'
 import { useI18n } from '../../locale'
@@ -579,16 +580,8 @@ function handleSearchConfirm(): void {
 function optionRows(options: DisplayOption[]) {
   const values = selectedValues.value
   const rows = options.map((item) => ({ item, value: optionValue(item), selected: false }))
-  // 小列表和虚拟窗口直接查找。分组多选只索引本次展示的选项，全部命中后提前结束。
-  let missing: Set<string | number> | undefined
-  if (values.length > 32 && rows.length > 32) {
-    missing = new Set()
-    for (const { item, value } of rows) if (!item.isGroup) missing.add(value)
-    for (const value of values) {
-      missing.delete(value)
-      if (!missing.size) break
-    }
-  }
+  // 小列表和虚拟窗口直接查找，分组标题不参与选中判断。
+  const missing = values.length > 32 && rows.length > 32 ? unselectedValues(rows, values, (row) => row.item.isGroup) : null
   for (const row of rows) {
     row.selected = !row.item.isGroup && (missing ? !missing.has(row.value) : values.includes(row.value))
   }

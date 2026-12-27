@@ -83,7 +83,8 @@ import { computed, ref } from 'vue'
 import { toast } from '@/uni_modules/see-u-ui'
 import { useDemoI18n } from '@/locale-demo/runtime'
 import pageMessages from '@/locale-demo/messages/productCard'
-import type { SeeSkuSelectedDetail, SeeSkuTreeItem, SeeSkuListItem } from '@/uni_modules/see-u-ui'
+import type { SeeSkuSelectedDetail } from '@/uni_modules/see-u-ui'
+import { createDemoSku } from '../demoSku'
 
 const { t } = useDemoI18n('navbar.seeProductCard', pageMessages)
 
@@ -109,34 +110,7 @@ const skuGoods = {
   originPrice: goods.originPrice
 }
 
-const skuTree: SeeSkuTreeItem[] = [
-  {
-    name: '颜色',
-    key: 'color',
-    values: [
-      { id: 'c1', name: '白色', imgUrl: 'https://www.seeuui.cn/logo.png' },
-      { id: 'c2', name: '黑色', imgUrl: 'https://www.seeuui.cn/favicon.ico' }
-    ]
-  },
-  {
-    name: '尺码',
-    key: 'size',
-    values: [
-      { id: 's1', name: 'S' },
-      { id: 's2', name: 'M' },
-      { id: 's3', name: 'L' }
-    ]
-  }
-]
-
-const skuList: SeeSkuListItem[] = [
-  { id: 1, price: 89, stock: 12, specs: { color: 'c1', size: 's1' } },
-  { id: 2, price: 89, stock: 0, specs: { color: 'c1', size: 's2' } },
-  { id: 3, price: 99, stock: 5, specs: { color: 'c1', size: 's3' }, originPrice: 129 },
-  { id: 4, price: 89, stock: 8, specs: { color: 'c2', size: 's1' } },
-  { id: 5, price: 95, stock: 3, specs: { color: 'c2', size: 's2' } },
-  { id: 6, price: 109, stock: 1, specs: { color: 'c2', size: 's3' }, originPrice: 149 }
-]
+const { skuTree, skuList, summarize } = createDemoSku()
 
 const displayPrice = computed(() => activeSku.value?.price ?? goods.price)
 const displayOrigin = computed(() => activeSku.value?.originPrice ?? goods.originPrice)
@@ -158,11 +132,6 @@ const openSku = () => {
 
 const onPlainClick = () => {
   toast.show({ message: t('productCard.demo.clicked') })
-}
-
-const summarize = (detail: SeeSkuSelectedDetail) => {
-  const sku = detail.sku
-  return (sku ? 'sku#' + sku.id + ' x' + detail.num : 'incomplete') + ' @' + (sku?.price ?? '-')
 }
 
 const onSelect = (detail: SeeSkuSelectedDetail) => {

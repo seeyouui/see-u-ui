@@ -18,6 +18,10 @@ export default defineMeta('see-select', {
     [
       '折叠多选标签。显示前两项，+N 表示其余已选项，绑定值保留全部选项',
       '<see-select v-model="ids" :options="options" is-multiple :max-tag-count="2" />'
+    ],
+    [
+      '移除单个标签。点击可编辑标签上的 × 后，ids 更新为剩余值，onRemoveTag 收到移除的值',
+      '<see-select v-model="ids" :options="options" is-multiple @on-remove-tag="onRemove" />'
     ]
   ]
 })

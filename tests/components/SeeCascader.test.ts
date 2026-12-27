@@ -48,6 +48,37 @@ describe('SeeCascader', () => {
     expect(wrapper.find('.see-cascader__trigger-text').text()).toBe('浙江 / 杭州 / 西湖区')
   })
 
+  it('stops at the first valid child outside the selected path and resolves that branch on demand', async () => {
+    const children = [
+      { value: 'a', text: 'A' },
+      { value: 'b', text: 'B' }
+    ]
+    const last = vi.fn(() => ({ value: 'b', text: 'B' }))
+    Object.defineProperty(children, 1, { get: last })
+    const choices = [options[0], { value: 'other', text: 'Other', children }]
+    const wrapper = mountWithProps(SeeCascader, { options: choices, modelValue: ['zhejiang'] })
+    last.mockClear() // Vue Test Utils inspects nested props when mounting.
+    await wrapper.get('.see-cascader__trigger').trigger('click')
+    expect(wrapper.get('.see-cascader__option').text()).toContain('杭州')
+    expect(last).not.toHaveBeenCalled()
+    await wrapper.setProps({ modelValue: ['other', 'b'] })
+    expect(wrapper.get('.see-cascader__trigger-text').text()).toBe('Other / B')
+    await wrapper.get('.is-confirm').trigger('click')
+    expect(wrapper.emitted('onConfirm')).toEqual([[['other', 'b']]])
+    wrapper.unmount()
+  })
+
+  it('reads a path by index even with a custom iterator and a shadowed child array method', async () => {
+    const path = ['zhejiang']
+    Object.defineProperty(path, Symbol.iterator, { value: () => ['hangzhou'][Symbol.iterator]() })
+    const children = Object.defineProperty([...options[0].children!], 'some', { value: () => false })
+    const wrapper = mountWithProps(SeeCascader, { options: [{ ...options[0], children }], modelValue: path })
+    await wrapper.get('.see-cascader__trigger').trigger('click')
+    expect(wrapper.get('.see-cascader__trigger-text').text()).toBe('浙江')
+    expect(wrapper.get('.see-cascader__option').text()).toContain('杭州')
+    wrapper.unmount()
+  })
+
   it('supports custom separator', async () => {
     const wrapper = mountWithProps(SeeCascader, { options, modelValue: ['zhejiang', 'hangzhou', 'xihu'], separator: ' > ' })
     await nextTick()

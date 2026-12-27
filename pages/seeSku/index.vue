@@ -50,6 +50,7 @@ import { toast } from '@/uni_modules/see-u-ui'
 import { useDemoI18n } from '@/locale-demo/runtime'
 import pageMessages from '@/locale-demo/messages/sku'
 import type { SeeSkuSelectedDetail } from '@/uni_modules/see-u-ui'
+import { createDemoSku } from '../demoSku'
 
 const { t } = useDemoI18n('navbar.seeSku', pageMessages)
 
@@ -68,34 +69,7 @@ const goods = {
   originPrice: 129
 }
 
-const skuTree = [
-  {
-    name: '颜色',
-    key: 'color',
-    values: [
-      { id: 'c1', name: '白色', imgUrl: 'https://www.seeuui.cn/logo.png' },
-      { id: 'c2', name: '黑色', imgUrl: 'https://www.seeuui.cn/favicon.ico' }
-    ]
-  },
-  {
-    name: '尺码',
-    key: 'size',
-    values: [
-      { id: 's1', name: 'S' },
-      { id: 's2', name: 'M' },
-      { id: 's3', name: 'L' }
-    ]
-  }
-]
-
-const skuList = [
-  { id: 1, price: 89, stock: 12, specs: { color: 'c1', size: 's1' } },
-  { id: 2, price: 89, stock: 0, specs: { color: 'c1', size: 's2' } },
-  { id: 3, price: 99, stock: 5, specs: { color: 'c1', size: 's3' }, originPrice: 129 },
-  { id: 4, price: 89, stock: 8, specs: { color: 'c2', size: 's1' } },
-  { id: 5, price: 95, stock: 3, specs: { color: 'c2', size: 's2' } },
-  { id: 6, price: 109, stock: 1, specs: { color: 'c2', size: 's3' }, originPrice: 149 }
-]
+const { skuTree, skuList, summarize } = createDemoSku()
 
 const resetSelection = () => {
   selected.value = []
@@ -132,11 +106,6 @@ const openHideSoldout = () => {
   isHideSoldout.value = true
   resetSelection()
   show.value = true
-}
-
-const summarize = (detail: SeeSkuSelectedDetail) => {
-  const sku = detail.sku
-  return (sku ? 'sku#' + sku.id + ' x' + detail.num : 'incomplete') + ' @' + (sku?.price ?? '-')
 }
 
 const onSelect = (detail: SeeSkuSelectedDetail) => {
