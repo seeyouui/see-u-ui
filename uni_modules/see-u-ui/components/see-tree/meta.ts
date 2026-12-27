@@ -15,7 +15,7 @@ export default defineMeta('see-tree', {
       '<see-tree :data="data" key-field="id" label-field="label" is-filterable is-virtual :virtual-height="400" :node-height="40" />'
     ],
     [
-      '虚拟树勾选。使用全树唯一的键，checkedKeys 存放已勾选节点的键',
+      '虚拟树勾选。使用全树唯一的稳定键，checkedKeys 存放已勾选节点的键，getCheckedNodes() 按树中顺序返回节点',
       '<see-tree v-model="checkedKeys" :data="nodes" key-field="id" is-checkable is-virtual :virtual-height="400" :node-height="44" @on-check-change="onCheckChange" />'
     ]
   ]

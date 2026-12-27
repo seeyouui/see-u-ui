@@ -970,6 +970,13 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 </see-form>
 ```
 ```html
+<see-form :model="formData" :rules="rules">
+  <see-form-item v-for="name in names" :key="name" :field="name" :label="name">
+    <see-input v-model="formData[name]" />
+  </see-form-item>
+</see-form>
+```
+```html
 <see-form ref="formRef" :model="formData" :rules="rules">
   <see-form-item label="邮箱" field="email">
     <see-input v-model="formData.email" />
@@ -1534,6 +1541,9 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 ```
 ```html
 <see-select v-model="list" :options="options" is-multiple is-filterable is-clearable />
+```
+```html
+<see-select v-model="ids" :options="groups" is-multiple :max-tag-count="2" />
 ```
 ```html
 <see-select v-model="ids" :options="options" is-multiple :max-tag-count="2" />

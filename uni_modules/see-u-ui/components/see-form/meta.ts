@@ -11,6 +11,10 @@ export default defineMeta('see-form', {
       '<see-form :model="formData" :rules="rules" ref="formRef">\n  <see-form-item label="用户名" field="username">\n    <see-input v-model="formData.username" placeholder="请输入用户名" />\n  </see-form-item>\n</see-form>'
     ],
     [
+      '批量渲染表单项。names 中的字段名与 model 的属性名一致，每个字段名唯一，同时作为组件的 key',
+      '<see-form :model="formData" :rules="rules">\n  <see-form-item v-for="name in names" :key="name" :field="name" :label="name">\n    <see-input v-model="formData[name]" />\n  </see-form-item>\n</see-form>'
+    ],
+    [
       '按字段校验。formRef 是组件引用，validateField 返回的结果中 valid 表示是否通过',
       '<see-form ref="formRef" :model="formData" :rules="rules">\n  <see-form-item label="邮箱" field="email">\n    <see-input v-model="formData.email" />\n  </see-form-item>\n  <see-button @click="formRef.validateField(\'email\')">校验邮箱</see-button>\n</see-form>'
     ]
