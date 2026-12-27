@@ -1,22 +1,10 @@
-/**
- * SeeInvoice 发票信息翻译 key
- */
-const zhCN = {
-  'invoice.empty': '请填写发票信息',
-  'invoice.default': '默认',
-  'invoice.taxNo': '税号',
-  'invoice.missingTaxNo': '企业抬头需填写税号',
-  'invoice.type.personal': '个人',
-  'invoice.type.company': '企业'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'invoice.empty': 'Add invoice details',
-  'invoice.default': 'Default',
-  'invoice.taxNo': 'Tax No.',
-  'invoice.missingTaxNo': 'Company invoice requires a tax number',
-  'invoice.type.personal': 'Personal',
-  'invoice.type.company': 'Company'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'invoice.empty': ['请填写发票信息', 'Add invoice details'],
+  'invoice.default': ['默认', 'Default'],
+  'invoice.taxNo': ['税号', 'Tax No.'],
+  'invoice.missingTaxNo': ['企业抬头需填写税号', 'Company invoice requires a tax number'],
+  'invoice.type.personal': ['个人', 'Personal'],
+  'invoice.type.company': ['企业', 'Company']
+})

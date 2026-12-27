@@ -1,20 +1,9 @@
-/**
- * SeePasswordStrength 密码强度翻译 key
- */
-const zhCN = {
-  'passwordStrength.weak': '弱',
-  'passwordStrength.medium': '中',
-  'passwordStrength.strong': '强',
-  'passwordStrength.veryStrong': '很强',
-  'passwordStrength.aria': '密码强度'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'passwordStrength.weak': 'Weak',
-  'passwordStrength.medium': 'Medium',
-  'passwordStrength.strong': 'Strong',
-  'passwordStrength.veryStrong': 'Very strong',
-  'passwordStrength.aria': 'Password strength'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'passwordStrength.weak': ['弱', 'Weak'],
+  'passwordStrength.medium': ['中', 'Medium'],
+  'passwordStrength.strong': ['强', 'Strong'],
+  'passwordStrength.veryStrong': ['很强', 'Very strong'],
+  'passwordStrength.aria': ['密码强度', 'Password strength']
+})

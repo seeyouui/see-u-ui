@@ -1,6 +1,1 @@
-const timeSelect = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default timeSelect
+export default { 'zh-CN': {}, en: {} }

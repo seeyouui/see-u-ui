@@ -1,14 +1,6 @@
-/**
- * SeeCountDown 倒计时组件翻译 key
- */
-const zhCN = {
-  'countdown.day': '天',
-  'countdown.hour': '时'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'countdown.day': 'd',
-  'countdown.hour': 'h'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'countdown.day': ['天', 'd'],
+  'countdown.hour': ['时', 'h']
+})

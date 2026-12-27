@@ -1,6 +1,1 @@
-const imgCropper = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default imgCropper
+export default { 'zh-CN': {}, en: {} }

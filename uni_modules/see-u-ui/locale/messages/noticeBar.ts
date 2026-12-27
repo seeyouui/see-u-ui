@@ -1,14 +1,6 @@
-/**
- * SeeNoticeBar 滚动通知组件翻译 key
- */
-const zhCN = {
-  'noticeBar.close': '关闭',
-  'noticeBar.more': '详情'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'noticeBar.close': 'Close',
-  'noticeBar.more': 'Details'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'noticeBar.close': ['关闭', 'Close'],
+  'noticeBar.more': ['详情', 'Details']
+})

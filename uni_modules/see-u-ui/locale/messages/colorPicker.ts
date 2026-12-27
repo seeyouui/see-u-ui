@@ -1,6 +1,1 @@
-const colorPicker = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default colorPicker
+export default { 'zh-CN': {}, en: {} }

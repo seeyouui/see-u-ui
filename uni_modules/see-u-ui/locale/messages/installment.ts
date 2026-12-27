@@ -1,28 +1,13 @@
-/**
- * SeeInstallment 分期付款翻译 key
- */
-const zhCN = {
-  'installment.title': '分期付款',
-  'installment.amount': '分期金额',
-  'installment.periods': '{n} 期',
-  'installment.monthly': '每期 {amount}',
-  'installment.fee': '手续费 {amount}',
-  'installment.noFee': '免手续费',
-  'installment.free': '免息',
-  'installment.confirm': '确认分期',
-  'installment.empty': '暂无可用分期方案'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'installment.title': 'Installment',
-  'installment.amount': 'Amount',
-  'installment.periods': '{n} periods',
-  'installment.monthly': '{amount} / period',
-  'installment.fee': 'Fee {amount}',
-  'installment.noFee': 'No fee',
-  'installment.free': '0% fee',
-  'installment.confirm': 'Confirm',
-  'installment.empty': 'No installment plans'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'installment.title': ['分期付款', 'Installment'],
+  'installment.amount': ['分期金额', 'Amount'],
+  'installment.periods': ['{n} 期', '{n} periods'],
+  'installment.monthly': ['每期 {amount}', '{amount} / period'],
+  'installment.fee': ['手续费 {amount}', 'Fee {amount}'],
+  'installment.noFee': ['免手续费', 'No fee'],
+  'installment.free': ['免息', '0% fee'],
+  'installment.confirm': ['确认分期', 'Confirm'],
+  'installment.empty': ['暂无可用分期方案', 'No installment plans']
+})

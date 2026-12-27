@@ -1,3 +1,1 @@
-const zhCN = {}
-const en = {}
-export default { 'zh-CN': zhCN, en }
+export default { 'zh-CN': {}, en: {} }

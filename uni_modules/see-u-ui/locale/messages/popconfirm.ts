@@ -1,14 +1,6 @@
-/**
- * SeePopconfirm 气泡确认框翻译
- */
-const zhCN = {
-  'popconfirm.cancel': '取消',
-  'popconfirm.confirm': '确定'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'popconfirm.cancel': 'Cancel',
-  'popconfirm.confirm': 'Confirm'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'popconfirm.cancel': ['取消', 'Cancel'],
+  'popconfirm.confirm': ['确定', 'Confirm']
+})

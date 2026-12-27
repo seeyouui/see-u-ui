@@ -1,12 +1,5 @@
-/**
- * SeeCheckButton 可选按钮组翻译 key
- */
-const zhCN = {
-  'checkButton.aria': '选项按钮组'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'checkButton.aria': 'Check button group'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'checkButton.aria': ['选项按钮组', 'Check button group']
+})

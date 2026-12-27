@@ -1,12 +1,5 @@
-/**
- * SeeLoadingPage 加载页组件翻译 key
- */
-const zhCN = {
-  'loadingPage.loading': '加载中...'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'loadingPage.loading': 'Loading...'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'loadingPage.loading': ['加载中...', 'Loading...']
+})

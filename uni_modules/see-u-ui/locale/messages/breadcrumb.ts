@@ -1,6 +1,1 @@
-const breadcrumb = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default breadcrumb
+export default { 'zh-CN': {}, en: {} }

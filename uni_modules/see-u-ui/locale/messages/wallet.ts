@@ -1,26 +1,12 @@
-/**
- * SeeWallet 钱包翻译 key
- */
-const zhCN = {
-  'wallet.title': '我的钱包',
-  'wallet.balance': '余额',
-  'wallet.frozen': '冻结',
-  'wallet.points': '积分',
-  'wallet.recharge': '充值',
-  'wallet.withdraw': '提现',
-  'wallet.hide': '隐藏',
-  'wallet.show': '显示'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'wallet.title': 'My Wallet',
-  'wallet.balance': 'Balance',
-  'wallet.frozen': 'Frozen',
-  'wallet.points': 'Points',
-  'wallet.recharge': 'Recharge',
-  'wallet.withdraw': 'Withdraw',
-  'wallet.hide': 'Hide',
-  'wallet.show': 'Show'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'wallet.title': ['我的钱包', 'My Wallet'],
+  'wallet.balance': ['余额', 'Balance'],
+  'wallet.frozen': ['冻结', 'Frozen'],
+  'wallet.points': ['积分', 'Points'],
+  'wallet.recharge': ['充值', 'Recharge'],
+  'wallet.withdraw': ['提现', 'Withdraw'],
+  'wallet.hide': ['隐藏', 'Hide'],
+  'wallet.show': ['显示', 'Show']
+})

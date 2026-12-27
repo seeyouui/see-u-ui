@@ -1,6 +1,1 @@
-const timeline = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default timeline
+export default { 'zh-CN': {}, en: {} }

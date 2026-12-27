@@ -1,16 +1,7 @@
-/**
- * SeeAlert 警告提示组件翻译 key
- */
-const zhCN = {
+import { defineMessages } from '../defineMessages'
+
+export default defineMessages({
   // 组件内部
-  'alert.expand': '展开',
-  'alert.collapse': '收起'
-}
-
-const en = {
-  // Component internals
-  'alert.expand': 'Expand',
-  'alert.collapse': 'Collapse'
-}
-
-export default { 'zh-CN': zhCN, en }
+  'alert.expand': ['展开', 'Expand'],
+  'alert.collapse': ['收起', 'Collapse']
+})

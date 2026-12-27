@@ -1,14 +1,6 @@
-/**
- * SeeNoNetwork 无网络提示组件翻译 key
- */
-const zhCN = {
-  'noNetwork.title': '网络不给力',
-  'noNetwork.retry': '点击重试'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'noNetwork.title': 'Network Error',
-  'noNetwork.retry': 'Tap to retry'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'noNetwork.title': ['网络不给力', 'Network Error'],
+  'noNetwork.retry': ['点击重试', 'Tap to retry']
+})

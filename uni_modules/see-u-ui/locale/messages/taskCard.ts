@@ -1,20 +1,9 @@
-/**
- * SeeTaskCard 任务卡片翻译 key
- */
-const zhCN = {
-  'taskCard.title': '任务',
-  'taskCard.go': '去完成',
-  'taskCard.continue': '继续',
-  'taskCard.claim': '领取',
-  'taskCard.claimed': '已领取'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'taskCard.title': 'Task',
-  'taskCard.go': 'Go',
-  'taskCard.continue': 'Continue',
-  'taskCard.claim': 'Claim',
-  'taskCard.claimed': 'Claimed'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'taskCard.title': ['任务', 'Task'],
+  'taskCard.go': ['去完成', 'Go'],
+  'taskCard.continue': ['继续', 'Continue'],
+  'taskCard.claim': ['领取', 'Claim'],
+  'taskCard.claimed': ['已领取', 'Claimed']
+})

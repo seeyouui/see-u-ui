@@ -1,23 +1,12 @@
-const zhCN = {
-  'upload.file': '文件',
-  'upload.selectFile': '选择文件',
-  'upload.uploading': '上传中...',
-  'upload.success': '上传成功',
-  'upload.fail': '上传失败',
-  'upload.exceedSize': '文件大小超出限制',
-  'upload.exceedCount': '文件数量超出限制',
-  'upload.delete': '删除'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'upload.file': 'File',
-  'upload.selectFile': 'Select File',
-  'upload.uploading': 'Uploading...',
-  'upload.success': 'Uploaded',
-  'upload.fail': 'Upload Failed',
-  'upload.exceedSize': 'File size exceeded',
-  'upload.exceedCount': 'File count exceeded',
-  'upload.delete': 'Delete'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'upload.file': ['文件', 'File'],
+  'upload.selectFile': ['选择文件', 'Select File'],
+  'upload.uploading': ['上传中...', 'Uploading...'],
+  'upload.success': ['上传成功', 'Uploaded'],
+  'upload.fail': ['上传失败', 'Upload Failed'],
+  'upload.exceedSize': ['文件大小超出限制', 'File size exceeded'],
+  'upload.exceedCount': ['文件数量超出限制', 'File count exceeded'],
+  'upload.delete': ['删除', 'Delete']
+})

@@ -1,6 +1,1 @@
-const fixedNav = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default fixedNav
+export default { 'zh-CN': {}, en: {} }

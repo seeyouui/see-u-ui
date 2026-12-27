@@ -1,6 +1,1 @@
-const affix = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default affix
+export default { 'zh-CN': {}, en: {} }

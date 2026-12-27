@@ -1,6 +1,1 @@
-const filter = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default filter
+export default { 'zh-CN': {}, en: {} }

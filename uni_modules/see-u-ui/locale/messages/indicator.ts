@@ -1,6 +1,1 @@
-const indicator = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default indicator
+export default { 'zh-CN': {}, en: {} }
