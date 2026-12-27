@@ -128,7 +128,19 @@ describe('SeeForm', () => {
     wrapper.unmount()
   })
 
-  it.each(['g', 'y'])('retains errors when a %s pattern advances its cursor during validation', async (flags) => {
+  it.each(['g', 'y'])('reuses a %s pattern without advancing its cursor across fields or submissions', async (flags) => {
+    const pattern = new RegExp('^[a-z]+$', flags)
+    const rule = { pattern }
+    const wrapper = mount(SeeForm, { props: { model: { name: 'alice', city: 'rome' }, rules: { name: rule, city: rule } } })
+    for (let i = 0; i < 3; i++) expect((await wrapper.vm.validate()).valid).toBe(true)
+    expect(pattern.lastIndex).toBe(0)
+    pattern.lastIndex = 2
+    expect((await wrapper.vm.validateField('name')).valid).toBe(true)
+    expect(pattern.lastIndex).toBe(2)
+    wrapper.unmount()
+  })
+
+  it.each(['g', 'y'])('retains errors when a parent recreates a %s pattern during validation', async (flags) => {
     const rules = () => ({ name: [{ pattern: new RegExp('^[a-z]+$', flags) }, { len: 8, message: 'needs 8 characters' }] })
     const wrapper = mount(SeeForm, { props: { model: { name: 'alice' }, rules: rules() }, slots: nameSlot })
     const pending = wrapper.vm.validate()

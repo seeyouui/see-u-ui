@@ -40,7 +40,7 @@
 - `<see-code>` Code 验证码输入框：验证码/短密码输入框,固定格数分格显示,支持 box/line/bottom 样式、遮罩圆点、数字或文本键盘及输入完成回调 [文档](https://www.seeuui.cn/components/code/)
 - `<see-color-picker>` ColorPicker 颜色选择器：HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设色板，输出 hex，适合主题色、标注色与设计工具场景。 [文档](https://www.seeuui.cn/components/color-picker/)
 - `<see-datetime-picker>` DatetimePicker 日期选择器：日期时间选择器,滚轮选择,支持 date/time/datetime/year-month/month-day 类型,可限定最小最大日期时间与秒显示 [文档](https://www.seeuui.cn/components/datetime-picker/)
-- `<see-form>` Form 表单：表单容器,通过 model 绑定数据、rules 定义校验规则,统一管理内部 see-form-item 的标签位置、尺寸、禁用与整体校验/重置 [文档](https://www.seeuui.cn/components/form/)
+- `<see-form>` Form 表单：通过 model 绑定表单数据，rules 定义校验规则。统一管理 see-form-item 的标签位置、尺寸、禁用状态、校验和重置。多个字段可复用带 g 或 y 标志的 pattern，每次校验从字符串开头开始。 [文档](https://www.seeuui.cn/components/form/)
 - `<see-form-item>` Form 表单：表单项,配合 see-form 使用,通过 field 关联字段,提供标签、必填星号、校验错误提示,支持覆盖标签宽度/位置与自定义规则 [文档](https://www.seeuui.cn/components/form/)
 - `<see-img-cropper>` ImgCropper 图片裁剪：图片裁剪弹层：固定裁剪框内拖动/捏合缩放图片，支持旋转与导出，适合头像、封面等上传前二次裁切场景。 [文档](https://www.seeuui.cn/components/img-cropper/)
 - `<see-input>` Input 输入框：文本输入框，支持 text/number/password 等类型、清除按钮、字数统计、前后缀图标、密码切换及格式化，可接入表单校验 [文档](https://www.seeuui.cn/components/input/)

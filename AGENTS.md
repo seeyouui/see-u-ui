@@ -58,7 +58,7 @@ import { SeeButton, SeeInput } from 'see-u-ui'
 - `<see-code>` — 验证码/短密码输入框,固定格数分格显示,支持 box/line/bottom 样式、遮罩圆点、数字或文本键盘及输入完成回调 例：`<see-code v-model="code" :length="4" @on-complete="handleComplete" />`
 - `<see-color-picker>` — HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设色板，输出 hex，适合主题色、标注色与设计工具场景。 例：`<see-color-picker v-model="color" />`
 - `<see-datetime-picker>` — 日期时间选择器,滚轮选择,支持 date/time/datetime/year-month/month-day 类型,可限定最小最大日期时间与秒显示 例：`<see-datetime-picker v-model="value" type="date" @on-confirm="handleConfirm" />`
-- `<see-form>` — 表单容器,通过 model 绑定数据、rules 定义校验规则,统一管理内部 see-form-item 的标签位置、尺寸、禁用与整体校验/重置 例：`<see-form :model="formData" :rules="rules" ref="formRef">`
+- `<see-form>` — 通过 model 绑定表单数据，rules 定义校验规则。统一管理 see-form-item 的标签位置、尺寸、禁用状态、校验和重置。多个字段可复用带 g 或 y 标志的 pattern，每次校验从字符串开头开始。 例：`<see-form :model="formData" :rules="rules" ref="formRef">`
 - `<see-form-item>` — 表单项,配合 see-form 使用,通过 field 关联字段,提供标签、必填星号、校验错误提示,支持覆盖标签宽度/位置与自定义规则 例：`<see-form-item label="用户名" field="username">`
 - `<see-img-cropper>` — 图片裁剪弹层：固定裁剪框内拖动/捏合缩放图片，支持旋转与导出，适合头像、封面等上传前二次裁切场景。 例：`<see-img-cropper v-model:show="show" :src="src" @on-confirm="onConfirm" />`
 - `<see-input>` — 文本输入框，支持 text/number/password 等类型、清除按钮、字数统计、前后缀图标、密码切换及格式化，可接入表单校验 例：`<see-input v-model="value" placeholder="请输入内容" />`

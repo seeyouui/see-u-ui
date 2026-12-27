@@ -3,7 +3,8 @@ import { defineMeta } from '../../utils/shared/define-meta.mjs'
 export default defineMeta('see-form', {
   title: '表单',
   category: '表单组件',
-  description: '表单容器,通过 model 绑定数据、rules 定义校验规则,统一管理内部 see-form-item 的标签位置、尺寸、禁用与整体校验/重置',
+  description:
+    '通过 model 绑定表单数据，rules 定义校验规则。统一管理 see-form-item 的标签位置、尺寸、禁用状态、校验和重置。多个字段可复用带 g 或 y 标志的 pattern，每次校验从字符串开头开始。',
   examples: [
     [
       '基本使用',

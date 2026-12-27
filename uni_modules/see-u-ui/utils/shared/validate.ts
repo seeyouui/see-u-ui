@@ -153,8 +153,11 @@ async function validateRule(value: unknown, rule: FormRule, field: string): Prom
   }
 
   // 正则校验
-  if (rule.pattern) {
-    if (!rule.pattern.test(String(value))) {
+  const { pattern } = rule
+  if (pattern) {
+    // 多个字段或多次提交可共用一条规则，不读取或改变调用方的正则游标。
+    const testPattern = pattern.global || pattern.sticky ? new RegExp(pattern) : pattern
+    if (!testPattern.test(String(value))) {
       return rule.message || `${field} 格式不正确`
     }
   }
