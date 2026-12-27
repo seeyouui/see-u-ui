@@ -88,6 +88,36 @@ describe('SeeFilter', () => {
     expect(wrapper.emitted('onConfirm')?.[0]?.[0]).toMatchObject({ tag: ['hot'] })
   })
 
+  it('uses one value per option for keys, styling and accessibility while preserving off-page picks', async () => {
+    const read = vi.fn(() => 0)
+    const options = [
+      {
+        label: 'Zero',
+        get value() {
+          return read()
+        }
+      },
+      { label: 'One', value: 1 }
+    ]
+    const tag = [7, 0, '1']
+    const wrapper = mountFilter({ groups: [groups[0], { ...groups[1], options }], modelValue: { tag } })
+    await nextTick()
+    read.mockClear()
+    qa('.see-filter__option')[0].dispatchEvent(new Event('tap', { bubbles: true }))
+    await nextTick()
+    expect(read).toHaveBeenCalledTimes(1)
+    const rows = qa('.see-filter__option').slice(2)
+    expect(rows.map((row) => row.getAttribute('aria-pressed'))).toEqual(['true', 'false'])
+    rows[1].dispatchEvent(new Event('tap', { bubbles: true }))
+    await nextTick()
+    expect(rows.every((row) => row.classList.contains('see-filter__option--active') && row.getAttribute('aria-pressed') === 'true')).toBe(true)
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    q('.see-filter__btn--confirm')?.dispatchEvent(new Event('tap', { bubbles: true }))
+    expect(wrapper.emitted('onConfirm')?.[0]).toEqual([{ brand: 'a', tag: [7, 0, '1', 1] }])
+    expect(tag).toEqual([7, 0, '1'])
+    wrapper.unmount()
+  })
+
   it('ignores disabled options', async () => {
     mountFilter()
     await nextTick()

@@ -25,21 +25,21 @@
           <text class="see-filter__group-title">{{ group.title }}</text>
           <view class="see-filter__options" role="group" :aria-label="group.title">
             <view
-              v-for="opt in group.options"
-              :key="String(opt.value)"
+              v-for="row in optionRows(group)"
+              :key="String(row.value)"
               class="see-filter__option"
               :class="{
-                'see-filter__option--active': isActive(group, opt.value),
-                'see-filter__option--disabled': opt.isDisabled
+                'see-filter__option--active': row.active,
+                'see-filter__option--disabled': row.opt.isDisabled
               }"
               role="button"
-              :aria-pressed="isActive(group, opt.value) ? 'true' : 'false'"
-              :aria-disabled="opt.isDisabled ? 'true' : 'false'"
-              :tabindex="opt.isDisabled ? -1 : 0"
-              @tap="toggleOption(group, opt)"
-              @keydown="handleOptionKeydown($event, group, opt)"
+              :aria-pressed="row.active ? 'true' : 'false'"
+              :aria-disabled="row.opt.isDisabled ? 'true' : 'false'"
+              :tabindex="row.opt.isDisabled ? -1 : 0"
+              @tap="toggleOption(group, row.opt)"
+              @keydown="handleOptionKeydown($event, group, row.opt)"
             >
-              <text class="see-filter__option-text">{{ opt.label }}</text>
+              <text class="see-filter__option-text">{{ row.opt.label }}</text>
             </view>
           </view>
         </view>
@@ -80,6 +80,7 @@
  */
 import { computed, ref, watch } from 'vue'
 import SeePopup from '../see-popup/see-popup.vue'
+import { unselectedValues } from '../../utils/shared/option-selection'
 import type { FilterGroup, FilterOption, FilterValues, SeeFilterEmits, SeeFilterExpose, SeeFilterProps } from './type'
 
 defineOptions({ name: 'SeeFilter' })
@@ -115,24 +116,14 @@ const safeGroups = computed<FilterGroup[]>(() => {
     }))
 })
 
-const emptyValues = (): FilterValues => {
-  const next: FilterValues = {}
-  for (const g of safeGroups.value) {
-    next[g.name] = (g.type || 'single') === 'multiple' ? [] : null
-  }
-  return next
-}
-
 const cloneValues = (src?: FilterValues): FilterValues => {
-  const base = emptyValues()
-  if (!src || !isRecord(src)) return base
+  const base: FilterValues = {}
   for (const g of safeGroups.value) {
-    const v = src[g.name]
-    if (v === undefined) continue
-    if ((g.type || 'single') === 'multiple') {
+    const v = isRecord(src) ? src[g.name] : undefined
+    if (g.type === 'multiple') {
       base[g.name] = Array.isArray(v) ? [...v] : typeof v === 'string' || typeof v === 'number' ? [v] : []
     } else {
-      base[g.name] = (v as string | number | null) ?? null
+      base[g.name] = v ?? null
     }
   }
   return base
@@ -164,31 +155,32 @@ watch(
   { deep: true }
 )
 
-const isActive = (group: FilterGroup, value: string | number) => {
-  const cur = draft.value[group.name]
-  if ((group.type || 'single') === 'multiple') {
-    // 多选分组的值误传标量时视为选中一项
-    if (Array.isArray(cur)) return cur.includes(value)
-    return cur !== null && cur !== undefined && cur === value
+function optionRows({ name, type, options }: FilterGroup) {
+  const cur = draft.value[name]
+  const rows = options.map((opt) => ({ opt, value: opt.value, active: false }))
+  if (type === 'multiple' && Array.isArray(cur)) {
+    const missing = unselectedValues(rows, cur)
+    for (const row of rows) row.active = !missing.has(row.value)
+  } else {
+    // 单选误传数组只看首项，多选误传标量按一个选项处理。
+    const value = Array.isArray(cur) ? cur[0] : cur
+    const present = Array.isArray(cur) ? cur.length > 0 : type !== 'multiple' || cur != null
+    for (const row of rows) row.active = present && value === row.value
   }
-  // 单选分组的值误传数组时只取第一个值
-  if (Array.isArray(cur)) return cur.length > 0 && cur[0] === value
-  return cur === value
+  return rows
 }
 
 const toggleOption = (group: FilterGroup, opt: FilterOption) => {
   if (opt.isDisabled) return
   const name = group.name
-  const multiple = (group.type || 'single') === 'multiple'
-  if (multiple) {
-    const prev = draft.value[name]
+  const prev = draft.value[name]
+  if (group.type === 'multiple') {
     const cur = Array.isArray(prev) ? [...prev] : prev !== null && prev !== undefined ? [prev] : []
     const idx = cur.indexOf(opt.value)
     if (idx >= 0) cur.splice(idx, 1)
     else cur.push(opt.value)
     draft.value = { ...draft.value, [name]: cur }
   } else {
-    const prev = draft.value[name]
     const cur = Array.isArray(prev) ? prev[0] : prev
     draft.value = { ...draft.value, [name]: cur === opt.value ? null : opt.value }
   }
@@ -202,7 +194,7 @@ const handlePopupClose = () => {
 }
 
 const handleReset = () => {
-  draft.value = emptyValues()
+  draft.value = cloneValues()
   emit('onReset', { ...draft.value })
 }
 
@@ -215,47 +207,21 @@ const handleConfirm = () => {
 
 // ==================== 键盘操作（H5） ====================
 
-const isActivationKey = (e: KeyboardEvent) => e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'
-
-const handleCloseKeydown = (e: KeyboardEvent) => {
-  // #ifdef H5
-  if (!isActivationKey(e)) return
-  e.preventDefault?.()
-  e.stopPropagation?.()
-  if (e.repeat) return
-  close()
-  // #endif
+function onActivation<T extends unknown[]>(action: (...args: T) => void) {
+  return (e: KeyboardEvent, ...args: T) => {
+    // #ifdef H5
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return
+    e.preventDefault?.()
+    e.stopPropagation?.()
+    if (!e.repeat) action(...args)
+    // #endif
+  }
 }
 
-const handleOptionKeydown = (e: KeyboardEvent, group: FilterGroup, opt: FilterOption) => {
-  // #ifdef H5
-  if (!isActivationKey(e)) return
-  e.preventDefault?.()
-  e.stopPropagation?.()
-  if (e.repeat) return
-  toggleOption(group, opt)
-  // #endif
-}
-
-const handleResetKeydown = (e: KeyboardEvent) => {
-  // #ifdef H5
-  if (!isActivationKey(e)) return
-  e.preventDefault?.()
-  e.stopPropagation?.()
-  if (e.repeat) return
-  handleReset()
-  // #endif
-}
-
-const handleConfirmKeydown = (e: KeyboardEvent) => {
-  // #ifdef H5
-  if (!isActivationKey(e)) return
-  e.preventDefault?.()
-  e.stopPropagation?.()
-  if (e.repeat) return
-  handleConfirm()
-  // #endif
-}
+const handleCloseKeydown = onActivation(close)
+const handleOptionKeydown = onActivation(toggleOption)
+const handleResetKeydown = onActivation(handleReset)
+const handleConfirmKeydown = onActivation(handleConfirm)
 
 const handlePanelKeydown = (e: KeyboardEvent) => {
   // #ifdef H5

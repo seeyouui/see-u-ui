@@ -80,7 +80,9 @@ describe('SeeSelect', () => {
     choices[1] = { value: 'shanghai', label: '上海市' }
     await wrapper.setProps({ maxTagCount: -1 })
     expect(labels()).toEqual(['上海市', 'missing'])
-    await wrapper.get('.see-select__tag-close').trigger('click')
+    const close = wrapper.get('.see-select__tag-close')
+    expect(close.text()).toBe('×')
+    await close.trigger('click')
     expect(wrapper.emitted('update:modelValue')).toEqual([[['missing']]])
     expect(wrapper.emitted('onRemoveTag')).toEqual([['shanghai']])
     wrapper.unmount()
