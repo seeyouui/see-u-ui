@@ -2018,6 +2018,9 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 ```html
 <see-drag :boundary="{ top: 80, left: 16, right: 16, bottom: 80 }"><view class="box">Bound</view></see-drag>
 ```
+```html
+<see-drag v-model:offset="offset" :is-attract="true" @on-drag-end="save"><view class="box">拖我</view></see-drag>
+```
 
 ### [Grid 宫格布局](https://www.seeuui.cn/components/grid/) `<see-grid>`
 
@@ -2816,7 +2819,10 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 <see-marquee text="欢迎使用 SeeYouUI 组件库，跨端 · 主题化 · 开箱即用" />
 ```
 ```html
-<see-marquee text="向上滚动的跑马灯" direction="up" :height="40" />
+<see-marquee text="向上滚动的跑马灯" direction="up" :height="40" is-force-scroll />
+```
+```html
+<see-marquee text="向下滚动" direction="down" :height="48" is-force-scroll :is-paused="paused" />
 ```
 ```html
 <see-marquee :gap="32"><see-tag>新品</see-tag><text> SeeYouUI </text></see-marquee>
@@ -3296,6 +3302,9 @@ const copyCode = () => clipboard.copy('A123')
 ```
 ```html
 <see-floating-bubble v-model:offset="offset" @on-offset-change="onChange" />
+```
+```html
+<see-floating-bubble v-model:offset="offset" magnetic="x" @on-offset-change="save" />
 ```
 
 ### [FloatingPanel 浮动面板](https://www.seeuui.cn/components/floating-panel/) `<see-floating-panel>`
@@ -4147,6 +4156,9 @@ const showMessage = () => toast.show({ message: '保存成功', type: 'success',
 ```
 ```html
 <see-fab position="left-bottom" icon="☎" type="info" />
+```
+```html
+<see-fab is-draggable drag-axis="x" :is-magnet="true" @on-drag-end="save" />
 ```
 
 ### [FixedNav 悬浮导航](https://www.seeuui.cn/components/fixed-nav/) `<see-fixed-nav>`

@@ -36,6 +36,28 @@ describe('SeeDrag', () => {
     expect(wrapper.emitted('onClick')).toBeTruthy()
   })
 
+  it('keeps pending offsets and the three-pixel tap threshold local to each instance', async () => {
+    const a = mountWithProps(SeeDrag, { left: 10, top: 20 })
+    const b = mountWithProps(SeeDrag, { left: 30, top: 40 })
+    const at = (pageX: number) => ({ touches: [{ pageX, pageY: 0 }] })
+    await a.trigger('touchstart', at(0))
+    await b.trigger('touchstart', at(20))
+    await a.trigger('touchmove', at(3))
+    await b.trigger('touchmove', at(24))
+    await b.trigger('touchend')
+    await a.trigger('touchend')
+    expect(a.emitted('onDragEnd')).toEqual([[{ x: 13, y: 20 }]])
+    expect(b.emitted('onDragEnd')).toEqual([[{ x: 34, y: 40 }]])
+    await a.trigger('tap')
+    await b.trigger('tap')
+    expect(a.emitted('onClick')).toHaveLength(1)
+    expect(b.emitted('onClick')).toBeUndefined()
+    await b.trigger('tap')
+    expect(b.emitted('onClick')).toHaveLength(1)
+    a.unmount()
+    b.unmount()
+  })
+
   it('starts drag and updates offset on move/end', async () => {
     const wrapper = mountWithProps(SeeDrag, { left: 0, top: 0, width: 40, height: 40, boundary: { top: 0, left: 0, right: 0, bottom: 0 } })
     await wrapper.trigger('touchstart', {

@@ -24,8 +24,8 @@
  * @description 通用拖拽容器：轴向限制、边界、松手吸边与受控 offset
  * @tutorial https://www.seeuui.cn/components/drag/
  */
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
+import { computed, ref, watch } from 'vue'
+import { getWindowSize, touchPoint, useDragGesture } from '../../utils/shared/drag-gesture'
 import type { DragBoundary, DragOffset, SeeDragEmits, SeeDragProps } from './type'
 
 defineOptions({ name: 'SeeDrag' })
@@ -42,41 +42,6 @@ const props = withDefaults(defineProps<SeeDragProps>(), {
 })
 
 const emit = defineEmits<SeeDragEmits>()
-
-type TouchLike = { clientX?: number; pageX?: number; clientY?: number; pageY?: number }
-
-const getPoint = (touch: TouchLike) => ({
-  x: touch.clientX ?? touch.pageX ?? 0,
-  y: touch.clientY ?? touch.pageY ?? 0
-})
-
-const listTouches = (list: TouchList | TouchLike[] | undefined | null): TouchLike[] => {
-  if (!list) return []
-  if (Array.isArray(list)) return list
-  const out: TouchLike[] = []
-  for (let i = 0; i < list.length; i++) out.push(list.item(i) as TouchLike)
-  return out
-}
-
-const getWindowSize = () => {
-  try {
-    const sys = typeof uni !== 'undefined' && uni.getSystemInfoSync ? uni.getSystemInfoSync() : null
-    if (sys) {
-      return {
-        width: sys.windowWidth || sys.screenWidth || 375,
-        height: sys.windowHeight || sys.screenHeight || 667
-      }
-    }
-  } catch {
-    // ignore
-  }
-  // #ifdef H5
-  if (typeof window !== 'undefined') {
-    return { width: window.innerWidth || 375, height: window.innerHeight || 667 }
-  }
-  // #endif
-  return { width: 375, height: 667 }
-}
 
 const size = computed(() => ({
   width: props.width ?? 48,
@@ -96,18 +61,18 @@ const resolveInitial = (): DragOffset => ({
 })
 
 const innerOffset = ref<DragOffset>(props.offset ? { ...props.offset } : resolveInitial())
-const dragging = ref(false)
-const moved = ref(false)
-
-let startX = 0
-let startY = 0
-let originX = 0
-let originY = 0
-/** Coalesce drag move writes to one frame (fewer re-renders / setData). */
-let moveRaf: RafHandle = 0
-let pendingOffset: DragOffset | null = null
-/** 卸载标记：防止卸载后 rAF 回调继续写状态/emit */
-let isUnmounted = false
+const gesture = useDragGesture(
+  props,
+  () => emit('onClick'),
+  (next) => {
+    innerOffset.value = next
+    emit('update:offset', next)
+    emit('onDrag', next)
+  }
+)
+const { dragging } = gesture
+const handleClick = () => gesture.handleClick()
+const handleKeydown = (event: KeyboardEvent) => gesture.handleKeydown(event)
 
 watch(
   () => props.offset,
@@ -166,113 +131,34 @@ const applyAttract = (offset: DragOffset): DragOffset => {
   return { x: nextX, y: offset.y }
 }
 
-const handleClick = () => {
-  if (isUnmounted || props.isDisabled) return
-  if (moved.value) {
-    // 消费拖拽结束后的尾随 tap，避免后续鼠标点击/键盘激活被永久屏蔽
-    moved.value = false
-    return
-  }
-  emit('onClick')
-}
-
-const handleKeydown = (e: KeyboardEvent) => {
-  // #ifdef H5
-  if (isUnmounted || props.isDisabled) return
-  if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-    e.preventDefault?.()
-    moved.value = false
-    emit('onClick')
-  }
-  // #endif
-}
-
-const cancelMoveRaf = () => {
-  if (moveRaf) {
-    cancelRaf(moveRaf)
-    moveRaf = 0
-  }
-}
-
-const flushPendingMove = () => {
-  moveRaf = 0
-  if (isUnmounted || !pendingOffset) {
-    pendingOffset = null
-    return
-  }
-  const next = pendingOffset
-  pendingOffset = null
-  innerOffset.value = next
-  emit('update:offset', next)
-  emit('onDrag', next)
-}
-
 watch(canDrag, (allowed) => {
-  if (!allowed) {
-    cancelMoveRaf()
-    pendingOffset = null
-    dragging.value = false
-    moved.value = false
-  }
+  if (!allowed) gesture.cancel()
 })
-
-const scheduleMoveFlush = () => {
-  if (moveRaf) return
-  moveRaf = raf(() => {
-    flushPendingMove()
-  })
-}
 
 const onTouchStart = (e: TouchEvent) => {
   if (!canDrag.value) return
-  const touches = listTouches(e.touches)
-  if (!touches.length) return
-  const p = getPoint(touches[0])
-  startX = p.x
-  startY = p.y
-  originX = innerOffset.value.x
-  originY = innerOffset.value.y
-  dragging.value = true
-  moved.value = false
+  const p = touchPoint(e)
+  if (!p) return
+  gesture.begin(p, innerOffset.value.x, innerOffset.value.y)
   emit('onDragStart', { ...innerOffset.value })
 }
 
 const onTouchMove = (e: TouchEvent) => {
   if (!dragging.value || !canDrag.value) return
-  const touches = listTouches(e.touches)
-  if (!touches.length) return
-  const p = getPoint(touches[0])
-  const dx = p.x - startX
-  const dy = p.y - startY
-  if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved.value = true
-
-  let nextX = originX
-  let nextY = originY
-  if (props.direction === 'both' || props.direction === 'x') nextX = originX + dx
-  if (props.direction === 'both' || props.direction === 'y') nextY = originY + dy
-
-  const next = clampOffset(nextX, nextY)
-  pendingOffset = next
-  scheduleMoveFlush()
+  const delta = gesture.delta(e)
+  if (!delta) return
+  const next = gesture.position(delta, props.direction)
+  gesture.schedule(clampOffset(next.x, next.y))
 }
 
 const onTouchEnd = () => {
-  if (isUnmounted || !dragging.value) return
-  cancelMoveRaf()
-  flushPendingMove()
-  dragging.value = false
+  if (!gesture.finish()) return
   let next = clampOffset(innerOffset.value.x, innerOffset.value.y)
   next = applyAttract(next)
   innerOffset.value = next
   emit('update:offset', next)
   emit('onDragEnd', next)
 }
-onBeforeUnmount(() => {
-  isUnmounted = true
-  dragging.value = false
-  cancelMoveRaf()
-  pendingOffset = null
-})
 </script>
 
 <style lang="scss" scoped>

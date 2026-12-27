@@ -48,7 +48,7 @@
  */
 import { computed, getCurrentInstance, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
-import type { MarqueeDirection, SeeMarqueeEmits, SeeMarqueeExpose, SeeMarqueeProps } from './type'
+import type { SeeMarqueeEmits, SeeMarqueeExpose, SeeMarqueeProps } from './type'
 
 defineOptions({ name: 'SeeMarquee' })
 
@@ -102,12 +102,10 @@ const needsScroll = computed(() => {
 
 const shouldDuplicate = computed(() => props.isLoop && needsScroll.value)
 
-const isEffectivelyPaused = computed(() => props.isPaused || isTouchPaused.value || !isPlaying.value || !needsScroll.value)
+const isEffectivelyPaused = computed(() => props.isPaused || (props.isPauseOnTouch && isTouchPaused.value) || !isPlaying.value || !needsScroll.value)
 
-const durationSec = computed(() => {
-  const distance = Math.max(contentSize.value + parseGapPx(), 1)
-  return Math.max(distance / Math.max(props.speed, 1), 0.5)
-})
+// 测量的是带间距的完整内容块，正好是双份轨道位移的一半。
+const durationSec = computed(() => Math.max(contentSize.value / Math.max(props.speed, 1), 0.5))
 
 const rootClasses = computed(() => [
   `see-marquee--${props.direction}`,
@@ -122,48 +120,20 @@ const rootStyle = computed(() => {
   return { height: heightCss.value }
 })
 
+// 由 scoped 样式同时声明动画名称与关键帧。暂停时保留动画，继续时从原位置播放。
 const trackClasses = computed(() => ({
-  'see-marquee__track--playing': !isEffectivelyPaused.value && shouldDuplicate.value
+  'see-marquee__track--playing': !isEffectivelyPaused.value && shouldDuplicate.value,
+  'see-marquee__track--x': shouldDuplicate.value && isHorizontal.value,
+  'see-marquee__track--y': shouldDuplicate.value && !isHorizontal.value,
+  'see-marquee__track--reverse': props.direction === 'right' || props.direction === 'down'
 }))
 
-const trackStyle = computed(() => {
-  const animName = animationName(props.direction)
-  return {
-    animationName: shouldDuplicate.value ? animName : 'none',
-    animationDuration: durationSec.value + 's',
-    animationDelay: props.delay + 'ms',
-    animationTimingFunction: 'linear',
-    animationIterationCount: props.isLoop ? 'infinite' : '1',
-    animationPlayState: isEffectivelyPaused.value ? 'paused' : 'running'
-  }
-})
+const trackStyle = computed(() => ({
+  animationDuration: durationSec.value + 's',
+  animationPlayState: isEffectivelyPaused.value ? 'paused' : 'running'
+}))
 
-const itemGapStyle = computed(() => {
-  if (isHorizontal.value) {
-    return { paddingRight: gapCss.value }
-  }
-  return { paddingBottom: gapCss.value }
-})
-
-function animationName(dir: MarqueeDirection): string {
-  switch (dir) {
-    case 'right':
-      return 'see-marquee-right'
-    case 'up':
-      return 'see-marquee-up'
-    case 'down':
-      return 'see-marquee-down'
-    default:
-      return 'see-marquee-left'
-  }
-}
-
-function parseGapPx(): number {
-  const g = props.gap
-  if (typeof g === 'number') return g
-  const n = parseFloat(String(g))
-  return Number.isFinite(n) ? n : 0
-}
+const itemGapStyle = computed(() => (isHorizontal.value ? { paddingRight: gapCss.value } : { paddingBottom: gapCss.value }))
 
 function clearStartTimer() {
   if (startTimer) {
@@ -212,7 +182,7 @@ function onTouchStart() {
 }
 
 function onTouchEnd() {
-  if (props.isPauseOnTouch) isTouchPaused.value = false
+  isTouchPaused.value = false
 }
 
 function measure() {
@@ -305,6 +275,8 @@ defineExpose<SeeMarqueeExpose>({ play, pause, reset })
   display: flex;
   width: max-content;
   will-change: transform;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
 }
 
 .see-marquee--vertical .see-marquee__track {
@@ -335,39 +307,27 @@ defineExpose<SeeMarqueeExpose>({ play, pause, reset })
   white-space: normal;
 }
 
-@keyframes see-marquee-left {
-  from {
-    transform: translateX(0);
-  }
+.see-marquee__track--x {
+  animation-name: see-marquee-x;
+}
+
+.see-marquee__track--y {
+  animation-name: see-marquee-y;
+}
+
+.see-marquee__track--reverse {
+  animation-direction: reverse;
+}
+
+@keyframes see-marquee-x {
   to {
     transform: translateX(-50%);
   }
 }
 
-@keyframes see-marquee-right {
-  from {
-    transform: translateX(-50%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes see-marquee-up {
-  from {
-    transform: translateY(0);
-  }
+@keyframes see-marquee-y {
   to {
     transform: translateY(-50%);
-  }
-}
-
-@keyframes see-marquee-down {
-  from {
-    transform: translateY(-50%);
-  }
-  to {
-    transform: translateY(0);
   }
 }
 </style>

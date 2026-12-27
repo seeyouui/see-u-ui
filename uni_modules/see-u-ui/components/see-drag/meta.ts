@@ -7,6 +7,10 @@ export default defineMeta('see-drag', {
   examples: [
     ['基本使用', '<see-drag><view class="box">拖我</view></see-drag>'],
     ['仅横向 + 吸边', '<see-drag direction="x" :is-attract="true"><view class="box">X</view></see-drag>'],
-    ['边界限制', '<see-drag :boundary="{ top: 80, left: 16, right: 16, bottom: 80 }"><view class="box">Bound</view></see-drag>']
+    ['边界限制', '<see-drag :boundary="{ top: 80, left: 16, right: 16, bottom: 80 }"><view class="box">Bound</view></see-drag>'],
+    [
+      '跟随拖动并在吸边后保存 { x, y }',
+      '<see-drag v-model:offset="offset" :is-attract="true" @on-drag-end="save"><view class="box">拖我</view></see-drag>'
+    ]
   ]
 })

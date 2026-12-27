@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { h, nextTick, render } from 'vue'
 import { raf } from '../../uni_modules/see-u-ui/utils/shared/raf'
 import SeeFab from '../../uni_modules/see-u-ui/components/see-fab/see-fab.vue'
 
@@ -104,6 +104,31 @@ describe('SeeFab', () => {
     expect(end.left).toBe(16)
     expect(typeof end.top).toBe('number')
     expect(typeof end.right).toBe('number')
+  })
+
+  it('applies the current drag axis after reading the window bounds', async () => {
+    const host = document.createElement('div')
+    const draw = (dragAxis: 'x' | 'y') => render(h(SeeFab, { left: 70, top: 90, isDraggable: true, isMagnet: false, dragAxis }), host)
+    draw('x')
+    try {
+      const button = host.querySelector<HTMLElement>('.see-fab')!
+      button.dispatchEvent(touchEvent('touchstart', [{ clientX: 100, clientY: 100 }]))
+      const bounds = { windowWidth: 375, windowHeight: 667 }
+      vi.stubGlobal('uni', {
+        getSystemInfoSync: vi
+          .fn(() => bounds)
+          .mockImplementationOnce(() => {
+            draw('y')
+            return bounds
+          })
+      })
+      button.dispatchEvent(touchEvent('touchmove', [{ clientX: 120, clientY: 150 }]))
+      button.dispatchEvent(touchEvent('touchend', []))
+      await nextTick()
+      expect([button.style.left, button.style.top]).toEqual(['70px', '140px'])
+    } finally {
+      render(null, host)
+    }
   })
 
   it('does not emit onClick after a drag move', async () => {

@@ -44,8 +44,8 @@
  * @event {Function} update:offset 偏移变化
  * @event {Function} onOffsetChange 拖拽结束
  */
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
+import { computed, ref, watch } from 'vue'
+import { getWindowSize, touchPoint, useDragGesture } from '../../utils/shared/drag-gesture'
 import type { FloatingBubbleGap, FloatingBubbleMagnetic, FloatingBubbleOffset, SeeFloatingBubbleEmits, SeeFloatingBubbleProps } from './type'
 
 defineOptions({ name: 'SeeFloatingBubble' })
@@ -66,41 +66,6 @@ const props = withDefaults(defineProps<SeeFloatingBubbleProps>(), {
 })
 
 const emit = defineEmits<SeeFloatingBubbleEmits>()
-
-type TouchLike = { clientX?: number; pageX?: number; clientY?: number; pageY?: number }
-
-const getPoint = (touch: TouchLike) => ({
-  x: touch.clientX ?? touch.pageX ?? 0,
-  y: touch.clientY ?? touch.pageY ?? 0
-})
-
-const listTouches = (list: TouchList | TouchLike[] | undefined | null): TouchLike[] => {
-  if (!list) return []
-  if (Array.isArray(list)) return list
-  const out: TouchLike[] = []
-  for (let i = 0; i < list.length; i++) out.push(list.item(i) as TouchLike)
-  return out
-}
-
-const getWindowSize = () => {
-  try {
-    const sys = typeof uni !== 'undefined' && uni.getSystemInfoSync ? uni.getSystemInfoSync() : null
-    if (sys) {
-      return {
-        width: sys.windowWidth || sys.screenWidth || 375,
-        height: sys.windowHeight || sys.screenHeight || 667
-      }
-    }
-  } catch {
-    // ignore
-  }
-  // #ifdef H5
-  if (typeof window !== 'undefined') {
-    return { width: window.innerWidth || 375, height: window.innerHeight || 667 }
-  }
-  // #endif
-  return { width: 375, height: 667 }
-}
 
 const rpxToPx = (rpx: number) => {
   const { width } = getWindowSize()
@@ -139,18 +104,17 @@ const resolveInitialOffset = (): FloatingBubbleOffset => {
 }
 
 const innerOffset = ref<FloatingBubbleOffset>(props.offset ? { ...props.offset } : resolveInitialOffset())
-const dragging = ref(false)
-const moved = ref(false)
-
-let startX = 0
-let startY = 0
-let originX = 0
-let originY = 0
-/** Coalesce bubble drag offset writes to one frame (fewer re-renders / setData). */
-let moveRaf: RafHandle = 0
-let pendingOffset: FloatingBubbleOffset | null = null
-/** 卸载标记：防止卸载后 rAF 回调继续写状态/emit */
-let isUnmounted = false
+const gesture = useDragGesture(
+  props,
+  () => emit('onClick'),
+  (next) => {
+    innerOffset.value = next
+    emitOffset(next)
+  }
+)
+const { dragging } = gesture
+const handleClick = () => gesture.handleClick()
+const handleKeydown = (event: KeyboardEvent) => gesture.handleKeydown(event)
 
 watch(
   () => props.offset,
@@ -223,117 +187,38 @@ const applyMagnet = (offset: FloatingBubbleOffset): FloatingBubbleOffset => {
 }
 
 const emitOffset = (offset: FloatingBubbleOffset, ended = false) => {
-  if (isUnmounted) return
+  if (gesture.isUnmounted) return
   emit('update:offset', offset)
   if (ended) emit('onOffsetChange', offset)
 }
 
-const handleClick = () => {
-  if (isUnmounted || props.isDisabled) return
-  if (moved.value) {
-    // 消费拖拽结束后的尾随 tap，避免后续鼠标点击/键盘激活被永久屏蔽
-    moved.value = false
-    return
-  }
-  emit('onClick')
-}
-
-const handleKeydown = (e: KeyboardEvent) => {
-  // #ifdef H5
-  if (isUnmounted || props.isDisabled) return
-  if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-    e.preventDefault?.()
-    moved.value = false
-    emit('onClick')
-  }
-  // #endif
-}
-
-const cancelMoveRaf = () => {
-  if (moveRaf) {
-    cancelRaf(moveRaf)
-    moveRaf = 0
-  }
-}
-
-const flushPendingMove = () => {
-  moveRaf = 0
-  if (isUnmounted || !pendingOffset) {
-    pendingOffset = null
-    return
-  }
-  const next = pendingOffset
-  pendingOffset = null
-  innerOffset.value = next
-  emitOffset(next, false)
-}
-
 watch(canDrag, (allowed) => {
-  if (!allowed) {
-    cancelMoveRaf()
-    pendingOffset = null
-    dragging.value = false
-    moved.value = false
-  }
+  if (!allowed) gesture.cancel()
 })
-
-const scheduleMoveFlush = () => {
-  if (moveRaf) return
-  moveRaf = raf(() => {
-    flushPendingMove()
-  })
-}
 
 const onTouchStart = (e: TouchEvent) => {
   if (!canDrag.value) return
-  const touches = listTouches(e.touches)
-  if (!touches.length) return
-  const p = getPoint(touches[0])
-  startX = p.x
-  startY = p.y
-  originX = innerOffset.value.x
-  originY = innerOffset.value.y
-  dragging.value = true
-  moved.value = false
+  const p = touchPoint(e)
+  if (!p) return
+  gesture.begin(p, innerOffset.value.x, innerOffset.value.y)
 }
 
 const onTouchMove = (e: TouchEvent) => {
   if (!dragging.value || !canDrag.value) return
-  const touches = listTouches(e.touches)
-  if (!touches.length) return
-  const p = getPoint(touches[0])
-  const dx = p.x - startX
-  const dy = p.y - startY
-  if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved.value = true
-
-  let nextX = originX
-  let nextY = originY
-  if (props.axis === 'both' || props.axis === 'x') nextX = originX + dx
-  if (props.axis === 'both' || props.axis === 'y') nextY = originY + dy
-
-  const next = clampOffset(nextX, nextY)
-  pendingOffset = next
-  scheduleMoveFlush()
+  const delta = gesture.delta(e)
+  if (!delta) return
+  const next = gesture.position(delta, props.axis)
+  gesture.schedule(clampOffset(next.x, next.y))
 }
 
 const onTouchEnd = () => {
-  if (isUnmounted || !dragging.value) return
-  cancelMoveRaf()
-  flushPendingMove()
-  dragging.value = false
+  if (!gesture.finish()) return
   if (!canDrag.value) return
 
   const next = applyMagnet(innerOffset.value)
   innerOffset.value = next
   emitOffset(next, true)
 }
-
-onBeforeUnmount(() => {
-  isUnmounted = true
-  dragging.value = false
-  cancelMoveRaf()
-  pendingOffset = null
-})
 </script>
 
 <style lang="scss" scoped>

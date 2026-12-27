@@ -7,6 +7,7 @@ export default defineMeta('see-fab', {
   examples: [
     ['基本使用', '<see-fab icon="+" @on-click="onAdd" />'],
     ['带文字', '<see-fab icon="✎" text="反馈" type="success" />'],
-    ['左下角', '<see-fab position="left-bottom" icon="☎" type="info" />']
+    ['左下角', '<see-fab position="left-bottom" icon="☎" type="info" />'],
+    ['横向拖动并在吸边后保存四边距离', '<see-fab is-draggable drag-axis="x" :is-magnet="true" @on-drag-end="save" />']
   ]
 })

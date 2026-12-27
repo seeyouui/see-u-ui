@@ -2,42 +2,14 @@
  * SeeMarquee 微信小程序（MP-WEIXIN）专项测试
  * 验证 delay/measure 定时器在卸载后不再写状态，prop 变更防抖可取消
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { nextTick } from 'vue'
+import { marqueeLayout } from '../marqueeLayout'
 import { mountWithProps } from '../mountWithProps'
 import SeeMarquee from '../../uni_modules/see-u-ui/components/see-marquee/see-marquee.vue'
 
 describe('SeeMarquee (MP-WEIXIN)', () => {
-  beforeEach(() => {
-    vi.useFakeTimers()
-    // @ts-expect-error uni mock
-    globalThis.uni = {
-      createSelectorQuery: () => {
-        const q: any = {
-          in() {
-            return q
-          },
-          select() {
-            return q
-          },
-          boundingClientRect() {
-            return q
-          },
-          exec(cb: (res: any) => void) {
-            cb([
-              { width: 200, height: 40 },
-              { width: 400, height: 40 }
-            ])
-          }
-        }
-        return q
-      }
-    }
-  })
-
-  afterEach(() => {
-    vi.useRealTimers()
-  })
+  beforeEach(marqueeLayout)
 
   it('delay 后取消 paused 且 aria-live 为 polite', async () => {
     const wrapper = mountWithProps(SeeMarquee, { text: '跑马灯', isForceScroll: true, delay: 80 })
