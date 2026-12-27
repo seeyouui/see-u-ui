@@ -63,50 +63,50 @@
       <scroll-view v-else-if="displayOptions.length > 0" class="see-select__list" scroll-y :show-scrollbar="false" @scroll="handleOptionListScroll">
         <view v-if="isOptionVirtual" class="see-select__virtual-track" :style="optionVirtualTrackStyle">
           <view
-            v-for="item in virtualOptions"
-            :key="item.value"
+            v-for="row in optionRows(virtualOptions)"
+            :key="row.value"
             class="see-select__option"
             :class="{
-              'is-selected': isSelected(item.value),
-              'is-disabled': item.isDisabled
+              'is-selected': row.selected,
+              'is-disabled': row.item.isDisabled
             }"
             :style="optionVirtualItemStyle"
-            @click="handleSelect(item)"
+            @click="handleSelect(row.item)"
           >
             <view v-if="props.isMultiple" class="see-select__checkbox">
-              <text v-if="isSelected(item.value)" class="see-select__checkbox-icon see-select-icon-check"></text>
+              <text v-if="row.selected" class="see-select__checkbox-icon see-select-icon-check"></text>
             </view>
             <view class="see-select__option-content">
-              <slot :option="item">
-                <text class="see-select__option-text">{{ item.label }}</text>
+              <slot :option="row.item">
+                <text class="see-select__option-text">{{ row.item.label }}</text>
               </slot>
             </view>
-            <text v-if="!props.isMultiple && isSelected(item.value)" class="see-select__option-check see-select-icon-check"></text>
+            <text v-if="!props.isMultiple && row.selected" class="see-select__option-check see-select-icon-check"></text>
           </view>
         </view>
         <template v-else>
-          <template v-for="item in displayOptions" :key="item.value">
-            <view v-if="item.isGroup" class="see-select__group">
-              <text class="see-select__group-title">{{ item.label }}</text>
+          <template v-for="row in optionRows(displayOptions)" :key="row.value">
+            <view v-if="row.item.isGroup" class="see-select__group">
+              <text class="see-select__group-title">{{ row.item.label }}</text>
             </view>
             <view
               v-else
               class="see-select__option"
               :class="{
-                'is-selected': isSelected(item.value),
-                'is-disabled': item.isDisabled
+                'is-selected': row.selected,
+                'is-disabled': row.item.isDisabled
               }"
-              @click="handleSelect(item)"
+              @click="handleSelect(row.item)"
             >
               <view v-if="props.isMultiple" class="see-select__checkbox">
-                <text v-if="isSelected(item.value)" class="see-select__checkbox-icon see-select-icon-check"></text>
+                <text v-if="row.selected" class="see-select__checkbox-icon see-select-icon-check"></text>
               </view>
               <view class="see-select__option-content">
-                <slot :option="item">
-                  <text class="see-select__option-text">{{ item.label }}</text>
+                <slot :option="row.item">
+                  <text class="see-select__option-text">{{ row.item.label }}</text>
                 </slot>
               </view>
-              <text v-if="!props.isMultiple && isSelected(item.value)" class="see-select__option-check see-select-icon-check"></text>
+              <text v-if="!props.isMultiple && row.selected" class="see-select__option-check see-select-icon-check"></text>
             </view>
           </template>
         </template>
@@ -575,11 +575,15 @@ function handleSearchConfirm(): void {
   // 搜索确认时的回调，可根据需要扩展
 }
 
-/**
- * @title 判断选项是否被选中
- */
-function isSelected(value: string | number): boolean {
-  return selectedValues.value.includes(value)
+/** 每次渲染只计算一次每行的选中状态，插槽仍接收原始选项。 */
+function optionRows(options: DisplayOption[]) {
+  const values = selectedValues.value
+  // 小列表和虚拟窗口直接查找，分组大列表在本次渲染内共享索引。
+  const set = values.length > 32 && options.length > 32 ? new Set(values) : null
+  return options.map((item) => {
+    const value = item.value
+    return { item, value, selected: !item.isGroup && (set ? set.has(value) : values.includes(value)) }
+  })
 }
 
 /** ---------- 生命周期 ---------- */

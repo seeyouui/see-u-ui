@@ -86,6 +86,28 @@ describe('SeeSelect', () => {
     wrapper.unmount()
   })
 
+  it('reads a large selection once for grouped rows and updates checks after an in-place edit', async () => {
+    const children = Array.from({ length: 100 }, (_, value) => ({ value, label: 'item ' + value }))
+    const values = Array.from({ length: 80 }, (_, i) => i * 2)
+    const first = vi.fn(() => 0)
+    Object.defineProperty(values, 0, { get: first })
+    const modelValue = reactive(values)
+    const wrapper = mount(SeeSelect, {
+      props: { options: [{ value: 'group', label: 'Group', children }], isMultiple: true, maxTagCount: 0, modelValue }
+    })
+    first.mockClear()
+    await wrapper.get('.see-select__trigger').trigger('click')
+    expect(first).toHaveBeenCalledTimes(1)
+    const selected = () => wrapper.findAll('.see-select__option.is-selected').map((row) => row.text())
+    expect(selected()).toEqual(children.filter(({ value }) => value % 2 === 0).map(({ label }) => label))
+    modelValue[1] = 1
+    await nextTick()
+    expect(selected().slice(0, 3)).toEqual(['item 0', 'item 1', 'item 4'])
+    await wrapper.findAll('.see-select__option')[1].trigger('click')
+    expect(wrapper.emitted('onChange')).toEqual([[values.filter((value) => value !== 1)]])
+    wrapper.unmount()
+  })
+
   it('does not open when disabled', async () => {
     const wrapper = mount(SeeSelect, { props: { options, isDisabled: true } })
     await wrapper.find('.see-select__trigger').trigger('click')
