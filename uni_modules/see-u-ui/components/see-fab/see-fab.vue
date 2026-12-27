@@ -50,8 +50,8 @@
  * @event {Function} onClick 点击
  * @event {Function} onDragEnd 拖拽结束
  */
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
+import { computed, ref, watch } from 'vue'
+import { getWindowSize, touchPoint, useDragGesture } from '../../utils/shared/drag-gesture'
 import type { SeeFabProps, SeeFabEmits, FabPosition, SeeFabDragOffset } from './type'
 
 defineOptions({ name: 'SeeFab' })
@@ -93,41 +93,6 @@ const SIZE_MAP: Record<string, { min: string; pad: string; font: string; gap: st
   large: { min: '120rpx', pad: '0 32rpx', font: '44rpx', gap: '12rpx', px: 60 }
 }
 
-type TouchLike = { clientX?: number; pageX?: number; clientY?: number; pageY?: number }
-
-const getPoint = (touch: TouchLike) => ({
-  x: touch.clientX ?? touch.pageX ?? 0,
-  y: touch.clientY ?? touch.pageY ?? 0
-})
-
-const listTouches = (list: TouchList | TouchLike[] | undefined | null): TouchLike[] => {
-  if (!list) return []
-  if (Array.isArray(list)) return list
-  const out: TouchLike[] = []
-  for (let i = 0; i < list.length; i++) out.push(list.item(i) as TouchLike)
-  return out
-}
-
-const getWindowSize = () => {
-  try {
-    const sys = typeof uni !== 'undefined' && uni.getSystemInfoSync ? uni.getSystemInfoSync() : null
-    if (sys) {
-      return {
-        width: sys.windowWidth || sys.screenWidth || 375,
-        height: sys.windowHeight || sys.screenHeight || 667
-      }
-    }
-  } catch {
-    // ignore
-  }
-  // #ifdef H5
-  if (typeof window !== 'undefined') {
-    return { width: window.innerWidth || 375, height: window.innerHeight || 667 }
-  }
-  // #endif
-  return { width: 375, height: 667 }
-}
-
 const resolveBaseOffsets = (position: FabPosition) => {
   const style: Record<string, number> = {}
   const hasRight = props.right !== undefined
@@ -160,19 +125,17 @@ const toLeftTop = (offsets: Record<string, number>, sizePx: number) => {
 
 const dragLeft = ref<number | null>(null)
 const dragTop = ref<number | null>(null)
-const dragging = ref(false)
-const moved = ref(false)
-
-let startX = 0
-let startY = 0
-let originLeft = 0
-let originTop = 0
-/** Coalesce fab drag position writes to one frame. */
-let moveRaf: RafHandle = 0
-let pendingLeft: number | null = null
-let pendingTop: number | null = null
-/** 卸载标记：防止卸载后 rAF 回调继续写状态或 emit */
-let isUnmounted = false
+const gesture = useDragGesture(
+  props,
+  () => emit('onClick'),
+  (next) => {
+    dragLeft.value = next.x
+    dragTop.value = next.y
+  }
+)
+const { dragging } = gesture
+const handleClick = () => gesture.handleClick()
+const handleKeydown = (event: KeyboardEvent) => gesture.handleKeydown(event)
 
 const sizePx = computed(() => (SIZE_MAP[props.size] || SIZE_MAP.middle).px)
 
@@ -226,90 +189,27 @@ const fabStyle = computed(() => {
 
 const resolvedAriaLabel = computed(() => props.ariaLabel || props.text || '悬浮按钮')
 
-const handleClick = () => {
-  if (isUnmounted || props.isDisabled) return
-  if (moved.value) {
-    // 消费拖拽结束后的尾随 tap，避免后续点击或键盘激活被永久屏蔽
-    moved.value = false
-    return
-  }
-  emit('onClick')
-}
-
-const handleKeydown = (e: KeyboardEvent) => {
-  // #ifdef H5
-  if (isUnmounted || props.isDisabled) return
-  if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-    e.preventDefault?.()
-    moved.value = false
-    emit('onClick')
-  }
-  // #endif
-}
-
-const cancelMoveRaf = () => {
-  if (moveRaf) {
-    cancelRaf(moveRaf)
-    moveRaf = 0
-  }
-}
-
-const flushPendingMove = () => {
-  moveRaf = 0
-  if (isUnmounted || pendingLeft === null || pendingTop === null) {
-    pendingLeft = null
-    pendingTop = null
-    return
-  }
-  dragLeft.value = pendingLeft
-  dragTop.value = pendingTop
-  pendingLeft = null
-  pendingTop = null
-}
-
-const scheduleMoveFlush = () => {
-  if (moveRaf) return
-  moveRaf = raf(() => {
-    flushPendingMove()
-  })
-}
-
 const onTouchStart = (e: TouchEvent) => {
-  if (isUnmounted || !props.isDraggable || props.isDisabled) return
-  const touches = listTouches(e.touches)
-  if (!touches.length) return
-  const p = getPoint(touches[0])
+  if (gesture.isUnmounted || !props.isDraggable || props.isDisabled) return
+  const p = touchPoint(e)
+  if (!p) return
   const base = resolveBaseOffsets(props.position)
   const current = dragLeft.value !== null && dragTop.value !== null ? { left: dragLeft.value, top: dragTop.value } : toLeftTop(base, sizePx.value)
-  startX = p.x
-  startY = p.y
-  originLeft = current.left
-  originTop = current.top
-  dragging.value = true
-  moved.value = false
+  gesture.begin(p, current.left, current.top)
 }
 
 const onTouchMove = (e: TouchEvent) => {
-  if (isUnmounted || props.isDisabled || !dragging.value || !props.isDraggable) return
-  const touches = listTouches(e.touches)
-  if (!touches.length) return
-  const p = getPoint(touches[0])
-  const dx = p.x - startX
-  const dy = p.y - startY
-  if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved.value = true
+  if (gesture.isUnmounted || props.isDisabled || !dragging.value || !props.isDraggable) return
+  const delta = gesture.delta(e)
+  if (!delta) return
 
   const { width, height } = getWindowSize()
   const maxLeft = Math.max(0, width - sizePx.value)
   const maxTop = Math.max(0, height - sizePx.value)
-
-  let nextLeft = originLeft
-  let nextTop = originTop
-  if (props.dragAxis === 'both' || props.dragAxis === 'x') nextLeft = originLeft + dx
-  if (props.dragAxis === 'both' || props.dragAxis === 'y') nextTop = originTop + dy
-
-  pendingLeft = Math.min(maxLeft, Math.max(0, nextLeft))
-  pendingTop = Math.min(maxTop, Math.max(0, nextTop))
-  scheduleMoveFlush()
+  const next = gesture.position(delta, props.dragAxis)
+  next.x = Math.min(maxLeft, Math.max(0, next.x))
+  next.y = Math.min(maxTop, Math.max(0, next.y))
+  gesture.schedule(next)
 }
 
 const buildOffset = (left: number, top: number): SeeFabDragOffset => {
@@ -323,10 +223,7 @@ const buildOffset = (left: number, top: number): SeeFabDragOffset => {
 }
 
 const onTouchEnd = () => {
-  if (isUnmounted || !dragging.value) return
-  cancelMoveRaf()
-  flushPendingMove()
-  dragging.value = false
+  if (!gesture.finish()) return
   if (!props.isDraggable) return
 
   let left = dragLeft.value
@@ -349,21 +246,9 @@ watch(
   (blocked) => {
     if (!blocked) return
     // 禁用或关闭拖拽时取消待执行的位置帧并结束当前拖拽
-    cancelMoveRaf()
-    pendingLeft = null
-    pendingTop = null
-    dragging.value = false
-    moved.value = false
+    gesture.cancel()
   }
 )
-
-onBeforeUnmount(() => {
-  isUnmounted = true
-  dragging.value = false
-  cancelMoveRaf()
-  pendingLeft = null
-  pendingTop = null
-})
 </script>
 
 <style lang="scss" scoped>
