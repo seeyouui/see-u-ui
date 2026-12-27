@@ -140,15 +140,22 @@ function createTree(options: UseTreeOptions, isVirtual?: () => boolean): UseTree
   /** 原始数组和字段还可能在 Vue 代理之外被改写。核对时不重复建立逐节点的响应式依赖。 */
   const snapshot = (view = false) => {
     type Shape = { children?: TreeNode[]; leaf?: boolean; count?: number }
-    const branches: { list: TreeNode[]; order: TreeNode[]; raw: TreeNode[]; keys: Key[]; shape: Shape[] }[] = []
+    const branches: { nodes: TreeNode[]; list: TreeNode[]; order: TreeNode[]; raw: TreeNode[]; keys: Key[]; shape: Shape[] }[] = []
     const remember = (nodes: TreeNode[]) => {
       const list = toRaw(nodes)
-      const order = list.slice()
+      let order: TreeNode[]
+      try {
+        order = list.slice()
+      } catch {
+        // 仅接受特定接收者的访问器交给正常遍历。
+        return false
+      }
       const keys: Key[] = []
       const shape: Shape[] = []
       let raw = order
       for (let i = 0; i < order.length; i++) {
         const node = toRaw(order[i])
+        if (node == null || typeof node !== 'object') return false
         if (node !== order[i]) {
           if (raw === order) raw = order.slice()
           raw[i] = node
@@ -166,7 +173,7 @@ function createTree(options: UseTreeOptions, isVirtual?: () => boolean): UseTree
         keys[i] = key
         if (children) shape[i] = { children: children?.value, leaf: leaf?.value, count: view ? children?.value?.length : undefined }
       }
-      branches.push({ list, order, raw, keys, shape })
+      branches.push({ nodes, list, order, raw, keys, shape })
       return true
     }
     const sameField = (node: TreeNode, field: string, value: unknown) => {
@@ -175,18 +182,26 @@ function createTree(options: UseTreeOptions, isVirtual?: () => boolean): UseTree
     }
     const current = () => {
       for (let j = 0; j < branches.length; j++) {
-        const { list, order, raw, keys, shape } = branches[j]
+        const { nodes, list, order, raw, keys, shape } = branches[j]
         if (list.length !== order.length) return false
+        // 原数组槽位也可能成为访问器，分别核对普通读取与代理接收者。
+        const sameRow = (i: number) => {
+          try {
+            return list[i] === order[i] && (nodes === list || Reflect.get(list, i, nodes) === order[i])
+          } catch {
+            return false
+          }
+        }
         if (view && !shape.length) {
           for (let i = 0; i < list.length; i++) {
-            if (list[i] !== order[i] || childrenField in raw[i]) return false
+            if (!sameRow(i) || childrenField in raw[i]) return false
           }
           continue
         }
         for (let i = 0; i < list.length; i++) {
           const node = raw[i]
           const saved = shape[i]
-          if (list[i] !== order[i]) return false
+          if (!sameRow(i)) return false
           if (view && !saved) {
             if (childrenField in node) return false
             continue

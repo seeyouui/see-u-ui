@@ -9,7 +9,7 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url))
 /**
  * 按平台创建测试配置
  * - H5（默认）：运行 tests/ 下除 tests/mp 以外的全部用例
- * - 小程序平台（如 MP-WEIXIN）：只运行 tests/mp 下针对非 H5 分支的用例
+ * - 小程序平台（如 MP-WEIXIN）：运行 tests/mp 和两端共享的表单、列表交互用例
  *   （见 vitest.mp.config.ts / pnpm test:mp）
  */
 export function createVitestConfig(platform = process.env.UNI_PLATFORM || 'H5') {
@@ -21,7 +21,13 @@ export function createVitestConfig(platform = process.env.UNI_PLATFORM || 'H5') 
       environment: 'jsdom',
       setupFiles: ['./tests/setup.ts'],
       env: { UNI_PLATFORM: platform },
-      include: isH5 ? ['**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'] : ['tests/mp/**/*.{test,spec}.ts'],
+      include: isH5
+        ? ['**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}']
+        : [
+            'tests/mp/**/*.{test,spec}.ts',
+            'tests/components/See{Form,Select,Table,TableRegressions,TableVirtualBug,Tree}.test.ts',
+            'tests/hooks/use{Table*,Tree}.test.ts'
+          ],
       exclude: [
         'node_modules',
         'dist',

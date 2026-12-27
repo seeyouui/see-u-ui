@@ -110,7 +110,7 @@ export function createApp() {
 pnpm install          # 安装依赖（CI 使用 --frozen-lockfile）
 pnpm test:run         # 运行单元测试（默认模拟 H5，可用 UNI_PLATFORM=MP-WEIXIN 切换条件编译平台）
 pnpm lint:check       # ESLint 检查
-pnpm test:mp          # 以微信小程序平台条件编译运行 tests/mp 下的跨端用例
+pnpm test:mp          # 微信小程序条件编译，运行 tests/mp 及共享的表单、表格和树交互用例
 pnpm format:check     # Prettier 格式检查
 ```
 

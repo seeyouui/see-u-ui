@@ -118,7 +118,7 @@ describe('SeeTree', () => {
 
   it('空数据默认文字', () => {
     const wrapper = mountWithProps(SeeTree, { data: [] })
-    expect(wrapper.text()).toContain('No Data')
+    expect(wrapper.text()).toContain(process.env.UNI_PLATFORM === 'H5' ? 'No Data' : '暂无数据')
   })
 
   it('自定义 emptyText', () => {
@@ -363,6 +363,25 @@ describe('SeeTree', () => {
     data[0].children[0].label = '同级'
     await nextTick()
     expect(checked()).toBe(true)
+    wrapper.unmount()
+  })
+
+  it('勾选后重新读取带访问器的子数组槽位', async () => {
+    const leaf = { id: 2, label: '旧叶' }
+    const added = { id: 3, label: '新叶' }
+    const children = [leaf]
+    const data = reactive([{ id: 1, label: '父节点', children }])
+    const wrapper = mountWithProps(SeeTree, { data, isVirtual: true, isCheckable: true })
+    wrapper.vm.expandAll()
+    await nextTick()
+    Object.defineProperty(children, 0, {
+      get() {
+        return isReactive(this) ? added : leaf
+      }
+    })
+    await wrapper.get('.see-tree__checkbox').trigger('tap')
+    const current = Array.from(data[0].children)[0]
+    expect(wrapper.text()).toContain(current.label)
     wrapper.unmount()
   })
 
