@@ -117,6 +117,63 @@ describe('SeeTable regressions', () => {
     wrapper.unmount()
   })
 
+  it('rechecks row keys replaced by getters after the selection index is built', async () => {
+    const raw = Array.from({ length: 200 }, (_, id) => ({ id, name: 'Row ' + id, age: id }))
+    const data = reactive(raw)
+    const wrapper = mount(SeeTable, {
+      props: { data, columns: simpleColumns, rowKey: 'id', height: 200, selectable: true, defaultSelectedKeys: [199] }
+    })
+    Object.defineProperty(raw[180], 'id', {
+      get() {
+        return isReactive(this) ? 199 : 180
+      }
+    })
+    Object.defineProperty(raw[199], 'id', {
+      get() {
+        return isReactive(this) ? 999 : 199
+      }
+    })
+    await wrapper.get('.see-table__row .see-table__checkbox').trigger('tap')
+    const [keys, rows] = wrapper.emitted<[number[], TestRow[]]>('onSelectionChange')![0]
+    expect(keys).toEqual([199, 0])
+    expect(rows).toEqual([data[0], data[180]])
+    wrapper.unmount()
+  })
+
+  it('honors a replacement row before the first sparse selection', async () => {
+    const raw = Array.from({ length: 200 }, (_, id) => ({ id, name: 'Row ' + id, age: id }))
+    const data = reactive(raw)
+    const wrapper = mount(SeeTable, {
+      props: { data, columns: simpleColumns, rowKey: 'id', height: 200, selectable: true }
+    })
+    raw[180] = new Proxy(raw[180], {
+      get(row, key, receiver) {
+        return key === 'id' && isReactive(receiver) ? 0 : Reflect.get(row, key, receiver)
+      }
+    })
+    await wrapper.get('.see-table__row .see-table__checkbox').trigger('tap')
+    expect(wrapper.emitted('onSelectionChange')![0]).toEqual([[0], [data[0], data[180]]])
+    wrapper.unmount()
+  })
+
+  it('uses the current array receiver for indexed accessors', async () => {
+    const raw = Array.from({ length: 200 }, (_, id) => ({ id, name: 'Row ' + id, age: id }))
+    const data = reactive(raw)
+    const wrapper = mount(SeeTable, {
+      props: { data, columns: simpleColumns, rowKey: 'id', height: 200, selectable: true, defaultSelectedKeys: [199] }
+    })
+    const original = raw[199]
+    const replacement = { ...original, id: 999 }
+    Object.defineProperty(raw, 199, {
+      get() {
+        return isReactive(this) ? replacement : original
+      }
+    })
+    await wrapper.get('.see-table__row .see-table__checkbox').trigger('tap')
+    expect(wrapper.emitted('onSelectionChange')![0]).toEqual([[199, 0], data.filter((row) => row.id === 199 || row.id === 0)])
+    wrapper.unmount()
+  })
+
   it('uses current rows when the original array changes outside the Vue proxy', async () => {
     const raw = Array.from({ length: 200 }, (_, id) => ({ id, name: 'Row ' + id, age: id }))
     const wrapper = mount(SeeTable, {
