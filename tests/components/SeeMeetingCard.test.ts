@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeMeetingCard from '../../uni_modules/see-u-ui/components/see-meeting-card/see-meeting-card.vue'
 
 const base = {
@@ -14,12 +15,9 @@ const base = {
   status: 'upcoming' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { setClipboardData, expectCopy, expectAria } = setupCardChecks('see-meeting-card', (props) =>
+  mount(SeeMeetingCard, { props: { ...base, ...props } })
+)
 
 describe('SeeMeetingCard', () => {
   it('renders title, meeting no, organizer, time, duration, location and attendees', () => {
@@ -63,23 +61,7 @@ describe('SeeMeetingCard', () => {
   })
 
   it('copies meeting no and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeMeetingCard, { props: base })
-    await wrapper.find('.see-meeting-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('812 3456 7890')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['812 3456 7890']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeMeetingCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-meeting-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeMeetingCard, { props: { ...base, copyText: '复制会议号' } })
-    expect(custom.find('.see-meeting-card__copy-text').text()).toBe('复制会议号')
+    await expectCopy('812 3456 7890', '复制会议号')
   })
 
   it('upcoming shows cancel and join/check-in buttons', async () => {
@@ -159,12 +141,6 @@ describe('SeeMeetingCard', () => {
     const disabledEnded = mount(SeeMeetingCard, { props: { ...base, status: 'ended', isDisabled: true } })
     await disabledEnded.find('.see-meeting-card__button').trigger('tap')
     expect(disabledEnded.emitted('onDetail')).toBeUndefined()
-    const aria = mount(SeeMeetingCard, { props: { ...base, ariaLabel: '我的会议' } })
-    expect(aria.attributes('aria-label')).toBe('我的会议')
-    const auto = mount(SeeMeetingCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Meeting 产品周会 812 3456 7890 Upcoming')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-meeting-card__button').attributes('role')).toBe('button')
-    expect(auto.find('.see-meeting-card__copy').attributes('role')).toBe('button')
+    expectAria('我的会议', 'Meeting 产品周会 812 3456 7890 Upcoming')
   })
 })

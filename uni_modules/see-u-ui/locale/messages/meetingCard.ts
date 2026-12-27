@@ -1,46 +1,22 @@
-/**
- * SeeMeetingCard 会议卡片翻译 key
- */
-const zhCN = {
-  'meetingCard.title': '会议',
-  'meetingCard.meetingNo': '会议号',
-  'meetingCard.organizer': '组织者',
-  'meetingCard.startTime': '开始时间',
-  'meetingCard.endTime': '结束时间',
-  'meetingCard.location': '地点',
-  'meetingCard.online': '线上会议',
-  'meetingCard.attendees': '参会人数',
-  'meetingCard.attendeeUnit': '人',
-  'meetingCard.copy': '复制',
-  'meetingCard.join': '加入会议',
-  'meetingCard.checkIn': '签到',
-  'meetingCard.cancel': '取消会议',
-  'meetingCard.detail': '查看详情',
-  'meetingCard.statusUpcoming': '未开始',
-  'meetingCard.statusOngoing': '进行中',
-  'meetingCard.statusEnded': '已结束',
-  'meetingCard.statusCanceled': '已取消'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'meetingCard.title': 'Meeting',
-  'meetingCard.meetingNo': 'Meeting ID',
-  'meetingCard.organizer': 'Organizer',
-  'meetingCard.startTime': 'Start',
-  'meetingCard.endTime': 'End',
-  'meetingCard.location': 'Location',
-  'meetingCard.online': 'Online meeting',
-  'meetingCard.attendees': 'Attendees',
-  'meetingCard.attendeeUnit': 'people',
-  'meetingCard.copy': 'Copy',
-  'meetingCard.join': 'Join',
-  'meetingCard.checkIn': 'Check in',
-  'meetingCard.cancel': 'Cancel',
-  'meetingCard.detail': 'View details',
-  'meetingCard.statusUpcoming': 'Upcoming',
-  'meetingCard.statusOngoing': 'Ongoing',
-  'meetingCard.statusEnded': 'Ended',
-  'meetingCard.statusCanceled': 'Canceled'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'meetingCard.title': ['会议', 'Meeting'],
+  'meetingCard.meetingNo': ['会议号', 'Meeting ID'],
+  'meetingCard.organizer': ['组织者', 'Organizer'],
+  'meetingCard.startTime': ['开始时间', 'Start'],
+  'meetingCard.endTime': ['结束时间', 'End'],
+  'meetingCard.location': ['地点', 'Location'],
+  'meetingCard.online': ['线上会议', 'Online meeting'],
+  'meetingCard.attendees': ['参会人数', 'Attendees'],
+  'meetingCard.attendeeUnit': ['人', 'people'],
+  'meetingCard.copy': ['复制', 'Copy'],
+  'meetingCard.join': ['加入会议', 'Join'],
+  'meetingCard.checkIn': ['签到', 'Check in'],
+  'meetingCard.cancel': ['取消会议', 'Cancel'],
+  'meetingCard.detail': ['查看详情', 'View details'],
+  'meetingCard.statusUpcoming': ['未开始', 'Upcoming'],
+  'meetingCard.statusOngoing': ['进行中', 'Ongoing'],
+  'meetingCard.statusEnded': ['已结束', 'Ended'],
+  'meetingCard.statusCanceled': ['已取消', 'Canceled']
+})

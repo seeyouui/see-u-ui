@@ -1,13 +1,7 @@
-const zhCN = {
-  'cascader.placeholder': '请选择',
-  'cascader.confirmText': '确认',
-  'cascader.cancelText': '取消'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'cascader.placeholder': 'Please select',
-  'cascader.confirmText': 'Confirm',
-  'cascader.cancelText': 'Cancel'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'cascader.placeholder': ['请选择', 'Please select'],
+  'cascader.confirmText': ['确认', 'Confirm'],
+  'cascader.cancelText': ['取消', 'Cancel']
+})

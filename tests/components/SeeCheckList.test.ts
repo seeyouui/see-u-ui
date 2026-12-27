@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeCheckList from '../../uni_modules/see-u-ui/components/see-check-list/see-check-list.vue'
 
 const options = [
@@ -10,9 +11,7 @@ const options = [
 
 describe('SeeCheckList', () => {
   it('renders options and listbox role', () => {
-    const wrapper = mount(SeeCheckList, {
-      props: { title: '水果', options, modelValue: [1] }
-    })
+    const wrapper = mountWithProps(SeeCheckList, { title: '水果', options, modelValue: [1] })
     expect(wrapper.find('.see-check-list').attributes('role')).toBe('listbox')
     expect(wrapper.attributes('aria-multiselectable') || wrapper.find('.see-check-list').attributes('aria-multiselectable')).toBe('true')
     expect(wrapper.text()).toContain('水果')
@@ -22,9 +21,7 @@ describe('SeeCheckList', () => {
   })
 
   it('toggles multiple selection', async () => {
-    const wrapper = mount(SeeCheckList, {
-      props: { options, modelValue: [1] }
-    })
+    const wrapper = mountWithProps(SeeCheckList, { options, modelValue: [1] })
     const cells = wrapper.findAll('.see-cell')
     await cells[1].trigger('click')
     // Cell emits onClick via @click handler
@@ -43,9 +40,7 @@ describe('SeeCheckList', () => {
   })
 
   it('single select replaces value', async () => {
-    const wrapper = mount(SeeCheckList, {
-      props: { options, modelValue: 1, multiple: false }
-    })
+    const wrapper = mountWithProps(SeeCheckList, { options, modelValue: 1, multiple: false })
     await wrapper.findAll('.see-cell')[1].trigger('click')
     await wrapper.findAll('.see-cell')[1].trigger('tap')
     const updates = wrapper.emitted('update:modelValue')
@@ -54,21 +49,17 @@ describe('SeeCheckList', () => {
   })
 
   it('respects max', async () => {
-    const wrapper = mount(SeeCheckList, {
-      props: { options, modelValue: [1, 2], max: 2 }
-    })
+    const wrapper = mountWithProps(SeeCheckList, { options, modelValue: [1, 2], max: 2 })
     await wrapper.findAll('.see-cell')[0].trigger('click') // unselect 1 first path
     // try select disabled path separately; for max: start with [1] and try add 2 then 3 disabled
-    const w2 = mount(SeeCheckList, {
-      props: {
-        options: [
-          { value: 1, title: 'A' },
-          { value: 2, title: 'B' },
-          { value: 3, title: 'C' }
-        ],
-        modelValue: [1, 2],
-        max: 2
-      }
+    const w2 = mountWithProps(SeeCheckList, {
+      options: [
+        { value: 1, title: 'A' },
+        { value: 2, title: 'B' },
+        { value: 3, title: 'C' }
+      ],
+      modelValue: [1, 2],
+      max: 2
     })
     await w2.findAll('.see-cell')[2].trigger('click')
     await w2.findAll('.see-cell')[2].trigger('tap')
@@ -83,18 +74,14 @@ describe('SeeCheckList', () => {
   })
 
   it('emits onDisabledClick for disabled option', async () => {
-    const wrapper = mount(SeeCheckList, {
-      props: { options, modelValue: [] }
-    })
+    const wrapper = mountWithProps(SeeCheckList, { options, modelValue: [] })
     await wrapper.findAll('.see-cell')[2].trigger('click')
     await wrapper.findAll('.see-cell')[2].trigger('tap')
     expect(wrapper.emitted('onDisabledClick')?.[0]?.[0]).toMatchObject({ value: 3 })
   })
 
   it('applies inset via cell-group', () => {
-    const wrapper = mount(SeeCheckList, {
-      props: { options, isInset: true, title: '组' }
-    })
+    const wrapper = mountWithProps(SeeCheckList, { options, isInset: true, title: '组' })
     expect(wrapper.find('.see-cell-group--inset').exists()).toBe(true)
   })
 })
@@ -121,14 +108,14 @@ const checkedFlags = (wrapper: ReturnType<typeof mount>) =>
 
 describe('SeeCheckList regressions', () => {
   it('gives options a roving tabindex and removes disabled options from the tab order', () => {
-    const wrapper = mount(SeeCheckList, { props: { options: kbOptions, modelValue: [2] } })
+    const wrapper = mountWithProps(SeeCheckList, { options: kbOptions, modelValue: [2] })
     expect(wrapper.findAll('.see-cell').map((c) => c.attributes('tabindex'))).toEqual(['-1', '0', '-1', '-1'])
-    const first = mount(SeeCheckList, { props: { options: kbOptions, modelValue: [] } })
+    const first = mountWithProps(SeeCheckList, { options: kbOptions, modelValue: [] })
     expect(first.findAll('.see-cell').map((c) => c.attributes('tabindex'))).toEqual(['0', '-1', '-1', '-1'])
   })
 
   it('toggles with Enter or Space on H5, prevents default and ignores repeated keys', async () => {
-    const wrapper = mount(SeeCheckList, { props: { options: kbOptions, modelValue: [1] } })
+    const wrapper = mountWithProps(SeeCheckList, { options: kbOptions, modelValue: [1] })
     const cells = wrapper.findAll('.see-cell')
     const ev = await pressKey(cells[1].element, ' ')
     expect(ev.defaultPrevented).toBe(true)
@@ -169,24 +156,22 @@ describe('SeeCheckList regressions', () => {
   })
 
   it('shows only the first value in single mode when modelValue is an array', async () => {
-    const wrapper = mount(SeeCheckList, { props: { options: kbOptions, modelValue: [2, 1], multiple: false } })
+    const wrapper = mountWithProps(SeeCheckList, { options: kbOptions, modelValue: [2, 1], multiple: false })
     expect(checkedFlags(wrapper)).toEqual([false, true, false, false])
   })
 
   it('keeps a scalar modelValue as one selected value in multiple mode', async () => {
-    const wrapper = mount(SeeCheckList, { props: { options: kbOptions, modelValue: 1 } })
+    const wrapper = mountWithProps(SeeCheckList, { options: kbOptions, modelValue: 1 })
     expect(checkedFlags(wrapper)).toEqual([true, false, false, false])
     await wrapper.findAll('.see-cell')[1].trigger('click')
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([[1, 2]])
   })
 
   it('floors a fractional max', async () => {
-    const wrapper = mount(SeeCheckList, {
-      props: {
-        options: kbOptions,
-        modelValue: [1],
-        max: 1.5
-      }
+    const wrapper = mountWithProps(SeeCheckList, {
+      options: kbOptions,
+      modelValue: [1],
+      max: 1.5
     })
     await wrapper.findAll('.see-cell')[1].trigger('click')
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
@@ -194,13 +179,13 @@ describe('SeeCheckList regressions', () => {
 
   it('does not change the selection when disabled or readonly', async () => {
     for (const flag of ['isDisabled', 'isReadonly']) {
-      const wrapper = mount(SeeCheckList, { props: { options: kbOptions, modelValue: [1], [flag]: true } })
+      const wrapper = mountWithProps(SeeCheckList, { options: kbOptions, modelValue: [1], [flag]: true })
       await wrapper.findAll('.see-cell')[1].trigger('click')
       await pressKey(wrapper.findAll('.see-cell')[1].element, 'Enter')
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
       expect(wrapper.findAll('.see-cell').map((c) => c.attributes('tabindex'))).toEqual(['-1', '-1', '-1', '-1'])
     }
-    const ro = mount(SeeCheckList, { props: { options: kbOptions, isReadonly: true } })
+    const ro = mountWithProps(SeeCheckList, { options: kbOptions, isReadonly: true })
     expect(ro.find('.see-check-list').attributes('aria-readonly')).toBe('true')
   })
 

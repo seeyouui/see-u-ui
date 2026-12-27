@@ -6,7 +6,7 @@
 import { ref, provide, reactive, toRaw } from 'vue'
 import type { FormRule, FormItemInstance, FormContext, ValidateResult } from '../../shared/form-types'
 import { formKey } from '../../shared/form-keys'
-import { validateForm } from '../../shared/validate'
+import { sameFieldInput, validateForm } from '../../shared/validate'
 
 export interface UseFormOptions {
   /** 表单数据模型 */
@@ -91,48 +91,35 @@ export function useForm(options: UseFormOptions) {
 
   provide(formKey, formContext)
 
-  /** 校验整个表单 */
-  const validate = async (): Promise<ValidateResult> => {
-    const result = await validateForm(options.model, options.rules || {})
-    // 更新每个字段的校验状态（仅针对真正跑了规则的字段）
+  const fieldNames = (target: string | string[]) => (Array.isArray(target) ? target : [target])
+
+  /** 按完成顺序保留首条错误，重复目标仍逐次校验并完整返回结果。 */
+  const runValidation = async (targets?: string[]): Promise<ValidateResult> => {
+    const { model, rules } = formContext
+    const result = await validateForm(options.model, options.rules || {}, targets)
+    const firstError = new Map<string, string>()
+    for (const { field, message } of result.errors) {
+      if (!firstError.has(field)) firstError.set(field, message)
+    }
+    const requested = targets && new Set(targets)
     fields.value.forEach((field) => {
-      // 无规则字段保持中性，不误标 success
-      if (getRules(field.field).length === 0) return
-      const fieldErrors = result.errors.filter((e) => e.field === field.field)
-      if (fieldErrors.length > 0) {
-        field.validateStatus = 'error'
-        field.validateMessage = fieldErrors[0].message
-      } else {
-        field.validateStatus = 'success'
-        field.validateMessage = ''
-      }
+      const name = field.field
+      // 全量校验不标记无规则字段，局部校验只更新请求的字段。
+      if (requested ? !requested.has(name) : !getRules(name).length) return
+      if (!sameFieldInput(formContext, name, model, rules)) return
+      const message = firstError.get(name)
+      field.validateStatus = message === undefined ? 'success' : 'error'
+      field.validateMessage = message ?? ''
     })
     return result
   }
 
-  /** 校验指定字段 */
-  const validateField = async (targetFields: string | string[]): Promise<ValidateResult> => {
-    const fieldList = Array.isArray(targetFields) ? targetFields : [targetFields]
-    const result = await validateForm(options.model, options.rules || {}, fieldList)
-    // 更新目标字段的校验状态
-    fields.value.forEach((field) => {
-      if (fieldList.includes(field.field)) {
-        const fieldErrors = result.errors.filter((e) => e.field === field.field)
-        if (fieldErrors.length > 0) {
-          field.validateStatus = 'error'
-          field.validateMessage = fieldErrors[0].message
-        } else {
-          field.validateStatus = 'success'
-          field.validateMessage = ''
-        }
-      }
-    })
-    return result
-  }
+  const validate = () => runValidation()
+  const validateField = (target: string | string[]) => runValidation(fieldNames(target))
 
   /** 重置表单 */
   const resetFields = (targetFields?: string | string[]) => {
-    const fieldList = targetFields ? (Array.isArray(targetFields) ? targetFields : [targetFields]) : Object.keys(initialValues)
+    const fieldList = targetFields ? fieldNames(targetFields) : Object.keys(initialValues)
 
     fieldList.forEach((field) => {
       if (field in initialValues) {
@@ -146,10 +133,10 @@ export function useForm(options: UseFormOptions) {
 
   /** 清除校验状态 */
   const clearValidate = (targetFields?: string | string[]) => {
-    const fieldList = targetFields ? (Array.isArray(targetFields) ? targetFields : [targetFields]) : undefined
+    const requested = targetFields ? new Set(fieldNames(targetFields)) : undefined
 
     fields.value.forEach((field) => {
-      if (!fieldList || fieldList.includes(field.field)) {
+      if (!requested || requested.has(field.field)) {
         field.validateStatus = ''
         field.validateMessage = ''
       }

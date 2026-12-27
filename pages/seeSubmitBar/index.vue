@@ -15,10 +15,11 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n, toast } from '@/uni_modules/see-u-ui'
+import { toast } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/submitBar'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeSubmitBar')
+const { t } = useDemoI18n('navbar.seeSubmitBar', pageMessages)
 
 const price = ref(128.5)
 const tip = ref('')

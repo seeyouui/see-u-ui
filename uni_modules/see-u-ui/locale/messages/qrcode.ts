@@ -1,6 +1,1 @@
-const qrcode = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default qrcode
+export default { 'zh-CN': {}, en: {} }

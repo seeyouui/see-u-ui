@@ -1,14 +1,6 @@
-/**
- * SeeIcon 图标组件翻译 key
- */
-const zhCN = {
+import { defineMessages } from '../defineMessages'
+
+export default defineMessages({
   // 组件内部
-  'icon.component.placeholder': '这是see-icon组件'
-}
-
-const en = {
-  // Component internals
-  'icon.component.placeholder': 'This is the see-icon component'
-}
-
-export default { 'zh-CN': zhCN, en }
+  'icon.component.placeholder': ['这是see-icon组件', 'This is the see-icon component']
+})

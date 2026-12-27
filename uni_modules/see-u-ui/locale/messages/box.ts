@@ -1,8 +1,2 @@
-/**
- * SeeBox 盒子组件翻译 key
- */
-const zhCN = {}
-
-const en = {}
-
-export default { 'zh-CN': zhCN, en }
+/** SeeBox 盒子组件翻译 key */
+export default { 'zh-CN': {}, en: {} }

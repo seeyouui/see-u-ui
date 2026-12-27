@@ -36,10 +36,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/timeSelect'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeTimeSelect')
+const { t } = useDemoI18n('navbar.seeTimeSelect', pageMessages)
 
 const time1 = ref('09:30')
 const time2 = ref('')

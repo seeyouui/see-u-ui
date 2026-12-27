@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeAssetCard from '../../uni_modules/see-u-ui/components/see-asset-card/see-asset-card.vue'
 
 const base = {
@@ -15,12 +16,9 @@ const base = {
   status: 'inUse' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { expectDisabledActions, expectCopy, expectAria } = setupCardChecks('see-asset-card', (props) =>
+  mount(SeeAssetCard, { props: { ...base, ...props } })
+)
 
 describe('SeeAssetCard', () => {
   it('renders name, code, category, model, custodian, department, location, purchase date and value', () => {
@@ -67,23 +65,7 @@ describe('SeeAssetCard', () => {
   })
 
   it('copies asset code and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeAssetCard, { props: base })
-    await wrapper.find('.see-asset-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('ZC202612250001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['ZC202612250001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeAssetCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-asset-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeAssetCard, { props: { ...base, copyText: '复制编码' } })
-    expect(custom.find('.see-asset-card__copy-text').text()).toBe('复制编码')
+    await expectCopy('ZC202612250001', '复制编码')
   })
 
   it('in use and lent out show repair and return buttons with status; card tap emits onClick', async () => {
@@ -166,37 +148,11 @@ describe('SeeAssetCard', () => {
   })
 
   it('disabled blocks click, copy and actions; aria label resolves', async () => {
-    const wrapper = mount(SeeAssetCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-asset-card--disabled')
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    const buttons = wrapper.findAll('.see-asset-card__button')
-    await buttons[0].trigger('tap')
-    await buttons[1].trigger('tap')
-    ;(wrapper.vm as any).repair()
-    ;(wrapper.vm as any).returnAsset()
-    ;(wrapper.vm as any).copy()
-    expect(wrapper.emitted('onRepair')).toBeUndefined()
-    expect(wrapper.emitted('onReturn')).toBeUndefined()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    expect(wrapper.find('.see-asset-card__copy').exists()).toBe(false)
-    const di = mount(SeeAssetCard, { props: { ...base, status: 'idle', isDisabled: true } })
-    const ib = di.findAll('.see-asset-card__button')
-    await ib[0].trigger('tap')
-    await ib[1].trigger('tap')
-    ;(di.vm as any).borrow()
-    ;(di.vm as any).claim()
-    expect(di.emitted('onBorrow')).toBeUndefined()
-    expect(di.emitted('onClaim')).toBeUndefined()
-    const dm = mount(SeeAssetCard, { props: { ...base, status: 'maintenance', isDisabled: true } })
-    await dm.find('.see-asset-card__button').trigger('tap')
-    expect(dm.emitted('onDetail')).toBeUndefined()
-    const aria = mount(SeeAssetCard, { props: { ...base, ariaLabel: '我的资产' } })
-    expect(aria.attributes('aria-label')).toBe('我的资产')
-    const auto = mount(SeeAssetCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Asset MacBook Pro 14 ZC202612250001 In use')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-asset-card__button').attributes('role')).toBe('button')
-    expect(auto.find('.see-asset-card__copy').attributes('role')).toBe('button')
+    await expectDisabledActions((status) => mount(SeeAssetCard, { props: { ...base, status, isDisabled: true } }), {
+      buttons: { inUse: 2, idle: 2, maintenance: 1, lentOut: 2, scrapped: 1 },
+      methods: ['claim', 'borrow', 'returnAsset', 'repair'],
+      events: ['onClaim', 'onBorrow', 'onReturn', 'onRepair', 'onDetail']
+    })
+    expectAria('我的资产', 'Asset MacBook Pro 14 ZC202612250001 In use')
   })
 })

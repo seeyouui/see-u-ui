@@ -76,8 +76,9 @@
  * @tutorial https://www.seeuui.cn/components/flight-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { FlightCardStatus, SeeFlightCardEmits, SeeFlightCardExpose, SeeFlightCardProps } from './type'
+import { useSingleActionCard } from '../../utils/shared/record-card'
+import { toCount } from '../../utils/shared/card-values'
+import type { SeeFlightCardEmits, SeeFlightCardExpose, SeeFlightCardProps } from './type'
 
 defineOptions({ name: 'SeeFlightCard' })
 
@@ -105,17 +106,21 @@ const props = withDefaults(defineProps<SeeFlightCardProps>(), {
 })
 
 const emit = defineEmits<SeeFlightCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: FlightCardStatus[] = ['scheduled', 'boarding', 'departed', 'arrived', 'delayed', 'cancelled']
-
-const resolvedStatus = computed<FlightCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'scheduled'))
-
-const toCount = (value: unknown) => {
-  const n = Number(value)
-  if (!Number.isFinite(n)) return 0
-  return Math.max(0, Math.floor(n))
-}
+const { t, resolvedStatus, statusText, handleClick, resolvedButton, handleAction, canAct } = useSingleActionCard(
+  props,
+  emit,
+  'flightCard',
+  'scheduled',
+  {
+    scheduled: 'detail',
+    boarding: 'boardingPass',
+    departed: 'detail',
+    arrived: 'detail',
+    delayed: 'detail',
+    cancelled: 'cancelled'
+  },
+  ['cancelled']
+)
 
 const stopsValue = computed(() => toCount(props.stops))
 const dayOffsetValue = computed(() => toCount(props.dayOffset))
@@ -124,41 +129,10 @@ const stopsText = computed(() =>
   stopsValue.value === 0 ? t('flightCard.direct') : t('flightCard.stops').replace('{count}', String(stopsValue.value))
 )
 
-const statusText = computed(() => {
-  const map: Record<FlightCardStatus, string> = {
-    scheduled: 'flightCard.statusScheduled',
-    boarding: 'flightCard.statusBoarding',
-    departed: 'flightCard.statusDeparted',
-    arrived: 'flightCard.statusArrived',
-    delayed: 'flightCard.statusDelayed',
-    cancelled: 'flightCard.statusCancelled'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedButton = computed(() => {
-  if (props.buttonText) return props.buttonText
-  if (resolvedStatus.value === 'cancelled') return t('flightCard.cancelled')
-  if (resolvedStatus.value === 'boarding') return t('flightCard.boardingPass')
-  return t('flightCard.detail')
-})
-
-const canAct = computed(() => !props.isDisabled && resolvedStatus.value !== 'cancelled')
-
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('flightCard.title'), props.flightNo, props.fromCode, props.toCode, props.departTime, statusText.value].filter(Boolean).join(' ')
 })
-
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleAction = () => {
-  if (!canAct.value) return
-  emit('onAction', resolvedStatus.value)
-}
 
 defineExpose<SeeFlightCardExpose>({
   get status() {
@@ -174,23 +148,9 @@ defineExpose<SeeFlightCardExpose>({
 </script>
 
 <style lang="scss" scoped>
-.see-flight-card {
-  padding: 24rpx;
-  border-radius: 20rpx;
-  background: #fff;
-  box-sizing: border-box;
-}
+@import '../../utils/shared/_record-card.scss';
 
-.see-flight-card--disabled {
-  opacity: 0.55;
-}
-
-.see-flight-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
-}
+@include see-card-frame('.see-flight-card', $themed: false);
 
 .see-flight-card__flight {
   display: flex;
@@ -215,30 +175,16 @@ defineExpose<SeeFlightCardExpose>({
   color: #1d2129;
 }
 
-.see-flight-card__status {
-  flex-shrink: 0;
-  padding: 4rpx 14rpx;
-  border-radius: 8rpx;
-  font-size: 22rpx;
-  color: #165dff;
-  background: #e8f3ff;
-}
-
-.see-flight-card--boarding .see-flight-card__status {
-  color: #00b42a;
-  background: #e8ffea;
-}
-
-.see-flight-card--delayed .see-flight-card__status {
-  color: #ff7d00;
-  background: #fff7e8;
-}
-
-.see-flight-card--cancelled .see-flight-card__status,
-.see-flight-card--arrived .see-flight-card__status {
-  color: #86909c;
-  background: #f2f3f5;
-}
+@include see-card-statuses(
+  '.see-flight-card',
+  primary,
+  (
+    boarding: success,
+    delayed: warning,
+    cancelled arrived: muted
+  ),
+  $themed: false
+);
 
 .see-flight-card__date {
   margin-top: 8rpx;
@@ -365,37 +311,5 @@ defineExpose<SeeFlightCardExpose>({
   margin-top: 20rpx;
 }
 
-.see-flight-card__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 140rpx;
-  padding: 10rpx 28rpx;
-  border: 1rpx solid #165dff;
-  border-radius: 999rpx;
-  background: #fff;
-  box-sizing: border-box;
-}
-
-.see-flight-card__button-text {
-  font-size: 26rpx;
-  color: #165dff;
-}
-
-.see-flight-card--boarding .see-flight-card__button {
-  background: #165dff;
-}
-
-.see-flight-card--boarding .see-flight-card__button-text {
-  color: #fff;
-}
-
-.see-flight-card__button--disabled {
-  border-color: #e5e6eb;
-  background: #f2f3f5;
-}
-
-.see-flight-card__button--disabled .see-flight-card__button-text {
-  color: #c9cdd4;
-}
+@include see-card-single-action('.see-flight-card', boarding);
 </style>

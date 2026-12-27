@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import { nextTick } from 'vue'
 import SeePicker from '../../uni_modules/see-u-ui/components/see-picker/see-picker.vue'
 
@@ -18,32 +18,26 @@ describe('SeePicker', () => {
   })
 
   it('renders trigger and defaults to first column label when empty', () => {
-    const wrapper = mount(SeePicker, {
-      props: { columns: singleColumns, placeholder: '请选择水果' }
-    })
+    const wrapper = mountWithProps(SeePicker, { columns: singleColumns, placeholder: '请选择水果' })
     expect(wrapper.find('.see-picker__trigger').exists()).toBe(true)
     // empty modelValue initializes to first option text
     expect(wrapper.text()).toContain('苹果')
   })
 
   it('shows selected label for modelValue', () => {
-    const wrapper = mount(SeePicker, {
-      props: { columns: singleColumns, modelValue: 'banana' }
-    })
+    const wrapper = mountWithProps(SeePicker, { columns: singleColumns, modelValue: 'banana' })
     expect(wrapper.text()).toContain('香蕉')
   })
 
   it('opens overlay on trigger click', async () => {
-    const wrapper = mount(SeePicker, { props: { columns: singleColumns } })
+    const wrapper = mountWithProps(SeePicker, { columns: singleColumns })
     await wrapper.find('.see-picker__trigger').trigger('click')
     await nextTick()
     expect(wrapper.find('.see-picker__overlay').exists()).toBe(true)
   })
 
   it('does not open when disabled', async () => {
-    const wrapper = mount(SeePicker, {
-      props: { columns: singleColumns, isDisabled: true }
-    })
+    const wrapper = mountWithProps(SeePicker, { columns: singleColumns, isDisabled: true })
     const trigger = wrapper.find('.see-picker__trigger')
     expect(trigger.classes()).toContain('is-disabled')
     await trigger.trigger('click')
@@ -52,7 +46,7 @@ describe('SeePicker', () => {
   })
 
   it('emits onCancel when overlay clicked', async () => {
-    const wrapper = mount(SeePicker, { props: { columns: singleColumns } })
+    const wrapper = mountWithProps(SeePicker, { columns: singleColumns })
     await wrapper.find('.see-picker__trigger').trigger('click')
     await nextTick()
     await wrapper.find('.see-picker__overlay').trigger('click')
@@ -60,9 +54,7 @@ describe('SeePicker', () => {
   })
 
   it('confirm emits update:modelValue and onConfirm', async () => {
-    const wrapper = mount(SeePicker, {
-      props: { columns: singleColumns, modelValue: 'apple' }
-    })
+    const wrapper = mountWithProps(SeePicker, { columns: singleColumns, modelValue: 'apple' })
     await wrapper.find('.see-picker__trigger').trigger('click')
     await nextTick()
     vi.advanceTimersByTime(50)
@@ -73,9 +65,7 @@ describe('SeePicker', () => {
   })
 
   it('exposes open/close/getValue', () => {
-    const wrapper = mount(SeePicker, {
-      props: { columns: singleColumns, modelValue: 'orange' }
-    })
+    const wrapper = mountWithProps(SeePicker, { columns: singleColumns, modelValue: 'orange' })
     const vm = wrapper.vm as any
     expect(typeof vm.open).toBe('function')
     expect(typeof vm.close).toBe('function')
@@ -84,25 +74,19 @@ describe('SeePicker', () => {
   })
 
   it('applies size class', () => {
-    const wrapper = mount(SeePicker, {
-      props: { columns: singleColumns, size: 'large' }
-    })
+    const wrapper = mountWithProps(SeePicker, { columns: singleColumns, size: 'large' })
     expect(wrapper.classes()).toContain('see-picker--large')
   })
 
   it('windows large columns to fewer option nodes (compat for small columns)', async () => {
     const makeCol = (n: number) => Array.from({ length: n }, (_, i) => ({ value: 'v' + i, text: 't' + i }))
-    const large = mount(SeePicker, {
-      props: { columns: [makeCol(100), makeCol(100), makeCol(100)], modelValue: ['v0', 'v0', 'v0'] }
-    })
+    const large = mountWithProps(SeePicker, { columns: [makeCol(100), makeCol(100), makeCol(100)], modelValue: ['v0', 'v0', 'v0'] })
     await large.find('.see-picker__trigger').trigger('click')
     await nextTick()
     const largeNodes = large.findAll('.see-picker__option').length
     large.unmount()
 
-    const small = mount(SeePicker, {
-      props: { columns: [makeCol(20), makeCol(20), makeCol(20)], modelValue: ['v0', 'v0', 'v0'] }
-    })
+    const small = mountWithProps(SeePicker, { columns: [makeCol(20), makeCol(20), makeCol(20)], modelValue: ['v0', 'v0', 'v0'] })
     await small.find('.see-picker__trigger').trigger('click')
     await nextTick()
     const smallNodes = small.findAll('.see-picker__option').length
@@ -114,7 +98,7 @@ describe('SeePicker', () => {
   })
 
   it('open then close before open delay does not bounce popup visible', async () => {
-    const wrapper = mount(SeePicker, { props: { columns: singleColumns } })
+    const wrapper = mountWithProps(SeePicker, { columns: singleColumns })
     await wrapper.find('.see-picker__trigger').trigger('click')
     await nextTick()
     expect(wrapper.find('.see-picker__overlay').exists()).toBe(true)
@@ -131,7 +115,7 @@ describe('SeePicker', () => {
   })
 
   it('close then reopen cancels pending close timer', async () => {
-    const wrapper = mount(SeePicker, { props: { columns: singleColumns } })
+    const wrapper = mountWithProps(SeePicker, { columns: singleColumns })
     const vm = wrapper.vm as any
     vm.open()
     await nextTick()
@@ -150,7 +134,7 @@ describe('SeePicker', () => {
   })
 
   it('clears open/close timers on unmount without throwing', async () => {
-    const wrapper = mount(SeePicker, { props: { columns: singleColumns } })
+    const wrapper = mountWithProps(SeePicker, { columns: singleColumns })
     await wrapper.find('.see-picker__trigger').trigger('click')
     await nextTick()
     wrapper.unmount()

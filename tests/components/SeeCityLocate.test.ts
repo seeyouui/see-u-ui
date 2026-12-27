@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeCityLocate from '../../uni_modules/see-u-ui/components/see-city-locate/see-city-locate.vue'
 import { builtinCities, defaultHotCities } from '../../uni_modules/see-u-ui/components/see-city-locate/city-data'
 import { createI18n } from '../../uni_modules/see-u-ui/locale'
@@ -17,30 +18,22 @@ describe('SeeCityLocate', () => {
   })
 
   it('搜索框显示', () => {
-    const wrapper = mount(SeeCityLocate, {
-      props: { isShowSearch: true }
-    })
+    const wrapper = mountWithProps(SeeCityLocate, { isShowSearch: true })
     expect(wrapper.find('.see-city-locate__search').exists()).toBe(true)
   })
 
   it('搜索框隐藏', () => {
-    const wrapper = mount(SeeCityLocate, {
-      props: { isShowSearch: false }
-    })
+    const wrapper = mountWithProps(SeeCityLocate, { isShowSearch: false })
     expect(wrapper.find('.see-city-locate__search').exists()).toBe(false)
   })
 
   it('定位区域显示', () => {
-    const wrapper = mount(SeeCityLocate, {
-      props: { isShowLocation: true }
-    })
+    const wrapper = mountWithProps(SeeCityLocate, { isShowLocation: true })
     expect(wrapper.find('.see-city-locate__location').exists()).toBe(true)
   })
 
   it('定位区域隐藏', () => {
-    const wrapper = mount(SeeCityLocate, {
-      props: { isShowLocation: false }
-    })
+    const wrapper = mountWithProps(SeeCityLocate, { isShowLocation: false })
     expect(wrapper.find('.see-city-locate__location').exists()).toBe(false)
   })
 
@@ -56,9 +49,7 @@ describe('SeeCityLocate', () => {
       { id: 'custom1', name: '自定义1', level: 'city' as const },
       { id: 'custom2', name: '自定义2', level: 'city' as const }
     ]
-    const wrapper = mount(SeeCityLocate, {
-      props: { hotCities: customHot }
-    })
+    const wrapper = mountWithProps(SeeCityLocate, { hotCities: customHot })
     expect(wrapper.text()).toContain('自定义1')
     expect(wrapper.text()).toContain('自定义2')
   })
@@ -99,39 +90,29 @@ describe('SeeCityLocate', () => {
       { id: 'c1', name: '城市A', firstLetter: 'A', level: 'city' as const },
       { id: 'c2', name: '城市B', firstLetter: 'B', level: 'city' as const }
     ]
-    const wrapper = mount(SeeCityLocate, {
-      props: { cities: customCities }
-    })
+    const wrapper = mountWithProps(SeeCityLocate, { cities: customCities })
     expect(wrapper.text()).toContain('城市A')
     expect(wrapper.text()).toContain('城市B')
   })
 
   it('自定义搜索占位文字', () => {
-    const wrapper = mount(SeeCityLocate, {
-      props: { searchPlaceholder: '输入城市名' }
-    })
+    const wrapper = mountWithProps(SeeCityLocate, { searchPlaceholder: '输入城市名' })
     const input = wrapper.find('.see-city-locate__search-input')
     expect(input.attributes('placeholder')).toBe('输入城市名')
   })
 
   it('自定义定位文字', () => {
-    const wrapper = mount(SeeCityLocate, {
-      props: { locateText: '获取位置...' }
-    })
+    const wrapper = mountWithProps(SeeCityLocate, { locateText: '获取位置...' })
     expect(wrapper.text()).toContain('获取位置...')
   })
 
   it('空城市数据不崩溃', () => {
-    const wrapper = mount(SeeCityLocate, {
-      props: { cities: [], hotCities: [] }
-    })
+    const wrapper = mountWithProps(SeeCityLocate, { cities: [], hotCities: [] })
     expect(wrapper.find('.see-city-locate').exists()).toBe(true)
   })
 
   it('最近访问区域显示', () => {
-    const wrapper = mount(SeeCityLocate, {
-      props: { isShowHistory: true }
-    })
+    const wrapper = mountWithProps(SeeCityLocate, { isShowHistory: true })
     // 初始状态没有最近访问
     expect(wrapper.find('.see-city-locate__history').exists()).toBe(false)
   })
@@ -232,15 +213,15 @@ describe('SeeCityLocate regression (batch 26)', () => {
 
   it('handles non-array or null-entry cached history and normalizes invalid maxHistory', async () => {
     uniAny.getStorageSync = vi.fn(() => JSON.stringify([null, { id: 'missing-name' }, ...builtinCities.slice(0, 5)]))
-    const w = mount(SeeCityLocate, { props: { maxHistory: 2.7 } })
+    const w = mountWithProps(SeeCityLocate, { maxHistory: 2.7 })
     await w.vm.$nextTick()
     expect(w.findAll('.see-city-locate__history-item')).toHaveLength(2)
 
-    const wNaN = mount(SeeCityLocate, { props: { maxHistory: NaN } })
+    const wNaN = mountWithProps(SeeCityLocate, { maxHistory: NaN })
     await wNaN.vm.$nextTick()
     expect(wNaN.findAll('.see-city-locate__history-item')).toHaveLength(5)
 
-    const wNeg = mount(SeeCityLocate, { props: { maxHistory: -1 } })
+    const wNeg = mountWithProps(SeeCityLocate, { maxHistory: -1 })
     await wNeg.vm.$nextTick()
     expect(wNeg.findAll('.see-city-locate__history-item')).toHaveLength(5)
 

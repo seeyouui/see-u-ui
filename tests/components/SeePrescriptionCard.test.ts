@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeePrescriptionCard from '../../uni_modules/see-u-ui/components/see-prescription-card/see-prescription-card.vue'
 
 const base = {
@@ -16,12 +17,9 @@ const base = {
   status: 'approved' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { expectDisabledActions, expectCopy, expectAria } = setupCardChecks('see-prescription-card', (props) =>
+  mount(SeePrescriptionCard, { props: { ...base, ...props } })
+)
 
 const buttonsOf = (wrapper: ReturnType<typeof mount>) => wrapper.findAll('.see-prescription-card__button-text').map((n) => n.text())
 
@@ -83,23 +81,7 @@ describe('SeePrescriptionCard', () => {
   })
 
   it('copies prescription number and emits onCopy on success only', async () => {
-    const wrapper = mount(SeePrescriptionCard, { props: base })
-    await wrapper.find('.see-prescription-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('RX20261225001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['RX20261225001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeePrescriptionCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-prescription-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeePrescriptionCard, { props: { ...base, copyText: '复制编号' } })
-    expect(custom.find('.see-prescription-card__copy-text').text()).toBe('复制编号')
+    await expectCopy('RX20261225001', '复制编号')
   })
 
   it('approved shows dispense; card tap emits onClick', async () => {
@@ -163,35 +145,11 @@ describe('SeePrescriptionCard', () => {
   })
 
   it('disabled blocks click, copy and actions; aria label resolves', async () => {
-    const wrapper = mount(SeePrescriptionCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-prescription-card--disabled')
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    await wrapper.find('.see-prescription-card__button').trigger('tap')
-    const vm = wrapper.vm as any
-    vm.dispense()
-    vm.copy()
-    expect(wrapper.emitted('onDispense')).toBeUndefined()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    expect(wrapper.find('.see-prescription-card__copy').exists()).toBe(false)
-    const cases: Array<[string, string[]]> = [
-      ['pending', ['detail']],
-      ['rejected', ['detail']],
-      ['dispensed', ['detail', 'reorder']],
-      ['expired', ['detail', 'reorder']]
-    ]
-    for (const [status, methods] of cases) {
-      const w = mount(SeePrescriptionCard, { props: { ...base, status: status as any, isDisabled: true } })
-      for (const b of w.findAll('.see-prescription-card__button')) await b.trigger('tap')
-      for (const m of methods) (w.vm as any)[m]()
-      for (const ev of ['onDetail', 'onReorder', 'onDispense']) expect(w.emitted(ev)).toBeUndefined()
-    }
-    const aria = mount(SeePrescriptionCard, { props: { ...base, ariaLabel: '我的处方' } })
-    expect(aria.attributes('aria-label')).toBe('我的处方')
-    const auto = mount(SeePrescriptionCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Prescription 上呼吸道感染 RX20261225001 Approved')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-prescription-card__button').attributes('role')).toBe('button')
-    expect(auto.find('.see-prescription-card__copy').attributes('role')).toBe('button')
+    await expectDisabledActions((status) => mount(SeePrescriptionCard, { props: { ...base, status, isDisabled: true } }), {
+      buttons: { pending: 1, approved: 1, dispensed: 2, expired: 2, rejected: 1 },
+      methods: ['dispense', 'reorder', 'detail'],
+      events: ['onDispense', 'onReorder', 'onDetail']
+    })
+    expectAria('我的处方', 'Prescription 上呼吸道感染 RX20261225001 Approved')
   })
 })

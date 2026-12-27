@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeParcelCard from '../../uni_modules/see-u-ui/components/see-parcel-card/see-parcel-card.vue'
 
 const base = {
@@ -13,12 +14,9 @@ const base = {
   status: 'arrived' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { expectDisabledActions, expectCopy, expectAria } = setupCardChecks('see-parcel-card', (props) =>
+  mount(SeeParcelCard, { props: { ...base, ...props } })
+)
 
 describe('SeeParcelCard', () => {
   it('renders courier, tracking no, pickup code, location, recipient and times', () => {
@@ -54,23 +52,7 @@ describe('SeeParcelCard', () => {
   })
 
   it('copies tracking number and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeParcelCard, { props: base })
-    await wrapper.find('.see-parcel-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('SF1234567890123')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['SF1234567890123']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeParcelCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-parcel-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeParcelCard, { props: { ...base, copyText: '复制单号' } })
-    expect(custom.find('.see-parcel-card__copy-text').text()).toBe('复制单号')
+    await expectCopy('SF1234567890123', '复制单号')
   })
 
   it('arrived and overdue show show-code and pickup buttons with status; card tap emits onClick', async () => {
@@ -146,33 +128,11 @@ describe('SeeParcelCard', () => {
   })
 
   it('disabled blocks click, copy and actions; aria label resolves', async () => {
-    const wrapper = mount(SeeParcelCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-parcel-card--disabled')
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    const buttons = wrapper.findAll('.see-parcel-card__button')
-    await buttons[0].trigger('tap')
-    await buttons[1].trigger('tap')
-    ;(wrapper.vm as any).showCode()
-    ;(wrapper.vm as any).pickup()
-    ;(wrapper.vm as any).copy()
-    expect(wrapper.emitted('onShowCode')).toBeUndefined()
-    expect(wrapper.emitted('onPickup')).toBeUndefined()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    expect(wrapper.find('.see-parcel-card__copy').exists()).toBe(false)
-    const dt = mount(SeeParcelCard, { props: { ...base, status: 'inTransit', isDisabled: true } })
-    await dt.find('.see-parcel-card__button').trigger('tap')
-    ;(dt.vm as any).track()
-    expect(dt.emitted('onTrack')).toBeUndefined()
-    const dp = mount(SeeParcelCard, { props: { ...base, status: 'pickedUp', isDisabled: true } })
-    await dp.find('.see-parcel-card__button').trigger('tap')
-    expect(dp.emitted('onDetail')).toBeUndefined()
-    const aria = mount(SeeParcelCard, { props: { ...base, ariaLabel: '我的包裹' } })
-    expect(aria.attributes('aria-label')).toBe('我的包裹')
-    const auto = mount(SeeParcelCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Parcel 顺丰速运 SF1234567890123 Ready for pickup')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-parcel-card__button').attributes('role')).toBe('button')
-    expect(auto.find('.see-parcel-card__copy').attributes('role')).toBe('button')
+    await expectDisabledActions((status) => mount(SeeParcelCard, { props: { ...base, status, isDisabled: true } }), {
+      buttons: { inTransit: 1, arrived: 2, pickedUp: 1, overdue: 2, returned: 1 },
+      methods: ['track', 'pickup', 'showCode'],
+      events: ['onTrack', 'onPickup', 'onShowCode', 'onDetail']
+    })
+    expectAria('我的包裹', 'Parcel 顺丰速运 SF1234567890123 Ready for pickup')
   })
 })

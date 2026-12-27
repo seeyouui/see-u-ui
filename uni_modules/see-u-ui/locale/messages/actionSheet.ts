@@ -1,12 +1,5 @@
-/**
- * SeeActionSheet 操作菜单组件翻译 key
- */
-const zhCN = {
-  'actionSheet.cancel': '取消'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'actionSheet.cancel': 'Cancel'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'actionSheet.cancel': ['取消', 'Cancel']
+})

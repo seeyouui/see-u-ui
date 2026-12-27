@@ -39,34 +39,18 @@
         <text class="see-gym-card__remaining-text">{{ remainingText }}</text>
       </view>
     </view>
-    <view v-if="showActions" class="see-gym-card__footer">
+    <view v-if="isShowActions" class="see-gym-card__footer">
       <view
+        v-for="button in buttons"
+        :key="button.id"
         class="see-gym-card__button"
-        :class="[
-          secondaryAction === 'cancel' ? 'see-gym-card__button--cancel' : 'see-gym-card__button--detail',
-          { 'see-gym-card__button--disabled': isDisabled }
-        ]"
+        :class="[button.buttonClass, { 'see-gym-card__button--disabled': isDisabled }]"
         role="button"
         :aria-disabled="isDisabled"
-        :aria-label="secondaryAction === 'cancel' ? resolvedCancel : resolvedDetail"
-        @tap.stop="secondaryAction === 'cancel' ? handleCancel() : handleDetail()"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
       >
-        <text
-          class="see-gym-card__button-text"
-          :class="secondaryAction === 'cancel' ? 'see-gym-card__button-text--cancel' : 'see-gym-card__button-text--detail'"
-        >
-          {{ secondaryAction === 'cancel' ? resolvedCancel : resolvedDetail }}
-        </text>
-      </view>
-      <view
-        class="see-gym-card__button see-gym-card__button--primary"
-        :class="{ 'see-gym-card__button--disabled': isDisabled }"
-        role="button"
-        :aria-disabled="isDisabled"
-        :aria-label="primaryLabel"
-        @tap.stop="handlePrimary"
-      >
-        <text class="see-gym-card__button-text see-gym-card__button-text--primary">{{ primaryLabel }}</text>
+        <text class="see-gym-card__button-text" :class="button.textClass">{{ button.label }}</text>
       </view>
     </view>
   </view>
@@ -79,8 +63,9 @@
  * @tutorial https://www.seeuui.cn/components/gym-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { GymCardStatus, SeeGymCardEmits, SeeGymCardExpose, SeeGymCardProps } from './type'
+import { useRecordCard, useCardCopy } from '../../utils/shared/record-card'
+import { formatCardValue } from '../../utils/shared/card-values'
+import type { SeeGymCardEmits, SeeGymCardExpose, SeeGymCardProps } from './type'
 
 defineOptions({ name: 'SeeGymCard' })
 
@@ -109,153 +94,52 @@ const props = withDefaults(defineProps<SeeGymCardProps>(), {
 })
 
 const emit = defineEmits<SeeGymCardEmits>()
-const { t } = useI18n()
+const card = useRecordCard(props, emit, 'gymCard', ['active', 'booked', 'checkedIn', 'completed', 'expired', 'frozen'])
+const { t, resolvedStatus, statusText, handleClick } = card
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'cardCode', () => t('gymCard.copy'))
 
-const STATUSES: GymCardStatus[] = ['active', 'booked', 'checkedIn', 'completed', 'expired', 'frozen']
-
-const resolvedStatus = computed<GymCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'active'))
-
-const showActions = computed(() => props.isShowActions)
-
-const isPresent = (v: unknown) => v !== '' && v !== null && v !== undefined && !(typeof v === 'number' && !Number.isFinite(v))
-
-const parseNumber = (v: unknown): number | null => {
-  if (typeof v === 'number') return Number.isFinite(v) ? v : null
-  if (typeof v !== 'string') return null
-  const text = v.trim()
-  if (!text) return null
-  const num = Number(text)
-  return Number.isFinite(num) ? num : null
-}
-
-const remainingText = computed(() => {
-  const v = props.remaining
-  if (!isPresent(v)) return ''
-  const num = parseNumber(v)
-  if (num !== null) {
-    if (num < 0) return ''
+const remainingText = computed(() =>
+  formatCardValue(props.remaining, (n) => {
     const key = props.remainingUnit === 'days' ? 'gymCard.remainingDays' : 'gymCard.remainingSessions'
-    return t(key, { count: Math.floor(num) })
-  }
-  return typeof v === 'string' ? v.trim() : ''
-})
-
-const statusText = computed(() => {
-  const map: Record<GymCardStatus, string> = {
-    active: 'gymCard.statusActive',
-    booked: 'gymCard.statusBooked',
-    checkedIn: 'gymCard.statusCheckedIn',
-    completed: 'gymCard.statusCompleted',
-    expired: 'gymCard.statusExpired',
-    frozen: 'gymCard.statusFrozen'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedBook = computed(() => props.bookText || t('gymCard.book'))
-
-const resolvedCancel = computed(() => props.cancelText || t('gymCard.cancel'))
-
-const resolvedCheckIn = computed(() => props.checkInText || t('gymCard.checkIn'))
-
-const resolvedRenew = computed(() => props.renewText || t('gymCard.renew'))
-
-const resolvedUnfreeze = computed(() => props.unfreezeText || t('gymCard.unfreeze'))
-
-const resolvedReview = computed(() => props.reviewText || t('gymCard.review'))
-
-const resolvedDetail = computed(() => props.detailText || t('gymCard.detail'))
-
-const resolvedCopy = computed(() => props.copyText || t('gymCard.copy'))
-
-const secondaryAction = computed(() => (resolvedStatus.value === 'booked' ? 'cancel' : 'detail'))
-
-const primaryLabel = computed(() => {
-  const s = resolvedStatus.value
-  if (s === 'booked') return resolvedCheckIn.value
-  if (s === 'expired') return resolvedRenew.value
-  if (s === 'frozen') return resolvedUnfreeze.value
-  if (s === 'checkedIn' || s === 'completed') return resolvedReview.value
-  return resolvedBook.value
-})
-
-const canCopy = computed(() => props.isCopyable && !!props.cardCode && !props.isDisabled)
+    return t(key, { count: Math.floor(n) })
+  })
+)
 
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('gymCard.title'), props.venue, props.cardCode, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleBook = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'active') return
-  emit('onBook', resolvedStatus.value)
-}
-
-const handleCancel = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'booked') return
-  emit('onCancel', resolvedStatus.value)
-}
-
-const handleCheckIn = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'booked') return
-  emit('onCheckIn', resolvedStatus.value)
-}
-
-const handleRenew = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'expired') return
-  emit('onRenew', resolvedStatus.value)
-}
-
-const handleUnfreeze = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'frozen') return
-  emit('onUnfreeze', resolvedStatus.value)
-}
-
-const handleReview = () => {
-  const s = resolvedStatus.value
-  if (props.isDisabled || (s !== 'checkedIn' && s !== 'completed')) return
-  emit('onReview', s)
-}
-
-const handleDetail = () => {
-  if (props.isDisabled || resolvedStatus.value === 'booked') return
-  emit('onDetail', resolvedStatus.value)
-}
-
-const handlePrimary = () => {
-  const s = resolvedStatus.value
-  if (s === 'booked') return handleCheckIn()
-  if (s === 'expired') return handleRenew()
-  if (s === 'frozen') return handleUnfreeze()
-  if (s === 'checkedIn' || s === 'completed') return handleReview()
-  return handleBook()
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const code = String(props.cardCode)
-  uni.setClipboardData({
-    data: code,
-    success: () => emit('onCopy', code)
-  })
-}
+const { buttons, run } = card.useActions(
+  {
+    book: (status) => emit('onBook', status),
+    cancel: (status) => emit('onCancel', status),
+    checkIn: (status) => emit('onCheckIn', status),
+    renew: (status) => emit('onRenew', status),
+    unfreeze: (status) => emit('onUnfreeze', status),
+    review: (status) => emit('onReview', status),
+    detail: (status) => emit('onDetail', status)
+  },
+  (status) => {
+    if (status === 'booked') return ['cancel', ['checkIn', 'primary']]
+    if (status === 'expired') return ['detail', ['renew', 'primary']]
+    if (status === 'frozen') return ['detail', ['unfreeze', 'primary']]
+    if (status === 'checkedIn' || status === 'completed') return ['detail', ['review', 'primary']]
+    return ['detail', ['book', 'primary']]
+  }
+)
 
 defineExpose<SeeGymCardExpose>({
   get status() {
     return resolvedStatus.value
   },
-  book: handleBook,
-  cancel: handleCancel,
-  checkIn: handleCheckIn,
-  renew: handleRenew,
-  unfreeze: handleUnfreeze,
-  review: handleReview,
-  detail: handleDetail,
+  book: () => run('book'),
+  cancel: () => run('cancel'),
+  checkIn: () => run('checkIn'),
+  renew: () => run('renew'),
+  unfreeze: () => run('unfreeze'),
+  review: () => run('review'),
+  detail: () => run('detail'),
   copy: handleCopy
 })
 </script>
@@ -274,44 +158,23 @@ defineExpose<SeeGymCardExpose>({
 }
 
 .see-gym-card__title {
-  overflow: hidden;
-  font-size: 32rpx;
-  font-weight: 600;
-  color: var(--see-main-color, #1d2129);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-title($flex: false);
 }
 
 .see-gym-card__plan {
   @include see-card-badge;
 }
 
-.see-gym-card__status {
-  @include see-card-status;
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
-
-.see-gym-card--active .see-gym-card__status {
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-gym-card--booked .see-gym-card__status {
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
-
-.see-gym-card--checkedIn .see-gym-card__status,
-.see-gym-card--completed .see-gym-card__status {
-  color: var(--see-success-dark, #00b42a);
-  background: var(--see-success-light, #e8ffea);
-}
-
-.see-gym-card--expired .see-gym-card__status {
-  color: var(--see-error-dark, #f53f3f);
-  background: var(--see-error-light, #ffece8);
-}
+@include see-card-statuses(
+  '.see-gym-card',
+  muted,
+  (
+    active: primary,
+    booked: warning,
+    checkedIn completed: success,
+    expired: danger
+  )
+);
 
 @include see-card-number('.see-gym-card');
 
@@ -371,17 +234,7 @@ defineExpose<SeeGymCardExpose>({
   color: var(--see-tips-color, #86909c);
 }
 
-@include see-card-actions('.see-gym-card');
-
-.see-gym-card__button--detail,
-.see-gym-card__button--report {
-  border-color: var(--see-border-three-color, #c9cdd4);
-}
-
-.see-gym-card__button-text--detail,
-.see-gym-card__button-text--report {
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-actions('.see-gym-card', detail report);
 
 @include see-card-button-states('.see-gym-card');
 </style>

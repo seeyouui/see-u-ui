@@ -1,6 +1,1 @@
-const descriptions = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default descriptions
+export default { 'zh-CN': {}, en: {} }

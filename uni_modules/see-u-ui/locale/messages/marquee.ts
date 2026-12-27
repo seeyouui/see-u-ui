@@ -1,6 +1,1 @@
-const marquee = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default marquee
+export default { 'zh-CN': {}, en: {} }

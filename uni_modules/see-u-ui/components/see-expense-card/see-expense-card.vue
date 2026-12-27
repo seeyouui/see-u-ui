@@ -39,61 +39,18 @@
       </view>
     </view>
     <text v-if="note" class="see-expense-card__note">{{ t('expenseCard.note') }}：{{ note }}</text>
-    <view v-if="showActions" class="see-expense-card__footer">
-      <template v-if="isDraft">
-        <view
-          class="see-expense-card__button see-expense-card__button--edit"
-          :class="{ 'see-expense-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedEdit"
-          @tap.stop="handleEdit"
-        >
-          <text class="see-expense-card__button-text see-expense-card__button-text--edit">{{ resolvedEdit }}</text>
-        </view>
-        <view
-          class="see-expense-card__button see-expense-card__button--primary"
-          :class="{ 'see-expense-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedSubmit"
-          @tap.stop="handleSubmit"
-        >
-          <text class="see-expense-card__button-text see-expense-card__button-text--primary">{{ resolvedSubmit }}</text>
-        </view>
-      </template>
-      <template v-else-if="isRejected">
-        <view
-          class="see-expense-card__button"
-          :class="{ 'see-expense-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedDetail"
-          @tap.stop="handleDetail"
-        >
-          <text class="see-expense-card__button-text">{{ resolvedDetail }}</text>
-        </view>
-        <view
-          class="see-expense-card__button see-expense-card__button--primary"
-          :class="{ 'see-expense-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedEdit"
-          @tap.stop="handleEdit"
-        >
-          <text class="see-expense-card__button-text see-expense-card__button-text--primary">{{ resolvedEdit }}</text>
-        </view>
-      </template>
+    <view v-if="isShowActions" class="see-expense-card__footer">
       <view
-        v-else
+        v-for="button in buttons"
+        :key="button.id"
         class="see-expense-card__button"
-        :class="{ 'see-expense-card__button--disabled': isDisabled }"
+        :class="[button.buttonClass, { 'see-expense-card__button--disabled': isDisabled }]"
         role="button"
         :aria-disabled="isDisabled"
-        :aria-label="resolvedDetail"
-        @tap.stop="handleDetail"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
       >
-        <text class="see-expense-card__button-text">{{ resolvedDetail }}</text>
+        <text class="see-expense-card__button-text" :class="button.textClass">{{ button.label }}</text>
       </view>
     </view>
   </view>
@@ -106,8 +63,9 @@
  * @tutorial https://www.seeuui.cn/components/expense-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { ExpenseCardStatus, SeeExpenseCardEmits, SeeExpenseCardExpose, SeeExpenseCardProps } from './type'
+import { useRecordCard, useCardCopy } from '../../utils/shared/record-card'
+import { cardDecimals, toAmount, toCount } from '../../utils/shared/card-values'
+import type { SeeExpenseCardEmits, SeeExpenseCardExpose, SeeExpenseCardProps } from './type'
 
 defineOptions({ name: 'SeeExpenseCard' })
 
@@ -134,101 +92,46 @@ const props = withDefaults(defineProps<SeeExpenseCardProps>(), {
 })
 
 const emit = defineEmits<SeeExpenseCardEmits>()
-const { t } = useI18n()
+const card = useRecordCard(props, emit, 'expenseCard', ['draft', 'pending', 'approved', 'rejected', 'paid'])
+const { t, resolvedStatus, statusText, handleClick } = card
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'expenseNo', () => t('expenseCard.copy'))
 
-const STATUSES: ExpenseCardStatus[] = ['draft', 'pending', 'approved', 'rejected', 'paid']
-
-const resolvedStatus = computed<ExpenseCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'draft'))
-
-const isDraft = computed(() => resolvedStatus.value === 'draft')
-
-const isRejected = computed(() => resolvedStatus.value === 'rejected')
-
-const showActions = computed(() => props.isShowActions)
-
-const amountValue = computed(() => {
-  const n = Number(props.amount)
-  if (!Number.isFinite(n)) return 0
-  return Math.max(0, n)
-})
-
-const decimalsValue = computed(() => {
-  const n = Number(props.decimals)
-  if (!Number.isFinite(n)) return 2
-  return Math.min(4, Math.max(0, Math.floor(n)))
-})
+const amountValue = computed(() => toAmount(props.amount))
 
 const amountText = computed(() => {
-  const fixed = amountValue.value.toFixed(decimalsValue.value)
+  const fixed = amountValue.value.toFixed(cardDecimals(props.decimals))
   const [int, frac] = fixed.split('.')
   const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
   return frac ? grouped + '.' + frac : grouped
 })
 
-const itemCountValue = computed(() => {
-  const n = Number(props.itemCount)
-  if (!Number.isFinite(n)) return 0
-  return Math.max(0, Math.floor(n))
-})
+const itemCountValue = computed(() => toCount(props.itemCount))
 
 const showItemCount = computed(() => itemCountValue.value > 0)
 
 const itemCountText = computed(() => t('expenseCard.itemCount', { count: itemCountValue.value }))
-
-const statusText = computed(() => {
-  const map: Record<ExpenseCardStatus, string> = {
-    draft: 'expenseCard.statusDraft',
-    pending: 'expenseCard.statusPending',
-    approved: 'expenseCard.statusApproved',
-    rejected: 'expenseCard.statusRejected',
-    paid: 'expenseCard.statusPaid'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedSubmit = computed(() => props.submitText || t('expenseCard.submit'))
-
-const resolvedEdit = computed(() => props.editText || t('expenseCard.edit'))
-
-const resolvedDetail = computed(() => props.detailText || t('expenseCard.detail'))
-
-const resolvedCopy = computed(() => props.copyText || t('expenseCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.expenseNo && !props.isDisabled)
 
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('expenseCard.title'), props.title, props.expenseNo, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleSubmit = () => {
-  if (props.isDisabled || !isDraft.value) return
-  emit('onSubmit')
-}
-
-const handleEdit = () => {
-  if (props.isDisabled || !(isDraft.value || isRejected.value)) return
-  emit('onEdit', resolvedStatus.value)
-}
-
-const handleDetail = () => {
-  if (props.isDisabled || isDraft.value) return
-  emit('onDetail', resolvedStatus.value)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const no = String(props.expenseNo)
-  uni.setClipboardData({
-    data: no,
-    success: () => emit('onCopy', no)
-  })
-}
+const { buttons, run } = card.useActions(
+  {
+    submit: () => emit('onSubmit'),
+    edit: (status) => emit('onEdit', status),
+    detail: (status) => emit('onDetail', status)
+  },
+  (status) => {
+    if (status === 'draft') return ['edit', ['submit', 'primary']]
+    if (status === 'rejected')
+      return [
+        ['detail', 'plain'],
+        ['edit', 'primary']
+      ]
+    return [['detail', 'plain']]
+  }
+)
 
 defineExpose<SeeExpenseCardExpose>({
   get status() {
@@ -237,8 +140,8 @@ defineExpose<SeeExpenseCardExpose>({
   get amount() {
     return amountValue.value
   },
-  submit: handleSubmit,
-  edit: handleEdit,
+  submit: () => run('submit'),
+  edit: () => run('edit'),
   copy: handleCopy
 })
 </script>
@@ -246,32 +149,17 @@ defineExpose<SeeExpenseCardExpose>({
 <style lang="scss" scoped>
 @import '../../utils/shared/_record-card.scss';
 
-@include see-card-frame('.see-expense-card');
+@include see-card-frame('.see-expense-card', $title: title);
 
-.see-expense-card__title {
-  @include see-card-title;
-}
-
-.see-expense-card__status {
-  @include see-card-status;
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
-
-.see-expense-card--pending .see-expense-card__status {
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
-
-.see-expense-card--approved .see-expense-card__status {
-  color: var(--see-success-dark, #00b42a);
-  background: var(--see-success-light, #e8ffea);
-}
-
-.see-expense-card--rejected .see-expense-card__status {
-  color: var(--see-error-dark, #f53f3f);
-  background: var(--see-error-light, #ffece8);
-}
+@include see-card-statuses(
+  '.see-expense-card',
+  muted,
+  (
+    pending: warning,
+    approved: success,
+    rejected: danger
+  )
+);
 
 .see-expense-card--paid .see-expense-card__status {
   color: var(--see-primary-dark, #165dff);
@@ -290,17 +178,7 @@ defineExpose<SeeExpenseCardExpose>({
   background: var(--see-bg-color-secondary, #f7f8fa);
 }
 
-.see-expense-card__meta-row {
-  @include see-card-row;
-}
-
-.see-expense-card__label {
-  @include see-card-label;
-}
-
-.see-expense-card__meta-text {
-  @include see-card-text;
-}
+@include see-card-meta-rows('.see-expense-card', null);
 
 .see-expense-card__amount-row {
   display: flex;
@@ -331,15 +209,7 @@ defineExpose<SeeExpenseCardExpose>({
   @include see-card-description;
 }
 
-@include see-card-actions('.see-expense-card');
-
-.see-expense-card__button--edit {
-  border-color: var(--see-border-three-color, #c9cdd4);
-}
-
-.see-expense-card__button-text--edit {
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-actions('.see-expense-card', edit);
 
 @include see-card-button-states('.see-expense-card');
 </style>

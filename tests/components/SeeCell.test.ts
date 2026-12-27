@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeCell from '../../uni_modules/see-u-ui/components/see-cell/see-cell.vue'
 
 describe('SeeCell', () => {
@@ -30,31 +31,23 @@ describe('SeeCell', () => {
 
   describe('title and value rendering', () => {
     it('renders title text', () => {
-      const wrapper = mount(SeeCell, {
-        props: { title: 'My Title' }
-      })
+      const wrapper = mountWithProps(SeeCell, { title: 'My Title' })
       expect(wrapper.find('.see-cell__title-text').text()).toBe('My Title')
     })
 
     it('renders value text', () => {
-      const wrapper = mount(SeeCell, {
-        props: { value: 'My Value' }
-      })
+      const wrapper = mountWithProps(SeeCell, { value: 'My Value' })
       expect(wrapper.find('.see-cell__value-text').text()).toBe('My Value')
     })
 
     it('renders both title and value', () => {
-      const wrapper = mount(SeeCell, {
-        props: { title: 'Name', value: 'Alice' }
-      })
+      const wrapper = mountWithProps(SeeCell, { title: 'Name', value: 'Alice' })
       expect(wrapper.find('.see-cell__title-text').text()).toBe('Name')
       expect(wrapper.find('.see-cell__value-text').text()).toBe('Alice')
     })
 
     it('does not render value area when value is empty and no value slot', () => {
-      const wrapper = mount(SeeCell, {
-        props: { title: 'Title' }
-      })
+      const wrapper = mountWithProps(SeeCell, { title: 'Title' })
       expect(wrapper.find('.see-cell__value').exists()).toBe(false)
     })
   })
@@ -63,16 +56,12 @@ describe('SeeCell', () => {
 
   describe('label rendering', () => {
     it('renders label text', () => {
-      const wrapper = mount(SeeCell, {
-        props: { title: 'Title', label: 'Description' }
-      })
+      const wrapper = mountWithProps(SeeCell, { title: 'Title', label: 'Description' })
       expect(wrapper.find('.see-cell__label').text()).toBe('Description')
     })
 
     it('does not render label when not provided', () => {
-      const wrapper = mount(SeeCell, {
-        props: { title: 'Title' }
-      })
+      const wrapper = mountWithProps(SeeCell, { title: 'Title' })
       expect(wrapper.find('.see-cell__label').exists()).toBe(false)
     })
   })
@@ -81,26 +70,20 @@ describe('SeeCell', () => {
 
   describe('isLink', () => {
     it('shows arrow when isLink is true', () => {
-      const wrapper = mount(SeeCell, {
-        props: { isLink: true }
-      })
+      const wrapper = mountWithProps(SeeCell, { isLink: true })
       expect(wrapper.find('.see-cell--link').exists()).toBe(true)
       expect(wrapper.find('.see-cell__arrow').exists()).toBe(true)
       expect(wrapper.find('.see-cell__arrow-icon').text()).toBe('›')
     })
 
     it('shows arrow when to is set', () => {
-      const wrapper = mount(SeeCell, {
-        props: { to: '/pages/index/index' }
-      })
+      const wrapper = mountWithProps(SeeCell, { to: '/pages/index/index' })
       expect(wrapper.find('.see-cell--link').exists()).toBe(true)
       expect(wrapper.find('.see-cell__arrow').exists()).toBe(true)
     })
 
     it('does not show arrow when isLink is false and to is not set', () => {
-      const wrapper = mount(SeeCell, {
-        props: { isLink: false }
-      })
+      const wrapper = mountWithProps(SeeCell, { isLink: false })
       expect(wrapper.find('.see-cell--link').exists()).toBe(false)
       expect(wrapper.find('.see-cell__arrow').exists()).toBe(false)
     })
@@ -110,18 +93,14 @@ describe('SeeCell', () => {
 
   describe('isRequired', () => {
     it('shows asterisk when isRequired is true', () => {
-      const wrapper = mount(SeeCell, {
-        props: { isRequired: true }
-      })
+      const wrapper = mountWithProps(SeeCell, { isRequired: true })
       expect(wrapper.find('.see-cell--required').exists()).toBe(true)
       expect(wrapper.find('.see-cell__required').exists()).toBe(true)
       expect(wrapper.find('.see-cell__required').text()).toBe('*')
     })
 
     it('does not show asterisk when isRequired is false', () => {
-      const wrapper = mount(SeeCell, {
-        props: { isRequired: false }
-      })
+      const wrapper = mountWithProps(SeeCell, { isRequired: false })
       expect(wrapper.find('.see-cell--required').exists()).toBe(false)
       expect(wrapper.find('.see-cell__required').exists()).toBe(false)
     })
@@ -136,9 +115,7 @@ describe('SeeCell', () => {
     })
 
     it('removes border when border is false', () => {
-      const wrapper = mount(SeeCell, {
-        props: { border: false }
-      })
+      const wrapper = mountWithProps(SeeCell, { border: false })
       expect(wrapper.find('.see-cell--border').exists()).toBe(false)
     })
   })
@@ -147,9 +124,7 @@ describe('SeeCell', () => {
 
   describe('icon rendering', () => {
     it('renders icon from prop', () => {
-      const wrapper = mount(SeeCell, {
-        props: { icon: '⚙️' }
-      })
+      const wrapper = mountWithProps(SeeCell, { icon: '⚙️' })
       expect(wrapper.find('.see-cell__icon').exists()).toBe(true)
       expect(wrapper.find('.see-cell__icon-text').text()).toBe('⚙️')
     })
@@ -160,9 +135,7 @@ describe('SeeCell', () => {
     })
 
     it('applies custom iconSize', () => {
-      const wrapper = mount(SeeCell, {
-        props: { icon: '⚙️', iconSize: '60rpx' }
-      })
+      const wrapper = mountWithProps(SeeCell, { icon: '⚙️', iconSize: '60rpx' })
       const iconText = wrapper.find('.see-cell__icon-text')
       expect(iconText.attributes('style')).toContain('font-size: 60rpx')
     })
@@ -221,9 +194,7 @@ describe('SeeCell', () => {
 
   describe('click event', () => {
     it('emits onClick when clicked', async () => {
-      const wrapper = mount(SeeCell, {
-        props: { title: 'Click me' }
-      })
+      const wrapper = mountWithProps(SeeCell, { title: 'Click me' })
       await wrapper.find('.see-cell').trigger('click')
       expect(wrapper.emitted('onClick')).toBeTruthy()
       expect(wrapper.emitted('onClick')!.length).toBe(1)
@@ -233,9 +204,7 @@ describe('SeeCell', () => {
       const navigateTo = vi.fn()
       ;(globalThis as any).uni = { navigateTo }
 
-      const wrapper = mount(SeeCell, {
-        props: { to: '/pages/index/index' }
-      })
+      const wrapper = mountWithProps(SeeCell, { to: '/pages/index/index' })
       await wrapper.find('.see-cell').trigger('click')
       expect(navigateTo).toHaveBeenCalledWith({ url: '/pages/index/index' })
     })
@@ -244,9 +213,7 @@ describe('SeeCell', () => {
       const navigateTo = vi.fn()
       ;(globalThis as any).uni = { navigateTo }
 
-      const wrapper = mount(SeeCell, {
-        props: { title: 'No nav' }
-      })
+      const wrapper = mountWithProps(SeeCell, { title: 'No nav' })
       await wrapper.find('.see-cell').trigger('click')
       expect(navigateTo).not.toHaveBeenCalled()
     })
@@ -261,16 +228,12 @@ describe('SeeCell', () => {
     })
 
     it('applies opacity hover class', () => {
-      const wrapper = mount(SeeCell, {
-        props: { clickEffect: 'opacity' }
-      })
+      const wrapper = mountWithProps(SeeCell, { clickEffect: 'opacity' })
       expect(wrapper.find('.see-cell').attributes('hover-class')).toBe('see-cell--hover-opacity')
     })
 
     it('applies empty hover class when clickEffect is none', () => {
-      const wrapper = mount(SeeCell, {
-        props: { clickEffect: 'none' }
-      })
+      const wrapper = mountWithProps(SeeCell, { clickEffect: 'none' })
       expect(wrapper.find('.see-cell').attributes('hover-class')).toBe('')
     })
   })
@@ -279,9 +242,7 @@ describe('SeeCell', () => {
 
   describe('isCenter', () => {
     it('applies center class when isCenter is true', () => {
-      const wrapper = mount(SeeCell, {
-        props: { isCenter: true }
-      })
+      const wrapper = mountWithProps(SeeCell, { isCenter: true })
       expect(wrapper.find('.see-cell--center').exists()).toBe(true)
     })
 
@@ -295,9 +256,7 @@ describe('SeeCell', () => {
 
   describe('height', () => {
     it('applies custom height', () => {
-      const wrapper = mount(SeeCell, {
-        props: { height: '120rpx' }
-      })
+      const wrapper = mountWithProps(SeeCell, { height: '120rpx' })
       const style = wrapper.find('.see-cell').attributes('style')
       expect(style).toContain('min-height: 120rpx')
       expect(style).toContain('height: 120rpx')
@@ -308,9 +267,7 @@ describe('SeeCell', () => {
 
   describe('titleWidth', () => {
     it('applies custom title width', () => {
-      const wrapper = mount(SeeCell, {
-        props: { titleWidth: '200rpx' }
-      })
+      const wrapper = mountWithProps(SeeCell, { titleWidth: '200rpx' })
       const titleEl = wrapper.find('.see-cell__title')
       const style = titleEl.attributes('style')
       expect(style).toContain('width: 200rpx')
@@ -318,9 +275,7 @@ describe('SeeCell', () => {
     })
 
     it('does not set title width when auto', () => {
-      const wrapper = mount(SeeCell, {
-        props: { titleWidth: 'auto' }
-      })
+      const wrapper = mountWithProps(SeeCell, { titleWidth: 'auto' })
       const titleEl = wrapper.find('.see-cell__title')
       const style = titleEl.attributes('style')
       expect(style).toBeUndefined()

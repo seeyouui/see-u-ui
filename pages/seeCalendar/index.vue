@@ -94,11 +94,11 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/calendar'
 import type { CalendarDay } from '@/uni_modules/see-u-ui/components/see-calendar/type'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeCalendar')
+const { t } = useDemoI18n('navbar.seeCalendar', pageMessages)
 
 const today = new Date()
 const buildDate = (offsetDay: number) => {

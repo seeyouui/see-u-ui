@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/table'
 import type { SeeTableColumn } from '@/uni_modules/see-u-ui/components/see-table/type'
-const { t } = useI18n()
-useNavbarI18n('navbar.seeTable')
+const { t } = useDemoI18n('navbar.seeTable', pageMessages)
 
 // 角色数组（用于生成的数据）
 const genRoles = [t('table.data.frontendDev'), t('table.data.backendDev'), t('table.data.pm'), t('table.data.designer'), t('table.data.tester')]

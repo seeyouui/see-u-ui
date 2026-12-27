@@ -44,18 +44,18 @@
     <!-- 可选虚拟窗口：默认关闭；吸顶改为浮动标题，索引导航改 scrollTop -->
     <view v-else class="see-index-list__scroll-wrap">
       <view
-        v-if="isStickyHeader && stickyVirtualIndex"
+        v-if="isStickyHeader && virtualWindow.sticky"
         class="see-index-list__header see-index-list__header--sticky see-index-list__header--virtual-float"
         :style="stickyHeaderStyle"
       >
-        <text class="see-index-list__header-text">{{ stickyVirtualIndex }}</text>
+        <text class="see-index-list__header-text">{{ virtualWindow.sticky }}</text>
       </view>
       <scroll-view class="see-index-list__scroll" scroll-y :scroll-top="virtualScrollTop" scroll-with-animation @scroll="handleVirtualScroll">
         <view v-if="filteredGroups.length === 0" class="see-index-list__empty" role="status" aria-live="polite">
           <text class="see-index-list__empty-text">{{ t('noData') }}</text>
         </view>
-        <view v-else class="see-index-list__virtual-track" :style="virtualTrackStyle">
-          <template v-for="row in visibleVirtualRows" :key="row.key">
+        <view v-else class="see-index-list__virtual-track" :style="virtualWindow.trackStyle">
+          <template v-for="row in virtualWindow.rows" :key="row.key">
             <view v-if="row.kind === 'header'" class="see-index-list__header" role="group" :aria-label="row.index" :style="row.heightStyle">
               <text class="see-index-list__header-text">{{ row.index }}</text>
             </view>
@@ -137,15 +137,10 @@ const VIRTUAL_ITEM_PX = 44
 const VIRTUAL_BUFFER = 6
 const VIRTUAL_VIEWPORT_FALLBACK = 600
 
-type FlatHeaderRow = { kind: 'header'; key: string; index: string; height: number }
-type FlatItemRow = {
-  kind: 'item'
-  key: string
-  index: string
-  item: IndexListItem
-  height: number
-}
-type FlatRow = FlatHeaderRow | FlatItemRow
+const rowStyle = (px: number) => ({ height: px + 'px', minHeight: px + 'px' })
+const headerStyle = rowStyle(VIRTUAL_HEADER_PX)
+const itemStyle = rowStyle(VIRTUAL_ITEM_PX)
+type VirtualRow = { key: string; heightStyle: typeof itemStyle } & ({ kind: 'header'; index: string } | { kind: 'item'; item: IndexListItem })
 
 /** ---------- state ---------- */
 const searchQuery = ref('')
@@ -186,7 +181,7 @@ const viewportPx = computed(() => {
 })
 
 const groupedData = computed(() => {
-  const groups: Record<string, IndexListItem[]> = {}
+  const groups: Record<string, IndexListItem[]> = Object.create(null)
 
   props.data.forEach((item) => {
     const idx = (item as any)[props.indexKey] || '#'
@@ -215,108 +210,67 @@ const navIndexList = computed(() => {
   return groupedData.value.map(([key]) => key)
 })
 
-/** 扁平行 + 前缀偏移；仅 isVirtual 路径消费 */
-const flatVirtual = computed(() => {
-  const rows: FlatRow[] = []
-  const offsets: number[] = []
-  const groupOffset = new Map<string, number>()
-  let offset = 0
-
-  for (const [index, items] of filteredGroups.value) {
-    groupOffset.set(index, offset)
-    offsets.push(offset)
-    rows.push({ kind: 'header', key: `h-${index}`, index, height: VIRTUAL_HEADER_PX })
-    offset += VIRTUAL_HEADER_PX
-    items.forEach((item, itemIdx) => {
-      offsets.push(offset)
-      rows.push({
-        kind: 'item',
-        key: `i-${index}-${itemIdx}-${item.name}`,
-        index,
-        item,
-        height: VIRTUAL_ITEM_PX
-      })
-      offset += VIRTUAL_ITEM_PX
-    })
-  }
-
-  return { rows, offsets, groupOffset, totalSize: offset }
+// 只为每个分组记录一次起点。非搜索状态下，屏外条目的姓名不参与布局。
+const sectionLayout = computed(() => {
+  let height = 0
+  const offsets = new Map<string, number>()
+  const groups = filteredGroups.value.map(([index, items]) => {
+    const top = height
+    offsets.set(index, top)
+    height += VIRTUAL_HEADER_PX + items.length * VIRTUAL_ITEM_PX
+    return { index, items, top }
+  })
+  return { groups, offsets, height }
 })
 
 const virtualWindow = computed(() => {
-  if (!props.isVirtual) {
-    return { start: 0, end: 0, paddingTop: 0 }
-  }
-  const { rows, offsets, totalSize } = flatVirtual.value
-  const n = rows.length
-  if (n === 0) return { start: 0, end: 0, paddingTop: 0 }
+  const { groups, height } = sectionLayout.value
+  const rows: VirtualRow[] = []
+  if (!groups.length) return { rows, sticky: '', trackStyle: {} }
 
+  // 二分定位当前分组。组内第 0 行是标题，第 1 行开始是等高条目。
   const scroll = virtualScrollOffset.value
-  let start = 0
-  let lo = 0
-  let hi = n - 1
-  while (lo <= hi) {
-    const mid = (lo + hi) >> 1
-    if (offsets[mid]! <= scroll) {
-      start = mid
-      lo = mid + 1
-    } else {
-      hi = mid - 1
+  let group = 0
+  let high = groups.length - 1
+  while (group < high) {
+    const mid = Math.ceil((group + high) / 2)
+    if (groups[mid]!.top <= scroll) group = mid
+    else high = mid - 1
+  }
+  const current = groups[group]!
+  const inside = scroll - current.top - VIRTUAL_HEADER_PX
+  let row = inside >= 0 ? Math.min(current.items.length, 1 + Math.floor(inside / VIRTUAL_ITEM_PX)) : 0
+
+  // 向前补足缓冲，跨越组边界时仍以实际行高计算偏移。
+  for (let i = 0; i < VIRTUAL_BUFFER && (row > 0 || group > 0); i++) {
+    if (row > 0) row--
+    else {
+      group--
+      row = groups[group]!.items.length
     }
   }
-  start = Math.max(0, start - VIRTUAL_BUFFER)
-
-  const viewEnd = scroll + viewportPx.value
-  let end = start
-  while (end < n && offsets[end]! < viewEnd) end++
-  end = Math.min(n, end + VIRTUAL_BUFFER)
-
-  return {
-    start,
-    end,
-    paddingTop: offsets[start] ?? 0,
-    totalSize
-  }
-})
-
-const visibleVirtualRows = computed(() => {
-  if (!props.isVirtual) return [] as Array<FlatRow & { heightStyle: { height: string; minHeight: string } }>
-  const { rows } = flatVirtual.value
-  const { start, end } = virtualWindow.value
-  const out: Array<FlatRow & { heightStyle: { height: string; minHeight: string } }> = []
-  for (let i = start; i < end; i++) {
-    const row = rows[i]!
-    out.push({
-      ...row,
-      heightStyle: { height: `${row.height}px`, minHeight: `${row.height}px` }
-    })
-  }
-  return out
-})
-
-const virtualTrackStyle = computed(() => ({
-  paddingTop: `${virtualWindow.value.paddingTop}px`,
-  minHeight: `${flatVirtual.value.totalSize}px`
-}))
-
-const stickyVirtualIndex = computed(() => {
-  if (!props.isVirtual || !props.isStickyHeader) return ''
-  const { rows, offsets } = flatVirtual.value
-  if (rows.length === 0) return ''
-  const scroll = virtualScrollOffset.value
-  let idx = 0
-  let lo = 0
-  let hi = rows.length - 1
-  while (lo <= hi) {
-    const mid = (lo + hi) >> 1
-    if (offsets[mid]! <= scroll) {
-      idx = mid
-      lo = mid + 1
+  const padding = groups[group]!.top + (row ? VIRTUAL_HEADER_PX + (row - 1) * VIRTUAL_ITEM_PX : 0)
+  const bottom = scroll + viewportPx.value
+  let y = padding
+  let extra = VIRTUAL_BUFFER
+  while (group < groups.length && (y < bottom || extra > 0)) {
+    if (!(y < bottom)) extra--
+    const { index, items } = groups[group]!
+    if (row === 0) {
+      rows.push({ kind: 'header', key: 'h-' + index, index, heightStyle: headerStyle })
+      y += VIRTUAL_HEADER_PX
     } else {
-      hi = mid - 1
+      // 虚拟行按分组和位置复用。姓名只由模板读取，改名不会重建窗口或替换按钮。
+      rows.push({ kind: 'item', key: `i-${index}-${row}`, item: items[row - 1]!, heightStyle: itemStyle })
+      y += VIRTUAL_ITEM_PX
+    }
+    row++
+    if (row > items.length) {
+      group++
+      row = 0
     }
   }
-  return rows[idx]?.index ?? ''
+  return { rows, sticky: current.index, trackStyle: { paddingTop: padding + 'px', minHeight: height + 'px' } }
 })
 
 /** ---------- methods ---------- */
@@ -335,7 +289,7 @@ const handleVirtualScroll = (e: { detail?: { scrollTop?: number } }) => {
 
 const jumpToIndex = (index: string) => {
   if (props.isVirtual) {
-    const offset = flatVirtual.value.groupOffset.get(index) ?? 0
+    const offset = sectionLayout.value.offsets.get(index) ?? 0
     // 同值不触发 scroll-top 时，微扰一次强制跳转
     virtualScrollTop.value = offset === virtualScrollTop.value ? offset + 0.01 : offset
     nextTick(() => {

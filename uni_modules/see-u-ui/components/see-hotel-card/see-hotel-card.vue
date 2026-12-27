@@ -64,8 +64,9 @@
  * @tutorial https://www.seeuui.cn/components/hotel-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { HotelCardStatus, SeeHotelCardEmits, SeeHotelCardExpose, SeeHotelCardProps } from './type'
+import { useSingleActionCard } from '../../utils/shared/record-card'
+import { cardDecimals, toAmount, toCount } from '../../utils/shared/card-values'
+import type { SeeHotelCardEmits, SeeHotelCardExpose, SeeHotelCardProps } from './type'
 
 defineOptions({ name: 'SeeHotelCard' })
 
@@ -91,17 +92,20 @@ const props = withDefaults(defineProps<SeeHotelCardProps>(), {
 })
 
 const emit = defineEmits<SeeHotelCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: HotelCardStatus[] = ['pending', 'confirmed', 'checkedIn', 'completed', 'cancelled']
-
-const resolvedStatus = computed<HotelCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'confirmed'))
-
-const toCount = (value: unknown) => {
-  const n = Number(value)
-  if (!Number.isFinite(n)) return 0
-  return Math.max(0, Math.floor(n))
-}
+const { t, resolvedStatus, statusText, handleClick, resolvedButton, handleAction, canAct } = useSingleActionCard(
+  props,
+  emit,
+  'hotelCard',
+  'confirmed',
+  {
+    pending: 'pay',
+    confirmed: 'detail',
+    checkedIn: 'detail',
+    completed: 'rebook',
+    cancelled: 'cancelled'
+  },
+  ['cancelled']
+)
 
 const nightsValue = computed(() => toCount(props.nights))
 const roomsValue = computed(() => toCount(props.rooms))
@@ -119,57 +123,12 @@ const nightsText = computed(() => t('hotelCard.nights').replace('{count}', Strin
 const roomsText = computed(() => t('hotelCard.rooms').replace('{count}', String(roomsValue.value)))
 const guestsText = computed(() => t('hotelCard.guests').replace('{count}', String(guestsValue.value)))
 
-const resolvedDecimals = computed(() => {
-  const n = Number(props.decimals)
-  if (!Number.isFinite(n)) return 2
-  return Math.min(4, Math.max(0, Math.floor(n)))
-})
-
-const priceText = computed(() => {
-  const n = Number(props.price)
-  const value = Number.isFinite(n) ? Math.max(0, n) : 0
-  return value.toFixed(resolvedDecimals.value)
-})
-
-const statusText = computed(() => {
-  const map: Record<HotelCardStatus, string> = {
-    pending: 'hotelCard.statusPending',
-    confirmed: 'hotelCard.statusConfirmed',
-    checkedIn: 'hotelCard.statusCheckedIn',
-    completed: 'hotelCard.statusCompleted',
-    cancelled: 'hotelCard.statusCancelled'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedButton = computed(() => {
-  if (props.buttonText) return props.buttonText
-  const map: Record<HotelCardStatus, string> = {
-    pending: 'hotelCard.pay',
-    confirmed: 'hotelCard.detail',
-    checkedIn: 'hotelCard.detail',
-    completed: 'hotelCard.rebook',
-    cancelled: 'hotelCard.cancelled'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const canAct = computed(() => !props.isDisabled && resolvedStatus.value !== 'cancelled')
+const priceText = computed(() => toAmount(props.price).toFixed(cardDecimals(props.decimals)))
 
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('hotelCard.title'), props.name, props.checkIn, props.checkOut, statusText.value].filter(Boolean).join(' ')
 })
-
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleAction = () => {
-  if (!canAct.value) return
-  emit('onAction', resolvedStatus.value)
-}
 
 defineExpose<SeeHotelCardExpose>({
   get status() {
@@ -188,16 +147,9 @@ defineExpose<SeeHotelCardExpose>({
 </script>
 
 <style lang="scss" scoped>
-.see-hotel-card {
-  padding: 24rpx;
-  border-radius: 20rpx;
-  background: #fff;
-  box-sizing: border-box;
-}
+@import '../../utils/shared/_record-card.scss';
 
-.see-hotel-card--disabled {
-  opacity: 0.55;
-}
+@include see-card-frame('.see-hotel-card', $themed: false, $header: false);
 
 .see-hotel-card__header {
   display: flex;
@@ -221,46 +173,23 @@ defineExpose<SeeHotelCardExpose>({
 }
 
 .see-hotel-card__title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
+  @include see-card-row;
 }
 
 .see-hotel-card__name {
-  overflow: hidden;
-  flex: 1;
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #1d2129;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-title($themed: false);
 }
 
-.see-hotel-card__status {
-  flex-shrink: 0;
-  padding: 4rpx 14rpx;
-  border-radius: 8rpx;
-  font-size: 22rpx;
-  color: #00b42a;
-  background: #e8ffea;
-}
-
-.see-hotel-card--pending .see-hotel-card__status {
-  color: #ff7d00;
-  background: #fff7e8;
-}
-
-.see-hotel-card--checkedIn .see-hotel-card__status {
-  color: #165dff;
-  background: #e8f3ff;
-}
-
-.see-hotel-card--completed .see-hotel-card__status,
-.see-hotel-card--cancelled .see-hotel-card__status {
-  color: #86909c;
-  background: #f2f3f5;
-}
+@include see-card-statuses(
+  '.see-hotel-card',
+  success,
+  (
+    pending: warning,
+    checkedIn: primary,
+    completed cancelled: muted
+  ),
+  $themed: false
+);
 
 .see-hotel-card__rating-text {
   font-size: 24rpx;
@@ -364,37 +293,5 @@ defineExpose<SeeHotelCardExpose>({
   text-decoration: line-through;
 }
 
-.see-hotel-card__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 140rpx;
-  padding: 10rpx 28rpx;
-  border: 1rpx solid #165dff;
-  border-radius: 999rpx;
-  background: #fff;
-  box-sizing: border-box;
-}
-
-.see-hotel-card__button-text {
-  font-size: 26rpx;
-  color: #165dff;
-}
-
-.see-hotel-card--pending .see-hotel-card__button {
-  background: #165dff;
-}
-
-.see-hotel-card--pending .see-hotel-card__button-text {
-  color: #fff;
-}
-
-.see-hotel-card__button--disabled {
-  border-color: #e5e6eb;
-  background: #f2f3f5;
-}
-
-.see-hotel-card__button--disabled .see-hotel-card__button-text {
-  color: #c9cdd4;
-}
+@include see-card-single-action('.see-hotel-card', pending);
 </style>

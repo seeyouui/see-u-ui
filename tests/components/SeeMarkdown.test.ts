@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import { nextTick } from 'vue'
 import SeeMarkdown from '../../uni_modules/see-u-ui/components/see-markdown/see-markdown.vue'
 import { markdownToHtml, stripMarkdown, extractMarkdownImages } from '../../uni_modules/see-u-ui/utils/hooks/useMarkdownParser'
@@ -347,24 +347,24 @@ describe('SeeMarkdown 组件', () => {
 
   describe('基本渲染', () => {
     it('挂载后渲染根容器 see-markdown', () => {
-      const wrapper = mount(SeeMarkdown, { props: { content: '# Hello' } })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '# Hello' })
       expect(wrapper.find('.see-markdown').exists()).toBe(true)
     })
 
     it('内部应包含 see-parse 渲染节点', () => {
-      const wrapper = mount(SeeMarkdown, { props: { content: '# Hello' } })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '# Hello' })
       expect(wrapper.find('.see-parse').exists()).toBe(true)
     })
 
     it('content 为空且 emptyText 提供时显示占位', () => {
-      const wrapper = mount(SeeMarkdown, { props: { content: '', emptyText: '暂无内容' } })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '', emptyText: '暂无内容' })
       expect(wrapper.html()).toContain('暂无内容')
     })
   })
 
   describe('Props 默认值', () => {
     it('默认 props 应正确', () => {
-      const wrapper = mount(SeeMarkdown, { props: { content: '# X' } })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '# X' })
       const vm = wrapper.vm as any
       expect(vm.breaks).toBe(false)
       expect(vm.linkify).toBe(true)
@@ -376,17 +376,17 @@ describe('SeeMarkdown 组件', () => {
 
   describe('content 解析', () => {
     it('# 标题应被渲染为 h1 元素', () => {
-      const wrapper = mount(SeeMarkdown, { props: { content: '# Hello' } })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '# Hello' })
       expect(wrapper.html()).toMatch(/<h1[^>]*>\s*Hello\s*<\/h1>/i)
     })
 
     it('**bold** 应被渲染为 strong 元素', () => {
-      const wrapper = mount(SeeMarkdown, { props: { content: 'go **bold**' } })
+      const wrapper = mountWithProps(SeeMarkdown, { content: 'go **bold**' })
       expect(wrapper.html()).toContain('<strong>bold</strong>')
     })
 
     it('代码块应被渲染为 pre/code', () => {
-      const wrapper = mount(SeeMarkdown, { props: { content: '```\nconst a = 1\n```' } })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '```\nconst a = 1\n```' })
       const html = wrapper.html()
       expect(html).toContain('const a = 1')
       expect(html).toMatch(/<pre/i)
@@ -395,7 +395,7 @@ describe('SeeMarkdown 组件', () => {
 
   describe('事件触发', () => {
     it('挂载后应 emit onLoad，回调含 html 与 nodes', async () => {
-      const wrapper = mount(SeeMarkdown, { props: { content: '# Hello' } })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '# Hello' })
       await nextTick()
       await nextTick()
       const events = wrapper.emitted('onLoad')
@@ -407,7 +407,7 @@ describe('SeeMarkdown 组件', () => {
     })
 
     it('content 变化应重新触发 onLoad', async () => {
-      const wrapper = mount(SeeMarkdown, { props: { content: '# A' } })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '# A' })
       await nextTick()
       await nextTick()
       const before = (wrapper.emitted('onLoad') || []).length
@@ -419,7 +419,7 @@ describe('SeeMarkdown 组件', () => {
     })
 
     it('非字符串 content 不应抛错且不渲染富文本', async () => {
-      const wrapper = mount(SeeMarkdown, { props: { content: null as any } })
+      const wrapper = mountWithProps(SeeMarkdown, { content: null as any })
       await nextTick()
       expect(wrapper.find('.see-parse__rich').exists()).toBe(false)
     })
@@ -427,7 +427,7 @@ describe('SeeMarkdown 组件', () => {
 
   describe('Expose 方法', () => {
     it('应暴露 getHtml / getText / setContent / getImageUrls', () => {
-      const wrapper = mount(SeeMarkdown, { props: { content: '# Hi' } })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '# Hi' })
       const vm = wrapper.vm as any
       expect(typeof vm.getHtml).toBe('function')
       expect(typeof vm.getText).toBe('function')
@@ -436,13 +436,13 @@ describe('SeeMarkdown 组件', () => {
     })
 
     it('getHtml 应返回当前 Markdown 转换后的 HTML', () => {
-      const wrapper = mount(SeeMarkdown, { props: { content: '# Hi' } })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '# Hi' })
       const html = (wrapper.vm as any).getHtml()
       expect(html).toContain('<h1>Hi</h1>')
     })
 
     it('getText 应返回剥离 Markdown 后的纯文本', () => {
-      const wrapper = mount(SeeMarkdown, { props: { content: '# Hello **World**' } })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '# Hello **World**' })
       const text = (wrapper.vm as any).getText()
       expect(text).toContain('Hello')
       expect(text).toContain('World')
@@ -451,7 +451,7 @@ describe('SeeMarkdown 组件', () => {
     })
 
     it('setContent 动态更新内容', async () => {
-      const wrapper = mount(SeeMarkdown, { props: { content: '# A' } })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '# A' })
       ;(wrapper.vm as any).setContent('# B')
       await nextTick()
       await nextTick()
@@ -459,25 +459,19 @@ describe('SeeMarkdown 组件', () => {
     })
 
     it('getImageUrls 应从 markdown 中提取图片', () => {
-      const wrapper = mount(SeeMarkdown, {
-        props: { content: '![a](a.jpg)\n![b](b.jpg)' }
-      })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '![a](a.jpg)\n![b](b.jpg)' })
       expect((wrapper.vm as any).getImageUrls()).toEqual(['a.jpg', 'b.jpg'])
     })
 
     it('显式 imageUrls 优先于自动提取', () => {
-      const wrapper = mount(SeeMarkdown, {
-        props: { content: '![a](a.jpg)', imageUrls: ['x.jpg'] }
-      })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '![a](a.jpg)', imageUrls: ['x.jpg'] })
       expect((wrapper.vm as any).getImageUrls()).toEqual(['x.jpg'])
     })
   })
 
   describe('XSS 防护', () => {
     it('应过滤 Markdown 内嵌的 <script>', async () => {
-      const wrapper = mount(SeeMarkdown, {
-        props: { content: 'hello <script>alert(1)</script> world' }
-      })
+      const wrapper = mountWithProps(SeeMarkdown, { content: 'hello <script>alert(1)</script> world' })
       await nextTick()
       const html = wrapper.html()
       // 脚本标签应被转义为实体（不会作为可执行标签存在）
@@ -486,7 +480,7 @@ describe('SeeMarkdown 组件', () => {
     })
 
     it('链接 javascript: 协议应被拦截', async () => {
-      const wrapper = mount(SeeMarkdown, { props: { content: '[bad](javascript:alert(1))' } })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '[bad](javascript:alert(1))' })
       await nextTick()
       expect(wrapper.html()).not.toContain('javascript:')
     })
@@ -494,16 +488,12 @@ describe('SeeMarkdown 组件', () => {
 
   describe('containerClass / tagStyle 透传', () => {
     it('containerClass 应作用在根元素', () => {
-      const wrapper = mount(SeeMarkdown, {
-        props: { content: '# x', containerClass: 'my-md' }
-      })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '# x', containerClass: 'my-md' })
       expect(wrapper.find('.see-markdown').classes()).toContain('my-md')
     })
 
     it('tagStyle 应透传到内部解析节点', async () => {
-      const wrapper = mount(SeeMarkdown, {
-        props: { content: '# x', tagStyle: { h1: 'color: red' } }
-      })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '# x', tagStyle: { h1: 'color: red' } })
       await nextTick()
       // tagStyle 通过 see-parse 注入到节点 attrs.style
       expect(wrapper.html()).toMatch(/color:\s*red/)
@@ -512,25 +502,19 @@ describe('SeeMarkdown 组件', () => {
 
   describe('parser options 透传', () => {
     it('breaks=true 时段内换行应生成 <br>', async () => {
-      const wrapper = mount(SeeMarkdown, {
-        props: { content: 'line1\nline2', breaks: true }
-      })
+      const wrapper = mountWithProps(SeeMarkdown, { content: 'line1\nline2', breaks: true })
       await nextTick()
       expect(wrapper.html()).toMatch(/<br/)
     })
 
     it('linkify=false 时裸 URL 不被自动转链', async () => {
-      const wrapper = mount(SeeMarkdown, {
-        props: { content: 'go https://www.seeuui.cn now', linkify: false }
-      })
+      const wrapper = mountWithProps(SeeMarkdown, { content: 'go https://www.seeuui.cn now', linkify: false })
       await nextTick()
       expect(wrapper.html()).not.toMatch(/<a[^>]*href="https:\/\/www\.seeuui\.cn"/)
     })
 
     it('gfm=true 时支持表格', async () => {
-      const wrapper = mount(SeeMarkdown, {
-        props: { content: '| A | B |\n|---|---|\n| 1 | 2 |' }
-      })
+      const wrapper = mountWithProps(SeeMarkdown, { content: '| A | B |\n|---|---|\n| 1 | 2 |' })
       await nextTick()
       expect(wrapper.html()).toContain('<table')
     })

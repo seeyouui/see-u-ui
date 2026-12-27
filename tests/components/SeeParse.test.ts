@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import { nextTick } from 'vue'
 import SeeParse from '../../uni_modules/see-u-ui/components/see-parse/see-parse.vue'
 import { parseHtml, stripHtml, extractImgSrc, sanitizeHtml } from '../../uni_modules/see-u-ui/utils/hooks/useHtmlParser'
@@ -220,24 +220,24 @@ describe('SeeParse 组件测试', () => {
 
   describe('基本渲染', () => {
     it('挂载后渲染根容器', () => {
-      const wrapper = mount(SeeParse, { props: { content: '<p>Hello</p>' } })
+      const wrapper = mountWithProps(SeeParse, { content: '<p>Hello</p>' })
       expect(wrapper.find('.see-parse').exists()).toBe(true)
     })
 
     it('content 为空时显示 emptyText', () => {
-      const wrapper = mount(SeeParse, { props: { content: '', emptyText: '暂无内容' } })
+      const wrapper = mountWithProps(SeeParse, { content: '', emptyText: '暂无内容' })
       expect(wrapper.html()).toContain('暂无内容')
     })
 
     it('content 为空且未提供 emptyText 时不渲染富文本区', () => {
-      const wrapper = mount(SeeParse, { props: { content: '' } })
+      const wrapper = mountWithProps(SeeParse, { content: '' })
       expect(wrapper.find('.see-parse__rich').exists()).toBe(false)
     })
   })
 
   describe('Props 默认值', () => {
     it('默认 props 应正确', () => {
-      const wrapper = mount(SeeParse, { props: { content: '<p>X</p>' } })
+      const wrapper = mountWithProps(SeeParse, { content: '<p>X</p>' })
       const vm = wrapper.vm as any
       expect(vm.selectable).toBe(false)
       expect(vm.previewImage).toBe(true)
@@ -247,7 +247,7 @@ describe('SeeParse 组件测试', () => {
 
   describe('selectable 属性', () => {
     it('selectable=true 时 rich-text 应设置 selectable', () => {
-      const wrapper = mount(SeeParse, { props: { content: '<p>X</p>', selectable: true } })
+      const wrapper = mountWithProps(SeeParse, { content: '<p>X</p>', selectable: true })
       // H5 模式下 fallback 走 v-html，不渲染 rich-text 元素；这里只检查 vm props 透传正确
       expect((wrapper.vm as any).selectable).toBe(true)
     })
@@ -256,22 +256,20 @@ describe('SeeParse 组件测试', () => {
   describe('imageUrls 自动收集', () => {
     it('未传 imageUrls 时应从 content 自动提取', () => {
       const html = '<img src="a.jpg"><img src="b.jpg">'
-      const wrapper = mount(SeeParse, { props: { content: html } })
+      const wrapper = mountWithProps(SeeParse, { content: html })
       const vm = wrapper.vm as any
       expect(vm.getImageUrls()).toEqual(['a.jpg', 'b.jpg'])
     })
 
     it('显式 imageUrls 优先于自动提取', () => {
-      const wrapper = mount(SeeParse, {
-        props: { content: '<img src="a.jpg">', imageUrls: ['x.jpg', 'y.jpg'] }
-      })
+      const wrapper = mountWithProps(SeeParse, { content: '<img src="a.jpg">', imageUrls: ['x.jpg', 'y.jpg'] })
       expect((wrapper.vm as any).getImageUrls()).toEqual(['x.jpg', 'y.jpg'])
     })
   })
 
   describe('事件触发', () => {
     it('挂载后应 emit onLoad 并提供解析后的 nodes', async () => {
-      const wrapper = mount(SeeParse, { props: { content: '<p>X</p>' } })
+      const wrapper = mountWithProps(SeeParse, { content: '<p>X</p>' })
       await nextTick()
       const loadEvents = wrapper.emitted('onLoad')
       expect(loadEvents).toBeTruthy()
@@ -279,14 +277,14 @@ describe('SeeParse 组件测试', () => {
     })
 
     it('content 解析失败时应 emit onError（非 string 输入容错）', async () => {
-      const wrapper = mount(SeeParse, { props: { content: null as any } })
+      const wrapper = mountWithProps(SeeParse, { content: null as any })
       await nextTick()
       // 不应抛错，且不应渲染富文本
       expect(wrapper.find('.see-parse__rich').exists()).toBe(false)
     })
 
     it('content 变化应重新触发 onLoad', async () => {
-      const wrapper = mount(SeeParse, { props: { content: '<p>A</p>' } })
+      const wrapper = mountWithProps(SeeParse, { content: '<p>A</p>' })
       await nextTick()
       const before = (wrapper.emitted('onLoad') || []).length
       await wrapper.setProps({ content: '<p>B</p>' })
@@ -298,7 +296,7 @@ describe('SeeParse 组件测试', () => {
 
   describe('Expose 方法', () => {
     it('应暴露 getText / setContent / getImageUrls 方法', () => {
-      const wrapper = mount(SeeParse, { props: { content: '<p>Hello <b>X</b></p>' } })
+      const wrapper = mountWithProps(SeeParse, { content: '<p>Hello <b>X</b></p>' })
       const vm = wrapper.vm as any
       expect(typeof vm.getText).toBe('function')
       expect(typeof vm.setContent).toBe('function')
@@ -306,12 +304,12 @@ describe('SeeParse 组件测试', () => {
     })
 
     it('getText 应返回剥离标签后的纯文本', () => {
-      const wrapper = mount(SeeParse, { props: { content: '<p>Hello <b>X</b></p>' } })
+      const wrapper = mountWithProps(SeeParse, { content: '<p>Hello <b>X</b></p>' })
       expect((wrapper.vm as any).getText()).toBe('Hello X')
     })
 
     it('setContent 应能动态更新内容', async () => {
-      const wrapper = mount(SeeParse, { props: { content: '<p>A</p>' } })
+      const wrapper = mountWithProps(SeeParse, { content: '<p>A</p>' })
       ;(wrapper.vm as any).setContent('<p>B</p>')
       await nextTick()
       // setContent 触发解析，emit onLoad
@@ -322,9 +320,7 @@ describe('SeeParse 组件测试', () => {
 
   describe('安全性 - XSS 防护', () => {
     it('应过滤 content 中的 script 标签', async () => {
-      const wrapper = mount(SeeParse, {
-        props: { content: '<p>A</p><script>alert(1)</script><p>B</p>' }
-      })
+      const wrapper = mountWithProps(SeeParse, { content: '<p>A</p><script>alert(1)</script><p>B</p>' })
       await nextTick()
       // 渲染产物中不应包含 script 标签
       expect(wrapper.html()).not.toContain('<script')
@@ -332,9 +328,7 @@ describe('SeeParse 组件测试', () => {
     })
 
     it('应过滤 onclick 等事件属性', async () => {
-      const wrapper = mount(SeeParse, {
-        props: { content: '<div onclick="bad()" title="safe">X</div>' }
-      })
+      const wrapper = mountWithProps(SeeParse, { content: '<div onclick="bad()" title="safe">X</div>' })
       await nextTick()
       expect(wrapper.html()).not.toContain('onclick')
     })
@@ -342,9 +336,7 @@ describe('SeeParse 组件测试', () => {
 
   describe('tagStyle 自定义样式', () => {
     it('tagStyle 应注入到对应标签', async () => {
-      const wrapper = mount(SeeParse, {
-        props: { content: '<p>X</p>', tagStyle: { p: 'color: red' } }
-      })
+      const wrapper = mountWithProps(SeeParse, { content: '<p>X</p>', tagStyle: { p: 'color: red' } })
       await nextTick()
       const vm = wrapper.vm as any
       const nodes = vm.parsedNodes
@@ -354,9 +346,7 @@ describe('SeeParse 组件测试', () => {
 
   describe('container class 自定义', () => {
     it('containerClass 应应用到根元素', () => {
-      const wrapper = mount(SeeParse, {
-        props: { content: '<p>X</p>', containerClass: 'my-rich' }
-      })
+      const wrapper = mountWithProps(SeeParse, { content: '<p>X</p>', containerClass: 'my-rich' })
       expect(wrapper.find('.see-parse').classes()).toContain('my-rich')
     })
   })

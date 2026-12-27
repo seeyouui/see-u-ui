@@ -84,7 +84,7 @@
  */
 import { computed } from 'vue'
 import { useI18n } from '../../locale'
-import type { SeeCouponProps, CouponStatus } from './type'
+import type { SeeCouponEmits, SeeCouponProps, CouponStatus } from './type'
 
 defineOptions({ name: 'SeeCoupon' })
 
@@ -105,10 +105,7 @@ const props = withDefaults(defineProps<SeeCouponProps>(), {
   tag: ''
 })
 
-const emit = defineEmits<{
-  (e: 'onClick', payload: { amount?: string | number; status?: CouponStatus }): void
-  (e: 'onButtonClick', payload: { amount?: string | number; status?: CouponStatus }): void
-}>()
+const emit = defineEmits<SeeCouponEmits>()
 
 const STATUSES: CouponStatus[] = ['available', 'received', 'used', 'expired']
 const TYPES = ['primary', 'warning', 'success', 'error']

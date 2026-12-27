@@ -23,11 +23,11 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/autoComplete'
 import type { AutoCompleteOption } from '@/uni_modules/see-u-ui'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeAutoComplete')
+const { t } = useDemoI18n('navbar.seeAutoComplete', pageMessages)
 
 const val1 = ref('')
 const val2 = ref('')

@@ -1,6 +1,1 @@
-const footer = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default footer
+export default { 'zh-CN': {}, en: {} }

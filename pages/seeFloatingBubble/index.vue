@@ -38,11 +38,12 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n, toast } from '@/uni_modules/see-u-ui'
+import { toast } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/floatingBubble'
 import type { FloatingBubbleOffset } from '@/uni_modules/see-u-ui'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeFloatingBubble')
+const { t } = useDemoI18n('navbar.seeFloatingBubble', pageMessages)
 
 const offsetInfo = ref('')
 const controlled = ref<FloatingBubbleOffset>({ x: 280, y: 420 })

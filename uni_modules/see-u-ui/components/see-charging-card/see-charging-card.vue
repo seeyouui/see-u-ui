@@ -57,106 +57,19 @@
         <text class="see-charging-card__stat-label">{{ t('chargingCard.amount') }}</text>
       </view>
     </view>
-    <view v-if="showActions" class="see-charging-card__footer">
-      <template v-if="resolvedStatus === 'idle'">
-        <view
-          class="see-charging-card__button see-charging-card__button--reserve"
-          :class="{ 'see-charging-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedReserve"
-          @tap.stop="handleReserve"
-        >
-          <text class="see-charging-card__button-text see-charging-card__button-text--reserve">{{ resolvedReserve }}</text>
-        </view>
-        <view
-          class="see-charging-card__button see-charging-card__button--primary"
-          :class="{ 'see-charging-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedStart"
-          @tap.stop="handleStart"
-        >
-          <text class="see-charging-card__button-text see-charging-card__button-text--primary">{{ resolvedStart }}</text>
-        </view>
-      </template>
+    <view v-if="isShowActions" class="see-charging-card__footer">
       <view
-        v-else-if="resolvedStatus === 'charging'"
-        class="see-charging-card__button see-charging-card__button--primary see-charging-card__button--stop"
-        :class="{ 'see-charging-card__button--disabled': isDisabled }"
+        v-for="button in buttons"
+        :key="button.id"
+        class="see-charging-card__button"
+        :class="[button.buttonClass, { 'see-charging-card__button--disabled': isDisabled }]"
         role="button"
         :aria-disabled="isDisabled"
-        :aria-label="resolvedStop"
-        @tap.stop="handleStop"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
       >
-        <text class="see-charging-card__button-text see-charging-card__button-text--primary">{{ resolvedStop }}</text>
+        <text class="see-charging-card__button-text" :class="button.textClass">{{ button.label }}</text>
       </view>
-      <template v-else-if="resolvedStatus === 'completed'">
-        <view
-          class="see-charging-card__button see-charging-card__button--detail"
-          :class="{ 'see-charging-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedDetail"
-          @tap.stop="handleDetail"
-        >
-          <text class="see-charging-card__button-text see-charging-card__button-text--detail">{{ resolvedDetail }}</text>
-        </view>
-        <view
-          class="see-charging-card__button see-charging-card__button--primary"
-          :class="{ 'see-charging-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedPay"
-          @tap.stop="handlePay"
-        >
-          <text class="see-charging-card__button-text see-charging-card__button-text--primary">{{ resolvedPay }}</text>
-        </view>
-      </template>
-      <template v-else-if="resolvedStatus === 'fault'">
-        <view
-          class="see-charging-card__button see-charging-card__button--detail"
-          :class="{ 'see-charging-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedDetail"
-          @tap.stop="handleDetail"
-        >
-          <text class="see-charging-card__button-text see-charging-card__button-text--detail">{{ resolvedDetail }}</text>
-        </view>
-        <view
-          class="see-charging-card__button see-charging-card__button--report"
-          :class="{ 'see-charging-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedReport"
-          @tap.stop="handleReport"
-        >
-          <text class="see-charging-card__button-text see-charging-card__button-text--report">{{ resolvedReport }}</text>
-        </view>
-      </template>
-      <template v-else>
-        <view
-          class="see-charging-card__button see-charging-card__button--cancel"
-          :class="{ 'see-charging-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedCancel"
-          @tap.stop="handleCancel"
-        >
-          <text class="see-charging-card__button-text see-charging-card__button-text--cancel">{{ resolvedCancel }}</text>
-        </view>
-        <view
-          class="see-charging-card__button see-charging-card__button--primary"
-          :class="{ 'see-charging-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedStart"
-          @tap.stop="handleStart"
-        >
-          <text class="see-charging-card__button-text see-charging-card__button-text--primary">{{ resolvedStart }}</text>
-        </view>
-      </template>
     </view>
   </view>
 </template>
@@ -168,8 +81,9 @@
  * @tutorial https://www.seeuui.cn/components/charging-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { ChargingCardStatus, SeeChargingCardEmits, SeeChargingCardExpose, SeeChargingCardProps } from './type'
+import { useRecordCard, useCardCopy } from '../../utils/shared/record-card'
+import { clampPercent, formatCardValue, hasLevel } from '../../utils/shared/card-values'
+import type { SeeChargingCardEmits, SeeChargingCardExpose, SeeChargingCardProps } from './type'
 
 defineOptions({ name: 'SeeChargingCard' })
 
@@ -200,138 +114,49 @@ const props = withDefaults(defineProps<SeeChargingCardProps>(), {
 })
 
 const emit = defineEmits<SeeChargingCardEmits>()
-const { t } = useI18n()
+const card = useRecordCard(props, emit, 'chargingCard', ['idle', 'charging', 'completed', 'fault', 'reserved'])
+const { t, resolvedStatus, statusText, handleClick } = card
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'chargerCode', () => t('chargingCard.copy'))
 
-const STATUSES: ChargingCardStatus[] = ['idle', 'charging', 'completed', 'fault', 'reserved']
-
-const resolvedStatus = computed<ChargingCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'idle'))
-
-const showActions = computed(() => props.isShowActions)
-
-const isPresent = (v: unknown) => v !== '' && v !== null && v !== undefined && !(typeof v === 'number' && !Number.isFinite(v))
-
-const parseNumber = (v: unknown): number | null => {
-  if (typeof v === 'number') return Number.isFinite(v) ? v : null
-  if (typeof v !== 'string') return null
-  const text = v.trim()
-  if (!text) return null
-  const num = Number(text)
-  return Number.isFinite(num) ? num : null
-}
-
-const measureText = (v: unknown, unit: string): string => {
-  if (!isPresent(v)) return ''
-  const num = parseNumber(v)
-  if (num !== null) return num < 0 ? '' : num + ' ' + unit
-  return typeof v === 'string' ? v.trim() : ''
-}
+const measureText = (v: unknown, unit: string) => formatCardValue(v, (n) => n + ' ' + unit)
 
 const powerText = computed(() => measureText(props.power, 'kW'))
 
 const energyText = computed(() => measureText(props.energy, 'kWh'))
 
-const amountText = computed(() => {
-  const v = props.amount
-  if (!isPresent(v)) return ''
-  const num = parseNumber(v)
-  if (num !== null) return num < 0 ? '' : props.currency + num.toFixed(2)
-  return typeof v === 'string' ? v.trim() : ''
-})
+const amountText = computed(() => formatCardValue(props.amount, (n) => props.currency + n.toFixed(2)))
 
-const hasSoc = computed(() => isPresent(props.soc) && String(props.soc).trim() !== '')
+const hasSoc = computed(() => hasLevel(props.soc))
 
-const socPercent = computed<number | null>(() => {
-  const num = parseNumber(props.soc)
-  if (num === null) return null
-  return Math.round(Math.min(100, Math.max(0, num)))
-})
+const socPercent = computed(() => clampPercent(props.soc))
 
 const socText = computed(() => (socPercent.value !== null ? socPercent.value + '%' : String(props.soc).trim()))
 
 const showSoc = computed(() => props.isShowSoc && hasSoc.value)
-
-const statusText = computed(() => {
-  const map: Record<ChargingCardStatus, string> = {
-    idle: 'chargingCard.statusIdle',
-    charging: 'chargingCard.statusCharging',
-    completed: 'chargingCard.statusCompleted',
-    fault: 'chargingCard.statusFault',
-    reserved: 'chargingCard.statusReserved'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedReserve = computed(() => props.reserveText || t('chargingCard.reserve'))
-
-const resolvedStart = computed(() => props.startText || t('chargingCard.start'))
-
-const resolvedStop = computed(() => props.stopText || t('chargingCard.stop'))
-
-const resolvedPay = computed(() => props.payText || t('chargingCard.pay'))
-
-const resolvedDetail = computed(() => props.detailText || t('chargingCard.detail'))
-
-const resolvedReport = computed(() => props.reportText || t('chargingCard.report'))
-
-const resolvedCancel = computed(() => props.cancelText || t('chargingCard.cancel'))
-
-const resolvedCopy = computed(() => props.copyText || t('chargingCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.chargerCode && !props.isDisabled)
 
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('chargingCard.title'), props.stationName, props.chargerCode, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleReserve = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'idle') return
-  emit('onReserve', resolvedStatus.value)
-}
-
-const handleStart = () => {
-  if (props.isDisabled || (resolvedStatus.value !== 'idle' && resolvedStatus.value !== 'reserved')) return
-  emit('onStart', resolvedStatus.value)
-}
-
-const handleStop = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'charging') return
-  emit('onStop', resolvedStatus.value)
-}
-
-const handlePay = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'completed') return
-  emit('onPay', resolvedStatus.value)
-}
-
-const handleDetail = () => {
-  if (props.isDisabled || (resolvedStatus.value !== 'completed' && resolvedStatus.value !== 'fault')) return
-  emit('onDetail', resolvedStatus.value)
-}
-
-const handleReport = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'fault') return
-  emit('onReport', resolvedStatus.value)
-}
-
-const handleCancel = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'reserved') return
-  emit('onCancel', resolvedStatus.value)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const code = String(props.chargerCode)
-  uni.setClipboardData({
-    data: code,
-    success: () => emit('onCopy', code)
-  })
-}
+const { buttons, run } = card.useActions(
+  {
+    reserve: (status) => emit('onReserve', status),
+    start: (status) => emit('onStart', status),
+    stop: (status) => emit('onStop', status),
+    pay: (status) => emit('onPay', status),
+    detail: (status) => emit('onDetail', status),
+    report: (status) => emit('onReport', status),
+    cancel: (status) => emit('onCancel', status)
+  },
+  (status) => {
+    if (status === 'idle') return ['reserve', ['start', 'primary']]
+    if (status === 'charging') return [['stop', 'named-primary']]
+    if (status === 'completed') return ['detail', ['pay', 'primary']]
+    if (status === 'fault') return ['detail', 'report']
+    return ['cancel', ['start', 'primary']]
+  }
+)
 
 defineExpose<SeeChargingCardExpose>({
   get status() {
@@ -340,12 +165,12 @@ defineExpose<SeeChargingCardExpose>({
   get soc() {
     return socPercent.value ?? 0
   },
-  reserve: handleReserve,
-  start: handleStart,
-  stop: handleStop,
-  pay: handlePay,
-  report: handleReport,
-  cancel: handleCancel,
+  reserve: () => run('reserve'),
+  start: () => run('start'),
+  stop: () => run('stop'),
+  pay: () => run('pay'),
+  report: () => run('report'),
+  cancel: () => run('cancel'),
   copy: handleCopy
 })
 </script>
@@ -353,56 +178,26 @@ defineExpose<SeeChargingCardExpose>({
 <style lang="scss" scoped>
 @import '../../utils/shared/_record-card.scss';
 
-@include see-card-frame('.see-charging-card');
+@include see-card-frame('.see-charging-card', $title: title);
 
-.see-charging-card__title {
-  @include see-card-title;
-}
-
-.see-charging-card__status {
-  @include see-card-status;
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
-
-.see-charging-card--charging .see-charging-card__status {
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-charging-card--completed .see-charging-card__status {
-  color: var(--see-success-dark, #00b42a);
-  background: var(--see-success-light, #e8ffea);
-}
-
-.see-charging-card--fault .see-charging-card__status {
-  color: var(--see-error-dark, #f53f3f);
-  background: var(--see-error-light, #ffece8);
-}
-
-.see-charging-card--reserved .see-charging-card__status {
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
+@include see-card-statuses(
+  '.see-charging-card',
+  muted,
+  (
+    charging: primary,
+    completed: success,
+    fault: danger,
+    reserved: warning
+  )
+);
 
 @include see-card-number('.see-charging-card');
 
-.see-charging-card__meta-row {
-  @include see-card-row;
-  margin-top: 20rpx;
-}
-
-.see-charging-card__connector,
-.see-charging-card__power {
-  @include see-card-field;
-}
-
-.see-charging-card__label {
-  @include see-card-label;
-}
-
-.see-charging-card__meta-text {
-  @include see-card-text;
+@include see-card-meta-rows('.see-charging-card', 20rpx) {
+  .see-charging-card__connector,
+  .see-charging-card__power {
+    @include see-card-field;
+  }
 }
 
 .see-charging-card__connector-tag {
@@ -476,13 +271,7 @@ defineExpose<SeeChargingCardExpose>({
 }
 
 .see-charging-card__stat-value {
-  overflow: hidden;
-  max-width: 100%;
-  font-size: 28rpx;
-  font-weight: 600;
-  color: var(--see-main-color, #1d2129);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-time-text(28rpx);
 }
 
 .see-charging-card__stat-value--amount {
@@ -494,17 +283,7 @@ defineExpose<SeeChargingCardExpose>({
   color: var(--see-tips-color, #86909c);
 }
 
-@include see-card-actions('.see-charging-card');
-
-.see-charging-card__button--detail,
-.see-charging-card__button--cancel {
-  border-color: var(--see-border-three-color, #c9cdd4);
-}
-
-.see-charging-card__button-text--detail,
-.see-charging-card__button-text--cancel {
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-actions('.see-charging-card', detail cancel);
 
 .see-charging-card__button--report {
   border-color: var(--see-error, #f53f3f);

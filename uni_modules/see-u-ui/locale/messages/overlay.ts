@@ -1,8 +1,2 @@
-/**
- * SeeOverlay 遮罩层组件翻译 key
- */
-const zhCN = {}
-
-const en = {}
-
-export default { 'zh-CN': zhCN, en }
+/** SeeOverlay 遮罩层组件翻译 key */
+export default { 'zh-CN': {}, en: {} }

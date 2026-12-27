@@ -44,9 +44,9 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
-const { t } = useI18n()
-useNavbarI18n('navbar.seeOverlay')
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/overlay'
+const { t } = useDemoI18n('navbar.seeOverlay', pageMessages)
 
 const show1 = ref(false)
 const show2 = ref(false)

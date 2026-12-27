@@ -41,38 +41,20 @@ import { navigationIndex } from '../../utils/shared/option-navigation'
 import { resolveElement } from '../../utils/shared/element'
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { formKey, radioGroupKey } from '../../utils/shared/form-keys'
-import type { RadioEmits, RadioGroupItem } from './type'
+import type { RadioProps, RadioEmits, RadioGroupItem } from './type'
 
 defineOptions({ name: 'SeeRadio' })
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    /** 选项值 */
-    label?: string | number | boolean
-    /** 是否禁用 */
-    isDisabled?: boolean
-    /** 尺寸 */
-    size?: 'small' | 'default' | 'large'
-    /** 是否显示边框 */
-    isBorder?: boolean
-    /** 选中时颜色 */
-    checkedColor?: string
-    /** 表单字段名 */
-    name?: string
-    /** v-model 绑定值（独立使用时） */
-    modelValue?: string | number | boolean
-  }>(),
-  {
-    label: '',
-    isDisabled: false,
-    size: 'default',
-    isBorder: false,
-    checkedColor: '',
-    name: '',
-    modelValue: ''
-  }
-)
+const props = withDefaults(defineProps<RadioProps>(), {
+  label: '',
+  isDisabled: false,
+  size: 'default',
+  isBorder: false,
+  checkedColor: '',
+  name: '',
+  modelValue: ''
+})
 
 /** ---------- emits ---------- */
 const emit = defineEmits<RadioEmits>()

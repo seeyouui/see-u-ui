@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeChargingCard from '../../uni_modules/see-u-ui/components/see-charging-card/see-charging-card.vue'
 
 const base = {
@@ -14,12 +15,9 @@ const base = {
   status: 'charging' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { expectDisabledActions, expectCopy, expectAria } = setupCardChecks('see-charging-card', (props) =>
+  mount(SeeChargingCard, { props: { ...base, ...props } })
+)
 
 const buttonsOf = (wrapper: ReturnType<typeof mount>) => wrapper.findAll('.see-charging-card__button-text').map((n) => n.text())
 
@@ -97,23 +95,7 @@ describe('SeeChargingCard', () => {
   })
 
   it('copies charger code and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeChargingCard, { props: base })
-    await wrapper.find('.see-charging-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('GUN-A03')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['GUN-A03']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeChargingCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-charging-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeChargingCard, { props: { ...base, copyText: '复制编号' } })
-    expect(custom.find('.see-charging-card__copy-text').text()).toBe('复制编号')
+    await expectCopy('GUN-A03', '复制编号')
   })
 
   it('idle shows reserve and start, charging shows stop; card tap emits onClick', async () => {
@@ -228,46 +210,12 @@ describe('SeeChargingCard', () => {
   })
 
   it('disabled blocks click, copy and actions; aria label resolves', async () => {
-    const wrapper = mount(SeeChargingCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-charging-card--disabled')
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    await wrapper.find('.see-charging-card__button').trigger('tap')
-    const vm = wrapper.vm as any
-    vm.stop()
-    vm.copy()
-    expect(wrapper.emitted('onStop')).toBeUndefined()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    expect(wrapper.find('.see-charging-card__copy').exists()).toBe(false)
-    const idle = mount(SeeChargingCard, { props: { ...base, status: 'idle', isDisabled: true } })
-    for (const b of idle.findAll('.see-charging-card__button')) await b.trigger('tap')
-    ;(idle.vm as any).reserve()
-    ;(idle.vm as any).start()
-    expect(idle.emitted('onReserve')).toBeUndefined()
-    expect(idle.emitted('onStart')).toBeUndefined()
-    const completed = mount(SeeChargingCard, { props: { ...base, status: 'completed', isDisabled: true } })
-    for (const b of completed.findAll('.see-charging-card__button')) await b.trigger('tap')
-    ;(completed.vm as any).pay()
-    expect(completed.emitted('onDetail')).toBeUndefined()
-    expect(completed.emitted('onPay')).toBeUndefined()
-    const fault = mount(SeeChargingCard, { props: { ...base, status: 'fault', isDisabled: true } })
-    for (const b of fault.findAll('.see-charging-card__button')) await b.trigger('tap')
-    ;(fault.vm as any).report()
-    expect(fault.emitted('onDetail')).toBeUndefined()
-    expect(fault.emitted('onReport')).toBeUndefined()
-    const reserved = mount(SeeChargingCard, { props: { ...base, status: 'reserved', isDisabled: true } })
-    for (const b of reserved.findAll('.see-charging-card__button')) await b.trigger('tap')
-    ;(reserved.vm as any).cancel()
-    ;(reserved.vm as any).start()
-    expect(reserved.emitted('onCancel')).toBeUndefined()
-    expect(reserved.emitted('onStart')).toBeUndefined()
-    const aria = mount(SeeChargingCard, { props: { ...base, ariaLabel: '我的充电' } })
-    expect(aria.attributes('aria-label')).toBe('我的充电')
-    const auto = mount(SeeChargingCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Charging 科技园超级充电站 GUN-A03 Charging')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-charging-card__button').attributes('role')).toBe('button')
-    expect(auto.find('.see-charging-card__copy').attributes('role')).toBe('button')
+    await expectDisabledActions((status) => mount(SeeChargingCard, { props: { ...base, status, isDisabled: true } }), {
+      buttons: { idle: 2, charging: 1, completed: 2, fault: 2, reserved: 2 },
+      methods: ['reserve', 'start', 'stop', 'pay', 'report', 'cancel'],
+      events: ['onReserve', 'onStart', 'onStop', 'onPay', 'onDetail', 'onReport', 'onCancel']
+    })
+    const auto = expectAria('我的充电', 'Charging 科技园超级充电站 GUN-A03 Charging')
     expect(auto.find('.see-charging-card__soc-bar').attributes('role')).toBe('progressbar')
   })
 })

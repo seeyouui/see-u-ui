@@ -40,61 +40,18 @@
       <text class="see-asset-card__label">{{ t('assetCard.value') }}</text>
       <text class="see-asset-card__meta-text see-asset-card__value-text">{{ valueText }}</text>
     </view>
-    <view v-if="showActions" class="see-asset-card__footer">
-      <template v-if="isIdle">
-        <view
-          class="see-asset-card__button"
-          :class="{ 'see-asset-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedBorrow"
-          @tap.stop="handleBorrow"
-        >
-          <text class="see-asset-card__button-text">{{ resolvedBorrow }}</text>
-        </view>
-        <view
-          class="see-asset-card__button see-asset-card__button--primary"
-          :class="{ 'see-asset-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedClaim"
-          @tap.stop="handleClaim"
-        >
-          <text class="see-asset-card__button-text see-asset-card__button-text--primary">{{ resolvedClaim }}</text>
-        </view>
-      </template>
-      <template v-else-if="isHeld">
-        <view
-          class="see-asset-card__button see-asset-card__button--repair"
-          :class="{ 'see-asset-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedRepair"
-          @tap.stop="handleRepair"
-        >
-          <text class="see-asset-card__button-text">{{ resolvedRepair }}</text>
-        </view>
-        <view
-          class="see-asset-card__button see-asset-card__button--primary"
-          :class="{ 'see-asset-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedReturn"
-          @tap.stop="handleReturn"
-        >
-          <text class="see-asset-card__button-text see-asset-card__button-text--primary">{{ resolvedReturn }}</text>
-        </view>
-      </template>
+    <view v-if="isShowActions" class="see-asset-card__footer">
       <view
-        v-else
+        v-for="button in buttons"
+        :key="button.id"
         class="see-asset-card__button"
-        :class="{ 'see-asset-card__button--disabled': isDisabled }"
+        :class="[button.buttonClass, { 'see-asset-card__button--disabled': isDisabled }]"
         role="button"
         :aria-disabled="isDisabled"
-        :aria-label="resolvedDetail"
-        @tap.stop="handleDetail"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
       >
-        <text class="see-asset-card__button-text">{{ resolvedDetail }}</text>
+        <text class="see-asset-card__button-text" :class="button.textClass">{{ button.label }}</text>
       </view>
     </view>
   </view>
@@ -107,8 +64,8 @@
  * @tutorial https://www.seeuui.cn/components/asset-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { AssetCardStatus, SeeAssetCardEmits, SeeAssetCardExpose, SeeAssetCardProps } from './type'
+import { useRecordCard, useCardCopy } from '../../utils/shared/record-card'
+import type { SeeAssetCardEmits, SeeAssetCardExpose, SeeAssetCardProps } from './type'
 
 defineOptions({ name: 'SeeAssetCard' })
 
@@ -137,30 +94,9 @@ const props = withDefaults(defineProps<SeeAssetCardProps>(), {
 })
 
 const emit = defineEmits<SeeAssetCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: AssetCardStatus[] = ['inUse', 'idle', 'maintenance', 'lentOut', 'scrapped']
-
-const resolvedStatus = computed<AssetCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'inUse'))
-
-const isIdle = computed(() => resolvedStatus.value === 'idle')
-
-const isHeld = computed(() => resolvedStatus.value === 'inUse' || resolvedStatus.value === 'lentOut')
-
-const isUnavailable = computed(() => !isIdle.value && !isHeld.value)
-
-const showActions = computed(() => props.isShowActions)
-
-const statusText = computed(() => {
-  const map: Record<AssetCardStatus, string> = {
-    inUse: 'assetCard.statusInUse',
-    idle: 'assetCard.statusIdle',
-    maintenance: 'assetCard.statusMaintenance',
-    lentOut: 'assetCard.statusLentOut',
-    scrapped: 'assetCard.statusScrapped'
-  }
-  return t(map[resolvedStatus.value])
-})
+const card = useRecordCard(props, emit, 'assetCard', ['inUse', 'idle', 'maintenance', 'lentOut', 'scrapped'])
+const { t, resolvedStatus, statusText, handleClick } = card
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'assetCode', () => t('assetCard.copy'))
 
 const hasValue = computed(() => props.value !== '' && props.value !== null && props.value !== undefined)
 
@@ -179,72 +115,42 @@ const valueText = computed(() => {
   return text
 })
 
-const resolvedClaim = computed(() => props.claimText || t('assetCard.claim'))
-
-const resolvedBorrow = computed(() => props.borrowText || t('assetCard.borrow'))
-
-const resolvedReturn = computed(() => props.returnText || t('assetCard.return'))
-
-const resolvedRepair = computed(() => props.repairText || t('assetCard.repair'))
-
-const resolvedDetail = computed(() => props.detailText || t('assetCard.detail'))
-
-const resolvedCopy = computed(() => props.copyText || t('assetCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.assetCode && !props.isDisabled)
-
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('assetCard.title'), props.name, props.assetCode, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleClaim = () => {
-  if (props.isDisabled || !isIdle.value) return
-  emit('onClaim')
-}
-
-const handleBorrow = () => {
-  if (props.isDisabled || !isIdle.value) return
-  emit('onBorrow')
-}
-
-const handleReturn = () => {
-  if (props.isDisabled || !isHeld.value) return
-  emit('onReturn', resolvedStatus.value)
-}
-
-const handleRepair = () => {
-  if (props.isDisabled || !isHeld.value) return
-  emit('onRepair', resolvedStatus.value)
-}
-
-const handleDetail = () => {
-  if (props.isDisabled || !isUnavailable.value) return
-  emit('onDetail', resolvedStatus.value)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const code = String(props.assetCode)
-  uni.setClipboardData({
-    data: code,
-    success: () => emit('onCopy', code)
-  })
-}
+const { buttons, run } = card.useActions(
+  {
+    claim: () => emit('onClaim'),
+    borrow: () => emit('onBorrow'),
+    return: (status) => emit('onReturn', status),
+    repair: (status) => emit('onRepair', status),
+    detail: (status) => emit('onDetail', status)
+  },
+  (status) => {
+    if (status === 'idle')
+      return [
+        ['borrow', 'plain'],
+        ['claim', 'primary']
+      ]
+    if (status === 'inUse' || status === 'lentOut')
+      return [
+        ['repair', 'button-only'],
+        ['return', 'primary']
+      ]
+    return [['detail', 'plain']]
+  }
+)
 
 defineExpose<SeeAssetCardExpose>({
   get status() {
     return resolvedStatus.value
   },
-  claim: handleClaim,
-  borrow: handleBorrow,
-  returnAsset: handleReturn,
-  repair: handleRepair,
+  claim: () => run('claim'),
+  borrow: () => run('borrow'),
+  returnAsset: () => run('return'),
+  repair: () => run('repair'),
   copy: handleCopy
 })
 </script>
@@ -252,37 +158,18 @@ defineExpose<SeeAssetCardExpose>({
 <style lang="scss" scoped>
 @import '../../utils/shared/_record-card.scss';
 
-@include see-card-frame('.see-asset-card');
+@include see-card-frame('.see-asset-card', $title: name);
 
-.see-asset-card__name {
-  @include see-card-title;
-}
-
-.see-asset-card__status {
-  @include see-card-status;
-  color: var(--see-success-dark, #00b42a);
-  background: var(--see-success-light, #e8ffea);
-}
-
-.see-asset-card--idle .see-asset-card__status {
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-asset-card--maintenance .see-asset-card__status {
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
-
-.see-asset-card--lentOut .see-asset-card__status {
-  color: var(--see-primary-dark, #0e42d2);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-asset-card--scrapped .see-asset-card__status {
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
+@include see-card-statuses(
+  '.see-asset-card',
+  success,
+  (
+    idle: primary,
+    maintenance: warning,
+    lentOut: primary-dark,
+    scrapped: muted
+  )
+);
 
 @include see-card-number('.see-asset-card');
 
@@ -303,18 +190,7 @@ defineExpose<SeeAssetCardExpose>({
   background: var(--see-bg-color-secondary, #f2f3f5);
 }
 
-.see-asset-card__meta-row {
-  @include see-card-row;
-  margin-top: 12rpx;
-}
-
-.see-asset-card__label {
-  @include see-card-label;
-}
-
-.see-asset-card__meta-text {
-  @include see-card-text;
-}
+@include see-card-meta-rows('.see-asset-card');
 
 .see-asset-card__value {
   @include see-card-description;

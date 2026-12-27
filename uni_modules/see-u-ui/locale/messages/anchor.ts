@@ -1,6 +1,1 @@
-const anchor = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default anchor
+export default { 'zh-CN': {}, en: {} }

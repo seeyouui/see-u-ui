@@ -40,7 +40,7 @@
 - `<see-code>` Code 验证码输入框：验证码/短密码输入框,固定格数分格显示,支持 box/line/bottom 样式、遮罩圆点、数字或文本键盘及输入完成回调 [文档](https://www.seeuui.cn/components/code/)
 - `<see-color-picker>` ColorPicker 颜色选择器：HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设色板，输出 hex，适合主题色、标注色与设计工具场景。 [文档](https://www.seeuui.cn/components/color-picker/)
 - `<see-datetime-picker>` DatetimePicker 日期选择器：日期时间选择器,滚轮选择,支持 date/time/datetime/year-month/month-day 类型,可限定最小最大日期时间与秒显示 [文档](https://www.seeuui.cn/components/datetime-picker/)
-- `<see-form>` Form 表单：表单容器,通过 model 绑定数据、rules 定义校验规则,统一管理内部 see-form-item 的标签位置、尺寸、禁用与整体校验/重置 [文档](https://www.seeuui.cn/components/form/)
+- `<see-form>` Form 表单：通过 model 绑定表单数据，rules 定义校验规则。统一管理 see-form-item 的标签位置、尺寸、禁用状态、校验和重置。多个字段可复用带 g 或 y 标志的 pattern，每次校验从字符串开头开始。 [文档](https://www.seeuui.cn/components/form/)
 - `<see-form-item>` Form 表单：表单项,配合 see-form 使用,通过 field 关联字段,提供标签、必填星号、校验错误提示,支持覆盖标签宽度/位置与自定义规则 [文档](https://www.seeuui.cn/components/form/)
 - `<see-img-cropper>` ImgCropper 图片裁剪：图片裁剪弹层：固定裁剪框内拖动/捏合缩放图片，支持旋转与导出，适合头像、封面等上传前二次裁切场景。 [文档](https://www.seeuui.cn/components/img-cropper/)
 - `<see-input>` Input 输入框：文本输入框，支持 text/number/password 等类型、清除按钮、字数统计、前后缀图标、密码切换及格式化，可接入表单校验 [文档](https://www.seeuui.cn/components/input/)
@@ -143,7 +143,7 @@
 - `<see-fab>` Fab 悬浮按钮：页面级悬浮按钮：贴边位置、可拖拽吸边、主题色、尺寸/形状、图标文字与自定义插槽。 [文档](https://www.seeuui.cn/components/fab/)
 - `<see-fixed-nav>` FixedNav 悬浮导航：贴边悬浮导航：展开收起导航项列表，支持左右贴边、遮罩、自定义按钮/列表插槽，适合商品详情快捷入口与运营悬浮菜单。 [文档](https://www.seeuui.cn/components/fixed-nav/)
 - `<see-footer>` Footer 页脚：页面底部页脚：支持链接列表、版权文案、补充说明、固定底部与安全区，适合官网、个人中心与设置页。 [文档](https://www.seeuui.cn/components/footer/)
-- `<see-index-list>` IndexList 索引列表：索引列表，将数据按索引字段分组展示，支持吸顶分组标题、右侧字母导航、搜索与拼音索引 [文档](https://www.seeuui.cn/components/index-list/)
+- `<see-index-list>` IndexList 索引列表：按 indexKey 指定的已有字段分组，支持吸顶标题、侧边导航、名称搜索和虚拟滚动。拼音首字母需在数据中提供 [文档](https://www.seeuui.cn/components/index-list/)
 - `<see-navbar>` Navbar 自定义导航栏：自定义导航栏，支持标题、左右按钮、返回箭头、搜索模式、毛玻璃、安全区适配与 fixed 固定占位 [文档](https://www.seeuui.cn/components/navbar/)
 - `<see-navbar-mini>` NavbarMini 迷你导航栏：迷你导航栏，轻量版标题栏，支持返回按钮、自定义高度与背景色,适用于子页面顶部导航 [文档](https://www.seeuui.cn/components/navbar-mini/)
 - `<see-pagination>` Pagination 分页器：分页器，支持 button/simple/number 三种模式，可显示总数、每页条数选择器,v-model 绑定当前页 [文档](https://www.seeuui.cn/components/pagination/)
@@ -155,7 +155,7 @@
 - `<see-tabbar>` Tabbar 底部导航栏：底部导航栏,通过 tabs 数组配置标签,支持徽标/红点、中央凸起按钮、毛玻璃、路由模式与底部安全区适配 [文档](https://www.seeuui.cn/components/tabbar/)
 - `<see-tabs>` Tabs 标签页：标签页容器,内嵌 see-tab-pane 子组件,支持 line/card/button 样式、滑动切换、吸顶、滚动标签栏、懒加载与徽标 [文档](https://www.seeuui.cn/components/tabs/)
 - `<see-tour>` Tour 漫游式引导：分步高亮引导，帮助用户了解页面功能。支持步骤列表、遮罩镂空、提示面板、滚动入视、缺失元素策略与自定义高亮插槽。 [文档](https://www.seeuui.cn/components/tour/)
-- `<see-tree>` Tree 树形组件：树形控件,展示层级数据,支持单选/多选/级联勾选、手风琴、连接线、搜索过滤、懒加载与虚拟滚动 [文档](https://www.seeuui.cn/components/tree/)
+- `<see-tree>` Tree 树形组件：展示层级数据，支持单选、复选框、搜索过滤与虚拟滚动。勾选只切换目标节点，展开全部可通过组件实例调用 expandAll() [文档](https://www.seeuui.cn/components/tree/)
 - `<see-tree-select>` TreeSelect 分类选择：左侧导航 + 右侧选项的分类选择器，支持单选/多选、徽标与禁用，适合电商类目筛选。 [文档](https://www.seeuui.cn/components/tree-select/)
 
 ## 内容解析

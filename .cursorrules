@@ -56,7 +56,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-code>` — 验证码/短密码输入框,固定格数分格显示,支持 box/line/bottom 样式、遮罩圆点、数字或文本键盘及输入完成回调  例：`<see-code v-model="code" :length="4" @on-complete="handleComplete" />`
 - `<see-color-picker>` — HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设色板，输出 hex，适合主题色、标注色与设计工具场景。  例：`<see-color-picker v-model="color" />`
 - `<see-datetime-picker>` — 日期时间选择器,滚轮选择,支持 date/time/datetime/year-month/month-day 类型,可限定最小最大日期时间与秒显示  例：`<see-datetime-picker v-model="value" type="date" @on-confirm="handleConfirm" />`
-- `<see-form>` — 表单容器,通过 model 绑定数据、rules 定义校验规则,统一管理内部 see-form-item 的标签位置、尺寸、禁用与整体校验/重置  例：`<see-form :model="formData" :rules="rules" ref="formRef">`
+- `<see-form>` — 通过 model 绑定表单数据，rules 定义校验规则。统一管理 see-form-item 的标签位置、尺寸、禁用状态、校验和重置。多个字段可复用带 g 或 y 标志的 pattern，每次校验从字符串开头开始。  例：`<see-form :model="formData" :rules="rules" ref="formRef">`
 - `<see-form-item>` — 表单项,配合 see-form 使用,通过 field 关联字段,提供标签、必填星号、校验错误提示,支持覆盖标签宽度/位置与自定义规则  例：`<see-form-item label="用户名" field="username">`
 - `<see-img-cropper>` — 图片裁剪弹层：固定裁剪框内拖动/捏合缩放图片，支持旋转与导出，适合头像、封面等上传前二次裁切场景。  例：`<see-img-cropper v-model:show="show" :src="src" @on-confirm="onConfirm" />`
 - `<see-input>` — 文本输入框，支持 text/number/password 等类型、清除按钮、字数统计、前后缀图标、密码切换及格式化，可接入表单校验  例：`<see-input v-model="value" placeholder="请输入内容" />`
@@ -119,7 +119,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-marquee>` — 通用无限跑马灯：支持左右/上下方向、速度/间距/延迟、触摸暂停与受控暂停，默认插槽可放文字、标签或图片，适合公告、品牌墙与活动条。  例：`<see-marquee text="欢迎使用 SeeYouUI 组件库，跨端 · 主题化 · 开箱即用" />`
 - `<see-rolling-text>` — 数字/字符翻滚动画组件，适合金额跳动、统计展示与抽奖结果等场景，支持方向、停止顺序与手动 start()。  例：`<see-rolling-text :text="1234" :start-text="0" />`
 - `<see-statistic>` — 展示指标数值：标题、前缀/后缀、千分位与精度、可选滚动动画与涨跌趋势，适合仪表盘、数据卡片与运营概览。  例：`<see-statistic title="活跃用户" :value="112893" />`
-- `<see-table>` — 功能完整的表格组件，支持列配置、边框斑马纹、固定表头/列、排序、多选、行展开、树形数据、分页与虚拟滚动  例：`<see-table :columns="columns" :data="data" rowKey="id" :border="true" :stripe="true" />`
+- `<see-table>` — 功能完整的表格组件，支持列配置、边框斑马纹、固定表头/列、排序、多选、行展开、树形数据、分页与虚拟滚动  例：`<see-table :columns="columns" :data="data" row-key="id" :border="true" :stripe="true" />`
 - `<see-timeline>` — 垂直时间轴：展示事件节点、时间与内容，支持自定义节点色/图标、空心点与倒序，适合物流轨迹、审核记录与动态流。  例：`<see-timeline :items="[{ title: '下单', time: '10:00', content: '已创建订单' }, { title: '发货', time: '12:00' }]" />`
 - `<see-virtual-list>` — 虚拟列表组件，仅渲染可视区域项以承载海量数据，支持固定/动态高度、横向滚动、缓冲区与触底加载  例：`<see-virtual-list :list="list" :itemHeight="50" height="400px">`
 
@@ -159,7 +159,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-fab>` — 页面级悬浮按钮：贴边位置、可拖拽吸边、主题色、尺寸/形状、图标文字与自定义插槽。  例：`<see-fab icon="+" @on-click="onAdd" />`
 - `<see-fixed-nav>` — 贴边悬浮导航：展开收起导航项列表，支持左右贴边、遮罩、自定义按钮/列表插槽，适合商品详情快捷入口与运营悬浮菜单。  例：`<see-fixed-nav v-model:show="show" :list="list" @on-select="onSelect" />`
 - `<see-footer>` — 页面底部页脚：支持链接列表、版权文案、补充说明、固定底部与安全区，适合官网、个人中心与设置页。  例：`<see-footer copyright="© 2026 SeeYouUI" :links="[{ text: '文档', url: 'https://www.seeuui.cn' }]" />`
-- `<see-index-list>` — 索引列表，将数据按索引字段分组展示，支持吸顶分组标题、右侧字母导航、搜索与拼音索引  例：`<template>`
+- `<see-index-list>` — 按 indexKey 指定的已有字段分组，支持吸顶标题、侧边导航、名称搜索和虚拟滚动。拼音首字母需在数据中提供  例：`<template>`
 - `<see-navbar>` — 自定义导航栏，支持标题、左右按钮、返回箭头、搜索模式、毛玻璃、安全区适配与 fixed 固定占位  例：`<template>`
 - `<see-navbar-mini>` — 迷你导航栏，轻量版标题栏，支持返回按钮、自定义高度与背景色,适用于子页面顶部导航  例：`<template>`
 - `<see-pagination>` — 分页器，支持 button/simple/number 三种模式，可显示总数、每页条数选择器,v-model 绑定当前页  例：`<template>`
@@ -171,7 +171,7 @@ import { SeeButton, SeeInput } from "see-u-ui"
 - `<see-tabbar>` — 底部导航栏,通过 tabs 数组配置标签,支持徽标/红点、中央凸起按钮、毛玻璃、路由模式与底部安全区适配  例：`<template>`
 - `<see-tabs>` — 标签页容器,内嵌 see-tab-pane 子组件,支持 line/card/button 样式、滑动切换、吸顶、滚动标签栏、懒加载与徽标  例：`<template>`
 - `<see-tour>` — 分步高亮引导，帮助用户了解页面功能。支持步骤列表、遮罩镂空、提示面板、滚动入视、缺失元素策略与自定义高亮插槽。  例：`<see-tour v-model="show" :steps="[{ element: '#step1', content: '第一步说明' }]" />`
-- `<see-tree>` — 树形控件,展示层级数据,支持单选/多选/级联勾选、手风琴、连接线、搜索过滤、懒加载与虚拟滚动  例：`<template>`
+- `<see-tree>` — 展示层级数据，支持单选、复选框、搜索过滤与虚拟滚动。勾选只切换目标节点，展开全部可通过组件实例调用 expandAll()  例：`<template>`
 - `<see-tree-select>` — 左侧导航 + 右侧选项的分类选择器，支持单选/多选、徽标与禁用，适合电商类目筛选。  例：`<see-tree-select v-model="activeId" v-model:main-active-index="mainIndex" :items="items" />`
 
 ### 内容解析

@@ -53,61 +53,18 @@
       <text class="see-vehicle-card__label">{{ t('vehicleCard.insuranceExpiry') }}</text>
       <text class="see-vehicle-card__meta-text">{{ insuranceExpiry }}</text>
     </view>
-    <view v-if="showActions" class="see-vehicle-card__footer">
-      <template v-if="isInUse">
-        <view
-          class="see-vehicle-card__button see-vehicle-card__button--report"
-          :class="{ 'see-vehicle-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedReport"
-          @tap.stop="handleReport"
-        >
-          <text class="see-vehicle-card__button-text">{{ resolvedReport }}</text>
-        </view>
-        <view
-          class="see-vehicle-card__button see-vehicle-card__button--primary"
-          :class="{ 'see-vehicle-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedReturn"
-          @tap.stop="handleReturn"
-        >
-          <text class="see-vehicle-card__button-text see-vehicle-card__button-text--primary">{{ resolvedReturn }}</text>
-        </view>
-      </template>
+    <view v-if="isShowActions" class="see-vehicle-card__footer">
       <view
-        v-else-if="isAvailable"
-        class="see-vehicle-card__button see-vehicle-card__button--primary"
-        :class="{ 'see-vehicle-card__button--disabled': isDisabled }"
-        role="button"
-        :aria-disabled="isDisabled"
-        :aria-label="resolvedReserve"
-        @tap.stop="handleReserve"
-      >
-        <text class="see-vehicle-card__button-text see-vehicle-card__button-text--primary">{{ resolvedReserve }}</text>
-      </view>
-      <view
-        v-else-if="isReserved"
+        v-for="button in buttons"
+        :key="button.id"
         class="see-vehicle-card__button"
-        :class="{ 'see-vehicle-card__button--disabled': isDisabled }"
+        :class="[button.buttonClass, { 'see-vehicle-card__button--disabled': isDisabled }]"
         role="button"
         :aria-disabled="isDisabled"
-        :aria-label="resolvedCancel"
-        @tap.stop="handleCancel"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
       >
-        <text class="see-vehicle-card__button-text">{{ resolvedCancel }}</text>
-      </view>
-      <view
-        v-else
-        class="see-vehicle-card__button"
-        :class="{ 'see-vehicle-card__button--disabled': isDisabled }"
-        role="button"
-        :aria-disabled="isDisabled"
-        :aria-label="resolvedDetail"
-        @tap.stop="handleDetail"
-      >
-        <text class="see-vehicle-card__button-text">{{ resolvedDetail }}</text>
+        <text class="see-vehicle-card__button-text" :class="button.textClass">{{ button.label }}</text>
       </view>
     </view>
   </view>
@@ -120,8 +77,8 @@
  * @tutorial https://www.seeuui.cn/components/vehicle-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { SeeVehicleCardEmits, SeeVehicleCardExpose, SeeVehicleCardProps, VehicleCardEnergyType, VehicleCardStatus } from './type'
+import { useRecordCard, useCardCopy } from '../../utils/shared/record-card'
+import type { SeeVehicleCardEmits, SeeVehicleCardExpose, SeeVehicleCardProps, VehicleCardEnergyType } from './type'
 
 defineOptions({ name: 'SeeVehicleCard' })
 
@@ -148,34 +105,11 @@ const props = withDefaults(defineProps<SeeVehicleCardProps>(), {
 })
 
 const emit = defineEmits<SeeVehicleCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: VehicleCardStatus[] = ['available', 'inUse', 'reserved', 'maintenance', 'offline']
-
-const resolvedStatus = computed<VehicleCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'available'))
+const card = useRecordCard(props, emit, 'vehicleCard', ['available', 'inUse', 'reserved', 'maintenance', 'offline'])
+const { t, resolvedStatus, statusText, handleClick } = card
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'plateNo', () => t('vehicleCard.copy'))
 
 const resolvedEnergyType = computed<VehicleCardEnergyType>(() => (props.energyType === 'battery' ? 'battery' : 'fuel'))
-
-const isAvailable = computed(() => resolvedStatus.value === 'available')
-
-const isInUse = computed(() => resolvedStatus.value === 'inUse')
-
-const isReserved = computed(() => resolvedStatus.value === 'reserved')
-
-const isUnavailable = computed(() => !isAvailable.value && !isInUse.value && !isReserved.value)
-
-const showActions = computed(() => props.isShowActions)
-
-const statusText = computed(() => {
-  const map: Record<VehicleCardStatus, string> = {
-    available: 'vehicleCard.statusAvailable',
-    inUse: 'vehicleCard.statusInUse',
-    reserved: 'vehicleCard.statusReserved',
-    maintenance: 'vehicleCard.statusMaintenance',
-    offline: 'vehicleCard.statusOffline'
-  }
-  return t(map[resolvedStatus.value])
-})
 
 const isPresent = (value: unknown) => value !== '' && value !== null && value !== undefined
 
@@ -210,72 +144,39 @@ const energyText = computed(() => {
 
 const energyLabel = computed(() => t(resolvedEnergyType.value === 'battery' ? 'vehicleCard.battery' : 'vehicleCard.fuel'))
 
-const resolvedReserve = computed(() => props.reserveText || t('vehicleCard.reserve'))
-
-const resolvedReturn = computed(() => props.returnText || t('vehicleCard.return'))
-
-const resolvedReport = computed(() => props.reportText || t('vehicleCard.report'))
-
-const resolvedCancel = computed(() => props.cancelText || t('vehicleCard.cancel'))
-
-const resolvedDetail = computed(() => props.detailText || t('vehicleCard.detail'))
-
-const resolvedCopy = computed(() => props.copyText || t('vehicleCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.plateNo && !props.isDisabled)
-
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('vehicleCard.title'), props.name, props.plateNo, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleReserve = () => {
-  if (props.isDisabled || !isAvailable.value) return
-  emit('onReserve')
-}
-
-const handleReturn = () => {
-  if (props.isDisabled || !isInUse.value) return
-  emit('onReturn', resolvedStatus.value)
-}
-
-const handleReport = () => {
-  if (props.isDisabled || !isInUse.value) return
-  emit('onReport', resolvedStatus.value)
-}
-
-const handleCancel = () => {
-  if (props.isDisabled || !isReserved.value) return
-  emit('onCancel', resolvedStatus.value)
-}
-
-const handleDetail = () => {
-  if (props.isDisabled || !isUnavailable.value) return
-  emit('onDetail', resolvedStatus.value)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const plate = String(props.plateNo)
-  uni.setClipboardData({
-    data: plate,
-    success: () => emit('onCopy', plate)
-  })
-}
+const { buttons, run } = card.useActions(
+  {
+    reserve: () => emit('onReserve'),
+    return: (status) => emit('onReturn', status),
+    report: (status) => emit('onReport', status),
+    cancel: (status) => emit('onCancel', status),
+    detail: (status) => emit('onDetail', status)
+  },
+  (status) => {
+    if (status === 'inUse')
+      return [
+        ['report', 'button-only'],
+        ['return', 'primary']
+      ]
+    if (status === 'available') return [['reserve', 'primary']]
+    if (status === 'reserved') return [['cancel', 'plain']]
+    return [['detail', 'plain']]
+  }
+)
 
 defineExpose<SeeVehicleCardExpose>({
   get status() {
     return resolvedStatus.value
   },
-  reserve: handleReserve,
-  returnVehicle: handleReturn,
-  report: handleReport,
-  cancel: handleCancel,
+  reserve: () => run('reserve'),
+  returnVehicle: () => run('return'),
+  report: () => run('report'),
+  cancel: () => run('cancel'),
   copy: handleCopy
 })
 </script>
@@ -283,52 +184,22 @@ defineExpose<SeeVehicleCardExpose>({
 <style lang="scss" scoped>
 @import '../../utils/shared/_record-card.scss';
 
-@include see-card-frame('.see-vehicle-card');
+@include see-card-frame('.see-vehicle-card', $title: name);
 
-.see-vehicle-card__name {
-  @include see-card-title;
-}
-
-.see-vehicle-card__status {
-  @include see-card-status;
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-vehicle-card--available .see-vehicle-card__status {
-  color: var(--see-success-dark, #00b42a);
-  background: var(--see-success-light, #e8ffea);
-}
-
-.see-vehicle-card--maintenance .see-vehicle-card__status {
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
-
-.see-vehicle-card--reserved .see-vehicle-card__status {
-  color: var(--see-primary-dark, #0e42d2);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-vehicle-card--offline .see-vehicle-card__status {
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
+@include see-card-statuses(
+  '.see-vehicle-card',
+  primary,
+  (
+    available: success,
+    maintenance: warning,
+    reserved: primary-dark,
+    offline: muted
+  )
+);
 
 @include see-card-number('.see-vehicle-card');
 
-.see-vehicle-card__meta-row {
-  @include see-card-row;
-  margin-top: 12rpx;
-}
-
-.see-vehicle-card__label {
-  @include see-card-label;
-}
-
-.see-vehicle-card__meta-text {
-  @include see-card-text;
-}
+@include see-card-meta-rows('.see-vehicle-card');
 
 .see-vehicle-card__energy {
   display: flex;

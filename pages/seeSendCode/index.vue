@@ -28,11 +28,11 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/sendCode'
 import type { SeeSendCodeExpose } from '@/uni_modules/see-u-ui'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeSendCode')
+const { t } = useDemoI18n('navbar.seeSendCode', pageMessages)
 
 const mobile = ref('13800138000')
 const manualRef = ref<SeeSendCodeExpose | null>(null)

@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
-const { t } = useI18n()
-useNavbarI18n('navbar.seeCountTo')
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/countTo'
+const { t } = useDemoI18n('navbar.seeCountTo', pageMessages)
 
 const target = ref(26880)
 const countToRef = ref<{ update: (value: number) => void; reset: () => void } | null>(null)

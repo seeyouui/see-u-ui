@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeCourseCard from '../../uni_modules/see-u-ui/components/see-course-card/see-course-card.vue'
 
 const base = {
@@ -13,12 +14,9 @@ const base = {
   status: 'learning' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { expectDisabledActions, expectCopy, expectAria } = setupCardChecks('see-course-card', (props) =>
+  mount(SeeCourseCard, { props: { ...base, ...props } })
+)
 
 describe('SeeCourseCard', () => {
   it('renders title, course code, instructor, category, schedule and progress', () => {
@@ -71,23 +69,7 @@ describe('SeeCourseCard', () => {
   })
 
   it('copies course code and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeCourseCard, { props: base })
-    await wrapper.find('.see-course-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('CRS-2026-001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['CRS-2026-001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeCourseCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-course-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeCourseCard, { props: { ...base, copyText: '复制编号' } })
-    expect(custom.find('.see-course-card__copy-text').text()).toBe('复制编号')
+    await expectCopy('CRS-2026-001', '复制编号')
   })
 
   it('notStarted shows start and learning shows continue; card tap emits onClick', async () => {
@@ -181,43 +163,12 @@ describe('SeeCourseCard', () => {
   })
 
   it('disabled blocks click, copy and actions; aria label resolves', async () => {
-    const wrapper = mount(SeeCourseCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-course-card--disabled')
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    await wrapper.find('.see-course-card__button').trigger('tap')
-    const vm = wrapper.vm as any
-    vm.continue()
-    vm.copy()
-    expect(wrapper.emitted('onContinue')).toBeUndefined()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    expect(wrapper.find('.see-course-card__copy').exists()).toBe(false)
-    const notStarted = mount(SeeCourseCard, { props: { ...base, status: 'notStarted', isDisabled: true } })
-    await notStarted.find('.see-course-card__button').trigger('tap')
-    ;(notStarted.vm as any).start()
-    expect(notStarted.emitted('onStart')).toBeUndefined()
-    const completed = mount(SeeCourseCard, { props: { ...base, status: 'completed', isDisabled: true } })
-    const doneButtons = completed.findAll('.see-course-card__button')
-    await doneButtons[0].trigger('tap')
-    await doneButtons[1].trigger('tap')
-    ;(completed.vm as any).review()
-    ;(completed.vm as any).certificate()
-    expect(completed.emitted('onReview')).toBeUndefined()
-    expect(completed.emitted('onCertificate')).toBeUndefined()
-    const expired = mount(SeeCourseCard, { props: { ...base, status: 'expired', isDisabled: true } })
-    const expiredButtons = expired.findAll('.see-course-card__button')
-    await expiredButtons[0].trigger('tap')
-    await expiredButtons[1].trigger('tap')
-    ;(expired.vm as any).renew()
-    expect(expired.emitted('onDetail')).toBeUndefined()
-    expect(expired.emitted('onRenew')).toBeUndefined()
-    const aria = mount(SeeCourseCard, { props: { ...base, ariaLabel: '我的课程' } })
-    expect(aria.attributes('aria-label')).toBe('我的课程')
-    const auto = mount(SeeCourseCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Course Vue 3 从入门到实战 CRS-2026-001 Learning')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-course-card__button').attributes('role')).toBe('button')
-    expect(auto.find('.see-course-card__copy').attributes('role')).toBe('button')
+    await expectDisabledActions((status) => mount(SeeCourseCard, { props: { ...base, status, isDisabled: true } }), {
+      buttons: { notStarted: 1, learning: 1, completed: 2, expired: 2 },
+      methods: ['start', 'continue', 'review', 'certificate', 'renew'],
+      events: ['onStart', 'onContinue', 'onReview', 'onCertificate', 'onRenew', 'onDetail']
+    })
+    const auto = expectAria('我的课程', 'Course Vue 3 从入门到实战 CRS-2026-001 Learning')
     expect(auto.find('.see-course-card__progress-bar').attributes('role')).toBe('progressbar')
   })
 })

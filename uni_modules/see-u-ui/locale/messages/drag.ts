@@ -1,6 +1,1 @@
-const drag = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default drag
+export default { 'zh-CN': {}, en: {} }

@@ -54,10 +54,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/sticky'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeSticky')
+const { t } = useDemoI18n('navbar.seeSticky', pageMessages)
 
 const svTop = ref(0)
 const stickyRef = ref<{ check: (n?: number) => void } | null>(null)

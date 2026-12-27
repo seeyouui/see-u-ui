@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
-const { t } = useI18n()
-useNavbarI18n('navbar.seeLineProgress')
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/lineProgress'
+const { t } = useDemoI18n('navbar.seeLineProgress', pageMessages)
 
 const gradientColors = ['var(--see-primary)', 'var(--see-success)']
 </script>

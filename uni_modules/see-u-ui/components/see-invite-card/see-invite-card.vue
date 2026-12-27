@@ -63,6 +63,7 @@
  */
 import { computed } from 'vue'
 import { useI18n } from '../../locale'
+import { toCount } from '../../utils/shared/card-values'
 import type { InviteCardStatus, SeeInviteCardEmits, SeeInviteCardExpose, SeeInviteCardProps } from './type'
 
 defineOptions({ name: 'SeeInviteCard' })
@@ -91,12 +92,6 @@ const { t } = useI18n()
 const STATUSES: InviteCardStatus[] = ['active', 'completed', 'expired']
 
 const resolvedStatus = computed<InviteCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'active'))
-
-const toCount = (value: unknown) => {
-  const n = Number(value)
-  if (!Number.isFinite(n)) return 0
-  return Math.max(0, Math.floor(n))
-}
 
 const toAmount = (value: unknown) => {
   const n = Number(value)

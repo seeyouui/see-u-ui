@@ -50,58 +50,18 @@
       <text class="see-prescription-card__label">{{ t('prescriptionCard.amount') }}</text>
       <text class="see-prescription-card__amount-text">{{ amountText }}</text>
     </view>
-    <view v-if="showActions" class="see-prescription-card__footer">
+    <view v-if="isShowActions" class="see-prescription-card__footer">
       <view
-        v-if="resolvedStatus === 'approved'"
-        class="see-prescription-card__button see-prescription-card__button--primary"
-        :class="{ 'see-prescription-card__button--disabled': isDisabled }"
+        v-for="button in buttons"
+        :key="button.id"
+        class="see-prescription-card__button"
+        :class="[button.buttonClass, { 'see-prescription-card__button--disabled': isDisabled }]"
         role="button"
         :aria-disabled="isDisabled"
-        :aria-label="resolvedDispense"
-        @tap.stop="handleDispense"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
       >
-        <text class="see-prescription-card__button-text see-prescription-card__button-text--primary">
-          {{ resolvedDispense }}
-        </text>
-      </view>
-      <template v-else-if="resolvedStatus === 'dispensed' || resolvedStatus === 'expired'">
-        <view
-          class="see-prescription-card__button see-prescription-card__button--detail"
-          :class="{ 'see-prescription-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedDetail"
-          @tap.stop="handleDetail"
-        >
-          <text class="see-prescription-card__button-text see-prescription-card__button-text--detail">
-            {{ resolvedDetail }}
-          </text>
-        </view>
-        <view
-          class="see-prescription-card__button see-prescription-card__button--primary"
-          :class="{ 'see-prescription-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedReorder"
-          @tap.stop="handleReorder"
-        >
-          <text class="see-prescription-card__button-text see-prescription-card__button-text--primary">
-            {{ resolvedReorder }}
-          </text>
-        </view>
-      </template>
-      <view
-        v-else
-        class="see-prescription-card__button see-prescription-card__button--detail"
-        :class="{ 'see-prescription-card__button--disabled': isDisabled }"
-        role="button"
-        :aria-disabled="isDisabled"
-        :aria-label="resolvedDetail"
-        @tap.stop="handleDetail"
-      >
-        <text class="see-prescription-card__button-text see-prescription-card__button-text--detail">
-          {{ resolvedDetail }}
-        </text>
+        <text class="see-prescription-card__button-text" :class="button.textClass">{{ button.label }}</text>
       </view>
     </view>
   </view>
@@ -114,8 +74,9 @@
  * @tutorial https://www.seeuui.cn/components/prescription-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { PrescriptionCardStatus, SeePrescriptionCardEmits, SeePrescriptionCardExpose, SeePrescriptionCardProps } from './type'
+import { useRecordCard, useCardCopy } from '../../utils/shared/record-card'
+import { formatCardValue } from '../../utils/shared/card-values'
+import type { SeePrescriptionCardEmits, SeePrescriptionCardExpose, SeePrescriptionCardProps } from './type'
 
 defineOptions({ name: 'SeePrescriptionCard' })
 
@@ -143,108 +104,39 @@ const props = withDefaults(defineProps<SeePrescriptionCardProps>(), {
 })
 
 const emit = defineEmits<SeePrescriptionCardEmits>()
-const { t } = useI18n()
+const card = useRecordCard(props, emit, 'prescriptionCard', ['pending', 'approved', 'dispensed', 'expired', 'rejected'])
+const { t, resolvedStatus, statusText, handleClick } = card
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'prescriptionNo', () => t('prescriptionCard.copy'))
 
-const STATUSES: PrescriptionCardStatus[] = ['pending', 'approved', 'dispensed', 'expired', 'rejected']
+const amountText = computed(() => formatCardValue(props.amount, (n) => props.currency + n.toFixed(2)))
 
-const resolvedStatus = computed<PrescriptionCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'pending'))
-
-const showActions = computed(() => props.isShowActions)
-
-const isPresent = (v: unknown) => v !== '' && v !== null && v !== undefined && !(typeof v === 'number' && !Number.isFinite(v))
-
-const parseNumber = (v: unknown): number | null => {
-  if (typeof v === 'number') return Number.isFinite(v) ? v : null
-  if (typeof v !== 'string') return null
-  const text = v.trim()
-  if (!text) return null
-  const num = Number(text)
-  return Number.isFinite(num) ? num : null
-}
-
-const amountText = computed(() => {
-  const v = props.amount
-  if (!isPresent(v)) return ''
-  const num = parseNumber(v)
-  if (num !== null) return num < 0 ? '' : props.currency + num.toFixed(2)
-  return typeof v === 'string' ? v.trim() : ''
-})
-
-const itemCountText = computed(() => {
-  const v = props.itemCount
-  if (!isPresent(v)) return ''
-  const num = parseNumber(v)
-  if (num !== null) {
-    if (num < 0) return ''
-    return t('prescriptionCard.itemCount', { count: Math.floor(num) })
-  }
-  return typeof v === 'string' ? v.trim() : ''
-})
-
-const statusText = computed(() => {
-  const map: Record<PrescriptionCardStatus, string> = {
-    pending: 'prescriptionCard.statusPending',
-    approved: 'prescriptionCard.statusApproved',
-    dispensed: 'prescriptionCard.statusDispensed',
-    expired: 'prescriptionCard.statusExpired',
-    rejected: 'prescriptionCard.statusRejected'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedDispense = computed(() => props.dispenseText || t('prescriptionCard.dispense'))
-
-const resolvedReorder = computed(() => props.reorderText || t('prescriptionCard.reorder'))
-
-const resolvedDetail = computed(() => props.detailText || t('prescriptionCard.detail'))
-
-const resolvedCopy = computed(() => props.copyText || t('prescriptionCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.prescriptionNo && !props.isDisabled)
+const itemCountText = computed(() => formatCardValue(props.itemCount, (n) => t('prescriptionCard.itemCount', { count: Math.floor(n) })))
 
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('prescriptionCard.title'), props.title, props.prescriptionNo, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleDispense = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'approved') return
-  emit('onDispense', resolvedStatus.value)
-}
-
-const handleReorder = () => {
-  const s = resolvedStatus.value
-  if (props.isDisabled || (s !== 'dispensed' && s !== 'expired')) return
-  emit('onReorder', s)
-}
-
-const handleDetail = () => {
-  const s = resolvedStatus.value
-  if (props.isDisabled || s === 'approved') return
-  emit('onDetail', s)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const code = String(props.prescriptionNo)
-  uni.setClipboardData({
-    data: code,
-    success: () => emit('onCopy', code)
-  })
-}
+const { buttons, run } = card.useActions(
+  {
+    dispense: (status) => emit('onDispense', status),
+    reorder: (status) => emit('onReorder', status),
+    detail: (status) => emit('onDetail', status)
+  },
+  (status) => {
+    if (status === 'approved') return [['dispense', 'primary']]
+    if (status === 'dispensed' || status === 'expired') return ['detail', ['reorder', 'primary']]
+    return ['detail']
+  }
+)
 
 defineExpose<SeePrescriptionCardExpose>({
   get status() {
     return resolvedStatus.value
   },
-  dispense: handleDispense,
-  reorder: handleReorder,
-  detail: handleDetail,
+  dispense: () => run('dispense'),
+  reorder: () => run('reorder'),
+  detail: () => run('detail'),
   copy: handleCopy
 })
 </script>
@@ -263,43 +155,23 @@ defineExpose<SeePrescriptionCardExpose>({
 }
 
 .see-prescription-card__title {
-  overflow: hidden;
-  font-size: 32rpx;
-  font-weight: 600;
-  color: var(--see-main-color, #1d2129);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-title($flex: false);
 }
 
 .see-prescription-card__department {
   @include see-card-badge;
 }
 
-.see-prescription-card__status {
-  @include see-card-status;
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
-
-.see-prescription-card--pending .see-prescription-card__status {
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
-
-.see-prescription-card--approved .see-prescription-card__status {
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-prescription-card--dispensed .see-prescription-card__status {
-  color: var(--see-success-dark, #00b42a);
-  background: var(--see-success-light, #e8ffea);
-}
-
-.see-prescription-card--rejected .see-prescription-card__status {
-  color: var(--see-error-dark, #f53f3f);
-  background: var(--see-error-light, #ffece8);
-}
+@include see-card-statuses(
+  '.see-prescription-card',
+  muted,
+  (
+    pending: warning,
+    approved: primary,
+    dispensed: success,
+    rejected: danger
+  )
+);
 
 @include see-card-number('.see-prescription-card');
 
@@ -365,15 +237,7 @@ defineExpose<SeePrescriptionCardExpose>({
   color: var(--see-error, #f53f3f);
 }
 
-@include see-card-actions('.see-prescription-card');
-
-.see-prescription-card__button--detail {
-  border-color: var(--see-border-three-color, #c9cdd4);
-}
-
-.see-prescription-card__button-text--detail {
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-actions('.see-prescription-card', detail);
 
 @include see-card-button-states('.see-prescription-card');
 </style>

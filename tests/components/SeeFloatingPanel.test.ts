@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import { nextTick } from 'vue'
 import { raf } from '../../uni_modules/see-u-ui/utils/shared/raf'
 import SeeFloatingPanel from '../../uni_modules/see-u-ui/components/see-floating-panel/see-floating-panel.vue'
@@ -40,18 +41,14 @@ describe('SeeFloatingPanel', () => {
   })
 
   it('respects custom anchors and v-model height', async () => {
-    const wrapper = mount(SeeFloatingPanel, {
-      props: { anchors: [80, 200, 400], height: 200 }
-    })
+    const wrapper = mountWithProps(SeeFloatingPanel, { anchors: [80, 200, 400], height: 200 })
     await nextTick()
     const style = wrapper.find('.see-floating-panel').attributes('style') || ''
     expect(style).toContain('height: 200px')
   })
 
   it('snapTo by index and emits height change', async () => {
-    const wrapper = mount(SeeFloatingPanel, {
-      props: { anchors: [80, 200, 400], height: 80 }
-    })
+    const wrapper = mountWithProps(SeeFloatingPanel, { anchors: [80, 200, 400], height: 80 })
     await nextTick()
     const exposed = wrapper.vm as unknown as SeeFloatingPanelExpose
     exposed.snapTo(2)
@@ -61,9 +58,7 @@ describe('SeeFloatingPanel', () => {
   })
 
   it('snapTo by height value', async () => {
-    const wrapper = mount(SeeFloatingPanel, {
-      props: { anchors: [80, 200, 400], height: 80 }
-    })
+    const wrapper = mountWithProps(SeeFloatingPanel, { anchors: [80, 200, 400], height: 80 })
     await nextTick()
     const exposed = wrapper.vm as unknown as SeeFloatingPanelExpose
     exposed.snapTo(200)
@@ -72,18 +67,14 @@ describe('SeeFloatingPanel', () => {
   })
 
   it('applies customClass and safe area class', () => {
-    const wrapper = mount(SeeFloatingPanel, {
-      props: { customClass: 'my-fp', isSafeArea: true }
-    })
+    const wrapper = mountWithProps(SeeFloatingPanel, { customClass: 'my-fp', isSafeArea: true })
     const cls = wrapper.find('.see-floating-panel').classes()
     expect(cls).toContain('my-fp')
     expect(cls).toContain('see-floating-panel--safe')
   })
 
   it('drags via header touch and snaps', async () => {
-    const wrapper = mount(SeeFloatingPanel, {
-      props: { anchors: [100, 300], height: 100 }
-    })
+    const wrapper = mountWithProps(SeeFloatingPanel, { anchors: [100, 300], height: 100 })
     await nextTick()
     const header = wrapper.find('.see-floating-panel__header')
     await header.trigger('touchstart', { touches: [{ clientY: 500 }] })
@@ -95,9 +86,7 @@ describe('SeeFloatingPanel', () => {
   })
 
   it('exposes dialog/slider a11y attributes', async () => {
-    const wrapper = mount(SeeFloatingPanel, {
-      props: { anchors: [100, 300], height: 100, ariaLabel: '详情面板', ariaHeaderLabel: '拖动手柄' }
-    })
+    const wrapper = mountWithProps(SeeFloatingPanel, { anchors: [100, 300], height: 100, ariaLabel: '详情面板', ariaHeaderLabel: '拖动手柄' })
     await nextTick()
     const root = wrapper.find('.see-floating-panel')
     expect(root.attributes('role')).toBe('dialog')
@@ -108,9 +97,7 @@ describe('SeeFloatingPanel', () => {
     expect(header.attributes('aria-valuenow')).toBe('100')
   })
   it('coalesces rapid header touchmove update:height to roughly one update per frame', async () => {
-    const wrapper = mount(SeeFloatingPanel, {
-      props: { anchors: [100, 400], height: 100 }
-    })
+    const wrapper = mountWithProps(SeeFloatingPanel, { anchors: [100, 400], height: 100 })
     await nextTick()
     const header = wrapper.find('.see-floating-panel__header')
     await header.trigger('touchstart', { touches: [{ clientY: 500 }] })
@@ -145,9 +132,7 @@ describe('SeeFloatingPanel', () => {
   })
 
   it('snapTo during drag cancels pending moveRaf so the snapped height is not overwritten', async () => {
-    const wrapper = mount(SeeFloatingPanel, {
-      props: { anchors: [100, 250, 400], height: 100 }
-    })
+    const wrapper = mountWithProps(SeeFloatingPanel, { anchors: [100, 250, 400], height: 100 })
     await nextTick()
     const header = wrapper.find('.see-floating-panel__header')
     await header.trigger('touchstart', { touches: [{ clientY: 500 }] })
@@ -160,9 +145,7 @@ describe('SeeFloatingPanel', () => {
   })
 
   it('supports keyboard stepping (ArrowUp, ArrowDown, Home, End) on the slider header', async () => {
-    const wrapper = mount(SeeFloatingPanel, {
-      props: { anchors: [100, 250, 400], height: 100 }
-    })
+    const wrapper = mountWithProps(SeeFloatingPanel, { anchors: [100, 250, 400], height: 100 })
     await nextTick()
     const header = wrapper.find('.see-floating-panel__header')
     expect(header.attributes('tabindex')).toBe('0')

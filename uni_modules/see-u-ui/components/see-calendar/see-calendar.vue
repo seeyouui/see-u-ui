@@ -17,7 +17,7 @@
 
     <!-- 月份列表 -->
     <scroll-view class="see-calendar__body" scroll-y>
-      <view v-for="month in months" :key="month.key" class="see-calendar__month">
+      <view v-for="month in renderMonths()" :key="month.key" class="see-calendar__month">
         <view class="see-calendar__month-title">{{ month.title }}</view>
         <view v-if="isShowMark" class="see-calendar__mark">{{ month.markText }}</view>
         <view class="see-calendar__days" role="grid">
@@ -25,13 +25,13 @@
             v-for="(day, idx) in month.days"
             :key="idx"
             class="see-calendar__day"
-            :class="getDayClass(day)"
+            :class="getDayClass(day, month.selection)"
             :style="dayStyle"
             :role="day.type === 'placeholder' ? undefined : 'gridcell'"
-            :aria-selected="day.type === 'placeholder' ? undefined : isDaySelected(day) ? 'true' : 'false'"
+            :aria-selected="day.type === 'placeholder' ? undefined : isDaySelected(day, month.selection) ? 'true' : 'false'"
             :aria-disabled="day.type === 'placeholder' ? undefined : isDayDisabled(day) ? 'true' : 'false'"
             :aria-label="day.type === 'placeholder' ? undefined : dayLabel(month, day)"
-            :tabindex="dayTabIndex(day)"
+            :tabindex="dayTabIndex(day, month.focusKey)"
             :data-key="dayKey(day)"
             @tap="onDayClick(day)"
             @keydown="handleDayKeydown($event, day)"
@@ -105,11 +105,10 @@
  * @event {Function} onOverRange       范围选择超出 maxRange
  * @event {Function} onMonthShow       滚动到某月（保留接口）
  */
-import { ref, computed, inject, watch, useSlots, nextTick, onBeforeUnmount } from 'vue'
+import { ref, computed, watch, useSlots, nextTick, onBeforeUnmount } from 'vue'
 import { useI18n } from '../../locale'
-import { formKey } from '../../utils/shared/form-keys'
 import { useField } from '../../utils/hooks/useField'
-import type { CalendarMode, CalendarDay, CalendarValue, FirstDayOfWeek, FormContext } from './type'
+import type { CalendarDay, CalendarValue, SeeCalendarProps, SeeCalendarEmits } from './type'
 
 defineOptions({ name: 'SeeCalendar' })
 
@@ -128,82 +127,41 @@ const WEEKDAY_LABELS = [
 const MS_PER_DAY = 24 * 60 * 60 * 1000
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    modelValue?: CalendarValue
-    mode?: CalendarMode
-    minDate?: Date | string | number
-    maxDate?: Date | string | number
-    defaultDate?: Date | string | number
-    firstDayOfWeek?: FirstDayOfWeek
-    formatter?: (day: CalendarDay) => CalendarDay
-    maxRange?: number
-    allowSameDay?: boolean
-    rowHeight?: number | string
-    isShowMark?: boolean
-    isShowTitle?: boolean
-    isShowSubtitle?: boolean
-    isReadonly?: boolean
-    name?: string
-    title?: string
-    subtitle?: string
-    confirmText?: string
-    confirmDisabledText?: string
-    isShowConfirm?: boolean
-    monthsCount?: number
-    /** 范围起点底部文案 */
-    startText?: string
-    /** 范围终点底部文案 */
-    endText?: string
-    /** 超出 maxRange 时是否弹出提示 */
-    isShowRangePrompt?: boolean
-    /** 超出 maxRange 提示文案，{maxRange} 为占位 */
-    rangePrompt?: string
-  }>(),
-  {
-    modelValue: '',
-    mode: 'single',
-    minDate: '',
-    maxDate: '',
-    defaultDate: '',
-    firstDayOfWeek: 0,
-    formatter: undefined,
-    maxRange: 0,
-    allowSameDay: false,
-    rowHeight: 128,
-    isShowMark: true,
-    isShowTitle: true,
-    isShowSubtitle: true,
-    isReadonly: false,
-    name: '',
-    title: '',
-    subtitle: '',
-    confirmText: '',
-    confirmDisabledText: '',
-    isShowConfirm: true,
-    monthsCount: 6,
-    startText: '',
-    endText: '',
-    isShowRangePrompt: true,
-    rangePrompt: ''
-  }
-)
+const props = withDefaults(defineProps<SeeCalendarProps>(), {
+  modelValue: '',
+  mode: 'single',
+  minDate: '',
+  maxDate: '',
+  defaultDate: '',
+  firstDayOfWeek: 0,
+  formatter: undefined,
+  maxRange: 0,
+  allowSameDay: false,
+  rowHeight: 128,
+  isShowMark: true,
+  isShowTitle: true,
+  isShowSubtitle: true,
+  isReadonly: false,
+  name: '',
+  title: '',
+  subtitle: '',
+  confirmText: '',
+  confirmDisabledText: '',
+  isShowConfirm: true,
+  monthsCount: 6,
+  startText: '',
+  endText: '',
+  isShowRangePrompt: true,
+  rangePrompt: ''
+})
 
 /** ---------- emits ---------- */
-const emit = defineEmits<{
-  (e: 'update:modelValue', value: Date | Date[]): void
-  (e: 'onSelect', value: Date | Date[]): void
-  (e: 'onConfirm', value: Date | Date[]): void
-  (e: 'onClickDay', day: CalendarDay): void
-  (e: 'onOverRange'): void
-  (e: 'onMonthShow', info: { year: number; month: number }): void
-}>()
+const emit = defineEmits<SeeCalendarEmits>()
 
 const slots = useSlots()
 const hasFooterSlot = computed(() => !!slots.footer)
 
 /** ---------- 表单上下文 ---------- */
-const formContext = inject<FormContext | null>(formKey, null)
 const field = useField({
   field: props.name || '',
   getValue: () => props.modelValue,
@@ -212,19 +170,12 @@ const field = useField({
 
 /** ---------- 工具：日期解析 / 标准化 ---------- */
 const parseToDate = (input: Date | string | number | null | undefined): Date | null => {
-  if (input === null || input === undefined || input === '') return null
+  if (input == null || input === '') return null
   if (input instanceof Date) return isNaN(input.getTime()) ? null : startOfDay(input)
-  if (typeof input === 'number') {
-    const d = new Date(input)
-    return isNaN(d.getTime()) ? null : startOfDay(d)
-  }
-  if (typeof input === 'string') {
-    // 兼容 "2026-06-15" 与 "2026/06/15"
-    const normalized = input.replace(/-/g, '/')
-    const d = new Date(normalized)
-    return isNaN(d.getTime()) ? null : startOfDay(d)
-  }
-  return null
+  if (typeof input !== 'string' && typeof input !== 'number') return null
+  // 兼容 "2026-06-15" 与 "2026/06/15"
+  const date = new Date(typeof input === 'string' ? input.replace(/-/g, '/') : input)
+  return isNaN(date.getTime()) ? null : startOfDay(date)
 }
 
 function startOfDay(d: Date): Date {
@@ -241,7 +192,7 @@ function compareDate(a: Date, b: Date): number {
 }
 
 function diffDays(a: Date, b: Date): number {
-  return Math.abs(Math.round((startOfDay(a).getTime() - startOfDay(b).getTime()) / MS_PER_DAY)) + 1
+  return Math.abs(Math.round(compareDate(a, b) / MS_PER_DAY)) + 1
 }
 
 const TODAY = startOfDay(new Date())
@@ -413,8 +364,22 @@ function buildDaysForMonth(year: number, monthIndex: number): CalendarDay[] {
   return days
 }
 
-/** ---------- 计算 day 状态类 ---------- */
-function getDayClass(day: CalendarDay): Record<string, boolean> {
+/** Date 可经事件或插槽原地修改，每轮渲染只为多选建立一次本地日期索引。 */
+function renderMonths() {
+  const selection = props.mode === 'multiple' ? new Set<string>() : undefined
+  if (selection) {
+    for (const date of innerValue.value) {
+      if (!Number.isNaN(date.getTime())) selection.add(dateKey(date))
+    }
+  }
+  // roving tabindex：第一个选中且可用的日期，否则第一个可用日期。
+  const days = interactiveDays.value
+  const target = days.find((day) => isDaySelected(day, selection)) || days[0]
+  const focusKey = target ? dayKey(target) : ''
+  return months.value.map((month) => ({ ...month, selection, focusKey }))
+}
+
+function getDayClass(day: CalendarDay, selection?: Set<string>): Record<string, boolean> {
   const classes: Record<string, boolean> = {}
   if (day.type === 'placeholder') {
     classes['see-calendar__day--placeholder'] = true
@@ -431,7 +396,7 @@ function getDayClass(day: CalendarDay): Record<string, boolean> {
   }
   // 选中状态计算
   if (day.date && !day.isDisabled) {
-    const state = getDateSelectionState(day.date)
+    const state = getDateSelectionState(day.date, selection)
     if (state) {
       classes[`see-calendar__day--${state}`] = true
     }
@@ -440,14 +405,14 @@ function getDayClass(day: CalendarDay): Record<string, boolean> {
 }
 
 /** 计算一个日期在当前选择中的状态 */
-function getDateSelectionState(date: Date): string {
+function getDateSelectionState(date: Date, selection?: Set<string>): string {
   const v = innerValue.value
   if (v.length === 0) return ''
   if (props.mode === 'single') {
     return dateEquals(date, v[0]) ? 'selected' : ''
   }
   if (props.mode === 'multiple') {
-    return v.some((d) => dateEquals(d, date)) ? 'selected' : ''
+    return selection?.has(dateKey(date)) ? 'selected' : ''
   }
   // range
   if (v.length === 1) {
@@ -511,7 +476,7 @@ function onDayClick(day: CalendarDay) {
   // 任意点击（包括禁用）都触发 onClickDay
   emit('onClickDay', day)
   if (day.isDisabled) return
-  if (mergedReadonly.value || mergedDisabled.value) return
+  if (mergedLocked.value) return
   selectDate(day.date)
 }
 
@@ -541,46 +506,24 @@ function selectDate(date: Date) {
   handleRangeSelect(date)
 }
 
+function setRange(dates: Date[]) {
+  innerValue.value = dates
+  emit('onSelect', [...dates])
+  if (!props.isShowConfirm && dates.length === 2) emit('update:modelValue', [...dates])
+}
+
 function handleRangeSelect(date: Date) {
   const v = innerValue.value
-  // 完整选择（已有起止）或空 → 开启新一段
-  if (v.length === 0 || v.length === 2) {
-    innerValue.value = [date]
-    emit('onSelect', [date])
-    return
-  }
-  // v.length === 1：决定结束点
+  if (v.length === 0 || v.length === 2) return setRange([date])
   const start = v[0]
-  if (dateEquals(date, start)) {
-    if (props.allowSameDay) {
-      innerValue.value = [start, date]
-      emit('onSelect', [start, date])
-      if (!props.isShowConfirm) {
-        emit('update:modelValue', [start, date])
-      }
-    } else {
-      // 不允许同一天 → 视作起点不变（保持单选 start）
-      innerValue.value = [date]
-      emit('onSelect', [date])
-    }
-    return
-  }
-  // 自动反转
+  if (dateEquals(date, start)) return setRange(props.allowSameDay ? [start, date] : [date])
   const [s, e] = compareDate(date, start) < 0 ? [date, start] : [start, date]
-  // maxRange 校验
   if (props.maxRange > 0 && diffDays(s, e) > props.maxRange) {
     emit('onOverRange')
     showRangePromptToast()
-    // 不完成选择：当前日期作为新起点
-    innerValue.value = [date]
-    emit('onSelect', [date])
-    return
+    return setRange([date])
   }
-  innerValue.value = [s, e]
-  emit('onSelect', [s, e])
-  if (!props.isShowConfirm) {
-    emit('update:modelValue', [s, e])
-  }
+  setRange([s, e])
 }
 
 /** ---------- 确认按钮 ---------- */
@@ -622,14 +565,17 @@ function isDayDisabled(day: CalendarDay): boolean {
   return !!day.isDisabled || mergedLocked.value
 }
 
-function isDaySelected(day: CalendarDay): boolean {
+function isDaySelected(day: CalendarDay, selection?: Set<string>): boolean {
   if (!day.date || day.isDisabled) return false
-  return getDateSelectionState(day.date) !== ''
+  return getDateSelectionState(day.date, selection) !== ''
+}
+
+function dateKey(date: Date): string {
+  return date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
 }
 
 function dayKey(day: CalendarDay): string {
-  if (!day.date) return ''
-  return day.date.getFullYear() + '-' + day.date.getMonth() + '-' + day.date.getDate()
+  return day.date ? dateKey(day.date) : ''
 }
 
 function dayLabel(month: MonthData, day: CalendarDay): string {
@@ -647,18 +593,10 @@ const interactiveDays = computed<CalendarDay[]>(() => {
   return list
 })
 
-/** roving tabindex：第一个选中且可用的日期，否则第一个可用日期 */
-const focusableKey = computed(() => {
-  const list = interactiveDays.value
-  const selected = list.find((d) => isDaySelected(d))
-  const target = selected || list[0]
-  return target ? dayKey(target) : ''
-})
-
-function dayTabIndex(day: CalendarDay): number | undefined {
+function dayTabIndex(day: CalendarDay, focusKey: string): number | undefined {
   if (day.type === 'placeholder' || !day.date) return undefined
   if (isDayDisabled(day)) return -1
-  return dayKey(day) === focusableKey.value ? 0 : -1
+  return dayKey(day) === focusKey ? 0 : -1
 }
 
 function focusDay(day: CalendarDay): void {
@@ -734,9 +672,6 @@ defineExpose({
   /** 当前内部选择（数组形式） */
   getValue: () => [...innerValue.value]
 })
-
-// 防止 unused 警告
-void formContext
 </script>
 
 <style lang="scss" scoped>

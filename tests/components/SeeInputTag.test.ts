@@ -1,12 +1,10 @@
 import { describe, it, expect } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeInputTag from '../../uni_modules/see-u-ui/components/see-input-tag/see-input-tag.vue'
 
 describe('SeeInputTag', () => {
   it('renders initial tags and supports removing a tag', async () => {
-    const wrapper = mount(SeeInputTag, {
-      props: { modelValue: ['Vue', 'TypeScript'] }
-    })
+    const wrapper = mountWithProps(SeeInputTag, { modelValue: ['Vue', 'TypeScript'] })
     expect(wrapper.findAll('.see-input-tag__item')).toHaveLength(2)
     await wrapper.findAll('.see-input-tag__remove')[0].trigger('tap')
     expect(wrapper.emitted('update:modelValue')?.[0]?.[0]).toEqual(['TypeScript'])
@@ -15,9 +13,7 @@ describe('SeeInputTag', () => {
   })
 
   it('adds tag via confirm, delimiter, blur, and keyboard Enter/Backspace', async () => {
-    const wrapper = mount(SeeInputTag, {
-      props: { modelValue: ['Vue'], delimiter: ',', isSaveOnBlur: true }
-    })
+    const wrapper = mountWithProps(SeeInputTag, { modelValue: ['Vue'], delimiter: ',', isSaveOnBlur: true })
     const input = wrapper.find('.see-input-tag__input')
 
     // Delimiter split
@@ -39,13 +35,11 @@ describe('SeeInputTag', () => {
   })
 
   it('enforces max limit, deduplication, and custom validator', () => {
-    const wrapper = mount(SeeInputTag, {
-      props: {
-        modelValue: ['Vue'],
-        max: 2,
-        isAllowDuplicate: false,
-        validate: (v: string) => v.length >= 2
-      }
+    const wrapper = mountWithProps(SeeInputTag, {
+      modelValue: ['Vue'],
+      max: 2,
+      isAllowDuplicate: false,
+      validate: (v: string) => v.length >= 2
     })
     const vm = wrapper.vm as unknown as { addTag: (s: string) => boolean }
 
@@ -62,21 +56,17 @@ describe('SeeInputTag', () => {
   })
 
   it('emits onExceed when already at max', () => {
-    const wrapper = mount(SeeInputTag, {
-      props: { modelValue: ['A', 'B'], max: 2 }
-    })
+    const wrapper = mountWithProps(SeeInputTag, { modelValue: ['A', 'B'], max: 2 })
     const vm = wrapper.vm as unknown as { addTag: (s: string) => boolean }
     expect(vm.addTag('C')).toBe(false)
     expect(wrapper.emitted('onExceed')?.[0]).toEqual(['C', 2])
   })
 
   it('renders available suggestions and supports clearable', async () => {
-    const wrapper = mount(SeeInputTag, {
-      props: {
-        modelValue: ['Vue'],
-        suggestions: ['Vue', 'SCSS', 'TS'],
-        isClearable: true
-      }
+    const wrapper = mountWithProps(SeeInputTag, {
+      modelValue: ['Vue'],
+      suggestions: ['Vue', 'SCSS', 'TS'],
+      isClearable: true
     })
     // 'Vue' filtered out since already selected
     const chips = wrapper.findAll('.see-input-tag__suggestion')
@@ -91,11 +81,11 @@ describe('SeeInputTag', () => {
   })
 
   it('blocks edits when disabled or readonly', async () => {
-    const disabled = mount(SeeInputTag, { props: { modelValue: ['A'], isDisabled: true } })
+    const disabled = mountWithProps(SeeInputTag, { modelValue: ['A'], isDisabled: true })
     expect(disabled.find('.see-input-tag__input').exists()).toBe(false)
     expect(disabled.find('.see-input-tag__remove').exists()).toBe(false)
 
-    const readonly = mount(SeeInputTag, { props: { modelValue: ['A'], isReadonly: true } })
+    const readonly = mountWithProps(SeeInputTag, { modelValue: ['A'], isReadonly: true })
     expect(readonly.find('.see-input-tag__input').exists()).toBe(false)
     expect(readonly.find('.see-input-tag__remove').exists()).toBe(false)
   })

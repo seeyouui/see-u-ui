@@ -1,20 +1,9 @@
-/**
- * SeeSlideVerify demo-only locale keys
- */
-const zhCN = {
-  'slideVerify.demo.basic': '基础用法',
-  'slideVerify.demo.custom': '自定义文案与配色',
-  'slideVerify.demo.disabled': '禁用状态',
-  'slideVerify.demo.reset': '重置验证',
-  'slideVerify.demo.status': '当前状态'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'slideVerify.demo.basic': 'Basic usage',
-  'slideVerify.demo.custom': 'Custom text & colors',
-  'slideVerify.demo.disabled': 'Disabled state',
-  'slideVerify.demo.reset': 'Reset',
-  'slideVerify.demo.status': 'Status'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'slideVerify.demo.basic': ['基础用法', 'Basic usage'],
+  'slideVerify.demo.custom': ['自定义文案与配色', 'Custom text & colors'],
+  'slideVerify.demo.disabled': ['禁用状态', 'Disabled state'],
+  'slideVerify.demo.reset': ['重置验证', 'Reset'],
+  'slideVerify.demo.status': ['当前状态', 'Status']
+})

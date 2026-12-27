@@ -1,32 +1,15 @@
-/** Demo-only locale keys for slider.ts (not in production aggregators). */
-const zhCN = {
-  'slider.demo.basic': '基础用法',
-  'slider.demo.showValue': '显示当前值',
-  'slider.demo.range': '范围选择',
-  'slider.demo.stepScale': '步长和刻度',
-  'slider.demo.customColor': '自定义颜色',
-  'slider.demo.customHeight': '自定义高度',
-  'slider.demo.vertical': '垂直模式',
-  'slider.demo.disabled': '禁用状态',
-  'slider.demo.readonly': '只读状态',
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-  'slider.demo.currentValue': '当前值：',
-  'slider.demo.rangeValue': '范围：'
-}
-
-const en = {
-  'slider.demo.basic': 'Basic Usage',
-  'slider.demo.showValue': 'Show Current Value',
-  'slider.demo.range': 'Range Selection',
-  'slider.demo.stepScale': 'Step & Scale',
-  'slider.demo.customColor': 'Custom Color',
-  'slider.demo.customHeight': 'Custom Height',
-  'slider.demo.vertical': 'Vertical Mode',
-  'slider.demo.disabled': 'Disabled',
-  'slider.demo.readonly': 'Readonly',
-
-  'slider.demo.currentValue': 'Current: ',
-  'slider.demo.rangeValue': 'Range: '
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'slider.demo.basic': ['基础用法', 'Basic Usage'],
+  'slider.demo.showValue': ['显示当前值', 'Show Current Value'],
+  'slider.demo.range': ['范围选择', 'Range Selection'],
+  'slider.demo.stepScale': ['步长和刻度', 'Step & Scale'],
+  'slider.demo.customColor': ['自定义颜色', 'Custom Color'],
+  'slider.demo.customHeight': ['自定义高度', 'Custom Height'],
+  'slider.demo.vertical': ['垂直模式', 'Vertical Mode'],
+  'slider.demo.disabled': ['禁用状态', 'Disabled'],
+  'slider.demo.readonly': ['只读状态', 'Readonly'],
+  'slider.demo.currentValue': ['当前值：', 'Current: '],
+  'slider.demo.rangeValue': ['范围：', 'Range: ']
+})

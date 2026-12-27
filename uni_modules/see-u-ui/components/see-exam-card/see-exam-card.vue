@@ -49,91 +49,18 @@
         <text class="see-exam-card__meta-text">{{ passScoreText }}</text>
       </view>
     </view>
-    <view v-if="showActions" class="see-exam-card__footer">
+    <view v-if="isShowActions" class="see-exam-card__footer">
       <view
-        v-if="resolvedStatus === 'ongoing'"
-        class="see-exam-card__button see-exam-card__button--primary"
-        :class="{ 'see-exam-card__button--disabled': isDisabled }"
+        v-for="button in buttons"
+        :key="button.id"
+        class="see-exam-card__button"
+        :class="[button.buttonClass, { 'see-exam-card__button--disabled': isDisabled }]"
         role="button"
         :aria-disabled="isDisabled"
-        :aria-label="resolvedEnter"
-        @tap.stop="handleEnter"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
       >
-        <text class="see-exam-card__button-text see-exam-card__button-text--primary">{{ resolvedEnter }}</text>
-      </view>
-      <view
-        v-else-if="resolvedStatus === 'passed'"
-        class="see-exam-card__button see-exam-card__button--primary"
-        :class="{ 'see-exam-card__button--disabled': isDisabled }"
-        role="button"
-        :aria-disabled="isDisabled"
-        :aria-label="resolvedReport"
-        @tap.stop="handleReport"
-      >
-        <text class="see-exam-card__button-text see-exam-card__button-text--primary">{{ resolvedReport }}</text>
-      </view>
-      <template v-else-if="resolvedStatus === 'upcoming'">
-        <view
-          class="see-exam-card__button see-exam-card__button--detail"
-          :class="{ 'see-exam-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedDetail"
-          @tap.stop="handleDetail"
-        >
-          <text class="see-exam-card__button-text see-exam-card__button-text--detail">{{ resolvedDetail }}</text>
-        </view>
-        <view
-          class="see-exam-card__button see-exam-card__button--primary"
-          :class="{ 'see-exam-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedRemind"
-          @tap.stop="handleRemind"
-        >
-          <text class="see-exam-card__button-text see-exam-card__button-text--primary">{{ resolvedRemind }}</text>
-        </view>
-      </template>
-      <template v-else-if="resolvedStatus === 'failed' || resolvedStatus === 'missed'">
-        <view
-          class="see-exam-card__button"
-          :class="[
-            resolvedStatus === 'failed' ? 'see-exam-card__button--report' : 'see-exam-card__button--detail',
-            { 'see-exam-card__button--disabled': isDisabled }
-          ]"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedStatus === 'failed' ? resolvedReport : resolvedDetail"
-          @tap.stop="resolvedStatus === 'failed' ? handleReport() : handleDetail()"
-        >
-          <text
-            class="see-exam-card__button-text"
-            :class="resolvedStatus === 'failed' ? 'see-exam-card__button-text--report' : 'see-exam-card__button-text--detail'"
-          >
-            {{ resolvedStatus === 'failed' ? resolvedReport : resolvedDetail }}
-          </text>
-        </view>
-        <view
-          class="see-exam-card__button see-exam-card__button--primary"
-          :class="{ 'see-exam-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedRetake"
-          @tap.stop="handleRetake"
-        >
-          <text class="see-exam-card__button-text see-exam-card__button-text--primary">{{ resolvedRetake }}</text>
-        </view>
-      </template>
-      <view
-        v-else
-        class="see-exam-card__button see-exam-card__button--detail"
-        :class="{ 'see-exam-card__button--disabled': isDisabled }"
-        role="button"
-        :aria-disabled="isDisabled"
-        :aria-label="resolvedDetail"
-        @tap.stop="handleDetail"
-      >
-        <text class="see-exam-card__button-text see-exam-card__button-text--detail">{{ resolvedDetail }}</text>
+        <text class="see-exam-card__button-text" :class="button.textClass">{{ button.label }}</text>
       </view>
     </view>
   </view>
@@ -146,8 +73,9 @@
  * @tutorial https://www.seeuui.cn/components/exam-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { ExamCardStatus, SeeExamCardEmits, SeeExamCardExpose, SeeExamCardProps } from './type'
+import { useRecordCard, useCardCopy } from '../../utils/shared/record-card'
+import { formatCardValue } from '../../utils/shared/card-values'
+import type { SeeExamCardEmits, SeeExamCardExpose, SeeExamCardProps } from './type'
 
 defineOptions({ name: 'SeeExamCard' })
 
@@ -175,129 +103,51 @@ const props = withDefaults(defineProps<SeeExamCardProps>(), {
 })
 
 const emit = defineEmits<SeeExamCardEmits>()
-const { t } = useI18n()
+const card = useRecordCard(props, emit, 'examCard', ['upcoming', 'ongoing', 'grading', 'passed', 'failed', 'missed'])
+const { t, resolvedStatus, statusText, handleClick } = card
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'examCode', () => t('examCard.copy'))
 
-const STATUSES: ExamCardStatus[] = ['upcoming', 'ongoing', 'grading', 'passed', 'failed', 'missed']
-
-const resolvedStatus = computed<ExamCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'upcoming'))
-
-const showActions = computed(() => props.isShowActions)
-
-const isPresent = (v: unknown) => v !== '' && v !== null && v !== undefined && !(typeof v === 'number' && !Number.isFinite(v))
-
-const parseNumber = (v: unknown): number | null => {
-  if (typeof v === 'number') return Number.isFinite(v) ? v : null
-  if (typeof v !== 'string') return null
-  const text = v.trim()
-  if (!text) return null
-  const num = Number(text)
-  return Number.isFinite(num) ? num : null
-}
-
-const formatCount = (v: unknown, key: string) => {
-  if (!isPresent(v)) return ''
-  const num = parseNumber(v)
-  if (num !== null) return num < 0 ? '' : t(key, { count: Math.floor(num) })
-  return typeof v === 'string' ? v.trim() : ''
-}
-
-const formatScore = (v: unknown) => {
-  if (!isPresent(v)) return ''
-  const num = parseNumber(v)
-  if (num !== null) return num < 0 ? '' : String(num)
-  return typeof v === 'string' ? v.trim() : ''
-}
+const formatCount = (v: unknown, key: string) => formatCardValue(v, (n) => t(key, { count: Math.floor(n) }))
 
 const durationText = computed(() => formatCount(props.duration, 'examCard.durationValue'))
 
 const questionCountText = computed(() => formatCount(props.questionCount, 'examCard.questionCountValue'))
 
-const scoreText = computed(() => formatScore(props.score))
+const scoreText = computed(() => formatCardValue(props.score, String))
 
-const passScoreText = computed(() => formatScore(props.passScore))
-
-const statusText = computed(() => {
-  const map: Record<ExamCardStatus, string> = {
-    upcoming: 'examCard.statusUpcoming',
-    ongoing: 'examCard.statusOngoing',
-    grading: 'examCard.statusGrading',
-    passed: 'examCard.statusPassed',
-    failed: 'examCard.statusFailed',
-    missed: 'examCard.statusMissed'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedEnter = computed(() => props.enterText || t('examCard.enter'))
-
-const resolvedRemind = computed(() => props.remindText || t('examCard.remind'))
-
-const resolvedReport = computed(() => props.reportText || t('examCard.report'))
-
-const resolvedRetake = computed(() => props.retakeText || t('examCard.retake'))
-
-const resolvedDetail = computed(() => props.detailText || t('examCard.detail'))
-
-const resolvedCopy = computed(() => props.copyText || t('examCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.examCode && !props.isDisabled)
+const passScoreText = computed(() => formatCardValue(props.passScore, String))
 
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('examCard.title'), props.title, props.examCode, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleEnter = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'ongoing') return
-  emit('onEnter', resolvedStatus.value)
-}
-
-const handleRemind = () => {
-  if (props.isDisabled || resolvedStatus.value !== 'upcoming') return
-  emit('onRemind', resolvedStatus.value)
-}
-
-const handleReport = () => {
-  const s = resolvedStatus.value
-  if (props.isDisabled || (s !== 'passed' && s !== 'failed')) return
-  emit('onReport', s)
-}
-
-const handleRetake = () => {
-  const s = resolvedStatus.value
-  if (props.isDisabled || (s !== 'failed' && s !== 'missed')) return
-  emit('onRetake', s)
-}
-
-const handleDetail = () => {
-  const s = resolvedStatus.value
-  if (props.isDisabled || (s !== 'upcoming' && s !== 'missed' && s !== 'grading')) return
-  emit('onDetail', s)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const code = String(props.examCode)
-  uni.setClipboardData({
-    data: code,
-    success: () => emit('onCopy', code)
-  })
-}
+const { buttons, run } = card.useActions(
+  {
+    enter: (status) => emit('onEnter', status),
+    remind: (status) => emit('onRemind', status),
+    report: (status) => emit('onReport', status),
+    retake: (status) => emit('onRetake', status),
+    detail: (status) => emit('onDetail', status)
+  },
+  (status) => {
+    if (status === 'ongoing') return [['enter', 'primary']]
+    if (status === 'passed') return [['report', 'primary']]
+    if (status === 'upcoming') return ['detail', ['remind', 'primary']]
+    if (status === 'failed' || status === 'missed') return [status === 'failed' ? 'report' : 'detail', ['retake', 'primary']]
+    return ['detail']
+  }
+)
 
 defineExpose<SeeExamCardExpose>({
   get status() {
     return resolvedStatus.value
   },
-  enter: handleEnter,
-  remind: handleRemind,
-  report: handleReport,
-  retake: handleRetake,
-  detail: handleDetail,
+  enter: () => run('enter'),
+  remind: () => run('remind'),
+  report: () => run('report'),
+  retake: () => run('retake'),
+  detail: () => run('detail'),
   copy: handleCopy
 })
 </script>
@@ -315,53 +165,25 @@ defineExpose<SeeExamCardExpose>({
 }
 
 .see-exam-card__title {
-  overflow: hidden;
-  font-size: 32rpx;
-  font-weight: 600;
-  color: var(--see-main-color, #1d2129);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include see-card-title($flex: false);
 }
 
 .see-exam-card__subject {
   @include see-card-badge;
 }
 
-.see-exam-card__status {
-  @include see-card-status;
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
-
-.see-exam-card--upcoming .see-exam-card__status {
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
-
-.see-exam-card--ongoing .see-exam-card__status {
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-exam-card--passed .see-exam-card__status {
-  color: var(--see-success-dark, #00b42a);
-  background: var(--see-success-light, #e8ffea);
-}
-
-.see-exam-card--failed .see-exam-card__status {
-  color: var(--see-error-dark, #f53f3f);
-  background: var(--see-error-light, #ffece8);
-}
-
-.see-exam-card--missed .see-exam-card__status {
-  color: var(--see-error-dark, #f53f3f);
-  background: var(--see-error-light, #ffece8);
-}
-
-.see-exam-card--grading .see-exam-card__status {
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
+@include see-card-statuses(
+  '.see-exam-card',
+  muted,
+  (
+    upcoming: warning,
+    ongoing: primary,
+    passed: success,
+    failed: danger,
+    missed: danger,
+    grading: warning
+  )
+);
 
 @include see-card-number('.see-exam-card');
 
@@ -432,17 +254,7 @@ defineExpose<SeeExamCardExpose>({
   color: var(--see-success-dark, #00b42a);
 }
 
-@include see-card-actions('.see-exam-card');
-
-.see-exam-card__button--detail,
-.see-exam-card__button--report {
-  border-color: var(--see-border-three-color, #c9cdd4);
-}
-
-.see-exam-card__button-text--detail,
-.see-exam-card__button-text--report {
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-actions('.see-exam-card', detail report);
 
 @include see-card-button-states('.see-exam-card');
 </style>

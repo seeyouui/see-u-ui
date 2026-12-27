@@ -83,11 +83,11 @@
 </template>
 
 <script lang="ts" setup>
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/seeNavbar'
 import SeeNavbar from '@/uni_modules/see-u-ui/components/see-navbar/see-navbar.vue'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeNavbar')
+const { t } = useDemoI18n('navbar.seeNavbar', pageMessages)
 
 const onBack = () => {
   uni.showToast({ title: t('navBar.demo.back'), icon: 'none' })

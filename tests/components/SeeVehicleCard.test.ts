@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeVehicleCard from '../../uni_modules/see-u-ui/components/see-vehicle-card/see-vehicle-card.vue'
 
 const base = {
@@ -13,12 +14,9 @@ const base = {
   status: 'available' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { expectDisabledActions, expectCopy, expectAria } = setupCardChecks('see-vehicle-card', (props) =>
+  mount(SeeVehicleCard, { props: { ...base, ...props } })
+)
 
 describe('SeeVehicleCard', () => {
   it('renders name, plate, driver, mileage, energy and expiry dates', () => {
@@ -72,23 +70,7 @@ describe('SeeVehicleCard', () => {
   })
 
   it('copies plate number and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeVehicleCard, { props: base })
-    await wrapper.find('.see-vehicle-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('沪A·D12345')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['沪A·D12345']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeVehicleCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-vehicle-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeVehicleCard, { props: { ...base, copyText: '复制车牌' } })
-    expect(custom.find('.see-vehicle-card__copy-text').text()).toBe('复制车牌')
+    await expectCopy('沪A·D12345', '复制车牌')
   })
 
   it('available shows reserve button; card tap emits onClick', async () => {
@@ -186,37 +168,11 @@ describe('SeeVehicleCard', () => {
   })
 
   it('disabled blocks click, copy and actions; aria label resolves', async () => {
-    const wrapper = mount(SeeVehicleCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-vehicle-card--disabled')
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    await wrapper.find('.see-vehicle-card__button').trigger('tap')
-    ;(wrapper.vm as any).reserve()
-    ;(wrapper.vm as any).copy()
-    expect(wrapper.emitted('onReserve')).toBeUndefined()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    expect(wrapper.find('.see-vehicle-card__copy').exists()).toBe(false)
-    const du = mount(SeeVehicleCard, { props: { ...base, status: 'inUse', isDisabled: true } })
-    const ub = du.findAll('.see-vehicle-card__button')
-    await ub[0].trigger('tap')
-    await ub[1].trigger('tap')
-    ;(du.vm as any).report()
-    ;(du.vm as any).returnVehicle()
-    expect(du.emitted('onReport')).toBeUndefined()
-    expect(du.emitted('onReturn')).toBeUndefined()
-    const dr = mount(SeeVehicleCard, { props: { ...base, status: 'reserved', isDisabled: true } })
-    await dr.find('.see-vehicle-card__button').trigger('tap')
-    ;(dr.vm as any).cancel()
-    expect(dr.emitted('onCancel')).toBeUndefined()
-    const dm = mount(SeeVehicleCard, { props: { ...base, status: 'maintenance', isDisabled: true } })
-    await dm.find('.see-vehicle-card__button').trigger('tap')
-    expect(dm.emitted('onDetail')).toBeUndefined()
-    const aria = mount(SeeVehicleCard, { props: { ...base, ariaLabel: '我的车辆' } })
-    expect(aria.attributes('aria-label')).toBe('我的车辆')
-    const auto = mount(SeeVehicleCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Vehicle 丰田 凯美瑞 2.5G 沪A·D12345 Available')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-vehicle-card__button').attributes('role')).toBe('button')
-    expect(auto.find('.see-vehicle-card__copy').attributes('role')).toBe('button')
+    await expectDisabledActions((status) => mount(SeeVehicleCard, { props: { ...base, status, isDisabled: true } }), {
+      buttons: { available: 1, inUse: 2, reserved: 1, maintenance: 1, offline: 1 },
+      methods: ['reserve', 'returnVehicle', 'report', 'cancel'],
+      events: ['onReserve', 'onReturn', 'onReport', 'onCancel', 'onDetail']
+    })
+    expectAria('我的车辆', 'Vehicle 丰田 凯美瑞 2.5G 沪A·D12345 Available')
   })
 })

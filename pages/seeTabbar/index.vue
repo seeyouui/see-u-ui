@@ -73,11 +73,11 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/seeTabbar'
 import SeeTabbar from '@/uni_modules/see-u-ui/components/see-tabbar/see-tabbar.vue'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeTabbar')
+const { t } = useDemoI18n('navbar.seeTabbar', pageMessages)
 
 const activeTab1 = ref('home')
 const activeTab2 = ref('home')

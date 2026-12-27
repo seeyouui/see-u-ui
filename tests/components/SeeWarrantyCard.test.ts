@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeWarrantyCard from '../../uni_modules/see-u-ui/components/see-warranty-card/see-warranty-card.vue'
 
 const base = {
@@ -12,12 +13,9 @@ const base = {
   coverage: '整机保修，非人为损坏免费维修'
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { expectDisabledAction, expectCopy, expectAria } = setupCardChecks('see-warranty-card', (props) =>
+  mount(SeeWarrantyCard, { props: { ...base, ...props } })
+)
 
 describe('SeeWarrantyCard', () => {
   it('renders product, warranty no, period, progress and coverage', () => {
@@ -76,21 +74,7 @@ describe('SeeWarrantyCard', () => {
   })
 
   it('copies warranty no and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeWarrantyCard, { props: base })
-    await wrapper.find('.see-warranty-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('WR202612250001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['WR202612250001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeWarrantyCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-warranty-card__copy').exists()).toBe(false)
-    const custom = mount(SeeWarrantyCard, { props: { ...base, copyText: '复制单号' } })
-    expect(custom.find('.see-warranty-card__copy-text').text()).toBe('复制单号')
+    await expectCopy('WR202612250001', '复制单号')
   })
 
   it('action button emits status without onClick; card tap emits onClick', async () => {
@@ -122,21 +106,7 @@ describe('SeeWarrantyCard', () => {
     expect(custom.find('.see-warranty-card__button-text').text()).toBe('联系客服')
     const hidden = mount(SeeWarrantyCard, { props: { ...base, isShowButton: false } })
     expect(hidden.find('.see-warranty-card__button').exists()).toBe(false)
-    const wrapper = mount(SeeWarrantyCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-warranty-card--disabled')
-    expect(wrapper.find('.see-warranty-card__copy').exists()).toBe(false)
-    expect(wrapper.find('.see-warranty-card__button').attributes('aria-disabled')).toBe('true')
-    await wrapper.find('.see-warranty-card__button').trigger('tap')
-    expect(wrapper.emitted('onAction')).toBeUndefined()
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    const aria = mount(SeeWarrantyCard, { props: { ...base, ariaLabel: '我的保修卡' } })
-    expect(aria.attributes('aria-label')).toBe('我的保修卡')
-    const auto = mount(SeeWarrantyCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Warranty See 智能手表 S2 WR202612250001 Active')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-warranty-card__button').attributes('role')).toBe('button')
+    await expectDisabledAction()
+    expectAria('我的保修卡', 'Warranty See 智能手表 S2 WR202612250001 Active')
   })
 })

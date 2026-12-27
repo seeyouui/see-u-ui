@@ -114,7 +114,9 @@
 <script lang="ts" setup>
 import { useDemoTabBar } from '../useDemoTabBar'
 import { ref, computed, onMounted } from 'vue'
-import { useThemeColor, useTheme, useI18n, useNavbarI18n, isValidHex, DEFAULT_COLORS, useSkeletonGlobal } from '@/uni_modules/see-u-ui'
+import { useThemeColor, useTheme, isValidHex, DEFAULT_COLORS, useSkeletonGlobal } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/configPage'
 import type { ThemeColorToken } from '@/uni_modules/see-u-ui'
 
 // 暗黑模式切换
@@ -124,8 +126,7 @@ const { themeMode, setLightMode, setDarkMode, setFollowSystem } = useTheme()
 const { customColors, setColor, resetColor, resetAll } = useThemeColor()
 
 // 国际化切换
-const { t, locale, setLocale } = useI18n()
-useNavbarI18n('navbar.config')
+const { t, locale, setLocale } = useDemoI18n('navbar.config', pageMessages)
 useDemoTabBar(locale, t)
 
 // 全局骨架屏演示

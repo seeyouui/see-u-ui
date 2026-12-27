@@ -1,8 +1,2 @@
-/**
- * SeeTour 漫游式引导翻译 key
- */
-const zhCN = {}
-
-const en = {}
-
-export default { 'zh-CN': zhCN, en }
+/** SeeTour 漫游式引导翻译 key */
+export default { 'zh-CN': {}, en: {} }

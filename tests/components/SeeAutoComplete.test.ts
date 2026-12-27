@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import { nextTick, reactive } from 'vue'
 import SeeAutoComplete from '../../uni_modules/see-u-ui/components/see-auto-complete/see-auto-complete.vue'
 
@@ -8,7 +8,7 @@ describe('SeeAutoComplete', () => {
     const options = reactive(new Array<string>(1000))
     options[10] = 'Clay'
     options[900] = 'Cloud'
-    const wrapper = mount(SeeAutoComplete, { props: { options, modelValue: 'cl', maxSuggestions: 2 } })
+    const wrapper = mountWithProps(SeeAutoComplete, { options, modelValue: 'cl', maxSuggestions: 2 })
     await wrapper.get('.see-auto-complete__input').trigger('focus')
     const texts = () => wrapper.findAll('.see-auto-complete__option').map((item) => item.text())
     expect(texts()).toEqual(['Clay', 'Cloud'])
@@ -32,7 +32,7 @@ describe('SeeAutoComplete', () => {
         }
       }
     ]
-    const wrapper = mount(SeeAutoComplete, { props: { modelValue: ' ka ', maxSuggestions: 2 } })
+    const wrapper = mountWithProps(SeeAutoComplete, { modelValue: ' ka ', maxSuggestions: 2 })
     // mount() inspects nested initial props for refs. Count reads from the component only.
     await wrapper.setProps({ options })
     await wrapper.get('.see-auto-complete__input').trigger('focus')
@@ -53,7 +53,7 @@ describe('SeeAutoComplete', () => {
 
   it('can expand a capped remote response without refetching or filtering it locally', async () => {
     const fetchSuggestions = vi.fn(() => ['First', 'Second'])
-    const wrapper = mount(SeeAutoComplete, { props: { modelValue: 'query', fetchSuggestions, debounce: 0, maxSuggestions: 1 } })
+    const wrapper = mountWithProps(SeeAutoComplete, { modelValue: 'query', fetchSuggestions, debounce: 0, maxSuggestions: 1 })
     await wrapper.get('.see-auto-complete__input').trigger('focus')
     await nextTick()
     expect(wrapper.findAll('.see-auto-complete__option')).toHaveLength(1)
@@ -64,11 +64,9 @@ describe('SeeAutoComplete', () => {
   })
 
   it('filters local options, highlights match, and emits onSelect on tap', async () => {
-    const wrapper = mount(SeeAutoComplete, {
-      props: {
-        modelValue: 'vu',
-        options: ['Vue 3', 'Vite', 'TypeScript']
-      }
+    const wrapper = mountWithProps(SeeAutoComplete, {
+      modelValue: 'vu',
+      options: ['Vue 3', 'Vite', 'TypeScript']
     })
     await wrapper.find('.see-auto-complete__input').trigger('focus')
     const items = wrapper.findAll('.see-auto-complete__option')
@@ -81,11 +79,9 @@ describe('SeeAutoComplete', () => {
   })
 
   it('supports keyboard navigation (ArrowDown, Enter, Escape) and skips disabled options', async () => {
-    const wrapper = mount(SeeAutoComplete, {
-      props: {
-        modelValue: '',
-        options: [{ value: 'First', isDisabled: true }, { value: 'Second' }, { value: 'Third' }]
-      }
+    const wrapper = mountWithProps(SeeAutoComplete, {
+      modelValue: '',
+      options: [{ value: 'First', isDisabled: true }, { value: 'Second' }, { value: 'Third' }]
     })
     const input = wrapper.find('.see-auto-complete__input')
     await input.trigger('focus')
@@ -103,13 +99,11 @@ describe('SeeAutoComplete', () => {
   it('supports async fetchSuggestions with debounce and clearable', async () => {
     vi.useFakeTimers()
     const fetcher = vi.fn(async (q: string) => [{ value: q + '-result' }])
-    const wrapper = mount(SeeAutoComplete, {
-      props: {
-        modelValue: 'hi',
-        fetchSuggestions: fetcher,
-        debounce: 100,
-        isClearable: true
-      }
+    const wrapper = mountWithProps(SeeAutoComplete, {
+      modelValue: 'hi',
+      fetchSuggestions: fetcher,
+      debounce: 100,
+      isClearable: true
     })
     await wrapper.find('.see-auto-complete__input').trigger('focus')
     vi.advanceTimersByTime(100)
@@ -126,16 +120,14 @@ describe('SeeAutoComplete', () => {
   })
 
   it('shows empty state when no options match', async () => {
-    const wrapper = mount(SeeAutoComplete, {
-      props: { modelValue: 'zzz', options: ['Vue', 'Vite'], emptyText: 'Nothing here' }
-    })
+    const wrapper = mountWithProps(SeeAutoComplete, { modelValue: 'zzz', options: ['Vue', 'Vite'], emptyText: 'Nothing here' })
     await wrapper.find('.see-auto-complete__input').trigger('focus')
     expect(wrapper.find('.see-auto-complete__status-text').text()).toBe('Nothing here')
   })
 
   it('keeps the panel open when expose open() is called within the blur close delay', async () => {
     vi.useFakeTimers()
-    const wrapper = mount(SeeAutoComplete, { props: { modelValue: '', options: ['Apple', 'Banana'] } })
+    const wrapper = mountWithProps(SeeAutoComplete, { modelValue: '', options: ['Apple', 'Banana'] })
     const input = wrapper.find('.see-auto-complete__input')
     await input.trigger('focus')
     await input.trigger('blur')
@@ -151,7 +143,7 @@ describe('SeeAutoComplete', () => {
 
   it('still closes the panel after blur when nothing reopens it', async () => {
     vi.useFakeTimers()
-    const wrapper = mount(SeeAutoComplete, { props: { modelValue: '', options: ['Apple'] } })
+    const wrapper = mountWithProps(SeeAutoComplete, { modelValue: '', options: ['Apple'] })
     const input = wrapper.find('.see-auto-complete__input')
     await input.trigger('focus')
     expect(wrapper.find('.see-auto-complete__panel').exists()).toBe(true)
@@ -171,9 +163,7 @@ describe('SeeAutoComplete', () => {
     vi.useFakeTimers()
     const resolvers: Record<string, (v: string[]) => void> = {}
     const fetcher = vi.fn((q: string) => new Promise<string[]>((resolve) => (resolvers[q] = resolve)))
-    const wrapper = mount(SeeAutoComplete, {
-      props: { modelValue: '', fetchSuggestions: fetcher, debounce: 10 }
-    })
+    const wrapper = mountWithProps(SeeAutoComplete, { modelValue: '', fetchSuggestions: fetcher, debounce: 10 })
     const input = wrapper.find('.see-auto-complete__input')
     await input.trigger('focus')
     await input.setValue('a')
@@ -197,9 +187,7 @@ describe('SeeAutoComplete', () => {
   it('does not run a pending debounced fetch after unmount', async () => {
     vi.useFakeTimers()
     const fetcher = vi.fn(async (q: string) => [q])
-    const wrapper = mount(SeeAutoComplete, {
-      props: { modelValue: 'x', fetchSuggestions: fetcher, debounce: 100 }
-    })
+    const wrapper = mountWithProps(SeeAutoComplete, { modelValue: 'x', fetchSuggestions: fetcher, debounce: 100 })
     await wrapper.find('.see-auto-complete__input').trigger('focus')
     expect(fetcher).not.toHaveBeenCalled()
     wrapper.unmount()
@@ -220,9 +208,7 @@ describe('SeeAutoComplete', () => {
           rejectFetch = reject
         })
     )
-    const wrapper = mount(SeeAutoComplete, {
-      props: { modelValue: 'x', fetchSuggestions: fetcher, debounce: 0 }
-    })
+    const wrapper = mountWithProps(SeeAutoComplete, { modelValue: 'x', fetchSuggestions: fetcher, debounce: 0 })
     await wrapper.find('.see-auto-complete__input').trigger('focus')
     expect(fetcher).toHaveBeenCalledTimes(1)
     wrapper.unmount()
@@ -230,9 +216,7 @@ describe('SeeAutoComplete', () => {
     await Promise.resolve()
     await nextTick()
 
-    const wrapper2 = mount(SeeAutoComplete, {
-      props: { modelValue: 'y', fetchSuggestions: fetcher, debounce: 0 }
-    })
+    const wrapper2 = mountWithProps(SeeAutoComplete, { modelValue: 'y', fetchSuggestions: fetcher, debounce: 0 })
     await wrapper2.find('.see-auto-complete__input').trigger('focus')
     wrapper2.unmount()
     rejectFetch(new Error('late failure'))

@@ -44,10 +44,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/avatar'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeAvatar')
+const { t } = useDemoI18n('navbar.seeAvatar', pageMessages)
 
 const clicked = ref(false)
 const onClick = () => {

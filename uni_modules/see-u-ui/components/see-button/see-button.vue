@@ -93,7 +93,7 @@
  */
 import { ref, computed, nextTick, getCurrentInstance, onBeforeUnmount } from 'vue'
 import { useI18n } from '../../locale'
-import type { TouchEvent, ClientRectData, SeeButtonProps } from './type'
+import type { SeeButtonEmits, TouchEvent, ClientRectData, SeeButtonProps } from './type'
 import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
 
 defineOptions({
@@ -126,9 +126,7 @@ const props = withDefaults(defineProps<SeeButtonProps>(), {
 })
 
 /** ---------- emits ---------- */
-const emit = defineEmits<{
-  (e: 'click', event: unknown): void
-}>()
+const emit = defineEmits<SeeButtonEmits>()
 
 /** ---------- state ---------- */
 globalId++

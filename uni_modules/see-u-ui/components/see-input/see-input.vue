@@ -107,96 +107,37 @@ import { ref, computed, watch, nextTick, inject, useSlots, onBeforeUnmount } fro
 import { useI18n } from '../../locale'
 import { useField } from '../../utils/hooks/useField'
 import { formKey } from '../../utils/shared/form-keys'
-import type { InputType, InputSize, InputEvent, FormContext } from './type'
+import type { SeeInputProps, SeeInputEmits, InputType, FormContext } from './type'
 
 defineOptions({ name: 'SeeInput' })
 
 const { t } = useI18n()
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    /** 绑定值 */
-    modelValue?: string | number
-    /** 输入类型 */
-    type?: InputType
-    /** 占位符 */
-    placeholder?: string
-    /** 是否禁用 */
-    isDisabled?: boolean
-    /** 是否只读 */
-    isReadonly?: boolean
-    /** 是否显示清除按钮 */
-    isClearable?: boolean
-    /** 最大输入长度 */
-    maxlength?: number
-    /** 是否显示字数统计 */
-    isShowWordLimit?: boolean
-    /** 前缀图标 */
-    prefixIcon?: string
-    /** 后缀图标 */
-    suffixIcon?: string
-    /** 尺寸 */
-    size?: InputSize
-    /** 是否显示边框 */
-    isBorder?: boolean
-    /** 是否自动聚焦 */
-    isFocus?: boolean
-    /** 自定义输入框样式 */
-    inputStyle?: import('vue').CSSProperties
-    /** 表单字段名 */
-    name?: string
-    /** 输入格式化函数 */
-    formatter?: (value: string) => string
-    /** 格式化内容解析函数 */
-    parser?: (value: string) => string
-    /** 是否显示密码切换按钮 */
-    isShowPassword?: boolean
-    /** 自动完成（H5） */
-    autocomplete?: string
-  }>(),
-  {
-    modelValue: '',
-    type: 'text',
-    placeholder: '',
-    isDisabled: false,
-    isReadonly: false,
-    isClearable: false,
-    maxlength: -1,
-    isShowWordLimit: false,
-    prefixIcon: '',
-    suffixIcon: '',
-    size: 'default',
-    isBorder: true,
-    isFocus: false,
-    inputStyle: () => ({}),
-    name: '',
-    formatter: undefined,
-    parser: undefined,
-    isShowPassword: false,
-    autocomplete: 'off'
-  }
-)
+const props = withDefaults(defineProps<SeeInputProps>(), {
+  modelValue: '',
+  type: 'text',
+  placeholder: '',
+  isDisabled: false,
+  isReadonly: false,
+  isClearable: false,
+  maxlength: -1,
+  isShowWordLimit: false,
+  prefixIcon: '',
+  suffixIcon: '',
+  size: 'default',
+  isBorder: true,
+  isFocus: false,
+  inputStyle: () => ({}),
+  name: '',
+  formatter: undefined,
+  parser: undefined,
+  isShowPassword: false,
+  autocomplete: 'off'
+})
 
 /** ---------- emits ---------- */
-const emit = defineEmits<{
-  /** 输入时触发 */
-  (e: 'onInput', value: string | number): void
-  /** 聚焦时触发 */
-  (e: 'onFocus', event: InputEvent): void
-  /** 失焦时触发 */
-  (e: 'onBlur', event: InputEvent): void
-  /** 清除时触发 */
-  (e: 'onClear'): void
-  /** 值变化时触发（失焦后） */
-  (e: 'onChange', value: string | number): void
-  /** 键盘确认时触发 */
-  (e: 'onConfirm', value: string | number): void
-  /** 键盘高度变化时触发 */
-  (e: 'onKeyboardHeightChange', height: number): void
-  /** v-model 更新 */
-  (e: 'update:modelValue', value: string | number): void
-}>()
+const emit = defineEmits<SeeInputEmits>()
 
 /** 注入 Form 上下文（用于获取 Form 级别的 size） */
 const formContext = inject<FormContext | null>(formKey, null)

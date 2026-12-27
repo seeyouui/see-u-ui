@@ -1,6 +1,1 @@
-const transition = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default transition
+export default { 'zh-CN': {}, en: {} }

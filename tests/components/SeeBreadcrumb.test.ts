@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { mountWithProps } from '../mountWithProps'
 import SeeBreadcrumb from '../../uni_modules/see-u-ui/components/see-breadcrumb/see-breadcrumb.vue'
 
 describe('SeeBreadcrumb', () => {
@@ -13,10 +13,8 @@ describe('SeeBreadcrumb', () => {
   })
 
   it('renders items with default separator', () => {
-    const wrapper = mount(SeeBreadcrumb, {
-      props: {
-        items: [{ text: '首页', to: '/pages/index/index' }, { text: '组件' }, { text: 'Breadcrumb' }]
-      }
+    const wrapper = mountWithProps(SeeBreadcrumb, {
+      items: [{ text: '首页', to: '/pages/index/index' }, { text: '组件' }, { text: 'Breadcrumb' }]
     })
     expect(wrapper.text()).toContain('首页')
     expect(wrapper.text()).toContain('组件')
@@ -26,18 +24,16 @@ describe('SeeBreadcrumb', () => {
   })
 
   it('supports custom separator', () => {
-    const wrapper = mount(SeeBreadcrumb, {
-      props: {
-        separator: '>',
-        items: [{ text: 'A' }, { text: 'B' }]
-      }
+    const wrapper = mountWithProps(SeeBreadcrumb, {
+      separator: '>',
+      items: [{ text: 'A' }, { text: 'B' }]
     })
     expect(wrapper.text()).toContain('>')
   })
 
   it('collapses middle items when maxCount set', () => {
     const items = [{ text: '首页' }, { text: '1' }, { text: '2' }, { text: '3' }, { text: '4' }, { text: '当前' }]
-    const wrapper = mount(SeeBreadcrumb, { props: { items, maxCount: 4 } })
+    const wrapper = mountWithProps(SeeBreadcrumb, { items, maxCount: 4 })
     expect(wrapper.text()).toContain('…')
     expect(wrapper.text()).toContain('首页')
     expect(wrapper.text()).toContain('当前')
@@ -45,9 +41,7 @@ describe('SeeBreadcrumb', () => {
   })
 
   it('marks last item as current page', () => {
-    const wrapper = mount(SeeBreadcrumb, {
-      props: { items: [{ text: 'A', to: '/a' }, { text: 'B' }] }
-    })
+    const wrapper = mountWithProps(SeeBreadcrumb, { items: [{ text: 'A', to: '/a' }, { text: 'B' }] })
     const current = wrapper.find('.see-breadcrumb__item--current')
     expect(current.exists()).toBe(true)
     expect(current.text()).toContain('B')
@@ -55,10 +49,8 @@ describe('SeeBreadcrumb', () => {
   })
 
   it('emits onClick and navigates for linked item', async () => {
-    const wrapper = mount(SeeBreadcrumb, {
-      props: {
-        items: [{ text: '首页', to: '/pages/index/index' }, { text: '详情' }]
-      }
+    const wrapper = mountWithProps(SeeBreadcrumb, {
+      items: [{ text: '首页', to: '/pages/index/index' }, { text: '详情' }]
     })
     const link = wrapper.find('.see-breadcrumb__item--link')
     await link.trigger('tap')
@@ -70,17 +62,13 @@ describe('SeeBreadcrumb', () => {
   })
 
   it('applies size class', () => {
-    const wrapper = mount(SeeBreadcrumb, {
-      props: { items: [{ text: 'A' }], size: 'large' }
-    })
+    const wrapper = mountWithProps(SeeBreadcrumb, { items: [{ text: 'A' }], size: 'large' })
     expect(wrapper.classes()).toContain('see-breadcrumb--large')
   })
 
   it('does not navigate when disabled', async () => {
-    const wrapper = mount(SeeBreadcrumb, {
-      props: {
-        items: [{ text: '首页', to: '/pages/index/index', disabled: true }, { text: '详情' }]
-      }
+    const wrapper = mountWithProps(SeeBreadcrumb, {
+      items: [{ text: '首页', to: '/pages/index/index', disabled: true }, { text: '详情' }]
     })
     await wrapper.find('.see-breadcrumb__item--disabled').trigger('tap')
     expect(wrapper.emitted('onClick')).toBeUndefined()

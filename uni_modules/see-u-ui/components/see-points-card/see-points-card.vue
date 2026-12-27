@@ -66,6 +66,7 @@
  */
 import { computed } from 'vue'
 import { useI18n } from '../../locale'
+import { toCount } from '../../utils/shared/card-values'
 import type { PointsCardStatus, SeePointsCardEmits, SeePointsCardExpose, SeePointsCardProps } from './type'
 
 defineOptions({ name: 'SeePointsCard' })
@@ -92,12 +93,6 @@ const { t } = useI18n()
 const STATUSES: PointsCardStatus[] = ['active', 'frozen', 'expired']
 
 const resolvedStatus = computed<PointsCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'active'))
-
-const toCount = (value: unknown) => {
-  const n = Number(value)
-  if (!Number.isFinite(n)) return 0
-  return Math.max(0, Math.floor(n))
-}
 
 const formatCount = (value: number) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 
@@ -175,6 +170,8 @@ defineExpose<SeePointsCardExpose>({
 </script>
 
 <style lang="scss" scoped>
+@import '../../utils/shared/_record-card.scss';
+
 .see-points-card {
   padding: 28rpx;
   border-radius: 20rpx;
@@ -187,10 +184,7 @@ defineExpose<SeePointsCardExpose>({
 }
 
 .see-points-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
+  @include see-card-row;
 }
 
 .see-points-card__title {
@@ -203,24 +197,15 @@ defineExpose<SeePointsCardExpose>({
   white-space: nowrap;
 }
 
-.see-points-card__status {
-  flex-shrink: 0;
-  padding: 4rpx 14rpx;
-  border-radius: 8rpx;
-  font-size: 22rpx;
-  color: #ff7d00;
-  background: #fff7e8;
-}
-
-.see-points-card--frozen .see-points-card__status {
-  color: #165dff;
-  background: #e8f3ff;
-}
-
-.see-points-card--expired .see-points-card__status {
-  color: #86909c;
-  background: #f2f3f5;
-}
+@include see-card-statuses(
+  '.see-points-card',
+  warning,
+  (
+    frozen: primary,
+    expired: muted
+  ),
+  $themed: false
+);
 
 .see-points-card__balance {
   display: flex;
@@ -246,10 +231,7 @@ defineExpose<SeePointsCardExpose>({
 }
 
 .see-points-card__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
+  @include see-card-row;
   margin-top: 12rpx;
 }
 
@@ -340,12 +322,5 @@ defineExpose<SeePointsCardExpose>({
   color: #fff;
 }
 
-.see-points-card__button--disabled {
-  border-color: #e5e6eb;
-  background: #f2f3f5;
-}
-
-.see-points-card__button--disabled .see-points-card__button-text {
-  color: #c9cdd4;
-}
+@include see-card-disabled('.see-points-card', $themed: false);
 </style>

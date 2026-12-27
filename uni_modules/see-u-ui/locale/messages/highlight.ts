@@ -1,6 +1,1 @@
-const highlight = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default highlight
+export default { 'zh-CN': {}, en: {} }

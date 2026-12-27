@@ -1,13 +1,7 @@
-const zhCN = {
-  'installment.demo.basic': '基础用法（部分免息）',
-  'installment.demo.rate': '统一手续费率',
-  'installment.demo.disabled': '禁用'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'installment.demo.basic': 'Basic usage (partially interest-free)',
-  'installment.demo.rate': 'Shared fee rate',
-  'installment.demo.disabled': 'Disabled'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'installment.demo.basic': ['基础用法（部分免息）', 'Basic usage (partially interest-free)'],
+  'installment.demo.rate': ['统一手续费率', 'Shared fee rate'],
+  'installment.demo.disabled': ['禁用', 'Disabled']
+})

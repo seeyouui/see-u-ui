@@ -33,12 +33,12 @@
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/cityLocate'
 import SeeCityLocate from '@/uni_modules/see-u-ui/components/see-city-locate/see-city-locate.vue'
 import type { CityInfo } from '@/uni_modules/see-u-ui/components/see-city-locate/type'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeCityLocate')
+const { t } = useDemoI18n('navbar.seeCityLocate', pageMessages)
 
 type ModeId = 'full' | 'noSearch' | 'noLocate' | 'noHistory' | 'customHot'
 

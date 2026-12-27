@@ -74,11 +74,11 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/pagination'
 import SeePagination from '@/uni_modules/see-u-ui/components/see-pagination/see-pagination.vue'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seePagination')
+const { t } = useDemoI18n('navbar.seePagination', pageMessages)
 
 const page1 = ref(1)
 const page2 = ref(1)

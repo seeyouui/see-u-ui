@@ -12,8 +12,7 @@
  */
 import { computed, watch, onBeforeUnmount } from 'vue'
 import { useForm } from '../../utils/hooks/useForm'
-import type { FormRule, FormInstance, ValidateResult } from '../../utils/shared/form-types'
-import type { LabelPosition, FormSize } from './type'
+import type { SeeFormProps, FormInstance, ValidateResult } from './type'
 
 defineOptions({ name: 'SeeForm' })
 
@@ -24,128 +23,28 @@ const emit = defineEmits<{
 }>()
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    /** 表单数据对象（必填） */
-    model: Record<string, unknown>
-    /** 校验规则 */
-    rules?: Record<string, FormRule | FormRule[]>
-    /** 标签位置 */
-    labelPosition?: LabelPosition
-    /** 标签宽度 */
-    labelWidth?: string | number
-    /** 是否禁用整组 */
-    isDisabled?: boolean
-    /** 是否只读整组 */
-    isReadonly?: boolean
-    /** 是否显示必填星号 */
-    isRequiredAsterisk?: boolean
-    /** 是否显示校验错误信息 */
-    isShowMessage?: boolean
-    /** 是否行内模式 */
-    isInline?: boolean
-    /** 尺寸 */
-    size?: FormSize
-  }>(),
-  {
-    rules: () => ({}),
-    labelPosition: 'right',
-    labelWidth: 'auto',
-    isDisabled: false,
-    isReadonly: false,
-    isRequiredAsterisk: true,
-    isShowMessage: true,
-    isInline: false,
-    size: 'default'
-  }
-)
-
-/** ---------- useForm hook ---------- */
-const {
-  validate: hookValidate,
-  validateField: hookValidateField,
-  resetFields: hookResetFields,
-  clearValidate: hookClearValidate,
-  scrollToField: hookScrollToField,
-  getFieldsValue: hookGetFieldsValue,
-  setFieldsValue: hookSetFieldsValue,
-  fields,
-  formContext
-} = useForm({
-  model: props.model,
-  rules: props.rules,
-  labelPosition: props.labelPosition,
-  labelWidth: props.labelWidth,
-  isDisabled: props.isDisabled,
-  isReadonly: props.isReadonly,
-  isRequiredAsterisk: props.isRequiredAsterisk,
-  isShowMessage: props.isShowMessage,
-  isInline: props.isInline,
-  size: props.size
+const props = withDefaults(defineProps<SeeFormProps>(), {
+  rules: () => ({}),
+  labelPosition: 'right',
+  labelWidth: 'auto',
+  isDisabled: false,
+  isReadonly: false,
+  isRequiredAsterisk: true,
+  isShowMessage: true,
+  isInline: false,
+  size: 'default'
 })
 
-/** ---------- 同步 props 到 formContext ---------- */
+const { validate: runValidate, fields, formContext, ...methods } = useForm(props)
+
+// 字段自行跟踪响应式值。只同步顶层引用，避免每次输入遍历整个表单。
 watch(
-  () => props.labelPosition,
-  (val) => {
-    formContext.props.labelPosition = val
+  () => ({ ...props }),
+  ({ model, rules, ...settings }) => {
+    formContext.model = model
+    formContext.rules = rules || {}
+    Object.assign(formContext.props, settings)
   }
-)
-watch(
-  () => props.labelWidth,
-  (val) => {
-    formContext.props.labelWidth = val
-  }
-)
-watch(
-  () => props.isDisabled,
-  (val) => {
-    formContext.props.isDisabled = val
-  }
-)
-watch(
-  () => props.isReadonly,
-  (val) => {
-    formContext.props.isReadonly = val
-  }
-)
-watch(
-  () => props.isRequiredAsterisk,
-  (val) => {
-    formContext.props.isRequiredAsterisk = val
-  }
-)
-watch(
-  () => props.isShowMessage,
-  (val) => {
-    formContext.props.isShowMessage = val
-  }
-)
-watch(
-  () => props.isInline,
-  (val) => {
-    formContext.props.isInline = val
-  }
-)
-watch(
-  () => props.size,
-  (val) => {
-    formContext.props.size = val
-  }
-)
-watch(
-  () => props.model,
-  (val) => {
-    formContext.model = val
-  },
-  { deep: true }
-)
-watch(
-  () => props.rules,
-  (val) => {
-    formContext.rules = val || {}
-  },
-  { deep: true }
 )
 
 /** ---------- 组件卸载时清理字段列表 ---------- */
@@ -163,76 +62,14 @@ const formClasses = computed(() => {
   return classes
 })
 
-/** ---------- 包装方法（带事件通知） ---------- */
-
-/**
- * @title 校验整个表单
- * @description 校验所有字段并返回结果
- */
+/** 仅全量校验触发 validate 事件。 */
 const validate = async (): Promise<ValidateResult> => {
-  const result = await hookValidate()
+  const result = await runValidate()
   emit('validate', result)
   return result
 }
 
-/**
- * @title 校验指定字段
- * @description 校验指定的一个或多个字段
- */
-const validateField = async (targetFields: string | string[]): Promise<ValidateResult> => {
-  return await hookValidateField(targetFields)
-}
-
-/**
- * @title 重置表单
- * @description 重置指定字段（或全部字段）的值和校验状态
- */
-const resetFields = (targetFields?: string | string[]) => {
-  hookResetFields(targetFields)
-}
-
-/**
- * @title 清除校验状态
- * @description 清除指定字段（或全部字段）的校验状态
- */
-const clearValidate = (targetFields?: string | string[]) => {
-  hookClearValidate(targetFields)
-}
-
-/**
- * @title 滚动到指定字段
- * @description 滚动页面到指定字段位置
- */
-const scrollToField = (field: string) => {
-  hookScrollToField(field)
-}
-
-/**
- * @title 获取表单数据
- * @description 获取当前表单数据的深拷贝
- */
-const getFieldsValue = (): Record<string, unknown> => {
-  return hookGetFieldsValue()
-}
-
-/**
- * @title 设置表单数据
- * @description 批量设置表单字段值
- */
-const setFieldsValue = (values: Record<string, unknown>) => {
-  hookSetFieldsValue(values)
-}
-
-/** ---------- expose ---------- */
-defineExpose<FormInstance>({
-  validate,
-  validateField,
-  resetFields,
-  clearValidate,
-  scrollToField,
-  getFieldsValue,
-  setFieldsValue
-})
+defineExpose<FormInstance>({ validate, ...methods })
 </script>
 
 <style lang="scss" scoped>

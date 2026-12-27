@@ -1,15 +1,8 @@
-const zhCN = {
-  'meetingCard.demo.basic': '基础用法（未开始，线下会议）',
-  'meetingCard.demo.online': '线上会议（进行中）',
-  'meetingCard.demo.states': '已结束 / 已取消',
-  'meetingCard.demo.disabled': '禁用'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'meetingCard.demo.basic': 'Basic usage (upcoming, offline meeting)',
-  'meetingCard.demo.online': 'Online meeting (ongoing)',
-  'meetingCard.demo.states': 'Ended / canceled',
-  'meetingCard.demo.disabled': 'Disabled'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'meetingCard.demo.basic': ['基础用法（未开始，线下会议）', 'Basic usage (upcoming, offline meeting)'],
+  'meetingCard.demo.online': ['线上会议（进行中）', 'Online meeting (ongoing)'],
+  'meetingCard.demo.states': ['已结束 / 已取消', 'Ended / canceled'],
+  'meetingCard.demo.disabled': ['禁用', 'Disabled']
+})

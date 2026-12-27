@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupApplicationChecks } from './cardChecks'
 import SeeOvertimeCard from '../../uni_modules/see-u-ui/components/see-overtime-card/see-overtime-card.vue'
 
 const base = {
@@ -14,12 +15,7 @@ const base = {
   status: 'pending' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const checks = setupApplicationChecks('see-overtime-card', (props) => mount(SeeOvertimeCard, { props: { ...base, ...props } }))
 
 describe('SeeOvertimeCard', () => {
   it('renders title, overtime no, applicant, times, hours, compensation and reason', () => {
@@ -63,63 +59,15 @@ describe('SeeOvertimeCard', () => {
   })
 
   it('copies overtime no and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeOvertimeCard, { props: base })
-    await wrapper.find('.see-overtime-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('JB202612250001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['JB202612250001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeOvertimeCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-overtime-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeOvertimeCard, { props: { ...base, copyText: '复制单号' } })
-    expect(custom.find('.see-overtime-card__copy-text').text()).toBe('复制单号')
+    await checks.expectCopy('JB202612250001', '复制单号')
   })
 
   it('pending applicant sees withdraw; card tap emits onClick', async () => {
-    const wrapper = mount(SeeOvertimeCard, { props: base })
-    const buttons = wrapper.findAll('.see-overtime-card__button')
-    expect(buttons.map((b) => b.text())).toEqual(['Withdraw'])
-    await buttons[0].trigger('tap')
-    expect(wrapper.emitted('onWithdraw')).toHaveLength(1)
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toHaveLength(1)
-    const vm = wrapper.vm as any
-    vm.withdraw()
-    vm.approve()
-    vm.reject()
-    expect(wrapper.emitted('onWithdraw')).toHaveLength(2)
-    expect(wrapper.emitted('onApprove')).toBeUndefined()
-    expect(wrapper.emitted('onReject')).toBeUndefined()
-    const custom = mount(SeeOvertimeCard, { props: { ...base, withdrawText: '撤回申请' } })
-    expect(custom.find('.see-overtime-card__button-text').text()).toBe('撤回申请')
+    await checks.expectApplicant('撤回申请')
   })
 
   it('pending approver sees reject and approve buttons', async () => {
-    const wrapper = mount(SeeOvertimeCard, { props: { ...base, isApprover: true } })
-    const buttons = wrapper.findAll('.see-overtime-card__button')
-    expect(buttons.map((b) => b.text())).toEqual(['Reject', 'Approve'])
-    await buttons[0].trigger('tap')
-    await buttons[1].trigger('tap')
-    expect(wrapper.emitted('onReject')).toHaveLength(1)
-    expect(wrapper.emitted('onApprove')).toHaveLength(1)
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    const vm = wrapper.vm as any
-    vm.reject()
-    vm.approve()
-    vm.withdraw()
-    expect(wrapper.emitted('onReject')).toHaveLength(2)
-    expect(wrapper.emitted('onApprove')).toHaveLength(2)
-    expect(wrapper.emitted('onWithdraw')).toBeUndefined()
-    const custom = mount(SeeOvertimeCard, { props: { ...base, isApprover: true, rejectText: '不同意', approveText: '通过' } })
-    expect(custom.findAll('.see-overtime-card__button-text').map((n) => n.text())).toEqual(['不同意', '通过'])
+    await checks.expectApprover('不同意', '通过')
   })
 
   it('approved, rejected and canceled show detail button with status', async () => {
@@ -128,20 +76,7 @@ describe('SeeOvertimeCard', () => {
     for (const [i, status] of statuses.entries()) {
       for (const isApprover of [false, true]) {
         const w = mount(SeeOvertimeCard, { props: { ...base, status, isApprover } })
-        expect(w.classes()).toContain('see-overtime-card--' + status)
-        expect(w.find('.see-overtime-card__status').text()).toBe(labels[i])
-        const buttons = w.findAll('.see-overtime-card__button')
-        expect(buttons.map((b) => b.text())).toEqual(['View details'])
-        await buttons[0].trigger('tap')
-        expect(w.emitted('onDetail')).toEqual([[status]])
-        expect(w.emitted('onClick')).toBeUndefined()
-        const vm = w.vm as any
-        vm.withdraw()
-        vm.approve()
-        vm.reject()
-        expect(w.emitted('onWithdraw')).toBeUndefined()
-        expect(w.emitted('onApprove')).toBeUndefined()
-        expect(w.emitted('onReject')).toBeUndefined()
+        await checks.expectDetail(w, status, labels[i])
       }
     }
     const custom = mount(SeeOvertimeCard, { props: { ...base, status: 'approved', detailText: '详情' } })
@@ -151,34 +86,10 @@ describe('SeeOvertimeCard', () => {
   })
 
   it('disabled blocks click, copy and actions; aria label resolves', async () => {
-    const wrapper = mount(SeeOvertimeCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-overtime-card--disabled')
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    await wrapper.find('.see-overtime-card__button').trigger('tap')
-    const vm = wrapper.vm as any
-    vm.withdraw()
-    vm.copy()
-    expect(wrapper.emitted('onWithdraw')).toBeUndefined()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    expect(wrapper.find('.see-overtime-card__copy').exists()).toBe(false)
-    const approver = mount(SeeOvertimeCard, { props: { ...base, isApprover: true, isDisabled: true } })
-    const buttons = approver.findAll('.see-overtime-card__button')
-    await buttons[0].trigger('tap')
-    await buttons[1].trigger('tap')
-    ;(approver.vm as any).approve()
-    ;(approver.vm as any).reject()
-    expect(approver.emitted('onApprove')).toBeUndefined()
-    expect(approver.emitted('onReject')).toBeUndefined()
+    await checks.expectDisabled()
     const done = mount(SeeOvertimeCard, { props: { ...base, status: 'approved', isDisabled: true } })
     await done.find('.see-overtime-card__button').trigger('tap')
     expect(done.emitted('onDetail')).toBeUndefined()
-    const aria = mount(SeeOvertimeCard, { props: { ...base, ariaLabel: '我的加班' } })
-    expect(aria.attributes('aria-label')).toBe('我的加班')
-    const auto = mount(SeeOvertimeCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Overtime 周末加班 JB202612250001 Pending')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-overtime-card__button').attributes('role')).toBe('button')
-    expect(auto.find('.see-overtime-card__copy').attributes('role')).toBe('button')
+    checks.expectAria('我的加班', 'Overtime 周末加班 JB202612250001 Pending')
   })
 })

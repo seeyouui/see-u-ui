@@ -73,6 +73,19 @@ export interface UseTreeReturn {
  * @returns 树形数据操作方法和状态
  */
 export function useTree(options: UseTreeOptions): UseTreeReturn {
+  return createTree(options)
+}
+
+/** 虚拟窗口按需补齐勾选状态，独立使用 useTree 时仍返回完整的节点快照。 */
+export function useTreeView(options: UseTreeOptions, isVirtual: () => boolean) {
+  const tree = createTree(options, isVirtual)
+  const { keyField = 'id' } = options
+  const visibleFlatNodes = computed(() => tree.flatNodes.value.filter((row) => row.visible))
+  const isVirtualChecked = (row: FlatNode) => tree.checkedKeys.value.has(row.node[keyField])
+  return { ...tree, visibleFlatNodes, isVirtualChecked }
+}
+
+function createTree(options: UseTreeOptions, isVirtual?: () => boolean): UseTreeReturn {
   const { data, keyField = 'id', labelField = 'label', childrenField = 'children', isLazy = false } = options
 
   const expandedKeys = ref(new Set<string | number>())
@@ -84,6 +97,7 @@ export function useTree(options: UseTreeOptions): UseTreeReturn {
   type Key = string | number
   type Visit = (node: TreeNode, children: TreeNode[], level: number) => 'skip' | 'stop' | void
   const empty: TreeNode[] = []
+  const deep = (value: object) => isReactive(value) && !isShallow(value)
   const getNodeKey = (node: TreeNode): Key => node[keyField]
   const matches = (node: TreeNode, query: string) =>
     String(node[labelField] ?? '')
@@ -114,16 +128,75 @@ export function useTree(options: UseTreeOptions): UseTreeReturn {
     return true
   }
 
+  /** 原始数组和字段还可能在 Vue 代理之外被改写。核对时不重复建立逐节点的响应式依赖。 */
+  const snapshot = (view = false) => {
+    type Shape = { children?: TreeNode[]; leaf?: boolean; count?: number }
+    const branches: { list: TreeNode[]; order: TreeNode[]; raw: TreeNode[]; keys: Key[]; shape: Shape[] }[] = []
+    const remember = (nodes: TreeNode[]) => {
+      const list = toRaw(nodes)
+      const order = list.slice()
+      const keys: Key[] = []
+      const shape: Shape[] = []
+      let raw = order
+      for (let i = 0; i < order.length; i++) {
+        const node = toRaw(order[i])
+        if (node !== order[i]) {
+          if (raw === order) raw = order.slice()
+          raw[i] = node
+        }
+        const key = Object.getOwnPropertyDescriptor(node, keyField)?.value
+        const children = Object.getOwnPropertyDescriptor(node, childrenField)
+        // getter、自动解包的 ref 和继承字段由正常遍历求值。
+        if (typeof key !== 'string' && typeof key !== 'number') return false
+        if (children ? !('value' in children) : childrenField in node) return false
+        if (children?.value != null && !Array.isArray(children.value)) return false
+        const leaf = view ? Object.getOwnPropertyDescriptor(node, 'isLeaf') : undefined
+        if (view && (leaf ? !('value' in leaf) : 'isLeaf' in node)) return false
+        keys.push(key)
+        // 普通叶节点只记录主键，避免每个节点再创建一个对象。
+        if (children || leaf) shape[i] = { children: children?.value, leaf: leaf?.value, count: view ? children?.value?.length : undefined }
+      }
+      branches.push({ list, order, raw, keys, shape })
+      return true
+    }
+    const current = () => {
+      for (let j = 0; j < branches.length; j++) {
+        const { list, order, raw, keys, shape } = branches[j]
+        if (list.length !== order.length) return false
+        if (!shape.length) {
+          // 同层全为普通叶子时，不必逐项查询稀疏的结构信息。
+          for (let i = 0; i < list.length; i++) {
+            const node = raw[i]
+            if (list[i] !== order[i] || node[keyField] !== keys[i] || node[childrenField] !== undefined || (view && node.isLeaf !== undefined))
+              return false
+          }
+          continue
+        }
+        for (let i = 0; i < list.length; i++) {
+          const node = raw[i]
+          const saved = shape[i]
+          if (list[i] !== order[i] || node[keyField] !== keys[i] || node[childrenField] !== saved?.children) return false
+          if (view && (node.isLeaf !== saved?.leaf || saved?.children?.length !== saved?.count)) return false
+        }
+      }
+      return true
+    }
+    return { remember, current }
+  }
+
   /** 展开分支只访问一次，命中时标记尚未可见的祖先。折叠分支只查到首个匹配。 */
-  const flatNodes = computed(() => {
+  const flatten = (virtual: boolean) => {
     const result: FlatNode[] = []
     const parents: FlatNode[] = []
     const parentKeys: Key[] = []
     const query = filterQuery.value ? filterQuery.value.toLowerCase() : ''
     const expanded = expandedKeys.value
-    const checked = checkedKeys.value
+    const root = data.value || []
+    const checked = virtual ? null : checkedKeys.value
+    let view = !checked && !query ? snapshot(true) : null
+    if (view && !view.remember(root)) view = null
     const loading = loadingKeys.value.size ? loadingKeys.value : null
-    traverse(data.value || [], (node, children, level) => {
+    traverse(root, (node, children, level) => {
       const key = getNodeKey(node)
       const row: FlatNode = {
         node,
@@ -133,7 +206,7 @@ export function useTree(options: UseTreeOptions): UseTreeReturn {
         isLeaf: node.isLeaf === true || (children.length === 0 && !isLazy),
         hasChildren: children.length > 0 || (isLazy && node.isLeaf !== true),
         visible: !query || matches(node, query),
-        checked: checked.has(key),
+        checked: checked?.has(key) ?? false,
         indeterminate: false,
         loading: loading?.has(key) ?? false
       }
@@ -145,10 +218,23 @@ export function useTree(options: UseTreeOptions): UseTreeReturn {
         for (let i = level - 1; i >= 0 && !parents[i].visible; i--) parents[i].visible = true
       }
       if (!row.expanded) return 'skip'
+      if (view && children !== empty && !view.remember(children)) view = null
       parents[level] = row
       parentKeys[level] = key
     })
-    return result
+    // 搜索涉及折叠分支，动态属性也可能在勾选时变化，保留原来的完整遍历。
+    if (!checked && !view) void checkedKeys.value
+    return { rows: result, current: view?.current }
+  }
+
+  // 勾选状态只使外层计算失效，避免 Vue 逐个检查内层结构的所有节点依赖。
+  const structure = computed(() => flatten(isVirtual?.() ?? false))
+  const flatNodes = computed(() => {
+    const { rows, current } = structure.value
+    if (!current) return rows
+    // 事件回调可同步调用 scrollToNode。此时也要能看到保留原始对象绕过代理的写入。
+    void checkedKeys.value
+    return current() ? rows : flatten(false).rows
   })
 
   const toggle = (keys: Ref<Set<Key>>, key: Key) => {
@@ -212,26 +298,9 @@ export function useTree(options: UseTreeOptions): UseTreeReturn {
 
   /** 只索引深响应且 key 唯一的树，保留原始结构以识别绕过代理的写入。 */
   const buildIndex = (root: TreeNode[]): Index | null => {
-    const deep = (value: object) => isReactive(value) && !isShallow(value)
     if (isShallow(data) || !deep(root)) return null
     const entries = new Map<Key, Entry>()
-    const rows: { raw: TreeNode; key: Key; children: unknown }[] = []
-    const branches: { list: TreeNode[]; order: TreeNode[] }[] = []
-    const remember = (nodes: TreeNode[]) => {
-      const list = toRaw(nodes)
-      for (const item of list) {
-        const raw = toRaw(item)
-        const key = Object.getOwnPropertyDescriptor(raw, keyField)?.value
-        const children = Object.getOwnPropertyDescriptor(raw, childrenField)
-        // getter、自动解包的 ref 和继承字段由正常遍历求值。
-        if (typeof key !== 'string' && typeof key !== 'number') return false
-        if (children ? !('value' in children) : childrenField in raw) return false
-        if (children?.value != null && !Array.isArray(children.value)) return false
-        rows.push({ raw, key, children: children?.value })
-      }
-      branches.push({ list, order: list.slice() })
-      return true
-    }
+    const { remember, current } = snapshot()
     if (!remember(root)) return null
     const valid = traverse(root, (node, children) => {
       if (!deep(node) || (children !== empty && (!deep(children) || !remember(children)))) return 'stop'
@@ -241,19 +310,6 @@ export function useTree(options: UseTreeOptions): UseTreeReturn {
     })
     if (!valid) return null
 
-    // 仅核对已命中项无法发现新增、重复或换序的 key。原始数组与字段检查不重复建立 Vue 依赖。
-    const current = () => {
-      for (let j = 0; j < branches.length; j++) {
-        const { list, order } = branches[j]
-        if (list.length !== order.length) return false
-        for (let i = 0; i < list.length; i++) if (list[i] !== order[i]) return false
-      }
-      for (let i = 0; i < rows.length; i++) {
-        const { raw, key, children } = rows[i]
-        if (raw[keyField] !== key || raw[childrenField] !== children) return false
-      }
-      return true
-    }
     return { entries, current }
   }
 

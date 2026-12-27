@@ -77,10 +77,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/markdown'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeMarkdown')
+const { t } = useDemoI18n('navbar.seeMarkdown', pageMessages)
 
 /** 基础 Markdown */
 const basicMd = ref(t('markdown.content.basic'))

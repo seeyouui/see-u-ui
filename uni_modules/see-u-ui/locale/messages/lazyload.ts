@@ -1,6 +1,1 @@
-const lazyload = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default lazyload
+export default { 'zh-CN': {}, en: {} }

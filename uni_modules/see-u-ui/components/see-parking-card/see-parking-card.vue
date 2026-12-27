@@ -49,8 +49,9 @@
  * @tutorial https://www.seeuui.cn/components/parking-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { ParkingCardStatus, SeeParkingCardEmits, SeeParkingCardExpose, SeeParkingCardProps } from './type'
+import { useSingleActionCard } from '../../utils/shared/record-card'
+import { cardDecimals, toAmount, toCount } from '../../utils/shared/card-values'
+import type { SeeParkingCardEmits, SeeParkingCardExpose, SeeParkingCardProps } from './type'
 
 defineOptions({ name: 'SeeParkingCard' })
 
@@ -70,17 +71,21 @@ const props = withDefaults(defineProps<SeeParkingCardProps>(), {
 })
 
 const emit = defineEmits<SeeParkingCardEmits>()
-const { t } = useI18n()
+const { t, resolvedStatus, statusText, handleClick, resolvedButton, handleAction, canAct } = useSingleActionCard(
+  props,
+  emit,
+  'parkingCard',
+  'parking',
+  {
+    parking: 'parking',
+    unpaid: 'unpaid',
+    paid: 'paid',
+    finished: 'finished'
+  },
+  ['paid', 'finished']
+)
 
-const STATUSES: ParkingCardStatus[] = ['parking', 'unpaid', 'paid', 'finished']
-
-const resolvedStatus = computed<ParkingCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'parking'))
-
-const durationMinutes = computed(() => {
-  const n = Number(props.duration)
-  if (!Number.isFinite(n)) return 0
-  return Math.max(0, Math.floor(n))
-})
+const durationMinutes = computed(() => toCount(props.duration))
 
 const durationText = computed(() => {
   const total = durationMinutes.value
@@ -93,55 +98,12 @@ const durationText = computed(() => {
   return hours + ' ' + hourUnit + ' ' + minutes + ' ' + minuteUnit
 })
 
-const resolvedDecimals = computed(() => {
-  const n = Number(props.decimals)
-  if (!Number.isFinite(n)) return 2
-  return Math.min(4, Math.max(0, Math.floor(n)))
-})
-
-const feeText = computed(() => {
-  const n = Number(props.fee)
-  const value = Number.isFinite(n) ? Math.max(0, n) : 0
-  return value.toFixed(resolvedDecimals.value)
-})
-
-const statusText = computed(() => {
-  const map: Record<ParkingCardStatus, string> = {
-    parking: 'parkingCard.statusParking',
-    unpaid: 'parkingCard.statusUnpaid',
-    paid: 'parkingCard.statusPaid',
-    finished: 'parkingCard.statusFinished'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedButton = computed(() => {
-  if (props.buttonText) return props.buttonText
-  const map: Record<ParkingCardStatus, string> = {
-    parking: 'parkingCard.parking',
-    unpaid: 'parkingCard.unpaid',
-    paid: 'parkingCard.paid',
-    finished: 'parkingCard.finished'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const canAct = computed(() => !props.isDisabled && (resolvedStatus.value === 'parking' || resolvedStatus.value === 'unpaid'))
+const feeText = computed(() => toAmount(props.fee).toFixed(cardDecimals(props.decimals)))
 
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('parkingCard.title'), props.plate, props.lotName, statusText.value].filter(Boolean).join(' ')
 })
-
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleAction = () => {
-  if (!canAct.value) return
-  emit('onAction', resolvedStatus.value)
-}
 
 defineExpose<SeeParkingCardExpose>({
   get status() {
@@ -157,16 +119,9 @@ defineExpose<SeeParkingCardExpose>({
 </script>
 
 <style lang="scss" scoped>
-.see-parking-card {
-  padding: 24rpx;
-  border-radius: 20rpx;
-  background: #fff;
-  box-sizing: border-box;
-}
+@import '../../utils/shared/_record-card.scss';
 
-.see-parking-card--disabled {
-  opacity: 0.55;
-}
+@include see-card-frame('.see-parking-card', $themed: false, $header: false);
 
 .see-parking-card__header {
   display: flex;
@@ -200,29 +155,16 @@ defineExpose<SeeParkingCardExpose>({
   white-space: nowrap;
 }
 
-.see-parking-card__status {
-  flex-shrink: 0;
-  padding: 4rpx 14rpx;
-  border-radius: 8rpx;
-  font-size: 22rpx;
-  color: #165dff;
-  background: #e8f3ff;
-}
-
-.see-parking-card--unpaid .see-parking-card__status {
-  color: #ff7d00;
-  background: #fff7e8;
-}
-
-.see-parking-card--paid .see-parking-card__status {
-  color: #00b42a;
-  background: #e8ffea;
-}
-
-.see-parking-card--finished .see-parking-card__status {
-  color: #86909c;
-  background: #f2f3f5;
-}
+@include see-card-statuses(
+  '.see-parking-card',
+  primary,
+  (
+    unpaid: warning,
+    paid: success,
+    finished: muted
+  ),
+  $themed: false
+);
 
 .see-parking-card__rows {
   margin-top: 18rpx;
@@ -231,10 +173,7 @@ defineExpose<SeeParkingCardExpose>({
 }
 
 .see-parking-card__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
+  @include see-card-row;
   margin-top: 10rpx;
 }
 
@@ -264,38 +203,5 @@ defineExpose<SeeParkingCardExpose>({
   margin-top: 20rpx;
 }
 
-.see-parking-card__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 140rpx;
-  padding: 10rpx 28rpx;
-  border: 1rpx solid #165dff;
-  border-radius: 999rpx;
-  background: #fff;
-  box-sizing: border-box;
-}
-
-.see-parking-card__button-text {
-  font-size: 26rpx;
-  color: #165dff;
-}
-
-.see-parking-card--unpaid .see-parking-card__button {
-  border-color: #ff7d00;
-  background: #ff7d00;
-}
-
-.see-parking-card--unpaid .see-parking-card__button-text {
-  color: #fff;
-}
-
-.see-parking-card__button--disabled {
-  border-color: #e5e6eb;
-  background: #f2f3f5;
-}
-
-.see-parking-card__button--disabled .see-parking-card__button-text {
-  color: #c9cdd4;
-}
+@include see-card-single-action('.see-parking-card', unpaid, $border: #ff7d00);
 </style>

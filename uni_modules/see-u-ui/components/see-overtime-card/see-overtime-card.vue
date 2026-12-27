@@ -39,50 +39,18 @@
       <text class="see-overtime-card__meta-text see-overtime-card__compensation-text">{{ compensationText }}</text>
     </view>
     <text v-if="reason" class="see-overtime-card__reason">{{ t('overtimeCard.reason') }}：{{ reason }}</text>
-    <view v-if="showActions" class="see-overtime-card__footer">
-      <template v-if="isPending && isApprover">
-        <view
-          class="see-overtime-card__button see-overtime-card__button--reject"
-          :class="{ 'see-overtime-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedReject"
-          @tap.stop="handleReject"
-        >
-          <text class="see-overtime-card__button-text see-overtime-card__button-text--reject">{{ resolvedReject }}</text>
-        </view>
-        <view
-          class="see-overtime-card__button see-overtime-card__button--primary"
-          :class="{ 'see-overtime-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedApprove"
-          @tap.stop="handleApprove"
-        >
-          <text class="see-overtime-card__button-text see-overtime-card__button-text--primary">{{ resolvedApprove }}</text>
-        </view>
-      </template>
+    <view v-if="isShowActions" class="see-overtime-card__footer">
       <view
-        v-else-if="isPending"
-        class="see-overtime-card__button see-overtime-card__button--withdraw"
-        :class="{ 'see-overtime-card__button--disabled': isDisabled }"
-        role="button"
-        :aria-disabled="isDisabled"
-        :aria-label="resolvedWithdraw"
-        @tap.stop="handleWithdraw"
-      >
-        <text class="see-overtime-card__button-text see-overtime-card__button-text--withdraw">{{ resolvedWithdraw }}</text>
-      </view>
-      <view
-        v-else
+        v-for="button in buttons"
+        :key="button.id"
         class="see-overtime-card__button"
-        :class="{ 'see-overtime-card__button--disabled': isDisabled }"
+        :class="[button.buttonClass, { 'see-overtime-card__button--disabled': isDisabled }]"
         role="button"
         :aria-disabled="isDisabled"
-        :aria-label="resolvedDetail"
-        @tap.stop="handleDetail"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
       >
-        <text class="see-overtime-card__button-text">{{ resolvedDetail }}</text>
+        <text class="see-overtime-card__button-text" :class="button.textClass">{{ button.label }}</text>
       </view>
     </view>
   </view>
@@ -95,8 +63,8 @@
  * @tutorial https://www.seeuui.cn/components/overtime-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { OvertimeCardCompensation, OvertimeCardStatus, SeeOvertimeCardEmits, SeeOvertimeCardExpose, SeeOvertimeCardProps } from './type'
+import { useRecordCard, useCardCopy } from '../../utils/shared/record-card'
+import type { OvertimeCardCompensation, SeeOvertimeCardEmits, SeeOvertimeCardExpose, SeeOvertimeCardProps } from './type'
 
 defineOptions({ name: 'SeeOvertimeCard' })
 
@@ -123,15 +91,9 @@ const props = withDefaults(defineProps<SeeOvertimeCardProps>(), {
 })
 
 const emit = defineEmits<SeeOvertimeCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: OvertimeCardStatus[] = ['pending', 'approved', 'rejected', 'canceled']
-
-const resolvedStatus = computed<OvertimeCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'pending'))
-
-const isPending = computed(() => resolvedStatus.value === 'pending')
-
-const showActions = computed(() => props.isShowActions)
+const card = useRecordCard(props, emit, 'overtimeCard', ['pending', 'approved', 'rejected', 'canceled'])
+const { t, resolvedStatus, statusText, handleClick } = card
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'overtimeNo', () => t('overtimeCard.copy'))
 
 const hoursText = computed(() => {
   const h = props.hours
@@ -150,74 +112,31 @@ const compensationText = computed(() => {
   return ''
 })
 
-const statusText = computed(() => {
-  const map: Record<OvertimeCardStatus, string> = {
-    pending: 'overtimeCard.statusPending',
-    approved: 'overtimeCard.statusApproved',
-    rejected: 'overtimeCard.statusRejected',
-    canceled: 'overtimeCard.statusCanceled'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedWithdraw = computed(() => props.withdrawText || t('overtimeCard.withdraw'))
-
-const resolvedApprove = computed(() => props.approveText || t('overtimeCard.approve'))
-
-const resolvedReject = computed(() => props.rejectText || t('overtimeCard.reject'))
-
-const resolvedDetail = computed(() => props.detailText || t('overtimeCard.detail'))
-
-const resolvedCopy = computed(() => props.copyText || t('overtimeCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.overtimeNo && !props.isDisabled)
-
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('overtimeCard.title'), props.title, props.overtimeNo, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleWithdraw = () => {
-  if (props.isDisabled || !isPending.value || props.isApprover) return
-  emit('onWithdraw')
-}
-
-const handleApprove = () => {
-  if (props.isDisabled || !isPending.value || !props.isApprover) return
-  emit('onApprove')
-}
-
-const handleReject = () => {
-  if (props.isDisabled || !isPending.value || !props.isApprover) return
-  emit('onReject')
-}
-
-const handleDetail = () => {
-  if (props.isDisabled || isPending.value) return
-  emit('onDetail', resolvedStatus.value)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const no = String(props.overtimeNo)
-  uni.setClipboardData({
-    data: no,
-    success: () => emit('onCopy', no)
-  })
-}
+const { buttons, run } = card.useActions(
+  {
+    withdraw: () => emit('onWithdraw'),
+    approve: () => emit('onApprove'),
+    reject: () => emit('onReject'),
+    detail: (status) => emit('onDetail', status)
+  },
+  (status) => {
+    if (status !== 'pending') return [['detail', 'plain']]
+    return props.isApprover ? ['reject', ['approve', 'primary']] : ['withdraw']
+  }
+)
 
 defineExpose<SeeOvertimeCardExpose>({
   get status() {
     return resolvedStatus.value
   },
-  withdraw: handleWithdraw,
-  approve: handleApprove,
-  reject: handleReject,
+  withdraw: () => run('withdraw'),
+  approve: () => run('approve'),
+  reject: () => run('reject'),
   copy: handleCopy
 })
 </script>
@@ -225,90 +144,45 @@ defineExpose<SeeOvertimeCardExpose>({
 <style lang="scss" scoped>
 @import '../../utils/shared/_record-card.scss';
 
-@include see-card-frame('.see-overtime-card');
+@include see-card-frame('.see-overtime-card', $title: title);
 
-.see-overtime-card__title {
-  @include see-card-title;
-}
-
-.see-overtime-card__status {
-  @include see-card-status;
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
-
-.see-overtime-card--approved .see-overtime-card__status {
-  color: var(--see-success-dark, #00b42a);
-  background: var(--see-success-light, #e8ffea);
-}
-
-.see-overtime-card--rejected .see-overtime-card__status {
-  color: var(--see-error-dark, #f53f3f);
-  background: var(--see-error-light, #ffece8);
-}
-
-.see-overtime-card--canceled .see-overtime-card__status {
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
+@include see-card-statuses(
+  '.see-overtime-card',
+  warning,
+  (
+    approved: success,
+    rejected: danger,
+    canceled: muted
+  )
+);
 
 @include see-card-number('.see-overtime-card');
 
-.see-overtime-card__meta-row {
-  @include see-card-row;
-}
+@include see-card-meta-rows('.see-overtime-card', null) {
+  .see-overtime-card__applicant {
+    margin-top: 20rpx;
+  }
 
-.see-overtime-card__applicant {
-  margin-top: 20rpx;
-}
+  .see-overtime-card__compensation {
+    margin-top: 16rpx;
+  }
 
-.see-overtime-card__compensation {
-  margin-top: 16rpx;
-}
-
-.see-overtime-card__compensation-text {
-  color: var(--see-primary, #165dff);
-}
-
-.see-overtime-card__label {
-  @include see-card-label;
-}
-
-.see-overtime-card__meta-text {
-  @include see-card-text;
+  .see-overtime-card__compensation-text {
+    color: var(--see-primary, #165dff);
+  }
 }
 
 .see-overtime-card__compensation .see-overtime-card__compensation-text {
   color: var(--see-primary, #165dff);
 }
 
-.see-overtime-card__time {
-  @include see-card-time-panel;
-}
-
-@include see-card-time-columns('.see-overtime-card');
-
-.see-overtime-card__time-text {
-  @include see-card-time-text;
-}
-
-@include see-card-duration('.see-overtime-card');
+@include see-card-time('.see-overtime-card');
 
 .see-overtime-card__reason {
   @include see-card-description;
 }
 
-@include see-card-actions('.see-overtime-card');
-
-.see-overtime-card__button--withdraw,
-.see-overtime-card__button--reject {
-  border-color: var(--see-border-three-color, #c9cdd4);
-}
-
-.see-overtime-card__button-text--withdraw,
-.see-overtime-card__button-text--reject {
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-actions('.see-overtime-card', withdraw reject);
 
 @include see-card-button-states('.see-overtime-card');
 </style>

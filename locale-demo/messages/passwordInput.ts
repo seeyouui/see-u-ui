@@ -1,14 +1,7 @@
-/** Demo-only locale keys for passwordInput.ts (not in production aggregators). */
-const zhCN = {
-  'passwordInput.demo.basic': '基础用法',
-  'passwordInput.demo.plain': '明文显示',
-  'passwordInput.demo.toastComplete': '输入完成'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'passwordInput.demo.basic': 'Basic Usage',
-  'passwordInput.demo.plain': 'Plain text',
-  'passwordInput.demo.toastComplete': 'Completed'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'passwordInput.demo.basic': ['基础用法', 'Basic Usage'],
+  'passwordInput.demo.plain': ['明文显示', 'Plain text'],
+  'passwordInput.demo.toastComplete': ['输入完成', 'Completed']
+})

@@ -1,6 +1,1 @@
-const safeArea = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default safeArea
+export default { 'zh-CN': {}, en: {} }

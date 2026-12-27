@@ -25,10 +25,10 @@
 </template>
 
 <script lang="ts" setup>
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/album'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeAlbum')
+const { t } = useDemoI18n('navbar.seeAlbum', pageMessages)
 
 const urls = [
   'https://picsum.photos/seed/seeu1/400/400',

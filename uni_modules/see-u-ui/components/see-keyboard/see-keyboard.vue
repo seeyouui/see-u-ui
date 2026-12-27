@@ -134,9 +134,8 @@
  * @property {String}   title                   toolbar 标题
  */
 import { ref, computed, watch, readonly, onBeforeUnmount } from 'vue'
-import type { CSSProperties } from 'vue'
 import { useI18n } from '../../locale'
-import type { KeyboardType, KeyboardKey, KeyType, TextKeyboardMode } from './type'
+import type { SeeKeyboardProps, SeeKeyboardEmits, KeyboardType, KeyboardKey, KeyType, TextKeyboardMode } from './type'
 import { KEYBOARD_ANIMATION_DURATION, KEYBOARD_LONG_PRESS_DELAY, KEYBOARD_LONG_PRESS_INTERVAL } from './type'
 
 defineOptions({ name: 'SeeKeyboard' })
@@ -144,64 +143,23 @@ defineOptions({ name: 'SeeKeyboard' })
 const { t } = useI18n()
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    /** 是否显示键盘（v-model） */
-    modelValue?: boolean
-    /** 键盘类型 */
-    type?: KeyboardType
-    /** 是否显示顶部 toolbar */
-    isShowToolbar?: boolean
-    /** 确认按钮文字 */
-    confirmText?: string
-    /** 是否显示确认按钮 */
-    isShowConfirm?: boolean
-    /** 是否显示删除按钮 */
-    isShowDelete?: boolean
-    /** 数字是否随机排列（安全键盘） */
-    isRandom?: boolean
-    /** 是否显示遮罩层 */
-    isOverlay?: boolean
-    /** 遮罩层自定义样式 */
-    overlayStyle?: CSSProperties
-    /** 点击遮罩是否关闭 */
-    isCloseOnClickOverlay?: boolean
-    /** 是否适配底部安全区域 */
-    isSafeArea?: boolean
-    /** toolbar 标题 */
-    title?: string
-  }>(),
-  {
-    modelValue: false,
-    type: 'number',
-    isShowToolbar: true,
-    confirmText: '',
-    isShowConfirm: true,
-    isShowDelete: true,
-    isRandom: false,
-    isOverlay: true,
-    overlayStyle: () => ({}),
-    isCloseOnClickOverlay: true,
-    isSafeArea: true,
-    title: ''
-  }
-)
+const props = withDefaults(defineProps<SeeKeyboardProps>(), {
+  modelValue: false,
+  type: 'number',
+  isShowToolbar: true,
+  confirmText: '',
+  isShowConfirm: true,
+  isShowDelete: true,
+  isRandom: false,
+  isOverlay: true,
+  overlayStyle: () => ({}),
+  isCloseOnClickOverlay: true,
+  isSafeArea: true,
+  title: ''
+})
 
 /** ---------- emits ---------- */
-const emit = defineEmits<{
-  /** 按键输入时触发 */
-  (e: 'onInput', key: string): void
-  /** 删除时触发 */
-  (e: 'onDelete'): void
-  /** 确认时触发 */
-  (e: 'onConfirm'): void
-  /** 关闭时触发 */
-  (e: 'onClose'): void
-  /** 打开时触发 */
-  (e: 'onOpen'): void
-  /** v-model 更新 */
-  (e: 'update:modelValue', value: boolean): void
-}>()
+const emit = defineEmits<SeeKeyboardEmits>()
 
 /** ---------- refs ---------- */
 /** 内部可见状态（用于动画） */

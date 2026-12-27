@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupApplicationChecks } from './cardChecks'
 import SeeTripCard from '../../uni_modules/see-u-ui/components/see-trip-card/see-trip-card.vue'
 
 const base = {
@@ -17,12 +18,7 @@ const base = {
   status: 'pending' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const checks = setupApplicationChecks('see-trip-card', (props) => mount(SeeTripCard, { props: { ...base, ...props } }))
 
 describe('SeeTripCard', () => {
   it('renders title, trip no, applicant, route, dates, duration, transport, budget and reason', () => {
@@ -62,62 +58,15 @@ describe('SeeTripCard', () => {
   })
 
   it('copies trip no and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeTripCard, { props: base })
-    await wrapper.find('.see-trip-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('CC202612250001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['CC202612250001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeTripCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-trip-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeTripCard, { props: { ...base, copyText: '复制单号' } })
-    expect(custom.find('.see-trip-card__copy-text').text()).toBe('复制单号')
+    await checks.expectCopy('CC202612250001', '复制单号')
   })
 
   it('pending applicant withdraw emits without onClick; card tap emits onClick', async () => {
-    const wrapper = mount(SeeTripCard, { props: base })
-    await wrapper.find('.see-trip-card__button').trigger('tap')
-    expect(wrapper.emitted('onWithdraw')).toEqual([[]])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toHaveLength(1)
-    const vm = wrapper.vm as any
-    vm.withdraw()
-    expect(wrapper.emitted('onWithdraw')).toHaveLength(2)
-    vm.approve()
-    vm.reject()
-    expect(wrapper.emitted('onApprove')).toBeUndefined()
-    expect(wrapper.emitted('onReject')).toBeUndefined()
-    const custom = mount(SeeTripCard, { props: { ...base, withdrawText: '取消申请' } })
-    expect(custom.find('.see-trip-card__button-text').text()).toBe('取消申请')
+    await checks.expectApplicant('取消申请')
   })
 
   it('pending approver shows reject and approve buttons', async () => {
-    const wrapper = mount(SeeTripCard, { props: { ...base, isApprover: true } })
-    const buttons = wrapper.findAll('.see-trip-card__button')
-    expect(buttons.map((b) => b.text())).toEqual(['Reject', 'Approve'])
-    await buttons[1].trigger('tap')
-    await buttons[0].trigger('tap')
-    expect(wrapper.emitted('onApprove')).toEqual([[]])
-    expect(wrapper.emitted('onReject')).toEqual([[]])
-    expect(wrapper.emitted('onWithdraw')).toBeUndefined()
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    const vm = wrapper.vm as any
-    vm.approve()
-    vm.reject()
-    vm.withdraw()
-    expect(wrapper.emitted('onApprove')).toHaveLength(2)
-    expect(wrapper.emitted('onReject')).toHaveLength(2)
-    expect(wrapper.emitted('onWithdraw')).toBeUndefined()
-    const custom = mount(SeeTripCard, { props: { ...base, isApprover: true, approveText: '通过', rejectText: '退回' } })
-    expect(custom.findAll('.see-trip-card__button-text').map((n) => n.text())).toEqual(['退回', '通过'])
+    await checks.expectApprover('退回', '通过')
   })
 
   it('non-pending statuses show detail button with status', async () => {
@@ -126,21 +75,7 @@ describe('SeeTripCard', () => {
     for (const approver of [false, true]) {
       for (const [i, status] of statuses.entries()) {
         const w = mount(SeeTripCard, { props: { ...base, status, isApprover: approver } })
-        expect(w.classes()).toContain('see-trip-card--' + status)
-        expect(w.find('.see-trip-card__status').text()).toBe(labels[i])
-        const buttons = w.findAll('.see-trip-card__button')
-        expect(buttons).toHaveLength(1)
-        expect(buttons[0].find('.see-trip-card__button-text').text()).toBe('View details')
-        await buttons[0].trigger('tap')
-        expect(w.emitted('onDetail')).toEqual([[status]])
-        expect(w.emitted('onClick')).toBeUndefined()
-        const vm = w.vm as any
-        vm.withdraw()
-        vm.approve()
-        vm.reject()
-        expect(w.emitted('onWithdraw')).toBeUndefined()
-        expect(w.emitted('onApprove')).toBeUndefined()
-        expect(w.emitted('onReject')).toBeUndefined()
+        await checks.expectDetail(w, status, labels[i])
       }
     }
     const custom = mount(SeeTripCard, { props: { ...base, status: 'approved', detailText: '行程详情' } })
@@ -153,34 +88,10 @@ describe('SeeTripCard', () => {
     expect((unknown.vm as any).status).toBe('pending')
     const hidden = mount(SeeTripCard, { props: { ...base, isShowActions: false } })
     expect(hidden.find('.see-trip-card__footer').exists()).toBe(false)
-    const wrapper = mount(SeeTripCard, { props: { ...base, isDisabled: true } })
-    expect(wrapper.classes()).toContain('see-trip-card--disabled')
-    expect(wrapper.find('.see-trip-card__copy').exists()).toBe(false)
-    const button = wrapper.find('.see-trip-card__button')
-    expect(button.attributes('aria-disabled')).toBe('true')
-    await button.trigger('tap')
-    expect(wrapper.emitted('onWithdraw')).toBeUndefined()
-    await wrapper.trigger('tap')
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).withdraw()
-    ;(wrapper.vm as any).copy()
-    expect(wrapper.emitted('onWithdraw')).toBeUndefined()
-    expect(setClipboardData).not.toHaveBeenCalled()
-    const disabledApprover = mount(SeeTripCard, { props: { ...base, isApprover: true, isDisabled: true } })
-    const ab = disabledApprover.findAll('.see-trip-card__button')
-    await ab[0].trigger('tap')
-    await ab[1].trigger('tap')
-    expect(disabledApprover.emitted('onReject')).toBeUndefined()
-    expect(disabledApprover.emitted('onApprove')).toBeUndefined()
+    await checks.expectDisabled()
     const disabledOngoing = mount(SeeTripCard, { props: { ...base, status: 'ongoing', isDisabled: true } })
     await disabledOngoing.find('.see-trip-card__button').trigger('tap')
     expect(disabledOngoing.emitted('onDetail')).toBeUndefined()
-    const aria = mount(SeeTripCard, { props: { ...base, ariaLabel: '我的出差' } })
-    expect(aria.attributes('aria-label')).toBe('我的出差')
-    const auto = mount(SeeTripCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Business trip 上海客户拜访 CC202612250001 Pending')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-trip-card__button').attributes('role')).toBe('button')
-    expect(auto.find('.see-trip-card__copy').attributes('role')).toBe('button')
+    checks.expectAria('我的出差', 'Business trip 上海客户拜访 CC202612250001 Pending')
   })
 })

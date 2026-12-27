@@ -1,16 +1,7 @@
-/**
- * SeeAddressCard 收货地址卡片翻译 key
- */
-const zhCN = {
-  'addressCard.default': '默认',
-  'addressCard.empty': '请选择收货地址',
-  'addressCard.edit': '编辑'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'addressCard.default': 'Default',
-  'addressCard.empty': 'Select a shipping address',
-  'addressCard.edit': 'Edit'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'addressCard.default': ['默认', 'Default'],
+  'addressCard.empty': ['请选择收货地址', 'Select a shipping address'],
+  'addressCard.edit': ['编辑', 'Edit']
+})

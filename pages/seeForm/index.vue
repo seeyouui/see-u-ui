@@ -125,10 +125,10 @@
 
 <script lang="ts" setup>
 import { ref, reactive } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/form'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeForm')
+const { t } = useDemoI18n('navbar.seeForm', pageMessages)
 
 // ==================== 基础表单 ====================
 const basicFormRef = ref()

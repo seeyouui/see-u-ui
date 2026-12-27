@@ -20,11 +20,11 @@
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/shareSheet'
 import type { ShareSheetOption } from '@/uni_modules/see-u-ui'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeShareSheet')
+const { t } = useDemoI18n('navbar.seeShareSheet', pageMessages)
 
 const show = ref(false)
 const last = ref('')

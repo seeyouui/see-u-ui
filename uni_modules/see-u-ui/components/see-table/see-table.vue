@@ -5,10 +5,11 @@
  * 行/单元格点击、排序、选择、展开行、树形数据、分页联动、吸顶表头、
  * 固定列、虚拟行、虚拟列及高级组合。
  */
-import { computed, toRef, getCurrentInstance, watchEffect } from 'vue'
+import { computed, toRef, getCurrentInstance, watchEffect, type ComputedRef } from 'vue'
 import { useI18n } from '../../locale'
 import type { SeeTableProps, SeeTableColumn } from './type'
-import { useTableColumns } from './hooks/useTableColumns'
+import { parseColumnWidth, useTableColumns } from './hooks/useTableColumns'
+import { useTableRowKey } from './hooks/useTableRowKey'
 import { useTableSort } from './hooks/useTableSort'
 import { useTableSelection } from './hooks/useTableSelection'
 import { useTableExpand } from './hooks/useTableExpand'
@@ -66,6 +67,7 @@ const emit = defineEmits<{
 
 // ========== 列处理 ==========
 const columnsRef = toRef(props, 'columns')
+const rowKeyRef = toRef(props, 'rowKey')
 
 /** 有效虚拟行开关：显式 true/false 优先；未传则在有高度容器 + 大数据时自动开启 */
 const hasScrollContainer = computed(() => {
@@ -90,43 +92,22 @@ const isVirtual = computed(() => {
   return hasScrollContainer.value
 })
 
-/** 递归收集叶子列（用于查找特殊列） */
-const flatLeafColumns = computed(() => {
-  const result: SeeTableColumn[] = []
-  const walk = (cols: SeeTableColumn[]) => {
-    for (const col of cols) {
-      if (col.children && col.children.length > 0) walk(col.children)
-      else result.push(col)
-    }
-  }
-  walk(props.columns)
-  return result
-})
-
-const selectionColumn = computed(() => flatLeafColumns.value.find((col) => col.type === 'selection'))
-const expandColumn = computed(() => flatLeafColumns.value.find((col) => col.type === 'expand'))
-const indexColumn = computed(() => flatLeafColumns.value.find((col) => col.type === 'index'))
-
-/** 是否有选择列（自动插入或显式定义） */
-const hasSelection = computed(() => props.selectable || !!selectionColumn.value)
-
-/** 是否有展开列（显式定义） */
-const hasExpand = computed(() => !!expandColumn.value)
-
 /** 额外左固定列宽度（自动插入的 selection/index 列） */
-const extraLeftFixedWidths = computed(() => {
-  const widths: number[] = []
-  if (props.selectable && !selectionColumn.value) widths.push(50)
-  if (indexColumn.value?.width) {
-    widths.push(typeof indexColumn.value.width === 'number' ? indexColumn.value.width : parseInt(String(indexColumn.value.width), 10) || 0)
-  }
-  return widths
-})
+const extraLeftFixedWidths: ComputedRef<number[]> = computed(() => [
+  props.selectable && !selectionColumn.value ? 50 : 0,
+  parseColumnWidth(indexColumn.value?.width || 0)
+])
 
 const { dataColumns, headerRows, getColumnStyle, getColumnClass } = useTableColumns({
   columns: columnsRef,
   extraLeftFixedWidths
 })
+
+const selectionColumn = computed(() => dataColumns.value.find((col) => col.type === 'selection'))
+const expandColumn = computed(() => dataColumns.value.find((col) => col.type === 'expand'))
+const indexColumn = computed(() => dataColumns.value.find((col) => col.type === 'index'))
+const hasSelection = computed(() => props.selectable || !!selectionColumn.value)
+const hasExpand = computed(() => !!expandColumn.value)
 
 // 排除特殊类型列（selection、index、expand）后的数据列
 const normalDataColumns = computed(() => dataColumns.value.filter((col) => !col.type || col.type === 'normal'))
@@ -134,17 +115,12 @@ const normalDataColumns = computed(() => dataColumns.value.filter((col) => !col.
 /** 获取第一数据列的 key（用于树形缩进） */
 const firstDataColumnKey = computed(() => normalDataColumns.value[0]?.key ?? '')
 
-// 完整的显示列（包含特殊列 + 普通列）
-const displayColumns = computed(() => {
-  const cols: SeeTableColumn[] = []
-  if (props.selectable && !selectionColumn.value) {
-    // 自动插入选择列
-    cols.push({ key: '__selection__', title: '', type: 'selection', width: 50, align: 'center' })
-  }
-  if (expandColumn.value) cols.push(expandColumn.value)
-  if (indexColumn.value) cols.push(indexColumn.value)
-  cols.push(...normalDataColumns.value)
-  return cols
+/** 横向滚动宽度，避免为计算宽度复制所有列。 */
+const tableWidth = computed(() => {
+  const [selection, index] = extraLeftFixedWidths.value
+  let total = selection + parseColumnWidth(expandColumn.value?.width || 0) + index
+  for (const column of normalDataColumns.value) total += parseColumnWidth(column.width || 0)
+  return total
 })
 
 // ========== 排序 ==========
@@ -154,7 +130,7 @@ const { sortedData, handleSort, getSortOrder } = useTableSort({
   sortable: toRef(props, 'sortable'),
   sortKey: toRef(props, 'sortKey'),
   sortOrder: toRef(props, 'sortOrder'),
-  rowKey: toRef(props, 'rowKey'),
+  rowKey: rowKeyRef,
   onSortChange: (data) => emit('onSortChange', data)
 })
 
@@ -167,10 +143,11 @@ const {
   data: sortedData,
   childrenField: toRef(props, 'childrenField'),
   defaultExpandAll: toRef(props, 'defaultExpandAll'),
-  rowKey: toRef(props, 'rowKey')
+  rowKey: rowKeyRef
 })
 
 // ========== 分页 ==========
+const allRows = computed(() => (props.tree ? flatRows.value.map((r) => r.row) : sortedData.value))
 const {
   pagedData,
   showPagination,
@@ -186,15 +163,20 @@ const {
   hasPrev,
   hasNext
 } = useTablePagination({
-  data: computed(() => (props.tree ? flatRows.value.map((r) => r.row) : sortedData.value)),
+  data: allRows,
   pagination: toRef(props, 'pagination'),
   onPageChange: (data) => emit('onPageChange', data)
 })
 
 // ========== 选择 ==========
 const instance = getCurrentInstance()
-const selectedKeysProvided = computed(() => !!(instance?.vnode.props && 'selectedKeys' in instance.vnode.props))
-const expandedKeysProvided = computed(() => !!(instance?.vnode.props && 'expandedKeys' in instance.vnode.props))
+// 非空值一定来自父级。空数组需区分默认值和显式绑定，模板可能保留短横线写法。
+const hasKeyBinding = (name: 'selectedKeys' | 'expandedKeys', attribute: string) =>
+  computed(() => {
+    if (props[name]?.length) return true
+    const raw = instance?.vnode.props
+    return !!raw && (name in raw || attribute in raw)
+  })
 
 const {
   isAllSelected,
@@ -203,19 +185,19 @@ const {
   toggleAll,
   isRowSelected
 } = useTableSelection({
-  data: computed(() => (props.tree ? flatRows.value.map((r) => r.row) : pagedData.value)),
-  rowKey: toRef(props, 'rowKey'),
+  data: computed(() => (props.tree ? allRows.value : pagedData.value)),
+  rowKey: rowKeyRef,
   selectedKeys: toRef(props, 'selectedKeys'),
   defaultSelectedKeys: toRef(props, 'defaultSelectedKeys'),
-  selectedKeysProvided,
+  selectedKeysProvided: hasKeyBinding('selectedKeys', 'selected-keys'),
   onSelectionChange: (keys, rows) => emit('onSelectionChange', keys, rows)
 })
 
 // ========== 展开行 ==========
 const { toggleExpand: toggleRowExpand, isRowExpanded } = useTableExpand({
-  rowKey: toRef(props, 'rowKey'),
+  rowKey: rowKeyRef,
   expandedKeys: toRef(props, 'expandedKeys'),
-  expandedKeysProvided,
+  expandedKeysProvided: hasKeyBinding('expandedKeys', 'expanded-keys'),
   onExpandChange: (keys, row) => emit('onExpandChange', keys, row)
 })
 
@@ -223,25 +205,10 @@ const { toggleExpand: toggleRowExpand, isRowExpanded } = useTableExpand({
 
 /** 当前渲染的源数据（树形用 flatRows，普通用 pagedData） */
 const renderSourceData = computed(() => {
-  if (props.tree && !showPagination.value) return flatRows.value
-  if (props.tree && showPagination.value) {
-    // 树形+分页：对扁平化后的行做分页切片
-    const start = (currentPage.value - 1) * pageSize.value
-    const end = start + pageSize.value
-    return flatRows.value.slice(start, end)
-  }
-  return pagedData.value
-})
-
-/** 可滚动列宽之和（不含 fixed 列） */
-const scrollableColumnsWidth = computed(() => {
-  let total = 0
-  for (const col of normalDataColumns.value) {
-    if (col.fixed !== 'left' && col.fixed !== 'right') {
-      total += typeof col.width === 'number' ? col.width : parseInt(String(col.width), 10) || 0
-    }
-  }
-  return total
+  if (!props.tree) return pagedData.value
+  if (!showPagination.value) return flatRows.value
+  const start = (currentPage.value - 1) * pageSize.value
+  return flatRows.value.slice(start, start + pageSize.value)
 })
 
 const {
@@ -262,8 +229,8 @@ const {
   estimatedRowHeight: toRef(props, 'estimatedRowHeight'),
   buffer: toRef(props, 'buffer'),
   totalRows: computed(() => renderSourceData.value.length),
-  columns: computed(() => normalDataColumns.value),
-  tableWidth: scrollableColumnsWidth
+  columns: normalDataColumns,
+  tableWidth
 })
 
 /** 虚拟行渲染数据（普通/树形混合，模板里按场景选用） */
@@ -272,16 +239,16 @@ const virtualRows = computed(() => {
   return renderSourceData.value.slice(rowStartIndex.value, rowEndIndex.value)
 })
 
-/** 树形场景下的渲染行（保证 flatRow.row / depth / hasChildren 类型可用） */
-const treeRenderRows = computed<TreeFlatRow[]>(() => {
-  let rows = flatRows.value
-  if (showPagination.value) {
-    const start = (currentPage.value - 1) * pageSize.value
-    rows = rows.slice(start, start + pageSize.value)
+/** 普通行直接复用原对象，树形行只在访问数据和缩进时解包。 */
+const rowData = (item: unknown) => (props.tree ? (item as TreeFlatRow).row : item)
+const hasChildren = (item: unknown) => props.tree && (item as TreeFlatRow).hasChildren
+const getCellStyle = (item: unknown, column: SeeTableColumn) => {
+  const style = getColumnStyle(column)
+  if (props.tree && column.key === firstDataColumnKey.value) {
+    style.paddingLeft = `${(item as TreeFlatRow).depth * props.indent + 24}rpx`
   }
-  if (!isVirtual.value) return rows
-  return rows.slice(rowStartIndex.value, rowEndIndex.value)
-})
+  return style
+}
 
 /** 虚拟滚动实际使用的行高 */
 const effectiveRowHeight = computed(() => {
@@ -336,16 +303,8 @@ const safeData = computed(() => props.data ?? [])
 
 const isEmpty = computed(() => !props.loading && !props.error && safeData.value.length === 0)
 
-const showHeader = computed(() => props.showHeader)
-
-/** 获取行的唯一 key */
-const getRowKey = (row: unknown, index: number): string | number => {
-  if (typeof props.rowKey === 'function') return props.rowKey(row, index)
-  if (props.rowKey && typeof row === 'object' && row !== null) {
-    return ((row as Record<string, unknown>)[props.rowKey] as string | number) ?? index
-  }
-  return index
-}
+// 保留渲染时按 props.rowKey(row, index) 调用普通函数的 this。
+const getRowKey = useTableRowKey(rowKeyRef, false, props)
 
 /** 获取单元格值 */
 const getCellValue = (row: unknown, column: SeeTableColumn): unknown => {
@@ -396,30 +355,19 @@ const rootClasses = computed(() => [
  * 导致 scroll-view 没有固定高度、虚拟行 scrollTop 永远为 0，只渲染首屏。
  */
 const normalizeCssSize = (val: string | number | undefined): string => {
-  if (val === undefined || val === null || val === '') return ''
   if (typeof val === 'number') return `${val}px`
-  const trimmed = String(val).trim()
-  if (trimmed === '') return ''
+  const trimmed = String(val ?? '').trim()
   // 纯数字（含小数、负号）→ 自动补 px
   if (/^-?\d+(\.\d+)?$/.test(trimmed)) return `${trimmed}px`
   return trimmed
 }
 
 const bodyStyle = computed(() => {
-  const style: Record<string, string> = {}
   const h = normalizeCssSize(props.height)
   const mh = normalizeCssSize(props.maxHeight)
   // 虚拟模式需要固定高度 + 纵向滚动
-  if (isVirtual.value) {
-    if (h) {
-      style.height = h
-    } else if (mh) {
-      style.maxHeight = mh
-    } else {
-      style.height = '400px' // 虚拟模式默认高度
-    }
-    return style
-  }
+  if (isVirtual.value) return !h && mh ? { maxHeight: mh } : { height: h || '400px' }
+  const style: Record<string, string> = {}
   if (h) {
     style.height = h
     style.overflowY = 'auto'
@@ -429,18 +377,6 @@ const bodyStyle = computed(() => {
     style.overflowY = 'auto'
   }
   return style
-})
-
-/** 表格总宽度（用于横向滚动） */
-const tableWidth = computed(() => {
-  let total = 0
-  for (const col of displayColumns.value) {
-    if (col.width) {
-      total += typeof col.width === 'number' ? col.width : parseInt(col.width, 10) || 0
-    }
-  }
-  if (total === 0) return undefined
-  return `${total}px`
 })
 
 // ========== 事件处理 ==========
@@ -453,28 +389,12 @@ const handleCellClick = (row: unknown, column: SeeTableColumn, rowIndex: number)
   emit('onCellClick', row, column, rowIndex)
 }
 
-const handleScroll = (event: unknown) => {
-  onBodyScroll(event)
-}
-
-const handleSelectAll = () => {
-  toggleAll()
-}
-
-const handleSelectRow = (row: unknown, rowIndex: number) => {
-  toggleSelectRow(row, rowIndex)
-}
-
 const handleToggleExpand = (row: unknown, rowIndex: number) => {
   if (props.tree) {
     toggleTreeExpand(row as Record<string, unknown>, rowIndex)
   } else {
     toggleRowExpand(row, rowIndex)
   }
-}
-
-const handleSortClick = (column: SeeTableColumn) => {
-  handleSort(column)
 }
 
 // 分页按钮生成
@@ -538,15 +458,18 @@ const pageNumbers = computed(() => {
         :scroll-y="!!isVirtual"
         :show-scrollbar="false"
         :style="bodyStyle"
-        @scroll="handleScroll"
+        @scroll="onBodyScroll"
       >
         <view
           class="see-table__container"
-          :style="{ ...(tableWidth ? { width: tableWidth } : {}), ...(isVirtual ? { position: 'relative', minHeight: totalHeight + 'px' } : {}) }"
+          :style="{
+            ...(tableWidth ? { width: tableWidth + 'px' } : {}),
+            ...(isVirtual ? { position: 'relative', minHeight: totalHeight + 'px' } : {})
+          }"
         >
           <!-- 表头 -->
           <view v-if="showHeader" class="see-table__header" :class="{ 'see-table__header--sticky': stickyHeader }">
-            <view v-for="(headerRow, rowIndex) in virtualX ? virtualHeaderRows : headerRows" :key="rowIndex" class="see-table__header-row">
+            <view v-for="(headerRow, rowIndex) in virtualHeaderRows" :key="rowIndex" class="see-table__header-row">
               <!-- 选择列表头 -->
               <view
                 v-if="rowIndex === 0 && hasSelection && !selectionColumn"
@@ -556,7 +479,7 @@ const pageNumbers = computed(() => {
                 <view
                   class="see-table__checkbox"
                   :class="{ 'see-table__checkbox--checked': isAllSelected, 'see-table__checkbox--indeterminate': isIndeterminate }"
-                  @tap.stop="handleSelectAll"
+                  @tap.stop="toggleAll"
                 >
                   <view class="see-table__checkbox-icon">
                     <text v-if="isAllSelected" class="see-table__checkbox-check">✓</text>
@@ -594,14 +517,14 @@ const pageNumbers = computed(() => {
                   }
                 ]"
                 :style="getColumnStyle(column)"
-                @tap.stop="column.sortable !== false && (column.sortable || sortable) ? handleSortClick(column) : undefined"
+                @tap.stop="column.sortable !== false && (column.sortable || sortable) ? handleSort(column) : undefined"
               >
                 <!-- 选择列表头（显式定义） -->
                 <template v-if="column.type === 'selection'">
                   <view
                     class="see-table__checkbox"
                     :class="{ 'see-table__checkbox--checked': isAllSelected, 'see-table__checkbox--indeterminate': isIndeterminate }"
-                    @tap.stop="handleSelectAll"
+                    @tap.stop="toggleAll"
                   >
                     <view class="see-table__checkbox-icon">
                       <text v-if="isAllSelected" class="see-table__checkbox-check">✓</text>
@@ -640,238 +563,105 @@ const pageNumbers = computed(() => {
           </view>
 
           <!-- 表体 -->
-          <view class="see-table__body">
+          <!-- 切换树形和普通表格时，沿用原先两个分支各自的插槽生命周期。 -->
+          <view :key="tree ? 'tree' : 'rows'" class="see-table__body">
             <!-- 虚拟滚动顶部占位 -->
             <view v-if="isVirtual" class="see-table__virtual-spacer" :style="{ height: translateY + 'px' }" />
 
-            <!-- 树形数据渲染 -->
-            <template v-if="tree">
-              <template
-                v-for="(flatRow, localIndex) in treeRenderRows"
-                :key="getRowKey(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)"
+            <template v-for="(item, i) in virtualRows" :key="getRowKey(rowData(item), rowStartIndex + i)">
+              <view
+                class="see-table__row"
+                :class="{ 'see-table__row--even': stripe && (rowStartIndex + i) % 2 === 1 }"
+                @tap="handleRowClick(rowData(item), rowStartIndex + i)"
               >
+                <!-- 自动选择列不应用显式列的宽度和固定列样式 -->
                 <view
-                  class="see-table__row"
-                  :class="{ 'see-table__row--even': stripe && (isVirtual ? rowStartIndex + localIndex : localIndex) % 2 === 1 }"
-                  @tap="handleRowClick(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)"
+                  v-if="hasSelection"
+                  class="see-table__cell see-table__cell--selection"
+                  :class="selectionColumn && getColumnClass(selectionColumn)"
+                  :style="selectionColumn && getColumnStyle(selectionColumn)"
                 >
-                  <!-- 选择列（自动插入） -->
-                  <view v-if="hasSelection && !selectionColumn" class="see-table__cell see-table__cell--selection">
-                    <view
-                      class="see-table__checkbox"
-                      :class="{ 'see-table__checkbox--checked': isRowSelected(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex) }"
-                      @tap.stop="handleSelectRow(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)"
-                    >
-                      <view class="see-table__checkbox-icon">
-                        <text
-                          v-if="isRowSelected(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)"
-                          class="see-table__checkbox-check"
-                        >
-                          ✓
-                        </text>
-                      </view>
-                    </view>
-                  </view>
-
-                  <!-- 选择列（显式定义） -->
                   <view
-                    v-if="selectionColumn"
-                    class="see-table__cell see-table__cell--selection"
-                    :class="getColumnClass(selectionColumn)"
-                    :style="getColumnStyle(selectionColumn)"
+                    class="see-table__checkbox"
+                    :class="{ 'see-table__checkbox--checked': isRowSelected(rowData(item), rowStartIndex + i) }"
+                    @tap.stop="toggleSelectRow(rowData(item), rowStartIndex + i)"
                   >
-                    <view
-                      class="see-table__checkbox"
-                      :class="{ 'see-table__checkbox--checked': isRowSelected(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex) }"
-                      @tap.stop="handleSelectRow(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)"
-                    >
-                      <view class="see-table__checkbox-icon">
-                        <text
-                          v-if="isRowSelected(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)"
-                          class="see-table__checkbox-check"
-                        >
-                          ✓
-                        </text>
-                      </view>
+                    <view class="see-table__checkbox-icon">
+                      <text v-if="isRowSelected(rowData(item), rowStartIndex + i)" class="see-table__checkbox-check">{{ ' ✓ ' }}</text>
                     </view>
                   </view>
-
-                  <!-- 展开列（树形展开图标） -->
-                  <view v-if="hasExpand" class="see-table__cell see-table__cell--expand">
-                    <view
-                      v-if="flatRow.hasChildren"
-                      class="see-table__expand-icon"
-                      @tap.stop="handleToggleExpand(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)"
-                    >
-                      <text
-                        class="see-table__expand-arrow"
-                        :class="{
-                          'see-table__expand-arrow--expanded': isNodeExpanded(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)
-                        }"
-                      >
-                        ▶
-                      </text>
-                    </view>
-                  </view>
-
-                  <!-- 序号列 -->
-                  <view
-                    v-if="indexColumn"
-                    class="see-table__cell see-table__cell--index"
-                    :class="getColumnClass(indexColumn)"
-                    :style="getColumnStyle(indexColumn)"
-                  >
-                    <text class="see-table__cell-text">{{ getIndexValue(isVirtual ? rowStartIndex + localIndex : localIndex) }}</text>
-                  </view>
-
-                  <!-- 虚拟列左侧占位 -->
-                  <view v-if="virtualX" class="see-table__virtual-spacer-h" :style="{ width: spacerLeft + 'px' }" />
-
-                  <!-- 数据列 -->
-                  <view
-                    v-for="column in virtualX ? virtualNormalColumns : normalDataColumns"
-                    :key="column.key"
-                    class="see-table__cell"
-                    :class="getColumnClass(column)"
-                    :style="[getColumnStyle(column), column.key === firstDataColumnKey ? { paddingLeft: flatRow.depth * indent + 24 + 'rpx' } : {}]"
-                    @tap.stop="handleCellClick(flatRow.row, column, isVirtual ? rowStartIndex + localIndex : localIndex)"
-                  >
-                    <!-- 树形展开/收起图标（在第一数据列显示） -->
-                    <view
-                      v-if="column.key === firstDataColumnKey && flatRow.hasChildren"
-                      class="see-table__tree-toggle"
-                      @tap.stop="handleToggleExpand(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)"
-                    >
-                      <text
-                        class="see-table__tree-arrow"
-                        :class="{
-                          'see-table__tree-arrow--expanded': isNodeExpanded(flatRow.row, isVirtual ? rowStartIndex + localIndex : localIndex)
-                        }"
-                      >
-                        ▶
-                      </text>
-                    </view>
-                    <slot
-                      :name="`cell-${column.key}`"
-                      :row="flatRow.row"
-                      :column="column"
-                      :row-index="isVirtual ? rowStartIndex + localIndex : localIndex"
-                      :value="getCellValue(flatRow.row, column)"
-                    >
-                      <text class="see-table__cell-text">
-                        {{ getCellDisplayValue(flatRow.row, column, isVirtual ? rowStartIndex + localIndex : localIndex) }}
-                      </text>
-                    </slot>
-                  </view>
-
-                  <!-- 虚拟列右侧占位 -->
-                  <view v-if="virtualX" class="see-table__virtual-spacer-h" :style="{ width: spacerRight + 'px' }" />
                 </view>
-              </template>
-            </template>
 
-            <!-- 普通数据渲染（非树形） -->
-            <template v-else>
-              <template
-                v-for="(row, localIndex) in isVirtual ? virtualRows : pagedData"
-                :key="getRowKey(row, isVirtual ? rowStartIndex + localIndex : localIndex)"
-              >
+                <!-- 展开列 -->
+                <view v-if="hasExpand" class="see-table__cell see-table__cell--expand">
+                  <view
+                    v-if="!tree || hasChildren(item)"
+                    class="see-table__expand-icon"
+                    @tap.stop="handleToggleExpand(rowData(item), rowStartIndex + i)"
+                  >
+                    <text
+                      class="see-table__expand-arrow"
+                      :class="{
+                        'see-table__expand-arrow--expanded': tree
+                          ? isNodeExpanded(rowData(item), rowStartIndex + i)
+                          : isRowExpanded(item, rowStartIndex + i)
+                      }"
+                    >
+                      ▶
+                    </text>
+                  </view>
+                </view>
+
+                <!-- 序号列 -->
                 <view
-                  class="see-table__row"
-                  :class="{ 'see-table__row--even': stripe && (isVirtual ? rowStartIndex + localIndex : localIndex) % 2 === 1 }"
-                  @tap="handleRowClick(row, isVirtual ? rowStartIndex + localIndex : localIndex)"
+                  v-if="indexColumn"
+                  class="see-table__cell see-table__cell--index"
+                  :class="getColumnClass(indexColumn)"
+                  :style="getColumnStyle(indexColumn)"
                 >
-                  <!-- 选择列（自动插入） -->
-                  <view v-if="hasSelection && !selectionColumn" class="see-table__cell see-table__cell--selection">
-                    <view
-                      class="see-table__checkbox"
-                      :class="{ 'see-table__checkbox--checked': isRowSelected(row, isVirtual ? rowStartIndex + localIndex : localIndex) }"
-                      @tap.stop="handleSelectRow(row, isVirtual ? rowStartIndex + localIndex : localIndex)"
-                    >
-                      <view class="see-table__checkbox-icon">
-                        <text v-if="isRowSelected(row, isVirtual ? rowStartIndex + localIndex : localIndex)" class="see-table__checkbox-check">
-                          ✓
-                        </text>
-                      </view>
-                    </view>
-                  </view>
-
-                  <!-- 选择列（显式定义） -->
-                  <view
-                    v-if="selectionColumn"
-                    class="see-table__cell see-table__cell--selection"
-                    :class="getColumnClass(selectionColumn)"
-                    :style="getColumnStyle(selectionColumn)"
-                  >
-                    <view
-                      class="see-table__checkbox"
-                      :class="{ 'see-table__checkbox--checked': isRowSelected(row, isVirtual ? rowStartIndex + localIndex : localIndex) }"
-                      @tap.stop="handleSelectRow(row, isVirtual ? rowStartIndex + localIndex : localIndex)"
-                    >
-                      <view class="see-table__checkbox-icon">
-                        <text v-if="isRowSelected(row, isVirtual ? rowStartIndex + localIndex : localIndex)" class="see-table__checkbox-check">
-                          ✓
-                        </text>
-                      </view>
-                    </view>
-                  </view>
-
-                  <!-- 展开列 -->
-                  <view v-if="hasExpand" class="see-table__cell see-table__cell--expand">
-                    <view class="see-table__expand-icon" @tap.stop="handleToggleExpand(row, isVirtual ? rowStartIndex + localIndex : localIndex)">
-                      <text
-                        class="see-table__expand-arrow"
-                        :class="{ 'see-table__expand-arrow--expanded': isRowExpanded(row, isVirtual ? rowStartIndex + localIndex : localIndex) }"
-                      >
-                        ▶
-                      </text>
-                    </view>
-                  </view>
-
-                  <!-- 序号列 -->
-                  <view
-                    v-if="indexColumn"
-                    class="see-table__cell see-table__cell--index"
-                    :class="getColumnClass(indexColumn)"
-                    :style="getColumnStyle(indexColumn)"
-                  >
-                    <text class="see-table__cell-text">{{ getIndexValue(isVirtual ? rowStartIndex + localIndex : localIndex) }}</text>
-                  </view>
-
-                  <!-- 虚拟列左侧占位 -->
-                  <view v-if="virtualX" class="see-table__virtual-spacer-h" :style="{ width: spacerLeft + 'px' }" />
-
-                  <!-- 数据列 -->
-                  <view
-                    v-for="column in virtualX ? virtualNormalColumns : normalDataColumns"
-                    :key="column.key"
-                    class="see-table__cell"
-                    :class="getColumnClass(column)"
-                    :style="getColumnStyle(column)"
-                    @tap.stop="handleCellClick(row, column, isVirtual ? rowStartIndex + localIndex : localIndex)"
-                  >
-                    <slot
-                      :name="`cell-${column.key}`"
-                      :row="row"
-                      :column="column"
-                      :row-index="isVirtual ? rowStartIndex + localIndex : localIndex"
-                      :value="getCellValue(row, column)"
-                    >
-                      <text class="see-table__cell-text">
-                        {{ getCellDisplayValue(row, column, isVirtual ? rowStartIndex + localIndex : localIndex) }}
-                      </text>
-                    </slot>
-                  </view>
-
-                  <!-- 虚拟列右侧占位 -->
-                  <view v-if="virtualX" class="see-table__virtual-spacer-h" :style="{ width: spacerRight + 'px' }" />
+                  <text class="see-table__cell-text">{{ getIndexValue(rowStartIndex + i) }}</text>
                 </view>
 
-                <!-- 展开行内容 -->
-                <view v-if="expandable && isRowExpanded(row, isVirtual ? rowStartIndex + localIndex : localIndex)" class="see-table__expand-row">
-                  <slot name="expand" :row="row" :row-index="isVirtual ? rowStartIndex + localIndex : localIndex" />
+                <view v-if="virtualX" class="see-table__virtual-spacer-h" :style="{ width: spacerLeft + 'px' }" />
+
+                <!-- 数据列 -->
+                <view
+                  v-for="column in virtualNormalColumns"
+                  :key="column.key"
+                  class="see-table__cell"
+                  :class="getColumnClass(column)"
+                  :style="getCellStyle(item, column)"
+                  @tap.stop="handleCellClick(rowData(item), column, rowStartIndex + i)"
+                >
+                  <view
+                    v-if="column.key === firstDataColumnKey && hasChildren(item)"
+                    class="see-table__tree-toggle"
+                    @tap.stop="handleToggleExpand(rowData(item), rowStartIndex + i)"
+                  >
+                    <text
+                      class="see-table__tree-arrow"
+                      :class="{ 'see-table__tree-arrow--expanded': isNodeExpanded(rowData(item), rowStartIndex + i) }"
+                    >
+                      ▶
+                    </text>
+                  </view>
+                  <slot
+                    :name="`cell-${column.key}`"
+                    :row="rowData(item)"
+                    :column="column"
+                    :row-index="rowStartIndex + i"
+                    :value="getCellValue(rowData(item), column)"
+                  >
+                    <text class="see-table__cell-text">{{ getCellDisplayValue(rowData(item), column, rowStartIndex + i) }}</text>
+                  </slot>
                 </view>
-              </template>
+
+                <view v-if="virtualX" class="see-table__virtual-spacer-h" :style="{ width: spacerRight + 'px' }" />
+              </view>
+
+              <view v-if="!tree && expandable && isRowExpanded(item, rowStartIndex + i)" class="see-table__expand-row">
+                <slot name="expand" :row="item" :row-index="rowStartIndex + i" />
+              </view>
             </template>
 
             <!-- 虚拟滚动底部占位 -->

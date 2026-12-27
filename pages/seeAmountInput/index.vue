@@ -18,10 +18,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/amountInput'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeAmountInput')
+const { t } = useDemoI18n('navbar.seeAmountInput', pageMessages)
 
 const amount1 = ref('12.5')
 const amount2 = ref('')

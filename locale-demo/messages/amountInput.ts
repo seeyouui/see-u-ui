@@ -1,16 +1,7 @@
-/**
- * SeeAmountInput demo-only locale keys
- */
-const zhCN = {
-  'amountInput.demo.basic': '基础用法',
-  'amountInput.demo.max': '最大值限制',
-  'amountInput.demo.value': '当前金额'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'amountInput.demo.basic': 'Basic usage',
-  'amountInput.demo.max': 'Max limit',
-  'amountInput.demo.value': 'Amount'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'amountInput.demo.basic': ['基础用法', 'Basic usage'],
+  'amountInput.demo.max': ['最大值限制', 'Max limit'],
+  'amountInput.demo.value': ['当前金额', 'Amount']
+})

@@ -28,10 +28,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/indicator'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeIndicator')
+const { t } = useDemoI18n('navbar.seeIndicator', pageMessages)
 
 const current1 = ref(0)
 const current2 = ref(1)

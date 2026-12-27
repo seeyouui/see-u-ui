@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { nextTick, reactive } from 'vue'
 import SeeSelect from '../../uni_modules/see-u-ui/components/see-select/see-select.vue'
 
 const options = [
@@ -51,12 +51,39 @@ describe('SeeSelect', () => {
     expect(wrapper.emitted('onChange')?.[0]).toEqual(['beijing'])
   })
 
-  it('supports multiple selection tags', async () => {
+  it('resolves only visible labels as values, options and the tag limit change', async () => {
+    const label = vi.fn(() => '上海')
+    const selected = reactive(['beijing', 'before', 'missing'])
+    const choices = reactive([
+      options[0],
+      {
+        value: 'shanghai',
+        get label() {
+          return label()
+        }
+      }
+    ])
     const wrapper = mount(SeeSelect, {
-      props: { options, modelValue: ['beijing', 'shanghai'], isMultiple: true }
+      props: { options: choices, modelValue: selected, isMultiple: true, maxTagCount: 0 }
     })
-    expect(wrapper.findAll('.see-select__tag').length).toBeGreaterThanOrEqual(1)
-    expect(wrapper.text()).toContain('北京')
+    const labels = () => wrapper.findAll('.see-select__tag-text').map((node) => node.text())
+    expect(labels()).toEqual(['+3'])
+    label.mockClear()
+    selected[1] = 'shanghai'
+    await nextTick()
+    await wrapper.setProps({ maxTagCount: 1 })
+    expect(labels()).toEqual(['北京', '+2'])
+    expect(label).not.toHaveBeenCalled()
+    selected.shift()
+    await nextTick()
+    expect(labels()).toEqual(['上海', '+1'])
+    choices[1] = { value: 'shanghai', label: '上海市' }
+    await wrapper.setProps({ maxTagCount: -1 })
+    expect(labels()).toEqual(['上海市', 'missing'])
+    await wrapper.get('.see-select__tag-close').trigger('click')
+    expect(wrapper.emitted('update:modelValue')).toEqual([[['missing']]])
+    expect(wrapper.emitted('onRemoveTag')).toEqual([['shanghai']])
+    wrapper.unmount()
   })
 
   it('does not open when disabled', async () => {

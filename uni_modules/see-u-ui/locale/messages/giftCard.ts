@@ -1,24 +1,11 @@
-/**
- * SeeGiftCard 礼品卡翻译 key
- */
-const zhCN = {
-  'giftCard.title': '礼品卡',
-  'giftCard.balance': '余额',
-  'giftCard.faceValue': '面值',
-  'giftCard.use': '去使用',
-  'giftCard.status.available': '可用',
-  'giftCard.status.used': '已用完',
-  'giftCard.status.expired': '已过期'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'giftCard.title': 'Gift Card',
-  'giftCard.balance': 'Balance',
-  'giftCard.faceValue': 'Face value',
-  'giftCard.use': 'Use now',
-  'giftCard.status.available': 'Available',
-  'giftCard.status.used': 'Used up',
-  'giftCard.status.expired': 'Expired'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'giftCard.title': ['礼品卡', 'Gift Card'],
+  'giftCard.balance': ['余额', 'Balance'],
+  'giftCard.faceValue': ['面值', 'Face value'],
+  'giftCard.use': ['去使用', 'Use now'],
+  'giftCard.status.available': ['可用', 'Available'],
+  'giftCard.status.used': ['已用完', 'Used up'],
+  'giftCard.status.expired': ['已过期', 'Expired']
+})

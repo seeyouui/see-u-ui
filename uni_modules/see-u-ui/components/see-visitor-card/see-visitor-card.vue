@@ -36,72 +36,18 @@
       <text class="see-visitor-card__meta-text">{{ location }}</text>
     </view>
     <text v-if="purpose" class="see-visitor-card__purpose">{{ t('visitorCard.purpose') }}：{{ purpose }}</text>
-    <view v-if="showActions" class="see-visitor-card__footer">
-      <template v-if="isPending && isApprover">
-        <view
-          class="see-visitor-card__button see-visitor-card__button--reject"
-          :class="{ 'see-visitor-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedReject"
-          @tap.stop="handleReject"
-        >
-          <text class="see-visitor-card__button-text see-visitor-card__button-text--reject">{{ resolvedReject }}</text>
-        </view>
-        <view
-          class="see-visitor-card__button see-visitor-card__button--primary"
-          :class="{ 'see-visitor-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedApprove"
-          @tap.stop="handleApprove"
-        >
-          <text class="see-visitor-card__button-text see-visitor-card__button-text--primary">{{ resolvedApprove }}</text>
-        </view>
-      </template>
+    <view v-if="isShowActions" class="see-visitor-card__footer">
       <view
-        v-else-if="isPending"
-        class="see-visitor-card__button see-visitor-card__button--cancel"
-        :class="{ 'see-visitor-card__button--disabled': isDisabled }"
-        role="button"
-        :aria-disabled="isDisabled"
-        :aria-label="resolvedCancel"
-        @tap.stop="handleCancel"
-      >
-        <text class="see-visitor-card__button-text see-visitor-card__button-text--cancel">{{ resolvedCancel }}</text>
-      </view>
-      <template v-else-if="isApproved">
-        <view
-          class="see-visitor-card__button"
-          :class="{ 'see-visitor-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedPass"
-          @tap.stop="handleShowPass"
-        >
-          <text class="see-visitor-card__button-text">{{ resolvedPass }}</text>
-        </view>
-        <view
-          class="see-visitor-card__button see-visitor-card__button--primary"
-          :class="{ 'see-visitor-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedCheckIn"
-          @tap.stop="handleCheckIn"
-        >
-          <text class="see-visitor-card__button-text see-visitor-card__button-text--primary">{{ resolvedCheckIn }}</text>
-        </view>
-      </template>
-      <view
-        v-else
+        v-for="button in buttons"
+        :key="button.id"
         class="see-visitor-card__button"
-        :class="{ 'see-visitor-card__button--disabled': isDisabled }"
+        :class="[button.buttonClass, { 'see-visitor-card__button--disabled': isDisabled }]"
         role="button"
         :aria-disabled="isDisabled"
-        :aria-label="resolvedDetail"
-        @tap.stop="handleDetail"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
       >
-        <text class="see-visitor-card__button-text">{{ resolvedDetail }}</text>
+        <text class="see-visitor-card__button-text" :class="button.textClass">{{ button.label }}</text>
       </view>
     </view>
   </view>
@@ -114,8 +60,8 @@
  * @tutorial https://www.seeuui.cn/components/visitor-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { SeeVisitorCardEmits, SeeVisitorCardExpose, SeeVisitorCardProps, VisitorCardStatus } from './type'
+import { useRecordCard, useCardCopy } from '../../utils/shared/record-card'
+import type { SeeVisitorCardEmits, SeeVisitorCardExpose, SeeVisitorCardProps } from './type'
 
 defineOptions({ name: 'SeeVisitorCard' })
 
@@ -144,104 +90,44 @@ const props = withDefaults(defineProps<SeeVisitorCardProps>(), {
 })
 
 const emit = defineEmits<SeeVisitorCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: VisitorCardStatus[] = ['pending', 'approved', 'checkedIn', 'completed', 'rejected', 'expired']
-
-const resolvedStatus = computed<VisitorCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'pending'))
-
-const isPending = computed(() => resolvedStatus.value === 'pending')
-
-const isApproved = computed(() => resolvedStatus.value === 'approved')
-
-const showActions = computed(() => props.isShowActions)
-
-const statusText = computed(() => {
-  const map: Record<VisitorCardStatus, string> = {
-    pending: 'visitorCard.statusPending',
-    approved: 'visitorCard.statusApproved',
-    checkedIn: 'visitorCard.statusCheckedIn',
-    completed: 'visitorCard.statusCompleted',
-    rejected: 'visitorCard.statusRejected',
-    expired: 'visitorCard.statusExpired'
-  }
-  return t(map[resolvedStatus.value])
-})
-
-const resolvedCancel = computed(() => props.cancelText || t('visitorCard.cancel'))
-
-const resolvedApprove = computed(() => props.approveText || t('visitorCard.approve'))
-
-const resolvedReject = computed(() => props.rejectText || t('visitorCard.reject'))
-
-const resolvedPass = computed(() => props.passText || t('visitorCard.pass'))
-
-const resolvedCheckIn = computed(() => props.checkInText || t('visitorCard.checkIn'))
-
-const resolvedDetail = computed(() => props.detailText || t('visitorCard.detail'))
-
-const resolvedCopy = computed(() => props.copyText || t('visitorCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.visitNo && !props.isDisabled)
+const card = useRecordCard(props, emit, 'visitorCard', ['pending', 'approved', 'checkedIn', 'completed', 'rejected', 'expired'])
+const { t, resolvedStatus, statusText, handleClick } = card
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'visitNo', () => t('visitorCard.copy'))
 
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('visitorCard.title'), props.visitorName, props.visitNo, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleCancel = () => {
-  if (props.isDisabled || !isPending.value || props.isApprover) return
-  emit('onCancel')
-}
-
-const handleApprove = () => {
-  if (props.isDisabled || !isPending.value || !props.isApprover) return
-  emit('onApprove')
-}
-
-const handleReject = () => {
-  if (props.isDisabled || !isPending.value || !props.isApprover) return
-  emit('onReject')
-}
-
-const handleShowPass = () => {
-  if (props.isDisabled || !isApproved.value) return
-  emit('onShowPass')
-}
-
-const handleCheckIn = () => {
-  if (props.isDisabled || !isApproved.value) return
-  emit('onCheckIn')
-}
-
-const handleDetail = () => {
-  if (props.isDisabled || isPending.value || isApproved.value) return
-  emit('onDetail', resolvedStatus.value)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const no = String(props.visitNo)
-  uni.setClipboardData({
-    data: no,
-    success: () => emit('onCopy', no)
-  })
-}
+const { buttons, run } = card.useActions(
+  {
+    cancel: () => emit('onCancel'),
+    approve: () => emit('onApprove'),
+    reject: () => emit('onReject'),
+    pass: () => emit('onShowPass'),
+    checkIn: () => emit('onCheckIn'),
+    detail: (status) => emit('onDetail', status)
+  },
+  (status) => {
+    if (status === 'pending') return props.isApprover ? ['reject', ['approve', 'primary']] : ['cancel']
+    if (status === 'approved')
+      return [
+        ['pass', 'plain'],
+        ['checkIn', 'primary']
+      ]
+    return [['detail', 'plain']]
+  }
+)
 
 defineExpose<SeeVisitorCardExpose>({
   get status() {
     return resolvedStatus.value
   },
-  cancel: handleCancel,
-  approve: handleApprove,
-  reject: handleReject,
-  showPass: handleShowPass,
-  checkIn: handleCheckIn,
+  cancel: () => run('cancel'),
+  approve: () => run('approve'),
+  reject: () => run('reject'),
+  showPass: () => run('pass'),
+  checkIn: () => run('checkIn'),
   copy: handleCopy
 })
 </script>
@@ -272,59 +158,17 @@ defineExpose<SeeVisitorCardExpose>({
   @include see-card-title;
 }
 
-.see-visitor-card__status {
-  @include see-card-status;
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
-
-.see-visitor-card--approved .see-visitor-card__status,
-.see-visitor-card--checkedIn .see-visitor-card__status,
-.see-visitor-card--completed .see-visitor-card__status {
-  color: var(--see-success-dark, #00b42a);
-  background: var(--see-success-light, #e8ffea);
-}
-
-.see-visitor-card--rejected .see-visitor-card__status {
-  color: var(--see-error-dark, #f53f3f);
-  background: var(--see-error-light, #ffece8);
-}
-
-.see-visitor-card--expired .see-visitor-card__status {
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
+@include see-card-statuses('.see-visitor-card', warning, (approved checkedIn completed: success, rejected: danger, expired: muted));
 
 @include see-card-number('.see-visitor-card');
 
-.see-visitor-card__meta-row {
-  @include see-card-row;
-  margin-top: 12rpx;
-}
-
-.see-visitor-card__label {
-  @include see-card-label;
-}
-
-.see-visitor-card__meta-text {
-  @include see-card-text;
-}
+@include see-card-meta-rows('.see-visitor-card');
 
 .see-visitor-card__purpose {
   @include see-card-description;
 }
 
-@include see-card-actions('.see-visitor-card');
-
-.see-visitor-card__button--cancel,
-.see-visitor-card__button--reject {
-  border-color: var(--see-border-three-color, #c9cdd4);
-}
-
-.see-visitor-card__button-text--cancel,
-.see-visitor-card__button-text--reject {
-  color: var(--see-content-color, #4e5969);
-}
+@include see-card-actions('.see-visitor-card', cancel reject);
 
 @include see-card-button-states('.see-visitor-card');
 </style>

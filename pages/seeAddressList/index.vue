@@ -29,12 +29,13 @@
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
-import { useI18n, useNavbarI18n, toast } from '@/uni_modules/see-u-ui'
+import { toast } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/addressList'
 import type { AddressListItem } from '@/uni_modules/see-u-ui'
 import type { AddressEditInfo } from '@/uni_modules/see-u-ui/components/see-address-edit/type'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeAddressList')
+const { t } = useDemoI18n('navbar.seeAddressList', pageMessages)
 
 const chosenId = ref<string | number>(1)
 const showEdit = ref(false)

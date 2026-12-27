@@ -21,49 +21,25 @@
  * @property {String}                      checkedColor    选中时颜色
  * @property {String}                      name            表单字段名
  */
-import { computed, inject, provide, reactive, toRef } from 'vue'
+import { computed, inject, isReactive, onMounted, provide, reactive, toRaw, toRef } from 'vue'
 import { formKey, checkboxGroupKey } from '../../utils/shared/form-keys'
-import type { CheckboxSize, CheckboxGroupContext } from '../see-checkbox/type'
+import type { CheckboxGroupProps, CheckboxGroupContext } from '../see-checkbox/type'
 
 defineOptions({ name: 'SeeCheckboxGroup' })
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    /** 绑定值数组（v-model） */
-    modelValue?: (string | number | boolean)[]
-    /** 是否禁用整组 */
-    isDisabled?: boolean
-    /** 是否只读整组 */
-    isReadonly?: boolean
-    /** 最多可选数量 */
-    max?: number
-    /** 最少可选数量 */
-    min?: number
-    /** 尺寸 */
-    size?: CheckboxSize
-    /** 是否显示边框 */
-    isBorder?: boolean
-    /** 是否行内排列 */
-    isInline?: boolean
-    /** 选中时颜色 */
-    checkedColor?: string
-    /** 表单字段名 */
-    name?: string
-  }>(),
-  {
-    modelValue: () => [],
-    isDisabled: false,
-    isReadonly: false,
-    max: 0,
-    min: 0,
-    size: 'default',
-    isBorder: false,
-    isInline: false,
-    checkedColor: '',
-    name: ''
-  }
-)
+const props = withDefaults(defineProps<CheckboxGroupProps>(), {
+  modelValue: () => [],
+  isDisabled: false,
+  isReadonly: false,
+  max: 0,
+  min: 0,
+  size: 'default',
+  isBorder: false,
+  isInline: false,
+  checkedColor: '',
+  name: ''
+})
 
 /** ---------- emits ---------- */
 const emit = defineEmits<{
@@ -79,10 +55,8 @@ const formContext = inject(formKey, null)
 /** ---------- state ---------- */
 type Label = string | number | boolean
 
-/** 已注册的子 Checkbox label 列表（按注册顺序，重复 label 只记录一次） */
-const registeredLabels: Label[] = []
-/** 每个 label 的注册次数，避免重复 label 的某个实例卸载时误删仍存在的 label */
-const registerCounts = new Map<Label, number>()
+/** 按首次注册顺序计数，保留原值以免 Map 将 -0 转成 +0。 */
+const registered = new Map<Label, { label: Label; count: number }>()
 
 /** 当前绑定值的数组形式：非数组（null / undefined / 单个值）时归一化，避免 includes 抛错 */
 const currentValues = computed<Label[]>(() => {
@@ -92,32 +66,40 @@ const currentValues = computed<Label[]>(() => {
   return [value as Label]
 })
 
-/** 已注册且处于选中状态的 label（registeredLabels 非响应式，按调用时读取） */
-const checkedRegistered = () => registeredLabels.filter((label) => currentValues.value.includes(label))
+/** 首次渲染和响应式更新共享索引。之后新增、改名的子项也要读到直接写入原数组的值。 */
+let mounted = false
+onMounted(() => {
+  mounted = true
+})
+const hasValue = computed(() => {
+  const values = currentValues.value
+  if (!isReactive(values)) return
+  const index = new Set(values)
+  return (label: Label, newLabel = false) => (mounted && newLabel ? toRaw(values).includes(label) : index.has(label))
+})
 
-const sameValues = (a: Label[], b: Label[]) => a.length === b.length && a.every((v, i) => v === b[i])
+/** 暴露的方法每次按最新绑定值与注册状态统计。 */
+const checkedCount = (selected = new Set(currentValues.value)) => {
+  let count = 0
+  for (const label of registered.keys()) {
+    if (selected.has(label)) count++
+  }
+  return count
+}
+
+const sameLabel = (a: Label, b: Label) => a === b || (Number.isNaN(a) && Number.isNaN(b))
 
 const emitValues = (values: Label[]) => {
-  if (sameValues(values, currentValues.value)) return
+  const current = currentValues.value
+  if (values.length === current.length && values.every((v, i) => sameLabel(v, current[i]))) return
   emit('update:modelValue', values)
   emit('onChange', values)
 }
 
 /** ---------- computed ---------- */
-/** 实际禁用状态（考虑 Form 联动） */
-const mergedDisabled = computed(() => {
-  return props.isDisabled || formContext?.props?.isDisabled || false
-})
-
-/** 实际只读状态（考虑 Form 联动） */
-const mergedReadonly = computed(() => {
-  return props.isReadonly || formContext?.props?.isReadonly || false
-})
-
-/** 实际尺寸（考虑 Form 联动） */
-const mergedSize = computed(() => {
-  return props.size || formContext?.props?.size || 'default'
-})
+const mergedDisabled = computed(() => props.isDisabled || formContext?.props?.isDisabled || false)
+const mergedReadonly = computed(() => props.isReadonly || formContext?.props?.isReadonly || false)
+const mergedSize = computed(() => props.size || formContext?.props?.size || 'default')
 
 /** 分组样式类 */
 const groupClasses = computed(() => {
@@ -128,66 +110,35 @@ const groupClasses = computed(() => {
 })
 
 /** ---------- methods ---------- */
-/**
- * @title 注册子 Checkbox
- * @description 记录已注册的子 Checkbox label
- */
 const register = (label: Label) => {
-  registerCounts.set(label, (registerCounts.get(label) || 0) + 1)
-  if (!registeredLabels.includes(label)) {
-    registeredLabels.push(label)
-  }
+  const entry = registered.get(label)
+  if (entry) entry.count++
+  else registered.set(label, { label, count: 1 })
 }
 
-/**
- * @title 注销子 Checkbox
- * @description 移除已注销的子 Checkbox label
- */
 const unregister = (label: Label) => {
-  const count = registerCounts.get(label) || 0
-  if (count > 1) {
-    registerCounts.set(label, count - 1)
-    return
-  }
-  registerCounts.delete(label)
-  const index = registeredLabels.indexOf(label)
-  if (index > -1) {
-    registeredLabels.splice(index, 1)
-  }
+  const entry = registered.get(label)
+  if (entry && --entry.count === 0) registered.delete(label)
 }
 
-/**
- * @title 切换选中状态
- * @description 处理子 Checkbox 的选中状态切换
- */
 const toggle = (label: Label) => {
   if (mergedDisabled.value || mergedReadonly.value) return
-
-  const nextValues = [...currentValues.value]
-  const index = nextValues.indexOf(label)
-
+  const next = [...currentValues.value]
+  const index = Number.isNaN(label) ? next.findIndex(Number.isNaN) : next.indexOf(label)
   if (index > -1) {
-    // 当前已选中，需要取消
-    // 检查最少选择限制
-    if (props.min > 0 && nextValues.length <= props.min) {
-      return
-    }
-    nextValues.splice(index, 1)
+    if (props.min > 0 && next.length <= props.min) return
+    next.splice(index, 1)
   } else {
-    // 当前未选中，需要选中
-    // 检查最多选择限制
-    if (props.max > 0 && nextValues.length >= props.max) {
-      return
-    }
-    nextValues.push(label)
+    if (props.max > 0 && next.length >= props.max) return
+    next.push(label)
   }
-
-  emitValues(nextValues)
+  emitValues(next)
 }
 
 /** ---------- provide ---------- */
 const groupContext: CheckboxGroupContext = reactive({
   modelValue: currentValues,
+  hasValue,
   isDisabled: mergedDisabled,
   isReadonly: mergedReadonly,
   max: toRef(props, 'max'),
@@ -205,7 +156,7 @@ provide(checkboxGroupKey, groupContext)
 /** ---------- expose ---------- */
 defineExpose({
   /** 获取所有已注册的 label */
-  getRegisteredLabels: () => [...registeredLabels],
+  getRegisteredLabels: () => Array.from(registered.values(), (entry) => entry.label),
   /** 获取当前选中的值 */
   getCheckedValues: () => [...currentValues.value],
   /**
@@ -216,15 +167,17 @@ defineExpose({
   checkAll: () => {
     if (mergedDisabled.value || mergedReadonly.value) return
     const values = currentValues.value
-    const extras = values.filter((v) => !registeredLabels.includes(v))
-    let picked = registeredLabels.filter((label) => values.includes(label))
-    for (const label of registeredLabels) {
-      if (props.max > 0 && picked.length + extras.length >= props.max) break
-      if (!picked.includes(label)) picked.push(label)
+    const next = values.filter((v) => !registered.has(v))
+    const selected = props.max > 0 ? new Set(values) : undefined
+    let available = selected ? props.max - next.length - checkedCount(selected) : Infinity
+    for (const { label } of registered.values()) {
+      if (selected && !selected.has(label)) {
+        if (available <= 0) continue
+        available--
+      }
+      next.push(label)
     }
-    // 按注册顺序输出，保持结果稳定
-    picked = registeredLabels.filter((label) => picked.includes(label))
-    emitValues([...extras, ...picked])
+    emitValues(next)
   },
   /**
    * 取消全选
@@ -236,13 +189,11 @@ defineExpose({
     emitValues(props.min > 0 ? values.slice(0, props.min) : [])
   },
   /** 是否全选（只统计已注册的子项） */
-  isAllChecked: () => {
-    return registeredLabels.length > 0 && checkedRegistered().length === registeredLabels.length
-  },
+  isAllChecked: () => registered.size > 0 && checkedCount() === registered.size,
   /** 是否半选（只统计已注册的子项） */
   isIndeterminate: () => {
-    const checkedCount = checkedRegistered().length
-    return checkedCount > 0 && checkedCount < registeredLabels.length
+    const count = checkedCount()
+    return count > 0 && count < registered.size
   }
 })
 </script>

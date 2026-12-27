@@ -140,106 +140,41 @@
 import { computed, inject, onBeforeUnmount, ref, watch } from 'vue'
 import { formKey } from '../../utils/shared/form-keys'
 import { useI18n } from '../../locale'
-import type { UploadFileItem, UploadAccept, UploadSize, ImageSizeType, ImageSourceType } from './type'
+import type { SeeUploadProps, SeeUploadEmits, UploadFileItem, UploadAccept } from './type'
 
 defineOptions({ name: 'SeeUpload' })
 
 const { t } = useI18n()
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    /** 文件列表（v-model） */
-    modelValue?: UploadFileItem[]
-    /** 接受的文件类型 */
-    accept?: UploadAccept
-    /** 是否支持多选 */
-    isMultiple?: boolean
-    /** 最大文件数量 */
-    maxCount?: number
-    /** 单个文件大小限制，单位 MB */
-    maxSize?: number
-    /** 是否禁用 */
-    isDisabled?: boolean
-    /** 是否只读 */
-    isReadonly?: boolean
-    /** 是否显示删除按钮 */
-    isDeletable?: boolean
-    /** 是否支持预览 */
-    isPreview?: boolean
-    /** 是否压缩图片 */
-    isCompress?: boolean
-    /** 压缩质量 0-100 */
-    compressQuality?: number
-    /** 是否直接调用摄像头 */
-    isCapture?: boolean
-    /** 是否使用前置摄像头 */
-    isCamera?: boolean
-    /** 图片压缩类型 */
-    sizeType?: ImageSizeType[]
-    /** 图片来源 */
-    sourceType?: ImageSourceType[]
-    /** 自定义上传函数 */
-    upload?: (file: UploadFileItem) => Promise<string>
-    /** 上传前校验 */
-    beforeRead?: (file: UploadFileItem) => boolean | Promise<boolean>
-    /** 上传后回调 */
-    afterRead?: (file: UploadFileItem) => void
-    /** 是否支持图片预览 */
-    isPreviewImage?: boolean
-    /** 表单字段名 */
-    name?: string
-    /** 尺寸 */
-    size?: UploadSize
-    /** 上传按钮文字 */
-    uploadText?: string
-    /** 上传图标 */
-    uploadIcon?: string
-  }>(),
-  {
-    modelValue: () => [],
-    accept: 'image',
-    isMultiple: false,
-    maxCount: 9,
-    maxSize: undefined,
-    isDisabled: false,
-    isReadonly: false,
-    isDeletable: true,
-    isPreview: true,
-    isCompress: true,
-    compressQuality: 80,
-    isCapture: false,
-    isCamera: false,
-    sizeType: () => ['original', 'compressed'],
-    sourceType: () => ['album', 'camera'],
-    upload: undefined,
-    beforeRead: undefined,
-    afterRead: undefined,
-    isPreviewImage: true,
-    name: '',
-    size: 'default',
-    uploadText: '',
-    uploadIcon: ''
-  }
-)
+const props = withDefaults(defineProps<SeeUploadProps>(), {
+  modelValue: () => [],
+  accept: 'image',
+  isMultiple: false,
+  maxCount: 9,
+  maxSize: undefined,
+  isDisabled: false,
+  isReadonly: false,
+  isDeletable: true,
+  isPreview: true,
+  isCompress: true,
+  compressQuality: 80,
+  isCapture: false,
+  isCamera: false,
+  sizeType: () => ['original', 'compressed'],
+  sourceType: () => ['album', 'camera'],
+  upload: undefined,
+  beforeRead: undefined,
+  afterRead: undefined,
+  isPreviewImage: true,
+  name: '',
+  size: 'default',
+  uploadText: '',
+  uploadIcon: ''
+})
 
 /** ---------- emits ---------- */
-const emit = defineEmits<{
-  /** 文件列表变化时触发 */
-  (e: 'onChange', fileList: UploadFileItem[]): void
-  /** 文件超出大小限制时触发 */
-  (e: 'onOversize', file: UploadFileItem): void
-  /** 删除文件时触发 */
-  (e: 'onDelete', file: UploadFileItem): void
-  /** 预览文件时触发 */
-  (e: 'onPreview', file: UploadFileItem): void
-  /** 点击上传区域时触发 */
-  (e: 'onClickUpload'): void
-  /** 上传失败时触发 */
-  (e: 'onError', error: Error): void
-  /** v-model 更新 */
-  (e: 'update:modelValue', fileList: UploadFileItem[]): void
-}>()
+const emit = defineEmits<SeeUploadEmits>()
 
 /** ---------- inject ---------- */
 const formContext = inject(formKey, null)

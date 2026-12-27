@@ -1,6 +1,1 @@
-const result = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default result
+export default { 'zh-CN': {}, en: {} }

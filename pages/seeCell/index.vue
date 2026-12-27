@@ -71,9 +71,9 @@
 </template>
 
 <script lang="ts" setup>
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
-const { t } = useI18n()
-useNavbarI18n('navbar.seeCell')
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/cell'
+const { t } = useDemoI18n('navbar.seeCell', pageMessages)
 
 const onCellClick = () => {
   uni.showToast({ title: t('cell.demo.clicked'), icon: 'none' })

@@ -1,6 +1,1 @@
-const floatingBubble = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default floatingBubble
+export default { 'zh-CN': {}, en: {} }

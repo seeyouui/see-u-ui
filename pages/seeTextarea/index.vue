@@ -66,10 +66,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/textarea'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeTextarea')
+const { t } = useDemoI18n('navbar.seeTextarea', pageMessages)
 
 const basicValue = ref('')
 const rowsValue = ref('')

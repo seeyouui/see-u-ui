@@ -66,10 +66,11 @@
 
 <script lang="ts" setup>
 import { onBeforeUnmount, ref } from 'vue'
-import { modal, toast, useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { modal, toast } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/modal'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeModal')
+const { t } = useDemoI18n('navbar.seeModal', pageMessages)
 
 const show1 = ref(false)
 const show2 = ref(false)

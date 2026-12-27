@@ -39,73 +39,19 @@
       <text class="see-work-order-card__meta-text">{{ dueTime }}</text>
     </view>
     <text v-if="description" class="see-work-order-card__description">{{ t('workOrderCard.description') }}：{{ description }}</text>
-    <view v-if="showActions" class="see-work-order-card__footer">
-      <template v-if="isOpen">
-        <view
-          class="see-work-order-card__button"
-          :class="{ 'see-work-order-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedAccept"
-          @tap.stop="handleAccept"
-        >
-          <text class="see-work-order-card__button-text">{{ resolvedAccept }}</text>
-        </view>
-        <view
-          class="see-work-order-card__button see-work-order-card__button--primary"
-          :class="{ 'see-work-order-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedStart"
-          @tap.stop="handleStart"
-        >
-          <text class="see-work-order-card__button-text see-work-order-card__button-text--primary">{{ resolvedStart }}</text>
-        </view>
-      </template>
-      <template v-else-if="isProcessing">
-        <view
-          class="see-work-order-card__button"
-          :class="{ 'see-work-order-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedResolve"
-          @tap.stop="handleResolve"
-        >
-          <text class="see-work-order-card__button-text">{{ resolvedResolve }}</text>
-        </view>
-        <view
-          class="see-work-order-card__button see-work-order-card__button--primary"
-          :class="{ 'see-work-order-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedComplete"
-          @tap.stop="handleComplete"
-        >
-          <text class="see-work-order-card__button-text see-work-order-card__button-text--primary">{{ resolvedComplete }}</text>
-        </view>
-      </template>
-      <template v-else>
-        <view
-          class="see-work-order-card__button"
-          :class="{ 'see-work-order-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedDetail"
-          @tap.stop="handleDetail"
-        >
-          <text class="see-work-order-card__button-text">{{ resolvedDetail }}</text>
-        </view>
-        <view
-          class="see-work-order-card__button see-work-order-card__button--reopen"
-          :class="{ 'see-work-order-card__button--disabled': isDisabled }"
-          role="button"
-          :aria-disabled="isDisabled"
-          :aria-label="resolvedReopen"
-          @tap.stop="handleReopen"
-        >
-          <text class="see-work-order-card__button-text see-work-order-card__button-text--reopen">{{ resolvedReopen }}</text>
-        </view>
-      </template>
+    <view v-if="isShowActions" class="see-work-order-card__footer">
+      <view
+        v-for="button in buttons"
+        :key="button.id"
+        class="see-work-order-card__button"
+        :class="[button.buttonClass, { 'see-work-order-card__button--disabled': isDisabled }]"
+        role="button"
+        :aria-disabled="isDisabled"
+        :aria-label="button.label"
+        @tap.stop="run(button.id)"
+      >
+        <text class="see-work-order-card__button-text" :class="button.textClass">{{ button.label }}</text>
+      </view>
     </view>
   </view>
 </template>
@@ -117,8 +63,8 @@
  * @tutorial https://www.seeuui.cn/components/work-order-card/
  */
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
-import type { SeeWorkOrderCardEmits, SeeWorkOrderCardExpose, SeeWorkOrderCardProps, WorkOrderCardPriority, WorkOrderCardStatus } from './type'
+import { useRecordCard, useCardCopy } from '../../utils/shared/record-card'
+import type { SeeWorkOrderCardEmits, SeeWorkOrderCardExpose, SeeWorkOrderCardProps, WorkOrderCardPriority } from './type'
 
 defineOptions({ name: 'SeeWorkOrderCard' })
 
@@ -147,34 +93,13 @@ const props = withDefaults(defineProps<SeeWorkOrderCardProps>(), {
 })
 
 const emit = defineEmits<SeeWorkOrderCardEmits>()
-const { t } = useI18n()
-
-const STATUSES: WorkOrderCardStatus[] = ['open', 'processing', 'resolved', 'closed', 'canceled']
+const card = useRecordCard(props, emit, 'workOrderCard', ['open', 'processing', 'resolved', 'closed', 'canceled'])
+const { t, resolvedStatus, statusText, handleClick } = card
+const { resolvedCopy, canCopy, handleCopy } = useCardCopy(props, emit, 'orderNo', () => t('workOrderCard.copy'))
 
 const PRIORITIES: WorkOrderCardPriority[] = ['low', 'medium', 'high', 'urgent']
 
-const resolvedStatus = computed<WorkOrderCardStatus>(() => (STATUSES.includes(props.status) ? props.status : 'open'))
-
 const resolvedPriority = computed<WorkOrderCardPriority>(() => (PRIORITIES.includes(props.priority) ? props.priority : 'medium'))
-
-const isOpen = computed(() => resolvedStatus.value === 'open')
-
-const isProcessing = computed(() => resolvedStatus.value === 'processing')
-
-const isFinished = computed(() => !isOpen.value && !isProcessing.value)
-
-const showActions = computed(() => props.isShowActions)
-
-const statusText = computed(() => {
-  const map: Record<WorkOrderCardStatus, string> = {
-    open: 'workOrderCard.statusOpen',
-    processing: 'workOrderCard.statusProcessing',
-    resolved: 'workOrderCard.statusResolved',
-    closed: 'workOrderCard.statusClosed',
-    canceled: 'workOrderCard.statusCanceled'
-  }
-  return t(map[resolvedStatus.value])
-})
 
 const priorityText = computed(() => {
   const map: Record<WorkOrderCardPriority, string> = {
@@ -186,70 +111,34 @@ const priorityText = computed(() => {
   return t(map[resolvedPriority.value])
 })
 
-const resolvedAccept = computed(() => props.acceptText || t('workOrderCard.accept'))
-
-const resolvedStart = computed(() => props.startText || t('workOrderCard.start'))
-
-const resolvedResolve = computed(() => props.resolveText || t('workOrderCard.resolve'))
-
-const resolvedComplete = computed(() => props.completeText || t('workOrderCard.complete'))
-
-const resolvedDetail = computed(() => props.detailText || t('workOrderCard.detail'))
-
-const resolvedReopen = computed(() => props.reopenText || t('workOrderCard.reopen'))
-
-const resolvedCopy = computed(() => props.copyText || t('workOrderCard.copy'))
-
-const canCopy = computed(() => props.isCopyable && !!props.orderNo && !props.isDisabled)
-
 const resolvedAria = computed(() => {
   if (props.ariaLabel) return props.ariaLabel
   return [t('workOrderCard.title'), props.title, props.orderNo, priorityText.value, statusText.value].filter(Boolean).join(' ')
 })
 
-const handleClick = () => {
-  if (props.isDisabled) return
-  emit('onClick')
-}
-
-const handleAccept = () => {
-  if (props.isDisabled || !isOpen.value) return
-  emit('onAccept')
-}
-
-const handleStart = () => {
-  if (props.isDisabled || !isOpen.value) return
-  emit('onStart')
-}
-
-const handleResolve = () => {
-  if (props.isDisabled || !isProcessing.value) return
-  emit('onResolve')
-}
-
-const handleComplete = () => {
-  if (props.isDisabled || !isProcessing.value) return
-  emit('onComplete')
-}
-
-const handleDetail = () => {
-  if (props.isDisabled || !isFinished.value) return
-  emit('onDetail', resolvedStatus.value)
-}
-
-const handleReopen = () => {
-  if (props.isDisabled || !isFinished.value) return
-  emit('onReopen', resolvedStatus.value)
-}
-
-const handleCopy = () => {
-  if (!canCopy.value) return
-  const no = String(props.orderNo)
-  uni.setClipboardData({
-    data: no,
-    success: () => emit('onCopy', no)
-  })
-}
+const { buttons, run } = card.useActions(
+  {
+    accept: () => emit('onAccept'),
+    start: () => emit('onStart'),
+    resolve: () => emit('onResolve'),
+    complete: () => emit('onComplete'),
+    detail: (status) => emit('onDetail', status),
+    reopen: (status) => emit('onReopen', status)
+  },
+  (status) => {
+    if (status === 'open')
+      return [
+        ['accept', 'plain'],
+        ['start', 'primary']
+      ]
+    if (status === 'processing')
+      return [
+        ['resolve', 'plain'],
+        ['complete', 'primary']
+      ]
+    return [['detail', 'plain'], 'reopen']
+  }
+)
 
 defineExpose<SeeWorkOrderCardExpose>({
   get status() {
@@ -258,11 +147,11 @@ defineExpose<SeeWorkOrderCardExpose>({
   get priority() {
     return resolvedPriority.value
   },
-  accept: handleAccept,
-  start: handleStart,
-  resolve: handleResolve,
-  complete: handleComplete,
-  reopen: handleReopen,
+  accept: () => run('accept'),
+  start: () => run('start'),
+  resolve: () => run('resolve'),
+  complete: () => run('complete'),
+  reopen: () => run('reopen'),
   copy: handleCopy
 })
 </script>
@@ -270,33 +159,17 @@ defineExpose<SeeWorkOrderCardExpose>({
 <style lang="scss" scoped>
 @import '../../utils/shared/_record-card.scss';
 
-@include see-card-frame('.see-work-order-card');
+@include see-card-frame('.see-work-order-card', $title: title);
 
-.see-work-order-card__title {
-  @include see-card-title;
-}
-
-.see-work-order-card__status {
-  @include see-card-status;
-  color: var(--see-primary, #165dff);
-  background: var(--see-primary-light, #e8f3ff);
-}
-
-.see-work-order-card--processing .see-work-order-card__status {
-  color: var(--see-warning-dark, #ff7d00);
-  background: var(--see-warning-light, #fff7e8);
-}
-
-.see-work-order-card--resolved .see-work-order-card__status {
-  color: var(--see-success-dark, #00b42a);
-  background: var(--see-success-light, #e8ffea);
-}
-
-.see-work-order-card--closed .see-work-order-card__status,
-.see-work-order-card--canceled .see-work-order-card__status {
-  color: var(--see-tips-color, #86909c);
-  background: var(--see-bg-color-secondary, #f2f3f5);
-}
+@include see-card-statuses(
+  '.see-work-order-card',
+  primary,
+  (
+    processing: warning,
+    resolved: success,
+    closed canceled: muted
+  )
+);
 
 @include see-card-number('.see-work-order-card');
 
@@ -331,18 +204,7 @@ defineExpose<SeeWorkOrderCardExpose>({
   color: var(--see-tips-color, #86909c);
 }
 
-.see-work-order-card__meta-row {
-  @include see-card-row;
-  margin-top: 12rpx;
-}
-
-.see-work-order-card__label {
-  @include see-card-label;
-}
-
-.see-work-order-card__meta-text {
-  @include see-card-text;
-}
+@include see-card-meta-rows('.see-work-order-card');
 
 .see-work-order-card__description {
   @include see-card-description;

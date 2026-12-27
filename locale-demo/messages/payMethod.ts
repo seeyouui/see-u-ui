@@ -1,27 +1,14 @@
-const zhCN = {
-  'payMethod.demo.basic': '基础用法',
-  'payMethod.demo.disabled': '整体禁用',
-  'payMethod.demo.selected': '当前选择',
-  'payMethod.demo.wechat': '微信支付',
-  'payMethod.demo.alipay': '支付宝',
-  'payMethod.demo.balance': '余额支付',
-  'payMethod.demo.card': '银行卡',
-  'payMethod.demo.recommend': '推荐',
-  'payMethod.demo.balanceDesc': '可用余额 ¥128.00',
-  'payMethod.demo.cardDesc': '暂未绑定银行卡'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'payMethod.demo.basic': 'Basic',
-  'payMethod.demo.disabled': 'Disabled',
-  'payMethod.demo.selected': 'Selected',
-  'payMethod.demo.wechat': 'WeChat Pay',
-  'payMethod.demo.alipay': 'Alipay',
-  'payMethod.demo.balance': 'Balance',
-  'payMethod.demo.card': 'Bank card',
-  'payMethod.demo.recommend': 'Recommended',
-  'payMethod.demo.balanceDesc': 'Available ¥128.00',
-  'payMethod.demo.cardDesc': 'No bank card linked'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'payMethod.demo.basic': ['基础用法', 'Basic'],
+  'payMethod.demo.disabled': ['整体禁用', 'Disabled'],
+  'payMethod.demo.selected': ['当前选择', 'Selected'],
+  'payMethod.demo.wechat': ['微信支付', 'WeChat Pay'],
+  'payMethod.demo.alipay': ['支付宝', 'Alipay'],
+  'payMethod.demo.balance': ['余额支付', 'Balance'],
+  'payMethod.demo.card': ['银行卡', 'Bank card'],
+  'payMethod.demo.recommend': ['推荐', 'Recommended'],
+  'payMethod.demo.balanceDesc': ['可用余额 ¥128.00', 'Available ¥128.00'],
+  'payMethod.demo.cardDesc': ['暂未绑定银行卡', 'No bank card linked']
+})

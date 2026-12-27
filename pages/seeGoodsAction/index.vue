@@ -21,10 +21,11 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n, toast } from '@/uni_modules/see-u-ui'
+import { toast } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/goodsAction'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeGoodsAction')
+const { t } = useDemoI18n('navbar.seeGoodsAction', pageMessages)
 
 const badge = ref(5)
 const favDot = ref(true)

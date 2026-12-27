@@ -132,7 +132,7 @@ import { ref, computed, inject, watch, nextTick, onBeforeUnmount } from 'vue'
 import { useI18n } from '../../locale'
 import { formKey } from '../../utils/shared/form-keys'
 import { useField } from '../../utils/hooks/useField'
-import type { DatetimePickerType, DatetimePickerSize, ColumnType, ColumnOption, PickerColumn, FormContext } from './type'
+import type { SeeDatetimePickerProps, SeeDatetimePickerEmits, ColumnType, ColumnOption, PickerColumn, FormContext } from './type'
 
 defineOptions({ name: 'SeeDatetimePicker' })
 
@@ -142,87 +142,32 @@ const { t } = useI18n()
 const ITEM_HEIGHT_MAP: Record<string, number> = { small: 72, default: 88, large: 100 }
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    /** 绑定值 */
-    modelValue?: Date | string | number
-    /** 选择器类型 */
-    type?: DatetimePickerType
-    /** 占位符 */
-    placeholder?: string
-    /** 是否禁用 */
-    isDisabled?: boolean
-    /** 是否只读 */
-    isReadonly?: boolean
-    /** 是否显示 toolbar */
-    isShowToolbar?: boolean
-    /** toolbar 标题 */
-    toolbarTitle?: string
-    /** 确认按钮文字 */
-    confirmText?: string
-    /** 取消按钮文字 */
-    cancelText?: string
-    /** 最小日期 */
-    minDate?: Date | string | number
-    /** 最大日期 */
-    maxDate?: Date | string | number
-    /** 最小小时 */
-    minHour?: number
-    /** 最大小时 */
-    maxHour?: number
-    /** 最小分钟 */
-    minMinute?: number
-    /** 最大分钟 */
-    maxMinute?: number
-    /** 是否显示秒 */
-    isShowSeconds?: boolean
-    /** 自定义格式化函数 */
-    formatter?: (type: ColumnType, value: string) => string
-    /** 自定义过滤函数 */
-    filter?: (type: ColumnType, values: string[]) => string[]
-    /** 尺寸 */
-    size?: DatetimePickerSize
-    /** 是否显示边框 */
-    isBorder?: boolean
-    /** 表单字段名 */
-    name?: string
-  }>(),
-  {
-    modelValue: '',
-    type: 'datetime',
-    placeholder: '',
-    isDisabled: false,
-    isReadonly: false,
-    isShowToolbar: true,
-    toolbarTitle: '',
-    confirmText: '',
-    cancelText: '',
-    minDate: '',
-    maxDate: '',
-    minHour: 0,
-    maxHour: 23,
-    minMinute: 0,
-    maxMinute: 59,
-    isShowSeconds: false,
-    formatter: undefined,
-    filter: undefined,
-    size: 'default',
-    isBorder: true,
-    name: ''
-  }
-)
+const props = withDefaults(defineProps<SeeDatetimePickerProps>(), {
+  modelValue: '',
+  type: 'datetime',
+  placeholder: '',
+  isDisabled: false,
+  isReadonly: false,
+  isShowToolbar: true,
+  toolbarTitle: '',
+  confirmText: '',
+  cancelText: '',
+  minDate: '',
+  maxDate: '',
+  minHour: 0,
+  maxHour: 23,
+  minMinute: 0,
+  maxMinute: 59,
+  isShowSeconds: false,
+  formatter: undefined,
+  filter: undefined,
+  size: 'default',
+  isBorder: true,
+  name: ''
+})
 
 /** ---------- emits ---------- */
-const emit = defineEmits<{
-  /** 值变化时触发 */
-  (e: 'onChange', value: Date): void
-  /** 确认时触发 */
-  (e: 'onConfirm', value: Date): void
-  /** 取消时触发 */
-  (e: 'onCancel'): void
-  /** v-model 更新 */
-  (e: 'update:modelValue', value: Date): void
-}>()
+const emit = defineEmits<SeeDatetimePickerEmits>()
 
 /** ---------- inject ---------- */
 const formContext = inject<FormContext | null>(formKey, null)

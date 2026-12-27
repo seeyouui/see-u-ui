@@ -76,7 +76,7 @@
  */
 import { computed, inject, onBeforeUnmount, ref, watch } from 'vue'
 import { formKey } from '../../utils/shared/form-keys'
-import type { NumberBoxSize } from './type'
+import type { NumberBoxProps } from './type'
 
 defineOptions({ name: 'SeeNumberBox' })
 
@@ -91,54 +91,22 @@ const LONG_PRESS_INITIAL_INTERVAL = 200
 const LONG_PRESS_INTERVAL_STEP = 20
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    /** 绑定值 */
-    modelValue?: number
-    /** 最小值 */
-    min?: number
-    /** 最大值 */
-    max?: number
-    /** 步长 */
-    step?: number
-    /** 是否禁用 */
-    isDisabled?: boolean
-    /** 是否只读 */
-    isReadonly?: boolean
-    /** 是否禁用输入框（仅禁用输入，按钮可用） */
-    isDisabledInput?: boolean
-    /** 是否禁用增加按钮 */
-    isDisabledPlus?: boolean
-    /** 是否禁用减少按钮 */
-    isDisabledMinus?: boolean
-    /** 保留小数位数 */
-    decimalLength?: number
-    /** 尺寸 */
-    size?: NumberBoxSize
-    /** 输入框宽度，单位 rpx */
-    inputWidth?: number
-    /** 是否异步模式（外部控制值） */
-    isAsync?: boolean
-    /** 表单字段名 */
-    name?: string
-  }>(),
-  {
-    modelValue: 0,
-    min: 0,
-    max: Infinity,
-    step: 1,
-    isDisabled: false,
-    isReadonly: false,
-    isDisabledInput: false,
-    isDisabledPlus: false,
-    isDisabledMinus: false,
-    decimalLength: undefined,
-    size: 'default',
-    inputWidth: 60,
-    isAsync: false,
-    name: ''
-  }
-)
+const props = withDefaults(defineProps<NumberBoxProps>(), {
+  modelValue: 0,
+  min: 0,
+  max: Infinity,
+  step: 1,
+  isDisabled: false,
+  isReadonly: false,
+  isDisabledInput: false,
+  isDisabledPlus: false,
+  isDisabledMinus: false,
+  decimalLength: undefined,
+  size: 'default',
+  inputWidth: 60,
+  isAsync: false,
+  name: ''
+})
 
 /** ---------- emits ---------- */
 const emit = defineEmits<{

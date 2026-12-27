@@ -1,6 +1,6 @@
 import App from './App'
-import SeeYouUI, { createI18n } from '@/uni_modules/see-u-ui'
-import demoMessages from '@/locale-demo'
+import SeeYouUI from '@/uni_modules/see-u-ui'
+import { createDemoI18n } from '@/locale-demo/runtime'
 
 // #ifndef VUE3
 import Vue from 'vue'
@@ -17,8 +17,7 @@ app.$mount()
 import { createSSRApp } from 'vue'
 export function createApp() {
   const app = createSSRApp(App)
-  // Demo pages use *.demo.* copy; keep it out of production built-ins.
-  const i18n = createI18n({ messages: demoMessages })
+  const i18n = createDemoI18n(app)
   // #ifdef H5
   // easycom keeps each demo's components in the route that uses them.
   app.use(i18n)

@@ -1,15 +1,8 @@
-const zhCN = {
-  'prescriptionCard.demo.basic': '基础用法（已审核）',
-  'prescriptionCard.demo.pending': '待审核 / 已驳回',
-  'prescriptionCard.demo.states': '已配药 / 已过期',
-  'prescriptionCard.demo.disabled': '禁用'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'prescriptionCard.demo.basic': 'Basic usage (approved)',
-  'prescriptionCard.demo.pending': 'Pending / rejected',
-  'prescriptionCard.demo.states': 'Dispensed / expired',
-  'prescriptionCard.demo.disabled': 'Disabled'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'prescriptionCard.demo.basic': ['基础用法（已审核）', 'Basic usage (approved)'],
+  'prescriptionCard.demo.pending': ['待审核 / 已驳回', 'Pending / rejected'],
+  'prescriptionCard.demo.states': ['已配药 / 已过期', 'Dispensed / expired'],
+  'prescriptionCard.demo.disabled': ['禁用', 'Disabled']
+})

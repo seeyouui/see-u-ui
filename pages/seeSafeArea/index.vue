@@ -26,10 +26,10 @@
 </template>
 
 <script lang="ts" setup>
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/safeArea'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeSafeArea')
+const { t } = useDemoI18n('navbar.seeSafeArea', pageMessages)
 </script>
 
 <style lang="scss" scoped>

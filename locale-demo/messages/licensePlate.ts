@@ -1,15 +1,8 @@
-const zhCN = {
-  'licensePlate.demo.basic': '基础用法（点击格子选中）',
-  'licensePlate.demo.newEnergy': '新能源车牌',
-  'licensePlate.demo.value': '当前车牌',
-  'licensePlate.demo.keys': '模拟输入'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'licensePlate.demo.basic': 'Basic (tap a cell to select)',
-  'licensePlate.demo.newEnergy': 'New energy plate',
-  'licensePlate.demo.value': 'Plate',
-  'licensePlate.demo.keys': 'Mock input'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'licensePlate.demo.basic': ['基础用法（点击格子选中）', 'Basic (tap a cell to select)'],
+  'licensePlate.demo.newEnergy': ['新能源车牌', 'New energy plate'],
+  'licensePlate.demo.value': ['当前车牌', 'Plate'],
+  'licensePlate.demo.keys': ['模拟输入', 'Mock input']
+})

@@ -1,14 +1,6 @@
-/**
- * SeeSlideVerify 滑动验证组件翻译 key
- */
-const zhCN = {
-  'slideVerify.text': '向右滑动验证',
-  'slideVerify.successText': '验证通过'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'slideVerify.text': 'Slide right to verify',
-  'slideVerify.successText': 'Verified'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'slideVerify.text': ['向右滑动验证', 'Slide right to verify'],
+  'slideVerify.successText': ['验证通过', 'Verified']
+})

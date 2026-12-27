@@ -1,12 +1,5 @@
-/**
- * navigationBar 标题翻译 key
- */
-const zhCN = {
-  'navbar.button': 'Button 按钮'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'navbar.button': 'Button'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'navbar.button': ['Button 按钮', 'Button']
+})

@@ -1,29 +1,15 @@
-const zhCN = {
-  'contactEdit.ariaLabel': '联系人编辑',
-  'contactEdit.nameLabel': '姓名',
-  'contactEdit.telLabel': '电话',
-  'contactEdit.namePlaceholder': '姓名',
-  'contactEdit.telPlaceholder': '电话',
-  'contactEdit.defaultSwitchLabel': '设为默认联系人',
-  'contactEdit.saveButtonText': '保存',
-  'contactEdit.deleteButtonText': '删除',
-  'contactEdit.errorName': '请填写姓名',
-  'contactEdit.errorTel': '请填写电话',
-  'contactEdit.errorTelFormat': '电话格式不正确'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'contactEdit.ariaLabel': 'Contact edit',
-  'contactEdit.nameLabel': 'Name',
-  'contactEdit.telLabel': 'Phone',
-  'contactEdit.namePlaceholder': 'Name',
-  'contactEdit.telPlaceholder': 'Phone',
-  'contactEdit.defaultSwitchLabel': 'Set as default contact',
-  'contactEdit.saveButtonText': 'Save',
-  'contactEdit.deleteButtonText': 'Delete',
-  'contactEdit.errorName': 'Please enter a name',
-  'contactEdit.errorTel': 'Please enter a phone number',
-  'contactEdit.errorTelFormat': 'Invalid phone number'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'contactEdit.ariaLabel': ['联系人编辑', 'Contact edit'],
+  'contactEdit.nameLabel': ['姓名', 'Name'],
+  'contactEdit.telLabel': ['电话', 'Phone'],
+  'contactEdit.namePlaceholder': ['姓名', 'Name'],
+  'contactEdit.telPlaceholder': ['电话', 'Phone'],
+  'contactEdit.defaultSwitchLabel': ['设为默认联系人', 'Set as default contact'],
+  'contactEdit.saveButtonText': ['保存', 'Save'],
+  'contactEdit.deleteButtonText': ['删除', 'Delete'],
+  'contactEdit.errorName': ['请填写姓名', 'Please enter a name'],
+  'contactEdit.errorTel': ['请填写电话', 'Please enter a phone number'],
+  'contactEdit.errorTelFormat': ['电话格式不正确', 'Invalid phone number']
+})

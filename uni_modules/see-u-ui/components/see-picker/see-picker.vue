@@ -107,87 +107,36 @@ import { ref, computed, watch, inject, nextTick, reactive, onBeforeUnmount } fro
 import { useI18n } from '../../locale'
 import { formKey } from '../../utils/shared/form-keys'
 import { useField } from '../../utils/hooks/useField'
-import type { PickerOption, PickerColumn, PickerSize, FormContext, WheelState } from './type'
+import type { SeePickerProps, SeePickerEmits, PickerOption, PickerColumn, FormContext, WheelState } from './type'
 
 defineOptions({ name: 'SeePicker' })
 
 const { t } = useI18n()
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    /** 绑定值（v-model） */
-    modelValue?: string | number | (string | number)[]
-    /** 选项数据（单列传 PickerOption[]，多列传 PickerOption[][]） */
-    columns?: PickerColumn[] | PickerOption[]
-    /** 占位符 */
-    placeholder?: string
-    /** 是否禁用 */
-    isDisabled?: boolean
-    /** 是否只读 */
-    isReadonly?: boolean
-    /** 是否显示顶部 toolbar */
-    isShowToolbar?: boolean
-    /** toolbar 标题 */
-    toolbarTitle?: string
-    /** 确认按钮文字 */
-    confirmText?: string
-    /** 取消按钮文字 */
-    cancelText?: string
-    /** 是否联动模式 */
-    isCascade?: boolean
-    /** 值键名 */
-    valueKey?: string
-    /** 标签键名 */
-    labelKey?: string
-    /** 子选项键名 */
-    childrenKey?: string
-    /** 尺寸 */
-    size?: PickerSize
-    /** 是否显示边框 */
-    isBorder?: boolean
-    /** 表单字段名 */
-    name?: string
-    /** 可见选项数 */
-    visibleItemCount?: number
-    /** 是否异步加载 */
-    isAsync?: boolean
-  }>(),
-  {
-    modelValue: '',
-    columns: () => [],
-    placeholder: '',
-    isDisabled: false,
-    isReadonly: false,
-    isShowToolbar: true,
-    toolbarTitle: '',
-    confirmText: '',
-    cancelText: '',
-    isCascade: false,
-    valueKey: 'value',
-    labelKey: 'text',
-    childrenKey: 'children',
-    size: 'default',
-    isBorder: true,
-    name: '',
-    visibleItemCount: 5,
-    isAsync: false
-  }
-)
+const props = withDefaults(defineProps<SeePickerProps>(), {
+  modelValue: '',
+  columns: () => [],
+  placeholder: '',
+  isDisabled: false,
+  isReadonly: false,
+  isShowToolbar: true,
+  toolbarTitle: '',
+  confirmText: '',
+  cancelText: '',
+  isCascade: false,
+  valueKey: 'value',
+  labelKey: 'text',
+  childrenKey: 'children',
+  size: 'default',
+  isBorder: true,
+  name: '',
+  visibleItemCount: 5,
+  isAsync: false
+})
 
 /** ---------- emits ---------- */
-const emit = defineEmits<{
-  /** 选中值变化时触发 */
-  (e: 'onChange', value: string | number | (string | number)[], index: number): void
-  /** 确认时触发 */
-  (e: 'onConfirm', value: string | number | (string | number)[]): void
-  /** 取消时触发 */
-  (e: 'onCancel'): void
-  /** 列变化时触发（联动模式） */
-  (e: 'onColumnChange', index: number): void
-  /** v-model 更新 */
-  (e: 'update:modelValue', value: string | number | (string | number)[]): void
-}>()
+const emit = defineEmits<SeePickerEmits>()
 
 /** ---------- inject ---------- */
 const formContext = inject<FormContext | null>(formKey, null)

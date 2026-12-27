@@ -49,7 +49,7 @@
  */
 import { ref, computed, onMounted, onBeforeUnmount, getCurrentInstance, nextTick } from 'vue'
 import { useI18n } from '../../locale'
-import type { SeeScratchCardProps } from './type'
+import type { SeeScratchCardEmits, SeeScratchCardProps } from './type'
 import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
 
 defineOptions({ name: 'SeeScratchCard' })
@@ -74,11 +74,7 @@ const props = withDefaults(defineProps<SeeScratchCardProps>(), {
 /** 覆盖层文字（支持 i18n 回退） */
 const displayCoverText = computed(() => props.coverText || t('scratchCard.coverText'))
 
-const emit = defineEmits<{
-  (e: 'onStart'): void
-  (e: 'onProgress', percent: number): void
-  (e: 'onComplete', percent: number): void
-}>()
+const emit = defineEmits<SeeScratchCardEmits>()
 
 /** ---------- 工具函数 ---------- */
 const toUnit = (v: number | string): string => (typeof v === 'number' ? `${v}rpx` : String(v))

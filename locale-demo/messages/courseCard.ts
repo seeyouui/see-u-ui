@@ -1,15 +1,8 @@
-const zhCN = {
-  'courseCard.demo.basic': '基础用法（学习中）',
-  'courseCard.demo.notStarted': '未开始（开始学习）',
-  'courseCard.demo.states': '已完成 / 已过期',
-  'courseCard.demo.disabled': '禁用'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'courseCard.demo.basic': 'Basic usage (learning)',
-  'courseCard.demo.notStarted': 'Not started (start)',
-  'courseCard.demo.states': 'Completed / expired',
-  'courseCard.demo.disabled': 'Disabled'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'courseCard.demo.basic': ['基础用法（学习中）', 'Basic usage (learning)'],
+  'courseCard.demo.notStarted': ['未开始（开始学习）', 'Not started (start)'],
+  'courseCard.demo.states': ['已完成 / 已过期', 'Completed / expired'],
+  'courseCard.demo.disabled': ['禁用', 'Disabled']
+})

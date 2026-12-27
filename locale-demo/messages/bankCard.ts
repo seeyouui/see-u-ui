@@ -1,16 +1,7 @@
-/**
- * SeeBankCard demo-only locale keys
- */
-const zhCN = {
-  'bankCard.demo.basic': '基础展示',
-  'bankCard.demo.selected': '选中态',
-  'bankCard.demo.full': '完整卡号'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'bankCard.demo.basic': 'Basic',
-  'bankCard.demo.selected': 'Selected',
-  'bankCard.demo.full': 'Full number'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'bankCard.demo.basic': ['基础展示', 'Basic'],
+  'bankCard.demo.selected': ['选中态', 'Selected'],
+  'bankCard.demo.full': ['完整卡号', 'Full number']
+})

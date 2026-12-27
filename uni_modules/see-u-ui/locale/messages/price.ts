@@ -1,6 +1,1 @@
-const price = {
-  'zh-CN': {},
-  en: {}
-}
-
-export default price
+export default { 'zh-CN': {}, en: {} }

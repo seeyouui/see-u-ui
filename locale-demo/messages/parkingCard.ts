@@ -1,13 +1,7 @@
-const zhCN = {
-  'parkingCard.demo.basic': '基础用法（停车中 / 待缴费）',
-  'parkingCard.demo.states': '已缴费 / 已离场',
-  'parkingCard.demo.disabled': '禁用'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'parkingCard.demo.basic': 'Basic usage (parking / unpaid)',
-  'parkingCard.demo.states': 'Paid / exited',
-  'parkingCard.demo.disabled': 'Disabled'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'parkingCard.demo.basic': ['基础用法（停车中 / 待缴费）', 'Basic usage (parking / unpaid)'],
+  'parkingCard.demo.states': ['已缴费 / 已离场', 'Paid / exited'],
+  'parkingCard.demo.disabled': ['禁用', 'Disabled']
+})

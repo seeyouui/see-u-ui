@@ -17,10 +17,11 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n, toast } from '@/uni_modules/see-u-ui'
+import { toast } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/signature'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeSignature')
+const { t } = useDemoI18n('navbar.seeSignature', pageMessages)
 
 const signRef = ref<{ clear: () => void; isEmpty: () => boolean; toDataURL: () => Promise<string> } | null>(null)
 const status = ref('')

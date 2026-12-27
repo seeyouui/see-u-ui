@@ -37,6 +37,7 @@
 
 - **新增组件**：写好 `type.ts`（导出 `SeeXxxProps` 接口）与 `.vue` 后，跑 `pnpm ai:drafts` 生成 `meta.ts` 草稿，再精修 description / examples，最后 `pnpm ai:gen`。
 - **meta.ts 只写抽不出来的信息**：分组、一句话描述、典型示例。props/emits/slots 由生成器自动从代码抽取。事件支持内联函数重载和 `defineEmits<Events>()` 引用的具名元组。
+- `defineMeta(tag, { title, category, description, examples })` 自动推导导出名、英文标题和文档地址。仅当大小写特殊时指定 `name` 或 `titleEn`，子组件复用文档可填 `docs`（如 `form`）。示例用有序的 `[标题, 模板代码]` 列表，导入 `meta.ts` 后仍得到 `ComponentMeta` 对象。
 - **一致性校验**：`report.json` 会列出 `missingMeta`（缺元数据）、`metaError`（语法错误）、`noProps`（未解析到属性）。其中 `see-config` 是无属性的配置提供者。运行 `pnpm exec vitest run tests/scripts/event-metadata.test.mjs` 可对照 Vue 编译结果逐一核对顶层属性、必填标志和事件名。
 - 联合字面量类型（如 `type ButtonSize = 'default' | ...`）会自动内联到 registry，AI 可直接看到合法取值。
 

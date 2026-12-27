@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { setupCardChecks } from './cardChecks'
 import SeeVisitorCard from '../../uni_modules/see-u-ui/components/see-visitor-card/see-visitor-card.vue'
 
 const base = {
@@ -14,12 +15,9 @@ const base = {
   status: 'pending' as const
 }
 
-const setClipboardData = vi.fn()
-
-beforeEach(() => {
-  setClipboardData.mockReset()
-  ;(globalThis as any).uni = { ...((globalThis as any).uni || {}), setClipboardData }
-})
+const { setClipboardData, expectCopy, expectAria } = setupCardChecks('see-visitor-card', (props) =>
+  mount(SeeVisitorCard, { props: { ...base, ...props } })
+)
 
 describe('SeeVisitorCard', () => {
   it('renders name, company, phone, visit no, host, visit time, location and purpose', () => {
@@ -53,23 +51,7 @@ describe('SeeVisitorCard', () => {
   })
 
   it('copies visit no and emits onCopy on success only', async () => {
-    const wrapper = mount(SeeVisitorCard, { props: base })
-    await wrapper.find('.see-visitor-card__copy').trigger('tap')
-    expect(setClipboardData).toHaveBeenCalledTimes(1)
-    const arg = setClipboardData.mock.calls[0][0]
-    expect(arg.data).toBe('FK202612250001')
-    expect(wrapper.emitted('onCopy')).toBeUndefined()
-    arg.success()
-    expect(wrapper.emitted('onCopy')).toEqual([['FK202612250001']])
-    expect(wrapper.emitted('onClick')).toBeUndefined()
-    ;(wrapper.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const off = mount(SeeVisitorCard, { props: { ...base, isCopyable: false } })
-    expect(off.find('.see-visitor-card__copy').exists()).toBe(false)
-    ;(off.vm as any).copy()
-    expect(setClipboardData).toHaveBeenCalledTimes(2)
-    const custom = mount(SeeVisitorCard, { props: { ...base, copyText: '复制单号' } })
-    expect(custom.find('.see-visitor-card__copy-text').text()).toBe('复制单号')
+    await expectCopy('FK202612250001', '复制单号')
   })
 
   it('pending visitor cancel emits without onClick; card tap emits onClick', async () => {
@@ -207,12 +189,6 @@ describe('SeeVisitorCard', () => {
     const disabledExpired = mount(SeeVisitorCard, { props: { ...base, status: 'expired', isDisabled: true } })
     await disabledExpired.find('.see-visitor-card__button').trigger('tap')
     expect(disabledExpired.emitted('onDetail')).toBeUndefined()
-    const aria = mount(SeeVisitorCard, { props: { ...base, ariaLabel: '我的访客预约' } })
-    expect(aria.attributes('aria-label')).toBe('我的访客预约')
-    const auto = mount(SeeVisitorCard, { props: base })
-    expect(auto.attributes('aria-label')).toBe('Visitor 张三 FK202612250001 Pending')
-    expect(auto.attributes('role')).toBe('region')
-    expect(auto.find('.see-visitor-card__button').attributes('role')).toBe('button')
-    expect(auto.find('.see-visitor-card__copy').attributes('role')).toBe('button')
+    expectAria('我的访客预约', 'Visitor 张三 FK202612250001 Pending')
   })
 })

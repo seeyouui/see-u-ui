@@ -1,14 +1,6 @@
-/**
- * SeeModal 模态框组件翻译 key
- */
-const zhCN = {
-  'modal.cancel': '取消',
-  'modal.confirm': '确定'
-}
+import { defineMessages } from '../defineMessages'
 
-const en = {
-  'modal.cancel': 'Cancel',
-  'modal.confirm': 'Confirm'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'modal.cancel': ['取消', 'Cancel'],
+  'modal.confirm': ['确定', 'Confirm']
+})

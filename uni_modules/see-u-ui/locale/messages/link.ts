@@ -1,14 +1,6 @@
-/**
- * SeeLink 链接组件翻译 key
- */
-const zhCN = {
+import { defineMessages } from '../defineMessages'
+
+export default defineMessages({
   // 组件内部
-  'link.copyTip': '链接已复制，请在浏览器打开'
-}
-
-const en = {
-  // Component internals
-  'link.copyTip': 'Link copied, please open in browser'
-}
-
-export default { 'zh-CN': zhCN, en }
+  'link.copyTip': ['链接已复制，请在浏览器打开', 'Link copied, please open in browser']
+})

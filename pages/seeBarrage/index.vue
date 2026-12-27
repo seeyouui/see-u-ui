@@ -12,10 +12,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/barrage'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeBarrage')
+const { t } = useDemoI18n('navbar.seeBarrage', pageMessages)
 
 const barrageRef = ref<{ add: (item: string | { text: string; color?: string; speed?: number }) => void } | null>(null)
 

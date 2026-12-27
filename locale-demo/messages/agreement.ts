@@ -1,21 +1,11 @@
-const zhCN = {
-  'agreement.demo.basic': '基础用法',
-  'agreement.demo.shake': '未勾选时抖动提示',
-  'agreement.demo.submit': '提交',
-  'agreement.demo.terms': '《用户协议》',
-  'agreement.demo.privacy': '《隐私政策》',
-  'agreement.demo.state': '勾选状态',
-  'agreement.demo.link': '点击链接'
-}
+import { defineMessages } from '@/uni_modules/see-u-ui/locale/defineMessages'
 
-const en = {
-  'agreement.demo.basic': 'Basic',
-  'agreement.demo.shake': 'Shake when unchecked',
-  'agreement.demo.submit': 'Submit',
-  'agreement.demo.terms': 'Terms of Service',
-  'agreement.demo.privacy': 'Privacy Policy',
-  'agreement.demo.state': 'Agreed',
-  'agreement.demo.link': 'Link clicked'
-}
-
-export default { 'zh-CN': zhCN, en }
+export default defineMessages({
+  'agreement.demo.basic': ['基础用法', 'Basic'],
+  'agreement.demo.shake': ['未勾选时抖动提示', 'Shake when unchecked'],
+  'agreement.demo.submit': ['提交', 'Submit'],
+  'agreement.demo.terms': ['《用户协议》', 'Terms of Service'],
+  'agreement.demo.privacy': ['《隐私政策》', 'Privacy Policy'],
+  'agreement.demo.state': ['勾选状态', 'Agreed'],
+  'agreement.demo.link': ['点击链接', 'Link clicked']
+})

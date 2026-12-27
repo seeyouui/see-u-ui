@@ -42,11 +42,13 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n, toast } from '@/uni_modules/see-u-ui'
+import { toast } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/couponCell'
+import couponListMessages from '@/locale-demo/messages/couponList'
 import type { CouponListItem } from '@/uni_modules/see-u-ui'
 
-const { t } = useI18n()
-useNavbarI18n('navbar.seeCouponCell')
+const { t } = useDemoI18n('navbar.seeCouponCell', pageMessages, couponListMessages)
 
 const showList = ref(false)
 const chosenId = ref<string | number>(1)

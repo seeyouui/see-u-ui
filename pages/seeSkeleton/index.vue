@@ -218,9 +218,10 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { useI18n, useNavbarI18n, useSkeletonGlobal } from '@/uni_modules/see-u-ui'
-const { t } = useI18n()
-useNavbarI18n('navbar.seeSkeleton')
+import { useSkeletonGlobal } from '@/uni_modules/see-u-ui'
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/skeleton'
+const { t } = useDemoI18n('navbar.seeSkeleton', pageMessages)
 
 // ==================== useSkeletonGlobal ====================
 const { show, hide, forceHide, visible, count } = useSkeletonGlobal()

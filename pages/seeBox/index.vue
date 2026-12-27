@@ -50,9 +50,9 @@
 </template>
 
 <script lang="ts" setup>
-import { useI18n, useNavbarI18n } from '@/uni_modules/see-u-ui'
-const { t } = useI18n()
-useNavbarI18n('navbar.seeBox')
+import { useDemoI18n } from '@/locale-demo/runtime'
+import pageMessages from '@/locale-demo/messages/box'
+const { t } = useDemoI18n('navbar.seeBox', pageMessages)
 </script>
 
 <style lang="scss" scoped>

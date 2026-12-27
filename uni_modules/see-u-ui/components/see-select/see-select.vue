@@ -8,7 +8,7 @@
       </view>
 
       <!-- 多选标签区 -->
-      <view v-if="props.isMultiple && selectedTags.length > 0" class="see-select__tags">
+      <view v-if="props.isMultiple && selectedValues.length" class="see-select__tags">
         <view v-for="tag in visibleTags" :key="tag.value" class="see-select__tag">
           <text class="see-select__tag-text">{{ tag.label }}</text>
           <view v-if="!mergedDisabled && !mergedReadonly" class="see-select__tag-close" @click.stop="handleRemoveTag(tag.value)">
@@ -63,25 +63,25 @@
       <scroll-view v-else-if="displayOptions.length > 0" class="see-select__list" scroll-y :show-scrollbar="false" @scroll="handleOptionListScroll">
         <view v-if="isOptionVirtual" class="see-select__virtual-track" :style="optionVirtualTrackStyle">
           <view
-            v-for="row in virtualOptionRows"
-            :key="row.item.value"
+            v-for="item in virtualOptions"
+            :key="item.value"
             class="see-select__option"
             :class="{
-              'is-selected': isSelected(row.item.value),
-              'is-disabled': row.item.isDisabled
+              'is-selected': isSelected(item.value),
+              'is-disabled': item.isDisabled
             }"
             :style="optionVirtualItemStyle"
-            @click="handleSelect(row.item)"
+            @click="handleSelect(item)"
           >
             <view v-if="props.isMultiple" class="see-select__checkbox">
-              <text v-if="isSelected(row.item.value)" class="see-select__checkbox-icon see-select-icon-check"></text>
+              <text v-if="isSelected(item.value)" class="see-select__checkbox-icon see-select-icon-check"></text>
             </view>
             <view class="see-select__option-content">
-              <slot :option="row.item">
-                <text class="see-select__option-text">{{ row.item.label }}</text>
+              <slot :option="item">
+                <text class="see-select__option-text">{{ item.label }}</text>
               </slot>
             </view>
-            <text v-if="!props.isMultiple && isSelected(row.item.value)" class="see-select__option-check see-select-icon-check"></text>
+            <text v-if="!props.isMultiple && isSelected(item.value)" class="see-select__option-check see-select-icon-check"></text>
           </view>
         </view>
         <template v-else>
@@ -152,8 +152,7 @@ import { useField } from '../../utils/hooks/useField'
 import { useVirtualWindow } from '../../utils/hooks/useVirtualWindow'
 import { formKey } from '../../utils/shared/form-keys'
 import { useI18n } from '../../locale'
-import type { SelectOption, SelectSize, DisplayOption } from './type'
-import type { ValidateStatus } from '../../utils/shared/form-types'
+import type { SelectOption, DisplayOption, SeeSelectProps, SeeSelectEmits } from './type'
 
 defineOptions({ name: 'SeeSelect' })
 
@@ -168,100 +167,45 @@ const DROPDOWN_CLOSE_DURATION = 200
 const REMOTE_DEBOUNCE_DELAY = 300
 
 /** ---------- props ---------- */
-const props = withDefaults(
-  defineProps<{
-    /** 绑定值（v-model） */
-    modelValue?: string | number | (string | number)[]
-    /** 选项列表 */
-    options?: SelectOption[]
-    /** 占位符 */
-    placeholder?: string
-    /** 是否禁用 */
-    isDisabled?: boolean
-    /** 是否只读 */
-    isReadonly?: boolean
-    /** 是否可清除 */
-    isClearable?: boolean
-    /** 是否多选 */
-    isMultiple?: boolean
-    /** 是否可搜索 */
-    isFilterable?: boolean
-    /** 自定义过滤方法 */
-    filterMethod?: (query: string, option: SelectOption) => boolean
-    /** 是否远程搜索 */
-    isRemote?: boolean
-    /** 远程搜索方法 */
-    remoteMethod?: (query: string) => void
-    /** 是否加载中 */
-    loading?: boolean
-    /** 尺寸 */
-    size?: SelectSize
-    /** 多选时最多显示标签数 */
-    maxTagCount?: number
-    /** 是否显示边框 */
-    isBorder?: boolean
-    /** 表单字段名 */
-    name?: string
-    /** 选项值的键名 */
-    valueKey?: string
-    /** 选项标签的键名 */
-    labelKey?: string
-  }>(),
-  {
-    modelValue: undefined,
-    options: () => [],
-    placeholder: '',
-    isDisabled: false,
-    isReadonly: false,
-    isClearable: false,
-    isMultiple: false,
-    isFilterable: false,
-    filterMethod: undefined,
-    isRemote: false,
-    remoteMethod: undefined,
-    loading: false,
-    size: 'default',
-    maxTagCount: undefined,
-    isBorder: true,
-    name: '',
-    valueKey: 'value',
-    labelKey: 'label'
-  }
-)
+const props = withDefaults(defineProps<SeeSelectProps>(), {
+  modelValue: undefined,
+  options: () => [],
+  placeholder: '',
+  isDisabled: false,
+  isReadonly: false,
+  isClearable: false,
+  isMultiple: false,
+  isFilterable: false,
+  filterMethod: undefined,
+  isRemote: false,
+  remoteMethod: undefined,
+  loading: false,
+  size: 'default',
+  maxTagCount: undefined,
+  isBorder: true,
+  name: '',
+  valueKey: 'value',
+  labelKey: 'label'
+})
 
 /** ---------- emits ---------- */
-const emit = defineEmits<{
-  /** 值变化时触发 */
-  (e: 'onChange', value: string | number | (string | number)[]): void
-  /** 下拉框显示/隐藏时触发 */
-  (e: 'onVisibleChange', visible: boolean): void
-  /** 多选移除标签时触发 */
-  (e: 'onRemoveTag', value: string | number): void
-  /** 清除时触发 */
-  (e: 'onClear'): void
-  /** 搜索时触发 */
-  (e: 'onSearch', query: string): void
-  /** v-model 更新 */
-  (e: 'update:modelValue', value: string | number | (string | number)[]): void
-}>()
+const emit = defineEmits<SeeSelectEmits>()
 
 /** ---------- inject ---------- */
 const formContext = inject(formKey, null)
 
 /** ---------- Form 联动（useField） ---------- */
-const field = useField({
+const {
+  validateStatus,
+  validateMessage,
+  isDisabled: fieldDisabled,
+  isReadonly: fieldReadonly,
+  handleChange
+} = useField({
   field: props.name || '',
   getValue: () => props.modelValue,
-  trigger: 'change',
-  onValueChange: () => {
-    // 由 useField 内部管理 change 校验触发
-  }
+  trigger: 'change'
 })
-
-const validateStatus = field?.validateStatus ?? ref<ValidateStatus>('')
-const validateMessage = field?.validateMessage ?? ref('')
-const fieldDisabled = field?.isDisabled ?? computed(() => false)
-const fieldReadonly = field?.isReadonly ?? computed(() => false)
 
 /** ---------- refs ---------- */
 /** 搜索输入框引用（uni-app input 组件实例） */
@@ -328,28 +272,16 @@ const selectedValues = computed<(string | number)[]>(() => {
   return props.modelValue != null && props.modelValue !== '' ? [props.modelValue as string | number] : []
 })
 
-/** 扁平化的选项列表（包含分组内的子选项） */
-const flatOptions = computed<SelectOption[]>(() => {
-  const result: SelectOption[] = []
+/** 递归索引子选项。重复值保留最后一个，与原有扁平列表的 Map 顺序一致。 */
+const flatOptionsMap = computed(() => {
+  const map = new Map<string | number, SelectOption>()
   const walk = (list: SelectOption[]) => {
     for (const opt of list) {
-      if (opt.children && opt.children.length > 0) {
-        walk(opt.children)
-      } else {
-        result.push(opt)
-      }
+      if (opt.children?.length) walk(opt.children)
+      else map.set(optionValue(opt), opt)
     }
   }
   walk(props.options)
-  return result
-})
-
-/** 使用 Map 索引替代 find 线性搜索 */
-const flatOptionsMap = computed(() => {
-  const map = new Map<string | number, SelectOption>()
-  for (const opt of flatOptions.value) {
-    map.set(optionValue(opt), opt)
-  }
   return map
 })
 
@@ -427,15 +359,7 @@ const optionVirtual = useVirtualWindow({
   scrollOffset: optionListScrollTop
 })
 
-const virtualOptionRows = computed(() => {
-  if (!isOptionVirtual.value) return [] as Array<{ item: DisplayOption; index: number }>
-  const opts = displayOptions.value
-  const rows: Array<{ item: DisplayOption; index: number }> = []
-  for (let i = optionVirtual.startIndex.value; i < optionVirtual.endIndex.value; i++) {
-    rows.push({ item: opts[i], index: i })
-  }
-  return rows
-})
+const virtualOptions = computed(() => displayOptions.value.slice(optionVirtual.startIndex.value, optionVirtual.endIndex.value))
 
 const optionVirtualTrackStyle = computed(() => ({
   paddingTop: optionVirtual.translateOffset.value + 'px',
@@ -453,39 +377,20 @@ function handleOptionListScroll(e: { detail?: { scrollTop?: number } }): void {
   if (typeof top === 'number') optionListScrollTop.value = top
 }
 
-/** 已选中的标签（多选模式） */
-const selectedTags = computed(() => {
-  if (!props.isMultiple) return []
-  return selectedValues.value.map((val) => {
-    const opt = flatOptionsMap.value.get(val)
-    return opt ? { value: val, label: String(optionLabel(opt)) } : { value: val, label: String(val) }
-  })
-})
+function selectedLabel(value: string | number) {
+  const option = flatOptionsMap.value.get(value)
+  return String(option ? optionLabel(option) : value)
+}
 
-/** 可见的标签（受 maxTagCount 限制） */
+/** 先截取可见值，折叠标签只计数，不读取文案。 */
+const tagLimit = computed(() => (props.maxTagCount != null && props.maxTagCount >= 0 ? props.maxTagCount : undefined))
 const visibleTags = computed(() => {
-  if (props.maxTagCount != null && props.maxTagCount >= 0) {
-    return selectedTags.value.slice(0, props.maxTagCount)
-  }
-  return selectedTags.value
+  const values = selectedValues.value
+  const visible = tagLimit.value === undefined ? values : values.slice(0, tagLimit.value)
+  return visible.map((value) => ({ value, label: selectedLabel(value) }))
 })
-
-/** 溢出的标签数量 */
-const overflowCount = computed(() => {
-  if (props.maxTagCount != null && props.maxTagCount >= 0) {
-    return Math.max(0, selectedTags.value.length - props.maxTagCount)
-  }
-  return 0
-})
-
-/** 单选模式下的显示文本 */
-const displayText = computed(() => {
-  if (props.isMultiple) return ''
-  if (selectedValues.value.length === 0) return ''
-  const val = selectedValues.value[0]
-  const opt = flatOptionsMap.value.get(val)
-  return opt ? String(optionLabel(opt)) : String(val)
-})
+const overflowCount = computed(() => (tagLimit.value === undefined ? 0 : Math.max(0, selectedValues.value.length - tagLimit.value)))
+const displayText = computed(() => (!props.isMultiple && selectedValues.value.length ? selectedLabel(selectedValues.value[0]) : ''))
 
 /** 是否显示清除按钮 */
 const isShowClear = computed(() => {
@@ -611,11 +516,11 @@ function handleSelect(option: SelectOption): void {
     }
     emit('update:modelValue', currentValues)
     emit('onChange', currentValues)
-    field?.handleChange(currentValues)
+    handleChange(currentValues)
   } else {
     emit('update:modelValue', value)
     emit('onChange', value)
-    field?.handleChange(value)
+    handleChange(value)
     handleClose()
   }
 }
@@ -629,7 +534,7 @@ function handleRemoveTag(value: string | number): void {
   emit('update:modelValue', currentValues)
   emit('onChange', currentValues)
   emit('onRemoveTag', value)
-  field?.handleChange(currentValues)
+  handleChange(currentValues)
 }
 
 /**
@@ -641,7 +546,7 @@ function handleClear(): void {
   emit('update:modelValue', emptyValue)
   emit('onChange', emptyValue)
   emit('onClear')
-  field?.handleChange(emptyValue)
+  handleChange(emptyValue)
 }
 
 /**
