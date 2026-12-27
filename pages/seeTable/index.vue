@@ -18,7 +18,7 @@ interface User {
   status: string
 }
 
-const baseData = ref<User[]>([
+const createSampleUsers = (): User[] => [
   {
     id: 1,
     name: t('table.data.zhangsan'),
@@ -45,9 +45,11 @@ const baseData = ref<User[]>([
     role: t('table.data.testEngineer'),
     status: t('table.column.statusActive')
   }
-])
+]
 
-const baseColumns: SeeTableColumn<User>[] = [
+const baseData = ref<User[]>(createSampleUsers())
+
+const createUserColumns = <T = unknown,>(): SeeTableColumn<T>[] => [
   { key: 'id', title: 'ID', width: 80, align: 'center' },
   { key: 'name', title: t('table.column.name'), width: 120 },
   { key: 'age', title: t('table.column.age'), width: 80, align: 'center' },
@@ -55,6 +57,8 @@ const baseColumns: SeeTableColumn<User>[] = [
   { key: 'role', title: t('table.column.position'), width: 150 },
   { key: 'status', title: t('table.column.status'), width: 100, align: 'center' }
 ]
+
+const baseColumns = createUserColumns<User>()
 
 // ========== 横向滚动数据 ==========
 const scrollColumns: SeeTableColumn<User>[] = [
@@ -160,8 +164,8 @@ const slotData = ref([
 ])
 
 // ========== 固定高度（纵向滚动） ==========
-const scrollYData = ref(
-  Array.from({ length: 50 }, (_, i) => ({
+const createUserRows = (length: number) =>
+  Array.from({ length }, (_, i) => ({
     id: i + 1,
     name: t('table.column.userLabel', { index: i + 1 }),
     age: 20 + (i % 30),
@@ -169,16 +173,10 @@ const scrollYData = ref(
     role: genRoles[i % 5],
     status: i % 4 === 3 ? t('table.column.statusInactive') : t('table.column.statusActive')
   }))
-)
 
-const scrollYColumns: SeeTableColumn[] = [
-  { key: 'id', title: 'ID', width: 80, align: 'center' },
-  { key: 'name', title: t('table.column.name'), width: 120 },
-  { key: 'age', title: t('table.column.age'), width: 80, align: 'center' },
-  { key: 'email', title: t('table.column.email'), width: 240 },
-  { key: 'role', title: t('table.column.position'), width: 150 },
-  { key: 'status', title: t('table.column.status'), width: 100, align: 'center' }
-]
+const scrollYData = ref(createUserRows(50))
+
+const scrollYColumns = createUserColumns()
 
 // ========== 状态演示 ==========
 const emptyList = ref<unknown[]>([])
@@ -205,34 +203,7 @@ const sortColumns: SeeTableColumn<User>[] = [
   { key: 'role', title: t('table.column.position'), width: 150 }
 ]
 
-const sortData = ref<User[]>([
-  {
-    id: 1,
-    name: t('table.data.zhangsan'),
-    age: 28,
-    email: 'zhangsan@example.com',
-    role: t('table.data.frontendDev'),
-    status: t('table.column.statusActive')
-  },
-  { id: 2, name: t('table.data.lisi'), age: 32, email: 'lisi@example.com', role: t('table.data.backendDev'), status: t('table.column.statusActive') },
-  { id: 3, name: t('table.data.wangwu'), age: 25, email: 'wangwu@example.com', role: t('table.data.pm'), status: t('table.column.statusActive') },
-  {
-    id: 4,
-    name: t('table.data.zhaoliu'),
-    age: 30,
-    email: 'zhaoliu@example.com',
-    role: t('table.data.uiDesigner'),
-    status: t('table.column.statusInactive')
-  },
-  {
-    id: 5,
-    name: t('table.data.qianqi'),
-    age: 27,
-    email: 'qianqi@example.com',
-    role: t('table.data.testEngineer'),
-    status: t('table.column.statusActive')
-  }
-])
+const sortData = ref<User[]>(createSampleUsers())
 
 const currentSortKey = ref('')
 const currentSortOrder = ref<'asc' | 'desc' | ''>('')
@@ -311,25 +282,9 @@ const treeColumns: SeeTableColumn<TreeNode>[] = [
 ]
 
 // ========== Phase 4: 分页 ==========
-const paginationData = ref(
-  Array.from({ length: 88 }, (_, i) => ({
-    id: i + 1,
-    name: t('table.column.userLabel', { index: i + 1 }),
-    age: 20 + (i % 30),
-    email: `user${i + 1}@example.com`,
-    role: genRoles[i % 5],
-    status: i % 4 === 3 ? t('table.column.statusInactive') : t('table.column.statusActive')
-  }))
-)
+const paginationData = ref(createUserRows(88))
 
-const paginationColumns: SeeTableColumn[] = [
-  { key: 'id', title: 'ID', width: 80, align: 'center' },
-  { key: 'name', title: t('table.column.name'), width: 120 },
-  { key: 'age', title: t('table.column.age'), width: 80, align: 'center' },
-  { key: 'email', title: t('table.column.email'), width: 240 },
-  { key: 'role', title: t('table.column.position'), width: 150 },
-  { key: 'status', title: t('table.column.status'), width: 100, align: 'center' }
-]
+const paginationColumns = createUserColumns()
 
 const handlePageChange = (data: { current: number; pageSize: number }) => {
   lastEvent.value = t('table.event.pageChange', { current: data.current, pageSize: data.pageSize })
@@ -346,16 +301,7 @@ const comboColumns: SeeTableColumn<User>[] = [
   { key: 'status', title: t('table.column.status'), width: 100, align: 'center' }
 ]
 
-const comboData = ref(
-  Array.from({ length: 30 }, (_, i) => ({
-    id: i + 1,
-    name: t('table.column.userLabel', { index: i + 1 }),
-    age: 20 + (i % 30),
-    email: `user${i + 1}@example.com`,
-    role: genRoles[i % 5],
-    status: i % 4 === 3 ? t('table.column.statusInactive') : t('table.column.statusActive')
-  }))
-)
+const comboData = ref(createUserRows(30))
 
 const comboSelectedKeys = ref<number[]>([])
 
@@ -364,25 +310,9 @@ const handleComboSelectionChange = (keys: Array<string | number>) => {
 }
 
 // ========== Phase 5: 虚拟行 ==========
-const virtualData = ref(
-  Array.from({ length: 1000 }, (_, i) => ({
-    id: i + 1,
-    name: t('table.column.userLabel', { index: i + 1 }),
-    age: 20 + (i % 30),
-    email: `user${i + 1}@example.com`,
-    role: genRoles[i % 5],
-    status: i % 4 === 3 ? t('table.column.statusInactive') : t('table.column.statusActive')
-  }))
-)
+const virtualData = ref(createUserRows(1000))
 
-const virtualColumns: SeeTableColumn[] = [
-  { key: 'id', title: 'ID', width: 80, align: 'center' },
-  { key: 'name', title: t('table.column.name'), width: 120 },
-  { key: 'age', title: t('table.column.age'), width: 80, align: 'center' },
-  { key: 'email', title: t('table.column.email'), width: 240 },
-  { key: 'role', title: t('table.column.position'), width: 150 },
-  { key: 'status', title: t('table.column.status'), width: 100, align: 'center' }
-]
+const virtualColumns = createUserColumns()
 
 // ========== Phase 5: 固定列 ==========
 const fixedColumnData = ref(
