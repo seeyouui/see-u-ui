@@ -6,6 +6,7 @@
 import { ref, provide, reactive, toRaw } from 'vue'
 import type { FormRule, FormItemInstance, FormContext, ValidateResult } from '../../shared/form-types'
 import { formKey } from '../../shared/form-keys'
+import { discardFieldIndex } from '../../shared/field-registration'
 import { sameFieldInput, validateForm } from '../../shared/validate'
 
 export interface UseFormOptions {
@@ -32,7 +33,7 @@ export interface UseFormOptions {
 }
 
 export function useForm(options: UseFormOptions) {
-  /** 子字段实例列表 */
+  /** 保持 useForm 返回的字段列表可变，调用方可以替换数组或直接修改字段名。 */
   const fields = ref<FormItemInstance[]>([])
 
   /** 深拷贝值（带错误保护） */
@@ -50,6 +51,7 @@ export function useForm(options: UseFormOptions) {
 
   /** 添加字段 */
   const addField = (field: FormItemInstance) => {
+    discardFieldIndex(addField)
     if (field.field && !fields.value.find((f) => f.field === field.field)) {
       fields.value.push(field)
     }
@@ -57,6 +59,7 @@ export function useForm(options: UseFormOptions) {
 
   /** 移除字段 */
   const removeField = (field: FormItemInstance) => {
+    discardFieldIndex(addField)
     const index = fields.value.findIndex((f) => f.field === field.field)
     if (index > -1) {
       fields.value.splice(index, 1)

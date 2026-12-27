@@ -5,6 +5,7 @@
 import { ref, inject, onMounted, onBeforeUnmount, computed } from 'vue'
 import type { FormRule, ValidateStatus, FormItemInstance, ValidateResult } from '../../shared/form-types'
 import { formKey } from '../../shared/form-keys'
+import { registerBoundField } from '../../shared/field-registration'
 import { sameFieldInput, validateField as runValidate } from '../../shared/validate'
 
 export interface UseFieldOptions {
@@ -183,7 +184,7 @@ export function useField(options: UseFieldOptions) {
 
   /** 注册到 Form */
   onMounted(() => {
-    form?.addField(fieldInstance)
+    if (form != null) registerBoundField(form, fieldInstance)
   })
 
   /** 从 Form 注销 */
