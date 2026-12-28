@@ -118,6 +118,19 @@ describe('SeeFilter', () => {
     wrapper.unmount()
   })
 
+  it('checks indexed options even when the array subclass has a custom iterator', async () => {
+    class Options extends Array<FilterGroup['options'][number]> {
+      [Symbol.iterator]() {
+        return [].values()
+      }
+    }
+    const options = new Options(...groups[1].options)
+    const wrapper = mountFilter({ groups: [{ ...groups[1], options }], modelValue: { tag: ['hot'] } })
+    await nextTick()
+    expect(qa('.see-filter__option').map((row) => row.getAttribute('aria-pressed'))).toEqual(['true', 'false'])
+    wrapper.unmount()
+  })
+
   it('ignores disabled options', async () => {
     mountFilter()
     await nextTick()

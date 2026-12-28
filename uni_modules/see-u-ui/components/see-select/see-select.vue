@@ -147,7 +147,7 @@
  * @property {String}                   valueKey         选项值的键名（默认 'value'）
  * @property {String}                   labelKey         选项标签的键名（默认 'label'）
  */
-import { ref, computed, inject, nextTick, onBeforeUnmount, watch } from 'vue'
+import { ref, computed, inject, nextTick, onBeforeUnmount, watch, reactive, shallowReactive, toRaw } from 'vue'
 import { useField } from '../../utils/hooks/useField'
 import { unselectedValues } from '../../utils/shared/option-selection'
 import { useVirtualWindow } from '../../utils/hooks/useVirtualWindow'
@@ -576,12 +576,29 @@ function handleSearchConfirm(): void {
   // 搜索确认时的回调，可根据需要扩展
 }
 
+// 只合并普通数组的查找。保留只读包装、子类和自定义 includes 的查找语义。
+function selectionSource(values: (string | number)[]) {
+  let raw: (string | number)[]
+  try {
+    raw = toRaw(values)
+    if (Object.getPrototypeOf(raw) !== Array.prototype || Object.getOwnPropertyDescriptor(raw, 'includes')) return
+    if (raw !== values && reactive(raw) !== values && shallowReactive(raw) !== values) return
+  } catch {
+    // 自定义代理可能拒绝身份或属性检查。
+    return
+  }
+  if (raw.includes !== Array.prototype.includes) return
+  // Vue 3.4 逐项、3.5 按数组追踪 includes。空区间只收集依赖，避免在查找前重复触发 getter。
+  if (raw !== values) values.includes(0, Infinity)
+  return raw
+}
+
 /** 每次渲染只计算一次每行的选中状态，插槽仍接收原始选项。 */
 function optionRows(options: DisplayOption[]) {
   const values = selectedValues.value
   const rows = options.map((item) => ({ item, value: optionValue(item), selected: false }))
-  // 小列表和虚拟窗口直接查找，分组标题不参与选中判断。
-  const missing = values.length > 32 && rows.length > 32 ? unselectedValues(rows, values, (row) => row.item.isGroup) : null
+  const source = values.length > 32 && rows.length > 32 ? selectionSource(values) : null
+  const missing = source && unselectedValues(rows, source, (row) => row.item.isGroup)
   for (const row of rows) {
     row.selected = !row.item.isGroup && (missing ? !missing.has(row.value) : values.includes(row.value))
   }

@@ -4,11 +4,6 @@ type Key = string | number
 export function unselectedValues<T extends { value: Key }>(rows: T[], selected: Key[], skip?: (row: T) => boolean | undefined) {
   const missing = new Set<Key>()
   for (const row of rows) if (!skip?.(row)) missing.add(row.value)
-  if (missing.size) {
-    for (const value of selected) {
-      missing.delete(value)
-      if (!missing.size) break
-    }
-  }
+  for (let i = 0, n = selected.length; i < n && missing.size; i++) missing.delete(selected[i])
   return missing
 }

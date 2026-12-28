@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-27T18:11:15.858Z",
+  "generatedAt": "2026-12-28T01:09:41.933Z",
   "total": 213,
   "withMeta": 213,
   "components": [
@@ -9191,7 +9191,7 @@
           "code": "<see-filter v-model:show=\"show\" :groups=\"groups\" v-model=\"values\" @on-confirm=\"onConfirm\" />"
         },
         {
-          "title": "多选分组",
+          "title": "多选分组。按 options 数组的顺序显示选项，根据 value 判断勾选状态",
           "code": "<see-filter :show=\"true\" :groups=\"multiGroups\" />"
         },
         {
@@ -20629,7 +20629,7 @@
           "code": "<see-select v-model=\"value\" :options=\"options\" placeholder=\"请选择\" @on-change=\"handleChange\" />"
         },
         {
-          "title": "多选可搜索",
+          "title": "多选可搜索。按 list.includes(value) 判断勾选状态，原地替换响应式数组中的值也会更新勾选",
           "code": "<see-select v-model=\"list\" :options=\"options\" is-multiple is-filterable is-clearable />"
         },
         {

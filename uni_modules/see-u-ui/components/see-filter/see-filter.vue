@@ -157,7 +157,11 @@ watch(
 
 function optionRows({ name, type, options }: FilterGroup) {
   const cur = draft.value[name]
-  const rows = options.map((opt) => ({ opt, value: opt.value, active: false }))
+  // 与 v-for 相同，按数字下标读取选项，不沿用数组子类的迭代顺序。
+  const rows = Array.from({ length: options.length }, (_, i) => {
+    const opt = options[i]
+    return { opt, value: opt.value, active: false }
+  })
   if (type === 'multiple' && Array.isArray(cur)) {
     const missing = unselectedValues(rows, cur)
     for (const row of rows) row.active = !missing.has(row.value)
