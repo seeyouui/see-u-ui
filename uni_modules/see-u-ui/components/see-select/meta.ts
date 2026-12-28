@@ -6,7 +6,10 @@ export default defineMeta('see-select', {
   description: '下拉选择器,支持单选/多选、搜索过滤、远程搜索、分组、清除及标签数限制,options 用 label/value 结构',
   examples: [
     ['基本使用', '<see-select v-model="value" :options="options" placeholder="请选择" @on-change="handleChange" />'],
-    ['多选可搜索', '<see-select v-model="list" :options="options" is-multiple is-filterable is-clearable />'],
+    [
+      '多选可搜索。按 list.includes(value) 判断勾选状态，原地替换响应式数组中的值也会更新勾选',
+      '<see-select v-model="list" :options="options" is-multiple is-filterable is-clearable />'
+    ],
     [
       '自定义选项字段。用 code 判断选中状态并写入绑定数组，用 title 展示、搜索和显示标签，缺少自定义字段时回退到 value 和 label',
       '<see-select v-model="codes" :options="cities" value-key="code" label-key="title" is-multiple is-filterable />'

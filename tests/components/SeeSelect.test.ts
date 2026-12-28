@@ -100,6 +100,7 @@ describe('SeeSelect', () => {
     first.mockClear()
     await wrapper.get('.see-select__trigger').trigger('click')
     expect(first).toHaveBeenCalledTimes(1)
+    expect(first.mock.contexts[0]).toBe(values)
     const selected = () => wrapper.findAll('.see-select__option.is-selected').map((row) => row.text())
     expect(selected()).toEqual(children.filter(({ value }) => value % 2 === 0).map(({ label }) => label))
     modelValue[1] = 1
@@ -110,18 +111,41 @@ describe('SeeSelect', () => {
     wrapper.unmount()
   })
 
+  it.each(['iterator', 'includes', 'proxy'])('preserves array membership with a custom %s', async (method) => {
+    const options = Array.from({ length: 33 }, (_, value) => ({ value, label: String(value) }))
+    let values = options.map(({ value }) => value + 32)
+    if (method === 'iterator') values[Symbol.iterator] = () => [0].values()
+    else if (method === 'includes') values.includes = (value) => value === 0
+    else {
+      values = new Proxy(values, {
+        get: (target, key, receiver) => (key === 'includes' ? (value: number) => value === 0 : Reflect.get(target, key, receiver))
+      })
+    }
+    const wrapper = mount(SeeSelect, { props: { options, isMultiple: true, modelValue: reactive(values), maxTagCount: 0 } })
+    await wrapper.get('.see-select__trigger').trigger('click')
+    const selected = wrapper.findAll('.see-select__option.is-selected').map((row) => row.text())
+    expect(selected).toEqual([method === 'iterator' ? '32' : '0'])
+    wrapper.unmount()
+  })
+
   it('stops scanning saved values once all remote results are checked', async () => {
     const values = Array.from({ length: 1000 }, (_, i) => i)
+    const modelValue = reactive(values)
     const last = vi.fn(() => 999)
     Object.defineProperty(values, 999, { get: last })
     const children = Array.from({ length: 40 }, (_, value) => ({ value, label: String(value) }))
     const wrapper = mount(SeeSelect, {
-      props: { options: [{ value: 'group', label: 'Group', children }], isRemote: true, isMultiple: true, maxTagCount: 0, modelValue: values }
+      props: { options: [{ value: 'group', label: 'Group', children }], isRemote: true, isMultiple: true, maxTagCount: 0, modelValue }
     })
     last.mockClear()
     await wrapper.get('.see-select__trigger').trigger('click')
     expect(wrapper.findAll('.see-select__option.is-selected')).toHaveLength(40)
     expect(last).not.toHaveBeenCalled()
+    // A reactive tail edit must still invalidate the render after an untracked head edit.
+    values[1] = -1
+    modelValue[998] = -2
+    await nextTick()
+    expect(wrapper.findAll('.see-select__option.is-selected')).toHaveLength(39)
     wrapper.unmount()
   })
 
