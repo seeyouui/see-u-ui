@@ -100,7 +100,7 @@ export function useScrollSpy(options: UseScrollSpyOptions = {}): UseScrollSpyRet
   // #ifdef H5
   let scrollEl: EventTarget | null = null
   const h5ScrollHandler = () => {
-    let st = 0
+    let st: number
     if (scrollEl && scrollEl !== window) {
       st = (scrollEl as HTMLElement).scrollTop
     } else {

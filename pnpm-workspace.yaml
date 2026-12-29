@@ -1,0 +1,47 @@
+packages:
+  - .
+
+allowBuilds:
+  '@parcel/watcher': false
+  core-js-pure: false
+  esbuild: true
+
+# Allow only these verified releases during the default 24-hour waiting period.
+minimumReleaseAgeExclude:
+  - adm-zip@0.7.2
+  - '@isaacs/nonrecursive-glob-match@1.1.14'
+  - '@typescript-eslint/eslint-plugin@8.79.0'
+  - '@typescript-eslint/parser@8.79.0'
+  - '@typescript-eslint/project-service@8.79.0'
+  - '@typescript-eslint/scope-manager@8.79.0'
+  - '@typescript-eslint/tsconfig-utils@8.79.0'
+  - '@typescript-eslint/type-utils@8.79.0'
+  - '@typescript-eslint/types@8.79.0'
+  - '@typescript-eslint/typescript-estree@8.79.0'
+  - '@typescript-eslint/utils@8.79.0'
+  - '@typescript-eslint/visitor-keys@8.79.0'
+  - glob@15.0.19
+  - minimatch@11.0.30
+  - path-scurry@4.1.8
+
+overrides:
+  # Match uni-app's transitive H5 tools to this project's Vue and Vite.
+  '@vue/server-renderer@3.4.21': 3.5.48
+  '@vitejs/plugin-basic-ssl@1.2.0': 2.3.0
+
+  # Apply fixes only to the affected transitive pins in the uni-app toolchain.
+  '@babel/core@7.25.2': 7.29.21
+  # The bundled vue-i18n runtime imports handleFlatJson and getLocaleChain from 9.1.
+  '@intlify/core-base@9.1.9': 9.1.11
+  '@intlify/shared@9.1.9': 9.1.10
+  '@intlify/vue-devtools@9.1.9': 9.1.10
+  '@intlify/message-resolver@9.1.10': 9.1.11
+  'adm-zip@0.5.16': 0.7.2
+  'esbuild@0.20.2': 0.28.2
+  'postcss@8.5.6': 8.5.35
+  'postcss-selector-parser@6.1.2': 6.1.6
+  'source-map-js@1.2.1': 1.2.4
+
+  # js-beautify and editorconfig still resolve older glob and minimatch lines.
+  'glob@13.0.7': 15.0.19
+  'minimatch@10.2.6': 11.0.30

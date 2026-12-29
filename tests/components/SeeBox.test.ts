@@ -161,8 +161,7 @@ describe('SeeBox 组件测试', () => {
         props: { direction: 'column' },
         slots: { default: 'content' }
       })
-      const style = wrapper.find('.see-box').attributes('style')
-      expect(style).toContain('flex-direction: column')
+      expect(wrapper.get<HTMLElement>('.see-box').element.style.flexDirection).toBe('column')
     })
 
     it('应该应用 direction row', () => {
@@ -170,8 +169,7 @@ describe('SeeBox 组件测试', () => {
         props: { direction: 'row' },
         slots: { default: 'content' }
       })
-      const style = wrapper.find('.see-box').attributes('style')
-      expect(style).toContain('flex-direction: row')
+      expect(wrapper.get<HTMLElement>('.see-box').element.style.flexDirection).toBe('row')
     })
 
     it('应该应用 justify', () => {
@@ -206,8 +204,7 @@ describe('SeeBox 组件测试', () => {
         props: { wrap: 'wrap' },
         slots: { default: 'content' }
       })
-      const style = wrapper.find('.see-box').attributes('style')
-      expect(style).toContain('flex-wrap: wrap')
+      expect(wrapper.get<HTMLElement>('.see-box').element.style.flexWrap).toBe('wrap')
     })
   })
 

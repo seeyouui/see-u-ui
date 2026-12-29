@@ -180,7 +180,7 @@ const handleScroll = (scrollPos?: number) => {
       const height = contentHeight.value || content?.height || placeholder.height || 0
       const pos = typeof scrollPos === 'number' ? scrollPos : Math.max(0, isBottomMode.value ? placeholder.top : -placeholder.top + props.offsetTop)
 
-      let nextFixed = false
+      let nextFixed: boolean
       let nextTop = props.offsetTop
       let nextBottom = props.offsetBottom ?? 0
 

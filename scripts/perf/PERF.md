@@ -160,11 +160,12 @@ Honest caveats:
 P3 auto-enabled virtualization when `height`/`maxHeight` were omitted, forcing a `400px` viewport. That changed natural-height full rendering for existing large tables.
 
 Measured in that short-lived state (jsdom):
-| Scenario | median ms |
-|----------|----------:|
-| Auto, no height, 1000 rows | 10.431 |
-| Explicit `virtual: false`, no height, 1000 | 1177.461 |
-| Apparent speedup | ~112.9x |
+
+| Scenario                                   | median ms |
+| ------------------------------------------ | --------: |
+| Auto, no height, 1000 rows                 |    10.431 |
+| Explicit `virtual: false`, no height, 1000 |  1177.461 |
+| Apparent speedup                           |   ~112.9x |
 
 **Decision:** not a valid backward-compatible speedup. **Do not count toward the 100x target.** Restored P2 rule: omit-`virtual` auto-enables only when `height`/`maxHeight` is set. Explicit `virtual: true` without height still uses the pre-existing 400px default.
 

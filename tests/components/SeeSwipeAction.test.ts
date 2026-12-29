@@ -68,6 +68,18 @@ describe('SeeSwipeAction 组件测试', () => {
   })
 
   describe('Expose 方法', () => {
+    it('未指定 name 的两个实例使用不同的互斥标识', () => {
+      const first = mount(SeeSwipeAction, { props: { rightActions: right } })
+      const second = mount(SeeSwipeAction, { props: { rightActions: right } })
+      first.vm.open('right')
+      second.vm.open('right')
+      const calls = vi.mocked(uni.$emit).mock.calls.filter(([event]) => event === 'see:swipe:close-others')
+      expect(calls).toHaveLength(2)
+      expect(calls[0][1]).not.toBe(calls[1][1])
+      first.unmount()
+      second.unmount()
+    })
+
     it('暴露 open / close 方法', () => {
       const wrapper = mount(SeeSwipeAction, { props: { rightActions: right } })
       const vm = wrapper.vm as any

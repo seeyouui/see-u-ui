@@ -5,7 +5,7 @@ import { SeeLoadingPage } from '../../uni_modules/see-u-ui/components/see-loadin
 describe('SeeLoadingPage', () => {
   it('shows loading mask when loading is true (default)', () => {
     const wrapper = mount(SeeLoadingPage)
-    expect(wrapper.find('.see-loading-page__mask').isVisible()).toBe(true)
+    expect(wrapper.get<HTMLElement>('.see-loading-page__mask').element.style.display).not.toBe('none')
     // 内容区域始终渲染（保留页面状态），由遮罩覆盖
     expect(wrapper.find('.see-loading-page__body').exists()).toBe(true)
   })
@@ -17,7 +17,7 @@ describe('SeeLoadingPage', () => {
         default: '<div class="test-content">Hello</div>'
       }
     })
-    expect(wrapper.find('.see-loading-page__mask').isVisible()).toBe(false)
+    expect(wrapper.get<HTMLElement>('.see-loading-page__mask').element.style.display).toBe('none')
     expect(wrapper.find('.see-loading-page__body').exists()).toBe(true)
     expect(wrapper.find('.test-content').text()).toBe('Hello')
   })

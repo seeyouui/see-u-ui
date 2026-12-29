@@ -12,16 +12,7 @@ export interface RouteOptions {
   events?: Record<string, (...args: any[]) => any>
   /** 页面动画类型（仅 APP 有效） */
   animationType?:
-    | 'auto'
-    | 'none'
-    | 'slide-in-right'
-    | 'slide-in-left'
-    | 'slide-out-right'
-    | 'slide-out-left'
-    | 'fade-in'
-    | 'zoom-out'
-    | 'zoom-fade-out'
-    | 'pop-out'
+    'auto' | 'none' | 'slide-in-right' | 'slide-in-left' | 'slide-out-right' | 'slide-out-left' | 'fade-in' | 'zoom-out' | 'zoom-fade-out' | 'pop-out'
 }
 
 /**

@@ -42,8 +42,9 @@ export interface UsePopoverPositionOptions {
  * rpx 转 px
  */
 function rpxToPx(rpx: number): number {
-  let screenWidth = 375
+  let screenWidth: number
   // #ifdef H5
+  // eslint-disable-next-line no-useless-assignment -- H5 与 uni.getSystemInfoSync 分支互斥
   screenWidth = window.innerWidth || 375
   // #endif
   // #ifndef H5
@@ -87,11 +88,13 @@ export function usePopoverPosition(options: UsePopoverPositionOptions) {
    * 检查位置是否超出屏幕边界
    */
   const isOutOfBounds = (top: number, left: number, width: number, height: number): boolean => {
-    let screenWidth = 375
-    let screenHeight = 667
+    let screenWidth: number
+    let screenHeight: number
     // #ifdef H5
+    /* eslint-disable no-useless-assignment -- H5 与 uni.getSystemInfoSync 分支互斥 */
     screenWidth = window.innerWidth
     screenHeight = window.innerHeight
+    /* eslint-enable no-useless-assignment */
     // #endif
     // #ifndef H5
     const systemInfo = uni.getSystemInfoSync()

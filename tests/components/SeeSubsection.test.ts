@@ -196,9 +196,12 @@ describe('SeeSubsection keyboard, a11y and edge cases', () => {
 
   it('sizes the pill slider by the visible options when entries are hidden', () => {
     const w = mountWithProps(SeeSubsection, { modelValue: 'c', options: [opts[0], null, opts[2], opts[3]] as any, type: 'pill' })
-    const style = w.find('.see-subsection__slider').attributes('style') || ''
-    expect(style).toMatch(/(\/ 3\))|(0\.3333\d* \* \(100% - 8rpx\))/)
-    expect(style).toContain('* 1)')
+    const style = w.get<HTMLElement>('.see-subsection__slider').element.style
+    const expected = document.createElement('div').style
+    expected.width = 'calc((100% - 8rpx) / 3)'
+    expect(expected.width).toBeTruthy()
+    expect(style.width).toBe(expected.width)
+    expect(style.transform).toBe(`translateX(${expected.width})`)
   })
 
   it('hides the pill slider when modelValue matches no option', () => {

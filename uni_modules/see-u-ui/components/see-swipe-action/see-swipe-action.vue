@@ -73,7 +73,7 @@
  * @event {Function} onOpen 滑动打开时触发
  * @event {Function} onClose 关闭时触发
  */
-import { ref, computed, watch, onMounted, onBeforeUnmount, type CSSProperties } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount, getCurrentInstance, type CSSProperties } from 'vue'
 import { raf, cancelRaf, type RafHandle } from '../../utils/shared/raf'
 import type { SeeSwipeActionProps, SeeSwipeActionEmits, SwipeActionItem } from './type'
 
@@ -81,9 +81,6 @@ defineOptions({ name: 'SeeSwipeAction' })
 
 /** 互斥事件名 */
 const CLOSE_OTHERS_EVENT = 'see:swipe:close-others'
-
-/** 全局实例计数器（用于默认 name） */
-let instanceCounter = 0
 
 const props = withDefaults(defineProps<SeeSwipeActionProps>(), {
   leftActions: () => [],
@@ -102,7 +99,7 @@ const emit = defineEmits<SeeSwipeActionEmits>()
 // ==================== 实例标识 ====================
 
 /** 唯一实例 ID（用于互斥，当 name 为空时自动生成） */
-const instanceId = `__swipe_${++instanceCounter}`
+const instanceId = `__swipe_${getCurrentInstance()?.uid}`
 /** 用于互斥的标识符 */
 const effectiveName = computed(() => (props.name !== '' && props.name !== undefined ? props.name : instanceId))
 

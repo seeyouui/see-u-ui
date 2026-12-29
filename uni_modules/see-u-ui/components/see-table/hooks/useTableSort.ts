@@ -83,7 +83,7 @@ export function useTableSort<T = unknown>(options: UseTableSortOptions<T>): UseT
       if (aVal === null || aVal === undefined) return 1
       if (bVal === null || bVal === undefined) return -1
 
-      let result = 0
+      let result: number
       if (typeof aVal === 'number' && typeof bVal === 'number') {
         result = aVal - bVal
       } else {
@@ -113,7 +113,7 @@ export function useTableSort<T = unknown>(options: UseTableSortOptions<T>): UseT
     const oldOrder = currentSortOrder.value
 
     // 三态切换：无 → asc → desc → 无
-    let newOrder: 'asc' | 'desc' | '' = ''
+    let newOrder: 'asc' | 'desc' | ''
     if (oldKey !== key || oldOrder === '') {
       newOrder = 'asc'
     } else if (oldOrder === 'asc') {

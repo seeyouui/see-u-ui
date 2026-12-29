@@ -60,7 +60,7 @@ const scorePassword = (pwd: string): { level: PasswordStrengthLevel; score: numb
   if (/[^A-Za-z0-9]/.test(pwd)) score += 20
   score = Math.min(100, score)
 
-  let level: PasswordStrengthLevel = 1
+  let level: PasswordStrengthLevel
   if (score >= 85) level = 4
   else if (score >= 65) level = 3
   else if (score >= 40) level = 2

@@ -162,9 +162,7 @@ describe('SeeIcon 组件测试', () => {
         customFont: 'MyIconFont'
       })
       const icon = wrapper.find('.see-icon')
-      const styles = icon.attributes('style') || ''
-      // 浏览器可能会将单引号转换为双引号
-      expect(styles).toMatch(/font-family:\s*['"]MyIconFont['"]/)
+      expect((icon.element as HTMLElement).style.fontFamily).toBe('MyIconFont')
     })
   })
 
@@ -240,8 +238,7 @@ describe('SeeIcon 组件测试', () => {
       expect(styles).toContain('font-size: 32px')
       // 浏览器可能会将十六进制颜色转换为 RGB 格式
       expect(styles).toMatch(/color:\s*(#7232dd|rgb\(114,\s*50,\s*221\))/)
-      // 浏览器可能会将单引号转换为双引号
-      expect(styles).toMatch(/font-family:\s*['"]MyFont['"]/)
+      expect((icon.element as HTMLElement).style.fontFamily).toBe('MyFont')
     })
   })
 })
