@@ -26768,7 +26768,7 @@
               "name": "name",
               "value": {
                 "kind": "expression",
-                "type": "| 'fade'"
+                "type": "'fade' | 'fade-up' | 'fade-down' | 'fade-left' | 'fade-right' | 'slide-up' | 'slide-down' | 'slide-left' | 'slide-right' | 'zoom' | 'zoom-fade'"
               },
               "description": "动画类型",
               "default": "'fade'"
