@@ -1,23 +1,9 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick, defineComponent, h } from 'vue'
+import { nextTick, h } from 'vue'
+import { PopupStub } from '../PopupStub'
 import SeeTimeSelect from '../../uni_modules/see-u-ui/components/see-time-select/see-time-select.vue'
 import SeeForm from '../../uni_modules/see-u-ui/components/see-form/see-form.vue'
-
-/** Inline stub so Teleport/v-show does not hide slot content from the wrapper tree */
-const PopupStub = defineComponent({
-  name: 'SeePopup',
-  props: {
-    show: { type: Boolean, default: false },
-    position: { type: String, default: 'bottom' },
-    isRound: { type: Boolean, default: true },
-    isSafeArea: { type: Boolean, default: true }
-  },
-  emits: ['update:show', 'onOpen', 'onClose'],
-  setup(props, { slots }) {
-    return () => (props.show ? h('div', { class: 'stub-popup' }, slots.default ? slots.default() : []) : null)
-  }
-})
 
 function mountTimeSelect(props: Record<string, unknown> = {}) {
   return mount(SeeTimeSelect, {

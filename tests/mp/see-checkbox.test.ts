@@ -5,10 +5,10 @@
  */
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { h, nextTick, defineComponent, provide, ref } from 'vue'
+import { h, nextTick, defineComponent, ref } from 'vue'
 import SeeCheckbox from '../../uni_modules/see-u-ui/components/see-checkbox/see-checkbox.vue'
 import SeeCheckboxGroup from '../../uni_modules/see-u-ui/components/see-checkbox-group/see-checkbox-group.vue'
-import { formKey } from '../../uni_modules/see-u-ui/utils/shared/form-keys'
+import SeeForm from '../../uni_modules/see-u-ui/components/see-form/see-form.vue'
 
 const group = (props: Record<string, unknown>, labels: string[] = ['a', 'b', 'c']) =>
   mount(SeeCheckboxGroup, {
@@ -85,39 +85,15 @@ describe('SeeCheckbox (MP-WEIXIN)', () => {
   })
 
   it('继承父级 Form 的禁用 / 只读状态', async () => {
-    const Host = defineComponent({
-      components: { SeeCheckbox },
-      props: { disabled: Boolean, readonly: Boolean },
-      setup(props) {
-        provide(formKey, {
-          props: {
-            get isDisabled() {
-              return props.disabled
-            },
-            get isReadonly() {
-              return props.readonly
-            }
-          }
-        } as any)
-      },
-      template: '<SeeCheckbox />'
-    })
-    for (const props of [
-      { disabled: true, readonly: false },
-      { disabled: false, readonly: true }
-    ]) {
-      const hst = mount(Host, { props })
+    for (const state of [{ isDisabled: true }, { isReadonly: true }]) {
+      const hst = mount(SeeForm, { props: { model: {}, ...state }, slots: { default: () => h(SeeCheckbox) } })
       const c = hst.find('.see-checkbox')
       expect(c.attributes('aria-disabled')).toBe('true')
       expect(c.attributes('tabindex')).toBe('-1')
+      if (state.isReadonly) expect(c.attributes('aria-readonly')).toBe('true')
       await c.trigger('click')
       expect(hst.findComponent(SeeCheckbox).emitted('update:modelValue')).toBeUndefined()
     }
-    expect(
-      mount(Host, { props: { readonly: true } })
-        .find('.see-checkbox')
-        .attributes('aria-readonly')
-    ).toBe('true')
   })
 
   it('小程序端不处理键盘事件', async () => {

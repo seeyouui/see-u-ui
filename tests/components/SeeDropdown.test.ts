@@ -1,19 +1,23 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { defineComponent, h } from 'vue'
+import { defineComponent, h, ref, type PropType } from 'vue'
 import SeeDropdown from '../../uni_modules/see-u-ui/components/see-dropdown/see-dropdown.vue'
+import type { SeeDropdownItemProps } from '../../uni_modules/see-u-ui/components/see-dropdown/type'
 import SeeDropdownItem from '../../uni_modules/see-u-ui/components/see-dropdown-item/see-dropdown-item.vue'
 
-// 创建一个包装组件
+type MenuItem = SeeDropdownItemProps & { hidden?: boolean }
+
+const menuItems = (sort: Partial<MenuItem> = {}): MenuItem[] => [
+  { name: 'sort', title: '排序', ...sort },
+  { name: 'filter', title: '筛选' }
+]
+
 const TestWrapper = defineComponent({
   props: {
     dropdownProps: { type: Object, default: () => ({}) },
     itemConfigs: {
-      type: Array,
-      default: () => [
-        { name: 'sort', title: '排序' },
-        { name: 'filter', title: '筛选' }
-      ]
+      type: Array as PropType<MenuItem[]>,
+      default: () => menuItems()
     }
   },
   setup(props, { expose }) {
@@ -30,22 +34,12 @@ const TestWrapper = defineComponent({
         SeeDropdown,
         { ref: dropdownRef, ...props.dropdownProps },
         {
-          menu: () =>
-            props.itemConfigs.map((cfg: any) =>
-              h(SeeDropdownItem, {
-                name: cfg.name,
-                title: cfg.title,
-                isDisabled: cfg.isDisabled,
-                menuType: cfg.menuType
-              })
-            ),
-          panels: () => props.itemConfigs.map((cfg: any) => h('view', { class: `panel-${cfg.name}`, key: cfg.name }, `${cfg.title}面板内容`))
+          menu: () => props.itemConfigs.map(({ hidden, ...item }) => (hidden ? null : h(SeeDropdownItem, item))),
+          panels: () => props.itemConfigs.map((cfg) => h('view', { class: `panel-${cfg.name}`, key: cfg.name }, `${cfg.title}面板内容`))
         }
       )
   }
 })
-
-import { ref } from 'vue'
 
 // 面板容器使用 v-show（关闭后保留面板内部状态），通过内联 display 判断可见性
 const isPanelsVisible = (wrapper: { find: (selector: string) => any }) => {
@@ -346,29 +340,12 @@ describe('SeeDropdown open state, Escape and a11y', () => {
 })
 
 describe('SeeDropdown dynamic items', () => {
-  const Dynamic = defineComponent({
-    props: {
-      showSort: { type: Boolean, default: true },
-      sortDisabled: { type: Boolean, default: false }
-    },
-    setup(props) {
-      return () =>
-        h(SeeDropdown, null, {
-          menu: () => [
-            props.showSort ? h(SeeDropdownItem, { name: 'sort', title: '排序', isDisabled: props.sortDisabled }) : null,
-            h(SeeDropdownItem, { name: 'filter', title: '筛选' })
-          ],
-          panels: () => [h('view', { class: 'panel-sort' }, 'sort'), h('view', { class: 'panel-filter' }, 'filter')]
-        })
-    }
-  })
-
   it('closes the panel and overlay when the open item is removed', async () => {
-    const wrapper = mount(Dynamic)
+    const wrapper = mount(TestWrapper)
     await wrapper.findAll('.see-dropdown-item')[0].trigger('tap')
     await wrapper.vm.$nextTick()
     expect(isPanelsVisible(wrapper)).toBe(true)
-    await wrapper.setProps({ showSort: false })
+    await wrapper.setProps({ itemConfigs: menuItems({ hidden: true }) })
     await wrapper.vm.$nextTick()
     expect(isPanelsVisible(wrapper)).toBe(false)
     expect(wrapper.find('.see-dropdown__overlay').exists()).toBe(false)
@@ -376,20 +353,20 @@ describe('SeeDropdown dynamic items', () => {
   })
 
   it('keeps another open panel when a closed item is removed', async () => {
-    const wrapper = mount(Dynamic)
+    const wrapper = mount(TestWrapper)
     await wrapper.findAll('.see-dropdown-item')[1].trigger('tap')
     await wrapper.vm.$nextTick()
-    await wrapper.setProps({ showSort: false })
+    await wrapper.setProps({ itemConfigs: menuItems({ hidden: true }) })
     await wrapper.vm.$nextTick()
     expect(isPanelsVisible(wrapper)).toBe(true)
   })
 
   it('closes the panel when the open item becomes disabled', async () => {
-    const wrapper = mount(Dynamic)
+    const wrapper = mount(TestWrapper)
     await wrapper.findAll('.see-dropdown-item')[0].trigger('tap')
     await wrapper.vm.$nextTick()
     expect(isPanelsVisible(wrapper)).toBe(true)
-    await wrapper.setProps({ sortDisabled: true })
+    await wrapper.setProps({ itemConfigs: menuItems({ isDisabled: true }) })
     await wrapper.vm.$nextTick()
     expect(isPanelsVisible(wrapper)).toBe(false)
     ;(wrapper.findComponent(SeeDropdown).vm as any).open('sort')

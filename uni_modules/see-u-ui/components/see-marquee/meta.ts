@@ -11,6 +11,9 @@ export default defineMeta('see-marquee', {
       '向下滚动短内容，paused 设为 true 时暂停，恢复后从当前位置继续',
       '<see-marquee text="向下滚动" direction="down" :height="48" is-force-scroll :is-paused="paused" />'
     ],
-    ['自定义内容', '<see-marquee :gap="32"><see-tag>新品</see-tag><text> SeeYouUI </text></see-marquee>']
+    [
+      '动态插槽。H5 监听内容尺寸并重测，其他宿主在组件更新后重测。重测保留暂停状态',
+      '<see-marquee :gap="32"><see-tag>新品</see-tag><text>{{ announcement }}</text></see-marquee>'
+    ]
   ]
 })

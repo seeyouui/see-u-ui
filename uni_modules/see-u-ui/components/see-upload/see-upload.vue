@@ -213,7 +213,8 @@ watch(
 )
 
 /** 文件列表（模板渲染以内部副本为准） */
-const fileList = computed(() => innerList.value)
+// 保留公开的文件项类型，避免声明文件内联构建环境的 DOM File 实现。
+const fileList = computed<UploadFileItem[]>(() => innerList.value)
 
 /** 是否显示上传按钮 */
 const isShowUpload = computed(() => {

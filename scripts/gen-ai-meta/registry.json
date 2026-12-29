@@ -1,7 +1,7 @@
 {
   "library": "see-u-ui",
   "version": "1.3.3",
-  "generatedAt": "2026-12-28T01:09:41.933Z",
+  "generatedAt": "2026-12-29T04:04:52.852Z",
   "total": 213,
   "withMeta": 213,
   "components": [
@@ -9191,7 +9191,7 @@
           "code": "<see-filter v-model:show=\"show\" :groups=\"groups\" v-model=\"values\" @on-confirm=\"onConfirm\" />"
         },
         {
-          "title": "多选分组。按 options 数组的顺序显示选项，根据 value 判断勾选状态",
+          "title": "多选分组。按 options 数组的顺序显示选项，根据 value 判断勾选状态。使用 getter 时请在一次渲染内返回稳定的值",
           "code": "<see-filter :show=\"true\" :groups=\"multiGroups\" />"
         },
         {
@@ -14458,8 +14458,8 @@
           "code": "<see-marquee text=\"向下滚动\" direction=\"down\" :height=\"48\" is-force-scroll :is-paused=\"paused\" />"
         },
         {
-          "title": "自定义内容",
-          "code": "<see-marquee :gap=\"32\"><see-tag>新品</see-tag><text> SeeYouUI </text></see-marquee>"
+          "title": "动态插槽。H5 监听内容尺寸并重测，其他宿主在组件更新后重测。重测保留暂停状态",
+          "code": "<see-marquee :gap=\"32\"><see-tag>新品</see-tag><text>{{ announcement }}</text></see-marquee>"
         }
       ],
       "related": []
@@ -20641,7 +20641,7 @@
           "code": "<see-select v-model=\"ids\" :options=\"groups\" is-multiple :max-tag-count=\"2\" />"
         },
         {
-          "title": "折叠多选标签。显示前两项，+N 表示其余已选项，绑定值保留全部选项",
+          "title": "折叠多选标签。显示前两项和剩余数量 +N，仍会读取全部已选值。选项键在一次渲染内应保持稳定",
           "code": "<see-select v-model=\"ids\" :options=\"options\" is-multiple :max-tag-count=\"2\" />"
         },
         {
@@ -26200,6 +26200,10 @@
         {
           "title": "基本使用",
           "code": "<see-upload v-model=\"fileList\" accept=\"image\" :max-count=\"9\" @on-change=\"handleChange\" />"
+        },
+        {
+          "title": "自定义预览。插槽的 file 是 UploadFileItem，getFileList() 返回同类型的数组。H5 原始文件在 file.file 中",
+          "code": "<see-upload v-model=\"fileList\"><template #preview=\"{ file, index }\"><text>{{ file.name || index + 1 }}</text></template></see-upload>"
         },
         {
           "title": "自定义上传",
