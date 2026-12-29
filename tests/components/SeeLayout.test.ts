@@ -32,14 +32,12 @@ describe('SeeLayout 组件测试', () => {
   describe('样式', () => {
     it('应该应用 direction', () => {
       const wrapper = mount(SeeLayout, { props: { direction: 'column' } })
-      const style = wrapper.find('.see-layout').attributes('style')
-      expect(style).toContain('flex-direction: column')
+      expect(wrapper.get<HTMLElement>('.see-layout').element.style.flexDirection).toBe('column')
     })
 
     it('应该应用 wrap', () => {
       const wrapper = mount(SeeLayout, { props: { wrap: 'nowrap' } })
-      const style = wrapper.find('.see-layout').attributes('style')
-      expect(style).toContain('flex-wrap: nowrap')
+      expect(wrapper.get<HTMLElement>('.see-layout').element.style.flexWrap).toBe('nowrap')
     })
 
     it('应该应用 justify', () => {

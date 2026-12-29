@@ -16,34 +16,14 @@ export interface UseTeleportOptions {
 export function useTeleport(options: UseTeleportOptions = {}) {
   const { isEnabled = true, to = 'body' } = options
 
-  /**
-   * 是否已传送
-   * @description H5 平台支持 Teleport，其他平台使用 fixed 定位模拟
-   */
-  const isTeleported = computed(() => {
-    let result = false
-    // #ifdef H5
-    result = typeof isEnabled === 'boolean' ? isEnabled : isEnabled.value
-    // #endif
-    return result
-  })
+  // 非 H5 平台编译时会移除下面的赋值。
+  let isSupported = false
+  // #ifdef H5
+  isSupported = true
+  // #endif
 
-  const targetSelector = computed(() => {
-    let result = ''
-    // #ifdef H5
-    const teleported = typeof isEnabled === 'boolean' ? isEnabled : isEnabled.value
-    result = teleported ? to : ''
-    // #endif
-    return result
-  })
-
-  const isSupported = (() => {
-    let result = false
-    // #ifdef H5
-    result = true
-    // #endif
-    return result
-  })()
+  const isTeleported = computed(() => isSupported && (typeof isEnabled === 'boolean' ? isEnabled : isEnabled.value))
+  const targetSelector = computed(() => (isTeleported.value ? to : ''))
 
   return {
     isTeleported,

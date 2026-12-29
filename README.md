@@ -106,6 +106,8 @@ export function createApp() {
 
 ## 本地开发
 
+主库使用 Node.js 26 和 pnpm 12.31.0。依赖安装请遵循 `packageManager` 和锁文件。Vue 类型检查和组件元数据生成使用 TypeScript 6 的编译器 API，uni-app 及其类型按 Vue 3 正式版配套安装。
+
 ```bash
 pnpm install          # 安装依赖（CI 使用 --frozen-lockfile）
 pnpm test:run         # 运行单元测试（默认模拟 H5，可用 UNI_PLATFORM=MP-WEIXIN 切换条件编译平台）

@@ -15,7 +15,7 @@ describe('SeeBackTop', () => {
 
   it('默认隐藏（scrollTop < visibilityHeight）', () => {
     const wrapper = mount(SeeBackTop)
-    expect(wrapper.find('.see-backtop').isVisible()).toBe(false)
+    expect(wrapper.get<HTMLElement>('.see-backtop').element.style.display).toBe('none')
   })
 
   it('滚动超过阈值后显示', async () => {
@@ -25,7 +25,7 @@ describe('SeeBackTop', () => {
     window.dispatchEvent(new Event('scroll'))
     await nextFrame()
     await wrapper.vm.$nextTick()
-    expect(wrapper.find('.see-backtop').isVisible()).toBe(true)
+    expect(wrapper.get<HTMLElement>('.see-backtop').element.style.display).not.toBe('none')
   })
 
   it('点击触发 onClick 事件', async () => {
@@ -151,6 +151,6 @@ describe('SeeBackTop', () => {
     setScroll(500)
     window.dispatchEvent(new Event('scroll'))
     await nextFrame()
-    expect(wrapper.find('.see-backtop').isVisible()).toBe(false)
+    expect(wrapper.get<HTMLElement>('.see-backtop').element.style.display).toBe('none')
   })
 })

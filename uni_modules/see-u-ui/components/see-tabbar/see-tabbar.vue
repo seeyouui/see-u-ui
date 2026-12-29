@@ -146,6 +146,7 @@ const placeholderStyle = computed(() => {
   if (!props.safeAreaInsetBottom) {
     return { height: base }
   }
+  // eslint-disable-next-line no-useless-assignment -- 非 H5 平台直接使用安全区高度
   let bottom = `${safeAreaBottom.value}px`
   // #ifdef H5
   bottom = 'env(safe-area-inset-bottom)'

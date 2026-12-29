@@ -3,10 +3,11 @@
     "target": "es2017",
     "module": "esnext",
     "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
     "lib": ["es2017", "dom"],
     "jsx": "preserve",
     "types": ["@dcloudio/types", "vue", "vitest/globals"],
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./*"]
     },

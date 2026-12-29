@@ -35,8 +35,10 @@ describe('SeeScratchCard', () => {
   // ============================================================
 
   it('未传 canvasId 时自动生成唯一 ID', () => {
+    const clock = vi.spyOn(performance, 'now').mockReturnValue(100)
     const w1 = mount(SeeScratchCard)
     const w2 = mount(SeeScratchCard)
+    clock.mockRestore()
     const id1 = w1.find('canvas').attributes('canvas-id') || w1.find('canvas').attributes('id')
     const id2 = w2.find('canvas').attributes('canvas-id') || w2.find('canvas').attributes('id')
     expect(id1).toBeTruthy()

@@ -262,6 +262,7 @@ function handleInput(e: any) {
 function handlePaste(e: { clipboardData?: { getData: (type: string) => string } | null; detail?: { value: string; text?: string } }) {
   if (mergedDisabled.value || mergedReadonly.value) return
 
+  // eslint-disable-next-line no-useless-assignment -- H5 使用剪贴板，其他平台改用事件详情
   let pasted = (e.clipboardData?.getData('text') || '').trim()
   // #ifndef H5
   pasted = (e.detail?.value || e.detail?.text || '').trim()

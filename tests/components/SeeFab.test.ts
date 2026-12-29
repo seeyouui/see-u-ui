@@ -149,10 +149,8 @@ describe('SeeFab', () => {
       el.dispatchEvent(touchEvent('touchmove', [{ clientX: 300 - i * 4, clientY: 500 - i }]))
     }
     await flushFrame()
-    const style = wrapper.find('.see-fab').attributes('style') || ''
-    // after flush, left/top should be applied (drag mode)
-    expect(style).toMatch(/left:\s*\d+px/)
-    expect(style).toMatch(/top:\s*\d+px/)
+    expect(el.style.left).toMatch(/^\d+px$/)
+    expect(el.style.top).toMatch(/^\d+px$/)
     el.dispatchEvent(touchEvent('touchend', [{ clientX: 180, clientY: 470 }]))
     await nextTick()
     expect(wrapper.emitted('onDragEnd')).toBeTruthy()
@@ -241,8 +239,7 @@ describe('SeeFab drag lock, cleanup and keyboard', () => {
     expect(cancel).toHaveBeenCalled()
     cancel.mockRestore()
     await frame()
-    const style = w.find('.see-fab').attributes('style') || ''
-    expect(style).not.toMatch(/left:\s*\d/)
+    expect(el.style.left).not.toMatch(/^\d/)
     el.dispatchEvent(touchEvent('touchend', [{ clientX: 200, clientY: 450 }]))
     await nextTick()
     expect(w.emitted('onDragEnd')).toBeUndefined()
@@ -255,7 +252,7 @@ describe('SeeFab drag lock, cleanup and keyboard', () => {
     el.dispatchEvent(touchEvent('touchstart', []))
     el.dispatchEvent(touchEvent('touchmove', []))
     await frame()
-    expect(w.find('.see-fab').attributes('style') || '').not.toMatch(/left:\s*\d/)
+    expect(el.style.left).not.toMatch(/^\d/)
     el.dispatchEvent(touchEvent('touchstart', [{ clientX: 300, clientY: 500 }]))
     el.dispatchEvent(touchEvent('touchmove', []))
     await frame()

@@ -247,10 +247,10 @@ describe('SeeAffix lifecycle and re-measure', () => {
     const vm = wrapper.vm as unknown as { check: (n?: number) => void }
     vm.check(80)
     await flush()
-    expect(wrapper.find('.see-affix').attributes('style') || '').toContain('top: 0px')
+    expect(wrapper.get<HTMLElement>('.see-affix').element.style.top).toBe('0px')
     await wrapper.setProps({ offsetTop: 16 })
     await flush()
-    expect(wrapper.find('.see-affix').attributes('style') || '').toContain('top: 16px')
+    expect(wrapper.get<HTMLElement>('.see-affix').element.style.top).toBe('16px')
   })
 
   it('emits onChange(false) when disabled while fixed', async () => {

@@ -54,9 +54,12 @@ describe('SeeSubsection (MP-WEIXIN)', () => {
 
   it('pill 滑块按可见选项等分', () => {
     const w = mount(SeeSubsection, { props: { modelValue: 'c', options: [opts[0], null, opts[2]] as any, type: 'pill' } })
-    const style = w.find('.see-subsection__slider').attributes('style') || ''
-    expect(style).toMatch(/(\/ 2\))|(0\.5 \* \(100% - 8rpx\))/)
-    expect(style).toContain('* 1)')
+    const style = w.get<HTMLElement>('.see-subsection__slider').element.style
+    const expected = document.createElement('div').style
+    expected.width = 'calc((100% - 8rpx) / 2)'
+    expect(expected.width).toBeTruthy()
+    expect(style.width).toBe(expected.width)
+    expect(style.transform).toBe(`translateX(${expected.width})`)
   })
 
   it('小程序端不处理键盘事件', async () => {

@@ -79,8 +79,8 @@ const emit = defineEmits<SeeScratchCardEmits>()
 /** ---------- 工具函数 ---------- */
 const toUnit = (v: number | string): string => (typeof v === 'number' ? `${v}rpx` : String(v))
 
-/** 生成唯一 canvas-id */
-let __scratchUid = 0
+const instance = getCurrentInstance()
+
 /** 获取当前时间戳（ms），兼容各平台 */
 const getNow = (): number => {
   // #ifdef H5
@@ -88,7 +88,7 @@ const getNow = (): number => {
   // #endif
   return Date.now()
 }
-const fallbackId = `see-scratch-card-${++__scratchUid}-${Math.floor(getNow()) % 100000}`
+const fallbackId = `see-scratch-card-${instance?.uid}-${Math.floor(getNow()) % 100000}`
 const resolvedCanvasId = computed(() => props.canvasId || fallbackId)
 
 /** ---------- refs ---------- */
@@ -120,8 +120,6 @@ let coverImageLoaded = false
 let disposed = false
 /** onComplete 是否已触发（autoReveal=false 时避免重复触发） */
 let hasCompleted = false
-
-const instance = getCurrentInstance()
 
 /** ---------- 计算样式 / 类 ---------- */
 const rootClasses = computed(() => ({
@@ -701,6 +699,7 @@ function resolveThreshold(): number {
 
 async function checkProgress() {
   if (disposed || !ctx || isRevealed.value) return
+  // eslint-disable-next-line no-useless-assignment -- H5 读取像素失败时使用默认值，其他平台按进度估算
   let percent = 0
 
   // #ifdef H5

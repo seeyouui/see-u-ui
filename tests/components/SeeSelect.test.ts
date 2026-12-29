@@ -2,8 +2,9 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { createApp, h, nextTick, reactive } from 'vue'
 import SeeSelect from '../../uni_modules/see-u-ui/components/see-select/see-select.vue'
+import type { SelectOption } from '../../uni_modules/see-u-ui/components/see-select/type'
 
-const options = [
+const options: SelectOption[] = [
   { label: '北京', value: 'beijing' },
   { label: '上海', value: 'shanghai' },
   { label: '广州', value: 'guangzhou', isDisabled: true }

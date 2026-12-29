@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { conditionalCompilationPlugin } from './tests/plugins/conditional-compilation'
+import { conditionalCompilationPlugin } from './tests/plugins/conditional-compilation.ts'
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
 
