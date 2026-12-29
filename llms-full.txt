@@ -1830,6 +1830,9 @@ HSV 颜色选择：饱和度/明度面板 + 色相条，可选 Alpha 与预设�
 <see-upload v-model="fileList" accept="image" :max-count="9" @on-change="handleChange" />
 ```
 ```html
+<see-upload v-model="fileList"><template #preview="{ file, index }"><text>{{ file.name || index + 1 }}</text></template></see-upload>
+```
+```html
 <see-upload v-model="fileList" :max-size="5" :upload="customUpload" @on-oversize="handleOversize" />
 ```
 
@@ -2825,7 +2828,7 @@ barrageRef.value?.add({ text: '新弹幕', speed: 1.2 })
 <see-marquee text="向下滚动" direction="down" :height="48" is-force-scroll :is-paused="paused" />
 ```
 ```html
-<see-marquee :gap="32"><see-tag>新品</see-tag><text> SeeYouUI </text></see-marquee>
+<see-marquee :gap="32"><see-tag>新品</see-tag><text>{{ announcement }}</text></see-marquee>
 ```
 
 ### [RollingText 翻滚文本](https://www.seeuui.cn/components/rolling-text/) `<see-rolling-text>`

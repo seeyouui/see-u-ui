@@ -8,6 +8,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { defineComponent, h, nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
+import { PopupStub } from '../PopupStub'
 import { mountWithProps } from '../mountWithProps'
 import { onPageScroll } from '@dcloudio/uni-app'
 import SeeSticky from '../../uni_modules/see-u-ui/components/see-sticky/see-sticky.vue'
@@ -676,32 +677,19 @@ describe('MP-WEIXIN 跨端分支', () => {
   })
 
   describe('SeeTabs', () => {
-    const TabsHarness = defineComponent({
-      props: {
-        modelValue: { type: [String, Number], default: 'a' },
-        type: { type: String, default: 'line' }
-      },
-      setup(props) {
-        return () =>
-          h(
-            SeeTabs,
-            {
-              modelValue: props.modelValue,
-              type: props.type as any,
-              'onUpdate:modelValue': () => {}
-            },
-            {
-              default: () => [
-                h(SeeTabPane, { name: 'a', title: '标签一' }, { default: () => '内容A' }),
-                h(SeeTabPane, { name: 'b', title: '标签二' }, { default: () => '内容B' })
-              ]
-            }
-          )
-      }
-    })
+    const mountTabs = (type: 'line' | 'card' = 'line') =>
+      mount(SeeTabs, {
+        props: { modelValue: 'a', type, 'onUpdate:modelValue': () => {} },
+        slots: {
+          default: () => [
+            h(SeeTabPane, { name: 'a', title: '标签一' }, { default: () => '内容A' }),
+            h(SeeTabPane, { name: 'b', title: '标签二' }, { default: () => '内容B' })
+          ]
+        }
+      })
 
     it('MP：可挂载 tablist 与 panes', async () => {
-      const wrapper = mount(TabsHarness)
+      const wrapper = mountTabs()
       await nextTick()
       await nextTick()
       expect(wrapper.find('.see-tabs').exists()).toBe(true)
@@ -734,7 +722,7 @@ describe('MP-WEIXIN 跨端分支', () => {
     })
 
     it('MP：card 类型可挂载', async () => {
-      const wrapper = mount(TabsHarness, { props: { type: 'card', modelValue: 'a' } })
+      const wrapper = mountTabs('card')
       await nextTick()
       expect(wrapper.find('.see-tabs').exists()).toBe(true)
       wrapper.unmount()
@@ -968,20 +956,6 @@ describe('MP-WEIXIN 跨端分支', () => {
   })
 
   describe('SeeTimeSelect', () => {
-    const PopupStub = defineComponent({
-      name: 'SeePopup',
-      props: {
-        show: { type: Boolean, default: false },
-        position: { type: String, default: 'bottom' },
-        isRound: { type: Boolean, default: true },
-        isSafeArea: { type: Boolean, default: true }
-      },
-      emits: ['update:show', 'onOpen', 'onClose'],
-      setup(props, { slots }) {
-        return () => (props.show ? h('div', { class: 'stub-popup' }, slots.default ? slots.default() : []) : null)
-      }
-    })
-
     it('MP: trigger combobox opens step options', async () => {
       const wrapper = mount(SeeTimeSelect, {
         props: { start: '09:00', end: '10:00', step: 30 },

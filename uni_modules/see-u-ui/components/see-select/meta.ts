@@ -19,7 +19,7 @@ export default defineMeta('see-select', {
       '<see-select v-model="ids" :options="groups" is-multiple :max-tag-count="2" />'
     ],
     [
-      '折叠多选标签。显示前两项，+N 表示其余已选项，绑定值保留全部选项',
+      '折叠多选标签。显示前两项和剩余数量 +N，仍会读取全部已选值。选项键在一次渲染内应保持稳定',
       '<see-select v-model="ids" :options="options" is-multiple :max-tag-count="2" />'
     ],
     [

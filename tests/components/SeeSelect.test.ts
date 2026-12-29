@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
-import { nextTick, reactive } from 'vue'
+import { createApp, h, nextTick, reactive } from 'vue'
 import SeeSelect from '../../uni_modules/see-u-ui/components/see-select/see-select.vue'
 
 const options = [
@@ -85,6 +85,39 @@ describe('SeeSelect', () => {
     await close.trigger('click')
     expect(wrapper.emitted('update:modelValue')).toEqual([[['missing']]])
     expect(wrapper.emitted('onRemoveTag')).toEqual([['shanghai']])
+    wrapper.unmount()
+  })
+
+  it.each([0, 1])('reads hidden selection indices at mount with maxTagCount %i', (maxTagCount) => {
+    const error = new Error('unavailable selection')
+    const values = ['beijing', 'shanghai']
+    Object.defineProperty(values, 1, {
+      get() {
+        throw error
+      }
+    })
+    // Mount directly: the test-utils wrapper itself traverses reactive props.
+    const app = createApp(() => h(SeeSelect, { options, isMultiple: true, modelValue: reactive(values), maxTagCount }))
+    const errors = vi.fn()
+    app.config.errorHandler = errors
+    app.component('ScrollView', () => null)
+    app.mount(document.createElement('div'))
+    expect(errors.mock.calls[0]?.[0]).toBe(error)
+    app.unmount()
+  })
+
+  it.each(['value', 'id'])('evaluates live keys at each render binding with valueKey %s', async (valueKey) => {
+    const read = vi.fn(() => 2)
+    const choices = Array.from({ length: 33 }, (_, value) => ({ value, label: String(value) }))
+    Object.defineProperty(choices[2], 'value', { get: read })
+    Object.defineProperty(choices[2], 'id', { value: undefined })
+    const modelValue = Array.from({ length: 33 }, (_, i) => i)
+    const wrapper = mount(SeeSelect, { props: { options: choices, modelValue, isMultiple: true, maxTagCount: 1, valueKey } })
+    read.mockClear()
+    await wrapper.get('.see-select__trigger').trigger('click')
+    expect(read).toHaveBeenCalledTimes(3)
+    expect(wrapper.findAll('.see-select__option.is-selected')).toHaveLength(33)
+    expect(wrapper.findAll('.see-select__checkbox-icon')).toHaveLength(33)
     wrapper.unmount()
   })
 

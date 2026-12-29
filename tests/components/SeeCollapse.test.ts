@@ -4,34 +4,35 @@ import { nextTick, defineComponent, ref } from 'vue'
 import SeeCollapse from '../../uni_modules/see-u-ui/components/see-collapse/see-collapse.vue'
 import SeeCollapseItem from '../../uni_modules/see-u-ui/components/see-collapse/see-collapse-item.vue'
 
-const mountTree = (props: any = {}) => {
-  const Host = defineComponent({
-    components: { SeeCollapse, SeeCollapseItem },
-    props: {
-      modelValue: { type: Array, default: () => [] },
-      isAccordion: { type: Boolean, default: false }
-    },
-    emits: ['update:modelValue', 'onChange'],
-    setup() {
-      const collapseRef = ref<any>(null)
-      return { collapseRef }
-    },
-    template: `
-      <SeeCollapse
-        ref="collapseRef"
-        :modelValue="modelValue"
-        :isAccordion="isAccordion"
-        @update:modelValue="$emit('update:modelValue', $event)"
-        @onChange="$emit('onChange', $event)"
-      >
-        <SeeCollapseItem name="a" title="A">a content</SeeCollapseItem>
-        <SeeCollapseItem name="b" title="B">b content</SeeCollapseItem>
-        <SeeCollapseItem name="c" title="C">c content</SeeCollapseItem>
-      </SeeCollapse>
-    `
-  })
-  return mount(Host, { props })
-}
+const CollapseHost = defineComponent({
+  components: { SeeCollapse, SeeCollapseItem },
+  props: {
+    modelValue: { type: null, default: () => [] },
+    isAccordion: { type: Boolean, default: false },
+    showC: { type: Boolean, default: true },
+    disableB: { type: Boolean, default: true },
+    nameA: { type: [String, Number], default: 'a' }
+  },
+  emits: ['update:modelValue', 'onChange'],
+  setup() {
+    return { collapseRef: ref(null) }
+  },
+  template: `
+    <SeeCollapse
+      ref="collapseRef"
+      :modelValue="modelValue"
+      :isAccordion="isAccordion"
+      @update:modelValue="$emit('update:modelValue', $event)"
+      @onChange="$emit('onChange', $event)"
+    >
+      <SeeCollapseItem :name="nameA" title="A">a</SeeCollapseItem>
+      <SeeCollapseItem name="b" title="B" :isDisabled="disableB">b</SeeCollapseItem>
+      <SeeCollapseItem v-if="showC" name="c" title="C">c</SeeCollapseItem>
+    </SeeCollapse>
+  `
+})
+
+const mountTree = (props: { modelValue: string[]; isAccordion?: boolean }) => mount(CollapseHost, { props: { ...props, disableB: false } })
 
 describe('SeeCollapse + SeeCollapseItem 组件测试', () => {
   beforeEach(() => vi.clearAllMocks())
@@ -151,28 +152,11 @@ describe('SeeCollapse + SeeCollapseItem 组件测试', () => {
 })
 
 describe('SeeCollapse accessibility and edge cases', () => {
-  const DynHost = defineComponent({
-    components: { SeeCollapse, SeeCollapseItem },
-    props: {
-      modelValue: { type: null, default: () => [] },
-      isAccordion: { type: Boolean, default: false },
-      showC: { type: Boolean, default: true },
-      disableB: { type: Boolean, default: true },
-      nameA: { type: [String, Number], default: 'a' }
-    },
-    emits: ['update:modelValue', 'onChange'],
-    setup() {
-      const collapseRef = ref<any>(null)
-      return { collapseRef }
-    },
-    template:
-      '<SeeCollapse ref="collapseRef" :modelValue="modelValue" :isAccordion="isAccordion" @update:modelValue="$emit(\'update:modelValue\', $event)" @onChange="$emit(\'onChange\', $event)"><SeeCollapseItem :name="nameA" title="A">a</SeeCollapseItem><SeeCollapseItem name="b" title="B" :isDisabled="disableB">b</SeeCollapseItem><SeeCollapseItem v-if="showC" name="c" title="C">c</SeeCollapseItem></SeeCollapse>'
-  })
   const last = (w: any) => w.emitted('update:modelValue')?.at(-1)?.[0]
   const expandedCount = (w: any) => w.findAll('.see-collapse-item__content--expanded').length
 
   it('exposes button semantics, aria-expanded, aria-disabled and tabindex on headers', async () => {
-    const w = mount(DynHost, { props: { modelValue: ['a'] } })
+    const w = mount(CollapseHost, { props: { modelValue: ['a'] } })
     await nextTick()
     const [a, b] = w.findAll('.see-collapse-item__header')
     expect(a.attributes('role')).toBe('button')
@@ -188,7 +172,7 @@ describe('SeeCollapse accessibility and edge cases', () => {
   })
 
   it('toggles a header with Enter and Space on H5', async () => {
-    const w = mount(DynHost, { props: { modelValue: [] } })
+    const w = mount(CollapseHost, { props: { modelValue: [] } })
     await nextTick()
     const a = w.findAll('.see-collapse-item__header')[0]
     await a.trigger('keydown', { key: 'Enter' })
@@ -201,7 +185,7 @@ describe('SeeCollapse accessibility and edge cases', () => {
   })
 
   it('ignores keyboard activation on disabled headers, other keys and repeated keys', async () => {
-    const w = mount(DynHost, { props: { modelValue: [] } })
+    const w = mount(CollapseHost, { props: { modelValue: [] } })
     await nextTick()
     const [a, b] = w.findAll('.see-collapse-item__header')
     await b.trigger('keydown', { key: 'Enter' })
@@ -212,7 +196,7 @@ describe('SeeCollapse accessibility and edge cases', () => {
   })
 
   it('keeps only the first expanded item when accordion receives multiple names', async () => {
-    const w = mount(DynHost, { props: { modelValue: ['a', 'c'], isAccordion: true } })
+    const w = mount(CollapseHost, { props: { modelValue: ['a', 'c'], isAccordion: true } })
     await nextTick()
     expect(expandedCount(w)).toBe(1)
     await w.setProps({ modelValue: ['c', 'a'] })
@@ -222,7 +206,7 @@ describe('SeeCollapse accessibility and edge cases', () => {
   })
 
   it('expands only the first enabled item with expandAll and toggleAll in accordion mode', async () => {
-    const w = mount(DynHost, { props: { modelValue: [], isAccordion: true } })
+    const w = mount(CollapseHost, { props: { modelValue: [], isAccordion: true } })
     await nextTick()
     const vm = (w.vm as any).collapseRef
     vm.expandAll()
@@ -238,7 +222,7 @@ describe('SeeCollapse accessibility and edge cases', () => {
   })
 
   it('skips disabled items in expandAll', async () => {
-    const w = mount(DynHost, { props: { modelValue: [] } })
+    const w = mount(CollapseHost, { props: { modelValue: [] } })
     await nextTick()
     ;(w.vm as any).collapseRef.expandAll()
     await nextTick()
@@ -250,7 +234,7 @@ describe('SeeCollapse accessibility and edge cases', () => {
   })
 
   it('removes the name of a dynamically removed expanded item', async () => {
-    const w = mount(DynHost, { props: { modelValue: ['a', 'c'] } })
+    const w = mount(CollapseHost, { props: { modelValue: ['a', 'c'] } })
     await nextTick()
     await w.setProps({ showC: false })
     await nextTick()
@@ -260,7 +244,7 @@ describe('SeeCollapse accessibility and edge cases', () => {
   })
 
   it('does not emit when a removed item was collapsed', async () => {
-    const w = mount(DynHost, { props: { modelValue: ['a'] } })
+    const w = mount(CollapseHost, { props: { modelValue: ['a'] } })
     await nextTick()
     await w.setProps({ showC: false })
     await nextTick()
@@ -269,7 +253,7 @@ describe('SeeCollapse accessibility and edge cases', () => {
   })
 
   it('tracks a changed item name for expandAll', async () => {
-    const w = mount(DynHost, { props: { modelValue: [] } })
+    const w = mount(CollapseHost, { props: { modelValue: [] } })
     await nextTick()
     await w.setProps({ nameA: 'z' })
     await nextTick()
@@ -280,12 +264,12 @@ describe('SeeCollapse accessibility and edge cases', () => {
   })
 
   it('treats a non-array modelValue as empty or as a single name', async () => {
-    const w = mount(DynHost, { props: { modelValue: null } })
+    const w = mount(CollapseHost, { props: { modelValue: null } })
     await nextTick()
     await w.findAll('.see-collapse-item__header')[0].trigger('click')
     await nextTick()
     expect(last(w)).toEqual(['a'])
-    const s = mount(DynHost, { props: { modelValue: 'c', isAccordion: true } })
+    const s = mount(CollapseHost, { props: { modelValue: 'c', isAccordion: true } })
     await nextTick()
     expect(expandedCount(s)).toBe(1)
     await s.findAll('.see-collapse-item__header')[0].trigger('click')

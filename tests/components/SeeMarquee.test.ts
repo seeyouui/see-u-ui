@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { compileStyle, parse } from 'vue/compiler-sfc'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { marqueeLayout } from '../marqueeLayout'
+import { mount } from '@vue/test-utils'
+import { marqueeLayout, mockMarqueeMeasure } from '../marqueeLayout'
 import { mountWithProps } from '../mountWithProps'
-import { nextTick } from 'vue'
+import { nextTick, ref } from 'vue'
 import SeeMarquee from '../../uni_modules/see-u-ui/components/see-marquee/see-marquee.vue'
 
 describe('SeeMarquee', () => {
@@ -84,6 +85,56 @@ describe('SeeMarquee', () => {
     const wrapper = mountWithProps(SeeMarquee, { text: 'pause', isForceScroll: true, isPaused: true })
     await nextTick()
     expect(wrapper.classes()).toContain('see-marquee--paused')
+  })
+
+  it('observes slot layout changes without restarting the delay or overriding pause', async () => {
+    const content = ref('short')
+    let width = 100
+    const measure = vi.fn((respond: (width: number) => void) => respond(width))
+    mockMarqueeMeasure(measure)
+    let resize = () => {}
+    const observe = vi.fn()
+    const disconnect = vi.fn()
+    const original = globalThis.ResizeObserver
+    globalThis.ResizeObserver = class {
+      constructor(cb: ConstructorParameters<typeof ResizeObserver>[0]) {
+        resize = () => cb([], this)
+      }
+      observe = observe
+      disconnect = disconnect
+      unobserve = vi.fn()
+    }
+    const wrapper = mount(SeeMarquee, { props: { delay: 100 }, slots: { default: () => content.value } })
+    try {
+      await vi.advanceTimersByTimeAsync(20)
+      const track = wrapper.get('.see-marquee__track').element as HTMLElement
+      expect(observe).toHaveBeenCalledWith(wrapper.get('.see-marquee__item').element)
+      expect(wrapper.findAll('.see-marquee__item')).toHaveLength(1)
+      content.value = 'a much longer notice'
+      width = 350
+      resize()
+      resize()
+      await vi.advanceTimersByTimeAsync(79)
+      expect(track.style.animationDuration).toBe('7s')
+      expect(track.style.animationPlayState).toBe('paused')
+      expect(wrapper.findAll('.see-marquee__item')).toHaveLength(2)
+      await vi.advanceTimersByTimeAsync(1)
+      expect(track.style.animationPlayState).toBe('running')
+      wrapper.vm.pause()
+      width = 450
+      resize()
+      await vi.advanceTimersByTimeAsync(250)
+      expect(track.style.animationDuration).toBe('9s')
+      expect(track.style.animationPlayState).toBe('paused')
+      expect(measure).toHaveBeenCalledTimes(3)
+    } finally {
+      wrapper.unmount()
+      globalThis.ResizeObserver = original
+    }
+    expect(disconnect).toHaveBeenCalledOnce()
+    resize()
+    await vi.advanceTimersByTimeAsync(100)
+    expect(measure).toHaveBeenCalledTimes(3)
   })
 
   it('emits onClick', async () => {

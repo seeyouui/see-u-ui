@@ -45,20 +45,20 @@ describe('SeeAmountInput (MP-WEIXIN)', () => {
   })
 
   it('继承父级 Form 的禁用与只读状态', async () => {
-    const disabledHost = defineComponent({
-      setup: () => () => h(SeeForm, { isDisabled: true, model: {} } as never, () => h(SeeAmountInput, { modelValue: '1', isClearable: true }))
-    })
-    const d = mount(disabledHost, { global: { stubs: { SeeNumberKeyboard: KeyboardStub } } })
+    const mountInForm = (state: { isDisabled?: boolean; isReadonly?: boolean }) =>
+      mount(SeeForm, {
+        props: { model: {}, ...state },
+        slots: { default: () => h(SeeAmountInput, { modelValue: '1', isClearable: true }) },
+        global: { stubs: { SeeNumberKeyboard: KeyboardStub } }
+      })
+    const d = mountInForm({ isDisabled: true })
     await d.find('.see-amount-input__field').trigger('tap')
     expect(d.find('.stub-keyboard').exists()).toBe(false)
     expect(d.find('.see-amount-input__clear').exists()).toBe(false)
     expect(d.find('.see-amount-input').classes()).toContain('see-amount-input--disabled')
     expect(d.find('.see-amount-input__field').attributes('aria-disabled')).toBe('true')
 
-    const readonlyHost = defineComponent({
-      setup: () => () => h(SeeForm, { isReadonly: true, model: {} } as never, () => h(SeeAmountInput, { modelValue: '1', isClearable: true }))
-    })
-    const r = mount(readonlyHost, { global: { stubs: { SeeNumberKeyboard: KeyboardStub } } })
+    const r = mountInForm({ isReadonly: true })
     expect(r.find('.see-amount-input__clear').exists()).toBe(false)
     expect(r.find('.see-amount-input__field').attributes('aria-readonly')).toBe('true')
   })

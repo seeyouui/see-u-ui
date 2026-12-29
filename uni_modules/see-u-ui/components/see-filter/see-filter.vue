@@ -29,17 +29,17 @@
               :key="String(row.value)"
               class="see-filter__option"
               :class="{
-                'see-filter__option--active': row.active,
-                'see-filter__option--disabled': row.opt.isDisabled
+                'see-filter__option--active': row.selected,
+                'see-filter__option--disabled': row.item.isDisabled
               }"
               role="button"
-              :aria-pressed="row.active ? 'true' : 'false'"
-              :aria-disabled="row.opt.isDisabled ? 'true' : 'false'"
-              :tabindex="row.opt.isDisabled ? -1 : 0"
-              @tap="toggleOption(group, row.opt)"
-              @keydown="handleOptionKeydown($event, group, row.opt)"
+              :aria-pressed="row.selected ? 'true' : 'false'"
+              :aria-disabled="row.item.isDisabled ? 'true' : 'false'"
+              :tabindex="row.item.isDisabled ? -1 : 0"
+              @tap="toggleOption(group, row.item)"
+              @keydown="handleOptionKeydown($event, group, row.item)"
             >
-              <text class="see-filter__option-text">{{ row.opt.label }}</text>
+              <text class="see-filter__option-text">{{ row.item.label }}</text>
             </view>
           </view>
         </view>
@@ -80,7 +80,7 @@
  */
 import { computed, ref, watch } from 'vue'
 import SeePopup from '../see-popup/see-popup.vue'
-import { unselectedValues } from '../../utils/shared/option-selection'
+import { selectionRows } from '../../utils/shared/option-selection'
 import type { FilterGroup, FilterOption, FilterValues, SeeFilterEmits, SeeFilterExpose, SeeFilterProps } from './type'
 
 defineOptions({ name: 'SeeFilter' })
@@ -157,21 +157,13 @@ watch(
 
 function optionRows({ name, type, options }: FilterGroup) {
   const cur = draft.value[name]
-  // 与 v-for 相同，按数字下标读取选项，不沿用数组子类的迭代顺序。
-  const rows = Array.from({ length: options.length }, (_, i) => {
-    const opt = options[i]
-    return { opt, value: opt.value, active: false }
-  })
   if (type === 'multiple' && Array.isArray(cur)) {
-    const missing = unselectedValues(rows, cur)
-    for (const row of rows) row.active = !missing.has(row.value)
-  } else {
-    // 单选误传数组只看首项，多选误传标量按一个选项处理。
-    const value = Array.isArray(cur) ? cur[0] : cur
-    const present = Array.isArray(cur) ? cur.length > 0 : type !== 'multiple' || cur != null
-    for (const row of rows) row.active = present && value === row.value
+    return selectionRows(options, (value) => cur.includes(value), cur)
   }
-  return rows
+  // 单选误传数组只看首项，多选误传标量按一个选项处理。
+  const value = Array.isArray(cur) ? cur[0] : cur
+  const present = Array.isArray(cur) ? cur.length > 0 : type !== 'multiple' || cur != null
+  return selectionRows(options, (key) => present && value === key)
 }
 
 const toggleOption = (group: FilterGroup, opt: FilterOption) => {

@@ -88,24 +88,25 @@ describe('SeeFilter', () => {
     expect(wrapper.emitted('onConfirm')?.[0]?.[0]).toMatchObject({ tag: ['hot'] })
   })
 
-  it('uses one value per option for keys, styling and accessibility while preserving off-page picks', async () => {
+  it.each(['field', 'getter'])('preserves off-page picks, styling and accessibility with a %s key', async (kind) => {
     const read = vi.fn(() => 0)
-    const options = [
-      {
-        label: 'Zero',
-        get value() {
-          return read()
-        }
-      },
-      { label: 'One', value: 1 }
-    ]
+    const first = { label: 'Zero', value: 0 }
+    if (kind === 'getter') Object.defineProperty(first, 'value', { get: read })
+    const observed = new Proxy(first, {
+      get(target, key, receiver) {
+        if (kind === 'field' && key === 'value') read()
+        return Reflect.get(target, key, receiver)
+      }
+    })
+    const options = [observed, { label: 'One', value: 1 }]
     const tag = [7, 0, '1']
     const wrapper = mountFilter({ groups: [groups[0], { ...groups[1], options }], modelValue: { tag } })
     await nextTick()
     read.mockClear()
     qa('.see-filter__option')[0].dispatchEvent(new Event('tap', { bubbles: true }))
     await nextTick()
-    expect(read).toHaveBeenCalledTimes(1)
+    // Data keys are shared. A getter is evaluated at the key, class and aria bindings.
+    expect(read).toHaveBeenCalledTimes(kind === 'field' ? 1 : 3)
     const rows = qa('.see-filter__option').slice(2)
     expect(rows.map((row) => row.getAttribute('aria-pressed'))).toEqual(['true', 'false'])
     rows[1].dispatchEvent(new Event('tap', { bubbles: true }))
@@ -115,6 +116,32 @@ describe('SeeFilter', () => {
     q('.see-filter__btn--confirm')?.dispatchEvent(new Event('tap', { bubbles: true }))
     expect(wrapper.emitted('onConfirm')?.[0]).toEqual([{ brand: 'a', tag: [7, 0, '1', 1] }])
     expect(tag).toEqual([7, 0, '1'])
+    wrapper.unmount()
+  })
+
+  it('reads a live option key for each binding and propagates errors from later reads', async () => {
+    const error = new Error('key is no longer available')
+    let invalidate = false
+    let reads = 0
+    const option = {
+      label: 'Live',
+      get value() {
+        if (invalidate && ++reads === 2) throw error
+        return 'hot'
+      }
+    }
+    const errors = vi.fn()
+    const wrapper = mount(SeeFilter, {
+      props: { show: true, groups: [groups[0], { ...groups[1], options: [option] }] },
+      global: { config: { errorHandler: errors } },
+      attachTo: document.body
+    })
+    await nextTick()
+    expect(errors).not.toHaveBeenCalled()
+    invalidate = true
+    qa('.see-filter__option')[0].dispatchEvent(new Event('tap', { bubbles: true }))
+    await nextTick()
+    expect(errors.mock.calls[0]?.[0]).toBe(error)
     wrapper.unmount()
   })
 

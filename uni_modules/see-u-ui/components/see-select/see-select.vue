@@ -149,7 +149,7 @@
  */
 import { ref, computed, inject, nextTick, onBeforeUnmount, watch, reactive, shallowReactive, toRaw } from 'vue'
 import { useField } from '../../utils/hooks/useField'
-import { unselectedValues } from '../../utils/shared/option-selection'
+import { selectionRows } from '../../utils/shared/option-selection'
 import { useVirtualWindow } from '../../utils/hooks/useVirtualWindow'
 import { formKey } from '../../utils/shared/form-keys'
 import { useI18n } from '../../locale'
@@ -383,12 +383,16 @@ function selectedLabel(value: string | number) {
   return String(option ? optionLabel(option) : value)
 }
 
-/** 先截取可见值，折叠标签只计数，不读取文案。 */
+/** 保留数组遍历时机及响应式接收者，折叠的值不生成标签或读取文案。 */
 const tagLimit = computed(() => (props.maxTagCount != null && props.maxTagCount >= 0 ? props.maxTagCount : undefined))
 const visibleTags = computed(() => {
   const values = selectedValues.value
-  const visible = tagLimit.value === undefined ? values : values.slice(0, tagLimit.value)
-  return visible.map((value) => ({ value, label: selectedLabel(value) }))
+  const limit = Math.trunc(tagLimit.value ?? values.length)
+  const tags: { value: string | number; label: string }[] = []
+  values.forEach((value, index) => {
+    if (index < limit) tags.push({ value, label: selectedLabel(value) })
+  })
+  return tags
 })
 const overflowCount = computed(() => (tagLimit.value === undefined ? 0 : Math.max(0, selectedValues.value.length - tagLimit.value)))
 const displayText = computed(() => (!props.isMultiple && selectedValues.value.length ? selectedLabel(selectedValues.value[0]) : ''))
@@ -593,16 +597,18 @@ function selectionSource(values: (string | number)[]) {
   return raw
 }
 
-/** 每次渲染只计算一次每行的选中状态，插槽仍接收原始选项。 */
+/** 大列表只索引当前窗口，插槽仍接收原始选项。 */
 function optionRows(options: DisplayOption[]) {
   const values = selectedValues.value
-  const rows = options.map((item) => ({ item, value: optionValue(item), selected: false }))
-  const source = values.length > 32 && rows.length > 32 ? selectionSource(values) : null
-  const missing = source && unselectedValues(rows, source, (row) => row.item.isGroup)
-  for (const row of rows) {
-    row.selected = !row.item.isGroup && (missing ? !missing.has(row.value) : values.includes(row.value))
-  }
-  return rows
+  const source = values.length > 32 && options.length > 32 ? selectionSource(values) : undefined
+  return selectionRows<DisplayOption>(
+    options,
+    (value) => values.includes(value),
+    source,
+    vKey.value,
+    optionValue,
+    (item) => item.isGroup
+  )
 }
 
 /** ---------- 生命周期 ---------- */

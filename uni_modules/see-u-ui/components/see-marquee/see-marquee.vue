@@ -46,7 +46,7 @@
  * @property {String} ariaLabel 无障碍标签
  * @event {Function} onClick 点击
  */
-import { computed, getCurrentInstance, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, getCurrentInstance, nextTick, onBeforeUnmount, onMounted, onUpdated, ref, useSlots, watch } from 'vue'
 import { createScopedSelectorQuery } from '../../utils/shared/selectorQuery'
 import type { SeeMarqueeEmits, SeeMarqueeExpose, SeeMarqueeProps } from './type'
 
@@ -69,13 +69,18 @@ const props = withDefaults(defineProps<SeeMarqueeProps>(), {
 const emit = defineEmits<SeeMarqueeEmits>()
 
 const instance = getCurrentInstance()
+const slots = useSlots()
+let hadSlot = !!slots.default
 const isTouchPaused = ref(false)
 const isPlaying = ref(false)
 const contentSize = ref(0)
 const viewportSize = ref(0)
 let startTimer: ReturnType<typeof setTimeout> | null = null
 let measureTimer: ReturnType<typeof setTimeout> | null = null
-/** 卸载标记：阻止 measure/remountPlay/play 在卸载后写状态或再开定时器 */
+let observer: ResizeObserver | undefined
+let measureId = 0
+let appliedMeasureId = 0
+let startOnMeasure = !props.isPaused
 let isUnmounted = false
 
 const isHorizontal = computed(() => props.direction === 'left' || props.direction === 'right')
@@ -151,6 +156,7 @@ function clearMeasureTimer() {
 
 function play() {
   if (isUnmounted) return
+  startOnMeasure = false
   clearStartTimer()
   if (props.delay > 0) {
     startTimer = setTimeout(() => {
@@ -164,6 +170,7 @@ function play() {
 }
 
 function pause() {
+  startOnMeasure = false
   clearStartTimer()
   isPlaying.value = false
 }
@@ -186,55 +193,37 @@ function onTouchEnd() {
 }
 
 function measure() {
-  return new Promise<void>((resolve) => {
-    nextTick(() => {
-      if (isUnmounted) {
-        resolve()
-        return
+  const id = ++measureId
+  nextTick(() => {
+    if (isUnmounted) return
+    const query = createScopedSelectorQuery(instance)
+    query.select('.see-marquee__viewport').boundingClientRect()
+    query.select('.see-marquee__item').boundingClientRect()
+    query.exec((res: Array<{ width?: number; height?: number } | null> | null) => {
+      // 连续更新时，更新的查询可能仍在途中。只丢弃落后于已应用结果的回调。
+      if (isUnmounted || id <= appliedMeasureId) return
+      appliedMeasureId = id
+      const [viewport, item] = res || []
+      if (viewport && item) {
+        const axis = isHorizontal.value ? 'width' : 'height'
+        viewportSize.value = viewport[axis] || 0
+        contentSize.value = item[axis] || 0
       }
-      const query = createScopedSelectorQuery(instance)
-      query.select('.see-marquee__viewport').boundingClientRect()
-      query.select('.see-marquee__item').boundingClientRect()
-      query.exec((res: Array<{ width?: number; height?: number } | null> | null) => {
-        if (isUnmounted) {
-          resolve()
-          return
-        }
-        const viewport = res?.[0]
-        const item = res?.[1]
-        if (viewport && item) {
-          if (isHorizontal.value) {
-            viewportSize.value = viewport.width || 0
-            contentSize.value = item.width || 0
-          } else {
-            viewportSize.value = viewport.height || 0
-            contentSize.value = item.height || 0
-          }
-        }
-        resolve()
-      })
+      // 重测只更新尺寸，不能重复开始延迟或覆盖外部 pause()。
+      if (startOnMeasure) play()
     })
   })
 }
 
-async function remountPlay() {
-  await measure()
-  if (isUnmounted) return
-  if (!props.isPaused) play()
+function scheduleMeasure() {
+  if (isUnmounted || measureTimer !== null) return
+  measureTimer = setTimeout(() => {
+    measureTimer = null
+    measure()
+  }, 50)
 }
 
-watch(
-  () => [props.text, props.direction, props.gap, props.height, props.isForceScroll, props.speed],
-  () => {
-    if (isUnmounted) return
-    clearMeasureTimer()
-    measureTimer = setTimeout(() => {
-      measureTimer = null
-      if (isUnmounted) return
-      remountPlay()
-    }, 50)
-  }
-)
+watch(() => [props.text, props.direction, props.gap, props.height, props.isForceScroll, props.speed], scheduleMeasure)
 
 watch(
   () => props.isPaused,
@@ -245,12 +234,34 @@ watch(
   }
 )
 
+function observeSlot() {
+  // #ifdef H5
+  if (slots.default && typeof ResizeObserver !== 'undefined') {
+    const item = instance?.proxy?.$el?.querySelector?.('.see-marquee__item')
+    if (item) {
+      observer = new ResizeObserver(scheduleMeasure)
+      observer.observe(item)
+    }
+  }
+  // #endif
+}
+
 onMounted(() => {
-  remountPlay()
+  measure()
+  observeSlot()
+})
+
+// 插槽和尺寸可能在同一轮更新。无观察器时合并重测，尺寸相同就不会再触发渲染。
+onUpdated(() => {
+  const hasSlot = !!slots.default
+  if (!observer && (hasSlot || hadSlot)) scheduleMeasure()
+  if (!observer && hasSlot && !hadSlot) observeSlot()
+  hadSlot = hasSlot
 })
 
 onBeforeUnmount(() => {
   isUnmounted = true
+  observer?.disconnect()
   clearStartTimer()
   clearMeasureTimer()
 })

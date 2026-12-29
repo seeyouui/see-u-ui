@@ -4,7 +4,7 @@
  */
 import { describe, it, expect } from 'vitest'
 import { mount, config, flushPromises } from '@vue/test-utils'
-import { nextTick, createApp, h, defineComponent } from 'vue'
+import { nextTick, createApp, h } from 'vue'
 import fs from 'node:fs'
 import path from 'node:path'
 import SeeYouUI, { createI18n } from '../../uni_modules/see-u-ui'
@@ -35,6 +35,9 @@ async function time(fn: () => Promise<void> | void, rounds = 8, warmup = 2) {
   return { median: Number(median(samples).toFixed(3)), samples }
 }
 
+// Registration does not mount the app, so unmounting would only log a Vue warning.
+const createInstallApp = () => createApp({ render: () => h('div') })
+
 function makeCol(n: number, prefix = 'o') {
   return Array.from({ length: n }, (_, i) => ({ value: prefix + i, text: prefix + '-' + i }))
 }
@@ -61,16 +64,14 @@ describe('perf runtime p11 probes', () => {
 
     // full install register
     results.installFull = await time(() => {
-      const app = createApp({ render: () => h('div') })
+      const app = createInstallApp()
       app.use(SeeYouUI)
-      app.unmount()
     }, 6)
 
     // single component register
     results.installOneButton = await time(() => {
-      const app = createApp({ render: () => h('div') })
+      const app = createInstallApp()
       app.component('SeeButton', SeeButton as any)
-      app.unmount()
     }, 10)
 
     // Picker closed (default)

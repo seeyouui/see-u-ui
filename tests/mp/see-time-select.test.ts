@@ -5,18 +5,11 @@
  */
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick, defineComponent, h } from 'vue'
+import { nextTick, h } from 'vue'
+import { PopupStub } from '../PopupStub'
 import SeeTimeSelect from '../../uni_modules/see-u-ui/components/see-time-select/see-time-select.vue'
 import SeeForm from '../../uni_modules/see-u-ui/components/see-form/see-form.vue'
 
-const PopupStub = defineComponent({
-  name: 'SeePopup',
-  props: { show: { type: Boolean, default: false } },
-  emits: ['update:show', 'onOpen', 'onClose'],
-  setup(props, { slots }) {
-    return () => (props.show ? h('div', { class: 'stub-popup' }, slots.default ? slots.default() : []) : null)
-  }
-})
 const mountTS = (props: Record<string, unknown> = {}) => mount(SeeTimeSelect, { props: props as any, global: { stubs: { SeePopup: PopupStub } } })
 const texts = (w: ReturnType<typeof mount>) => w.findAll('.see-time-select__option').map((o) => o.find('.see-time-select__option-text').text())
 const openPanel = async (w: ReturnType<typeof mount>) => {

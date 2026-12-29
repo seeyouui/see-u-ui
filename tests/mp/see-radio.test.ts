@@ -5,10 +5,10 @@
  */
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { h, nextTick, defineComponent, provide } from 'vue'
+import { h, nextTick, defineComponent } from 'vue'
 import SeeRadio from '../../uni_modules/see-u-ui/components/see-radio/see-radio.vue'
 import SeeRadioGroup from '../../uni_modules/see-u-ui/components/see-radio-group/see-radio-group.vue'
-import { formKey } from '../../uni_modules/see-u-ui/utils/shared/form-keys'
+import SeeForm from '../../uni_modules/see-u-ui/components/see-form/see-form.vue'
 
 const group = (props: Record<string, unknown>) =>
   mount(SeeRadioGroup, {
@@ -59,28 +59,13 @@ describe('SeeRadio (MP-WEIXIN)', () => {
   })
 
   it('继承父级 Form 的禁用 / 只读状态', async () => {
-    const Host = defineComponent({
-      components: { SeeRadioGroup, SeeRadio },
-      props: { disabled: Boolean, readonly: Boolean },
-      setup(props) {
-        provide(formKey, {
-          props: {
-            get isDisabled() {
-              return props.disabled
-            },
-            get isReadonly() {
-              return props.readonly
-            }
-          }
-        } as any)
-      },
-      template: '<SeeRadioGroup modelValue="a"><SeeRadio label="a" /><SeeRadio label="c" /></SeeRadioGroup>'
-    })
-    for (const props of [
-      { disabled: true, readonly: false },
-      { disabled: false, readonly: true }
-    ]) {
-      const w = mount(Host, { props })
+    for (const state of [{ isDisabled: true }, { isReadonly: true }]) {
+      const w = mount(SeeForm, {
+        props: { model: {}, ...state },
+        slots: {
+          default: () => h(SeeRadioGroup, { modelValue: 'a' }, () => [h(SeeRadio, { label: 'a' }), h(SeeRadio, { label: 'c' })])
+        }
+      })
       await nextTick()
       const c = w.findAll('.see-radio')[1]
       expect(c.attributes('aria-disabled')).toBe('true')
