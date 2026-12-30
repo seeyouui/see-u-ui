@@ -78,10 +78,58 @@ const emit = defineEmits<{
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
+/** 转为有限数字；数字字符串会被转换，NaN / Infinity / 非数字返回 null */
+const toFinite = (value: unknown): number | null => {
+  const n = typeof value === 'string' && value.trim() !== '' ? Number(value) : value
+  return typeof n === 'number' && Number.isFinite(n) ? n : null
+}
+
 const safePercentage = computed(() => {
-  const max = props.max > 0 ? props.max : 100
-  return Math.round(clamp((props.percentage / max) * 100, 0, 100) * 100) / 100
+  const rawMax = toFinite(props.max)
+  const max = rawMax !== null && rawMax > 0 ? rawMax : 100
+  const percentage = toFinite(props.percentage) ?? 0
+  return Math.round(clamp((percentage / max) * 100, 0, 100) * 100) / 100
 })
+
+/** 动画时长：非有限或负数时回退 300 */
+const safeDuration = computed(() => {
+  const d = toFinite(props.duration)
+  return d !== null && d >= 0 ? d : 300
+})
+
+const DEFAULT_SIZE = '160rpx'
+const DEFAULT_STROKE = '12rpx'
+const LENGTH_RE = /^(\d*\.?\d+)(rpx|px|upx|rem|em|vw|vh|%)?$/
+
+/** 解析长度：数字按 px 处理；非法、负数或无法解析时返回 null */
+const parseLength = (value: unknown): { num: number; unit: string; text: string } | null => {
+  if (typeof value === 'number') {
+    return Number.isFinite(value) && value >= 0 ? { num: value, unit: 'px', text: value + 'px' } : null
+  }
+  if (typeof value !== 'string') return null
+  const m = LENGTH_RE.exec(value.trim())
+  if (!m) return null
+  const num = Number(m[1])
+  if (!Number.isFinite(num)) return null
+  const unit = m[2] || 'px'
+  return { num, unit, text: num + unit }
+}
+
+const safeSize = computed(() => parseLength(props.size)?.text ?? DEFAULT_SIZE)
+
+/** 环宽：非法或负数回退默认值；与直径同单位且不小于半径时限制为半径，避免内圆消失 */
+const safeStrokeWidth = computed(() => {
+  const stroke = parseLength(props.strokeWidth)
+  if (!stroke) return DEFAULT_STROKE
+  const size = parseLength(props.size) ?? parseLength(DEFAULT_SIZE)!
+  if (stroke.unit === size.unit && size.num > 0 && stroke.num >= size.num / 2) {
+    const capped = Math.max(0, size.num / 2 - size.num / 100)
+    return Math.round(capped * 100) / 100 + size.unit
+  }
+  return stroke.text
+})
+
+const safeStatus = computed(() => ((['normal', 'success', 'warning', 'error'] as const).includes(props.status) ? props.status : 'normal'))
 
 const statusColor = computed(() => {
   if (props.inactive) return 'var(--see-disabled-color, #c8c9cc)'
@@ -92,21 +140,21 @@ const statusColor = computed(() => {
     warning: 'var(--see-warning, #e6a23c)',
     error: 'var(--see-error, #f56c6c)'
   }
-  return colors[props.status]
+  return colors[safeStatus.value]
 })
 
 const displayText = computed(() => {
-  if (props.format) return props.format(safePercentage.value)
+  if (typeof props.format === 'function') return String(props.format(safePercentage.value))
   return safePercentage.value + '%'
 })
 
 const startRotate = computed(() => {
-  const map = { top: 0, right: 90, bottom: 180, left: 270 }
+  const map: Record<string, number> = { top: 0, right: 90, bottom: 180, left: 270 }
   return map[props.startPosition] ?? 0
 })
 
 const rootClasses = computed(() => [
-  'see-circle-progress--' + props.status,
+  'see-circle-progress--' + safeStatus.value,
   {
     'is-inactive': props.inactive,
     'is-reverse': !props.clockwise
@@ -114,8 +162,8 @@ const rootClasses = computed(() => [
 ])
 
 const rootStyle = computed(() => ({
-  width: props.size,
-  height: props.size
+  width: safeSize.value,
+  height: safeSize.value
 }))
 
 /** compose startPosition rotate with optional scaleX(-1) for counterclockwise */
@@ -130,7 +178,7 @@ const outerStyle = computed(() => {
 const innerStyle = computed(() => {
   const counter = 'rotate(' + -startRotate.value + 'deg)'
   return {
-    inset: props.strokeWidth,
+    inset: safeStrokeWidth.value,
     backgroundColor: props.fillColor,
     // keep center content upright (and un-mirrored when reversed)
     transform: props.clockwise ? counter : 'scaleX(-1) ' + counter
@@ -150,9 +198,9 @@ const rightBarStyle = computed(() => {
   return {
     borderTopColor: color,
     borderRightColor: color,
-    borderWidth: props.strokeWidth,
+    borderWidth: safeStrokeWidth.value,
     transform: 'rotate(' + deg + 'deg)',
-    transitionDuration: props.duration + 'ms'
+    transitionDuration: safeDuration.value + 'ms'
   }
 })
 
@@ -164,9 +212,9 @@ const leftBarStyle = computed(() => {
   return {
     borderBottomColor: color,
     borderLeftColor: color,
-    borderWidth: props.strokeWidth,
+    borderWidth: safeStrokeWidth.value,
     transform: 'rotate(' + deg + 'deg)',
-    transitionDuration: props.duration + 'ms'
+    transitionDuration: safeDuration.value + 'ms'
   }
 })
 
