@@ -344,9 +344,9 @@ page {
   .uni-tabbar .uni-tabbar__item {
     background: #14171d !important;
     color: #ffffff !important;
-    svg path {
-      fill: #ffffff !important;
-    }
+  }
+  .uni-tabbar .uni-tabbar__item svg path {
+    fill: #ffffff !important;
   }
   .uni-tabbar .uni-tabbar-border {
     background: #3a3f45 !important;
@@ -367,15 +367,28 @@ page {
   .uni-tabbar .uni-tabbar__item {
     background: #ffffff !important;
     color: #14171d !important;
-
-    svg path {
-      fill: #14171d !important;
-    }
+  }
+  .uni-tabbar .uni-tabbar__item svg path {
+    fill: #14171d !important;
   }
   .uni-tabbar .uni-tabbar-border {
     background: #aeb0b4 !important;
   }
 }
+
+/* #ifdef H5 */
+.see-theme-dark,
+.see-theme-light {
+  .uni-page-head svg path:not([fill='none']) {
+    fill: currentColor !important;
+  }
+
+  /* 返回箭头是开放折线，只让描边跟随导航栏文字颜色。 */
+  .uni-page-head-btn svg path[fill='none'][stroke]:not([stroke='none']) {
+    stroke: currentColor;
+  }
+}
+/* #endif */
 
 /* =========================================================
  * 5. 全局骨架屏样式
